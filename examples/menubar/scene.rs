@@ -1,4 +1,4 @@
-use super::Case;
+use super::{Case, motion};
 use gfx_ui_shadcn::{
     button::{Button, ButtonEvents, ButtonProps, ButtonVariant},
     checkable::{ChangeDecision, CheckableEvents},
@@ -16,9 +16,9 @@ use gfx_ui_shadcn::{
         var::StateCell,
     },
     menubar::*,
-    theme::Theme,
+    theme::{Mode, Theme, Tokens},
 };
-use std::sync::Mutex;
+use std::{rc::Rc, sync::Mutex};
 
 pub static EVENTS: Mutex<Vec<String>> = Mutex::new(Vec::new());
 
@@ -51,10 +51,12 @@ fn item_events(id: &'static str) -> MenubarItemEvents {
     })
 }
 
-#[component(hierarchy:root)]
+#[component(hierarchy:root,prepare:prepare)]
 pub struct Scene {
     #[child]
     root: DirectionProvider<Page>,
+    #[default(Rc::default())]
+    motion: Rc<motion::Capture>,
 }
 #[component(hierarchy:root {blue orange before bar after})]
 struct Page {
@@ -93,6 +95,10 @@ struct Strip {
     help: MenubarTrigger,
 }
 impl Scene {
+    fn prepare(&mut self, ctx: &mut BuildContext) -> Result<()> {
+        self.motion.prepare(ctx, self.root.as_ref())
+    }
+
     pub fn configure(&mut self, ctx: &mut BuildContext, theme: &Theme, case: &Case) -> Result<()> {
         let direction = StateCell::new(case.direction);
         self.root.configure(ctx, Some(&direction))?;
@@ -161,7 +167,22 @@ impl Scene {
             .automation_id("bar");
         let bar = page.bar.context();
         let strip = page.bar.body_mut();
-        strip.configure(ctx, theme, &bar)?;
+        let popup_theme = if case.inverted {
+            Theme {
+                tokens: StateCell::new(Tokens {
+                    radius: theme.tokens.get_val().radius,
+                    ..Tokens::neutral(Mode::Dark)
+                }),
+                style: theme.style.clone(),
+                motion: theme.motion.clone(),
+            }
+        } else {
+            theme.clone()
+        };
+        strip.configure(ctx, theme, &popup_theme, &bar, &self.motion)?;
+        if case.capture_motion {
+            self.motion.install(ctx, page.root.as_ref())?;
+        }
         if case.orientation == Orientation::Vertical {
             page.bar
                 .root
@@ -188,31 +209,35 @@ impl Strip {
         &mut self,
         ctx: &mut BuildContext,
         theme: &Theme,
+        popup_theme: &Theme,
         bar: &MenubarContext,
+        motion: &Rc<motion::Capture>,
     ) -> Result<()> {
-        let (body_theme, body_bar) = (theme.clone(), bar.clone());
+        motion.file.set(Some(self.file_menu.id()));
+        let capture = motion.clone();
+        let (body_theme, body_bar) = (popup_theme.clone(), bar.clone());
         self.file_menu.configure::<FileRows, _>(
             ctx,
-            theme,
+            popup_theme,
             bar,
             &Default::default(),
             Default::default(),
             menu_events("file"),
             move |popup, ctx, menu| {
                 popup.surface_mut().automation_id("file-menu");
-                popup
-                    .body_mut()
-                    .configure(ctx, &body_theme, &body_bar, menu)
+                let rows = popup.body_mut();
+                capture.export.set(Some(rows.sub.id()));
+                rows.configure(ctx, &body_theme, &body_bar, menu)
             },
         )?;
-        let (body_theme, body_bar) = (theme.clone(), bar.clone());
+        let (body_theme, body_bar) = (popup_theme.clone(), bar.clone());
         let selection = EditSelection {
             grid: MenubarCheckboxState::new(false),
             density: MenubarRadioState::new(Some("compact")),
         };
         self.edit_menu.configure::<EditRows, _>(
             ctx,
-            theme,
+            popup_theme,
             bar,
             &Default::default(),
             Default::default(),
@@ -224,10 +249,10 @@ impl Strip {
                     .configure(ctx, &body_theme, &body_bar, menu, &selection)
             },
         )?;
-        let body_theme = theme.clone();
+        let body_theme = popup_theme.clone();
         self.view_menu.configure::<MenubarItem, _>(
             ctx,
-            theme,
+            popup_theme,
             bar,
             &Default::default(),
             Default::default(),
@@ -243,10 +268,10 @@ impl Strip {
                 )
             },
         )?;
-        let body_theme = theme.clone();
+        let body_theme = popup_theme.clone();
         self.help_menu.configure::<BasicRows, _>(
             ctx,
-            theme,
+            popup_theme,
             bar,
             &Default::default(),
             Default::default(),

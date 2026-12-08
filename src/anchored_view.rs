@@ -79,6 +79,7 @@ pub(crate) struct AnchoredLayout {
     pub arrow: StateCell<Option<f64>>,
     sizing: Option<Rc<PopupSizing>>,
     lazy_side: Option<Rc<LazySide>>,
+    entry_slide_open: Option<StateCell<bool>>,
     pub bounds: StateCell<Option<AnchorRect>>,
 }
 impl AnchoredLayout {
@@ -107,11 +108,16 @@ impl AnchoredLayout {
             arrow: StateCell::new(None),
             sizing: None,
             lazy_side: None,
+            entry_slide_open: None,
             bounds: StateCell::new(None),
         })
     }
     pub fn set_collision(&mut self, collision: Collision) {
         self.collision = collision;
+    }
+
+    pub fn set_entry_slide(&mut self, open: Option<StateCell<bool>>) {
+        self.entry_slide_open = open;
     }
     pub fn track_available_space(&mut self) -> StateCell<Option<(f32, f32)>> {
         self.sizing
@@ -369,6 +375,7 @@ impl AnchoredLayout {
         );
         let matrix = self.matrix.clone();
         let scale = self.scale.clone();
+        let entry_slide_open = self.entry_slide_open.clone();
         let transform = b.cell(
             [
                 accepted.dependency(),
@@ -377,14 +384,20 @@ impl AnchoredLayout {
                 p.dependency(),
                 d.dependency(),
                 scale.dependency(),
-            ],
+            ]
+            .into_iter()
+            .chain(entry_slide_open.as_ref().map(StateCell::dependency)),
             move || {
                 let Some(placement) = accepted.get_val() else {
                     return Affine::IDENTITY;
                 };
                 let origin = origin.get_val();
                 let progress = paint.get_val().clamp(0.0, 1.0);
-                let remaining = f64::from(1.0 - progress);
+                let slide = if entry_slide_open.as_ref().is_none_or(StateCell::get_val) {
+                    f64::from(1.0 - progress)
+                } else {
+                    0.0
+                };
                 let (sx, sy) = match placement.rendered_side(p.get_val().side, d.get_val()) {
                     Side::Top => (0.0, 8.0),
                     Side::Bottom => (0.0, -8.0),
@@ -393,9 +406,9 @@ impl AnchoredLayout {
                 };
                 Affine::translate((
                     device_position(placement.x, scale.get_val()) - f64::from(origin.0)
-                        + sx * remaining,
+                        + sx * slide,
                     device_position(placement.y, scale.get_val()) - f64::from(origin.1)
-                        + sy * remaining,
+                        + sy * slide,
                 )) * Affine::translate(placement.origin)
                     * Affine::scale(0.95 + 0.05 * f64::from(progress))
                     * Affine::translate((-placement.origin.0, -placement.origin.1))

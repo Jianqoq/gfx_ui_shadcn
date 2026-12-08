@@ -3,6 +3,7 @@ import path from "node:path"
 import { chromium } from "playwright-core"
 import { createServer } from "vite"
 import "./generate.mjs"
+import { captureMotion } from "./menubar-motion.mjs"
 
 const root = import.meta.dirname
 const artifacts = path.join(root, "../artifacts")
@@ -32,8 +33,18 @@ try {
   await fs.mkdir(artifacts, { recursive: true })
   browser = await chromium.launch({ channel: "chrome", headless: true })
   const reports = []
+  const motion = process.argv.includes("--motion")
   for (const variant of ["nova", "vega"]) {
     for (const mode of ["light", "dark"]) {
+      if (motion) {
+        const page = await browser.newPage({ viewport: { width: 640, height: 420 } })
+        try {
+          reports.push(await captureMotion(page, "http://127.0.0.1:" + port, variant, mode))
+        } finally {
+          await page.close()
+        }
+        continue
+      }
       const scenes = []
       for (const input of [
         { direction: "ltr", orientation: "horizontal", modal: "true", loop: "true" },
@@ -41,6 +52,8 @@ try {
         { direction: "ltr", orientation: "horizontal", modal: "false", loop: "true" },
         { direction: "ltr", orientation: "vertical", modal: "true", loop: "false" },
         { direction: "ltr", orientation: "horizontal", modal: "true", loop: "true", glass: "true" },
+        { direction: "ltr", orientation: "horizontal", modal: "true", loop: "true", inverted: "true" },
+        { direction: "ltr", orientation: "horizontal", modal: "true", loop: "true", inverted: "true", glass: "true" },
       ]) {
         const page = await browser.newPage({ viewport: { width: 640, height: 420 } })
         try {
@@ -59,7 +72,9 @@ try {
       console.log(variant + "/" + mode + ": " + scenes.map(s => s.phases.length).join(", ") + " phases")
     }
   }
-  await fs.writeFile(path.join(artifacts, "browser-menubar.json"), JSON.stringify({ browser: browser.version(), reports }, null, 2))
+  const output = motion ? "browser-menubar-motion.json" : "browser-menubar.json"
+  await fs.writeFile(path.join(artifacts, output), JSON.stringify({ browser: browser.version(), reports }, null, 2))
+  if (motion) console.log(`${reports.length} Menubar motion profiles captured`)
 } finally {
   await browser?.close()
   await server.close()
@@ -98,7 +113,8 @@ async function exercise(page, input, variant, mode) {
     })
     phases.push({ phase, ...snapshot })
     if (capture && screenshot) {
-      await page.screenshot({ path: path.join(artifacts, "browser-menubar-" + variant + "-" + mode + (input.glass ? "-glass" : "") + "-" + phase + ".png") })
+      const theme = variant + "-" + mode + (input.inverted ? "-inverted" : "") + (input.glass ? "-glass" : "")
+      await page.screenshot({ path: path.join(artifacts, "browser-menubar-" + theme + "-" + phase + ".png") })
     }
   }
 
@@ -139,9 +155,11 @@ async function exercise(page, input, variant, mode) {
   await at("help").hover({ force: true })
   await record("hover-help")
   await key("Tab")
+  await at("help-menu").waitFor({ state: "hidden" })
   await record("exit-tab")
   await page.mouse.click(file.x + file.width / 2, file.y + file.height / 2)
-  if (!(await at("file-menu").isVisible())) await page.mouse.click(file.x + file.width / 2, file.y + file.height / 2)
+  // A second click may arrive before the first open has painted and toggle the popup off.
+  await at("file-menu").waitFor({ state: "visible" })
   await record("reopen")
   await key(subOpen)
   await record("keyboard-switch")

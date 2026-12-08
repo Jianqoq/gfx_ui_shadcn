@@ -546,11 +546,11 @@ component to verified parity.
 | input-group | verified | src/input_group.rs | 18 | 10 |
 | input-otp | verified | src/input_otp.rs | 6 | 13 |
 | input | verified | src/input.rs | 28 | 97 |
-| item | in_progress | src/item.rs | 20 | 16 |
+| item | verified | src/item.rs | 25 | 33 |
 | kbd | verified | src/kbd.rs | 5 | 26 |
 | label | verified | src/label.rs | 32 | 320 |
 | marker | verified | src/marker.rs | 4 | 12 |
-| menubar | in_progress | src/menubar.rs | 5 | 24 |
+| menubar | verified | src/menubar.rs | 8 | 50 |
 | message-scroller | in_progress | src/message_scroller.rs | 7 | 8 |
 | message | in_progress | src/message.rs | 4 | 4 |
 | native-select | in_progress | src/native_select.rs | 16 | 39 |
@@ -1918,8 +1918,10 @@ portal lifecycle, scroll locking and default focus on touch. The reference check
 policy and lifecycle scenarios, 144 layout boxes, 25 scrolling offset pairs and 44 paired touch
 focus states. See [Dialog](dialog.md) for the accepted scope and remaining differences.
 
-Menubar coordinates sibling popup lifetimes and one roving tab stop. See [Menubar](menubar.md)
-for the Windows and browser comparison, including the optional translucent recipe.
+Menubar coordinates sibling popup lifetimes and one roving tab stop. Windows desktop acceptance
+matches 784 settled interaction states, 8,524 part rectangles and 40 animated popup boxes.
+The comparison covers default, translucent, inverted and inverted translucent palettes.
+[Menubar results and remaining differences](menubar.md)
 
 Navigation Menu uses a single anchored popup for typed item values, with retained and lazy
 content lifetimes. See [Navigation Menu](navigation-menu.md) for keyboard, pointer, geometry

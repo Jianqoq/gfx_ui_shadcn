@@ -7,6 +7,8 @@ own controlled or uncontrolled MenubarMenuState. MenubarTrigger accepts the defa
 MenubarButton or an application-owned DialogAction. Use a MenubarSub inside a popup and
 DropdownMenuProps::submenu() for the source's nested position defaults.
 
+Menubar passed Windows desktop acceptance on DX12 with mouse and keyboard.
+
 The pinned wrapper uses a horizontal layout recipe. An authored vertical layout sets its
 native body to a column and its outer height to automatic. MenubarState.orientation drives
 accessibility and keys independently of the authored layout. A DirectionProvider selects
@@ -35,20 +37,43 @@ the logical key direction. MenubarProps.layout_direction selects visual order.
   fill and a rounded background sample with Gaussian blur and saturation, in that order.
   Foreground contents remain sharp. Its CSS disables menu animation. Default menu transitions
   use the shared native Motion path.
+- Entry slides eight logical pixels toward the resolved placement while fading and scaling over
+  100 ms. Exit fades and scales from the same anchor without a translation track. Previously
+  the shared anchored transform applied the side offset whenever opacity dropped below one.
+  Menubar now supplies its logical open state to that transform. Its fade, scale, focus and
+  mount lifecycle still use the existing Motion timeline.
+
+## Popup palettes
+
+Pass the surrounding application Theme to Menubar and MenubarTrigger, and pass a dark Theme to
+MenubarMenu and the parts built inside its content factory to use the inverted palette. Share
+the style, radius and Motion policy between the themes. `MenubarState::translucent` also works
+with a dark popup Theme. The pinned installer applies its dark theme to each portaled popup
+while leaving the surrounding menu bar in its original theme.
+[Pinned installer](https://github.com/shadcn-ui/ui/blob/24a16429815cc4d691f38b49d0f4ffc11a9daef4/packages/registry/src/transformers/transform-menu.ts)
 
 ## Verification
 
 Run node reference/capture-menubar.mjs for the browser and build the menubar example with
 cargo build --release --locked --features dx12 --example menubar. Run the native example with
 SHADCN_CAPTURE=1, SHADCN_STYLE set to nova or vega, and SHADCN_MODE set to light or dark.
-Use the SHADCN_DIRECTION, SHADCN_ORIENTATION, SHADCN_MODAL and SHADCN_TRANSLUCENT inputs
-for the tested cases. Run python tools/compare_menubar.py to compare roles, focus, state
-transitions, bounds, and paired screenshots. Use --freeze to retain the evidence.
+Use SHADCN_DIRECTION, SHADCN_ORIENTATION, SHADCN_MODAL, SHADCN_TRANSLUCENT and
+SHADCN_INVERTED for the tested cases. Run `python tools/compare_menubar.py` to compare roles,
+focus, state transitions, bounds, and paired screenshots. Use `--freeze` to retain the evidence.
 
-The port remains in_progress. The 20 Windows scenarios cover 560 states across mouse and
-keyboard input, horizontal RTL, a vertical bar with no wrap, modal and nonmodal outside
-behavior, and the optional translucent recipe. The comparison filters the browser's redundant
-close notification from an already-closed popup during a sibling transition.
+The 28 Windows scenarios cover 784 settled states and 8,524 part rectangles. They cover mouse
+and keyboard input, horizontal RTL, a vertical bar with no wrap, modal and nonmodal outside
+behavior, and the four popup palettes. The comparison filters the browser's redundant close
+notification from an already-closed popup during a sibling transition. The reference waits for
+one reopening click to mount the popup before measuring focus. A fallback second click could
+race the mount and close the menu before that measurement.
+
+For intermediate frames, run `node reference/capture-menubar.mjs --motion`, then run the native
+example with `SHADCN_MENUBAR_MOTION=1` in each of the four style and theme combinations. Pass
+the example executable to `python tools/compare_menubar.py --motion <executable>` to check the
+same entry and exit times. The browser and the native app seek their existing animations. All
+40 popup boxes at the sampled times agreed to within 0.00005 px, and both popups retired when
+exit completed. [Motion receipt](menubar-motion-native.json)
 
 The translucent samples now differ by at most 12 levels per 8-bit channel. Across the sampled
 background edge inside the canvas, both renderers change by one level. Near the window
@@ -56,9 +81,12 @@ edge, the native blur retains an 11 to 12 level step. Its Gaussian kernel uses t
 taps outside the physical canvas. The CSS draft specifies a mirrored boundary. [Filter Effects
 Level 2](https://drafts.csswg.org/filter-effects-2/#BackdropFilterProperty)
 
-Window-edge sampling, inverted palette variants, touch, non-Windows behavior, scrollbar
-visuals and motion-frame fidelity still need parity work. [Native and browser
+The window-edge blur difference, native scrollbar visuals, full text raster equivalence,
+touch and non-Windows behavior remain outside this acceptance. [Native and browser
 evidence](menubar-native.json)
+
+[Native light window with dark popups](screenshots/native-menubar-nova-light-inverted-submenu.png) ·
+[Official light window with dark popups](screenshots/browser-menubar-nova-light-inverted-submenu.png)
 
 ## Calculated positioning
 

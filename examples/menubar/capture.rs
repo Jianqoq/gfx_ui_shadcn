@@ -57,9 +57,10 @@ async fn record(
         && case.modal
         && matches!(phase, "keyboard-open" | "submenu" | "hover-edit")
     {
-        let recipe = if case.translucent { "-glass" } else { "" };
+        let palette = if case.inverted { "-inverted" } else { "" };
+        let glass = if case.translucent { "-glass" } else { "" };
         ui.screenshot_full().await?.save(format!(
-            "artifacts/native-menubar-{}-{}{recipe}-{phase}.png",
+            "artifacts/native-menubar-{}-{}{palette}{glass}-{phase}.png",
             case.style, case.mode,
         ))?;
     }
@@ -154,6 +155,7 @@ async fn exercise(ui: &UiAutomation, case: &Case, phases: &mut Vec<Value>) -> an
     // The actual pinned browser also waits beyond the 200 ms gesture threshold.
     std::thread::sleep(Duration::from_millis(220));
     ui.move_mouse(item).await?;
+    ui.wait_until_idle(Duration::from_secs(3)).await?;
     ui.mouse_up(MouseButton::Left).await?;
     record(ui, phases, case, "drag-select").await?;
     ui.mouse_down_at(point, MouseButton::Left).await?;

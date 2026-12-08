@@ -1,5 +1,5 @@
 {
-  "chromium": "156.0.8078.82",
+  "chromium": "158.0.8127.108",
   "scenes": [
     {
       "scene": "nova-light-ltr-horizontal-modal",
@@ -761,6 +761,392 @@
     },
     {
       "scene": "nova-light-ltr-horizontal-modal-glass",
+      "matched_states": 28,
+      "matched_bounds": 302,
+      "maximum_geometry_error_px": 0.02832,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "edit",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "help",
+          "events": []
+        },
+        {
+          "phase": "wrap",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "open",
+          "events": [
+            "file:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "last-item",
+          "focus": "more",
+          "events": []
+        },
+        {
+          "phase": "submenu",
+          "focus": "csv",
+          "events": [
+            "export:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "export:false:escape-key"
+          ]
+        },
+        {
+          "phase": "escape",
+          "focus": "file",
+          "events": [
+            "file:false:escape-key"
+          ]
+        },
+        {
+          "phase": "pointer-down",
+          "focus": "file-menu",
+          "events": [
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "pointer-open",
+          "focus": "file-menu",
+          "events": []
+        },
+        {
+          "phase": "hover-edit",
+          "focus": "edit-menu",
+          "events": [
+            "edit:true:trigger-hover",
+            "file:false:sibling-open",
+            "edit:true:trigger-focus"
+          ]
+        },
+        {
+          "phase": "checkbox",
+          "focus": "grid",
+          "events": [
+            "grid:true"
+          ]
+        },
+        {
+          "phase": "radio",
+          "focus": "spacious",
+          "events": [
+            "mode:spacious"
+          ]
+        },
+        {
+          "phase": "hover-help",
+          "focus": "help-menu",
+          "events": [
+            "help:true:trigger-hover",
+            "edit:false:sibling-open",
+            "help:true:trigger-focus"
+          ]
+        },
+        {
+          "phase": "exit-tab",
+          "focus": "after",
+          "events": [
+            "help:false:focus-out"
+          ]
+        },
+        {
+          "phase": "reopen",
+          "focus": "file-menu",
+          "events": [
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "keyboard-switch",
+          "focus": "edit-menu",
+          "events": [
+            "edit:true:trigger-focus",
+            "file:false:sibling-open"
+          ]
+        },
+        {
+          "phase": "enter-open",
+          "focus": "open",
+          "events": [
+            "edit:false:escape-key",
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "file",
+          "events": [
+            "file:false:outside-press"
+          ]
+        },
+        {
+          "phase": "toggle-open",
+          "focus": "file-menu",
+          "events": [
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "toggle-held",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "toggle-release",
+          "focus": "file",
+          "events": [
+            "file:false:trigger-press"
+          ]
+        },
+        {
+          "phase": "drag-select",
+          "focus": "file",
+          "events": [
+            "file:true:trigger-press",
+            "open",
+            "file:false:item-press"
+          ]
+        },
+        {
+          "phase": "drag-cancel",
+          "focus": "file",
+          "events": [
+            "file:true:trigger-press",
+            "file:false:cancel-open"
+          ]
+        },
+        {
+          "phase": "bar-disabled",
+          "focus": "after",
+          "events": []
+        }
+      ]
+    },
+    {
+      "scene": "nova-light-ltr-horizontal-modal-inverted",
+      "matched_states": 28,
+      "matched_bounds": 302,
+      "maximum_geometry_error_px": 0.02832,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "edit",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "help",
+          "events": []
+        },
+        {
+          "phase": "wrap",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "open",
+          "events": [
+            "file:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "last-item",
+          "focus": "more",
+          "events": []
+        },
+        {
+          "phase": "submenu",
+          "focus": "csv",
+          "events": [
+            "export:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "export:false:escape-key"
+          ]
+        },
+        {
+          "phase": "escape",
+          "focus": "file",
+          "events": [
+            "file:false:escape-key"
+          ]
+        },
+        {
+          "phase": "pointer-down",
+          "focus": "file-menu",
+          "events": [
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "pointer-open",
+          "focus": "file-menu",
+          "events": []
+        },
+        {
+          "phase": "hover-edit",
+          "focus": "edit-menu",
+          "events": [
+            "edit:true:trigger-hover",
+            "file:false:sibling-open",
+            "edit:true:trigger-focus"
+          ]
+        },
+        {
+          "phase": "checkbox",
+          "focus": "grid",
+          "events": [
+            "grid:true"
+          ]
+        },
+        {
+          "phase": "radio",
+          "focus": "spacious",
+          "events": [
+            "mode:spacious"
+          ]
+        },
+        {
+          "phase": "hover-help",
+          "focus": "help-menu",
+          "events": [
+            "help:true:trigger-hover",
+            "edit:false:sibling-open",
+            "help:true:trigger-focus"
+          ]
+        },
+        {
+          "phase": "exit-tab",
+          "focus": "after",
+          "events": [
+            "help:false:focus-out"
+          ]
+        },
+        {
+          "phase": "reopen",
+          "focus": "file-menu",
+          "events": [
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "keyboard-switch",
+          "focus": "edit-menu",
+          "events": [
+            "edit:true:trigger-focus",
+            "file:false:sibling-open"
+          ]
+        },
+        {
+          "phase": "enter-open",
+          "focus": "open",
+          "events": [
+            "edit:false:escape-key",
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "file",
+          "events": [
+            "file:false:outside-press"
+          ]
+        },
+        {
+          "phase": "toggle-open",
+          "focus": "file-menu",
+          "events": [
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "toggle-held",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "toggle-release",
+          "focus": "file",
+          "events": [
+            "file:false:trigger-press"
+          ]
+        },
+        {
+          "phase": "drag-select",
+          "focus": "file",
+          "events": [
+            "file:true:trigger-press",
+            "open",
+            "file:false:item-press"
+          ]
+        },
+        {
+          "phase": "drag-cancel",
+          "focus": "file",
+          "events": [
+            "file:true:trigger-press",
+            "file:false:cancel-open"
+          ]
+        },
+        {
+          "phase": "bar-disabled",
+          "focus": "after",
+          "events": []
+        }
+      ]
+    },
+    {
+      "scene": "nova-light-ltr-horizontal-modal-inverted-glass",
       "matched_states": 28,
       "matched_bounds": 302,
       "maximum_geometry_error_px": 0.02832,
@@ -1904,6 +2290,392 @@
       ]
     },
     {
+      "scene": "nova-dark-ltr-horizontal-modal-inverted",
+      "matched_states": 28,
+      "matched_bounds": 302,
+      "maximum_geometry_error_px": 0.02832,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "edit",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "help",
+          "events": []
+        },
+        {
+          "phase": "wrap",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "open",
+          "events": [
+            "file:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "last-item",
+          "focus": "more",
+          "events": []
+        },
+        {
+          "phase": "submenu",
+          "focus": "csv",
+          "events": [
+            "export:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "export:false:escape-key"
+          ]
+        },
+        {
+          "phase": "escape",
+          "focus": "file",
+          "events": [
+            "file:false:escape-key"
+          ]
+        },
+        {
+          "phase": "pointer-down",
+          "focus": "file-menu",
+          "events": [
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "pointer-open",
+          "focus": "file-menu",
+          "events": []
+        },
+        {
+          "phase": "hover-edit",
+          "focus": "edit-menu",
+          "events": [
+            "edit:true:trigger-hover",
+            "file:false:sibling-open",
+            "edit:true:trigger-focus"
+          ]
+        },
+        {
+          "phase": "checkbox",
+          "focus": "grid",
+          "events": [
+            "grid:true"
+          ]
+        },
+        {
+          "phase": "radio",
+          "focus": "spacious",
+          "events": [
+            "mode:spacious"
+          ]
+        },
+        {
+          "phase": "hover-help",
+          "focus": "help-menu",
+          "events": [
+            "help:true:trigger-hover",
+            "edit:false:sibling-open",
+            "help:true:trigger-focus"
+          ]
+        },
+        {
+          "phase": "exit-tab",
+          "focus": "after",
+          "events": [
+            "help:false:focus-out"
+          ]
+        },
+        {
+          "phase": "reopen",
+          "focus": "file-menu",
+          "events": [
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "keyboard-switch",
+          "focus": "edit-menu",
+          "events": [
+            "edit:true:trigger-focus",
+            "file:false:sibling-open"
+          ]
+        },
+        {
+          "phase": "enter-open",
+          "focus": "open",
+          "events": [
+            "edit:false:escape-key",
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "file",
+          "events": [
+            "file:false:outside-press"
+          ]
+        },
+        {
+          "phase": "toggle-open",
+          "focus": "file-menu",
+          "events": [
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "toggle-held",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "toggle-release",
+          "focus": "file",
+          "events": [
+            "file:false:trigger-press"
+          ]
+        },
+        {
+          "phase": "drag-select",
+          "focus": "file",
+          "events": [
+            "file:true:trigger-press",
+            "open",
+            "file:false:item-press"
+          ]
+        },
+        {
+          "phase": "drag-cancel",
+          "focus": "file",
+          "events": [
+            "file:true:trigger-press",
+            "file:false:cancel-open"
+          ]
+        },
+        {
+          "phase": "bar-disabled",
+          "focus": "after",
+          "events": []
+        }
+      ]
+    },
+    {
+      "scene": "nova-dark-ltr-horizontal-modal-inverted-glass",
+      "matched_states": 28,
+      "matched_bounds": 302,
+      "maximum_geometry_error_px": 0.02832,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "edit",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "help",
+          "events": []
+        },
+        {
+          "phase": "wrap",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "open",
+          "events": [
+            "file:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "last-item",
+          "focus": "more",
+          "events": []
+        },
+        {
+          "phase": "submenu",
+          "focus": "csv",
+          "events": [
+            "export:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "export:false:escape-key"
+          ]
+        },
+        {
+          "phase": "escape",
+          "focus": "file",
+          "events": [
+            "file:false:escape-key"
+          ]
+        },
+        {
+          "phase": "pointer-down",
+          "focus": "file-menu",
+          "events": [
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "pointer-open",
+          "focus": "file-menu",
+          "events": []
+        },
+        {
+          "phase": "hover-edit",
+          "focus": "edit-menu",
+          "events": [
+            "edit:true:trigger-hover",
+            "file:false:sibling-open",
+            "edit:true:trigger-focus"
+          ]
+        },
+        {
+          "phase": "checkbox",
+          "focus": "grid",
+          "events": [
+            "grid:true"
+          ]
+        },
+        {
+          "phase": "radio",
+          "focus": "spacious",
+          "events": [
+            "mode:spacious"
+          ]
+        },
+        {
+          "phase": "hover-help",
+          "focus": "help-menu",
+          "events": [
+            "help:true:trigger-hover",
+            "edit:false:sibling-open",
+            "help:true:trigger-focus"
+          ]
+        },
+        {
+          "phase": "exit-tab",
+          "focus": "after",
+          "events": [
+            "help:false:focus-out"
+          ]
+        },
+        {
+          "phase": "reopen",
+          "focus": "file-menu",
+          "events": [
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "keyboard-switch",
+          "focus": "edit-menu",
+          "events": [
+            "edit:true:trigger-focus",
+            "file:false:sibling-open"
+          ]
+        },
+        {
+          "phase": "enter-open",
+          "focus": "open",
+          "events": [
+            "edit:false:escape-key",
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "file",
+          "events": [
+            "file:false:outside-press"
+          ]
+        },
+        {
+          "phase": "toggle-open",
+          "focus": "file-menu",
+          "events": [
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "toggle-held",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "toggle-release",
+          "focus": "file",
+          "events": [
+            "file:false:trigger-press"
+          ]
+        },
+        {
+          "phase": "drag-select",
+          "focus": "file",
+          "events": [
+            "file:true:trigger-press",
+            "open",
+            "file:false:item-press"
+          ]
+        },
+        {
+          "phase": "drag-cancel",
+          "focus": "file",
+          "events": [
+            "file:true:trigger-press",
+            "file:false:cancel-open"
+          ]
+        },
+        {
+          "phase": "bar-disabled",
+          "focus": "after",
+          "events": []
+        }
+      ]
+    },
+    {
       "scene": "vega-light-ltr-horizontal-modal",
       "matched_states": 28,
       "matched_bounds": 302,
@@ -2663,6 +3435,392 @@
     },
     {
       "scene": "vega-light-ltr-horizontal-modal-glass",
+      "matched_states": 28,
+      "matched_bounds": 302,
+      "maximum_geometry_error_px": 0.02832,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "edit",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "help",
+          "events": []
+        },
+        {
+          "phase": "wrap",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "open",
+          "events": [
+            "file:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "last-item",
+          "focus": "more",
+          "events": []
+        },
+        {
+          "phase": "submenu",
+          "focus": "csv",
+          "events": [
+            "export:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "export:false:escape-key"
+          ]
+        },
+        {
+          "phase": "escape",
+          "focus": "file",
+          "events": [
+            "file:false:escape-key"
+          ]
+        },
+        {
+          "phase": "pointer-down",
+          "focus": "file-menu",
+          "events": [
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "pointer-open",
+          "focus": "file-menu",
+          "events": []
+        },
+        {
+          "phase": "hover-edit",
+          "focus": "edit-menu",
+          "events": [
+            "edit:true:trigger-hover",
+            "file:false:sibling-open",
+            "edit:true:trigger-focus"
+          ]
+        },
+        {
+          "phase": "checkbox",
+          "focus": "grid",
+          "events": [
+            "grid:true"
+          ]
+        },
+        {
+          "phase": "radio",
+          "focus": "spacious",
+          "events": [
+            "mode:spacious"
+          ]
+        },
+        {
+          "phase": "hover-help",
+          "focus": "help-menu",
+          "events": [
+            "help:true:trigger-hover",
+            "edit:false:sibling-open",
+            "help:true:trigger-focus"
+          ]
+        },
+        {
+          "phase": "exit-tab",
+          "focus": "after",
+          "events": [
+            "help:false:focus-out"
+          ]
+        },
+        {
+          "phase": "reopen",
+          "focus": "file-menu",
+          "events": [
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "keyboard-switch",
+          "focus": "edit-menu",
+          "events": [
+            "edit:true:trigger-focus",
+            "file:false:sibling-open"
+          ]
+        },
+        {
+          "phase": "enter-open",
+          "focus": "open",
+          "events": [
+            "edit:false:escape-key",
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "file",
+          "events": [
+            "file:false:outside-press"
+          ]
+        },
+        {
+          "phase": "toggle-open",
+          "focus": "file-menu",
+          "events": [
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "toggle-held",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "toggle-release",
+          "focus": "file",
+          "events": [
+            "file:false:trigger-press"
+          ]
+        },
+        {
+          "phase": "drag-select",
+          "focus": "file",
+          "events": [
+            "file:true:trigger-press",
+            "open",
+            "file:false:item-press"
+          ]
+        },
+        {
+          "phase": "drag-cancel",
+          "focus": "file",
+          "events": [
+            "file:true:trigger-press",
+            "file:false:cancel-open"
+          ]
+        },
+        {
+          "phase": "bar-disabled",
+          "focus": "after",
+          "events": []
+        }
+      ]
+    },
+    {
+      "scene": "vega-light-ltr-horizontal-modal-inverted",
+      "matched_states": 28,
+      "matched_bounds": 302,
+      "maximum_geometry_error_px": 0.02832,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "edit",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "help",
+          "events": []
+        },
+        {
+          "phase": "wrap",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "open",
+          "events": [
+            "file:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "last-item",
+          "focus": "more",
+          "events": []
+        },
+        {
+          "phase": "submenu",
+          "focus": "csv",
+          "events": [
+            "export:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "export:false:escape-key"
+          ]
+        },
+        {
+          "phase": "escape",
+          "focus": "file",
+          "events": [
+            "file:false:escape-key"
+          ]
+        },
+        {
+          "phase": "pointer-down",
+          "focus": "file-menu",
+          "events": [
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "pointer-open",
+          "focus": "file-menu",
+          "events": []
+        },
+        {
+          "phase": "hover-edit",
+          "focus": "edit-menu",
+          "events": [
+            "edit:true:trigger-hover",
+            "file:false:sibling-open",
+            "edit:true:trigger-focus"
+          ]
+        },
+        {
+          "phase": "checkbox",
+          "focus": "grid",
+          "events": [
+            "grid:true"
+          ]
+        },
+        {
+          "phase": "radio",
+          "focus": "spacious",
+          "events": [
+            "mode:spacious"
+          ]
+        },
+        {
+          "phase": "hover-help",
+          "focus": "help-menu",
+          "events": [
+            "help:true:trigger-hover",
+            "edit:false:sibling-open",
+            "help:true:trigger-focus"
+          ]
+        },
+        {
+          "phase": "exit-tab",
+          "focus": "after",
+          "events": [
+            "help:false:focus-out"
+          ]
+        },
+        {
+          "phase": "reopen",
+          "focus": "file-menu",
+          "events": [
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "keyboard-switch",
+          "focus": "edit-menu",
+          "events": [
+            "edit:true:trigger-focus",
+            "file:false:sibling-open"
+          ]
+        },
+        {
+          "phase": "enter-open",
+          "focus": "open",
+          "events": [
+            "edit:false:escape-key",
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "file",
+          "events": [
+            "file:false:outside-press"
+          ]
+        },
+        {
+          "phase": "toggle-open",
+          "focus": "file-menu",
+          "events": [
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "toggle-held",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "toggle-release",
+          "focus": "file",
+          "events": [
+            "file:false:trigger-press"
+          ]
+        },
+        {
+          "phase": "drag-select",
+          "focus": "file",
+          "events": [
+            "file:true:trigger-press",
+            "open",
+            "file:false:item-press"
+          ]
+        },
+        {
+          "phase": "drag-cancel",
+          "focus": "file",
+          "events": [
+            "file:true:trigger-press",
+            "file:false:cancel-open"
+          ]
+        },
+        {
+          "phase": "bar-disabled",
+          "focus": "after",
+          "events": []
+        }
+      ]
+    },
+    {
+      "scene": "vega-light-ltr-horizontal-modal-inverted-glass",
       "matched_states": 28,
       "matched_bounds": 302,
       "maximum_geometry_error_px": 0.02832,
@@ -3804,6 +4962,392 @@
           "events": []
         }
       ]
+    },
+    {
+      "scene": "vega-dark-ltr-horizontal-modal-inverted",
+      "matched_states": 28,
+      "matched_bounds": 302,
+      "maximum_geometry_error_px": 0.02832,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "edit",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "help",
+          "events": []
+        },
+        {
+          "phase": "wrap",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "open",
+          "events": [
+            "file:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "last-item",
+          "focus": "more",
+          "events": []
+        },
+        {
+          "phase": "submenu",
+          "focus": "csv",
+          "events": [
+            "export:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "export:false:escape-key"
+          ]
+        },
+        {
+          "phase": "escape",
+          "focus": "file",
+          "events": [
+            "file:false:escape-key"
+          ]
+        },
+        {
+          "phase": "pointer-down",
+          "focus": "file-menu",
+          "events": [
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "pointer-open",
+          "focus": "file-menu",
+          "events": []
+        },
+        {
+          "phase": "hover-edit",
+          "focus": "edit-menu",
+          "events": [
+            "edit:true:trigger-hover",
+            "file:false:sibling-open",
+            "edit:true:trigger-focus"
+          ]
+        },
+        {
+          "phase": "checkbox",
+          "focus": "grid",
+          "events": [
+            "grid:true"
+          ]
+        },
+        {
+          "phase": "radio",
+          "focus": "spacious",
+          "events": [
+            "mode:spacious"
+          ]
+        },
+        {
+          "phase": "hover-help",
+          "focus": "help-menu",
+          "events": [
+            "help:true:trigger-hover",
+            "edit:false:sibling-open",
+            "help:true:trigger-focus"
+          ]
+        },
+        {
+          "phase": "exit-tab",
+          "focus": "after",
+          "events": [
+            "help:false:focus-out"
+          ]
+        },
+        {
+          "phase": "reopen",
+          "focus": "file-menu",
+          "events": [
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "keyboard-switch",
+          "focus": "edit-menu",
+          "events": [
+            "edit:true:trigger-focus",
+            "file:false:sibling-open"
+          ]
+        },
+        {
+          "phase": "enter-open",
+          "focus": "open",
+          "events": [
+            "edit:false:escape-key",
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "file",
+          "events": [
+            "file:false:outside-press"
+          ]
+        },
+        {
+          "phase": "toggle-open",
+          "focus": "file-menu",
+          "events": [
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "toggle-held",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "toggle-release",
+          "focus": "file",
+          "events": [
+            "file:false:trigger-press"
+          ]
+        },
+        {
+          "phase": "drag-select",
+          "focus": "file",
+          "events": [
+            "file:true:trigger-press",
+            "open",
+            "file:false:item-press"
+          ]
+        },
+        {
+          "phase": "drag-cancel",
+          "focus": "file",
+          "events": [
+            "file:true:trigger-press",
+            "file:false:cancel-open"
+          ]
+        },
+        {
+          "phase": "bar-disabled",
+          "focus": "after",
+          "events": []
+        }
+      ]
+    },
+    {
+      "scene": "vega-dark-ltr-horizontal-modal-inverted-glass",
+      "matched_states": 28,
+      "matched_bounds": 302,
+      "maximum_geometry_error_px": 0.02832,
+      "states": [
+        {
+          "phase": "closed",
+          "focus": null,
+          "events": []
+        },
+        {
+          "phase": "tab",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "next",
+          "focus": "edit",
+          "events": []
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "help",
+          "events": []
+        },
+        {
+          "phase": "wrap",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "home",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "keyboard-open",
+          "focus": "open",
+          "events": [
+            "file:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "last-item",
+          "focus": "more",
+          "events": []
+        },
+        {
+          "phase": "submenu",
+          "focus": "csv",
+          "events": [
+            "export:true:list-navigation"
+          ]
+        },
+        {
+          "phase": "submenu-escape",
+          "focus": "more",
+          "events": [
+            "export:false:escape-key"
+          ]
+        },
+        {
+          "phase": "escape",
+          "focus": "file",
+          "events": [
+            "file:false:escape-key"
+          ]
+        },
+        {
+          "phase": "pointer-down",
+          "focus": "file-menu",
+          "events": [
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "pointer-open",
+          "focus": "file-menu",
+          "events": []
+        },
+        {
+          "phase": "hover-edit",
+          "focus": "edit-menu",
+          "events": [
+            "edit:true:trigger-hover",
+            "file:false:sibling-open",
+            "edit:true:trigger-focus"
+          ]
+        },
+        {
+          "phase": "checkbox",
+          "focus": "grid",
+          "events": [
+            "grid:true"
+          ]
+        },
+        {
+          "phase": "radio",
+          "focus": "spacious",
+          "events": [
+            "mode:spacious"
+          ]
+        },
+        {
+          "phase": "hover-help",
+          "focus": "help-menu",
+          "events": [
+            "help:true:trigger-hover",
+            "edit:false:sibling-open",
+            "help:true:trigger-focus"
+          ]
+        },
+        {
+          "phase": "exit-tab",
+          "focus": "after",
+          "events": [
+            "help:false:focus-out"
+          ]
+        },
+        {
+          "phase": "reopen",
+          "focus": "file-menu",
+          "events": [
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "keyboard-switch",
+          "focus": "edit-menu",
+          "events": [
+            "edit:true:trigger-focus",
+            "file:false:sibling-open"
+          ]
+        },
+        {
+          "phase": "enter-open",
+          "focus": "open",
+          "events": [
+            "edit:false:escape-key",
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "outside",
+          "focus": "file",
+          "events": [
+            "file:false:outside-press"
+          ]
+        },
+        {
+          "phase": "toggle-open",
+          "focus": "file-menu",
+          "events": [
+            "file:true:trigger-press"
+          ]
+        },
+        {
+          "phase": "toggle-held",
+          "focus": "file",
+          "events": []
+        },
+        {
+          "phase": "toggle-release",
+          "focus": "file",
+          "events": [
+            "file:false:trigger-press"
+          ]
+        },
+        {
+          "phase": "drag-select",
+          "focus": "file",
+          "events": [
+            "file:true:trigger-press",
+            "open",
+            "file:false:item-press"
+          ]
+        },
+        {
+          "phase": "drag-cancel",
+          "focus": "file",
+          "events": [
+            "file:true:trigger-press",
+            "file:false:cancel-open"
+          ]
+        },
+        {
+          "phase": "bar-disabled",
+          "focus": "after",
+          "events": []
+        }
+      ]
     }
   ],
   "screenshots": [
@@ -3811,8 +5355,8 @@
       "theme": "nova-light",
       "phase": "submenu",
       "files": {
-        "browser-menubar-nova-light-submenu.png": "bd8bb589c06b6e556d7b823f70a8b639b2a62b6875ae35fc745ec65376b0ff7e",
-        "native-menubar-nova-light-submenu.png": "22de321e35f35aebc2397caaaef3da3d0cabbd593b509cf5f1c8bd14541703f7"
+        "browser-menubar-nova-light-submenu.png": "91a0612c593c87cc93f442a14fce5b5c6fb01dfaeec5e20d45d628590323a91c",
+        "native-menubar-nova-light-submenu.png": "a069983c03b54e9625f6a43f0f09a0b1c351af5c95c0b97dd4b28494c0f93c67"
       },
       "shortcut_ink_x": [
         [
@@ -3829,16 +5373,16 @@
       "theme": "nova-light",
       "phase": "hover-edit",
       "files": {
-        "browser-menubar-nova-light-hover-edit.png": "1aa521ded888f86aad1fc7c4150d1536a9b2d16abc877be15e507b9fd5b68f7b",
-        "native-menubar-nova-light-hover-edit.png": "1fff31a252d2a433b5947287ffe8b215a020db5df67421680e8cc7dc6fc19291"
+        "browser-menubar-nova-light-hover-edit.png": "8962f20f8d77b02ef0990587a2d76a51cae4445bee9e309f32bddca78e34d73e",
+        "native-menubar-nova-light-hover-edit.png": "5432dd6edfd573de273e16286532268ae8da534aca9e92480b24f692d67011f5"
       }
     },
     {
       "theme": "nova-light-glass",
       "phase": "keyboard-open",
       "files": {
-        "browser-menubar-nova-light-glass-keyboard-open.png": "31d2a92fbc0990e50bc511fbd83e8527b0cace898b1bf41c15b450bb6cfc5f07",
-        "native-menubar-nova-light-glass-keyboard-open.png": "1857257ac2c448f20a9adc94f74ff65d17ad41012b6cc24c892f14ff24b25ca5"
+        "browser-menubar-nova-light-glass-keyboard-open.png": "8e7936bd8779a7ad1184327312557460a04ae368804d1647bb3d6ecda23cdd50",
+        "native-menubar-nova-light-glass-keyboard-open.png": "372462dbc8869348860bb9b06f18993d3fac69a2d59c106d68a1a19ddf5b48f2"
       },
       "shortcut_ink_x": [
         [
@@ -3847,7 +5391,7 @@
         ],
         [
           114,
-          155
+          156
         ]
       ],
       "glass_rgb_samples": {
@@ -3868,17 +5412,17 @@
         "browser": [
           [
             214,
-            224,
+            222,
             255
           ],
           [
             243,
-            218,
-            216
+            217,
+            217
           ],
           [
-            252,
-            228,
+            253,
+            227,
             218
           ]
         ],
@@ -3930,15 +5474,16 @@
             "near_window_edge": 11,
             "interior": 1
           }
-        ]
+        ],
+        "maximum_channel_error": 9
       }
     },
     {
-      "theme": "nova-dark",
+      "theme": "nova-light-inverted",
       "phase": "submenu",
       "files": {
-        "browser-menubar-nova-dark-submenu.png": "a672caa7cac20794bf84604beb3df78129e782d02d221973b532ad8807013b04",
-        "native-menubar-nova-dark-submenu.png": "637f2d7dcadcd91707cbef0f778f73a1537da6e76cccbeee87435c597cd0834f"
+        "browser-menubar-nova-light-inverted-submenu.png": "852f42a74dce3de86fa7def20ac5bae8df4b29eb1b6fcb61b4937f85fe2e3a67",
+        "native-menubar-nova-light-inverted-submenu.png": "9af6f1021837d300d6e1e0214df0adca2a9b4e2d684b9447486420f36ea604b3"
       },
       "shortcut_ink_x": [
         [
@@ -3946,25 +5491,63 @@
           155
         ],
         [
-          113,
-          155
+          114,
+          156
         ]
-      ]
-    },
-    {
-      "theme": "nova-dark",
-      "phase": "hover-edit",
-      "files": {
-        "browser-menubar-nova-dark-hover-edit.png": "67b6ce50f75ff85b01d4774cdf10c92aedd94191f33f8f730f7a5cc7c085f717",
-        "native-menubar-nova-dark-hover-edit.png": "ef582e223b93a4478f25a3225d7c99d7ae2061b721b247481e62e5d6660da279"
+      ],
+      "inverted_colors": {
+        "file-menu": [
+          [
+            23,
+            23,
+            23
+          ],
+          [
+            23,
+            23,
+            23
+          ]
+        ],
+        "export-menu": [
+          [
+            23,
+            23,
+            23
+          ],
+          [
+            23,
+            23,
+            23
+          ]
+        ],
+        "page": [
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ]
       }
     },
     {
-      "theme": "nova-dark-glass",
+      "theme": "nova-light-inverted",
+      "phase": "hover-edit",
+      "files": {
+        "browser-menubar-nova-light-inverted-hover-edit.png": "d401511f9f524cb74820498bbc1a6e7a6f0e1a3e1fdf668c1d0e96e6721c4e47",
+        "native-menubar-nova-light-inverted-hover-edit.png": "581ff280f5fd1451d55847bff21343a1021a36cf34e4868e3aa318fe8e1b923b"
+      }
+    },
+    {
+      "theme": "nova-light-inverted-glass",
       "phase": "keyboard-open",
       "files": {
-        "browser-menubar-nova-dark-glass-keyboard-open.png": "46d5763af2ddc582c69b840d32e703f67d663ccda8e6c216e560cbb47a671b8f",
-        "native-menubar-nova-dark-glass-keyboard-open.png": "77faf8f9d1287bfb3bd19996e25245a433ca3bcdd5173e9792edd2bbce233d35"
+        "browser-menubar-nova-light-inverted-glass-keyboard-open.png": "245fc8c67c13486d1615a2270874c66bab46870099efb884cd62f70d64d46c20",
+        "native-menubar-nova-light-inverted-glass-keyboard-open.png": "7c637df6e83167ae6cc27922739a9bbc66e1c4df8a2c5b4801ccab0a59e1a67a"
       },
       "shortcut_ink_x": [
         [
@@ -3972,8 +5555,8 @@
           156
         ],
         [
-          113,
-          155
+          114,
+          156
         ]
       ],
       "glass_rgb_samples": {
@@ -3993,162 +5576,36 @@
         ],
         "browser": [
           [
-            29,
-            38,
-            71
+            52,
+            60,
+            97
           ],
           [
-            69,
-            43,
-            41
+            83,
+            55,
+            55
           ],
           [
+            92,
             65,
-            38,
-            27
+            57
           ]
         ],
         "native": [
           [
-            28,
-            36,
-            66
+            55,
+            62,
+            91
           ],
           [
-            63,
-            41,
-            41
+            80,
+            58,
+            59
           ],
           [
-            53,
-            33,
-            26
-          ]
-        ],
-        "background_edges": {
-          "near_window_edge": [
-            [
-              35,
-              190
-            ],
-            [
-              36,
-              190
-            ]
-          ],
-          "interior": [
-            [
-              154,
-              229
-            ],
-            [
-              154,
-              230
-            ]
-          ]
-        },
-        "maximum_channel_steps": [
-          {
-            "near_window_edge": 0,
-            "interior": 1
-          },
-          {
-            "near_window_edge": 12,
-            "interior": 1
-          }
-        ]
-      }
-    },
-    {
-      "theme": "vega-light",
-      "phase": "submenu",
-      "files": {
-        "browser-menubar-vega-light-submenu.png": "6b01a059a5b263f4d12fd7731b6147d407e268cfb900d1785c146616736e6b32",
-        "native-menubar-vega-light-submenu.png": "31cfac16204ef27c080929279a3e6de44869ae9a87ab9f65a115b71afcf7d6ab"
-      },
-      "shortcut_ink_x": [
-        [
-          113,
-          154
-        ],
-        [
-          113,
-          154
-        ]
-      ]
-    },
-    {
-      "theme": "vega-light",
-      "phase": "hover-edit",
-      "files": {
-        "browser-menubar-vega-light-hover-edit.png": "97fe8b38a89069abf11f27cb733b822eeaaa551a93180fc17a6015d6eae87731",
-        "native-menubar-vega-light-hover-edit.png": "5a3fbd89268304e89fae25ae065fae4cfd208d650418e935f9689713883fc0c8"
-      }
-    },
-    {
-      "theme": "vega-light-glass",
-      "phase": "keyboard-open",
-      "files": {
-        "browser-menubar-vega-light-glass-keyboard-open.png": "f1a6321bc3f6859b9ea801eca1c04cf70dd94b057cdbc23d851a81ddfcc80b5c",
-        "native-menubar-vega-light-glass-keyboard-open.png": "14e9b8b428e4f6caa4c3ada5924ff64a1131adbf594f73d00cebec534ec6de5a"
-      },
-      "shortcut_ink_x": [
-        [
-          113,
-          154
-        ],
-        [
-          113,
-          154
-        ]
-      ],
-      "glass_rgb_samples": {
-        "points": [
-          [
-            49,
-            190
-          ],
-          [
-            130,
-            190
-          ],
-          [
-            156,
-            219
-          ]
-        ],
-        "browser": [
-          [
-            213,
-            224,
-            255
-          ],
-          [
-            242,
-            219,
-            216
-          ],
-          [
-            253,
-            229,
-            220
-          ]
-        ],
-        "native": [
-          [
-            218,
-            226,
-            254
-          ],
-          [
-            243,
-            221,
-            222
-          ],
-          [
-            254,
-            234,
-            227
+            91,
+            71,
+            64
           ]
         ],
         "background_edges": {
@@ -4182,50 +5639,51 @@
             "near_window_edge": 11,
             "interior": 1
           }
-        ]
+        ],
+        "maximum_channel_error": 7
       }
     },
     {
-      "theme": "vega-dark",
+      "theme": "nova-dark",
       "phase": "submenu",
       "files": {
-        "browser-menubar-vega-dark-submenu.png": "b45515673c36024ccd28d2c0fc1285ecb97fd436a7c2eda176eb565cc8eefca7",
-        "native-menubar-vega-dark-submenu.png": "e7fcff117b7bb84d5e3eb340f54b58962083fb04960c306619fc4edc5f3ea439"
+        "browser-menubar-nova-dark-submenu.png": "1ccd0e3c961ca366aedb88792fd213d1fdbc9d078011267d71797734a61f80c4",
+        "native-menubar-nova-dark-submenu.png": "7c214e316902381e4f2c92ff1be117b38b3496b5675c6ce785a1b77d2dc34655"
       },
       "shortcut_ink_x": [
         [
-          113,
-          154
+          114,
+          155
         ],
         [
-          112,
-          154
+          114,
+          156
         ]
       ]
     },
     {
-      "theme": "vega-dark",
+      "theme": "nova-dark",
       "phase": "hover-edit",
       "files": {
-        "browser-menubar-vega-dark-hover-edit.png": "9aa56ca2371be0006ec6ed628ae494a09e2420152a6292a033f90356ad3b6305",
-        "native-menubar-vega-dark-hover-edit.png": "daf3ba008bd5349949dfa4da1a899c23cfc9cdbd28b5f98eb85c544375f57a26"
+        "browser-menubar-nova-dark-hover-edit.png": "c26d89482a603d9363ca33ceb0ccf213c06e7ae9b34672f08837105c181271a7",
+        "native-menubar-nova-dark-hover-edit.png": "55c99f849ddf2ee6c1759f56808f67d00abfdc2979bbbe1ad108618bdf31e7c9"
       }
     },
     {
-      "theme": "vega-dark-glass",
+      "theme": "nova-dark-glass",
       "phase": "keyboard-open",
       "files": {
-        "browser-menubar-vega-dark-glass-keyboard-open.png": "f597025c9e130ef72d53c3c63989e3b799feb07689d4edf4cf888849bf61eb85",
-        "native-menubar-vega-dark-glass-keyboard-open.png": "925437fb5abf8dd0080d996481f2e9380ef6e22ed44511e581af0530df7baefc"
+        "browser-menubar-nova-dark-glass-keyboard-open.png": "eda08123e33f0ed780931acb0228a13f95818a7cb102f4936295c04f1fa6f8d4",
+        "native-menubar-nova-dark-glass-keyboard-open.png": "87827dbbb3b5462be248b18c914109461ff6eb226b7e048fa68e16057b37b69c"
       },
       "shortcut_ink_x": [
         [
-          112,
-          155
+          113,
+          156
         ],
         [
-          112,
-          154
+          114,
+          156
         ]
       ],
       "glass_rgb_samples": {
@@ -4245,18 +5703,18 @@
         ],
         "browser": [
           [
-            28,
-            37,
+            30,
+            38,
             72
           ],
           [
-            68,
+            70,
             43,
             41
           ],
           [
-            62,
-            36,
+            65,
+            38,
             28
           ]
         ],
@@ -4308,36 +5766,789 @@
             "near_window_edge": 12,
             "interior": 1
           }
+        ],
+        "maximum_channel_error": 12
+      }
+    },
+    {
+      "theme": "nova-dark-inverted",
+      "phase": "submenu",
+      "files": {
+        "browser-menubar-nova-dark-inverted-submenu.png": "1ccd0e3c961ca366aedb88792fd213d1fdbc9d078011267d71797734a61f80c4",
+        "native-menubar-nova-dark-inverted-submenu.png": "7c214e316902381e4f2c92ff1be117b38b3496b5675c6ce785a1b77d2dc34655"
+      },
+      "shortcut_ink_x": [
+        [
+          114,
+          155
+        ],
+        [
+          114,
+          156
         ]
+      ],
+      "inverted_colors": {
+        "file-menu": [
+          [
+            23,
+            23,
+            23
+          ],
+          [
+            23,
+            23,
+            23
+          ]
+        ],
+        "export-menu": [
+          [
+            23,
+            23,
+            23
+          ],
+          [
+            23,
+            23,
+            23
+          ]
+        ],
+        "page": [
+          [
+            10,
+            10,
+            10
+          ],
+          [
+            10,
+            10,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "theme": "nova-dark-inverted",
+      "phase": "hover-edit",
+      "files": {
+        "browser-menubar-nova-dark-inverted-hover-edit.png": "c26d89482a603d9363ca33ceb0ccf213c06e7ae9b34672f08837105c181271a7",
+        "native-menubar-nova-dark-inverted-hover-edit.png": "55c99f849ddf2ee6c1759f56808f67d00abfdc2979bbbe1ad108618bdf31e7c9"
+      }
+    },
+    {
+      "theme": "nova-dark-inverted-glass",
+      "phase": "keyboard-open",
+      "files": {
+        "browser-menubar-nova-dark-inverted-glass-keyboard-open.png": "eda08123e33f0ed780931acb0228a13f95818a7cb102f4936295c04f1fa6f8d4",
+        "native-menubar-nova-dark-inverted-glass-keyboard-open.png": "87827dbbb3b5462be248b18c914109461ff6eb226b7e048fa68e16057b37b69c"
+      },
+      "shortcut_ink_x": [
+        [
+          113,
+          156
+        ],
+        [
+          114,
+          156
+        ]
+      ],
+      "glass_rgb_samples": {
+        "points": [
+          [
+            49,
+            190
+          ],
+          [
+            130,
+            190
+          ],
+          [
+            156,
+            219
+          ]
+        ],
+        "browser": [
+          [
+            30,
+            38,
+            72
+          ],
+          [
+            70,
+            43,
+            41
+          ],
+          [
+            65,
+            38,
+            28
+          ]
+        ],
+        "native": [
+          [
+            28,
+            36,
+            66
+          ],
+          [
+            63,
+            41,
+            41
+          ],
+          [
+            53,
+            33,
+            26
+          ]
+        ],
+        "background_edges": {
+          "near_window_edge": [
+            [
+              35,
+              190
+            ],
+            [
+              36,
+              190
+            ]
+          ],
+          "interior": [
+            [
+              154,
+              229
+            ],
+            [
+              154,
+              230
+            ]
+          ]
+        },
+        "maximum_channel_steps": [
+          {
+            "near_window_edge": 0,
+            "interior": 1
+          },
+          {
+            "near_window_edge": 12,
+            "interior": 1
+          }
+        ],
+        "maximum_channel_error": 12
+      }
+    },
+    {
+      "theme": "vega-light",
+      "phase": "submenu",
+      "files": {
+        "browser-menubar-vega-light-submenu.png": "9e8efc64a11186ba25b798fb3baedcd68e56d91f30286a0ef306e50ce9cdda97",
+        "native-menubar-vega-light-submenu.png": "5e432871b3e9ef7691d0404f44764ba2702223bbc61fac3161a5f8dc7d09438a"
+      },
+      "shortcut_ink_x": [
+        [
+          113,
+          154
+        ],
+        [
+          113,
+          154
+        ]
+      ]
+    },
+    {
+      "theme": "vega-light",
+      "phase": "hover-edit",
+      "files": {
+        "browser-menubar-vega-light-hover-edit.png": "240a07e85b87110521090e4e658eb3269c229fb3a246c611098f47c1797d7116",
+        "native-menubar-vega-light-hover-edit.png": "bc5a9cd07d9fa3f33375daf8b68d154e6a627207cc8abf805653169c461ee396"
+      }
+    },
+    {
+      "theme": "vega-light-glass",
+      "phase": "keyboard-open",
+      "files": {
+        "browser-menubar-vega-light-glass-keyboard-open.png": "9942b17126641458b83799e00671b34d756745c285a8e8ea7d617f1c552c514e",
+        "native-menubar-vega-light-glass-keyboard-open.png": "9a9d6a79bf1e78afd2c93a74ed8f00cc136a730087e772b10545242dbdb40bdf"
+      },
+      "shortcut_ink_x": [
+        [
+          113,
+          154
+        ],
+        [
+          113,
+          155
+        ]
+      ],
+      "glass_rgb_samples": {
+        "points": [
+          [
+            49,
+            190
+          ],
+          [
+            130,
+            190
+          ],
+          [
+            156,
+            219
+          ]
+        ],
+        "browser": [
+          [
+            214,
+            223,
+            255
+          ],
+          [
+            243,
+            218,
+            216
+          ],
+          [
+            253,
+            228,
+            220
+          ]
+        ],
+        "native": [
+          [
+            218,
+            226,
+            254
+          ],
+          [
+            243,
+            221,
+            222
+          ],
+          [
+            254,
+            234,
+            227
+          ]
+        ],
+        "background_edges": {
+          "near_window_edge": [
+            [
+              35,
+              190
+            ],
+            [
+              36,
+              190
+            ]
+          ],
+          "interior": [
+            [
+              154,
+              229
+            ],
+            [
+              154,
+              230
+            ]
+          ]
+        },
+        "maximum_channel_steps": [
+          {
+            "near_window_edge": 0,
+            "interior": 1
+          },
+          {
+            "near_window_edge": 11,
+            "interior": 1
+          }
+        ],
+        "maximum_channel_error": 7
+      }
+    },
+    {
+      "theme": "vega-light-inverted",
+      "phase": "submenu",
+      "files": {
+        "browser-menubar-vega-light-inverted-submenu.png": "60c9ec2ebc024843541d2688a69f2fd527fb88dc7343c5720d219863f84ab17c",
+        "native-menubar-vega-light-inverted-submenu.png": "10921330820646bf766b85341867e0101d7d441e7dd5035477e248d68fbaf719"
+      },
+      "shortcut_ink_x": [
+        [
+          113,
+          154
+        ],
+        [
+          113,
+          155
+        ]
+      ],
+      "inverted_colors": {
+        "file-menu": [
+          [
+            23,
+            23,
+            23
+          ],
+          [
+            23,
+            23,
+            23
+          ]
+        ],
+        "export-menu": [
+          [
+            23,
+            23,
+            23
+          ],
+          [
+            23,
+            23,
+            23
+          ]
+        ],
+        "page": [
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ]
+      }
+    },
+    {
+      "theme": "vega-light-inverted",
+      "phase": "hover-edit",
+      "files": {
+        "browser-menubar-vega-light-inverted-hover-edit.png": "55614ca6f9cc33763217036102b11228414acf0e7254001ebd4c069ffd44cd76",
+        "native-menubar-vega-light-inverted-hover-edit.png": "a8140983616a1e318e034edf56d702f2e74069c0cf764b44227b7c7396d86a02"
+      }
+    },
+    {
+      "theme": "vega-light-inverted-glass",
+      "phase": "keyboard-open",
+      "files": {
+        "browser-menubar-vega-light-inverted-glass-keyboard-open.png": "b32d082d7de49cb828a4a13c2a783da6449b745405962df704f565b25678970f",
+        "native-menubar-vega-light-inverted-glass-keyboard-open.png": "dfb3d9c2de4965b99286cc3cb67b8d8d2f32d5a2a48c243684928a24cffa1f35"
+      },
+      "shortcut_ink_x": [
+        [
+          112,
+          155
+        ],
+        [
+          113,
+          155
+        ]
+      ],
+      "glass_rgb_samples": {
+        "points": [
+          [
+            49,
+            190
+          ],
+          [
+            130,
+            190
+          ],
+          [
+            156,
+            219
+          ]
+        ],
+        "browser": [
+          [
+            52,
+            61,
+            96
+          ],
+          [
+            81,
+            56,
+            54
+          ],
+          [
+            91,
+            67,
+            58
+          ]
+        ],
+        "native": [
+          [
+            55,
+            62,
+            91
+          ],
+          [
+            80,
+            58,
+            59
+          ],
+          [
+            91,
+            71,
+            64
+          ]
+        ],
+        "background_edges": {
+          "near_window_edge": [
+            [
+              35,
+              190
+            ],
+            [
+              36,
+              190
+            ]
+          ],
+          "interior": [
+            [
+              154,
+              229
+            ],
+            [
+              154,
+              230
+            ]
+          ]
+        },
+        "maximum_channel_steps": [
+          {
+            "near_window_edge": 1,
+            "interior": 1
+          },
+          {
+            "near_window_edge": 11,
+            "interior": 1
+          }
+        ],
+        "maximum_channel_error": 6
+      }
+    },
+    {
+      "theme": "vega-dark",
+      "phase": "submenu",
+      "files": {
+        "browser-menubar-vega-dark-submenu.png": "e7c30a7af31c25afd3f891a5bbff6455b9fdc7c4f1971832b757cb5ceab9f000",
+        "native-menubar-vega-dark-submenu.png": "6af050e3897475f5023dc89b77e2f734d2bbc52d795e767ebf0e0ae6fb2ad4b2"
+      },
+      "shortcut_ink_x": [
+        [
+          113,
+          154
+        ],
+        [
+          113,
+          155
+        ]
+      ]
+    },
+    {
+      "theme": "vega-dark",
+      "phase": "hover-edit",
+      "files": {
+        "browser-menubar-vega-dark-hover-edit.png": "8f6e0268cb756e2a7ef98557d7e74ce178265828d2e558388afd36f90c4b4025",
+        "native-menubar-vega-dark-hover-edit.png": "33ebe9c8edfabbcdb3d61728de98029f422473f1317b00a55d8748f60afeb739"
+      }
+    },
+    {
+      "theme": "vega-dark-glass",
+      "phase": "keyboard-open",
+      "files": {
+        "browser-menubar-vega-dark-glass-keyboard-open.png": "3a883979d8553a48607e310833d5bfbff6cf46ea51a7c1654571a8d8e235135b",
+        "native-menubar-vega-dark-glass-keyboard-open.png": "f4621cef69eb929dc16f3610381f0c22f4997d5881cf392da53305b283ce8daf"
+      },
+      "shortcut_ink_x": [
+        [
+          112,
+          155
+        ],
+        [
+          113,
+          155
+        ]
+      ],
+      "glass_rgb_samples": {
+        "points": [
+          [
+            49,
+            190
+          ],
+          [
+            130,
+            190
+          ],
+          [
+            156,
+            219
+          ]
+        ],
+        "browser": [
+          [
+            30,
+            37,
+            73
+          ],
+          [
+            69,
+            43,
+            41
+          ],
+          [
+            62,
+            36,
+            28
+          ]
+        ],
+        "native": [
+          [
+            28,
+            36,
+            66
+          ],
+          [
+            63,
+            41,
+            41
+          ],
+          [
+            53,
+            33,
+            26
+          ]
+        ],
+        "background_edges": {
+          "near_window_edge": [
+            [
+              35,
+              190
+            ],
+            [
+              36,
+              190
+            ]
+          ],
+          "interior": [
+            [
+              154,
+              229
+            ],
+            [
+              154,
+              230
+            ]
+          ]
+        },
+        "maximum_channel_steps": [
+          {
+            "near_window_edge": 1,
+            "interior": 1
+          },
+          {
+            "near_window_edge": 12,
+            "interior": 1
+          }
+        ],
+        "maximum_channel_error": 9
+      }
+    },
+    {
+      "theme": "vega-dark-inverted",
+      "phase": "submenu",
+      "files": {
+        "browser-menubar-vega-dark-inverted-submenu.png": "e7c30a7af31c25afd3f891a5bbff6455b9fdc7c4f1971832b757cb5ceab9f000",
+        "native-menubar-vega-dark-inverted-submenu.png": "6af050e3897475f5023dc89b77e2f734d2bbc52d795e767ebf0e0ae6fb2ad4b2"
+      },
+      "shortcut_ink_x": [
+        [
+          113,
+          154
+        ],
+        [
+          113,
+          155
+        ]
+      ],
+      "inverted_colors": {
+        "file-menu": [
+          [
+            23,
+            23,
+            23
+          ],
+          [
+            23,
+            23,
+            23
+          ]
+        ],
+        "export-menu": [
+          [
+            23,
+            23,
+            23
+          ],
+          [
+            23,
+            23,
+            23
+          ]
+        ],
+        "page": [
+          [
+            10,
+            10,
+            10
+          ],
+          [
+            10,
+            10,
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "theme": "vega-dark-inverted",
+      "phase": "hover-edit",
+      "files": {
+        "browser-menubar-vega-dark-inverted-hover-edit.png": "8f6e0268cb756e2a7ef98557d7e74ce178265828d2e558388afd36f90c4b4025",
+        "native-menubar-vega-dark-inverted-hover-edit.png": "33ebe9c8edfabbcdb3d61728de98029f422473f1317b00a55d8748f60afeb739"
+      }
+    },
+    {
+      "theme": "vega-dark-inverted-glass",
+      "phase": "keyboard-open",
+      "files": {
+        "browser-menubar-vega-dark-inverted-glass-keyboard-open.png": "3a883979d8553a48607e310833d5bfbff6cf46ea51a7c1654571a8d8e235135b",
+        "native-menubar-vega-dark-inverted-glass-keyboard-open.png": "f4621cef69eb929dc16f3610381f0c22f4997d5881cf392da53305b283ce8daf"
+      },
+      "shortcut_ink_x": [
+        [
+          112,
+          155
+        ],
+        [
+          113,
+          155
+        ]
+      ],
+      "glass_rgb_samples": {
+        "points": [
+          [
+            49,
+            190
+          ],
+          [
+            130,
+            190
+          ],
+          [
+            156,
+            219
+          ]
+        ],
+        "browser": [
+          [
+            30,
+            37,
+            73
+          ],
+          [
+            69,
+            43,
+            41
+          ],
+          [
+            62,
+            36,
+            28
+          ]
+        ],
+        "native": [
+          [
+            28,
+            36,
+            66
+          ],
+          [
+            63,
+            41,
+            41
+          ],
+          [
+            53,
+            33,
+            26
+          ]
+        ],
+        "background_edges": {
+          "near_window_edge": [
+            [
+              35,
+              190
+            ],
+            [
+              36,
+              190
+            ]
+          ],
+          "interior": [
+            [
+              154,
+              229
+            ],
+            [
+              154,
+              230
+            ]
+          ]
+        },
+        "maximum_channel_steps": [
+          {
+            "near_window_edge": 1,
+            "interior": 1
+          },
+          {
+            "near_window_edge": 12,
+            "interior": 1
+          }
+        ],
+        "maximum_channel_error": 9
       }
     }
   ],
   "sources": {
-    "Cargo.lock": "3e98ebd80f7649644ad2c9bf0ea72a2a4daa93355334892152dab2c14307cf2f",
-    "examples/menubar.rs": "5d6227432f6e2682d4fc15fb19f7b4a171035b91a9b6fa54bc1d767730c41d58",
-    "examples/menubar/capture.rs": "827f39b6c447cd31589b066ee03930077a7057211cb6b1e4656f6db9a6da0b30",
-    "examples/menubar/scene.rs": "591cec3b64123560d820c292d2929498485423206f5ea03a02a752eac9151b65",
-    "reference/capture-menubar.mjs": "afa9b9c9dfd63241ec36ebce4c23d07c20f3ffbfdb5bf004b55d59d123046916",
+    "Cargo.lock": "9a9766926d4fe452e53ea441366283f65c292c95a829f40cb33615bd808e40d4",
+    "examples/menubar.rs": "16f5c25821313b4ae698c4f0cc7ad800f35c177fad5b48e645278dde3c95db9e",
+    "examples/menubar/capture.rs": "571c8e7177d7578b0df92730594fb7cfb6d05d35043066aff3270d268d82bfc2",
+    "examples/menubar/motion.rs": "edd90e56a173b6c9e621bcc8379c209825666270cb520ab3bd61e40b48f7ff9b",
+    "examples/menubar/scene.rs": "318aca56ce226c3dabc4b4719d86b4d85a2ab8bc0d21cc377e1a34b4ed532233",
+    "reference/capture-menubar.mjs": "2d2ab041eb3c548564fb21fb1704abdb179487a91455b467c6ad1853a538f51c",
     "reference/menubar.html": "a157bac35ceb268f04b31a4aa05e5c69b02a15e048dea49b1023d225b0a8a995",
-    "reference/menubar.tsx": "1d6596d3a19fe0227d70b9c84adc292645d3d0b58f7d19b4c900bba78dea22bf",
+    "reference/menubar.tsx": "ff68cb73b8dae23ce7f734586fbe14ac536b578a193f1589a82fb940a2f09183",
     "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
-    "src/dialog/dismiss.rs": "2c100e706496b1304d07e0b5a511a8784d9a696ee712081db635d7f4d4c5a4c5",
-    "src/dialog/lifecycle.rs": "3839870ea3fbab15240dccdb4d63d0f0806ac671c641de1547066a994472576e",
-    "src/dialog/model.rs": "851914e5dee7cb6284f38b14b509f8ac64bcee9af0871f12dfa85a135446917f",
-    "src/dialog/surface.rs": "9c87230d8903f8839c257d08bfe9633239eee3cc3c75632a66988196da6fb1f8",
+    "src/anchored_view.rs": "4f56783788f5531d97a9dc9f14846692c453a4f591968073413d4d77b51b32cf",
+    "src/dialog/dismiss.rs": "8207bdea40194ec1a1c4fd18d66bc8aa563a7f34f7354652a02c43233f8e7035",
+    "src/dialog/lifecycle.rs": "3457f0aafd063298ae31916c8856f542af72e8d7a578cb0697662ad5a7cb2760",
+    "src/dialog/model.rs": "c94abae6bb6e3d073c3afd51ffb43dc5d53a0dce3e0c3c98b8db34e890fa6b1f",
+    "src/dialog/surface.rs": "4a6636345c45b2e6c2a0bdff64a5157a30341418b115613408e06e6a8d0feeb3",
     "src/dropdown_menu/bar.rs": "ec1a4cb4dd16ae7a647225f191f4792cb99a9dea7bea6cf5eda0e004dbe82176",
+    "src/dropdown_menu/group_name.rs": "fce630f4d4d7c4d90f21d77c80bd2aca30f7748bff64e5c679fb4610f42b3a8b",
     "src/dropdown_menu/model.rs": "087320bbc0a31ddb6a9d972eff5156b8a3ad9261020ce7bfbee2b3d9a366ffee",
-    "src/dropdown_menu/parts.rs": "84001ed4fdba071490f5a9419c03141b339128d706b96007834e3370175d6b97",
-    "src/dropdown_menu/root.rs": "f5cf712aef800e024b6d9b331513570f417171d849121acb0f6b42b243a3dadf",
-    "src/dropdown_menu/row.rs": "b0f12d053aeaab78bc0d760cb0d12238e5d31bb9e317e8a8dfe681485c5f35cd",
-    "src/dropdown_menu/row/paint.rs": "28964c8a64c8431acf241e79591d30d82e89726a2aef5c4d052f1d0249e55d89",
+    "src/dropdown_menu/parts.rs": "6bf44b615a3b26e1ec23b41655da6d398702f00d8c8fea81f3d200da17d210bc",
+    "src/dropdown_menu/root.rs": "b0273cb1b67eb5aab1d71bf3c37d672bb904f4f97f7f4be19f97a5ce559d50b4",
+    "src/dropdown_menu/row.rs": "84f6489e8008e11d05bde0afdc11e3d367ea23a417cc95a4e3cb8afe6fd35f9a",
+    "src/dropdown_menu/row/paint.rs": "8e4f2e8e7da6821724e735b2fbf929ce86be97cbb2dbe96ffca9412a832d9a61",
     "src/dropdown_menu/row/variants.rs": "465607edc6d276e34540bece0d0b0e4591817ba505be345f94f61f91b1255a8f",
-    "src/dropdown_menu/surface.rs": "e842232b8b3393724ae49ce3102d8de1df1e21ce5aea6dbb653b571cd4b6b170",
-    "src/dropdown_menu/trigger.rs": "1bfe87943e79e81a986f8a8eb34bcc11a5bbef530c23b657976f6f5dc831939d",
-    "src/menubar.rs": "d48ce980e269ec920ee60d1d7652718e18b76cdc5f8282f47c74c629ad91e2a1",
+    "src/dropdown_menu/surface.rs": "165e03da5649c55adcd518377619f34550ca643558bc0f84bdeb1ac110fbd548",
+    "src/dropdown_menu/trigger.rs": "a67e7f55c8a0d00f82b199ca4c7e747669670d08a0ccf88fafddadf11449e583",
+    "src/menubar.rs": "fce51d75df0dba1a7a7854b60ca1684abcbcd384cceb73d9aa37a9b42adf6e53",
     "src/menubar/trigger.rs": "55df4349aa94cebec422bb4996a8486a2a1e73bf2580df0013b71e7759e3bb0a",
-    "tools/compare_dropdown_menu.py": "b5f51bc51eec6a3ddddd2dbe7ec5e266ea5d3ae49d028889f3533fa26b89fc39",
-    "tools/compare_menubar.py": "57c6c25908c795db9165a55da549350c3e69e13d4b0bef468e4cd58c74910b52",
+    "tools/compare_dropdown_menu.py": "835166ddf548dfb80b3d6bbad6b396e22a34be45e540a08ff9281b3e8f2dcc0c",
+    "tools/compare_menubar.py": "11b1da1cac76b16e1be661a0b6f909ade4f7e8ebac1da77df99b7a460b5baa28",
     "upstream/base/menubar.tsx": "0abe1b7b30525404044f1bf693e2a31f624260aec61a6d19271ac1c21f9cc26d",
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e"

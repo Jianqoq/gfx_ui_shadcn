@@ -1,5 +1,6 @@
 """Check the pinned browser and native DX12 Menubar scenes after each interaction settles."""
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 import shutil
@@ -12,11 +13,13 @@ ARTIFACTS = ROOT / "artifacts"
 MENUS = {"file", "edit", "help", "view", "export"}
 ROLES = {**ROLES, "menubar": "MenuBar", "group": "Group"}
 CASES = {
-    ("ltr", "horizontal", "true", False),
-    ("rtl", "horizontal", "true", False),
-    ("ltr", "horizontal", "false", False),
-    ("ltr", "vertical", "true", False),
-    ("ltr", "horizontal", "true", True),
+    ("ltr", "horizontal", "true", False, False),
+    ("rtl", "horizontal", "true", False, False),
+    ("ltr", "horizontal", "false", False, False),
+    ("ltr", "vertical", "true", False, False),
+    ("ltr", "horizontal", "true", False, True),
+    ("ltr", "horizontal", "true", True, False),
+    ("ltr", "horizontal", "true", True, True),
 }
 
 
@@ -77,11 +80,10 @@ def compare_scene(web, native, name):
     }
 
 
-def evidence_images(theme, phases, translucent, freeze):
+def evidence_images(label, phases, inverted, translucent):
     phases_to_capture = ("keyboard-open",) if translucent else ("submenu", "hover-edit")
     result = []
     for phase in phases_to_capture:
-        label = theme + ("-glass" if translucent else "")
         paths = [ARTIFACTS / f"{engine}-menubar-{label}-{phase}.png" for engine in ("browser", "native")]
         parts = {
             node["id"]: node for state in phases if state["phase"] == phase for node in state["nodes"]
@@ -91,6 +93,22 @@ def evidence_images(theme, phases, translucent, freeze):
             ink = [ink_extent(p, parts["open"]["box"], parts["shortcut"]["box"]) for p in paths]
             assert max(abs(a - b) for a, b in zip(*ink)) <= 2, (label, phase, ink)
             entry["shortcut_ink_x"] = ink
+        if inverted and not translucent and phase == "submenu":
+            pixels = [read_png(p)[1] for p in paths]
+            colors = {}
+            for id in ("file-menu", "export-menu"):
+                part = parts[id]
+                assert part["paint"]["bg"] == "oklch(0.205 0 0)", (label, id, part["paint"])
+                assert part["paint"]["fg"] == "oklch(0.985 0 0)", (label, id, part["paint"])
+                box = part["box"]
+                x, y = round(box["x"] + box["width"] / 2), round(box["y"] + 2)
+                sampled = [pixel(x, y) for pixel in pixels]
+                assert all(max(abs(v - 23) for v in color) <= 2 for color in sampled), (label, id, sampled)
+                colors[id] = sampled
+            expected_page = 255 if "-light" in label else 10
+            page_colors = [pixel(10, 10) for pixel in pixels]
+            assert all(max(abs(v - expected_page) for v in color) <= 2 for color in page_colors), (label, page_colors)
+            entry["inverted_colors"] = {**colors, "page": page_colors}
         if translucent:
             assert parts["file-menu"]["paint"]["filter"] == "blur(40px) saturate(1.5)"
             assert parts["file-menu"]["paint"]["animation"] == "none"
@@ -117,10 +135,8 @@ def evidence_images(theme, phases, translucent, freeze):
             entry["glass_rgb_samples"] = {
                 "points": points, "browser": colors[0], "native": colors[1],
                 "background_edges": background_edges, "maximum_channel_steps": edge_steps,
+                "maximum_channel_error": error,
             }
-        if freeze:
-            for p in paths:
-                shutil.copyfile(p, ROOT / "docs/screenshots" / p.name)
         result.append(entry)
     return result
 
@@ -133,19 +149,20 @@ def compare(freeze):
     }
     for report in reference["reports"]:
         theme = f"{report['variant']}-{report['mode']}"
-        assert {(s["direction"], s["orientation"], s["modal"], bool(s.get("glass"))) for s in report["scenes"]} == CASES
+        assert {(s["direction"], s["orientation"], s["modal"], bool(s.get("inverted")),
+                 bool(s.get("glass"))) for s in report["scenes"]} == CASES
         for scene in report["scenes"]:
             direction, axis, modal = scene["direction"], scene["orientation"], scene["modal"]
+            inverted = bool(scene.get("inverted"))
             translucent = bool(scene.get("glass"))
-            name = f"{theme}-{direction}-{axis}-{'modal' if modal == 'true' else 'nonmodal'}"
-            if translucent:
-                name += "-glass"
+            palette = ("-inverted" if inverted else "") + ("-glass" if translucent else "")
+            name = f"{theme}-{direction}-{axis}-{'modal' if modal == 'true' else 'nonmodal'}{palette}"
             native = load(ARTIFACTS / f"native-menubar-{name}.json")
             match = compare_scene(scene["phases"], native, name)
             summary["scenes"].append(match)
             print(f"{name}: {match['matched_states']} states, {match['matched_bounds']} bounds")
             if (direction, axis, modal) == ("ltr", "horizontal", "true"):
-                summary["screenshots"].extend(evidence_images(theme, scene["phases"], translucent, freeze))
+                summary["screenshots"].extend(evidence_images(theme + palette, scene["phases"], inverted, translucent))
     if freeze:
         sources = [
             p.relative_to(ROOT).as_posix()
@@ -153,19 +170,71 @@ def compare(freeze):
             for p in (ROOT / directory).rglob("*.rs")
         ]
         sources += [
-            "Cargo.lock", "src/menubar.rs", "src/dialog/dismiss.rs", "src/dialog/lifecycle.rs",
+            "Cargo.lock", "src/menubar.rs", "src/anchored_view.rs", "src/dialog/dismiss.rs", "src/dialog/lifecycle.rs",
             "src/dialog/model.rs", "src/dialog/surface.rs", "examples/menubar.rs",
             "reference/menubar.html", "reference/menubar.tsx", "reference/capture-menubar.mjs",
             "reference/package-lock.json", "tools/compare_menubar.py", "tools/compare_dropdown_menu.py",
             "upstream/base/menubar.tsx", "upstream/styles/nova.css", "upstream/styles/vega.css",
         ]
         summary["sources"] = {name: sha(ROOT / name) for name in sorted(sources)}
+        for evidence in summary["screenshots"]:
+            for name in evidence["files"]:
+                shutil.copyfile(ARTIFACTS / name, ROOT / "docs/screenshots" / name)
         (ROOT / "docs/menubar-native.json").write_text(
             json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n",
         )
 
 
+def compare_motion(executable, freeze):
+    reference = load(ARTIFACTS / "browser-menubar-motion.json")
+    expected = [(style, mode) for style in ("nova", "vega") for mode in ("light", "dark")]
+    assert [(r["style"], r["mode"]) for r in reference["reports"]] == expected
+    exe_hash = sha(executable)
+    maximum_delta, count = 0.0, 0
+    for profile in reference["reports"]:
+        style, mode = profile["style"], profile["mode"]
+        native = load(ARTIFACTS / f"native-menubar-motion-{style}-{mode}.json")
+        assert native["executable"] == exe_hash, (style, mode, "stale native executable")
+        assert [(p["phase"], p["id"]) for p in profile["phases"]] == [
+            ("enter", "file-menu"), ("enter", "export-menu"),
+            ("exit", "export-menu"), ("exit", "file-menu"),
+        ]
+        for web, window in zip(profile["phases"], native["phases"], strict=True):
+            phase, node = web["phase"], web["id"]
+            assert (window["phase"], window["id"]) == (phase, node)
+            assert [f["ms"] for f in web["frames"]] == ([0, 50, 100] if phase == "enter" else [0, 50])
+            for intended, actual in zip(web["frames"], window["frames"], strict=True):
+                assert intended["ms"] == actual["ms"]
+                difference = max(abs(actual[key] - intended[key]) for key in BOX_FIELDS)
+                assert difference < 0.08, (style, mode, phase, node, intended, actual)
+                maximum_delta = max(maximum_delta, difference)
+                intended["native_box"] = {field: actual[field] for field in BOX_FIELDS}
+                count += 1
+    if freeze:
+        sources = (
+            "Cargo.lock", "src/anchored_view.rs", "src/dropdown_menu/surface.rs", "src/dialog/lifecycle.rs",
+            "examples/menubar.rs", "examples/menubar/scene.rs", "examples/menubar/motion.rs",
+            "tools/compare_menubar.py", "reference/capture-menubar.mjs", "reference/menubar-motion.mjs",
+            "reference/menubar.tsx", "upstream/base/menubar.tsx", "upstream/base/dropdown-menu.tsx",
+            "upstream/styles/nova.css", "upstream/styles/vega.css",
+        )
+        reference["sources"] = {
+            name: sha256((ROOT / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+            for name in sources
+        }
+        reference.update(executable=exe_hash, matched_frames=count, maximum_geometry_error_px=maximum_delta)
+        (ROOT / "docs/menubar-motion-native.json").write_text(
+            json.dumps(reference, indent=2) + "\n", encoding="utf-8", newline="\n",
+        )
+    print(f"{count} Menubar popup motion frames matched, maximum geometry error {maximum_delta:.5f}px")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--freeze", action="store_true")
-    compare(parser.parse_args().freeze)
+    parser.add_argument("--motion", type=Path, metavar="EXECUTABLE")
+    args = parser.parse_args()
+    if args.motion:
+        compare_motion(args.motion, args.freeze)
+    else:
+        compare(args.freeze)

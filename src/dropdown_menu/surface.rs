@@ -388,7 +388,16 @@ impl<C: Widget + StyleExt + WidgetTraceNode + 'static> PopupSurface<()> for Drop
         sources: SurfaceSources<'_>,
         config: &SurfaceConfig,
     ) -> gfx_ui::errors::Result<()> {
+        let model = config.menu.validate(ctx)?;
         self.layout.set_collision(config.collision());
+        // The source's exit keyframe fades and scales about the popup's transform origin.
+        // Only the enter keyframe applies the side-dependent translation.
+        self.layout
+            .set_entry_slide(if config.recipe == MenuRecipe::Menubar {
+                Some(model.dialog.state()?.open)
+            } else {
+                None
+            });
         self.layout.configure(
             ctx,
             self.inner.root.as_mut(),
@@ -406,7 +415,6 @@ impl<C: Widget + StyleExt + WidgetTraceNode + 'static> PopupSurface<()> for Drop
             Some(&config.viewport),
         )?;
         let b = &self.layout.bindings;
-        let model = config.menu.validate(ctx)?;
         let id = self.popup_id();
         model.bind_popup(id, b);
         self.config = Some(config.clone());
@@ -575,6 +583,83 @@ impl<C: Widget + StyleExt + WidgetTraceNode + 'static> PopupSurface<()> for Drop
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn menubar_root_and_submenu_slide_only_on_entry() {
+        use crate::{anchored::Align, dialog::Presentation};
+        use gfx_ui::lib::peniko::kurbo::{Point, Vec2};
+
+        gfx_ui::testing::with_build_context(|ctx| {
+            for (nested, side, slide) in [
+                (false, Side::Bottom, (0.0, -8.0)),
+                (true, Side::Right, (-8.0, 0.0)),
+            ] {
+                let menu = crate::dropdown_menu::DropdownMenu::build(ctx).unwrap();
+                let menu = menu.context();
+                let dialog = menu.model().unwrap().dialog.clone();
+                let state = dialog.state().unwrap();
+                state.open.set(true);
+                let progress = StateCell::new(1.0);
+                let mut popup = DropdownMenuContent::<DynChildren>::build(ctx).unwrap();
+                popup
+                    .configure_surface(
+                        ctx,
+                        &Theme::default(),
+                        &dialog,
+                        SurfaceSources {
+                            progress: &progress,
+                            overlay_progress: &progress,
+                            show_close: &StateCell::new(false),
+                            presentation: &StateCell::new(Presentation::Dialog),
+                            anchor: &StateCell::new(None),
+                        },
+                        &SurfaceConfig {
+                            menu,
+                            nested,
+                            recipe: MenuRecipe::Menubar,
+                            translucent: None,
+                            position: StateCell::new(Position {
+                                side,
+                                ..Default::default()
+                            }),
+                            offsets: State::new(PositionOffsets::default()),
+                            viewport: StateCell::new(None),
+                            layout_direction: StateCell::new(Direction::Ltr),
+                        },
+                    )
+                    .unwrap();
+                // Keep placement and the transform origin fixed and sample the same Motion
+                // progress for entry and exit. Scaling alone must keep the pivot stationary.
+                let origin = Point::new(18.0, 8.0);
+                popup.layout.accepted.set(Some(Placement {
+                    x: 88.0,
+                    y: 104.0,
+                    side,
+                    align: Align::Start,
+                    origin: (origin.x, origin.y),
+                    anchor_hidden: false,
+                }));
+                let matrix = popup.layout.matrix();
+                let pivot = matrix.get_val() * origin;
+                let half = 0.197597_f32;
+                progress.set(half);
+                let entry = matrix.get_val() * origin;
+                let remaining = f64::from(1.0 - half);
+                assert!(
+                    entry.distance(pivot + Vec2::new(slide.0 * remaining, slide.1 * remaining))
+                        < 1e-5
+                );
+                state.open.set(false);
+                let exit = matrix.get_val();
+                assert!(
+                    (exit * origin).distance(pivot) < 1e-5,
+                    "{side:?} exit slides"
+                );
+                assert!((exit.as_coeffs()[0] - (0.95 + 0.05 * f64::from(half))).abs() < 1e-5);
+            }
+        });
+    }
+
     #[test]
     fn submenu_height_tracks_the_selected_fallback_axis() {
         let fit = Fit {

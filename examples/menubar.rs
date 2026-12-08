@@ -1,6 +1,8 @@
 //! Native menu bar and browser differential scenario.
 #[path = "menubar/capture.rs"]
 mod capture;
+#[path = "menubar/motion.rs"]
+mod motion;
 #[path = "menubar/scene.rs"]
 mod scene;
 
@@ -25,6 +27,8 @@ struct Case {
     orientation: Orientation,
     modal: bool,
     translucent: bool,
+    inverted: bool,
+    capture_motion: bool,
 }
 impl Case {
     fn current() -> Self {
@@ -43,6 +47,8 @@ impl Case {
             },
             modal: std::env::var("SHADCN_MODAL").as_deref() != Ok("false"),
             translucent: std::env::var("SHADCN_TRANSLUCENT").as_deref() == Ok("true"),
+            inverted: std::env::var("SHADCN_INVERTED").as_deref() == Ok("true"),
+            capture_motion: std::env::var_os("SHADCN_MENUBAR_MOTION").is_some(),
         }
     }
 
@@ -58,10 +64,11 @@ impl Case {
             "horizontal"
         };
         format!(
-            "{}-{}-{direction}-{axis}-{}{}",
+            "{}-{}-{direction}-{axis}-{}{}{}",
             self.style,
             self.mode,
             if self.modal { "modal" } else { "nonmodal" },
+            if self.inverted { "-inverted" } else { "" },
             if self.translucent { "-glass" } else { "" },
         )
     }
@@ -85,6 +92,7 @@ impl WidgetInit for scene::Scene {
         );
         if std::env::var_os("SHADCN_CAPTURE").is_some()
             && std::env::var_os("SHADCN_ANIMATE").is_none()
+            && !case.capture_motion
         {
             theme.motion.set(MotionPolicy::Instant);
         }
@@ -106,7 +114,14 @@ fn main() -> anyhow::Result<()> {
         ..Default::default()
     })
     .load_fonts(&[FONT_INTER]);
-    if std::env::var_os("SHADCN_CAPTURE").is_some() {
+    if Case::current().capture_motion {
+        std::fs::create_dir_all("artifacts")?;
+        window = window.spawn_automation_test(
+            1,
+            AutomationScenario::new("menubar-motion")
+                .step("Sample native popup motion", motion::run),
+        );
+    } else if std::env::var_os("SHADCN_CAPTURE").is_some() {
         std::fs::create_dir_all("artifacts")?;
         window = window.spawn_automation_test(
             1,

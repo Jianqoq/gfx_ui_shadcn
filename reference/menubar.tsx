@@ -8,6 +8,7 @@ import {
   MenubarShortcut, MenubarSub, MenubarSubContent, MenubarSubTrigger, MenubarTrigger,
 } from "./generated/components/menubar"
 import { installDocumentTheme } from "./document-theme"
+import { THEMES } from "../upstream/themes"
 import "./generated/reference.css"
 import "./generated/menubar-glass.css"
 
@@ -18,6 +19,14 @@ const orientation = params.get("orientation") === "vertical" ? "vertical" : "hor
 const modal = params.get("modal") !== "false"
 const loopFocus = params.get("loop") !== "false"
 const glass = params.get("glass") === "true"
+const inverted = params.get("inverted") === "true"
+// The pinned installer adds a dark class to each popup, including portaled submenus.
+// This fixture's light/dark variables are otherwise installed inline at document scope.
+const dark = THEMES.find(theme => theme.name === "neutral")!.cssVars.dark
+const popupPalette = inverted ? {
+  className: "dark",
+  style: Object.fromEntries(Object.entries(dark).map(([name, value]) => ["--" + name, value])) as React.CSSProperties,
+} : {}
 document.documentElement.toggleAttribute("data-menu-glass", glass)
 const events: string[] = []
 Object.assign(window, { menubarEvents: events })
@@ -47,7 +56,7 @@ function Scene() {
             ? { height: "auto", flexDirection: "column", alignItems: "stretch" } : {}) }}>
           <MenubarMenu onOpenChange={change("file")}>
             <MenubarTrigger data-testid="file">File</MenubarTrigger>
-            <MenubarContent data-testid="file-menu">
+            <MenubarContent data-testid="file-menu" {...popupPalette}>
               <MenubarGroup data-testid="file-group" aria-labelledby="editing-label">
                 <MenubarLabel id="editing-label" data-testid="editing">Editing</MenubarLabel>
                 <MenubarItem data-testid="open" onClick={() => events.push("open")}>
@@ -59,7 +68,7 @@ function Scene() {
               <MenubarSeparator data-testid="file-separator" />
               <MenubarSub onOpenChange={change("export")}>
                 <MenubarSubTrigger data-testid="more">Export</MenubarSubTrigger>
-                <MenubarSubContent data-testid="export-menu">
+                <MenubarSubContent data-testid="export-menu" {...popupPalette}>
                   <MenubarItem data-testid="csv" onClick={() => events.push("csv")}>CSV</MenubarItem>
                   <MenubarItem data-testid="json" onClick={() => events.push("json")}>JSON</MenubarItem>
                 </MenubarSubContent>
@@ -68,7 +77,7 @@ function Scene() {
           </MenubarMenu>
           <MenubarMenu onOpenChange={change("edit")}>
             <MenubarTrigger data-testid="edit">Edit</MenubarTrigger>
-            <MenubarContent data-testid="edit-menu">
+            <MenubarContent data-testid="edit-menu" {...popupPalette}>
               <MenubarCheckboxItem data-testid="grid" checked={grid}
                 onCheckedChange={(value) => { setGrid(value); events.push("grid:" + value) }}>Grid</MenubarCheckboxItem>
               <MenubarSeparator data-testid="edit-separator" />
@@ -81,11 +90,11 @@ function Scene() {
           </MenubarMenu>
           <MenubarMenu onOpenChange={change("view")}>
             <MenubarTrigger data-testid="view" disabled>View</MenubarTrigger>
-            <MenubarContent data-testid="view-menu"><MenubarItem>Hidden</MenubarItem></MenubarContent>
+            <MenubarContent data-testid="view-menu" {...popupPalette}><MenubarItem>Hidden</MenubarItem></MenubarContent>
           </MenubarMenu>
           <MenubarMenu onOpenChange={change("help")}>
             <MenubarTrigger data-testid="help">Help</MenubarTrigger>
-            <MenubarContent data-testid="help-menu">
+            <MenubarContent data-testid="help-menu" {...popupPalette}>
               <MenubarItem data-testid="about" onClick={() => events.push("about")}>About</MenubarItem>
               <MenubarItem data-testid="licenses" onClick={() => events.push("licenses")}>Licenses</MenubarItem>
             </MenubarContent>
