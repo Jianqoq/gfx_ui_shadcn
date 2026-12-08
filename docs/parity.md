@@ -310,6 +310,11 @@ and the largest Input end offset difference is 1.53 logical px. The Textarea End
 by 10 px of scroll inside the same measured range. The native scrollbar appearance and additional
 constrained/wrapped inputs remain open.
 
+The [Windows File Input checkpoint](input-file.md) adds the source file chooser variant.
+The official wrapper and native fixture match 44 states and 88 layout boxes, including
+required field focus, disabled traversal, the accessible label, filename values and reset.
+Eight Windows cancellation sequences preserve the selection.
+
 Both remain `in_progress`: full input types/attributes and validation/form composition, full platform
 editing/deletion/IME presentation, textarea scrollbar presentation and broader overflow behavior,
 exact Vega shadows/transitions, inherited styles and system caret/motion policy still
@@ -536,7 +541,7 @@ component to verified parity.
 | hover-card | verified | src/hover_card.rs | 7 | 8 |
 | input-group | verified | src/input_group.rs | 18 | 10 |
 | input-otp | verified | src/input_otp.rs | 6 | 13 |
-| input | in_progress | src/input.rs | 17 | 64 |
+| input | in_progress | src/input.rs | 24 | 97 |
 | item | in_progress | src/item.rs | 20 | 16 |
 | kbd | verified | src/kbd.rs | 5 | 26 |
 | label | verified | src/label.rs | 32 | 320 |

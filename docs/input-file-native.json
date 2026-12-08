@@ -1,0 +1,4251 @@
+{
+  "chromium": "158.0.8127.108",
+  "windows": {
+    "executable": "13437235213e981f3966834bf8511d19d47d2488f0eeefe846a3a5415cce6fab",
+    "profiles": [
+      {
+        "style": "nova",
+        "mode": "light",
+        "multiple": false,
+        "picked": true,
+        "cancelled": true
+      },
+      {
+        "style": "nova",
+        "mode": "light",
+        "multiple": true,
+        "picked": true,
+        "cancelled": true
+      },
+      {
+        "style": "nova",
+        "mode": "dark",
+        "multiple": false,
+        "picked": true,
+        "cancelled": true
+      },
+      {
+        "style": "nova",
+        "mode": "dark",
+        "multiple": true,
+        "picked": true,
+        "cancelled": true
+      },
+      {
+        "style": "vega",
+        "mode": "light",
+        "multiple": false,
+        "picked": true,
+        "cancelled": true
+      },
+      {
+        "style": "vega",
+        "mode": "light",
+        "multiple": true,
+        "picked": true,
+        "cancelled": true
+      },
+      {
+        "style": "vega",
+        "mode": "dark",
+        "multiple": false,
+        "picked": true,
+        "cancelled": true
+      },
+      {
+        "style": "vega",
+        "mode": "dark",
+        "multiple": true,
+        "picked": true,
+        "cancelled": true
+      }
+    ]
+  },
+  "browser_sources": {
+    "reference/input-desktop.html": "2efca2fb82a7eb6f756f763776dce4bc1408e10cb3e73cf3f573379355f569d9",
+    "reference/input-desktop.tsx": "adb5c83a37d4476410750c9cb69b814964957863c74e6e36b850d15e6b31867d",
+    "reference/capture-input-desktop.mjs": "e78f15baa0dbf77af66271759b8c646fa2d7224198a824347d5c1743b961c404",
+    "upstream/base/input.tsx": "00213ec177e4556e69b6680128c18023d859a8e4eaf4106fbcf6abdc4f2c419b",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/node_modules/@base-ui/react/input/Input.mjs": "510430464202869e25189142ed992d31b1d85bcc50415b212ea024d30fdff5d6"
+  },
+  "native_sources": {
+    "Cargo.lock": "35a10f8ba1f7f3d6be6973e57eb8b7f51019c2f8cfecfacf4dd592ac2ac30a0a",
+    "Cargo.toml": "2e9756e912a98576157e54bf62ebb031ed7d18ad5d67c19c8be25f2a13e2fb59",
+    "src/input.rs": "7ebb65868b57cc80c20c32452e083081f9d348ff386daaf92a1b0cf4c670dd8d",
+    "src/input/file.rs": "3fc7b741f6789919137c28b6bb560ebc1b757a4c0be662e703102921b620d4fb",
+    "src/input/file/model.rs": "0cba310743e43050ffc15ec0ac35829dff1504f9362b4cf029b564f265e65ec2",
+    "src/input/file/view.rs": "09ed0b577ebd594cedf9ec76fdbb5d61e1184270d7dd03a361814d8153d7abb4",
+    "src/style.rs": "d4e2baddb192596172e557a92bb569183734c90c5ed079269879b5a6c594cd34",
+    "src/text_field/view.rs": "a1ebb525d2fd30ea1ed7ab01e7125032c60065cc9a21e71c529e0491a202f025",
+    "tests/input_file.rs": "ea019e98f5b8c196defcddcaa605cabf853bbf98b7adefe555eeb22749c9b66a",
+    "examples/input_file.rs": "ab29c0fc31917bf31dd5a066035be98bdb10dd9fe126fa547bb1386835a83380",
+    "tools/capture_input_file.ps1": "078f6e34d744fe40dd19e711e64d32b4150deb7ea7ca8f1941ebb1b74a608253",
+    "tools/compare_input_file.py": "be8a77b419fe55970c94684d7a96e1bbd12438e6c28df85fabcba95316756677"
+  },
+  "paint": {
+    "browser-file-input-nova-light-false-empty.png": "7221c21cc3de52e3aa3984c6b992bedff395b11ab03afd7e24aa13ba5c4920b9",
+    "native-file-input-nova-light-false-empty.png": "e3681ebb13dcbe2289685a702bbb4185b16a0652e606288423dbaf4e067bb41a",
+    "browser-file-input-nova-light-false-selected.png": "09450741683a53b9465f5f00aa846eec64c3798d74161b123f0d486d04e07658",
+    "native-file-input-nova-light-false-selected.png": "f8362b1b1db44b8a8dd5b27b97a3e0c57e9ccd979962aa84a334890e53717b58",
+    "browser-file-input-nova-light-true-empty.png": "471933b3efab20f9749f08f010684c291513ae53ace2313a68d0bdc63bed0511",
+    "native-file-input-nova-light-true-empty.png": "ee426e33944538527ef411837f0cf99ab90b9bb148ca3e9791b7db4c53ea6f16",
+    "browser-file-input-nova-light-true-selected.png": "6ae6e719e4b24ab073b657d08fd64fae2e81f9c1d7ca6074904e1fd7ee87b0f3",
+    "native-file-input-nova-light-true-selected.png": "ae5f86d20bd7862f3a21988fdc8614d7690db2303e923cd6c0600e28c341c44c",
+    "browser-file-input-nova-dark-false-empty.png": "de254d9710c147410a36178337984b939586f3de26196bf68cc71ddf739c16cd",
+    "native-file-input-nova-dark-false-empty.png": "973bc8fee894cca86318adf0b8fb88b130167860e60a1db6baa8164c253cffce",
+    "browser-file-input-nova-dark-false-selected.png": "691816a957fb86b53591c60f05f82fce983114608b5a0ab1bf8205c73ca5ad7c",
+    "native-file-input-nova-dark-false-selected.png": "8dabbe59e43e5555e4abd1ff57070ec616501a4e537e7b082d82d421691e467d",
+    "browser-file-input-nova-dark-true-empty.png": "b44f44d0127c13b59863a960a4c5c53ec87bc79420353004284bb5c388bea3df",
+    "native-file-input-nova-dark-true-empty.png": "4ee013a97d3a07d517e7231987d9db8ba2173d4326a64a410a41d437c8bb4c28",
+    "browser-file-input-nova-dark-true-selected.png": "921acb8da3f281a2bcde6c77436acb1abb5f441e80ee1bb5d6979d4af6e41c47",
+    "native-file-input-nova-dark-true-selected.png": "e2bf66ccc9e6f3ae682ca1c123151a42af9c829e5cc0bdca4a45b7de5f3bedcc",
+    "browser-file-input-vega-light-false-empty.png": "b6f94f8b780ec56d44db7ebb97d9b3c77db536ca5b2d1a20207b388e39158605",
+    "native-file-input-vega-light-false-empty.png": "df1460ef1f41c2adf25933a00530f6b5cb10140e1bc48f5f39bc954414f5680d",
+    "browser-file-input-vega-light-false-selected.png": "6dbddfe08713bd8422f362a7c115757ed3ea236b8781fefe9131378e5407e65c",
+    "native-file-input-vega-light-false-selected.png": "b71d3a99ef5c94e5a05dace2c0692eddb7314c98f72389171af02cb7271ac453",
+    "browser-file-input-vega-light-true-empty.png": "80b5e84ed074aae46e1a6beb365ad7a8396b23dcda091434ef0d02156e98033a",
+    "native-file-input-vega-light-true-empty.png": "9a8d3a002c8b6263325edfd289a8525c8f1680fe5f22539bb2b513ff1ffaed92",
+    "browser-file-input-vega-light-true-selected.png": "53b568c7c9a75b923fd71ac17a919ef71359d420ef88fd98e581b3119a6cc1d6",
+    "native-file-input-vega-light-true-selected.png": "67751b742dddeee038f9c998204a03915fcafdb53439361b24d24b7ae10efa43",
+    "browser-file-input-vega-dark-false-empty.png": "df7da4047a921ea3a98b36939815fd5ca3327e5009b6b1bec66f66cafbc37890",
+    "native-file-input-vega-dark-false-empty.png": "591e15b2f8a885eafa1eae86bfbe04eaf6e6c8245f7ac7ca76249650d329898e",
+    "browser-file-input-vega-dark-false-selected.png": "6dbab0cd8446ba49193d84fb9d3d38d10a9914e5dbeb326e42869a44144fd60a",
+    "native-file-input-vega-dark-false-selected.png": "13983d83181d5c9b3169038ec1b45c426ac6cd5021a28ab40f10742c433c16ba",
+    "browser-file-input-vega-dark-true-empty.png": "b5c4158680c0fe7a304b9418b39d67fd27132a0b66cdf009a80395f097d9c423",
+    "native-file-input-vega-dark-true-empty.png": "dcc1c01dc2447fb3d434f6f7a918c39a9aa04b0bcbebbf7914a350c2fd5fef32",
+    "browser-file-input-vega-dark-true-selected.png": "83fcfae7f161fca7479c59ffc30c8da16f149abe49fcce8842343132f62b1558",
+    "native-file-input-vega-dark-true-selected.png": "fde5d4ae0d6def7e2f1f579eaa417385428818f2b541f4dfd9fc2f3d96f60dfb"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "multiple": false,
+      "states": [
+        {
+          "browser": {
+            "name": "empty",
+            "files": [],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "missing": true,
+            "focus": null,
+            "changes": 0,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              32
+            ],
+            "disabled_bounds": [
+              24,
+              100,
+              320,
+              32
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "10px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.145 0 0)",
+              "button": [
+                "24px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              32.0
+            ],
+            "changes": 0,
+            "disabled_bounds": [
+              24.0,
+              100.0,
+              320.0,
+              32.0
+            ],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "files": [],
+            "focus": null,
+            "missing": true,
+            "name": "empty",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "invalid-submit",
+            "files": [],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "missing": true,
+            "focus": "picture",
+            "changes": 0,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              32
+            ],
+            "disabled_bounds": [
+              24,
+              100,
+              320,
+              32
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "10px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.145 0 0)",
+              "button": [
+                "24px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen",
+              "focused": true
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": true,
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              32.0
+            ],
+            "changes": 0,
+            "disabled_bounds": [
+              24.0,
+              100.0,
+              320.0,
+              32.0
+            ],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "files": [],
+            "focus": "picture",
+            "missing": true,
+            "name": "invalid-submit",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "selected",
+            "files": [
+              "Lighthouse.png"
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ]
+            ],
+            "missing": false,
+            "focus": "picture",
+            "changes": 1,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              32
+            ],
+            "disabled_bounds": [
+              24,
+              100,
+              320,
+              32
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "10px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.145 0 0)",
+              "button": [
+                "24px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "Lighthouse.png",
+              "focused": true
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": true,
+              "name": "Picture",
+              "role": "button",
+              "value": "Lighthouse.png"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              32.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              100.0,
+              320.0,
+              32.0
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ]
+            ],
+            "files": [
+              "Lighthouse.png"
+            ],
+            "focus": "picture",
+            "missing": false,
+            "name": "selected",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "tab",
+            "files": [
+              "Lighthouse.png"
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ]
+            ],
+            "missing": false,
+            "focus": "Submit",
+            "changes": 1,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              32
+            ],
+            "disabled_bounds": [
+              24,
+              100,
+              320,
+              32
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "10px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.145 0 0)",
+              "button": [
+                "24px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "Lighthouse.png",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "Lighthouse.png"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              32.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              100.0,
+              320.0,
+              32.0
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ]
+            ],
+            "files": [
+              "Lighthouse.png"
+            ],
+            "focus": "Submit",
+            "missing": false,
+            "name": "tab",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "submit",
+            "files": [
+              "Lighthouse.png"
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ]
+            ],
+            "missing": false,
+            "focus": "Submit",
+            "changes": 1,
+            "submits": 1,
+            "bounds": [
+              24,
+              56,
+              320,
+              32
+            ],
+            "disabled_bounds": [
+              24,
+              100,
+              320,
+              32
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "10px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.145 0 0)",
+              "button": [
+                "24px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "Lighthouse.png",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "Lighthouse.png"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              32.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              100.0,
+              320.0,
+              32.0
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ]
+            ],
+            "files": [
+              "Lighthouse.png"
+            ],
+            "focus": "Submit",
+            "missing": false,
+            "name": "submit",
+            "submits": 1
+          }
+        },
+        {
+          "browser": {
+            "name": "reset",
+            "files": [],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "missing": true,
+            "focus": "Reset",
+            "changes": 1,
+            "submits": 1,
+            "bounds": [
+              24,
+              56,
+              320,
+              32
+            ],
+            "disabled_bounds": [
+              24,
+              100,
+              320,
+              32
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "10px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.145 0 0)",
+              "button": [
+                "24px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              32.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              100.0,
+              320.0,
+              32.0
+            ],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "files": [],
+            "focus": "Reset",
+            "missing": true,
+            "name": "reset",
+            "submits": 1
+          }
+        }
+      ],
+      "cancelled": {
+        "accessible": {
+          "focused": true,
+          "name": "Picture",
+          "role": "button",
+          "value": "Lighthouse.png"
+        },
+        "bounds": [
+          24.0,
+          56.0,
+          320.0,
+          32.0
+        ],
+        "changes": 1,
+        "disabled_bounds": [
+          24.0,
+          100.0,
+          320.0,
+          32.0
+        ],
+        "entries": [
+          [
+            "picture",
+            "Lighthouse.png"
+          ]
+        ],
+        "files": [
+          "Lighthouse.png"
+        ],
+        "focus": "picture",
+        "missing": false,
+        "name": "cancelled",
+        "submits": 0
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "multiple": true,
+      "states": [
+        {
+          "browser": {
+            "name": "empty",
+            "files": [],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "missing": false,
+            "focus": null,
+            "changes": 0,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              32
+            ],
+            "disabled_bounds": [
+              24,
+              100,
+              320,
+              32
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "10px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.145 0 0)",
+              "button": [
+                "24px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              32.0
+            ],
+            "changes": 0,
+            "disabled_bounds": [
+              24.0,
+              100.0,
+              320.0,
+              32.0
+            ],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "files": [],
+            "focus": null,
+            "missing": false,
+            "name": "empty",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "selected",
+            "files": [
+              "Lighthouse.png",
+              "雨.jpg"
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ],
+              [
+                "picture",
+                "雨.jpg"
+              ]
+            ],
+            "missing": false,
+            "focus": "picture",
+            "changes": 1,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              32
+            ],
+            "disabled_bounds": [
+              24,
+              100,
+              320,
+              32
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "10px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.145 0 0)",
+              "button": [
+                "24px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "2 files",
+              "focused": true
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": true,
+              "name": "Picture",
+              "role": "button",
+              "value": "2 files"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              32.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              100.0,
+              320.0,
+              32.0
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ],
+              [
+                "picture",
+                "雨.jpg"
+              ]
+            ],
+            "files": [
+              "Lighthouse.png",
+              "雨.jpg"
+            ],
+            "focus": "picture",
+            "missing": false,
+            "name": "selected",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "tab",
+            "files": [
+              "Lighthouse.png",
+              "雨.jpg"
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ],
+              [
+                "picture",
+                "雨.jpg"
+              ]
+            ],
+            "missing": false,
+            "focus": "Submit",
+            "changes": 1,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              32
+            ],
+            "disabled_bounds": [
+              24,
+              100,
+              320,
+              32
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "10px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.145 0 0)",
+              "button": [
+                "24px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "2 files",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "2 files"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              32.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              100.0,
+              320.0,
+              32.0
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ],
+              [
+                "picture",
+                "雨.jpg"
+              ]
+            ],
+            "files": [
+              "Lighthouse.png",
+              "雨.jpg"
+            ],
+            "focus": "Submit",
+            "missing": false,
+            "name": "tab",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "submit",
+            "files": [
+              "Lighthouse.png",
+              "雨.jpg"
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ],
+              [
+                "picture",
+                "雨.jpg"
+              ]
+            ],
+            "missing": false,
+            "focus": "Submit",
+            "changes": 1,
+            "submits": 1,
+            "bounds": [
+              24,
+              56,
+              320,
+              32
+            ],
+            "disabled_bounds": [
+              24,
+              100,
+              320,
+              32
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "10px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.145 0 0)",
+              "button": [
+                "24px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "2 files",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "2 files"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              32.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              100.0,
+              320.0,
+              32.0
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ],
+              [
+                "picture",
+                "雨.jpg"
+              ]
+            ],
+            "files": [
+              "Lighthouse.png",
+              "雨.jpg"
+            ],
+            "focus": "Submit",
+            "missing": false,
+            "name": "submit",
+            "submits": 1
+          }
+        },
+        {
+          "browser": {
+            "name": "reset",
+            "files": [],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "missing": false,
+            "focus": "Reset",
+            "changes": 1,
+            "submits": 1,
+            "bounds": [
+              24,
+              56,
+              320,
+              32
+            ],
+            "disabled_bounds": [
+              24,
+              100,
+              320,
+              32
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "10px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.145 0 0)",
+              "button": [
+                "24px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              32.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              100.0,
+              320.0,
+              32.0
+            ],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "files": [],
+            "focus": "Reset",
+            "missing": false,
+            "name": "reset",
+            "submits": 1
+          }
+        }
+      ],
+      "cancelled": {
+        "accessible": {
+          "focused": true,
+          "name": "Picture",
+          "role": "button",
+          "value": "2 files"
+        },
+        "bounds": [
+          24.0,
+          56.0,
+          320.0,
+          32.0
+        ],
+        "changes": 1,
+        "disabled_bounds": [
+          24.0,
+          100.0,
+          320.0,
+          32.0
+        ],
+        "entries": [
+          [
+            "picture",
+            "Lighthouse.png"
+          ],
+          [
+            "picture",
+            "雨.jpg"
+          ]
+        ],
+        "files": [
+          "Lighthouse.png",
+          "雨.jpg"
+        ],
+        "focus": "picture",
+        "missing": false,
+        "name": "cancelled",
+        "submits": 0
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "multiple": false,
+      "states": [
+        {
+          "browser": {
+            "name": "empty",
+            "files": [],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "missing": true,
+            "focus": null,
+            "changes": 0,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              32
+            ],
+            "disabled_bounds": [
+              24,
+              100,
+              320,
+              32
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "10px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.985 0 0)",
+              "button": [
+                "24px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              32.0
+            ],
+            "changes": 0,
+            "disabled_bounds": [
+              24.0,
+              100.0,
+              320.0,
+              32.0
+            ],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "files": [],
+            "focus": null,
+            "missing": true,
+            "name": "empty",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "invalid-submit",
+            "files": [],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "missing": true,
+            "focus": "picture",
+            "changes": 0,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              32
+            ],
+            "disabled_bounds": [
+              24,
+              100,
+              320,
+              32
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "10px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.985 0 0)",
+              "button": [
+                "24px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen",
+              "focused": true
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": true,
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              32.0
+            ],
+            "changes": 0,
+            "disabled_bounds": [
+              24.0,
+              100.0,
+              320.0,
+              32.0
+            ],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "files": [],
+            "focus": "picture",
+            "missing": true,
+            "name": "invalid-submit",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "selected",
+            "files": [
+              "Lighthouse.png"
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ]
+            ],
+            "missing": false,
+            "focus": "picture",
+            "changes": 1,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              32
+            ],
+            "disabled_bounds": [
+              24,
+              100,
+              320,
+              32
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "10px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.985 0 0)",
+              "button": [
+                "24px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "Lighthouse.png",
+              "focused": true
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": true,
+              "name": "Picture",
+              "role": "button",
+              "value": "Lighthouse.png"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              32.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              100.0,
+              320.0,
+              32.0
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ]
+            ],
+            "files": [
+              "Lighthouse.png"
+            ],
+            "focus": "picture",
+            "missing": false,
+            "name": "selected",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "tab",
+            "files": [
+              "Lighthouse.png"
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ]
+            ],
+            "missing": false,
+            "focus": "Submit",
+            "changes": 1,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              32
+            ],
+            "disabled_bounds": [
+              24,
+              100,
+              320,
+              32
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "10px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.985 0 0)",
+              "button": [
+                "24px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "Lighthouse.png",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "Lighthouse.png"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              32.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              100.0,
+              320.0,
+              32.0
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ]
+            ],
+            "files": [
+              "Lighthouse.png"
+            ],
+            "focus": "Submit",
+            "missing": false,
+            "name": "tab",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "submit",
+            "files": [
+              "Lighthouse.png"
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ]
+            ],
+            "missing": false,
+            "focus": "Submit",
+            "changes": 1,
+            "submits": 1,
+            "bounds": [
+              24,
+              56,
+              320,
+              32
+            ],
+            "disabled_bounds": [
+              24,
+              100,
+              320,
+              32
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "10px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.985 0 0)",
+              "button": [
+                "24px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "Lighthouse.png",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "Lighthouse.png"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              32.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              100.0,
+              320.0,
+              32.0
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ]
+            ],
+            "files": [
+              "Lighthouse.png"
+            ],
+            "focus": "Submit",
+            "missing": false,
+            "name": "submit",
+            "submits": 1
+          }
+        },
+        {
+          "browser": {
+            "name": "reset",
+            "files": [],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "missing": true,
+            "focus": "Reset",
+            "changes": 1,
+            "submits": 1,
+            "bounds": [
+              24,
+              56,
+              320,
+              32
+            ],
+            "disabled_bounds": [
+              24,
+              100,
+              320,
+              32
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "10px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.985 0 0)",
+              "button": [
+                "24px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              32.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              100.0,
+              320.0,
+              32.0
+            ],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "files": [],
+            "focus": "Reset",
+            "missing": true,
+            "name": "reset",
+            "submits": 1
+          }
+        }
+      ],
+      "cancelled": {
+        "accessible": {
+          "focused": true,
+          "name": "Picture",
+          "role": "button",
+          "value": "Lighthouse.png"
+        },
+        "bounds": [
+          24.0,
+          56.0,
+          320.0,
+          32.0
+        ],
+        "changes": 1,
+        "disabled_bounds": [
+          24.0,
+          100.0,
+          320.0,
+          32.0
+        ],
+        "entries": [
+          [
+            "picture",
+            "Lighthouse.png"
+          ]
+        ],
+        "files": [
+          "Lighthouse.png"
+        ],
+        "focus": "picture",
+        "missing": false,
+        "name": "cancelled",
+        "submits": 0
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "multiple": true,
+      "states": [
+        {
+          "browser": {
+            "name": "empty",
+            "files": [],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "missing": false,
+            "focus": null,
+            "changes": 0,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              32
+            ],
+            "disabled_bounds": [
+              24,
+              100,
+              320,
+              32
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "10px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.985 0 0)",
+              "button": [
+                "24px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              32.0
+            ],
+            "changes": 0,
+            "disabled_bounds": [
+              24.0,
+              100.0,
+              320.0,
+              32.0
+            ],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "files": [],
+            "focus": null,
+            "missing": false,
+            "name": "empty",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "selected",
+            "files": [
+              "Lighthouse.png",
+              "雨.jpg"
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ],
+              [
+                "picture",
+                "雨.jpg"
+              ]
+            ],
+            "missing": false,
+            "focus": "picture",
+            "changes": 1,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              32
+            ],
+            "disabled_bounds": [
+              24,
+              100,
+              320,
+              32
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "10px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.985 0 0)",
+              "button": [
+                "24px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "2 files",
+              "focused": true
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": true,
+              "name": "Picture",
+              "role": "button",
+              "value": "2 files"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              32.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              100.0,
+              320.0,
+              32.0
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ],
+              [
+                "picture",
+                "雨.jpg"
+              ]
+            ],
+            "files": [
+              "Lighthouse.png",
+              "雨.jpg"
+            ],
+            "focus": "picture",
+            "missing": false,
+            "name": "selected",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "tab",
+            "files": [
+              "Lighthouse.png",
+              "雨.jpg"
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ],
+              [
+                "picture",
+                "雨.jpg"
+              ]
+            ],
+            "missing": false,
+            "focus": "Submit",
+            "changes": 1,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              32
+            ],
+            "disabled_bounds": [
+              24,
+              100,
+              320,
+              32
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "10px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.985 0 0)",
+              "button": [
+                "24px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "2 files",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "2 files"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              32.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              100.0,
+              320.0,
+              32.0
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ],
+              [
+                "picture",
+                "雨.jpg"
+              ]
+            ],
+            "files": [
+              "Lighthouse.png",
+              "雨.jpg"
+            ],
+            "focus": "Submit",
+            "missing": false,
+            "name": "tab",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "submit",
+            "files": [
+              "Lighthouse.png",
+              "雨.jpg"
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ],
+              [
+                "picture",
+                "雨.jpg"
+              ]
+            ],
+            "missing": false,
+            "focus": "Submit",
+            "changes": 1,
+            "submits": 1,
+            "bounds": [
+              24,
+              56,
+              320,
+              32
+            ],
+            "disabled_bounds": [
+              24,
+              100,
+              320,
+              32
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "10px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.985 0 0)",
+              "button": [
+                "24px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "2 files",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "2 files"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              32.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              100.0,
+              320.0,
+              32.0
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ],
+              [
+                "picture",
+                "雨.jpg"
+              ]
+            ],
+            "files": [
+              "Lighthouse.png",
+              "雨.jpg"
+            ],
+            "focus": "Submit",
+            "missing": false,
+            "name": "submit",
+            "submits": 1
+          }
+        },
+        {
+          "browser": {
+            "name": "reset",
+            "files": [],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "missing": false,
+            "focus": "Reset",
+            "changes": 1,
+            "submits": 1,
+            "bounds": [
+              24,
+              56,
+              320,
+              32
+            ],
+            "disabled_bounds": [
+              24,
+              100,
+              320,
+              32
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "10px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.985 0 0)",
+              "button": [
+                "24px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              32.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              100.0,
+              320.0,
+              32.0
+            ],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "files": [],
+            "focus": "Reset",
+            "missing": false,
+            "name": "reset",
+            "submits": 1
+          }
+        }
+      ],
+      "cancelled": {
+        "accessible": {
+          "focused": true,
+          "name": "Picture",
+          "role": "button",
+          "value": "2 files"
+        },
+        "bounds": [
+          24.0,
+          56.0,
+          320.0,
+          32.0
+        ],
+        "changes": 1,
+        "disabled_bounds": [
+          24.0,
+          100.0,
+          320.0,
+          32.0
+        ],
+        "entries": [
+          [
+            "picture",
+            "Lighthouse.png"
+          ],
+          [
+            "picture",
+            "雨.jpg"
+          ]
+        ],
+        "files": [
+          "Lighthouse.png",
+          "雨.jpg"
+        ],
+        "focus": "picture",
+        "missing": false,
+        "name": "cancelled",
+        "submits": 0
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "multiple": false,
+      "states": [
+        {
+          "browser": {
+            "name": "empty",
+            "files": [],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "missing": true,
+            "focus": null,
+            "changes": 0,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              36
+            ],
+            "disabled_bounds": [
+              24,
+              104,
+              320,
+              36
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "8px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.145 0 0)",
+              "button": [
+                "28px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              36.0
+            ],
+            "changes": 0,
+            "disabled_bounds": [
+              24.0,
+              104.0,
+              320.0,
+              36.0
+            ],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "files": [],
+            "focus": null,
+            "missing": true,
+            "name": "empty",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "invalid-submit",
+            "files": [],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "missing": true,
+            "focus": "picture",
+            "changes": 0,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              36
+            ],
+            "disabled_bounds": [
+              24,
+              104,
+              320,
+              36
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "8px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.145 0 0)",
+              "button": [
+                "28px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen",
+              "focused": true
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": true,
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              36.0
+            ],
+            "changes": 0,
+            "disabled_bounds": [
+              24.0,
+              104.0,
+              320.0,
+              36.0
+            ],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "files": [],
+            "focus": "picture",
+            "missing": true,
+            "name": "invalid-submit",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "selected",
+            "files": [
+              "Lighthouse.png"
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ]
+            ],
+            "missing": false,
+            "focus": "picture",
+            "changes": 1,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              36
+            ],
+            "disabled_bounds": [
+              24,
+              104,
+              320,
+              36
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "8px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.145 0 0)",
+              "button": [
+                "28px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "Lighthouse.png",
+              "focused": true
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": true,
+              "name": "Picture",
+              "role": "button",
+              "value": "Lighthouse.png"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              36.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              104.0,
+              320.0,
+              36.0
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ]
+            ],
+            "files": [
+              "Lighthouse.png"
+            ],
+            "focus": "picture",
+            "missing": false,
+            "name": "selected",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "tab",
+            "files": [
+              "Lighthouse.png"
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ]
+            ],
+            "missing": false,
+            "focus": "Submit",
+            "changes": 1,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              36
+            ],
+            "disabled_bounds": [
+              24,
+              104,
+              320,
+              36
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "8px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.145 0 0)",
+              "button": [
+                "28px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "Lighthouse.png",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "Lighthouse.png"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              36.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              104.0,
+              320.0,
+              36.0
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ]
+            ],
+            "files": [
+              "Lighthouse.png"
+            ],
+            "focus": "Submit",
+            "missing": false,
+            "name": "tab",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "submit",
+            "files": [
+              "Lighthouse.png"
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ]
+            ],
+            "missing": false,
+            "focus": "Submit",
+            "changes": 1,
+            "submits": 1,
+            "bounds": [
+              24,
+              56,
+              320,
+              36
+            ],
+            "disabled_bounds": [
+              24,
+              104,
+              320,
+              36
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "8px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.145 0 0)",
+              "button": [
+                "28px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "Lighthouse.png",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "Lighthouse.png"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              36.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              104.0,
+              320.0,
+              36.0
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ]
+            ],
+            "files": [
+              "Lighthouse.png"
+            ],
+            "focus": "Submit",
+            "missing": false,
+            "name": "submit",
+            "submits": 1
+          }
+        },
+        {
+          "browser": {
+            "name": "reset",
+            "files": [],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "missing": true,
+            "focus": "Reset",
+            "changes": 1,
+            "submits": 1,
+            "bounds": [
+              24,
+              56,
+              320,
+              36
+            ],
+            "disabled_bounds": [
+              24,
+              104,
+              320,
+              36
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "8px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.145 0 0)",
+              "button": [
+                "28px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              36.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              104.0,
+              320.0,
+              36.0
+            ],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "files": [],
+            "focus": "Reset",
+            "missing": true,
+            "name": "reset",
+            "submits": 1
+          }
+        }
+      ],
+      "cancelled": {
+        "accessible": {
+          "focused": true,
+          "name": "Picture",
+          "role": "button",
+          "value": "Lighthouse.png"
+        },
+        "bounds": [
+          24.0,
+          56.0,
+          320.0,
+          36.0
+        ],
+        "changes": 1,
+        "disabled_bounds": [
+          24.0,
+          104.0,
+          320.0,
+          36.0
+        ],
+        "entries": [
+          [
+            "picture",
+            "Lighthouse.png"
+          ]
+        ],
+        "files": [
+          "Lighthouse.png"
+        ],
+        "focus": "picture",
+        "missing": false,
+        "name": "cancelled",
+        "submits": 0
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "multiple": true,
+      "states": [
+        {
+          "browser": {
+            "name": "empty",
+            "files": [],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "missing": false,
+            "focus": null,
+            "changes": 0,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              36
+            ],
+            "disabled_bounds": [
+              24,
+              104,
+              320,
+              36
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "8px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.145 0 0)",
+              "button": [
+                "28px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              36.0
+            ],
+            "changes": 0,
+            "disabled_bounds": [
+              24.0,
+              104.0,
+              320.0,
+              36.0
+            ],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "files": [],
+            "focus": null,
+            "missing": false,
+            "name": "empty",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "selected",
+            "files": [
+              "Lighthouse.png",
+              "雨.jpg"
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ],
+              [
+                "picture",
+                "雨.jpg"
+              ]
+            ],
+            "missing": false,
+            "focus": "picture",
+            "changes": 1,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              36
+            ],
+            "disabled_bounds": [
+              24,
+              104,
+              320,
+              36
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "8px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.145 0 0)",
+              "button": [
+                "28px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "2 files",
+              "focused": true
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": true,
+              "name": "Picture",
+              "role": "button",
+              "value": "2 files"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              36.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              104.0,
+              320.0,
+              36.0
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ],
+              [
+                "picture",
+                "雨.jpg"
+              ]
+            ],
+            "files": [
+              "Lighthouse.png",
+              "雨.jpg"
+            ],
+            "focus": "picture",
+            "missing": false,
+            "name": "selected",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "tab",
+            "files": [
+              "Lighthouse.png",
+              "雨.jpg"
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ],
+              [
+                "picture",
+                "雨.jpg"
+              ]
+            ],
+            "missing": false,
+            "focus": "Submit",
+            "changes": 1,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              36
+            ],
+            "disabled_bounds": [
+              24,
+              104,
+              320,
+              36
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "8px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.145 0 0)",
+              "button": [
+                "28px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "2 files",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "2 files"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              36.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              104.0,
+              320.0,
+              36.0
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ],
+              [
+                "picture",
+                "雨.jpg"
+              ]
+            ],
+            "files": [
+              "Lighthouse.png",
+              "雨.jpg"
+            ],
+            "focus": "Submit",
+            "missing": false,
+            "name": "tab",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "submit",
+            "files": [
+              "Lighthouse.png",
+              "雨.jpg"
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ],
+              [
+                "picture",
+                "雨.jpg"
+              ]
+            ],
+            "missing": false,
+            "focus": "Submit",
+            "changes": 1,
+            "submits": 1,
+            "bounds": [
+              24,
+              56,
+              320,
+              36
+            ],
+            "disabled_bounds": [
+              24,
+              104,
+              320,
+              36
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "8px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.145 0 0)",
+              "button": [
+                "28px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "2 files",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "2 files"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              36.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              104.0,
+              320.0,
+              36.0
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ],
+              [
+                "picture",
+                "雨.jpg"
+              ]
+            ],
+            "files": [
+              "Lighthouse.png",
+              "雨.jpg"
+            ],
+            "focus": "Submit",
+            "missing": false,
+            "name": "submit",
+            "submits": 1
+          }
+        },
+        {
+          "browser": {
+            "name": "reset",
+            "files": [],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "missing": false,
+            "focus": "Reset",
+            "changes": 1,
+            "submits": 1,
+            "bounds": [
+              24,
+              56,
+              320,
+              36
+            ],
+            "disabled_bounds": [
+              24,
+              104,
+              320,
+              36
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "8px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.145 0 0)",
+              "button": [
+                "28px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              36.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              104.0,
+              320.0,
+              36.0
+            ],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "files": [],
+            "focus": "Reset",
+            "missing": false,
+            "name": "reset",
+            "submits": 1
+          }
+        }
+      ],
+      "cancelled": {
+        "accessible": {
+          "focused": true,
+          "name": "Picture",
+          "role": "button",
+          "value": "2 files"
+        },
+        "bounds": [
+          24.0,
+          56.0,
+          320.0,
+          36.0
+        ],
+        "changes": 1,
+        "disabled_bounds": [
+          24.0,
+          104.0,
+          320.0,
+          36.0
+        ],
+        "entries": [
+          [
+            "picture",
+            "Lighthouse.png"
+          ],
+          [
+            "picture",
+            "雨.jpg"
+          ]
+        ],
+        "files": [
+          "Lighthouse.png",
+          "雨.jpg"
+        ],
+        "focus": "picture",
+        "missing": false,
+        "name": "cancelled",
+        "submits": 0
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "multiple": false,
+      "states": [
+        {
+          "browser": {
+            "name": "empty",
+            "files": [],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "missing": true,
+            "focus": null,
+            "changes": 0,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              36
+            ],
+            "disabled_bounds": [
+              24,
+              104,
+              320,
+              36
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "8px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.985 0 0)",
+              "button": [
+                "28px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              36.0
+            ],
+            "changes": 0,
+            "disabled_bounds": [
+              24.0,
+              104.0,
+              320.0,
+              36.0
+            ],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "files": [],
+            "focus": null,
+            "missing": true,
+            "name": "empty",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "invalid-submit",
+            "files": [],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "missing": true,
+            "focus": "picture",
+            "changes": 0,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              36
+            ],
+            "disabled_bounds": [
+              24,
+              104,
+              320,
+              36
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "8px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.985 0 0)",
+              "button": [
+                "28px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen",
+              "focused": true
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": true,
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              36.0
+            ],
+            "changes": 0,
+            "disabled_bounds": [
+              24.0,
+              104.0,
+              320.0,
+              36.0
+            ],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "files": [],
+            "focus": "picture",
+            "missing": true,
+            "name": "invalid-submit",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "selected",
+            "files": [
+              "Lighthouse.png"
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ]
+            ],
+            "missing": false,
+            "focus": "picture",
+            "changes": 1,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              36
+            ],
+            "disabled_bounds": [
+              24,
+              104,
+              320,
+              36
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "8px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.985 0 0)",
+              "button": [
+                "28px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "Lighthouse.png",
+              "focused": true
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": true,
+              "name": "Picture",
+              "role": "button",
+              "value": "Lighthouse.png"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              36.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              104.0,
+              320.0,
+              36.0
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ]
+            ],
+            "files": [
+              "Lighthouse.png"
+            ],
+            "focus": "picture",
+            "missing": false,
+            "name": "selected",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "tab",
+            "files": [
+              "Lighthouse.png"
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ]
+            ],
+            "missing": false,
+            "focus": "Submit",
+            "changes": 1,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              36
+            ],
+            "disabled_bounds": [
+              24,
+              104,
+              320,
+              36
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "8px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.985 0 0)",
+              "button": [
+                "28px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "Lighthouse.png",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "Lighthouse.png"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              36.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              104.0,
+              320.0,
+              36.0
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ]
+            ],
+            "files": [
+              "Lighthouse.png"
+            ],
+            "focus": "Submit",
+            "missing": false,
+            "name": "tab",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "submit",
+            "files": [
+              "Lighthouse.png"
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ]
+            ],
+            "missing": false,
+            "focus": "Submit",
+            "changes": 1,
+            "submits": 1,
+            "bounds": [
+              24,
+              56,
+              320,
+              36
+            ],
+            "disabled_bounds": [
+              24,
+              104,
+              320,
+              36
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "8px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.985 0 0)",
+              "button": [
+                "28px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "Lighthouse.png",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "Lighthouse.png"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              36.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              104.0,
+              320.0,
+              36.0
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ]
+            ],
+            "files": [
+              "Lighthouse.png"
+            ],
+            "focus": "Submit",
+            "missing": false,
+            "name": "submit",
+            "submits": 1
+          }
+        },
+        {
+          "browser": {
+            "name": "reset",
+            "files": [],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "missing": true,
+            "focus": "Reset",
+            "changes": 1,
+            "submits": 1,
+            "bounds": [
+              24,
+              56,
+              320,
+              36
+            ],
+            "disabled_bounds": [
+              24,
+              104,
+              320,
+              36
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "8px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.985 0 0)",
+              "button": [
+                "28px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              36.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              104.0,
+              320.0,
+              36.0
+            ],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "files": [],
+            "focus": "Reset",
+            "missing": true,
+            "name": "reset",
+            "submits": 1
+          }
+        }
+      ],
+      "cancelled": {
+        "accessible": {
+          "focused": true,
+          "name": "Picture",
+          "role": "button",
+          "value": "Lighthouse.png"
+        },
+        "bounds": [
+          24.0,
+          56.0,
+          320.0,
+          36.0
+        ],
+        "changes": 1,
+        "disabled_bounds": [
+          24.0,
+          104.0,
+          320.0,
+          36.0
+        ],
+        "entries": [
+          [
+            "picture",
+            "Lighthouse.png"
+          ]
+        ],
+        "files": [
+          "Lighthouse.png"
+        ],
+        "focus": "picture",
+        "missing": false,
+        "name": "cancelled",
+        "submits": 0
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "multiple": true,
+      "states": [
+        {
+          "browser": {
+            "name": "empty",
+            "files": [],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "missing": false,
+            "focus": null,
+            "changes": 0,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              36
+            ],
+            "disabled_bounds": [
+              24,
+              104,
+              320,
+              36
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "8px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.985 0 0)",
+              "button": [
+                "28px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              36.0
+            ],
+            "changes": 0,
+            "disabled_bounds": [
+              24.0,
+              104.0,
+              320.0,
+              36.0
+            ],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "files": [],
+            "focus": null,
+            "missing": false,
+            "name": "empty",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "selected",
+            "files": [
+              "Lighthouse.png",
+              "雨.jpg"
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ],
+              [
+                "picture",
+                "雨.jpg"
+              ]
+            ],
+            "missing": false,
+            "focus": "picture",
+            "changes": 1,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              36
+            ],
+            "disabled_bounds": [
+              24,
+              104,
+              320,
+              36
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "8px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.985 0 0)",
+              "button": [
+                "28px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "2 files",
+              "focused": true
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": true,
+              "name": "Picture",
+              "role": "button",
+              "value": "2 files"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              36.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              104.0,
+              320.0,
+              36.0
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ],
+              [
+                "picture",
+                "雨.jpg"
+              ]
+            ],
+            "files": [
+              "Lighthouse.png",
+              "雨.jpg"
+            ],
+            "focus": "picture",
+            "missing": false,
+            "name": "selected",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "tab",
+            "files": [
+              "Lighthouse.png",
+              "雨.jpg"
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ],
+              [
+                "picture",
+                "雨.jpg"
+              ]
+            ],
+            "missing": false,
+            "focus": "Submit",
+            "changes": 1,
+            "submits": 0,
+            "bounds": [
+              24,
+              56,
+              320,
+              36
+            ],
+            "disabled_bounds": [
+              24,
+              104,
+              320,
+              36
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "8px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.985 0 0)",
+              "button": [
+                "28px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "2 files",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "2 files"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              36.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              104.0,
+              320.0,
+              36.0
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ],
+              [
+                "picture",
+                "雨.jpg"
+              ]
+            ],
+            "files": [
+              "Lighthouse.png",
+              "雨.jpg"
+            ],
+            "focus": "Submit",
+            "missing": false,
+            "name": "tab",
+            "submits": 0
+          }
+        },
+        {
+          "browser": {
+            "name": "submit",
+            "files": [
+              "Lighthouse.png",
+              "雨.jpg"
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ],
+              [
+                "picture",
+                "雨.jpg"
+              ]
+            ],
+            "missing": false,
+            "focus": "Submit",
+            "changes": 1,
+            "submits": 1,
+            "bounds": [
+              24,
+              56,
+              320,
+              36
+            ],
+            "disabled_bounds": [
+              24,
+              104,
+              320,
+              36
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "8px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.985 0 0)",
+              "button": [
+                "28px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "2 files",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "2 files"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              36.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              104.0,
+              320.0,
+              36.0
+            ],
+            "entries": [
+              [
+                "picture",
+                "Lighthouse.png"
+              ],
+              [
+                "picture",
+                "雨.jpg"
+              ]
+            ],
+            "files": [
+              "Lighthouse.png",
+              "雨.jpg"
+            ],
+            "focus": "Submit",
+            "missing": false,
+            "name": "submit",
+            "submits": 1
+          }
+        },
+        {
+          "browser": {
+            "name": "reset",
+            "files": [],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "missing": false,
+            "focus": "Reset",
+            "changes": 1,
+            "submits": 1,
+            "bounds": [
+              24,
+              56,
+              320,
+              36
+            ],
+            "disabled_bounds": [
+              24,
+              104,
+              320,
+              36
+            ],
+            "style": {
+              "font": "16px",
+              "radius": "8px",
+              "padding": [
+                "10px",
+                "4px"
+              ],
+              "color": "oklch(0.985 0 0)",
+              "button": [
+                "28px",
+                "14px",
+                "500",
+                "4px"
+              ]
+            },
+            "accessible": {
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen",
+              "focused": false
+            }
+          },
+          "native": {
+            "accessible": {
+              "focused": false,
+              "name": "Picture",
+              "role": "button",
+              "value": "No file chosen"
+            },
+            "bounds": [
+              24.0,
+              56.0,
+              320.0,
+              36.0
+            ],
+            "changes": 1,
+            "disabled_bounds": [
+              24.0,
+              104.0,
+              320.0,
+              36.0
+            ],
+            "entries": [
+              [
+                "picture",
+                ""
+              ]
+            ],
+            "files": [],
+            "focus": "Reset",
+            "missing": false,
+            "name": "reset",
+            "submits": 1
+          }
+        }
+      ],
+      "cancelled": {
+        "accessible": {
+          "focused": true,
+          "name": "Picture",
+          "role": "button",
+          "value": "2 files"
+        },
+        "bounds": [
+          24.0,
+          56.0,
+          320.0,
+          36.0
+        ],
+        "changes": 1,
+        "disabled_bounds": [
+          24.0,
+          104.0,
+          320.0,
+          36.0
+        ],
+        "entries": [
+          [
+            "picture",
+            "Lighthouse.png"
+          ],
+          [
+            "picture",
+            "雨.jpg"
+          ]
+        ],
+        "files": [
+          "Lighthouse.png",
+          "雨.jpg"
+        ],
+        "focus": "picture",
+        "missing": false,
+        "name": "cancelled",
+        "submits": 0
+      }
+    }
+  ]
+}

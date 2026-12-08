@@ -123,6 +123,43 @@ pub struct ControlColors {
     pub ring: Color,
 }
 
+pub(crate) fn input_frame_colors(
+    t: Tokens,
+    style: Style,
+    focused: bool,
+    disabled: bool,
+    invalid: bool,
+    sidebar: bool,
+) -> ControlColors {
+    let dark = t.mode == Mode::Dark;
+    ControlColors {
+        background: if disabled && style == Style::Nova {
+            alpha(t.input, if dark { 0.8 } else { 0.5 })
+        } else if dark {
+            alpha(t.input, 0.3)
+        } else if sidebar {
+            t.background
+        } else {
+            Color::TRANSPARENT
+        },
+        foreground: t.foreground,
+        border: if invalid {
+            alpha(t.destructive, if dark { 0.5 } else { 1.0 })
+        } else if focused && !disabled {
+            t.ring
+        } else {
+            t.input
+        },
+        ring: if invalid {
+            alpha(t.destructive, if dark { 0.4 } else { 0.2 })
+        } else if focused && !disabled {
+            alpha(t.ring, 0.5)
+        } else {
+            Color::TRANSPARENT
+        },
+    }
+}
+
 pub(crate) fn button_colors(
     t: Tokens,
     variant: Variant,

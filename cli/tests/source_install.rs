@@ -254,6 +254,8 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
     assert!(app.join("src/widgets/dialog.rs").is_file());
     success(installed(root, &["add", "-p", "app", "message-scroller"]));
     success(installed(root, &["add", "-p", "app", "input-otp"]));
+    success(installed(root, &["add", "-p", "app", "input"]));
+    assert!(app.join("src/widgets/input/file/view.rs").is_file());
     assert!(!app.join("src/widgets/dropdown_menu/model.rs").exists());
     success(installed(root, &["add", "-p", "app", "context-menu"]));
     assert!(app.join("src/widgets/context_menu/trigger.rs").is_file());
@@ -323,13 +325,14 @@ struct NativeSplit {
 }
 use gfx_ui::{build::{BuildContext, Widget}, testing::{with_build_context, settled_semantic_snapshot}, macros::component, elements::Rect, layout::StyleExt, prelude::{px, flex_row}};
 use widgets::message_scroller::{Behavior, MessageScroller, MessageScrollerButton, MessageScrollerItem, MessageScrollerItemProps, MessageScrollerProvider, MessageScrollerViewport};
-use widgets::{form::{Form,FieldProps},input::{Input,InputState,InputProps,InputEvents},input_otp::{InputOTP,InputOTPProps,InputOTPState}};
-#[component(hierarchy:root {form {input otp}})]
+use widgets::{form::{Form,FieldProps},input::{FileInput,FileInputProps,FileInputState,Input,InputState,InputProps,InputEvents},input_otp::{InputOTP,InputOTPProps,InputOTPState}};
+#[component(hierarchy:root {form {input otp file}})]
 struct NativeForm {
     #[child] root:Rect,
     #[child] form:Form,
     #[child] input:Input,
     #[child] otp:InputOTP,
+    #[child] file:FileInput,
 }
 #[component(hierarchy:root {viewport end})]
 struct NativeTranscript {
@@ -848,6 +851,12 @@ fn main() {
         let owner=form.form.context();
         owner.bind(ctx,form.input.as_ref(),FieldProps{name:Some("note")}).unwrap();
         assert_eq!(owner.data(ctx).unwrap().get("note"),Some("owned value"));
+        let file = FileInputState::default();
+        file.required.set(true);
+        form.file.configure(ctx,&theme,&file,FileInputProps{accessible_name:"Picture",..Default::default()},None).unwrap();
+        owner.bind(ctx,form.file.as_ref(),FieldProps{name:Some("picture")}).unwrap();
+        assert_eq!(owner.data(ctx).unwrap().get("picture"),Some(""));
+        assert!(!owner.check_validity(ctx).unwrap());
         let code = InputOTPState::new("123456");
         form.otp.configure(ctx,&theme,&code,InputOTPProps{max_length:6,accessible_name:"Code",..Default::default()},Default::default()).unwrap();
         owner.bind(ctx,form.otp.as_ref(),FieldProps{name:Some("otp")}).unwrap();

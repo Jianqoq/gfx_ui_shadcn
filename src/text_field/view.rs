@@ -9,8 +9,8 @@ use crate::{
     button_group::{ButtonGroupItem, ring_radius},
     label::LabelLink,
     motion,
-    style::{ControlColors, Style},
-    theme::{FONT_FAMILY, Mode as ThemeMode, Theme, Tokens, alpha},
+    style::{ControlColors, Style, input_frame_colors},
+    theme::{FONT_FAMILY, Theme, alpha},
 };
 use gfx_ui::{
     Brush, Color,
@@ -39,42 +39,6 @@ pub(crate) struct EditorProjection {
     /// The opaque visual surface measures the transparent editor's input line.
     pub height: StateCell<f32>,
     pub family: Family,
-}
-fn palette(
-    t: Tokens,
-    style: Style,
-    focused: bool,
-    disabled: bool,
-    invalid: bool,
-    sidebar: bool,
-) -> ControlColors {
-    let dark = t.mode == ThemeMode::Dark;
-    ControlColors {
-        background: if disabled && style == Style::Nova {
-            alpha(t.input, if dark { 0.8 } else { 0.5 })
-        } else if dark {
-            alpha(t.input, 0.3)
-        } else if sidebar {
-            t.background
-        } else {
-            Color::TRANSPARENT
-        },
-        foreground: t.foreground,
-        border: if invalid {
-            alpha(t.destructive, if dark { 0.5 } else { 1.0 })
-        } else if focused && !disabled {
-            t.ring
-        } else {
-            t.input
-        },
-        ring: if invalid {
-            alpha(t.destructive, if dark { 0.4 } else { 0.2 })
-        } else if focused && !disabled {
-            alpha(t.ring, 0.5)
-        } else {
-            Color::TRANSPARENT
-        },
-    }
 }
 #[component(hierarchy:root {surface {viewport {content {text placeholder} caret}} ring resize},initialize:initialize,prepare:prepare)]
 pub struct TextControl {
@@ -541,7 +505,7 @@ impl TextControl {
                 focus.dependency(),
             ],
             move || {
-                let mut colors = palette(
+                let mut colors = input_frame_colors(
                     tokens.get_val(),
                     style.get_val(),
                     focus.get_val(),
@@ -805,26 +769,26 @@ mod palette_tests {
 
     #[test]
     fn sidebar_background_yields_to_dark_and_disabled_input_recipes() {
-        let light = Tokens::neutral(ThemeMode::Light);
-        let dark = Tokens::neutral(ThemeMode::Dark);
+        let light = crate::theme::Tokens::neutral(crate::theme::Mode::Light);
+        let dark = crate::theme::Tokens::neutral(crate::theme::Mode::Dark);
         assert_eq!(
-            palette(light, Style::Vega, false, false, false, true).background,
+            input_frame_colors(light, Style::Vega, false, false, false, true).background,
             light.background
         );
         assert_eq!(
-            palette(dark, Style::Vega, false, false, false, true).background,
+            input_frame_colors(dark, Style::Vega, false, false, false, true).background,
             alpha(dark.input, 0.3)
         );
         assert_eq!(
-            palette(light, Style::Nova, false, true, false, true).background,
+            input_frame_colors(light, Style::Nova, false, true, false, true).background,
             alpha(light.input, 0.5)
         );
         assert_eq!(
-            palette(dark, Style::Nova, false, true, false, true).background,
+            input_frame_colors(dark, Style::Nova, false, true, false, true).background,
             alpha(dark.input, 0.8)
         );
         assert_eq!(
-            palette(light, Style::Vega, false, false, false, false).background,
+            input_frame_colors(light, Style::Vega, false, false, false, false).background,
             Color::TRANSPARENT
         );
     }

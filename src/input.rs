@@ -1,4 +1,8 @@
 //! Native translation of the official Base Input; editing policy lives in text_field.
+mod file;
+pub use file::{FileChangeHandler, FileInput, FileInputProps, FileInputState};
+pub use gfx_ui::platform::file_dialog::OpenFileOptions;
+
 pub use crate::text_field::{
     DEFAULT_INPUT_COLUMNS, TextFieldEvents as InputEvents, TextFieldProps as InputProps,
     TextFieldState as InputState, TextKeyHandler, TextKeyInput,
