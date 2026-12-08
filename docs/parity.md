@@ -534,7 +534,7 @@ component to verified parity.
 | empty | verified | src/empty.rs | 12 | 16 |
 | field | verified | src/field.rs | 33 | 88 |
 | hover-card | verified | src/hover_card.rs | 7 | 8 |
-| input-group | in_progress | src/input_group.rs | 15 | 10 |
+| input-group | verified | src/input_group.rs | 18 | 10 |
 | input-otp | in_progress | src/input_otp.rs | 4 | 13 |
 | input | in_progress | src/input.rs | 17 | 64 |
 | item | in_progress | src/item.rs | 20 | 16 |

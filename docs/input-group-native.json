@@ -1,0 +1,162 @@
+{
+  "platform": "Windows desktop, DX12",
+  "chromium": "158.0.8127.108",
+  "renderer": "2d754c6cfee47a941af27a28e0cc21226139992e",
+  "composition": {
+    "windows": 96,
+    "records": 396,
+    "unexpected_differences": [],
+    "native_focus_wraps": [
+      {
+        "scene": "nova-light-disabled",
+        "op": "shift-tab",
+        "field": "focused",
+        "actual": "outside",
+        "expected": null
+      },
+      {
+        "scene": "nova-light-disabled-invalid",
+        "op": "shift-tab",
+        "field": "focused",
+        "actual": "outside",
+        "expected": null
+      },
+      {
+        "scene": "nova-light-no-control",
+        "op": "shift-tab",
+        "field": "focused",
+        "actual": "outside",
+        "expected": null
+      },
+      {
+        "scene": "nova-dark-disabled",
+        "op": "shift-tab",
+        "field": "focused",
+        "actual": "outside",
+        "expected": null
+      },
+      {
+        "scene": "nova-dark-disabled-invalid",
+        "op": "shift-tab",
+        "field": "focused",
+        "actual": "outside",
+        "expected": null
+      },
+      {
+        "scene": "nova-dark-no-control",
+        "op": "shift-tab",
+        "field": "focused",
+        "actual": "outside",
+        "expected": null
+      },
+      {
+        "scene": "vega-light-disabled",
+        "op": "shift-tab",
+        "field": "focused",
+        "actual": "outside",
+        "expected": null
+      },
+      {
+        "scene": "vega-light-disabled-invalid",
+        "op": "shift-tab",
+        "field": "focused",
+        "actual": "outside",
+        "expected": null
+      },
+      {
+        "scene": "vega-light-no-control",
+        "op": "shift-tab",
+        "field": "focused",
+        "actual": "outside",
+        "expected": null
+      },
+      {
+        "scene": "vega-dark-disabled",
+        "op": "shift-tab",
+        "field": "focused",
+        "actual": "outside",
+        "expected": null
+      },
+      {
+        "scene": "vega-dark-disabled-invalid",
+        "op": "shift-tab",
+        "field": "focused",
+        "actual": "outside",
+        "expected": null
+      },
+      {
+        "scene": "vega-dark-no-control",
+        "op": "shift-tab",
+        "field": "focused",
+        "actual": "outside",
+        "expected": null
+      }
+    ]
+  },
+  "button_and_text": {
+    "windows": 48,
+    "records": 240,
+    "differences": []
+  },
+  "input_columns": {
+    "profiles": 8,
+    "widths": [
+      520,
+      920
+    ]
+  },
+  "button_group_compositions": {
+    "profiles": 8,
+    "widths": [
+      320,
+      520,
+      920
+    ],
+    "exception": "320px horizontal fit-content sizing on Taffy 0.15.1"
+  },
+  "form_actions": [
+    "validation focus",
+    "ordinary button",
+    "Enter submit",
+    "pointer submit",
+    "reset"
+  ],
+  "release": {
+    "passed": 1030,
+    "ignored_upstream_layout_cases": 3,
+    "format": true,
+    "clippy": true,
+    "standalone_source_install_compiled_and_ran": true
+  },
+  "executable_sha256": {
+    "input_groups": "f342134b3ab1fadde0dc9e8789582fde8fdf90cc979da5549c68e56b0868b7cb",
+    "input_group_parts": "b9e844b1cb4dd797ede99ccb447bddd75caac5e36698fa19acb5b1f407524de6",
+    "input_columns": "637592b5ba89c3fca91b7508e71dc0e010a23fd6c6376d5bbbd0a6a99c0d664f",
+    "button_group_input_group": "17892a3c1c6cfbd60984f36ed478c27d5c12542638d15db899f4df14bed9aef2",
+    "input_group_form": "0f8af5e241bd017db288f470146ed90bce5391fa0ef027dfdb5bdb57ebce6fbd"
+  },
+  "sources": {
+    "Cargo.toml": "777d25106213e311f6fb1559baaf786362dfeb31ba1d7f21f896d9a1d5f834bf",
+    "Cargo.lock": "06bf7aef274eb89a6304b792548435a66185b0d1bca9eacc2cff825f3672d3e4",
+    "src/input_group/button.rs": "21f9d710dd7078c55d55d434d6ef4010049726162adebf791bf53fb0ae8ef940",
+    "src/input_group/addon.rs": "7cc46a87d7b64d846d62985218ae30259fbff2508d18c1dc2cd23d2d596e9f52",
+    "src/input_group/group.rs": "0cfe6f0de5cea0546228e59e5885938d6f90daf99647e0566e2175f63c58fea9",
+    "src/input_group/control.rs": "4f1b888a7145f08b2788af23ff37fa6304d60382280771af3bbac0b652f9b61e",
+    "src/input_group/text.rs": "f2d65fc4b0f90f13efe28aafb3a3bffea897e3d2a228ae41fbb18496469bd253",
+    "src/input_group_context.rs": "24f69d3409b2846a5384c245d0e4a04525c4f244a1a2bbadcef57dd3e0ef23cb",
+    "examples/input_groups.rs": "e59046e02cb44de72e24e31643421ca3df0ebade32384138fc78d364ccb79a36",
+    "examples/input_group_parts.rs": "b80c2d79c8282e604e9e6135205bd8b03b46e113433dd797f7a051c7b52f27d4",
+    "examples/input_group_form.rs": "68cc616df13cf13841605d31c35ee01eff6bd6630c75666657ab671b7de75e38",
+    "examples/input_columns.rs": "921e770d50e1fb7f374307b7d4da3b20ed8ce4ed593c1c414aba80ec6f617b60",
+    "examples/button_group_input_group.rs": "ca4889c04f99603df574b9759c8e3beef94a9072ce117a7ce72d55331b162a7c",
+    "examples/support/button_group_input_group_fixture.rs": "7e0c540c2d72fb026cf7bca77a335a474180820ee99e6e56cbd202b8a7441081",
+    "tests/fixtures/input-group-browser.json": "6f3dffa6bf76a0c24edf20557647e560d870bac766f23178d9250e53ac1599c0",
+    "tests/fixtures/input-group-parts-browser.json": "09c61897dd47070deb6e0d5b0837c447f39f38d1b789396f6631fda58f449c0e",
+    "tests/fixtures/input-columns-browser.json": "f2dc1af6f21c88722b2c5e3044ea8669a4ef9b78c265356d8f2849249ee0fc9d",
+    "tests/fixtures/button-group-input-group-browser.json": "5e70cb2bdfe0defefd15d8978612ecdeb9401a33f44bddef18fdbe477fd828ca",
+    "tools/check_input_groups.py": "ff379fbf2292b043d906455c87b4ec72e0435a15fc963adaf12b23b260968eac",
+    "tools/check_input_group_parts.py": "03e47fb6f4b5cbebf93d8c75a4e3c5f7da7c5180752b9c9a6fc1709d3ab46c8b",
+    "upstream/base/input-group.tsx": "b1ed344e05b4161c240fff21b6e224fcc61cbe35d5a3aaa997de02c8fb25e1fe",
+    "upstream/manifest.json": "938b76a2a6e363da68b3391a59ae3e67642758415266720e4c8d48ffbe6e29e3"
+  }
+}

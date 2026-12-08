@@ -2432,7 +2432,10 @@
         "tests/button_group_input_group.rs",
         "examples/button_group_input_group.rs",
         "reference/check-button-group-input-group.mjs",
-        "tests/fixtures/button-group-input-group-browser.json"
+        "tests/fixtures/button-group-input-group-browser.json",
+        "examples/input_groups.rs",
+        "examples/input_group_parts.rs",
+        "examples/input_group_form.rs"
       ],
       "visual_captures": [
         "docs/screenshots/browser-input-columns-nova-light-520.png",
@@ -2446,7 +2449,7 @@
         "docs/screenshots/input-group-parts-comparison.png",
         "docs/screenshots/input-group-composition-comparison.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

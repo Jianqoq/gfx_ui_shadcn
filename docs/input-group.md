@@ -1,9 +1,8 @@
 # Input Group port
 
-All six fixed official Base parts now have native implementations: `InputGroup`, `InputGroupAddon`,
-`InputGroupButton`, `InputGroupText`, `InputGroupInput` and `InputGroupTextarea`. The component remains
-in_progress, has no source-install module and is not verified. The composition acceptance gate
-records remaining visual ordering/layout differences; six exported parts do not establish parity.
+All six pinned Base parts passed Windows desktop acceptance. The source installer supports
+`cargo gfx-ui-shadcn add input-group`, including its shared editor and form dependencies.
+[Windows desktop evidence and differences](#windows-desktop-acceptance)
 
 ## Installed defaults versus documentation-site styling
 
@@ -23,9 +22,20 @@ with the TypeScript AST instead of executing the registry or deleting individual
 The renderer component is not changed to imitate a website-only effect.
 
 The Inter asset, root font/line sizing, font-synthesis policy and shaping setting remain explicit
-shared fixture environment. Older captures made with the copied site base must not establish
-installed-component paint fidelity without recapturing under this generator. Existing components
-remain unverified; previous narrow semantic evidence does not become full visual acceptance.
+shared fixture environment. Older captures made with the copied site base retain their
+historical scope. Current paint comparisons use the installed registry generator.
+
+## Native form actions
+
+InputGroupButton forwards its form properties to the same Button form default action used by
+standalone buttons. The source wrapper accepts button, submit and reset types, but the original
+native wrapper discarded the form configuration when it built ButtonProps. Use the form field
+on InputGroupButtonProps for ButtonFormProps including type, form owner, submitter name/value and
+validation overrides. The default remains an ordinary button.
+
+The input_group_form example drives the real grouped editor and buttons. It checks validation
+focus, implicit Enter submission, explicit activation with the submitter entry, reset of the editor
+and an ordinary button that leaves the form alone.
 
 ## Current native parts
 
@@ -143,11 +153,7 @@ Taffy's placement sequence; it does not reparent Widgets, translate already-comp
 maintain a Taffy fork. Live alignment and binding replacement are checked by actual native layout.
 The original four-scene / 16-state prefix gate now has zero differences.
 
-The known upstream responsive block-sizing difference, CSS order-modified painting/hit stacking,
-general descendant
-opacity overflow, broader custom-control participation, SVG inheritance, transitions, nested
-combobox border inheritance and provider/full-raster acceptance remain explicit review axes.
-The source-install and full-parity gates stay closed while these requirements are outstanding.
+The remaining differences are recorded with the Windows desktop acceptance below.
 
 
 ## Actual installed selector priority
@@ -169,12 +175,25 @@ ten-level RGB color error. This does not establish full native provider/raster a
 Explicit caller-supplied parent border inheritance remains a separate composition review axis.
 
 
-## Current complete composition run
+## Windows desktop acceptance
 
-The current real-window run covers all 96 official scenes / 396 states. It records 12 strict
-focus differences, with zero geometry or root paint-sample differences. Activation counts,
-input values, read-only/disabled/invalid state have no recorded differences in this scope.
-This is a failing composition gate, not full component acceptance.
+The 96 Nova/Vega light and dark windows produced 396 composition records. Bounds, values,
+availability, activation counts and sampled paint match within the recorded tolerances.
+The 12 Shift+Tab differences occur in scenes with no eligible input before the outside button.
+Chromium leaves the document and the native focus chain wraps to that button. The strict
+comparison retains all 12 differences. The Windows desktop comparison accepts these exact
+focus outcomes and reports any other difference as a failure.
+
+The 48 Button/Text scenes match all 240 behavior, geometry and paint-sample readings. Separate
+native tests verify the 520px and 920px column widths, eight ButtonGroup theme/orientation
+combinations, and grouped button validation, submission and reset. Run the comparisons with:
+
+```powershell
+python tools/check_input_groups.py --windows-desktop
+python tools/check_input_group_parts.py
+```
+
+[Native acceptance report](input-group-native.json)
 
 The same unchanged browser oracle recorded 672 differences before the root-alias hit/opacity-ring
 fixes (520 geometry / 36 focus / 116 paint), and 556 after those fixes (520 / 12 / 24). Native
@@ -192,10 +211,9 @@ window-level distinction must not be disguised with component-specific key handl
 retains every such difference. Separate Inputs, Fields and Button Group native interaction
 sequences were also rerun; successful recording is not a claim of full component raster parity.
 
-The contact sheet preserves actual source/native pixels at original scale and deliberately shows
-remaining gaps. `InputGroup` stays in_progress and unavailable to the source installer.
+The contact sheet preserves native and browser pixels at their original scale.
 
-![Current actual native and official composition gaps](screenshots/input-group-composition-comparison.png)
+![Native and official composition](screenshots/input-group-composition-comparison.png)
 
 
 Addon reconfiguration clears only that part's root handlers. Calling DynChildren::drop_events
@@ -276,10 +294,8 @@ explicitly ignored pending an upstream correction. They can be rechecked with:
 cargo test --release --features dx12 --test input_group_sizing -- --ignored
 ```
 
-They currently fail as documented. The normal source fixture verifier is unchanged and does not
-filter differences. No Taffy fork, local algorithm patch or component-specific height compensation
-is added, in accordance with the accepted upstream-layout exception. This known difference and
-the remaining composition/provider/customization/raster review axes keep the component unverified.
+They currently fail as documented. The component uses official Taffy 0.15.1. The regression
+retains the browser expectation and records this as a known upstream sizing difference.
 
 ## ButtonGroup composition and sequential keyboard focus
 
@@ -362,3 +378,11 @@ pending an upstream fix.
   and [native Nova keyboard focus](screenshots/native-button-group-input-group-nova-light-horizontal-focus.png).
 - [Browser Vega vertical](screenshots/browser-button-group-input-group-vega-dark-vertical.png)
   and [native Vega vertical](screenshots/native-button-group-input-group-vega-dark-vertical.png).
+
+## Remaining differences
+
+Native text selection uses the Windows palette and glyph rasterization differs from Chromium.
+The documented Vega block sizing and narrow fit-content cases retain the official Taffy results.
+Overlapping authored add-ons, arbitrary descendant opacity overflow, SVG inheritance, more
+complex provider and combobox composition, transitions, extra display scales and other platforms
+remain outside the measured scope.

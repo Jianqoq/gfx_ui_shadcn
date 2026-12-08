@@ -1,7 +1,7 @@
 //! Input Group buttons retain ordinary Button activation and its native focus/availability policy.
 use crate::{
     bindings::Bindings,
-    button::{Button, ButtonEvents, ButtonProps, ButtonSize, ButtonVariant},
+    button::{Button, ButtonEvents, ButtonFormProps, ButtonProps, ButtonSize, ButtonVariant},
     data::{Attributes, Provider},
     owner::Owner,
     style::Style,
@@ -49,6 +49,8 @@ pub struct InputGroupButtonProps<'a> {
     pub trailing_icon: Option<&'a str>,
     pub accessible_name: Option<&'a str>,
     pub has_popup: bool,
+    /// Forwards the source button's type and form attributes to the native Button.
+    pub form: ButtonFormProps<'a>,
 }
 impl Default for InputGroupButtonProps<'_> {
     fn default() -> Self {
@@ -64,6 +66,7 @@ impl Default for InputGroupButtonProps<'_> {
             trailing_icon: None,
             accessible_name: None,
             has_popup: false,
+            form: ButtonFormProps::default(),
         }
     }
 }
@@ -110,6 +113,7 @@ impl InputGroupButton {
                 trailing_icon: props.trailing_icon,
                 accessible_name: props.accessible_name,
                 has_popup: props.has_popup,
+                form: props.form,
                 ..Default::default()
             },
             events,

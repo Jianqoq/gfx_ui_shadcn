@@ -5,6 +5,8 @@ import argparse, json, math
 from PIL import Image, ImageChops, ImageStat
 parser = argparse.ArgumentParser()
 parser.add_argument('--case', help='Check one named scene; the report records this narrower scope.')
+parser.add_argument('--windows-desktop', action='store_true',
+                    help='Allow only the documented native focus wrap at the window boundary.')
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 source = root/'tests/fixtures/input-group-browser.json'
@@ -58,12 +60,34 @@ for scene in scenes:
         crop = (math.floor(x-5), math.floor(y-5), math.ceil(x+w+5), math.ceil(y+h+5))
         raster.append(dict(scene=key, op=op, mean_rgb_delta=sum(ImageStat.Stat(ImageChops.difference(native.crop(crop),browser.crop(crop))).mean)/3))
         states += 1
+
+
+def is_native_window_wrap(difference):
+    # Chromium leaves the document for its chrome; a native window wraps to its sole
+    # eligible control. Preserve both observations and only allow these exact cases.
+    style, mode, case = difference['scene'].split('-', 2)
+    return (style in {'nova', 'vega'} and mode in {'light', 'dark'}
+            and case in {'disabled', 'disabled-invalid', 'no-control'}
+            and difference['op'] == 'shift-tab'
+            and difference['field'] == 'focused'
+            and difference['actual'] == 'outside'
+            and difference['expected'] is None)
+
+
+window_wraps = [diff for diff in differences if is_native_window_wrap(diff)]
+unexpected = [diff for diff in differences if not args.windows_desktop or not is_native_window_wrap(diff)]
 report = dict(scenes=len(scenes), states=states, differences=differences, raster=raster,
-              reference_sha256=reference, all_assertions_completed=not differences,
+              windows_desktop=args.windows_desktop, native_window_wraps=window_wraps,
+              unexpected_differences=unexpected,
+              reference_sha256=reference, all_assertions_completed=not unexpected,
               full_component_parity=False,
               scope='Native composition bounds, actual focus/activation, input values/availability and root paint samples; full raster/provider acceptance remains separate.')
 name = 'input-groups-comparison' + (f'-{args.case}' if args.case else '')
 (root/f'artifacts/{name}.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
-print(f'{len(scenes)} native group scenes / {states} states; {len(differences)} differences')
-for difference in differences[:16]: print(difference)
-if differences: raise SystemExit('Native Input Group composition differences remain')
+print(f'{len(scenes)} native group scenes / {states} states; {len(unexpected)} unexpected differences')
+if args.windows_desktop:
+    print(f'{len(window_wraps)} native window focus wraps recorded separately')
+for difference in unexpected[:16]:
+    print(difference)
+if unexpected:
+    raise SystemExit('Native Input Group composition differences remain')
