@@ -54,6 +54,70 @@ fn copy_button_keeps_an_independent_non_focusable_status() {
 }
 
 #[test]
+fn readable_code_and_title_keep_their_text_after_live_updates() {
+    use crate::{test_frames::idle, theme::Theme};
+    use gfx_ui::{build::Widget, semantics::SemanticRole, testing::with_build_context};
+
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut title = CodeBlockTitle::build(ctx).unwrap();
+        let title_text = gfx_ui::var::State::new("build.rs".to_owned());
+        title.configure(ctx, &theme, &title_text, None).unwrap();
+        title.root.automation_id("title");
+
+        let mut code = CodeBlockContent::build(ctx).unwrap();
+        let mut first = CodeBlockSpan::new("let");
+        first.italic = true;
+        let state = CodeBlockContentState::new(
+            vec![
+                CodeBlockLine {
+                    spans: vec![first, CodeBlockSpan::new(" value = 2;")],
+                    variant: CodeBlockLineVariant::Added,
+                },
+                CodeBlockLine::new(""),
+                CodeBlockLine::new("    done();"),
+            ],
+            CodeBlockContentOptions {
+                line_numbers: true,
+                start_line: 98,
+                ..Default::default()
+            },
+        );
+        code.configure(ctx, &theme, &state, "Code output").unwrap();
+        code.inner.content_mut().inner.text.automation_id("source");
+
+        for (label, replacement, source) in [
+            ("build.rs", None, "let value = 2;\n\n    done();"),
+            ("main.rs", Some("fn main() {}\n"), "fn main() {}"),
+            ("empty.rs", Some(""), ""),
+        ] {
+            title_text.set(label.to_owned());
+            if let Some(replacement) = replacement {
+                state.source.set(replacement.into());
+            }
+            let title_snapshot = idle(title.as_mut(), ctx, (200., 60.)).unwrap();
+            let title_node = title_snapshot
+                .unique_node_by_automation_id("title")
+                .unwrap();
+            assert_eq!(title_node.role, SemanticRole::Label);
+            assert_eq!(title_node.name.as_deref(), Some(label));
+
+            let code_snapshot = idle(code.as_mut(), ctx, (220., 120.)).unwrap();
+            let source_node = code_snapshot
+                .unique_node_by_automation_id("source")
+                .unwrap();
+            assert_eq!(source_node.role, SemanticRole::Label);
+            assert_eq!(source_node.name.as_deref(), Some(source));
+            assert!(
+                code_snapshot.nodes.iter().all(|node| {
+                    !matches!(node.name.as_deref(), Some("98" | "99" | "100" | "+"))
+                })
+            );
+        }
+    });
+}
+
+#[test]
 fn numbered_text_retains_interior_blank_lines_and_strips_one_terminal_newline() {
     let source = CodeBlockSource::from("first\n\nlast\n\n");
     let document = Document::compile(

@@ -1523,6 +1523,8 @@
       "native_module": "src/code_block.rs",
       "semantic_tests": [
         "src/code_block/tests.rs",
+        "readable_code_and_title_keep_their_text_after_live_updates",
+        "tools/capture_code_block_uia.ps1",
         "copy_status_tracks_acknowledgement_even_with_an_authored_button_name",
         "selection_reveals_the_pointer_rect_only_from_the_content_belt",
         "reveal_uses_local_geometry_and_only_available_scroll_travel",
@@ -1553,9 +1555,10 @@
         "docs/screenshots/native-code-block-vega-dark-vertical-end-y.png",
         "docs/screenshots/browser-code-block-vega-dark-vertical-end-y.png",
         "docs/screenshots/native-code-block-vega-light-rtl-initial.png",
-        "docs/screenshots/browser-code-block-vega-light-rtl-initial.png"
+        "docs/screenshots/browser-code-block-vega-light-rtl-initial.png",
+        "docs/code-block-uia.json"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

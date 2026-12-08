@@ -20,6 +20,7 @@ use gfx_ui::{
     macros::component,
     prelude::*,
     props::{BorderRadius, BorderWidths},
+    semantics::SemanticRole,
     text::{TextEllipsize, TextStyle, TextWeight, TextWrap},
     var::{State, StateCell},
 };
@@ -283,6 +284,9 @@ fn row(
         root.pad_top(&spacing);
     } else {
         root.pad_bottom(&spacing);
+        // Footer content is caller-owned. Publish passive text in the footer's
+        // own scope while keeping any authored semantic roles and actions.
+        root.semantics_handle().set_name_from_descendant_text(true);
     }
     text_style(ctx, root.id(), part, theme, kind)
 }
@@ -366,6 +370,9 @@ impl CodeBlockTitle {
         b.clear();
         part.data(ctx, &State::new(part.attributes()))?;
         text_style(ctx, self.id(), part, theme, Kind::Title)?;
+        self.root
+            .semantic_role(SemanticRole::Label)
+            .accessible_name(label);
         let f = part.facts();
         self.root
             .min_width(px(0.))

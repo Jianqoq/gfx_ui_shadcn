@@ -109,6 +109,30 @@ loaded fonts. Selection runs during configuration. This replaces the duplicate W
 Consolas constant and the unrelated generic fallback on other platforms, without metric,
 spacing, shaping or scroll offsets.
 
+## Readable code in Windows UI Automation
+
+Painted text had no native text metadata. A screen reader could find the
+named, focusable viewport and the Copy button, but the source and title
+appeared as unnamed groups and passive footer text was absent. The source
+and title now publish Windows Text controls. The source uses the same
+pre-wrap logical text as selection, so styling, soft wraps, line numbers
+and diff markers leave the published text unchanged. Replacing or clearing
+the source updates that text on the same node. The footer publishes its
+passive text through its own naming scope and retains authored semantic
+roles and actions. [Windows UI Automation Text control](https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-supporttextcontroltype)
+
+The [UI Automation receipt](code-block-uia.json) matches readable content in
+24 Chromium and native Windows scenes, including numbered, styled, RTL
+and empty samples in both styles and themes. It also verifies the Windows
+viewport name, keyboard focus eligibility and Copy's InvokePattern. The
+capture reads the exposed properties without invoking Copy.
+
+```powershell
+node reference/capture-code-block.mjs
+cargo build --release --locked --example code_block --features dx12
+pwsh -NoProfile -File tools/capture_code_block_uia.ps1 -Executable target/release/examples/code_block.exe
+```
+
 ## Browser comparison
 
 ```powershell
@@ -202,8 +226,28 @@ The velocity trigger is provided by renderer `6acfda46270312a14bdee6475079b44d34
 and Motion `395d744485fa5b99e21445f72d6b216a8b11e9c6`. The component reads the last
 committed numeric sample through the same owner-scoped binding that plays the step.
 
-Remaining fidelity work includes thumb behavior on additional platforms, automatic platform
-coarse-pointer detection, integration with scroll containers outside shadcn's `ScrollArea`,
-and broader text and scrollbar rasterization on different systems.
+## Windows desktop acceptance
+
+The accepted build uses renderer `7a05e7fa86c0eacf054d11e74240ac7edfcfe6f6`.
+The current DX12 run matches 48 layout and interaction states across 24
+scenes, with 292 bounds and 40 image pairs. Maximum geometry and scroll
+differences are 0.007812 px and 0.5 px. The sampled RGB maximum is one
+channel level. The eight drag scenes match 64 browser states, eight
+nested scenes match the selected source text through both scroll limits,
+and eight scrollbar scenes pass easing, hold, Shift-click and snap-back.
+The maximum normalized differences for the track stop and Shift jump
+are 3.92% and 0.34% respectively.
+
+The current Chromium clipboard run covers 50 states using a page-local
+clipboard. The retained Windows clipboard comparison and native
+acknowledgement regression cover the write and live region lifecycle.
+The current [Windows UI Automation receipt](code-block-uia.json) uses
+read-only inspection and covers each scene's exposed source and controls.
+
+Separate fidelity work remains for automatic coarse-pointer detection,
+thumb behavior on other systems, and nested scrolling through external
+scroll container implementations. Native accessibility exposes readable
+static text. The Windows TextPattern range API and other platform
+accessibility providers are outside this receipt.
 
 ![Native Nova diff lines after wrapping](screenshots/native-code-block-nova-light-diff-wrapped.png)

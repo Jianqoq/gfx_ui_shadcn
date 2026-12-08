@@ -512,7 +512,7 @@ component to verified parity.
 | carousel | verified | src/carousel.rs | 5 | 8 |
 | chart | verified | src/chart.rs | 11 | 7 |
 | checkbox | verified | src/checkbox.rs | 40 | 50 |
-| code-block | in_progress | src/code_block.rs | 22 | 8 |
+| code-block | verified | src/code_block.rs | 24 | 9 |
 | collapsible | in_progress | src/collapsible.rs | 68 | 16 |
 | combobox | in_progress | src/combobox.rs | 20 | 73 |
 | command | in_progress | src/command.rs | 6 | 64 |

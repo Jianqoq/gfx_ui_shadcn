@@ -22,6 +22,7 @@ use gfx_ui::{
     prelude::*,
     rendering::backend::{Brush as PaintBrush, Canvas, PaintColor, Radius, kurbo::Rect as Bounds},
     scene::scene_ctx::SceneCtx,
+    semantics::SemanticRole,
     text::{RichText, TextAlign, TextSpan, TextSpanStyle, TextWrap},
     var::StateCell,
 };
@@ -159,7 +160,8 @@ impl CodeBlockBody {
                     t.foreground
                 })
             }))
-            .align(TextAlign::Left);
+            .align(TextAlign::Left)
+            .semantic_role(SemanticRole::Label);
         let token = theme.tokens.clone();
         self.inner
             .numbers
@@ -210,14 +212,19 @@ impl CodeBlockBody {
                 .as_ref()
                 .is_none_or(|previous| previous.text != document.text)
             {
-                match &document.text {
+                // Painted Text does not publish its string outside a naming scope.
+                // Expose the same logical buffer to UIA as to selection, including blank lines.
+                let source = match &document.text {
                     NativeText::Plain(text) => {
                         self.inner.text.text(text.clone());
+                        text.clone()
                     }
                     NativeText::Rich(text) => {
                         self.inner.text.rich_text(text.clone());
+                        text.spans().iter().map(|span| span.text.as_str()).collect()
                     }
-                }
+                };
+                self.inner.text.accessible_name(source);
             }
             self.inner
                 .numbers

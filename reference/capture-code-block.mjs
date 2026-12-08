@@ -173,6 +173,11 @@ async function exercise(page, style, mode, kind) {
         variant: node.dataset.variant,
         background: getComputedStyle(node).backgroundColor,
       }))
+      const slotText = name => root.querySelector('[data-slot="code-block-' + name + '"]')?.textContent ?? null
+      const lines = [...code.querySelectorAll('[data-slot="code-block-line-content"]')]
+      const source = lines.length
+        ? lines.map(line => line.textContent === "\n" ? "" : line.textContent).join("\n")
+        : code.textContent
       const p = getComputedStyle(pre)
       const action = root.querySelector('[data-slot="code-block-actions"]')
       const copy = root.querySelector('[data-slot="code-block-copy-button"]')
@@ -190,6 +195,7 @@ async function exercise(page, style, mode, kind) {
         copyAnnouncement: announcement?.textContent ?? null,
         border: getComputedStyle(root).borderColor, padding: [p.paddingLeft, p.paddingTop, p.paddingRight, p.paddingBottom].map(parseFloat),
         selected: String(getSelection()),
+        readable: { source, title: slotText("title"), footer: slotText("footer"), viewport: pre.getAttribute("aria-label") },
       }
     })
     phases.push({ phase, state: { ...state, fonts } })

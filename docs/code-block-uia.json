@@ -1,0 +1,212 @@
+{
+  "browser": "158.0.8127.108",
+  "executable": "e927c40ef9aad3d7e59bccc42e56151643ad0fbadbf0ec38190ea867a0c889d1",
+  "scenes": [
+    {
+      "scene": "nova-light-plain",
+      "viewport": "Code output",
+      "source": "$ cargo test --release --locked --workspace --all-features -- --nocapture\n\nrunning 14 tests\nFinished in 1.05s",
+      "title": null,
+      "footer": null,
+      "copy": "Copy"
+    },
+    {
+      "scene": "nova-light-sectioned",
+      "viewport": "Code output",
+      "source": "fn main() {\n    let title = \"Build\";\n\n    println!(\"{title}\");\n}",
+      "title": "build.rs",
+      "footer": "Rust · 5 lines",
+      "copy": "Copy"
+    },
+    {
+      "scene": "nova-light-diff",
+      "viewport": "Code output",
+      "source": "let threshold = 0.25;\n    stale_path_with_a_very_long_unbroken_identifier_in_the_middle()\n    use_local_history();\n\n    Ok(())",
+      "title": "history.rs",
+      "footer": "Rust · 5 lines",
+      "copy": "Copy"
+    },
+    {
+      "scene": "nova-light-vertical",
+      "viewport": "Code output",
+      "source": "event 01  complete\nevent 02  complete\nevent 03  complete\nevent 04  complete\nevent 05  complete\nevent 06  complete\nevent 07  complete\nevent 08  complete\nevent 09  complete\nevent 10  complete\nevent 11  complete\nevent 12  complete\nevent 13  complete\nevent 14  complete",
+      "title": null,
+      "footer": null,
+      "copy": "Copy"
+    },
+    {
+      "scene": "nova-light-rtl",
+      "viewport": "Code output",
+      "source": "fn main() {\n    let title = \"Build\";\n\n    println!(\"{title}\");\n}",
+      "title": "build.rs",
+      "footer": "Rust · 5 lines",
+      "copy": "Copy"
+    },
+    {
+      "scene": "nova-light-empty",
+      "viewport": "Code output",
+      "source": "",
+      "title": null,
+      "footer": null,
+      "copy": null
+    },
+    {
+      "scene": "nova-dark-plain",
+      "viewport": "Code output",
+      "source": "$ cargo test --release --locked --workspace --all-features -- --nocapture\n\nrunning 14 tests\nFinished in 1.05s",
+      "title": null,
+      "footer": null,
+      "copy": "Copy"
+    },
+    {
+      "scene": "nova-dark-sectioned",
+      "viewport": "Code output",
+      "source": "fn main() {\n    let title = \"Build\";\n\n    println!(\"{title}\");\n}",
+      "title": "build.rs",
+      "footer": "Rust · 5 lines",
+      "copy": "Copy"
+    },
+    {
+      "scene": "nova-dark-diff",
+      "viewport": "Code output",
+      "source": "let threshold = 0.25;\n    stale_path_with_a_very_long_unbroken_identifier_in_the_middle()\n    use_local_history();\n\n    Ok(())",
+      "title": "history.rs",
+      "footer": "Rust · 5 lines",
+      "copy": "Copy"
+    },
+    {
+      "scene": "nova-dark-vertical",
+      "viewport": "Code output",
+      "source": "event 01  complete\nevent 02  complete\nevent 03  complete\nevent 04  complete\nevent 05  complete\nevent 06  complete\nevent 07  complete\nevent 08  complete\nevent 09  complete\nevent 10  complete\nevent 11  complete\nevent 12  complete\nevent 13  complete\nevent 14  complete",
+      "title": null,
+      "footer": null,
+      "copy": "Copy"
+    },
+    {
+      "scene": "nova-dark-rtl",
+      "viewport": "Code output",
+      "source": "fn main() {\n    let title = \"Build\";\n\n    println!(\"{title}\");\n}",
+      "title": "build.rs",
+      "footer": "Rust · 5 lines",
+      "copy": "Copy"
+    },
+    {
+      "scene": "nova-dark-empty",
+      "viewport": "Code output",
+      "source": "",
+      "title": null,
+      "footer": null,
+      "copy": null
+    },
+    {
+      "scene": "vega-light-plain",
+      "viewport": "Code output",
+      "source": "$ cargo test --release --locked --workspace --all-features -- --nocapture\n\nrunning 14 tests\nFinished in 1.05s",
+      "title": null,
+      "footer": null,
+      "copy": "Copy"
+    },
+    {
+      "scene": "vega-light-sectioned",
+      "viewport": "Code output",
+      "source": "fn main() {\n    let title = \"Build\";\n\n    println!(\"{title}\");\n}",
+      "title": "build.rs",
+      "footer": "Rust · 5 lines",
+      "copy": "Copy"
+    },
+    {
+      "scene": "vega-light-diff",
+      "viewport": "Code output",
+      "source": "let threshold = 0.25;\n    stale_path_with_a_very_long_unbroken_identifier_in_the_middle()\n    use_local_history();\n\n    Ok(())",
+      "title": "history.rs",
+      "footer": "Rust · 5 lines",
+      "copy": "Copy"
+    },
+    {
+      "scene": "vega-light-vertical",
+      "viewport": "Code output",
+      "source": "event 01  complete\nevent 02  complete\nevent 03  complete\nevent 04  complete\nevent 05  complete\nevent 06  complete\nevent 07  complete\nevent 08  complete\nevent 09  complete\nevent 10  complete\nevent 11  complete\nevent 12  complete\nevent 13  complete\nevent 14  complete",
+      "title": null,
+      "footer": null,
+      "copy": "Copy"
+    },
+    {
+      "scene": "vega-light-rtl",
+      "viewport": "Code output",
+      "source": "fn main() {\n    let title = \"Build\";\n\n    println!(\"{title}\");\n}",
+      "title": "build.rs",
+      "footer": "Rust · 5 lines",
+      "copy": "Copy"
+    },
+    {
+      "scene": "vega-light-empty",
+      "viewport": "Code output",
+      "source": "",
+      "title": null,
+      "footer": null,
+      "copy": null
+    },
+    {
+      "scene": "vega-dark-plain",
+      "viewport": "Code output",
+      "source": "$ cargo test --release --locked --workspace --all-features -- --nocapture\n\nrunning 14 tests\nFinished in 1.05s",
+      "title": null,
+      "footer": null,
+      "copy": "Copy"
+    },
+    {
+      "scene": "vega-dark-sectioned",
+      "viewport": "Code output",
+      "source": "fn main() {\n    let title = \"Build\";\n\n    println!(\"{title}\");\n}",
+      "title": "build.rs",
+      "footer": "Rust · 5 lines",
+      "copy": "Copy"
+    },
+    {
+      "scene": "vega-dark-diff",
+      "viewport": "Code output",
+      "source": "let threshold = 0.25;\n    stale_path_with_a_very_long_unbroken_identifier_in_the_middle()\n    use_local_history();\n\n    Ok(())",
+      "title": "history.rs",
+      "footer": "Rust · 5 lines",
+      "copy": "Copy"
+    },
+    {
+      "scene": "vega-dark-vertical",
+      "viewport": "Code output",
+      "source": "event 01  complete\nevent 02  complete\nevent 03  complete\nevent 04  complete\nevent 05  complete\nevent 06  complete\nevent 07  complete\nevent 08  complete\nevent 09  complete\nevent 10  complete\nevent 11  complete\nevent 12  complete\nevent 13  complete\nevent 14  complete",
+      "title": null,
+      "footer": null,
+      "copy": "Copy"
+    },
+    {
+      "scene": "vega-dark-rtl",
+      "viewport": "Code output",
+      "source": "fn main() {\n    let title = \"Build\";\n\n    println!(\"{title}\");\n}",
+      "title": "build.rs",
+      "footer": "Rust · 5 lines",
+      "copy": "Copy"
+    },
+    {
+      "scene": "vega-dark-empty",
+      "viewport": "Code output",
+      "source": "",
+      "title": null,
+      "footer": null,
+      "copy": null
+    }
+  ],
+  "sources": {
+    "Cargo.lock": "14b3b82739016419089d0fa4015872c79841bf6ff62d3671f64d49972e2813b3",
+    "examples/code_block.rs": "16a3e0b7954df06bd95c63400a7c16ead1e08cffa1551fe9f65008864f46d25c",
+    "examples/code_block/scene.rs": "b4cf45c4326b2dabb8863ed1b1f91a9fb1571a982416cb680e8bfe2167191a5d",
+    "reference/capture-code-block.mjs": "420972a68f87362e67ea71458e7b0ae05642c27b473b023cd96ac28c9989fa0b",
+    "reference/code-block.tsx": "fa61534bc44dbb18d3f0bd6280ce1ac0770fa110a83190d800a5d7b5ac27e238",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "src/code_block/chrome.rs": "1d65803cab406a22ca30c0bfdabca05580eb19dd0feb01e9ee246b4fa8057264",
+    "src/code_block/content/body.rs": "48302a371e93b68df6fa310faec856d352d8350e3dc981acf7f0803a0fe8cb08",
+    "src/code_block/document.rs": "ff490c1dd4260ebbe318e956ad5bbacca8fbd7d72e8fa0deffc0703cd08c5310",
+    "src/code_block/tests.rs": "804fb6681b2f0e1705f6b8c305b780ec407cd2a9ff117fa84e367def6b223037",
+    "tools/capture_code_block_uia.ps1": "82adf6d33f443816dfe5917c46e767497738d01a123b6388b351a9e801aeb7b6",
+    "upstream/base/code-block.tsx": "66ae50e6a08ca54a0ffd8be7f71cb4f60002a0e0cb592910d85e8e2d839cca0a"
+  }
+}
