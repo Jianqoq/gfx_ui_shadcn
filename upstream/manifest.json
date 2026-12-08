@@ -1917,9 +1917,14 @@
         "src/anchored/tests.rs",
         "examples/context_menu/capture.rs",
         "tools/compare_context_menu.py",
-        "cli/tests/source_install.rs"
+        "cli/tests/source_install.rs",
+        "src/context_menu/trigger/touch.rs",
+        "reference/capture-context-menu.mjs",
+        "tools/capture_context_menu_touch.ps1"
       ],
       "visual_captures": [
+        "docs/context-menu-native.json",
+        "docs/context-menu-touch.json",
         "docs/screenshots/browser-context-menu-nova-light-submenu.png",
         "docs/screenshots/native-context-menu-nova-light-submenu.png",
         "docs/screenshots/browser-context-menu-nova-light-edge-open.png",
@@ -1937,7 +1942,7 @@
         "docs/screenshots/browser-context-menu-vega-dark-edge-open.png",
         "docs/screenshots/native-context-menu-vega-dark-edge-open.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

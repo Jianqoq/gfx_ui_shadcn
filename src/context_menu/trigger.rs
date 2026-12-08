@@ -1,3 +1,5 @@
+mod touch;
+
 use super::{AnchorRect, ContextMenuContext};
 use crate::{bindings::Bindings, native_alias::native_alias, owner::Owner};
 use gfx_ui::{
@@ -6,14 +8,16 @@ use gfx_ui::{
     elements::{DynChildren, DynChildrenHandle, Rect},
     ids::ElementId,
     input::{ElementState, Key, ModifiersState, MouseButton, NamedKey},
-    interaction::{PointerButtonChange, WindowPointer, component_event::ActivationSource},
+    interaction::{
+        PointerButtonChange, PointerButtonEvent, PointerDevice, component_event::ActivationSource,
+    },
     layout::StyleExt,
     lib::peniko::kurbo::Rect as Bounds,
     macros::{WidgetTrace, component},
     scene::scene_ctx::SceneCtx,
 };
 use std::{
-    cell::{Cell, RefCell},
+    cell::{Cell, OnceCell, RefCell},
     collections::HashMap,
     rc::{Rc, Weak},
 };
@@ -35,6 +39,7 @@ struct Region {
     bounds: Cell<Option<Bounds>>,
     depth: Cell<usize>,
     right_modifiers: Cell<ModifiersState>,
+    touch: OnceCell<touch::TouchHold>,
 }
 impl Region {
     fn enabled(&self) -> bool {
@@ -45,7 +50,12 @@ impl Region {
                 .as_ref()
                 .is_some_and(|r| r.menu.context_trigger_enabled())
     }
-    fn open_at(&self, point: (f32, f32), source: ActivationSource) -> anyhow::Result<bool> {
+    fn open_at(
+        &self,
+        point: (f32, f32),
+        extent: f64,
+        source: ActivationSource,
+    ) -> anyhow::Result<bool> {
         anyhow::ensure!(
             point.0.is_finite() && point.1.is_finite(),
             "Invalid context menu point"
@@ -62,12 +72,53 @@ impl Region {
             AnchorRect {
                 x: f64::from(point.0),
                 y: f64::from(point.1),
-                width: 0.0,
-                height: 0.0,
+                width: extent,
+                height: extent,
             },
             self.id,
             source,
         )
+    }
+    fn pointer_button(
+        &self,
+        event: PointerButtonEvent<'_>,
+        index: &Weak<Regions>,
+    ) -> anyhow::Result<()> {
+        let PointerButtonChange::Released {
+            button: MouseButton::Right,
+            ..
+        } = event.change
+        else {
+            return Ok(());
+        };
+        let modifiers = self.right_modifiers.replace(ModifiersState::empty());
+        // Raw touch owns its hold gesture, including cancellation beyond the motion limit.
+        // A promoted right release would otherwise open a new mouse menu after the contact.
+        if event.device() != Some(PointerDevice::Touch)
+            && event.pointer.is_within(self.id)
+            && index
+                .upgrade()
+                .and_then(|regions| regions.nearest(|id| event.pointer.is_within(id)))
+                == Some(self.id)
+        {
+            let (x, y) = event.pointer.position;
+            self.open_at(
+                (x, y),
+                0.0,
+                ActivationSource::Pointer {
+                    x,
+                    y,
+                    button: MouseButton::Right,
+                    modifiers,
+                },
+            )?;
+        }
+        Ok(())
+    }
+    fn touch(&self) -> &touch::TouchHold {
+        self.touch
+            .get()
+            .expect("context menu touch observer is registered")
     }
     fn keyboard_point(&self) -> Option<(f32, f32)> {
         let center = self.bounds.get()?.center();
@@ -77,12 +128,12 @@ impl Region {
 #[derive(Default)]
 struct Regions(RefCell<HashMap<ElementId, Weak<Region>>>);
 impl Regions {
-    fn nearest(&self, pointer: WindowPointer<'_>) -> Option<ElementId> {
+    fn nearest(&self, contains: impl Fn(ElementId) -> bool) -> Option<ElementId> {
         self.0
             .borrow()
             .values()
             .filter_map(Weak::upgrade)
-            .filter(|region| region.enabled() && pointer.is_within(region.id))
+            .filter(|region| region.enabled() && contains(region.id))
             .max_by_key(|region| region.depth.get())
             .map(|region| region.id)
     }
@@ -120,8 +171,11 @@ impl<W: Widget + StyleExt + 'static> ContextMenuTrigger<W> {
             bounds: Cell::new(None),
             depth: Cell::new(0),
             right_modifiers: Cell::new(ModifiersState::empty()),
+            touch: OnceCell::new(),
         });
         let index = ctx.window_shared(Regions::default);
+        let hold = touch::TouchHold::register(ctx, &region, index.clone())?;
+        assert!(region.touch.set(hold).is_ok());
         let registry = index
             .upgrade()
             .expect("window owns the context menu region index");
@@ -138,32 +192,7 @@ impl<W: Widget + StyleExt + 'static> ContextMenuTrigger<W> {
             let Some(region) = active.upgrade() else {
                 return Ok(());
             };
-            let PointerButtonChange::Released {
-                button: MouseButton::Right,
-                ..
-            } = event.change
-            else {
-                return Ok(());
-            };
-            let modifiers = region.right_modifiers.replace(ModifiersState::empty());
-            if event.pointer.is_within(id)
-                && index
-                    .upgrade()
-                    .and_then(|index| index.nearest(event.pointer))
-                    == Some(id)
-            {
-                let (x, y) = event.pointer.position;
-                region.open_at(
-                    (x, y),
-                    ActivationSource::Pointer {
-                        x,
-                        y,
-                        button: MouseButton::Right,
-                        modifiers,
-                    },
-                )?;
-            }
-            Ok(())
+            region.pointer_button(event, &index)
         })?;
         observer.set_enabled(true);
         let active = Rc::downgrade(&region);
@@ -203,7 +232,7 @@ impl<W: Widget + StyleExt + 'static> ContextMenuTrigger<W> {
                 && let Some(region) = active.upgrade()
                 && let Some(point) = region.keyboard_point()
             {
-                region.open_at(point, ActivationSource::Keyboard)?;
+                region.open_at(point, 0.0, ActivationSource::Keyboard)?;
             }
             Ok(())
         });
@@ -235,6 +264,7 @@ impl<W: Widget + StyleExt + 'static> ContextMenuTrigger<W> {
         self.visible = self.inner.before_compute_layout(ctx, parent_visible)?;
         if !self.visible {
             self.region.bounds.set(None);
+            self.region.touch().cancel();
         }
         Ok(self.visible)
     }
@@ -269,6 +299,7 @@ impl<W: Widget + StyleExt + 'static> ContextMenuTrigger<W> {
         let active = Rc::downgrade(&self.region);
         self.bindings.on_retire(move || {
             if let Some(region) = active.upgrade() {
+                region.touch().cancel();
                 region.registration.borrow_mut().take();
             }
         });
@@ -294,7 +325,8 @@ impl<W: Widget + StyleExt + 'static> ContextMenuTrigger<W> {
 
     /// Programmatic invocation uses a point in logical window coordinates.
     pub fn open_at(&self, point: (f32, f32)) -> anyhow::Result<bool> {
-        self.region.open_at(point, ActivationSource::Programmatic)
+        self.region
+            .open_at(point, 0.0, ActivationSource::Programmatic)
     }
 }
 native_alias!([<W:Widget+StyleExt+'static>] ContextMenuTrigger<W> => Surface<W>,

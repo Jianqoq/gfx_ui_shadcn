@@ -1,0 +1,186 @@
+{
+  "executable": "1dd062cb2b966640d4b785207e97d25c098fc7ce7fa848c9ecc3dd6187bbd8ed",
+  "scenes": [
+    {
+      "profile": "nova-light-ltr",
+      "tap": false,
+      "movedHold": false,
+      "overlappingHold": false,
+      "shortHold": false,
+      "heldMotion": [
+        0,
+        0
+      ],
+      "openedWhileHeld": true,
+      "focus": "menu",
+      "anchorOffset": [
+        10.0,
+        4.0
+      ],
+      "afterRelease": true,
+      "tapCheckbox": "Off",
+      "previousFocus": "outside",
+      "restoredFocus": "outside"
+    },
+    {
+      "profile": "nova-light-rtl",
+      "tap": false,
+      "movedHold": false,
+      "overlappingHold": false,
+      "shortHold": false,
+      "heldMotion": [
+        8,
+        8
+      ],
+      "openedWhileHeld": true,
+      "focus": "menu",
+      "anchorOffset": [
+        10.0,
+        4.0
+      ],
+      "afterRelease": true,
+      "tapCheckbox": "Off",
+      "previousFocus": "zone",
+      "restoredFocus": "zone"
+    },
+    {
+      "profile": "nova-dark-ltr",
+      "tap": false,
+      "movedHold": false,
+      "overlappingHold": false,
+      "shortHold": false,
+      "heldMotion": [
+        0,
+        0
+      ],
+      "openedWhileHeld": true,
+      "focus": "menu",
+      "anchorOffset": [
+        10.0,
+        4.0
+      ],
+      "afterRelease": true,
+      "tapCheckbox": "Off",
+      "previousFocus": "outside",
+      "restoredFocus": "outside"
+    },
+    {
+      "profile": "nova-dark-rtl",
+      "tap": false,
+      "movedHold": false,
+      "overlappingHold": false,
+      "shortHold": false,
+      "heldMotion": [
+        8,
+        8
+      ],
+      "openedWhileHeld": true,
+      "focus": "menu",
+      "anchorOffset": [
+        10.0,
+        4.0
+      ],
+      "afterRelease": true,
+      "tapCheckbox": "Off",
+      "previousFocus": "zone",
+      "restoredFocus": "zone"
+    },
+    {
+      "profile": "vega-light-ltr",
+      "tap": false,
+      "movedHold": false,
+      "overlappingHold": false,
+      "shortHold": false,
+      "heldMotion": [
+        0,
+        0
+      ],
+      "openedWhileHeld": true,
+      "focus": "menu",
+      "anchorOffset": [
+        10.0,
+        4.0
+      ],
+      "afterRelease": true,
+      "tapCheckbox": "Off",
+      "previousFocus": "outside",
+      "restoredFocus": "outside"
+    },
+    {
+      "profile": "vega-light-rtl",
+      "tap": false,
+      "movedHold": false,
+      "overlappingHold": false,
+      "shortHold": false,
+      "heldMotion": [
+        8,
+        8
+      ],
+      "openedWhileHeld": true,
+      "focus": "menu",
+      "anchorOffset": [
+        10.0,
+        4.0
+      ],
+      "afterRelease": true,
+      "tapCheckbox": "Off",
+      "previousFocus": "zone",
+      "restoredFocus": "zone"
+    },
+    {
+      "profile": "vega-dark-ltr",
+      "tap": false,
+      "movedHold": false,
+      "overlappingHold": false,
+      "shortHold": false,
+      "heldMotion": [
+        0,
+        0
+      ],
+      "openedWhileHeld": true,
+      "focus": "menu",
+      "anchorOffset": [
+        10.0,
+        4.0
+      ],
+      "afterRelease": true,
+      "tapCheckbox": "Off",
+      "previousFocus": "outside",
+      "restoredFocus": "outside"
+    },
+    {
+      "profile": "vega-dark-rtl",
+      "tap": false,
+      "movedHold": false,
+      "overlappingHold": false,
+      "shortHold": false,
+      "heldMotion": [
+        8,
+        8
+      ],
+      "openedWhileHeld": true,
+      "focus": "menu",
+      "anchorOffset": [
+        10.0,
+        4.0
+      ],
+      "afterRelease": true,
+      "tapCheckbox": "Off",
+      "previousFocus": "zone",
+      "restoredFocus": "zone"
+    }
+  ],
+  "sources": {
+    "Cargo.lock": "27cce7e39bdec16d35e614728860094724d4d17728539e6a55836e84127fb7d1",
+    "Cargo.toml": "9c7a72c6bc1ecb86ad73685ee155a3e5ea042a39900a3c2a075523e5954a2250",
+    "examples/context_menu.rs": "3e0575d9a5faeb3f2a66ffd3c23ebe9c72a830710e11095d85f5063d5d7ae837",
+    "examples/context_menu/scene.rs": "4d6e665c686fb47a80a12fbccbcccd24a5f36cc78e830003609a7d775e31b33f",
+    "reference/capture-context-menu.mjs": "fdbf4a29b3651f9436dd4807160a8b5b7d3f8e7d844730e2db9ae97efd806cbc",
+    "src/context_menu.rs": "f7fe6928917433d22d8f2cb689cdb8a3bd2e0e901ce0659469ff38d5a9c9ff93",
+    "src/context_menu/trigger.rs": "3a74fa4f9a0b988f2ca6c247ebcb70bdfcb30b3e6ec6712efcfee1775d3f7a9f",
+    "src/context_menu/trigger/touch.rs": "9348f7e51267f4a012a28a00e7253c7ca083700b3ef1fed47925b2edb4e23615",
+    "tools/capture_context_menu_touch.ps1": "c63f5d279b499646aa45ee0dca1445aff70341e9449da17e4f11c08d6cf10c87",
+    "tools/windows_touch.cs": "6bc968ab47d2f794deb84a1603de94e0363dc428fc7b2c40a558d6e2760dea43",
+    "upstream/base/context-menu.tsx": "e4359306eb2242681388aa1b3a541de49dce46c375db1593f8d3362f6bb023ca"
+  }
+}

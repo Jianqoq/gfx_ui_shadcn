@@ -1,5 +1,6 @@
 """Compare the pinned browser with native DX12 Context Menu interaction and placement."""
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 import shutil
@@ -121,18 +122,29 @@ def compare(freeze):
     for state in reference["longPress"]:
         menus = [node["box"] for node in state["nodes"] if node["id"] == "menu"]
         summary["browser_touch"].append({"phase": state["phase"], "focus": state["focus"], "menus": menus})
-    assert [len(p["menus"]) for p in summary["browser_touch"]] == [0, 1, 1, 0]
+    touch = {phase["phase"]: phase["menus"] for phase in summary["browser_touch"]}
+    assert {name: len(boxes) for name, boxes in touch.items()} == {
+        "before-long-press": 0, "long-press": 1, "long-press-released": 1, "after-move": 0,
+        "after-short-tap": 0, "diagonal-within-limit": 1, "overlapping-contact": 1,
+    }
+    assert touch["long-press"] == touch["long-press-released"] == touch["diagonal-within-limit"]
+    assert touch["long-press"][0]["x"] == 115 and touch["long-press"][0]["y"] == 68
     if freeze:
         sources = [p.relative_to(ROOT).as_posix() for p in (ROOT / "src/dropdown_menu").rglob("*.rs")]
         sources += [
-            "src/context_menu.rs", "src/context_menu/trigger.rs", "src/anchored_view.rs",
+            "src/context_menu.rs", "src/context_menu/trigger.rs", "src/context_menu/trigger/touch.rs",
+            "src/anchored_view.rs",
             "src/anchored/placement.rs", "src/dialog/dismiss.rs", "src/dialog/lifecycle.rs",
             "src/dialog/model.rs", "src/dialog/root.rs", "examples/context_menu.rs",
             "examples/context_menu/capture.rs", "examples/context_menu/scene.rs",
             "reference/context-menu.tsx", "reference/capture-context-menu.mjs",
             "reference/package-lock.json", "upstream/base/context-menu.tsx",
+            "Cargo.toml", "Cargo.lock", "tools/compare_context_menu.py",
         ]
-        summary["sources"] = {name: sha(ROOT / name) for name in sorted(sources)}
+        summary["sources"] = {
+            name: sha256((ROOT / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+            for name in sorted(sources)
+        }
         (ROOT / "docs/context-menu-native.json").write_text(
             json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n",
         )

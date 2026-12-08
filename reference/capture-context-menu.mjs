@@ -8,7 +8,8 @@ const root = import.meta.dirname
 const artifacts = path.join(root, "../artifacts")
 const port = 4199
 const server = await createServer({
-  root, configFile: path.join(root, "vite.config.mjs"),
+  root, configFile: path.join(root, "vite.config.mjs"), configLoader: "native",
+  cacheDir: path.join(artifacts, "context-menu-vite-cache"),
   optimizeDeps: { entries: ["context-menu.html"] }, server: { port, strictPort: true },
 })
 const point = { x: 105, y: 64 }
@@ -169,6 +170,32 @@ async function touch() {
     await page.waitForTimeout(550)
     await send("touchEnd", [])
     await record(page, "after-move", phases)
+
+    await send("touchStart", [point])
+    await page.waitForTimeout(55)
+    await send("touchEnd", [])
+    await page.waitForTimeout(510)
+    await record(page, "after-short-tap", phases)
+
+    await send("touchStart", [point])
+    await page.waitForTimeout(70)
+    await send("touchMove", [{ x: point.x + 8, y: point.y + 8 }])
+    await page.waitForTimeout(510)
+    await record(page, "diagonal-within-limit", phases)
+    await send("touchEnd", [])
+    if (await page.getByTestId("menu").isVisible()) {
+      await page.keyboard.press("Escape")
+      await page.getByTestId("menu").waitFor({ state: "hidden" })
+    }
+
+    const first = { ...point, id: 0 }
+    const second = { x: point.x, y: point.y + 16, id: 1 }
+    await send("touchStart", [first])
+    await page.waitForTimeout(95)
+    await send("touchStart", [first, second])
+    await page.waitForTimeout(510)
+    await record(page, "overlapping-contact", phases)
+    await send("touchEnd", [])
     return phases
   } finally {
     await page.close()

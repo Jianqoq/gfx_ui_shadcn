@@ -516,7 +516,7 @@ component to verified parity.
 | collapsible | verified | src/collapsible.rs | 73 | 17 |
 | combobox | verified | src/combobox.rs | 22 | 74 |
 | command | verified | src/command.rs | 8 | 65 |
-| context-menu | in_progress | src/context_menu.rs | 5 | 16 |
+| context-menu | verified | src/context_menu.rs | 8 | 18 |
 | dialog | in_progress | src/dialog.rs | 12 | 22 |
 | direction | verified | src/direction.rs | 5 | 48 |
 | drawer | in_progress | src/drawer.rs | 7 | 6 |
@@ -1895,9 +1895,9 @@ Dropdown Menu has native root and submenu composition, window-scoped keyboard an
 navigation, and the default Nova and Vega recipes. See [Dropdown Menu](dropdown-menu.md) for
 browser and Windows interaction evidence and open fidelity gaps.
 
-Context Menu uses a root-owned virtual pointer anchor and shares the native menu parts with
-Dropdown Menu. See [Context Menu](context-menu.md) for the Windows and browser evidence,
-including focus containment and placement at the window edges.
+Context Menu shares the native menu parts with Dropdown Menu. The Windows desktop acceptance
+covers right-click, keyboard and long-press entry, focus containment and return, edge placement,
+and touch release. See [Context Menu](context-menu.md) for the comparison and scope differences.
 
 Menubar coordinates sibling popup lifetimes and one roving tab stop. See [Menubar](menubar.md)
 for the Windows and browser comparison, including the optional translucent recipe.
