@@ -552,7 +552,7 @@ component to verified parity.
 | marker | verified | src/marker.rs | 4 | 12 |
 | menubar | verified | src/menubar.rs | 8 | 50 |
 | message-scroller | verified | src/message_scroller.rs | 9 | 10 |
-| message | in_progress | src/message.rs | 4 | 4 |
+| message | verified | src/message.rs | 7 | 13 |
 | native-select | in_progress | src/native_select.rs | 16 | 39 |
 | navigation-menu | in_progress | src/navigation_menu.rs | 8 | 17 |
 | pagination | verified | src/pagination.rs | 5 | 12 |
@@ -1879,13 +1879,12 @@ boxes. Full component/raster/forms/motion/assistive parity remains open; the ent
 
 ## Native Message composition
 
-Six caller-owned Message parts now preserve named ancestor selectors, live alignment, arbitrary
-immediate data-slot child alignment and Avatar subtree translation. Real Bubble source attributes
-fix Ghost composition. The four-window, 56-state native acceptance archives 604 part rectangles
-and original-size paired frames. The preview's disabled pixel-fitting policy caused soft text
-and now has a failed-first pixel regression. Two intrinsic-width extremes and broad fidelity remain open; this entry stays
-in_progress. See [Message](message.md) and its exact
-[comparison report](message-comparison.json). All animation execution remains with gfx_motion.
+Message passed Windows desktop acceptance for all six caller-composed parts. The four-profile
+baseline covers 56 states and 604 part rectangles, including named ancestor selectors, live slot
+attributes, Ghost Bubble composition and Avatar translation. The added control composition
+checks 52 focus and action states and 484 measured bounds across the same profiles. The enabled
+pixel-fitting policy passes the text edge and coverage checks. The two known intrinsic-width cases
+and remaining platform coverage are documented in [Message](message.md).
 
 ## Message Scroller
 

@@ -1,0 +1,6569 @@
+{
+  "chromium": "158.0.8127.108",
+  "sources": {
+    "reference/message-actions.html": "a0b6add5929bb80a469de3359d01154dad1818b36ea2faadf0dc167f036c1bce",
+    "reference/message-actions.tsx": "2dff7f604c664a6d9cfba73f8a9d8dc54989af28aeadad90390e20cae828da95",
+    "reference/capture-message-actions.mjs": "c850936f078cb330847454353bfa4bc8de632c2d535558d3ed8de7c447d6a0b1",
+    "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/vite.config.mjs": "f2d9fc04bc385b3c153c74101ef18bcc71865b7c551c5bd2d92c5594ae2893f5",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "reference/generated/reference.css": "a88e07677b34416e98b84f85ae45bd8e88521b37c7518534eba1b59c378b4191",
+    "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+    "reference/generated/components/message.tsx": "3d286f0a80b4996b547942f055435ecec93d4623bc5dec090fe5facbfe1beaff",
+    "reference/generated/components/button.tsx": "64a06e6bbde48cf0236318de8edca7b6f7b0f3b74c1d8b728921b40d07949f54",
+    "upstream/base/message.tsx": "b57f3c9921ceb0695cb8164c7be8ce229519f2b485b95923bb980a5e39e11c72",
+    "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "phases": [
+        {
+          "phase": "first-tab",
+          "focus": "profile",
+          "events": [],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 26,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 16
+            },
+            "body": {
+              "x": 64,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 64,
+              "y": 100,
+              "width": 320,
+              "height": 28
+            },
+            "copy": {
+              "x": 76,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 130.15625,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 76.0,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 26.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 130.14999389648438,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "copy-tab",
+          "focus": "copy",
+          "events": [],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 26,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 16
+            },
+            "body": {
+              "x": 64,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 64,
+              "y": 100,
+              "width": 320,
+              "height": 28
+            },
+            "copy": {
+              "x": 76,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 130.15625,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 76.0,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 26.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 130.14999389648438,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "copy-enter",
+          "focus": "copy",
+          "events": [
+            "copy"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 26,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 16
+            },
+            "body": {
+              "x": 64,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 64,
+              "y": 100,
+              "width": 320,
+              "height": 28
+            },
+            "copy": {
+              "x": 76,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 130.15625,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 76.0,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 26.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 130.14999389648438,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "end",
+          "focus": "copy",
+          "events": [
+            "copy"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 354,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 211.328125,
+              "y": 100,
+              "width": 132.671875,
+              "height": 28
+            },
+            "copy": {
+              "x": 223.328125,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 277.484375,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 223.34375,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 132.65625,
+              "x": 211.34375,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 354.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 277.4937438964844,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "profile-back",
+          "focus": "profile",
+          "events": [
+            "copy"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 354,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 211.328125,
+              "y": 100,
+              "width": 132.671875,
+              "height": 28
+            },
+            "copy": {
+              "x": 223.328125,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 277.484375,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 223.34375,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 132.65625,
+              "x": 211.34375,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 354.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 277.4937438964844,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "profile-space",
+          "focus": "profile",
+          "events": [
+            "copy",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 354,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 211.328125,
+              "y": 100,
+              "width": 132.671875,
+              "height": 28
+            },
+            "copy": {
+              "x": 223.328125,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 277.484375,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 223.34375,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 132.65625,
+              "x": 211.34375,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 354.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 277.4937438964844,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "profile-click",
+          "focus": "profile",
+          "events": [
+            "copy",
+            "profile",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 354,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 211.328125,
+              "y": 100,
+              "width": 132.671875,
+              "height": 28
+            },
+            "copy": {
+              "x": 223.328125,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 277.484375,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 223.34375,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 132.65625,
+              "x": 211.34375,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 354.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 277.4937438964844,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "footer-hidden",
+          "focus": "profile",
+          "events": [
+            "copy",
+            "profile",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 66
+            },
+            "avatar": {
+              "x": 352,
+              "y": 30,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 354,
+              "y": 30,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 66
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "after": {
+              "x": 24,
+              "y": 90,
+              "width": 54.96875,
+              "height": 32
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 90.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 30.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 66.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 66.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 354.0,
+              "y": 30.0
+            }
+          }
+        },
+        {
+          "phase": "profile-hidden-click",
+          "focus": "profile",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 66
+            },
+            "avatar": {
+              "x": 352,
+              "y": 30,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 354,
+              "y": 30,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 66
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "after": {
+              "x": 24,
+              "y": 90,
+              "width": 54.96875,
+              "height": 32
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 90.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 30.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 66.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 66.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 354.0,
+              "y": 30.0
+            }
+          }
+        },
+        {
+          "phase": "past-hidden",
+          "focus": "after",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 66
+            },
+            "avatar": {
+              "x": 352,
+              "y": 30,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 354,
+              "y": 30,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 66
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "after": {
+              "x": 24,
+              "y": 90,
+              "width": 54.96875,
+              "height": 32
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 90.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 30.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 66.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 66.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 354.0,
+              "y": 30.0
+            }
+          }
+        },
+        {
+          "phase": "footer-disabled",
+          "focus": "after",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 354,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 211.328125,
+              "y": 100,
+              "width": 132.671875,
+              "height": 28
+            },
+            "copy": {
+              "x": 223.328125,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 277.484375,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 223.34375,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 132.65625,
+              "x": 211.34375,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 354.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 277.4937438964844,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "copy",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 354,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 211.328125,
+              "y": 100,
+              "width": 132.671875,
+              "height": 28
+            },
+            "copy": {
+              "x": 223.328125,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 277.484375,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 223.34375,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 132.65625,
+              "x": 211.34375,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 354.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 277.4937438964844,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "copy-again",
+          "focus": "copy",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile",
+            "copy"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 354,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 211.328125,
+              "y": 100,
+              "width": 132.671875,
+              "height": 28
+            },
+            "copy": {
+              "x": 223.328125,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 277.484375,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 223.34375,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 132.65625,
+              "x": 211.34375,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 354.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 277.4937438964844,
+              "y": 100.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "phases": [
+        {
+          "phase": "first-tab",
+          "focus": "profile",
+          "events": [],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 26,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 16
+            },
+            "body": {
+              "x": 64,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 64,
+              "y": 100,
+              "width": 320,
+              "height": 28
+            },
+            "copy": {
+              "x": 76,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 130.15625,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 76.0,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 26.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 130.14999389648438,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "copy-tab",
+          "focus": "copy",
+          "events": [],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 26,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 16
+            },
+            "body": {
+              "x": 64,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 64,
+              "y": 100,
+              "width": 320,
+              "height": 28
+            },
+            "copy": {
+              "x": 76,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 130.15625,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 76.0,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 26.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 130.14999389648438,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "copy-enter",
+          "focus": "copy",
+          "events": [
+            "copy"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 26,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 16
+            },
+            "body": {
+              "x": 64,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 64,
+              "y": 100,
+              "width": 320,
+              "height": 28
+            },
+            "copy": {
+              "x": 76,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 130.15625,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 76.0,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 26.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 130.14999389648438,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "end",
+          "focus": "copy",
+          "events": [
+            "copy"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 354,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 211.328125,
+              "y": 100,
+              "width": 132.671875,
+              "height": 28
+            },
+            "copy": {
+              "x": 223.328125,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 277.484375,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 223.34375,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 132.65625,
+              "x": 211.34375,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 354.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 277.4937438964844,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "profile-back",
+          "focus": "profile",
+          "events": [
+            "copy"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 354,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 211.328125,
+              "y": 100,
+              "width": 132.671875,
+              "height": 28
+            },
+            "copy": {
+              "x": 223.328125,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 277.484375,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 223.34375,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 132.65625,
+              "x": 211.34375,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 354.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 277.4937438964844,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "profile-space",
+          "focus": "profile",
+          "events": [
+            "copy",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 354,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 211.328125,
+              "y": 100,
+              "width": 132.671875,
+              "height": 28
+            },
+            "copy": {
+              "x": 223.328125,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 277.484375,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 223.34375,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 132.65625,
+              "x": 211.34375,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 354.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 277.4937438964844,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "profile-click",
+          "focus": "profile",
+          "events": [
+            "copy",
+            "profile",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 354,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 211.328125,
+              "y": 100,
+              "width": 132.671875,
+              "height": 28
+            },
+            "copy": {
+              "x": 223.328125,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 277.484375,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 223.34375,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 132.65625,
+              "x": 211.34375,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 354.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 277.4937438964844,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "footer-hidden",
+          "focus": "profile",
+          "events": [
+            "copy",
+            "profile",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 66
+            },
+            "avatar": {
+              "x": 352,
+              "y": 30,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 354,
+              "y": 30,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 66
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "after": {
+              "x": 24,
+              "y": 90,
+              "width": 54.96875,
+              "height": 32
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 90.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 30.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 66.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 66.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 354.0,
+              "y": 30.0
+            }
+          }
+        },
+        {
+          "phase": "profile-hidden-click",
+          "focus": "profile",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 66
+            },
+            "avatar": {
+              "x": 352,
+              "y": 30,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 354,
+              "y": 30,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 66
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "after": {
+              "x": 24,
+              "y": 90,
+              "width": 54.96875,
+              "height": 32
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 90.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 30.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 66.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 66.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 354.0,
+              "y": 30.0
+            }
+          }
+        },
+        {
+          "phase": "past-hidden",
+          "focus": "after",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 66
+            },
+            "avatar": {
+              "x": 352,
+              "y": 30,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 354,
+              "y": 30,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 66
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "after": {
+              "x": 24,
+              "y": 90,
+              "width": 54.96875,
+              "height": 32
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 90.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 30.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 66.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 66.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 354.0,
+              "y": 30.0
+            }
+          }
+        },
+        {
+          "phase": "footer-disabled",
+          "focus": "after",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 354,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 211.328125,
+              "y": 100,
+              "width": 132.671875,
+              "height": 28
+            },
+            "copy": {
+              "x": 223.328125,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 277.484375,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 223.34375,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 132.65625,
+              "x": 211.34375,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 354.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 277.4937438964844,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "copy",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 354,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 211.328125,
+              "y": 100,
+              "width": 132.671875,
+              "height": 28
+            },
+            "copy": {
+              "x": 223.328125,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 277.484375,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 223.34375,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 132.65625,
+              "x": 211.34375,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 354.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 277.4937438964844,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "copy-again",
+          "focus": "copy",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile",
+            "copy"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 354,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 211.328125,
+              "y": 100,
+              "width": 132.671875,
+              "height": 28
+            },
+            "copy": {
+              "x": 223.328125,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 277.484375,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 223.34375,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 132.65625,
+              "x": 211.34375,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 354.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 277.4937438964844,
+              "y": 100.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "phases": [
+        {
+          "phase": "first-tab",
+          "focus": "profile",
+          "events": [],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 16
+            },
+            "body": {
+              "x": 64,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 64,
+              "y": 100,
+              "width": 320,
+              "height": 32
+            },
+            "copy": {
+              "x": 76,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 133.171875,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 76.0,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 133.1640625,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "copy-tab",
+          "focus": "copy",
+          "events": [],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 16
+            },
+            "body": {
+              "x": 64,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 64,
+              "y": 100,
+              "width": 320,
+              "height": 32
+            },
+            "copy": {
+              "x": 76,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 133.171875,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 76.0,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 133.1640625,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "copy-enter",
+          "focus": "copy",
+          "events": [
+            "copy"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 16
+            },
+            "body": {
+              "x": 64,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 64,
+              "y": 100,
+              "width": 320,
+              "height": 32
+            },
+            "copy": {
+              "x": 76,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 133.171875,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 76.0,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 133.1640625,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "end",
+          "focus": "copy",
+          "events": [
+            "copy"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 205.265625,
+              "y": 100,
+              "width": 138.734375,
+              "height": 32
+            },
+            "copy": {
+              "x": 217.265625,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 274.4375,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 217.2822265625,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 138.7177734375,
+              "x": 205.2822265625,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 274.4462890625,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "profile-back",
+          "focus": "profile",
+          "events": [
+            "copy"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 205.265625,
+              "y": 100,
+              "width": 138.734375,
+              "height": 32
+            },
+            "copy": {
+              "x": 217.265625,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 274.4375,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 217.2822265625,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 138.7177734375,
+              "x": 205.2822265625,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 274.4462890625,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "profile-space",
+          "focus": "profile",
+          "events": [
+            "copy",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 205.265625,
+              "y": 100,
+              "width": 138.734375,
+              "height": 32
+            },
+            "copy": {
+              "x": 217.265625,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 274.4375,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 217.2822265625,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 138.7177734375,
+              "x": 205.2822265625,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 274.4462890625,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "profile-click",
+          "focus": "profile",
+          "events": [
+            "copy",
+            "profile",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 205.265625,
+              "y": 100,
+              "width": 138.734375,
+              "height": 32
+            },
+            "copy": {
+              "x": 217.265625,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 274.4375,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 217.2822265625,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 138.7177734375,
+              "x": 205.2822265625,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 274.4462890625,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "footer-hidden",
+          "focus": "profile",
+          "events": [
+            "copy",
+            "profile",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 66
+            },
+            "avatar": {
+              "x": 352,
+              "y": 26,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 352,
+              "y": 26,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 66
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "after": {
+              "x": 24,
+              "y": 90,
+              "width": 54.96875,
+              "height": 36
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 90.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 26.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 66.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 66.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 26.0
+            }
+          }
+        },
+        {
+          "phase": "profile-hidden-click",
+          "focus": "profile",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 66
+            },
+            "avatar": {
+              "x": 352,
+              "y": 26,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 352,
+              "y": 26,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 66
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "after": {
+              "x": 24,
+              "y": 90,
+              "width": 54.96875,
+              "height": 36
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 90.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 26.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 66.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 66.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 26.0
+            }
+          }
+        },
+        {
+          "phase": "past-hidden",
+          "focus": "after",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 66
+            },
+            "avatar": {
+              "x": 352,
+              "y": 26,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 352,
+              "y": 26,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 66
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "after": {
+              "x": 24,
+              "y": 90,
+              "width": 54.96875,
+              "height": 36
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 90.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 26.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 66.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 66.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 26.0
+            }
+          }
+        },
+        {
+          "phase": "footer-disabled",
+          "focus": "after",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 205.265625,
+              "y": 100,
+              "width": 138.734375,
+              "height": 32
+            },
+            "copy": {
+              "x": 217.265625,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 274.4375,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 217.2822265625,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 138.7177734375,
+              "x": 205.2822265625,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 274.4462890625,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "copy",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 205.265625,
+              "y": 100,
+              "width": 138.734375,
+              "height": 32
+            },
+            "copy": {
+              "x": 217.265625,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 274.4375,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 217.2822265625,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 138.7177734375,
+              "x": 205.2822265625,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 274.4462890625,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "copy-again",
+          "focus": "copy",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile",
+            "copy"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 205.265625,
+              "y": 100,
+              "width": 138.734375,
+              "height": 32
+            },
+            "copy": {
+              "x": 217.265625,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 274.4375,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 217.2822265625,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 138.7177734375,
+              "x": 205.2822265625,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 274.4462890625,
+              "y": 100.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "phases": [
+        {
+          "phase": "first-tab",
+          "focus": "profile",
+          "events": [],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 16
+            },
+            "body": {
+              "x": 64,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 64,
+              "y": 100,
+              "width": 320,
+              "height": 32
+            },
+            "copy": {
+              "x": 76,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 133.171875,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 76.0,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 133.1640625,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "copy-tab",
+          "focus": "copy",
+          "events": [],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 16
+            },
+            "body": {
+              "x": 64,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 64,
+              "y": 100,
+              "width": 320,
+              "height": 32
+            },
+            "copy": {
+              "x": 76,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 133.171875,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 76.0,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 133.1640625,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "copy-enter",
+          "focus": "copy",
+          "events": [
+            "copy"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 16
+            },
+            "body": {
+              "x": 64,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 64,
+              "y": 100,
+              "width": 320,
+              "height": 32
+            },
+            "copy": {
+              "x": 76,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 133.171875,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 76.0,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 133.1640625,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "end",
+          "focus": "copy",
+          "events": [
+            "copy"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 205.265625,
+              "y": 100,
+              "width": 138.734375,
+              "height": 32
+            },
+            "copy": {
+              "x": 217.265625,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 274.4375,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 217.2822265625,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 138.7177734375,
+              "x": 205.2822265625,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 274.4462890625,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "profile-back",
+          "focus": "profile",
+          "events": [
+            "copy"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 205.265625,
+              "y": 100,
+              "width": 138.734375,
+              "height": 32
+            },
+            "copy": {
+              "x": 217.265625,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 274.4375,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 217.2822265625,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 138.7177734375,
+              "x": 205.2822265625,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 274.4462890625,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "profile-space",
+          "focus": "profile",
+          "events": [
+            "copy",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 205.265625,
+              "y": 100,
+              "width": 138.734375,
+              "height": 32
+            },
+            "copy": {
+              "x": 217.265625,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 274.4375,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 217.2822265625,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 138.7177734375,
+              "x": 205.2822265625,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 274.4462890625,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "profile-click",
+          "focus": "profile",
+          "events": [
+            "copy",
+            "profile",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 205.265625,
+              "y": 100,
+              "width": 138.734375,
+              "height": 32
+            },
+            "copy": {
+              "x": 217.265625,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 274.4375,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 217.2822265625,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 138.7177734375,
+              "x": 205.2822265625,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 274.4462890625,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "footer-hidden",
+          "focus": "profile",
+          "events": [
+            "copy",
+            "profile",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 66
+            },
+            "avatar": {
+              "x": 352,
+              "y": 26,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 352,
+              "y": 26,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 66
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "after": {
+              "x": 24,
+              "y": 90,
+              "width": 54.96875,
+              "height": 36
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 90.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 26.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 66.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 66.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 26.0
+            }
+          }
+        },
+        {
+          "phase": "profile-hidden-click",
+          "focus": "profile",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 66
+            },
+            "avatar": {
+              "x": 352,
+              "y": 26,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 352,
+              "y": 26,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 66
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "after": {
+              "x": 24,
+              "y": 90,
+              "width": 54.96875,
+              "height": 36
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 90.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 26.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 66.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 66.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 26.0
+            }
+          }
+        },
+        {
+          "phase": "past-hidden",
+          "focus": "after",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 66
+            },
+            "avatar": {
+              "x": 352,
+              "y": 26,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 352,
+              "y": 26,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 66
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "after": {
+              "x": 24,
+              "y": 90,
+              "width": 54.96875,
+              "height": 36
+            }
+          },
+          "retryEnabled": true,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 90.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 26.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 66.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 66.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 26.0
+            }
+          }
+        },
+        {
+          "phase": "footer-disabled",
+          "focus": "after",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 205.265625,
+              "y": 100,
+              "width": 138.734375,
+              "height": 32
+            },
+            "copy": {
+              "x": 217.265625,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 274.4375,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 217.2822265625,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 138.7177734375,
+              "x": 205.2822265625,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 274.4462890625,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "skip-disabled",
+          "focus": "copy",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 205.265625,
+              "y": 100,
+              "width": 138.734375,
+              "height": 32
+            },
+            "copy": {
+              "x": 217.265625,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 274.4375,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 217.2822265625,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 138.7177734375,
+              "x": 205.2822265625,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 274.4462890625,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "copy-again",
+          "focus": "copy",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile",
+            "copy"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 205.265625,
+              "y": 100,
+              "width": 138.734375,
+              "height": 32
+            },
+            "copy": {
+              "x": 217.265625,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 274.4375,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 217.2822265625,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 138.7177734375,
+              "x": 205.2822265625,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 274.4462890625,
+              "y": 100.0
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "executable": "b1e4164ebace0ddf187515fb238b43c8a7020cc8cdbc1689bcb9112168af0ad9",
+  "states": 52,
+  "boxes": 484,
+  "maximum_geometry_error_px": 0.0166015625,
+  "screenshots": {
+    "browser-message-actions-nova-light.png": "4d52fa43074e12a87795934dd4434cfa4dc8e0fc2a7e77daf28c9c968aee1507",
+    "native-message-actions-nova-light.png": "6e217b9fa48158c6de0aa0a05f2f6fbb081e0ac7e16cf47226479b078f70e020",
+    "browser-message-actions-nova-dark.png": "0513a828ba482ad3500f65614474eb10c349fa0e4841973dc56c5e1d4c17e964",
+    "native-message-actions-nova-dark.png": "7755d39f7343a89fe03db259786a6953d96efdbe2302682a674bab2b556854fa",
+    "browser-message-actions-vega-light.png": "6cd2919ce530dcb88a1dd2ad94e41deee9f80f9e20467d5d7f09f5510d762397",
+    "native-message-actions-vega-light.png": "57fd3e515a111261811dced43b2736e2f3544f74435228cb7d89e9826c4e6a0b",
+    "browser-message-actions-vega-dark.png": "a95268020981a94710ec41102de30a885e866f16fbd4796e2cf3ad647be00200",
+    "native-message-actions-vega-dark.png": "ba8459d838d047c6476f07d157d4c480f15c30cab04e7e46b3db68fc3a96f9d8"
+  },
+  "native_sources": {
+    "Cargo.lock": "9a9766926d4fe452e53ea441366283f65c292c95a829f40cb33615bd808e40d4",
+    "examples/message_actions.rs": "ae31cc6e3de9257d67445a52c2c3859596de370cc99984184aa8f8842808f258",
+    "src/message.rs": "12b0f3be428888f3802fada4cb9d26a796cb7c8caed7060e313cd3601d44c8f4",
+    "src/message/skin.rs": "f48b43de4ea491507f3476344e1f2cf4789c1ccf8362153302b03599ac028c2a",
+    "src/message/context.rs": "6933e1248d303e40df7f8f7dfb7106920d773d7a633ec64557470c3ed16c0b41",
+    "src/button.rs": "b3c4d92bca23418490eda82734eb74573acf556a5994300eee633f5c3ce0e5db",
+    "tools/compare_message_actions.py": "fa4eee95fd8399d93a92f1cf2241413a33b896b650ebf6fe1aec224f2ab7fb8a"
+  }
+}

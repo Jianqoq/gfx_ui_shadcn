@@ -3311,15 +3311,27 @@
         "src/message/tests.rs",
         "tests/message.rs",
         "cli/tests/source_install.rs",
-        "tools/test_message_text_pixels.py"
+        "tools/test_message_text_pixels.py",
+        "examples/message_actions.rs",
+        "reference/capture-message-actions.mjs",
+        "tools/compare_message_actions.py"
       ],
       "visual_captures": [
         "docs/screenshots/native-message-nova-light-start.png",
         "docs/screenshots/browser-message-nova-light-start.png",
         "docs/message-comparison.json",
-        "docs/message-text-policy.json"
+        "docs/message-text-policy.json",
+        "docs/message-actions-native.json",
+        "docs/screenshots/native-message-actions-nova-light.png",
+        "docs/screenshots/browser-message-actions-nova-light.png",
+        "docs/screenshots/native-message-actions-nova-dark.png",
+        "docs/screenshots/browser-message-actions-nova-dark.png",
+        "docs/screenshots/native-message-actions-vega-light.png",
+        "docs/screenshots/browser-message-actions-vega-light.png",
+        "docs/screenshots/native-message-actions-vega-dark.png",
+        "docs/screenshots/browser-message-actions-vega-dark.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {
