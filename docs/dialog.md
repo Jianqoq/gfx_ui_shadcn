@@ -198,6 +198,14 @@ the active native accessibility tree while open and expose it again after close.
 native regression covers two triggers, an unowned open, and the sole-trigger fallback after
 forced unmount and remount.
 
+Windows exposes an expanded-state trigger through ExpandCollapsePattern.
+The trigger previously published the state without the matching action,
+so the platform's Expand request did not open the dialog. The trigger now
+publishes the actionable state with the same live source. Expand and
+Collapse follow the existing native activation path, including disabled,
+cancellation and controlled-open policy. The semantic trigger regression
+and the CommandDialog window replay cover the state and the action.
+
 ## Default native action scope — 2026-11-04
 
 Default DialogButton actions now resolve their own native FieldSet ancestry, as

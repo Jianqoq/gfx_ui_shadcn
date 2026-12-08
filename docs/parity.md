@@ -515,7 +515,7 @@ component to verified parity.
 | code-block | verified | src/code_block.rs | 24 | 9 |
 | collapsible | verified | src/collapsible.rs | 73 | 17 |
 | combobox | verified | src/combobox.rs | 22 | 74 |
-| command | in_progress | src/command.rs | 6 | 64 |
+| command | verified | src/command.rs | 8 | 65 |
 | context-menu | in_progress | src/context_menu.rs | 5 | 16 |
 | dialog | in_progress | src/dialog.rs | 12 | 22 |
 | direction | verified | src/direction.rs | 5 | 48 |
@@ -1919,8 +1919,9 @@ semantic range control, and stable-ID layout restoration. See
 All nine pinned Command parts now have retained native implementations. Search scoring,
 virtual highlight, action callbacks and the modal focus handoff have dedicated tests.
 The Windows DX12 and Chromium matrix covers inline palettes, controlled filters,
-long-list navigation and CommandDialog in Nova and Vega, light and dark.
-See [Command](command.md) for the retained ordering and open parity cases.
+long-list navigation and CommandDialog in Nova and Vega, light and dark. The Windows
+UI Automation and touch replay verifies option focus, selection, search, modal disclosure
+and Escape focus return. See [Command](command.md) for the accepted scope and open parity cases.
 
 ## Native Calendar
 

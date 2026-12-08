@@ -97,6 +97,27 @@ forced item. Native reveal uses the newly highlighted row and resets to the top 
 The report records these differences separately from the measured layout bounds.
 [Native and browser evidence](command-native.json)
 
-The focused comparison covers the installed Nova and Vega recipes, light and dark.
+## Windows desktop acceptance
+
+Nova and Vega in light and dark passed the 16 DX12/browser scenarios above. Eight additional
+native windows exercised 48 checkpoints through Windows UI Automation and actual Win32 touch.
+The editor exposed its ComboBox name and projected focus to the selected option. CommandDialog
+also passed Expand through its opener, automatic focus entry and Escape with focus restored to
+the opener. SelectionItem invoked one enabled command and left the disabled command untouched.
+ValuePattern search removed the previous option and updated focus without running another command.
+A touch on the filtered row executed that command once.
+
+The shared [Dialog trigger](dialog.md#trigger-accessibility) now advertises an actionable live
+expansion state. Previously the Windows opener reported collapsed state, but Expand was dropped
+before the activation handler. The semantic regression and the real window replay exercise the
+same disclosure contract.
+
+Build the Command example as above and run `pwsh -File tools/capture_command_uia.ps1 -Executable`
+with the path to the Windows binary. The [UI Automation receipt](command-uia.json) records
+window styles, action results, and the verified source and executable hashes.
+
+## Remaining differences
+
+The Windows desktop acceptance covers the pinned Nova and Vega recipes in light and dark.
 Cross-platform text rasterization, right-to-left composition, nested or externally wrapped
 item structures and the broader runtime contract remain open in the full parity audit.

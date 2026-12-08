@@ -98,8 +98,10 @@ impl<W: DialogAction, P: Clone + 'static> DialogTrigger<W, P> {
                 Ok(())
             }),
         )?;
-        // Base Dialog and Popover triggers declare their popup on the caller-owned root.
-        self.semantic_has_popup(SemanticPopup::Dialog);
+        // UIA treats an expanded-state button as a disclosure and omits InvokePattern.
+        // Both disclosure actions must reach the same guarded activation as pointer and keys.
+        self.semantic_has_popup(SemanticPopup::Dialog)
+            .semantic_expandable(&expanded);
         let popup = context.clone();
         self.semantic_controls(SemanticTargets::computed(move || {
             popup

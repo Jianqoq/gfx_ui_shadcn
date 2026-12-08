@@ -1,0 +1,371 @@
+{
+  "executable": "fbf63dc42343df00ad657101139ab8c87c9215b8deb78abd3bedcbab74a353e1",
+  "scenes": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "kind": "inline",
+      "states": [
+        {
+          "operation": "entry",
+          "input": "Commands",
+          "focus": "profile"
+        },
+        {
+          "operation": "disabled",
+          "focus": "profile",
+          "enabled": false,
+          "runs": []
+        },
+        {
+          "operation": "select",
+          "focus": "preferences",
+          "runs": [
+            "preferences"
+          ]
+        },
+        {
+          "operation": "search",
+          "focus": "note",
+          "query": "memo",
+          "runs": [
+            "preferences"
+          ]
+        },
+        {
+          "operation": "tap",
+          "runs": [
+            "preferences",
+            "note"
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "kind": "dialog",
+      "states": [
+        {
+          "operation": "open",
+          "dialog": "Run a command"
+        },
+        {
+          "operation": "entry",
+          "input": "Commands",
+          "focus": "calendar"
+        },
+        {
+          "operation": "disabled",
+          "focus": "calendar",
+          "enabled": false,
+          "runs": []
+        },
+        {
+          "operation": "select",
+          "focus": "preferences",
+          "runs": [
+            "preferences"
+          ]
+        },
+        {
+          "operation": "search",
+          "focus": "note",
+          "query": "memo",
+          "runs": [
+            "preferences"
+          ]
+        },
+        {
+          "operation": "tap",
+          "runs": [
+            "preferences",
+            "note"
+          ]
+        },
+        {
+          "operation": "dismiss",
+          "focus": "open"
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "kind": "inline",
+      "states": [
+        {
+          "operation": "entry",
+          "input": "Commands",
+          "focus": "preferences"
+        },
+        {
+          "operation": "disabled",
+          "focus": "preferences",
+          "enabled": false,
+          "runs": []
+        },
+        {
+          "operation": "select",
+          "focus": "calendar",
+          "runs": [
+            "calendar"
+          ]
+        },
+        {
+          "operation": "search",
+          "focus": "note",
+          "query": "memo",
+          "runs": [
+            "calendar"
+          ]
+        },
+        {
+          "operation": "tap",
+          "runs": [
+            "calendar",
+            "note"
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "kind": "dialog",
+      "states": [
+        {
+          "operation": "open",
+          "dialog": "Run a command"
+        },
+        {
+          "operation": "entry",
+          "input": "Commands",
+          "focus": "calendar"
+        },
+        {
+          "operation": "disabled",
+          "focus": "calendar",
+          "enabled": false,
+          "runs": []
+        },
+        {
+          "operation": "select",
+          "focus": "preferences",
+          "runs": [
+            "preferences"
+          ]
+        },
+        {
+          "operation": "search",
+          "focus": "note",
+          "query": "memo",
+          "runs": [
+            "preferences"
+          ]
+        },
+        {
+          "operation": "tap",
+          "runs": [
+            "preferences",
+            "note"
+          ]
+        },
+        {
+          "operation": "dismiss",
+          "focus": "open"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "kind": "inline",
+      "states": [
+        {
+          "operation": "entry",
+          "input": "Commands",
+          "focus": "preferences"
+        },
+        {
+          "operation": "disabled",
+          "focus": "preferences",
+          "enabled": false,
+          "runs": []
+        },
+        {
+          "operation": "select",
+          "focus": "calendar",
+          "runs": [
+            "calendar"
+          ]
+        },
+        {
+          "operation": "search",
+          "focus": "note",
+          "query": "memo",
+          "runs": [
+            "calendar"
+          ]
+        },
+        {
+          "operation": "tap",
+          "runs": [
+            "calendar",
+            "note"
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "kind": "dialog",
+      "states": [
+        {
+          "operation": "open",
+          "dialog": "Run a command"
+        },
+        {
+          "operation": "entry",
+          "input": "Commands",
+          "focus": "calendar"
+        },
+        {
+          "operation": "disabled",
+          "focus": "calendar",
+          "enabled": false,
+          "runs": []
+        },
+        {
+          "operation": "select",
+          "focus": "preferences",
+          "runs": [
+            "preferences"
+          ]
+        },
+        {
+          "operation": "search",
+          "focus": "note",
+          "query": "memo",
+          "runs": [
+            "preferences"
+          ]
+        },
+        {
+          "operation": "tap",
+          "runs": [
+            "preferences",
+            "note"
+          ]
+        },
+        {
+          "operation": "dismiss",
+          "focus": "open"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "kind": "inline",
+      "states": [
+        {
+          "operation": "entry",
+          "input": "Commands",
+          "focus": "preferences"
+        },
+        {
+          "operation": "disabled",
+          "focus": "preferences",
+          "enabled": false,
+          "runs": []
+        },
+        {
+          "operation": "select",
+          "focus": "calendar",
+          "runs": [
+            "calendar"
+          ]
+        },
+        {
+          "operation": "search",
+          "focus": "note",
+          "query": "memo",
+          "runs": [
+            "calendar"
+          ]
+        },
+        {
+          "operation": "tap",
+          "runs": [
+            "calendar",
+            "note"
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "kind": "dialog",
+      "states": [
+        {
+          "operation": "open",
+          "dialog": "Run a command"
+        },
+        {
+          "operation": "entry",
+          "input": "Commands",
+          "focus": "calendar"
+        },
+        {
+          "operation": "disabled",
+          "focus": "calendar",
+          "enabled": false,
+          "runs": []
+        },
+        {
+          "operation": "select",
+          "focus": "preferences",
+          "runs": [
+            "preferences"
+          ]
+        },
+        {
+          "operation": "search",
+          "focus": "note",
+          "query": "memo",
+          "runs": [
+            "preferences"
+          ]
+        },
+        {
+          "operation": "tap",
+          "runs": [
+            "preferences",
+            "note"
+          ]
+        },
+        {
+          "operation": "dismiss",
+          "focus": "open"
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "Cargo.lock": "14b3b82739016419089d0fa4015872c79841bf6ff62d3671f64d49972e2813b3",
+    "examples/command.rs": "177746b4c93130a244008753bc58c7d13d8e79273706a61657c3fcebf9129bff",
+    "examples/command/scene.rs": "4bc936eb765222a006a8001a842a4dca5bec4c654e177433e24933b7d1cb8c8e",
+    "src/command/input.rs": "18074b532c514baab5a30918f64dffa0b51c3cc3cf04cb51b956eaa60ac17c68",
+    "src/command/list.rs": "79600e765b594c2e0d95a7bd0f24a76c1cd42a6147691342c7087b84f7e2dffd",
+    "src/command/model.rs": "336dc2d84b3abee66855aea713278ec9c2ec767b68191fb8a557b61a7219e6c1",
+    "src/command/parts.rs": "030c1a59ac675bf1ff70286f09c48fe3ec0c9170818cdef474e11c151ff6f81a",
+    "src/dialog/trigger.rs": "99377ece88eae6eddbcae3b5c1bef6ddb34f21321e745305fa625e65b0442001",
+    "tests/dialog_root.rs": "544eaa348dc8dc6abecd3fbb4843a5d715e17aa6b194fd17dda540aab55bfa98",
+    "tools/capture_command_uia.ps1": "e867293e66a970c2b1de469d2890ffb4e2e9875820ac8fd4bf23be7729fa9056",
+    "tools/windows_touch.cs": "6bc968ab47d2f794deb84a1603de94e0363dc428fc7b2c40a558d6e2760dea43",
+    "upstream/base/command.tsx": "65c077360299bf07e26db0954e1f2472f0ecc4568e881b4b956634fa65ca6c80"
+  }
+}

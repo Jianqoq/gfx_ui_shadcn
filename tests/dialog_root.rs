@@ -381,6 +381,11 @@ fn only_the_active_open_dialog_trigger_controls_the_current_popup() {
         for name in ["primary", "secondary"] {
             let trigger = closed.unique_node_by_automation_id(name).unwrap();
             assert_eq!(trigger.has_popup, Some(SemanticPopup::Dialog));
+            assert_eq!(trigger.expanded, Some(false));
+            assert!(
+                trigger.expandable,
+                "the Windows disclosure must accept Expand"
+            );
             assert!(trigger.controls.is_empty());
         }
         assert!(dialog.open(Some(trigger_ids[0])).unwrap());
@@ -392,6 +397,11 @@ fn only_the_active_open_dialog_trigger_controls_the_current_popup() {
             assert_eq!(*first_popup.get_or_insert(popup), popup);
             for (candidate, name) in ["primary", "secondary"].into_iter().enumerate() {
                 let trigger = opened.unique_node_by_automation_id(name).unwrap();
+                assert_eq!(trigger.expanded, Some(index == candidate));
+                assert!(
+                    trigger.expandable,
+                    "the active trigger must accept Collapse"
+                );
                 if index == candidate {
                     assert_eq!(trigger.controls.as_slice(), &[popup]);
                 } else {

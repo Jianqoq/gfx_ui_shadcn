@@ -183,6 +183,13 @@ fn setup(
     config: &Settings,
 ) -> gfx_ui_shadcn::gfx_ui::errors::Result<()> {
     palette.automation_id("command");
+    if std::env::var_os("SHADCN_TEST_COMMAND_UIA").is_some() {
+        use gfx_ui::semantics::{AutomationValue, SemanticValue};
+        palette.semantic_value(SemanticValue::computed(|| {
+            let events = EVENTS.lock().unwrap();
+            AutomationValue::Text(serde_json::to_string(&*events).unwrap())
+        }));
+    }
 
     let settings = config.clone();
     palette.configure(
