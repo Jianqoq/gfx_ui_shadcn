@@ -107,35 +107,26 @@ pub(super) fn install(
     let c = context.clone();
     let viewport_id = viewport.id();
     let enabled = user_scroll.clone();
-    let shifted = Rc::new(Cell::new(false));
-    let shifted_key = shifted.clone();
+    // Space scrolls a focused viewport. Descendant buttons keep their own activation policy.
     viewport.on_passive_keyboard_input(ctx, move |e, mods| {
         if !enabled.get_val() || e.event.state != ElementState::Pressed {
             return Ok(());
         }
         c.0.activity.input()?;
-        shifted_key.set(mods.shift_key());
-        // The default renderer route covers navigation keys. Space and Ctrl+Home/End are
-        // viewport defaults only when the actual focus target allows these raw inputs.
-        if !mods.intersects(ModifiersState::ALT | ModifiersState::SUPER | ModifiersState::ALT_GRAPH)
+        if e.event.logical_key == Key::Named(NamedKey::Space)
+            && !mods.intersects(
+                ModifiersState::CONTROL
+                    | ModifiersState::ALT
+                    | ModifiersState::SUPER
+                    | ModifiersState::ALT_GRAPH,
+            )
         {
-            let navigation = match e.event.logical_key {
-                Key::Named(NamedKey::Space) if !mods.control_key() => Some(if mods.shift_key() {
-                    ScrollNavigation::PageUp
-                } else {
-                    ScrollNavigation::PageDown
-                }),
-                Key::Named(NamedKey::Home) if mods.control_key() && !mods.shift_key() => {
-                    Some(ScrollNavigation::Home)
-                }
-                Key::Named(NamedKey::End) if mods.control_key() && !mods.shift_key() => {
-                    Some(ScrollNavigation::End)
-                }
-                _ => None,
+            let navigation = if mods.shift_key() {
+                ScrollNavigation::PageUp
+            } else {
+                ScrollNavigation::PageDown
             };
-            if let Some(navigation) = navigation {
-                c.viewport_motion().press(&c, navigation)?;
-            }
+            c.viewport_motion().press(&c, navigation)?;
         }
         Ok(())
     });
@@ -145,7 +136,8 @@ pub(super) fn install(
         if !enabled.get_val() {
             return Ok(false);
         }
-        if e.event.focused == viewport_id && shifted.get() {
+        // Route policy follows the original press, including keys from focused descendants.
+        if e.event.modifiers.shift_key() {
             return Ok(true);
         }
         if c.viewport_motion().press(&c, e.event.navigation)? {

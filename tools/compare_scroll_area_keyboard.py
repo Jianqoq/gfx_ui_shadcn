@@ -28,8 +28,10 @@ def compare(browser, native):
     assert native["initial"] == browser["initial"], "initial offset"
     assert native["settled"] == browser["settled"], "settled offset"
     start, end = browser["initial"], browser["settled"]
+    assert native["focus_held"] and browser["focus_held"], "focus moved"
+    assert native["activations"] == browser["activations"], "button activation count"
     operation = browser["operation"]
-    if operation in ("shift-arrow", "ctrl-arrow", "child-space"):
+    if start == end and browser["retarget"] is None:
         assert len(native["samples"]) == len(browser["samples"]) == 1, "unexpected motion"
         return 0
     assert len(native["samples"]) >= 4, "missing intermediate states"

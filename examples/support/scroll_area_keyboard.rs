@@ -25,13 +25,14 @@ pub(super) async fn capture(
             ModifiersState::empty(),
             [50., 140.],
         ),
-        "page" => (
+        "page" | "child-page" => (
             NamedKey::PageDown,
             None,
             ModifiersState::empty(),
             [50., 238.],
         ),
-        "home" => (NamedKey::Home, None, ModifiersState::CONTROL, [50., 0.]),
+        "home" | "child-ctrl-home" => (NamedKey::Home, None, ModifiersState::CONTROL, [50., 0.]),
+        "child-ctrl-end" => (NamedKey::End, None, ModifiersState::CONTROL, [50., 362.]),
         "end" => (NamedKey::End, None, ModifiersState::empty(), [50., 362.]),
         "space" => (NamedKey::Space, None, ModifiersState::SHIFT, [50., 0.]),
         "horizontal" => (
@@ -58,19 +59,34 @@ pub(super) async fn capture(
             ModifiersState::empty(),
             [90., 140.],
         ),
-        "shift-arrow" => (
+        "shift-arrow" | "child-shift-arrow" => (
             NamedKey::ArrowDown,
             None,
             ModifiersState::SHIFT,
             [50., 100.],
         ),
-        "ctrl-arrow" => (
+        "ctrl-arrow" | "child-ctrl-arrow" => (
             NamedKey::ArrowDown,
             None,
             ModifiersState::CONTROL,
             [50., 100.],
         ),
         "child-space" => (NamedKey::Space, None, ModifiersState::empty(), [50., 100.]),
+        "child-shift-space" => (NamedKey::Space, None, ModifiersState::SHIFT, [50., 100.]),
+        "child-enter" => (NamedKey::Enter, None, ModifiersState::empty(), [50., 100.]),
+        "child-shift-left" => (
+            NamedKey::ArrowLeft,
+            None,
+            ModifiersState::SHIFT,
+            [-50., 100.],
+        ),
+        "child-shift-page" => (NamedKey::PageDown, None, ModifiersState::SHIFT, [50., 100.]),
+        "child-ctrl-shift-home" => (
+            NamedKey::Home,
+            None,
+            ModifiersState::CONTROL | ModifiersState::SHIFT,
+            [50., 100.],
+        ),
         _ => anyhow::bail!("Unknown keyboard operation {operation}"),
     };
     ui.wait_for_id("setup").visible().await?;
@@ -106,15 +122,30 @@ pub(super) async fn capture(
         }
     }
     ui.wait_until_idle(Duration::from_secs(3)).await?;
-    let settled = get_offset(&ui.semantics_snapshot().await?, rtl)?;
+    let snapshot = ui.semantics_snapshot().await?;
+    let settled = get_offset(&snapshot, rtl)?;
+    let focus_held = node(&snapshot, focus)?.focused;
+    let Some(AutomationValue::Text(count)) = &node(&snapshot, "setup")?.value else {
+        anyhow::bail!("The setup control did not publish the activation counter");
+    };
+    let activations = count.parse::<usize>()?;
     let prefix = format!("artifacts/native-scroll-area-{style}-{mode}-keyboard-{operation}");
     let frame = format!("{prefix}.png");
     ui.screenshot_full().await?.save(&frame)?;
-    let receipt = json!({"style":style,"mode":mode,"operation":operation,"initial":initial,"settled":settled,"samples":samples,"retarget":retarget,"frame":frame});
+    let receipt = json!({"style":style,"mode":mode,"operation":operation,"initial":initial,"settled":settled,"samples":samples,"retarget":retarget,"frame":frame,"focus_held":focus_held,"activations":activations});
     std::fs::write(
         format!("{prefix}.json"),
         serde_json::to_string_pretty(&receipt)?,
     )?;
+    anyhow::ensure!(focus_held, "{operation} moved focus");
+    let expected_activations = usize::from(matches!(
+        operation,
+        "child-space" | "child-shift-space" | "child-enter"
+    ));
+    anyhow::ensure!(
+        activations == expected_activations,
+        "{operation} activated {activations} times"
+    );
     anyhow::ensure!(
         settled == expected,
         "Unexpected settled offset in {operation}: {settled:?}"

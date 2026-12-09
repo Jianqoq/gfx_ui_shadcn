@@ -14,17 +14,25 @@ can change one axis while carrying the previous target on the other axis. The cu
 150 ms default, control points and retarget duration follow the desktop Chromium
 keyboard animator. [Chromium scroll curve](https://chromium.googlesource.com/chromium/src/+/HEAD/cc/animation/scroll_offset_animation_curve.cc)
 
-Raw Space and Ctrl+Home/End behavior remains scoped to the focused viewport. The
-renderer dispatches remaining navigation through the nearest eligible viewport after
-focused controls and text editors. Its default ancestor event does not currently
-carry modifiers, so the descendant Shift+navigation case remains a separate gap.
+Space remains a raw action of the focused viewport. A focused button owns its Space
+and Enter activation. The renderer delivers arrows, page navigation, Home and End with
+the original press modifiers to the nearest eligible viewport after shortcuts and focused
+controls. Shift-modified navigation leaves the scroll position untouched in Scroll Area.
+Control+Home and Control+End scroll either from the viewport or an eligible descendant.
+
+Previously, a viewport read Shift from its own raw handler, so the same press from a child
+arrived without the modifier. The renderer also rejected Control before checking the key.
+This caused unintended 40 px arrows and 138 px pages from a focused button and prevented
+Control+Home and Control+End from reaching the viewport. The shared route now carries the
+actual key state and delivers both Control combinations through the same default action.
+[Chromium keyboard rules](https://chromium.googlesource.com/chromium/src/+/861ffbfabd58ded5869bb89b56b18779d2a31811/third_party/blink/renderer/core/input/keyboard_event_manager.cc#59)
 Page steps use the integral 87.5% Windows viewport step. A direct position assignment
 during keyboard motion shifts that path by the applied change. An explicit Instant
 theme finishes it immediately. Hiding, replacing the direction or disabling the
 viewport cancels its owned motion.
 
-The Windows DX12 and Chromium matrix compared 52 paths across Nova and Vega in light
-and dark mode. All settled coordinates matched exactly. The largest observed difference
+The original Windows DX12 and Chromium matrix compared 52 paths across Nova and Vega
+in light and dark mode. All settled coordinates matched exactly. The largest observed difference
 between sampled time milestones was 15 ms across different presentation clocks. The
 comparison also checks intermediate offsets, retained velocity on reversal, simultaneous
 diagonal movement when switching axes, and untouched offsets for consumed shortcuts.
@@ -32,11 +40,26 @@ The default, styled and descendant-focus regressions retained their previous out
 across 108 windows and 516 states.
 [Capture hashes and comparison](screenshots/scroll-area-keyboard/evidence.json)
 
+The modifier regression extends the comparison to 92 Windows DX12 and Chromium paths.
+All initial and settled coordinates and all button activation counts match. The original
+focus owner stays focused in every case. Space, Shift+Space and Enter activate the
+focused button exactly once across all four style and color-mode combinations.
+The same pinned build repeated the descendant-focus matrix. All 228 states across 76
+windows retain their browser-matching focus, geometry and scroll offsets.
+
+The timing comparison passed with a maximum sampled difference of 32 ms. An initial
+PageDown run differed by 38 ms at the 75% milestone. The browser had a 54 ms sampling gap
+around that point, and both runs reached the final offset at 144 ms. The native resample
+passed under the existing tolerance.
+[Modifier regressions, offsets and capture hashes](screenshots/scroll-area-keyboard/modifiers-evidence.json)
+
 ```shell
 node reference/capture-scroll-area-keyboard.mjs
 cargo build --release --locked --features dx12 --example scroll_area_focus
 # SHADCN_CAPTURE=1, SHADCN_STYLE=nova|vega, SHADCN_MODE=light|dark
-# SHADCN_SCROLL_KEYBOARD=arrow|page|home|end|space|horizontal|same|reverse|axis|shift-arrow|ctrl-arrow|child|child-space
-# SHADCN_FOCUS_CASE=covers-viewport, or fractional-center-rtl for horizontal
+# SHADCN_SCROLL_KEYBOARD is the operation from each browser fixture report.
+# SHADCN_FOCUS_CASE=covers-viewport for most operations,
+# fractional-center-rtl for horizontal, and partial-rtl for child-shift-left.
+# Run the built example for each style, mode and operation in the fixture.
 python tools/compare_scroll_area_keyboard.py
 ```

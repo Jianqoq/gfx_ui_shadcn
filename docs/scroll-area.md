@@ -23,9 +23,10 @@ commit together, clamp only against the new range, and do not rebuild content or
 Retired handles reject mutations, and another window cannot configure a bar with this context.
 
 The viewport remains an explicit focus target when it fits, equivalent to source tabindex=-1;
-only overflowing content enters Tab order. Keyboard input is handled only when the viewport
-itself is focused, so an editor/control inside the body keeps its own keyboard policy. Wheel and
-semantic handlers consume actual movement and leave unused deltas for enclosing scroll regions.
+only overflowing content enters Tab order. Space scrolls a directly focused viewport. Arrows,
+page navigation, Home and End can also reach the viewport from a descendant after the focused
+control has handled its own keys. Wheel and semantic handlers consume actual movement and
+leave unused deltas for enclosing scroll regions.
 The native wheel adapter uses gfx_ui's device units; semantic scrolling is in exact content pixels.
 
 Each viewport registers a weak, window-local geometry reader for captured selection reveal.
@@ -171,8 +172,8 @@ queries and structural membership. Caller visibility and caller data aliases can
 absence. A kept-mounted rail remains structurally present even when caller visibility hides it.
 Remaining axes include arbitrary additional/custom ScrollBar placement and overrides,
 CSS direction inherited through arbitrary custom hosts, stationary pointer behavior when
-mounting and during CSS-only visibility and occlusion changes, remaining descendant keyboard
-modifiers and mixed input, touch prediction and near-boundary scroll batching, three or
+mounting and during CSS-only visibility and occlusion changes, mixed keyboard and pointer
+input, touch prediction and near-boundary scroll batching, three or
 more simultaneous contacts, pinch behavior, multi-contact inertia, Windows monitor DPI
 transitions, and complete focus-outline, transition and raster review. Known upstream
 layout limitations must be recorded without component-local translations or a Taffy fork.

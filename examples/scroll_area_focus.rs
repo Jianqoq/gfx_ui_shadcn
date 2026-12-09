@@ -16,7 +16,7 @@ use gfx_ui_shadcn::{
         },
         macros::{app, component},
         prelude::*,
-        semantics::{AutomationBounds, AutomationNode, AutomationSnapshot},
+        semantics::{AutomationBounds, AutomationNode, AutomationSnapshot, AutomationValue},
         var::StateCell,
     },
     scroll_area::{ScrollArea, ScrollAreaProps},
@@ -212,7 +212,8 @@ impl WidgetInit for Scene {
         };
         let activation = gfx_ui::var::State::new("0".to_owned());
         let presses = activation.clone();
-        let events = if touch.is_some() {
+        let keyboard = std::env::var_os("SHADCN_SCROLL_KEYBOARD").is_some();
+        let events = if touch.is_some() || keyboard {
             let count = std::cell::Cell::new(0);
             ButtonEvents::new(move |_| {
                 count.set(count.get() + 1);
@@ -249,7 +250,7 @@ impl WidgetInit for Scene {
         let resize = fixture["action"] == "resize";
         let [x, y] = if let Some(touch) = &touch {
             dimensions(&touch["outer"])
-        } else if std::env::var_os("SHADCN_SCROLL_KEYBOARD").is_some() {
+        } else if keyboard {
             [50., 100.]
         } else if fixture["start"].is_null() {
             [0., 0.]
@@ -310,7 +311,7 @@ impl WidgetInit for Scene {
             .inset_left(px(24.))
             .inset_top(px(224.))
             .automation_id("setup");
-        if touch.is_some() {
+        if touch.is_some() || keyboard {
             self.setup.root.semantic_value(&activation);
         }
         if touch

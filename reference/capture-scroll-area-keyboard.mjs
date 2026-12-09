@@ -18,7 +18,12 @@ const cases=[
   ['space','Shift+Space'],['horizontal','ArrowLeft'],['same','ArrowDown','ArrowDown'],
   ['reverse','ArrowDown','ArrowUp'],['axis','ArrowDown','ArrowRight'],
   ['shift-arrow','Shift+ArrowDown'],['ctrl-arrow','Control+ArrowDown'],
-  ['child','ArrowDown'],['child-space','Space'],
+  ['child','ArrowDown'],['child-space','Space'],['child-shift-space','Shift+Space'],
+  ['child-enter','Enter'],['child-shift-arrow','Shift+ArrowDown'],
+  ['child-shift-left','Shift+ArrowLeft'],['child-ctrl-arrow','Control+ArrowDown'],
+  ['child-ctrl-home','Control+Home'],['child-ctrl-end','Control+End'],
+  ['child-ctrl-shift-home','Control+Shift+Home'],['child-page','PageDown'],
+  ['child-shift-page','Shift+PageDown'],
 ];
 
 let browser;
@@ -29,16 +34,20 @@ try {
   for(const style of ['nova','vega'])for(const mode of ['light','dark']){
     const page=await browser.newPage({viewport:{width:540,height:320}});
     for(const [operation,key,following] of cases){
-      const rtl=operation==='horizontal';
-      const fixture=rtl?'fractional-center-rtl':'covers-viewport';
+      const rtl=operation==='horizontal'||operation==='child-shift-left';
+      const fixture=operation==='child-shift-left'?'partial-rtl':rtl?'fractional-center-rtl':'covers-viewport';
       const url=new URL(`scroll-area-focus.html?style=${style}&mode=${mode}&case=${fixture}`,server.resolvedUrls.local[0]);
       await page.goto(url.href);
       const viewport=page.getByTestId('outer').locator('[data-slot=scroll-area-viewport]');
-      await (operation.startsWith('child')?page.getByTestId('target'):viewport).focus();
-      await viewport.evaluate(async (view,rtl)=>{
+      const child=operation.startsWith('child');
+      await (child?page.getByTestId('target'):viewport).focus();
+      await viewport.evaluate(async (view,{rtl,child})=>{
         view.scrollTo(rtl?-50:50,100);
         await document.fonts.ready;
         await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+        const target=view.querySelector('[data-testid=target]');
+        let activations=0;
+        target.addEventListener('click',()=>activations++);
         const log={samples:[[0,[view.scrollLeft,view.scrollTop]]],retarget:null};
         window.keyCapture=new Promise(resolve=>{
           view.ownerDocument.addEventListener('keydown',function start(event){
@@ -53,12 +62,13 @@ try {
               const [x,y]=log.samples.at(-1)[1];
               if(x!==view.scrollLeft||y!==view.scrollTop)log.samples.push([elapsed,[view.scrollLeft,view.scrollTop]]);
               if(elapsed<315)requestAnimationFrame(frame);
-              else resolve({...log,initial:log.samples[0][1],settled:[view.scrollLeft,view.scrollTop]});
+              else resolve({...log,initial:log.samples[0][1],settled:[view.scrollLeft,view.scrollTop],
+                focus_held:view.ownerDocument.activeElement===(child?target:view),activations});
             }
             requestAnimationFrame(frame);
           },true);
         });
-      },rtl);
+      },{rtl,child});
       await page.keyboard.press(key);
       if(following){
         await page.waitForTimeout(55);

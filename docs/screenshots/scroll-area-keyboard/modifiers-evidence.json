@@ -1,0 +1,134 @@
+{
+  "scope": "Windows DX12 desktop, keyboard events with viewport and descendant focus",
+  "renderer": "dd47f940780d9eba6aff5da2bbef44e2cad9aac6",
+  "browser": "158.0.8127.108",
+  "browser_fixture_sha256": "190fe19d6a1474cad17a673700da3a048be13878d6ce9944386de58aa78d2d61",
+  "native_executable_sha256": "f04d51824de80f094e3af19a55205c4e08a415c38bbaf2a2866541b6934ed60b",
+  "paths": 92,
+  "initial_coordinate_differences": 0,
+  "settled_coordinate_differences": 0,
+  "focus_retained_paths": 92,
+  "button_activation_differences": 0,
+  "button_activation_paths": 12,
+  "max_time_milestone_difference_ms": 32,
+  "failed_first_nova_light_cases": [
+    {
+      "operation": "child-ctrl-end",
+      "initial": [
+        50.0,
+        100.0
+      ],
+      "previous": [
+        50.0,
+        100.0
+      ],
+      "native": [
+        50.0,
+        362.0
+      ],
+      "chromium": [
+        50,
+        362
+      ]
+    },
+    {
+      "operation": "child-ctrl-home",
+      "initial": [
+        50.0,
+        100.0
+      ],
+      "previous": [
+        50.0,
+        100.0
+      ],
+      "native": [
+        50.0,
+        0.0
+      ],
+      "chromium": [
+        50,
+        0
+      ]
+    },
+    {
+      "operation": "child-shift-arrow",
+      "initial": [
+        50.0,
+        100.0
+      ],
+      "previous": [
+        50.0,
+        140.0
+      ],
+      "native": [
+        50.0,
+        100.0
+      ],
+      "chromium": [
+        50,
+        100
+      ]
+    },
+    {
+      "operation": "child-shift-left",
+      "initial": [
+        -50.0,
+        100.0
+      ],
+      "previous": [
+        -90.0,
+        100.0
+      ],
+      "native": [
+        -50.0,
+        100.0
+      ],
+      "chromium": [
+        -50,
+        100
+      ]
+    },
+    {
+      "operation": "child-shift-page",
+      "initial": [
+        50.0,
+        100.0
+      ],
+      "previous": [
+        50.0,
+        238.0
+      ],
+      "native": [
+        50.0,
+        100.0
+      ],
+      "chromium": [
+        50,
+        100
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "file": "native-scroll-area-nova-light-keyboard-child-ctrl-end.png",
+      "sha256": "39d8482855526b75ee7efe1ce620e71010c06c8bf4c13447988bb655994083fc"
+    },
+    {
+      "file": "browser-scroll-area-nova-light-keyboard-child-ctrl-end.png",
+      "sha256": "45a9cd72f12804265e576accd94c296cc1946a6c3a1d847ddf98b5624dd00ee3"
+    },
+    {
+      "file": "native-scroll-area-vega-dark-keyboard-child-shift-left.png",
+      "sha256": "28f4e30f97a6075f0f47da35706b107881dc188e731f3a2b6067ecad1b85bdc2"
+    },
+    {
+      "file": "browser-scroll-area-vega-dark-keyboard-child-shift-left.png",
+      "sha256": "ea381eeeecb68cd8d4c3cd7333b44a4b0bc89627c434884473ad9504e5a32256"
+    }
+  ],
+  "focus_regressions": {
+    "windows": 76,
+    "states": 228,
+    "differences": 0
+  }
+}
