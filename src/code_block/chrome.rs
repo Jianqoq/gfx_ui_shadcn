@@ -24,7 +24,6 @@ use gfx_ui::{
     text::{TextEllipsize, TextStyle, TextWeight, TextWrap},
     var::{State, StateCell},
 };
-use std::num::NonZeroUsize;
 
 #[component(hierarchy:root,initialize:initialize,prepare:prepare,after_prepare:stack_actions)]
 pub struct CodeBlock {
@@ -385,7 +384,7 @@ impl CodeBlockTitle {
             .text(label)
             .min_width(px(0.));
         self.label.wrap(TextWrap::None);
-        self.label.ellipsize(TextEllipsize::End(NonZeroUsize::MIN));
+        self.label.ellipsize(TextEllipsize::InlineEnd);
         let show = asset.is_some();
         if let Some(asset) = asset {
             self.icon.document(asset);

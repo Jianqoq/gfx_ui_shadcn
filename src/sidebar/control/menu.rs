@@ -143,7 +143,7 @@ impl SidebarMenuLabel for DynChildren {}
 impl SidebarMenuLabel for Text {
     fn set_label(&mut self, label: &str) {
         self.text(label.to_owned()).wrap(TextWrap::None);
-        self.ellipsize(TextEllipsize::End(std::num::NonZeroUsize::MIN));
+        self.ellipsize(TextEllipsize::InlineEnd);
     }
 }
 

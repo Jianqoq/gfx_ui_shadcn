@@ -226,7 +226,7 @@ pub(super) fn plain(
                     line_height: (kind == Kind::Description)
                         .then_some(TextLineHeight::Multiple(16. / 12.)),
                     wrap: Some(TextWrap::None),
-                    ellipsize: Some(TextEllipsize::End(std::num::NonZeroUsize::new(1).unwrap())),
+                    ellipsize: Some(TextEllipsize::InlineEnd),
                     color: if kind == Kind::Description {
                         Some(Brush::Solid(if f.get_val().error {
                             alpha(t.get_val().destructive, 0.8)

@@ -15,10 +15,10 @@ use gfx_ui::{
     macros::component,
     motion::MotionPolicy,
     prelude::*,
-    text::{TextColorReading, TextColorScope, TextEllipsize, TextOverflow, TextWrap},
+    text::{TextColorReading, TextColorScope, TextEllipsize, TextWrap},
     var::{StateCell, VarArg},
 };
-use std::{num::NonZeroUsize, time::Duration};
+use std::time::Duration;
 
 #[component(hierarchy:root,initialize:initialize,prepare:prepare)]
 pub struct TraceTitle {
@@ -48,9 +48,7 @@ impl TraceTitle {
         self.direction = Some(use_direction(ctx, self.root.as_ref())?);
         self.root.min_width(px(0.0)).flex_shrink(1.0);
         self.root.wrap(TextWrap::None);
-        self.root
-            .ellipsize(TextEllipsize::End(NonZeroUsize::MIN))
-            .overflow(TextOverflow::Clip);
+        self.root.ellipsize(TextEllipsize::InlineEnd);
         let size = self.size.clone();
         self.root.on_layout_paint_update(ctx, move |e| {
             size.set_if_changed(e.size(id)?);

@@ -65,8 +65,8 @@ zero advance. The glyphs moved 36.38 px left with physical left alignment and 18
 with center alignment. The shifted glyphs could be entirely clipped.
 
 The renderer revision b3cafedfd2d9b6cf28419aec0f9b06b729ea4487 passes an empty first span to
-the existing layout routine for affected initial ellipsis rows. That gives the first real word a distinct span position while preserving the
-shaped source and its byte ranges. The same projected row supplies measurement, paint and
+the existing layout routine for affected initial ellipsis rows. That gives the first real word a
+distinct span position while preserving the shaped source and its byte ranges. The same projected row supplies measurement, paint and
 selection geometry. The regression covers fitting and overflowing source in unwrapped and
 word-wrapped text with a one-row budget. Official Cosmic Text still has the raw buffer issue
 described in the [upstream investigation](cosmic-text-rtl-upstream-status.md).
@@ -79,10 +79,9 @@ described in the [upstream investigation](cosmic-text-rtl-upstream-status.md).
 
 The corrected fitting-word comparison has 35 states, with a maximum geometry difference of
 0.01270 CSS px. The body rectangles and scroll offsets match exactly. The same locked release
-repeats all 504 original unwrapped states with no differences beyond the existing tolerance. Left-aligned screenshots
-show the restored first line and the remaining difference when a longer line overflows.
-gfx_ui's paragraph policy keeps the logical prefix, while Chromium clips the characters at the
-visual inline-end edge. That difference stays open for CSS overflow fidelity.
+repeats all 504 original unwrapped states with no differences beyond the existing tolerance.
+The screenshots from this checkpoint show the restored first line and the differing overflow
+behavior of the paragraph policy. The CSS-style inline overflow policy is documented below.
 [CSS Overflow bidi examples](https://www.w3.org/TR/css-overflow-3/#text-overflow)
 
 [Original DX12](screenshots/scroll-area-text-direction/rtl-end-ellipsis-before.png) ·
@@ -90,3 +89,41 @@ visual inline-end edge. That difference stays open for CSS overflow fidelity.
 [Chromium](screenshots/scroll-area-text-direction/rtl-end-ellipsis-browser.png)
 
 [Revision, frame hashes and comparison results](screenshots/scroll-area-text-direction/rtl-end-ellipsis-evidence.json)
+
+
+## Visual inline overflow
+
+TextEllipsize::InlineEnd projects the marker from the complete text layout. The visible glyphs
+stay at their original positions, and the marker sits beside the last retained visual cluster.
+For RTL the cutoff acts at the left edge, so a line such as "BTC 63,420.50 USDT" can end up
+showing "….50 USDT". LTR clips from the right. At very narrow widths the ordinary content
+clip can trim the first visible grapheme and the marker. The full source and selection geometry
+remain available.
+
+The pinned source declares truncate on Attachment text, Code Block titles, sidebar text labels
+and Trace titles. Their native recipes use InlineEnd with TextWrap::None. Authors can use the
+same declarations on Text inside a Scroll Area. Paragraph budgets and block line clamping
+continue to use the separate End and LineClamp policies.
+[CSS Overflow bidi examples](https://www.w3.org/TR/css-overflow-3/#text-overflow)
+
+
+### Windows comparison
+
+The locked renderer revision 37fec560d418ce2aa1373714637c89b54e030e30 matched
+the original text fragments across 20 DX12 windows and 140 Chromium states.
+The maximum difference across 420 full-source fragment positions and widths was 0.01270 CSS px.
+Scroll positions, content bounds and direction values matched exactly. The comparison uses the
+original source fragments consistently. Chromium also exposes a derived truncated rectangle
+in the DOM for some painted lines.
+
+The actual Nova and Vega light and dark windows retain the same leading or trailing text in
+their long rows. The largest edge difference over 60 painted ink bounds in the initial windows
+is 2 device pixels at 96 DPI. The renderer regressions also check a fitting row between
+overflowing rows, the retained first grapheme in a 6 px box, a combining mark, and the
+complete original selection range.
+
+[Nova light DX12](screenshots/scroll-area-text-direction/rtl-inline-ellipsis-native-nova-light.png) ·
+[Nova light Chromium](screenshots/scroll-area-text-direction/rtl-inline-ellipsis-browser-nova-light.png) ·
+[Vega dark DX12](screenshots/scroll-area-text-direction/rtl-inline-ellipsis-native-vega-dark.png) ·
+[Vega dark Chromium](screenshots/scroll-area-text-direction/rtl-inline-ellipsis-browser-vega-dark.png) ·
+[Capture hashes and measured bounds](screenshots/scroll-area-text-direction/rtl-inline-ellipsis-evidence.json)
