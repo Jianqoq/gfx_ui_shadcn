@@ -1,5 +1,6 @@
 use super::{
     activity::{Activity, ScrollActivity},
+    keyboard::KeyboardScroll,
     rails::Rails,
 };
 use crate::{direction::Direction, owner::Owner};
@@ -7,7 +8,10 @@ use gfx_ui::{
     build::{BuildContext, Widget},
     var::StateCell,
 };
-use std::{cell::Cell, rc::Rc};
+use std::{
+    cell::{Cell, OnceCell},
+    rc::Rc,
+};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum ScrollOrientation {
@@ -104,12 +108,18 @@ pub(super) struct Model {
     alive: Rc<Cell<bool>>,
     pub snapshot: StateCell<ScrollAreaSnapshot>,
     pub activity: Rc<Activity>,
+    pub keyboard: OnceCell<KeyboardScroll>,
     pub viewport_direction: StateCell<Direction>,
     pub corner: StateCell<(f32, f32)>,
     pub rails: Rc<Rails>,
     pub horizontal: StateCell<bool>,
     pub threshold: StateCell<OverflowEdges>,
     redraw: Rc<Cell<bool>>,
+}
+impl Model {
+    pub(super) fn request_redraw(&self) {
+        self.redraw.set(true);
+    }
 }
 struct Lifetime {
     alive: Rc<Cell<bool>>,
@@ -142,9 +152,10 @@ impl ScrollAreaContext {
             drop(lease);
             Ok(())
         })?;
-        Ok(Self(Rc::new(Model {
+        let model = Rc::new(Model {
             owner: Owner::new(ctx, root, "Scroll Area")?,
             activity: Activity::new(ctx, root)?,
+            keyboard: OnceCell::new(),
             viewport_direction,
             alive,
             snapshot: StateCell::default(),
@@ -153,7 +164,11 @@ impl ScrollAreaContext {
             horizontal: StateCell::new(false),
             threshold: StateCell::default(),
             redraw: root.get_base().get_redraw_signal(),
-        })))
+        });
+        model
+            .keyboard
+            .get_or_init(|| KeyboardScroll::new(ctx, root.id(), Rc::downgrade(&model)));
+        Ok(Self(model))
     }
     pub(super) fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         self.0.owner.validate(ctx)
@@ -166,6 +181,9 @@ impl ScrollAreaContext {
         self.live()?;
         Ok(self.0.snapshot.get_val())
     }
+    pub(super) fn keyboard(&self) -> &KeyboardScroll {
+        self.0.keyboard.get().expect("Scroll Area keyboard binding")
+    }
     /// Commit the CSS coordinate system at the fallible preparation barrier. The browser keeps
     /// signed scrollLeft and clamps it to the new bounds; it does not preserve an inline distance.
     pub(super) fn set_css_direction(&self, direction: Direction) -> anyhow::Result<bool> {
@@ -174,6 +192,7 @@ impl ScrollAreaContext {
         if old.direction == direction {
             return Ok(false);
         }
+        self.keyboard().cancel();
         let mut next = old;
         next.direction = direction;
         next.offset.0 = next.inline_offset(old.scroll_left());
@@ -185,19 +204,31 @@ impl ScrollAreaContext {
     }
     /// A clipped, transactional update. Invalid input leaves both axes unchanged.
     pub fn scroll_to(&self, x: f32, y: f32) -> anyhow::Result<bool> {
+        self.set_offset(x, y, true)
+    }
+
+    pub(super) fn set_keyboard_offset(&self, x: f32, y: f32) -> anyhow::Result<bool> {
+        self.set_offset(x, y, false)
+    }
+
+    fn set_offset(&self, x: f32, y: f32, adjust_keyboard: bool) -> anyhow::Result<bool> {
         self.live()?;
         anyhow::ensure!(
             x.is_finite() && y.is_finite(),
             "Scroll offsets must be finite"
         );
         let mut s = self.0.snapshot.get_val();
+        let previous = s.offset;
         let m = s.maximum();
         s.offset = (x.clamp(0., m.0), y.clamp(0., m.1));
-        let changed = self.0.snapshot.get_val() != s;
+        let changed = previous != s.offset;
         if changed {
+            if adjust_keyboard {
+                self.keyboard().adjust(previous, s.offset);
+            }
             self.0.activity.scroll_event(s.offset)?;
             self.0.snapshot.set(s);
-            self.0.redraw.set(true);
+            self.0.request_redraw();
         }
         Ok(changed)
     }

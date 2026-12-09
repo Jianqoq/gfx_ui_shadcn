@@ -167,10 +167,10 @@ queries and structural membership. Caller visibility and caller data aliases can
 absence. A kept-mounted rail remains structurally present even when caller visibility hides it.
 Remaining axes include arbitrary additional/custom ScrollBar placement and overrides,
 independently authored CSS directions on custom hosts, stationary pointer behavior when
-mounting and during CSS-only visibility and occlusion changes, native/platform smooth
-keyboard/touch behavior, Windows monitor DPI transitions, and complete focus-outline/transition/
-raster review. Known upstream layout limitations must be recorded without component-local translations
-or a Taffy fork.
+mounting and during CSS-only visibility and occlusion changes, remaining descendant keyboard
+modifiers and mixed input, native touch scrolling, Windows monitor DPI transitions, and complete
+focus-outline, transition and raster review. Known upstream layout limitations must be recorded
+without component-local translations or a Taffy fork.
 
 Windows descendant focus scrolling now matches the Chromium reference for 76 windows and
 228 recorded states. The scenarios include a focus transfer during a nested viewport resize.
@@ -184,6 +184,10 @@ Pure CSS visibility and occlusion timing still has raw differences in Chromium.
 Track presses, captured thumb drags and wheel input match Chromium at configured DX12 backing
 scales of 100%, 125%, 150% and 200%.
 [Backing scale pointer comparison](scroll-area-scales.md)
+
+Keyboard motion now follows the source's desktop curve and retargets through the existing
+native Motion binding. Routed navigation from descendant buttons preserves their activation keys.
+[Keyboard paths and comparison](scroll-area-keyboard.md)
 
 The source's first corner measurement can also differ from its subsequent measured thumb after a
 scroll. Capture the actual pinned source behavior; do not rewrite browser expectations to a native

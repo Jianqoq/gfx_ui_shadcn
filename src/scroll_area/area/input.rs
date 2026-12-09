@@ -4,8 +4,8 @@ use crate::direction::Direction;
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::Rect,
-    input::{ElementState, Key, NamedKey},
-    interaction::PointerObserver,
+    input::{ElementState, Key, ModifiersState, NamedKey},
+    interaction::{PointerObserver, component_event::ScrollNavigation},
     var::StateCell,
 };
 use std::{cell::Cell, rc::Rc};
@@ -100,45 +100,53 @@ pub(super) fn install(
     let c = context.clone();
     let viewport_id = viewport.id();
     let enabled = user_scroll.clone();
-    viewport.on_keyboard_input(ctx, move |e, mods| {
-        if !enabled.get_val() {
+    let shifted = Rc::new(Cell::new(false));
+    let shifted_key = shifted.clone();
+    viewport.on_passive_keyboard_input(ctx, move |e, mods| {
+        if !enabled.get_val() || e.event.state != ElementState::Pressed {
             return Ok(());
         }
-        if e.event.state == ElementState::Pressed {
-            c.0.activity.input()?;
-        }
-        if e.event.state != ElementState::Pressed
-            || !e.is_focused(viewport_id)
-            || mods.control_key()
-            || mods.alt_key()
-            || mods.super_key()
+        c.0.activity.input()?;
+        shifted_key.set(mods.shift_key());
+        // The default renderer route covers navigation keys. Space and Ctrl+Home/End are
+        // viewport defaults only when the actual focus target allows these raw inputs.
+        if !mods.intersects(ModifiersState::ALT | ModifiersState::SUPER | ModifiersState::ALT_GRAPH)
         {
-            return Ok(());
-        }
-        let s = c.snapshot()?;
-        let sign = if s.direction == Direction::Rtl {
-            -1.
-        } else {
-            1.
-        };
-        let mut next = s.offset;
-        match e.event.logical_key {
-            Key::Named(NamedKey::ArrowDown) => next.1 += 40.,
-            Key::Named(NamedKey::ArrowUp) => next.1 -= 40.,
-            Key::Named(NamedKey::ArrowRight) => next.0 += 40. * sign,
-            Key::Named(NamedKey::ArrowLeft) => next.0 -= 40. * sign,
-            Key::Named(NamedKey::PageDown) => next.1 += s.viewport.1 * 0.875,
-            Key::Named(NamedKey::PageUp) => next.1 -= s.viewport.1 * 0.875,
-            Key::Named(NamedKey::Home) => next.1 = 0.,
-            Key::Named(NamedKey::End) => next.1 = s.maximum().1,
-            Key::Named(NamedKey::Space) => {
-                next.1 += s.viewport.1 * 0.875 * if mods.shift_key() { -1. } else { 1. }
+            let navigation = match e.event.logical_key {
+                Key::Named(NamedKey::Space) if !mods.control_key() => Some(if mods.shift_key() {
+                    ScrollNavigation::PageUp
+                } else {
+                    ScrollNavigation::PageDown
+                }),
+                Key::Named(NamedKey::Home) if mods.control_key() && !mods.shift_key() => {
+                    Some(ScrollNavigation::Home)
+                }
+                Key::Named(NamedKey::End) if mods.control_key() && !mods.shift_key() => {
+                    Some(ScrollNavigation::End)
+                }
+                _ => None,
+            };
+            if let Some(navigation) = navigation {
+                c.keyboard().press(&c, navigation)?;
             }
-            _ => return Ok(()),
         }
-        c.scroll_to(next.0, next.1)?;
         Ok(())
     });
+    let c = context.clone();
+    let enabled = user_scroll.clone();
+    ctx.on_scroll_key(viewport_id, move |e| {
+        if !enabled.get_val() {
+            return Ok(false);
+        }
+        if e.event.focused == viewport_id && shifted.get() {
+            return Ok(true);
+        }
+        if c.keyboard().press(&c, e.event.navigation)? {
+            e.request_redraw();
+            return Ok(true);
+        }
+        Ok(false)
+    })?;
     Ok(Pointer {
         observer,
         within_viewport,

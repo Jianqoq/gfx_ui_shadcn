@@ -265,8 +265,11 @@ fn before<C: Widget + StyleExt + 'static>(
     let visible = v.inner.before_compute_layout(ctx, parent_visible)?;
     // A visible parent can contain a hidden area. Retire hover from effective visibility.
     v.pointer.set_enabled(visible);
-    if !visible && v.context.0.activity.state.get_val().hovering {
-        v.context.0.activity.hover(false)?;
+    if !visible {
+        v.context.keyboard().cancel();
+        if v.context.0.activity.state.get_val().hovering {
+            v.context.0.activity.hover(false)?;
+        }
     }
     v.refresh_attributes()?;
     Ok(visible)
@@ -367,9 +370,13 @@ impl<C: Widget + StyleExt + 'static> ScrollArea<C> {
         self.inner.viewport.ring(0.0, Color::TRANSPARENT);
         let enabled = self.user_scroll.clone();
         let focusable = self.viewport_focusable.clone();
+        let context = self.context.clone();
         self.bindings.watch(user_scroll, move |value| {
             enabled.set_if_changed(value);
             focusable.set_if_changed(value);
+            if !value {
+                context.keyboard().cancel();
+            }
         });
     }
 
@@ -432,6 +439,13 @@ impl<C: Widget + StyleExt + 'static> ScrollArea<C> {
         }
         self.context
             .set_css_direction(self.css_direction.get_val())?;
+        let context = self.context.clone();
+        let errors = ctx.error_reporter();
+        self.bindings.watch(&theme.motion, move |policy| {
+            if let Err(error) = context.keyboard().set_policy(&context, policy) {
+                errors.report(error);
+            }
+        });
         let threshold = self.context.0.threshold.clone();
         if let Some(s) = props.overflow_edge_threshold_source {
             self.bindings.watch(s, move |v| threshold.set_if_changed(v));

@@ -1,0 +1,72 @@
+{
+  "scope": "Windows DX12 desktop keyboard behavior. Geometry and time milestones are compared separately from raster fidelity.",
+  "pinned_shadcn_source": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "renderer": "28ccae40cfda7543e06e0130640c4ed1f787d357",
+  "browser": "158.0.8127.108",
+  "browser_fixture_sha256": "2270f6480ccb404979ce4faf4a6362b9f7a09c537be218bc2818ec2e390a9392",
+  "native_executable_sha256": "2b9fd48381afb13b8d01e3101c0465040193d8dcebc3b3f7ef7a38b9d2c1562f",
+  "paths": 52,
+  "settled_coordinate_differences": 0,
+  "max_time_milestone_difference_ms": 15,
+  "arrow_final_samples_ms": {
+    "browser": [
+      144,
+      146
+    ],
+    "native": [
+      143,
+      153
+    ]
+  },
+  "failed_first_native_arrow": [
+    [
+      0,
+      [
+        50.0,
+        100.0
+      ]
+    ],
+    [
+      1,
+      [
+        50.0,
+        140.0
+      ]
+    ]
+  ],
+  "captures": [
+    {
+      "file": "native-scroll-area-nova-light-keyboard-end.png",
+      "sha256": "bd1fede42206093a6097ca19ab4c163f0cc3e21ad4515bb350d59c72710dceb1"
+    },
+    {
+      "file": "browser-scroll-area-nova-light-keyboard-end.png",
+      "sha256": "5ed0b85449018aab8ebd894caacdc39a9b8d5f67cca667091aee11082071ede1"
+    },
+    {
+      "file": "native-scroll-area-vega-dark-keyboard-horizontal.png",
+      "sha256": "8b755f256137a151fe3aff1a0d46f161754f7f8c3e736faf57299b47988fb6ac"
+    },
+    {
+      "file": "browser-scroll-area-vega-dark-keyboard-horizontal.png",
+      "sha256": "6c1aa9a852cd49f9ab10b5958180b79574830c36842cb314cc7e0f91e9fc56f4"
+    }
+  ],
+  "prior_regression_matrix": {
+    "default": {
+      "windows": 16,
+      "states": 144,
+      "raw_differences": 48
+    },
+    "style": {
+      "windows": 16,
+      "states": 144,
+      "raw_differences": 56
+    },
+    "focus": {
+      "windows": 76,
+      "states": 228,
+      "raw_differences": 0
+    }
+  }
+}

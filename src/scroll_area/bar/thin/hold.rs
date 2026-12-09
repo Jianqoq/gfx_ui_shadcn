@@ -1,22 +1,21 @@
 //! Scrollbar presses retain their original part across pointer moves. Motion owns repeat playback.
 use super::{Drag, THICKNESS};
-use crate::scroll_area::bar::Data;
+use crate::scroll_area::{
+    bar::Data,
+    scroll_timing::{SCROLL_EPSILON, keyframes, retarget_timing},
+};
 use gfx_ui::{
     build::{BuildContext, FrameCallbackTrigger},
     errors::FrameErrorReporter,
     ids::ElementId,
     input::MouseButton,
     interaction::PointerObserver,
-    motion::{
-        Ease,
-        binding::{NumberMotion, property::Keyframe},
-    },
+    motion::{Ease, binding::NumberMotion},
 };
 use std::{cell::Cell, rc::Rc, time::Duration};
 
 const HOLD_DELAY: Duration = Duration::from_millis(250);
 const REPEAT_STEPS_PER_SECOND: f64 = 20.;
-const SCROLL_EPSILON: f64 = 0.01;
 
 // Chromium's pixel-scroll curve uses 200 ms up to 120 px, then decreases
 // linearly to 100 ms at 480 px. gfx_motion samples the authored easing.
@@ -26,25 +25,7 @@ fn step_duration(distance: f64) -> Duration {
 }
 
 fn step_timing(displacement: f64, velocity: f64) -> (Duration, Ease) {
-    let duration = step_duration(displacement.abs());
-    let seconds = duration.as_secs_f64();
-    let bound = if velocity.abs() >= SCROLL_EPSILON {
-        (displacement / velocity) * 2.5
-    } else {
-        seconds
-    };
-    // Limit same-direction retargets near their endpoint. A reverse step keeps
-    // its signed tangent, so the curve can continue moving before it turns.
-    let seconds = if bound > 0.0 {
-        seconds.min(bound)
-    } else {
-        seconds
-    };
-    let slope = (velocity * seconds / displacement).clamp(-1000.0, 1000.0);
-    (
-        Duration::from_secs_f64(seconds).max(Duration::from_nanos(1)),
-        Ease::CubicBezier(0.42, 0.42 * slope, 0.58, 1.0),
-    )
+    retarget_timing(step_duration(displacement.abs()), displacement, velocity)
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -397,19 +378,6 @@ impl Hold {
             }
         }
     }
-}
-
-fn keyframes(start: f32, end: f32) -> [Keyframe; 2] {
-    [
-        Keyframe {
-            time: 0.,
-            value: start.into(),
-        },
-        Keyframe {
-            time: 1.,
-            value: end.into(),
-        },
-    ]
 }
 
 #[cfg(test)]

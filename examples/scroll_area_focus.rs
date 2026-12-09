@@ -27,6 +27,9 @@ use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::time::Duration;
 
+#[path = "support/scroll_area_keyboard.rs"]
+mod keyboard;
+
 const FIXTURES: &str = include_str!("../tests/fixtures/scroll-area-focus-cases.json");
 const REFERENCE: &str = "tests/fixtures/scroll-area-focus-browser.json";
 
@@ -199,7 +202,9 @@ impl WidgetInit for Scene {
         }
         let target_id = target.id();
         let resize = fixture["action"] == "resize";
-        let [x, y] = if fixture["start"].is_null() {
+        let [x, y] = if std::env::var_os("SHADCN_SCROLL_KEYBOARD").is_some() {
+            [50., 100.]
+        } else if fixture["start"].is_null() {
             [0., 0.]
         } else {
             dimensions(&fixture["start"])
@@ -253,6 +258,9 @@ fn offset(view: AutomationBounds, body: AutomationBounds, rtl: bool) -> [f32; 2]
 async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     let (style, mode, case) = choice();
     let fixture = fixture(&case)?;
+    if let Ok(operation) = std::env::var("SHADCN_SCROLL_KEYBOARD") {
+        return keyboard::capture(ui, &style, &mode, &operation, fixture["rtl"] == true).await;
+    }
     let scene = format!("focus-{case}");
     let prefix = format!("artifacts/native-scroll-area-{style}-{mode}-{scene}");
     let record = |op: &'static str| {
