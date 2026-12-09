@@ -86,12 +86,28 @@ reviewed, including selected shadows and line indicators.
 
 ![Official browser Nova Tabs](screenshots/browser-tabs-nova-light-horizontal.png)
 
-## Remaining completion gates
+## Windows desktop acceptance
 
-This component is in_progress. Complete arbitrary render/attribute override precedence, SVG
-selector composition, multiple Lists per Root, authored exit transitions, nested/hidden/form/touch
-and additional DPR cases remain required. Custom nonstandard List heights still need a general
-native percentage-minus-length layout path; the standard source recipe is covered without a
-Taffy fork. Missing comparable-value activation-direction fallback, exact focus outline raster
-and fully inherited CSS RTL layout need further work. These gates are not exceptions to full-port
-fidelity, and this checkpoint does not constitute App migration or legacy retirement.
+The current DX12 build passed 28 native windows. Eight layout windows compare
+both orientations and both Nova and Vega recipes in light and dark mode.
+All 144 exposed part rectangles match within 0.028320 logical px and all
+32 sampled selected surfaces and line indicators match Chromium exactly.
+
+The native input matrix matches 24 Tab transitions, 144 readings across
+16 complete keyboard transactions and four real Tab/Shift+Tab focus-memory
+sequences. The current Chromium capture reproduced the pinned transactions and
+focus oracles. Native tests separately cover owner lifetime and the two
+synthetic browser focus cases for removed and disabled tabs.
+
+[Current evidence](screenshots/tabs-windows/evidence.json) ·
+[Native vertical tabs](screenshots/tabs-windows/native-tabs-vega-dark-vertical.png) ·
+[Chromium vertical tabs](screenshots/tabs-windows/browser-tabs-vega-dark-vertical.png)
+
+## Further fidelity coverage
+
+Arbitrary render and attribute overrides, SVG selector composition, multiple
+Lists per Root, authored exit transitions and additional nesting, form, touch
+and DPI cases retain separate verification needs. Custom List heights still
+need a general percentage-minus-length layout path. Comparable-value fallback
+for activation direction, exact outline raster and fully inherited CSS RTL
+layout also remain open.

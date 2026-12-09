@@ -1,0 +1,469 @@
+{
+  "scope": "Windows DX12 desktop, pinned shadcn Base Nova/Vega light/dark and both orientations",
+  "pinned_shadcn_source": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "renderer": "6a02d9a69caabc735977262182554dea7464d21e",
+  "native_library_tree": "6b27a00ae478f127c5c39aae36c60f5ad1b06f39",
+  "chromium_version": "158.0.8127.108",
+  "sources_sha256": {
+    "upstream/base/tabs.tsx": "1eda25325a7aae9184224247d837b94f98f162d4f697740cc2b1bd53bd35cec6",
+    "Cargo.lock": "2b14cb5cf2637ed3c210dd01b9a0577f7a6bddd62f77090719263c91d3c6d5af",
+    "examples/tabs.rs": "38572f681b45a968f0a1e978d03d7640c9d128c3431e70319163b04d6741d167",
+    "examples/support/tabs_acceptance.rs": "1e655e59bb9f31ebc5f8d0a5ba97eadd060f84f54175010e5243779cf2098be5",
+    "examples/support/tabs_fixture.rs": "ae46c2958adfcbd104488361dc0ba1951f9c70dcac8d6f717d96ea7cc5e58374",
+    "reference/tabs.tsx": "9c59afa58f546503711c453d18409394b577c1245349617c8be9fbc864266d05",
+    "reference/capture-tabs.mjs": "23d60257c5985e975c4b1a87489000287061b0e53fc2b54abffdf274f5675648",
+    "tools/compare_tabs.py": "9f5dd50d3aa26ff691f979e6f09fe27c57dbf1d56e35eb9933c45b4875620191"
+  },
+  "native_executable_sha256": "82788c06460a5e01938a1460e129849c1f7c93c8317fa7cc01adae1c8539c601",
+  "native_ledger_sha256": "824293017acb4a8b2e735636dfc7d4f5fa173735d14b9d7cfa6e0a6e58033724",
+  "chromium_geometry_sha256": "4110ebf336c824b47c9315bc8f3ad4d7fb7bf35cfa2a3291c175f0f58b1f8bb4",
+  "current_references": {
+    "transactions": {
+      "reports": 16,
+      "equal_to_locked": true,
+      "sha256": "2f8a8b02136cda3c1edb6db20e684fb86eb579624d75d2c94db5e5fef0ea8539"
+    },
+    "focus": {
+      "reports": 6,
+      "equal_to_locked": true,
+      "sha256": "06411470582b265fbc3590ad50249eb39b4f1bc7fcf53f37aed498faa7fb1df9"
+    }
+  },
+  "native_windows": 28,
+  "layout_scenes": 8,
+  "exposed_boxes": 144,
+  "maximum_geometry_delta_px": 0.0283203125,
+  "tab_transitions": 24,
+  "transactions": 16,
+  "transaction_states": 144,
+  "focus_memory_windows": 4,
+  "paint_samples": [
+    {
+      "scene": "nova-light-horizontal",
+      "part": "default-account",
+      "point": [
+        62,
+        80
+      ],
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "scene": "nova-light-horizontal",
+      "part": "default-account",
+      "point": [
+        62,
+        96
+      ],
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "scene": "nova-light-horizontal",
+      "part": "line-account",
+      "point": [
+        52,
+        223
+      ],
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "scene": "nova-light-horizontal",
+      "part": "line-account",
+      "point": [
+        73,
+        223
+      ],
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "scene": "nova-light-vertical",
+      "part": "default-account",
+      "point": [
+        67,
+        79
+      ],
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "scene": "nova-light-vertical",
+      "part": "default-account",
+      "point": [
+        67,
+        97
+      ],
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "scene": "nova-light-vertical",
+      "part": "line-account",
+      "point": [
+        106,
+        218
+      ],
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "scene": "nova-light-vertical",
+      "part": "line-account",
+      "point": [
+        106,
+        226
+      ],
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "scene": "nova-dark-horizontal",
+      "part": "default-account",
+      "point": [
+        62,
+        80
+      ],
+      "rgb": [
+        47,
+        47,
+        47
+      ]
+    },
+    {
+      "scene": "nova-dark-horizontal",
+      "part": "default-account",
+      "point": [
+        62,
+        96
+      ],
+      "rgb": [
+        47,
+        47,
+        47
+      ]
+    },
+    {
+      "scene": "nova-dark-horizontal",
+      "part": "line-account",
+      "point": [
+        52,
+        223
+      ],
+      "rgb": [
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "scene": "nova-dark-horizontal",
+      "part": "line-account",
+      "point": [
+        73,
+        223
+      ],
+      "rgb": [
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "scene": "nova-dark-vertical",
+      "part": "default-account",
+      "point": [
+        67,
+        79
+      ],
+      "rgb": [
+        47,
+        47,
+        47
+      ]
+    },
+    {
+      "scene": "nova-dark-vertical",
+      "part": "default-account",
+      "point": [
+        67,
+        97
+      ],
+      "rgb": [
+        47,
+        47,
+        47
+      ]
+    },
+    {
+      "scene": "nova-dark-vertical",
+      "part": "line-account",
+      "point": [
+        106,
+        218
+      ],
+      "rgb": [
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "scene": "nova-dark-vertical",
+      "part": "line-account",
+      "point": [
+        106,
+        226
+      ],
+      "rgb": [
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "scene": "vega-light-horizontal",
+      "part": "default-account",
+      "point": [
+        64,
+        80
+      ],
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "scene": "vega-light-horizontal",
+      "part": "default-account",
+      "point": [
+        64,
+        100
+      ],
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "scene": "vega-light-horizontal",
+      "part": "line-account",
+      "point": [
+        53,
+        235
+      ],
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "scene": "vega-light-horizontal",
+      "part": "line-account",
+      "point": [
+        75,
+        235
+      ],
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "scene": "vega-light-vertical",
+      "part": "default-account",
+      "point": [
+        69,
+        79
+      ],
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "scene": "vega-light-vertical",
+      "part": "default-account",
+      "point": [
+        69,
+        101
+      ],
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "scene": "vega-light-vertical",
+      "part": "line-account",
+      "point": [
+        110,
+        236
+      ],
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "scene": "vega-light-vertical",
+      "part": "line-account",
+      "point": [
+        110,
+        244
+      ],
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "scene": "vega-dark-horizontal",
+      "part": "default-account",
+      "point": [
+        64,
+        80
+      ],
+      "rgb": [
+        47,
+        47,
+        47
+      ]
+    },
+    {
+      "scene": "vega-dark-horizontal",
+      "part": "default-account",
+      "point": [
+        64,
+        100
+      ],
+      "rgb": [
+        47,
+        47,
+        47
+      ]
+    },
+    {
+      "scene": "vega-dark-horizontal",
+      "part": "line-account",
+      "point": [
+        53,
+        235
+      ],
+      "rgb": [
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "scene": "vega-dark-horizontal",
+      "part": "line-account",
+      "point": [
+        75,
+        235
+      ],
+      "rgb": [
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "scene": "vega-dark-vertical",
+      "part": "default-account",
+      "point": [
+        69,
+        79
+      ],
+      "rgb": [
+        47,
+        47,
+        47
+      ]
+    },
+    {
+      "scene": "vega-dark-vertical",
+      "part": "default-account",
+      "point": [
+        69,
+        101
+      ],
+      "rgb": [
+        47,
+        47,
+        47
+      ]
+    },
+    {
+      "scene": "vega-dark-vertical",
+      "part": "line-account",
+      "point": [
+        110,
+        236
+      ],
+      "rgb": [
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "scene": "vega-dark-vertical",
+      "part": "line-account",
+      "point": [
+        110,
+        244
+      ],
+      "rgb": [
+        10,
+        10,
+        10
+      ]
+    }
+  ],
+  "all_sampled_rgb_match": true,
+  "saved_images_sha256": {
+    "native-tabs-vega-dark-vertical.png": "ff34a3b92d786b2fca74ed1e8dec1c56aed6baf99ad6db9c9df493f71d6af40b",
+    "browser-tabs-vega-dark-vertical.png": "bec3eb9435d4144c071a94360e1d25d503d05d4c640147141e3209bce1031c60"
+  },
+  "release_tests": {
+    "passed": 1821,
+    "ignored": 8,
+    "failures": 0
+  },
+  "strict_release_all_target_clippy": "passed on identical Rust tree"
+}

@@ -5271,9 +5271,12 @@
         "docs/screenshots/browser-tabs-vega-dark-horizontal.png",
         "docs/screenshots/native-tabs-vega-dark-horizontal.png",
         "docs/screenshots/browser-tabs-vega-dark-vertical.png",
-        "docs/screenshots/native-tabs-vega-dark-vertical.png"
+        "docs/screenshots/native-tabs-vega-dark-vertical.png",
+        "docs/screenshots/tabs-windows/evidence.json",
+        "docs/screenshots/tabs-windows/native-tabs-vega-dark-vertical.png",
+        "docs/screenshots/tabs-windows/browser-tabs-vega-dark-vertical.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": [
         "tabsListVariants"
       ]
