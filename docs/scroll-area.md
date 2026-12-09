@@ -418,7 +418,7 @@ isolated stash references. The exact minimal reproduction and actual output are 
 so the issue material remains useful even if ignored local artifacts are later removed.
 
 
-## Reference recorder stability remains an acceptance gate
+## Direction reference recorder stability
 
 During the full-registry reference refresh, one Nova/light RTL/CSS-context combination produced
 0px track/wheel/drag offsets while native examples compiled concurrently. An isolated recapture
@@ -426,11 +426,18 @@ of all 32 direction scenes / 352 states agreed exactly with the prior recorded b
 the browser patch version and generator input hash changed. The committed refreshed oracle uses
 that actual isolated measurement, not edited coordinates or synthetic expected state.
 
-The cause of the load-sensitive recorder variation is not yet proven. The current recorder's
-two animation frames plus a 100ms delay are not proof that all Base UI measurement/pointer state
-has settled. This remains a Scroll Area acceptance task, separate from the documented Cosmic Text
-RTL glyph issue. Native scrolling is not changed to match the transient sample, and Scroll Area
-remains in_progress. Source hash integrity alone does not establish interaction determinism.
+Regenerating an identical module while the browser was at `scrollLeft = -61` reproduced a Vite
+full-page reload and reset the offset to zero. Concurrent regeneration also reproduced navigation
+errors in 9 of 20 instrumented captures. The direction recorder disables Vite's live refresh,
+uses a cache specific to this fixture, scopes dependency discovery to its HTML entry and rejects
+unexpected main-frame navigation before writing the oracle. The browser regression rewrites the
+generated module during an active capture and verifies that the document and offset survive.
+Repeating the concurrent-generation test left all 20 captures with a single navigation and
+identical states. The complete Chromium 158 rerun preserved every state in the 352-state oracle.
+
+The recorder still sends the explicit scroll event needed to measure the pinned Base UI
+implementation. The live-refresh fix is independent of both Base UI measurement timing and the
+Cosmic Text glyph issue.
 
 ## Inline-start placement
 

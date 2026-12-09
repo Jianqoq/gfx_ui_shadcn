@@ -58,6 +58,10 @@ CSS flip. A real scroll event explicitly refreshes the official measurement cach
 direction matrix; the older default/style/composition oracles remain unchanged and still expose
 that separate source measurement-timing gate.
 
+The recorder disables live refresh before opening the scene. Regenerating an identical module in
+a watched Vite server can reload the page and reset a valid negative scroll offset to zero. The
+recorder also rejects an unexpected main-frame navigation before replacing the reference fixture.
+
 `examples/scroll_area_direction.rs` and its capture module repeat the actions in actual native
 windows. The comparator checks raw/inline offsets, overflow flags, track/thumb boxes and content
 boxes with the existing browser quantization tolerance. Its renderer-independent state comparison
@@ -65,6 +69,7 @@ does not establish arbitrary inherited typography, raster, focus, transition or 
 Area fidelity. Those gates remain in [the main checkpoint](scroll-area.md).
 
 ```shell
+node --test reference/scroll-area-direction-recorder.test.mjs
 node reference/capture-scroll-area-direction.mjs
 cargo build --release --locked --features dx12 --example scroll_area_direction
 # SHADCN_CAPTURE=1; SHADCN_STYLE=nova|vega; SHADCN_MODE=light|dark;
