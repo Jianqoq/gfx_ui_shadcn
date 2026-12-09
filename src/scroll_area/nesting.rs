@@ -10,7 +10,7 @@ use gfx_ui::{
     var::StateCell,
 };
 use std::{
-    cell::RefCell,
+    cell::{Cell, RefCell},
     collections::{HashMap, HashSet},
     rc::{Rc, Weak},
 };
@@ -48,11 +48,33 @@ pub(crate) struct ScrollViewport {
 pub(crate) struct ScrollViewports {
     sources: RefCell<HashMap<ElementId, Source>>,
     touch_barriers: RefCell<HashSet<ElementId>>,
+    touch_fling: Cell<Weak<Model>>,
 }
 
 impl ScrollViewports {
     pub fn window(ctx: &mut BuildContext) -> Weak<Self> {
         ctx.window_shared(Self::default)
+    }
+
+    pub(super) fn start_touch_fling(
+        &self,
+        context: &ScrollAreaContext,
+        velocity: [f64; 2],
+        window: Option<(f32, f32)>,
+    ) -> anyhow::Result<()> {
+        if context.viewport_motion().fling(context, velocity, window)? {
+            self.touch_fling.set(Rc::downgrade(&context.0));
+        }
+        Ok(())
+    }
+
+    /// Any new contact in the window can stop inertia before hit ancestry selects a pan.
+    /// The weak slot never retains the viewport and is consumed once across all observers.
+    pub(super) fn interrupt_touch_fling(&self) -> bool {
+        self.touch_fling
+            .take()
+            .upgrade()
+            .is_some_and(|model| ScrollAreaContext(model).viewport_motion().cancel_fling())
     }
 
     pub(super) fn register(
@@ -169,6 +191,36 @@ mod tests {
         theme::Theme,
     };
     use gfx_ui::{layout::StyleExt, prelude::*, testing::with_build_context};
+
+    #[test]
+    fn a_window_consumes_only_its_active_fling_on_the_first_contact_notification() {
+        with_build_context(|ctx| {
+            let area = ScrollArea::<Rect>::build(ctx).unwrap();
+            let scroll = area.context();
+            let registry = ScrollViewports::window(ctx).upgrade().unwrap();
+            let other_window = ScrollViewports::default();
+            scroll.measure((200., 100.), (200., 300.)).unwrap();
+
+            registry
+                .start_touch_fling(&scroll, [1000., 0.], None)
+                .unwrap();
+            assert!(!registry.interrupt_touch_fling());
+
+            registry
+                .start_touch_fling(&scroll, [0., 1000.], None)
+                .unwrap();
+            assert!(!other_window.interrupt_touch_fling());
+            assert!(registry.interrupt_touch_fling());
+            assert!(!registry.interrupt_touch_fling());
+            assert_eq!(scroll.snapshot().unwrap().offset, (0., 0.));
+
+            registry
+                .start_touch_fling(&scroll, [0., 1000.], None)
+                .unwrap();
+            scroll.scroll_to(0., 20.).unwrap();
+            assert!(!registry.interrupt_touch_fling());
+        });
+    }
 
     #[test]
     fn scroll_chain_respects_visible_ancestors_and_independent_root() {

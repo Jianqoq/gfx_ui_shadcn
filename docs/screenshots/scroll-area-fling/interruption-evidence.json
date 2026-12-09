@@ -1,0 +1,45 @@
+{
+  "renderer": "14eaafd974530353f3096c367b1a028fd2368cfa",
+  "backend": "Windows DX12",
+  "dpi": 96,
+  "browser": "158.0.8127.108",
+  "paths": 16,
+  "paths_stopped_before_original_destination_in_both_runtimes": 16,
+  "button_stops_without_activation_and_next_tap_activates_once": 4,
+  "position_comparison": "Semantic match. Positions use separate presentation schedules and snapshot times.",
+  "source_sha256": {
+    "examples/scroll_area_focus.rs": "d3c35eddc8795da8fce794ca35c28dca3207c7a68de67ea4d9e2824eb73597c5",
+    "reference/capture-scroll-area-fling.mjs": "a88973485d052eca06a378a2de0000d34ee1e8448f9cf15eea975e1f39c47769",
+    "tests/fixtures/scroll-area-fling-cases.json": "2b9853c0f03c5069ca42be7645b7b250fc3ff94604eac0ab9cab5c726c4900e8",
+    "tools/capture_scroll_area_touch.ps1": "74e3d8d1bd6524b74e5f5789c22511177715095ee80ecfbf1f1b2448e0d86fa1",
+    "tools/compare_scroll_area_fling.py": "eb11043a953597ce5174d09774b99607407bd968f8ee8dec81896750f7ec5f16",
+    "tools/windows_touch.cs": "61b92b0716d01f1e55f20208ea94c26d339d5a3dd00b2f47de1ffa87c57ff868"
+  },
+  "columns": [
+    "style",
+    "mode",
+    "case",
+    "windows",
+    "chromium_default",
+    "chromium_without_prediction"
+  ],
+  "observation": "[moving viewport y before touch, y after stop and settled, activations on stop, activations after follow-up or null]",
+  "reports": [
+    ["nova", "dark", "interrupt-button", [145.0, 191.0, 0, 1], [181, 186, 0, 1], [167, 172, 0, 1]],
+    ["nova", "dark", "interrupt-inside", [145.0, 192.0, 0, null], [174, 179, 0, null], [162, 167, 0, null]],
+    ["nova", "dark", "interrupt-nested", [126.0, 146.0, 0, null], [141, 143, 0, null], [134, 136, 0, null]],
+    ["nova", "dark", "interrupt-outside", [151.0, 200.0, 0, null], [174, 179, 0, null], [170, 174, 0, null]],
+    ["nova", "light", "interrupt-button", [156.0, 203.0, 0, 1], [171, 176, 0, 1], [174, 178, 0, 1]],
+    ["nova", "light", "interrupt-inside", [145.0, 192.0, 0, null], [171, 175, 0, null], [171, 176, 0, null]],
+    ["nova", "light", "interrupt-nested", [128.0, 147.0, 0, null], [134, 139, 0, null], [130, 135, 0, null]],
+    ["nova", "light", "interrupt-outside", [150.0, 195.0, 0, null], [181, 185, 0, null], [162, 167, 0, null]],
+    ["vega", "dark", "interrupt-button", [145.0, 192.0, 0, 1], [173, 177, 0, 1], [169, 174, 0, 1]],
+    ["vega", "dark", "interrupt-inside", [145.0, 191.0, 0, null], [180, 185, 0, null], [162, 167, 0, null]],
+    ["vega", "dark", "interrupt-nested", [123.0, 144.0, 0, null], [137, 139, 0, null], [135, 137, 0, null]],
+    ["vega", "dark", "interrupt-outside", [147.0, 193.0, 0, null], [174, 179, 0, null], [174, 178, 0, null]],
+    ["vega", "light", "interrupt-button", [151.0, 200.0, 0, 1], [172, 177, 0, 1], [173, 178, 0, 1]],
+    ["vega", "light", "interrupt-inside", [145.0, 192.0, 0, null], [173, 178, 0, null], [170, 174, 0, null]],
+    ["vega", "light", "interrupt-nested", [123.0, 144.0, 0, null], [139, 141, 0, null], [135, 137, 0, null]],
+    ["vega", "light", "interrupt-outside", [145.0, 191.0, 0, null], [185, 190, 0, null], [162, 167, 0, null]]
+  ]
+}

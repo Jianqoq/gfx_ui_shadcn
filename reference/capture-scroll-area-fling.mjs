@@ -6,7 +6,9 @@ import './generate-scroll-area.mjs';
 
 const root = import.meta.dirname;
 const repo = path.resolve(root, '..');
-const cases = JSON.parse(await fs.readFile(path.join(repo, 'tests/fixtures/scroll-area-fling-cases.json'), 'utf8'));
+const interruptions = process.argv.includes('--interruptions');
+const fixtures = JSON.parse(await fs.readFile(path.join(repo, 'tests/fixtures/scroll-area-fling-cases.json'), 'utf8'));
+const cases = fixtures.filter(scenario => Boolean(scenario.interrupt) === interruptions);
 const raw = process.argv.includes('--without-prediction');
 const server = await createServer({
   root, configFile: path.join(root, 'vite.config.mjs'),
@@ -37,7 +39,7 @@ try {
       await page.goto(url.href);
       await page.getByTestId('outer').waitFor();
       const navigation = navigations;
-      const origin = await page.evaluate(async scenario => {
+      const points = await page.evaluate(async scenario => {
         const viewport = name => document.querySelector(`[data-testid=${name}] > [data-slot=scroll-area-viewport]`);
         const outer = viewport('outer');
         const inner = viewport('inner');
@@ -51,6 +53,20 @@ try {
         const offset = node => node ? [node.scrollLeft, node.scrollTop] : null;
         let activations = 0;
         document.querySelector('[data-testid=target]').addEventListener('click', () => activations++);
+        const outerBounds = outer.getBoundingClientRect();
+        const interrupt = scenario.interrupt && [
+          outerBounds.left + scenario.interrupt[0],
+          outerBounds.top + scenario.interrupt[1],
+        ];
+        if (scenario.interruptButton) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = 'Activate';
+          button.style.cssText = 'position:absolute;left:310px;top:190px;width:60px;height:30px';
+          button.addEventListener('click', () => activations++);
+          document.body.append(button);
+          if (document.elementFromPoint(...interrupt) !== button) throw new Error('Interruption target missed button');
+        }
         const state = () => ({outer: offset(outer), inner: offset(inner), activations});
         const events = [];
         const trail = [];
@@ -61,7 +77,7 @@ try {
           node.addEventListener('scroll', () => trail.push([performance.now(), state()]));
         }
         window.flingCapture = () => ({state: state(), events, trail});
-        return [bounds.x + scenario.origin[0], bounds.y + scenario.origin[1]];
+        return {origin: [bounds.x + scenario.origin[0], bounds.y + scenario.origin[1]], interrupt};
       }, scenario);
       const initial = await page.evaluate(() => window.flingCapture().state);
       const start = Date.now();
@@ -70,23 +86,43 @@ try {
         if (timestamp > Date.now()) await page.waitForTimeout(timestamp - Date.now());
         await cdp.send('Input.dispatchTouchEvent', {
           type: index === 0 ? 'touchStart' : 'touchMove',
-          touchPoints: [{id: 7, x: origin[0] + x, y: origin[1] + y}],
+          touchPoints: [{id: 7, x: points.origin[0] + x, y: points.origin[1] + y}],
           timestamp: timestamp / 1000,
         });
       }
       const end = start + (scenario.path.length - 1) * scenario.interval + scenario.release;
       if (end > Date.now()) await page.waitForTimeout(end - Date.now());
       await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: [], timestamp: end / 1000});
-      await page.waitForTimeout(2300);
+      let interruption;
+      const tap = async ([x, y]) => {
+        await cdp.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{id: 8, x, y}]});
+        await page.waitForTimeout(65);
+        await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
+      };
+      if (points.interrupt) {
+        await page.waitForTimeout(75);
+        const before = await page.evaluate(() => window.flingCapture().state);
+        await tap(points.interrupt);
+        await page.waitForTimeout(50);
+        const after = await page.evaluate(() => window.flingCapture().state);
+        interruption = {before, after, followup: null};
+      }
+      await page.waitForTimeout(interruption ? 650 : 2300);
       const {state: settled, events, trail} = await page.evaluate(() => window.flingCapture());
+      if (scenario.interruptButton) {
+        await tap(points.interrupt);
+        await page.waitForTimeout(400);
+        interruption.followup = await page.evaluate(() => window.flingCapture().state);
+      }
       if (navigations !== navigation) throw new Error(`Scroll Area reloaded during ${style} ${mode} ${scenario.id}`);
-      reports.push({style, mode, id: scenario.id, initial, settled, events, trail});
+      reports.push({style, mode, id: scenario.id, initial, settled, interruption, events, trail});
       console.log(style, mode, scenario.id, settled);
     }
     await page.close();
   }
   await fs.mkdir(path.join(repo, 'artifacts'), {recursive: true});
-  const output = `artifacts/scroll-area-fling-browser${raw ? '-raw' : ''}.json`;
+  const matrix = interruptions ? 'fling-interruptions' : 'fling';
+  const output = `artifacts/scroll-area-${matrix}-browser${raw ? '-raw' : ''}.json`;
   await fs.writeFile(path.join(repo, output), JSON.stringify({browser: await browser.version(), reports}, null, 2) + '\n');
 } finally {
   await browser?.close();

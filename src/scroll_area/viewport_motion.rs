@@ -142,29 +142,30 @@ impl ViewportMotion {
         context: &ScrollAreaContext,
         velocity: [f64; 2],
         window: Option<(f32, f32)>,
-    ) -> anyhow::Result<()> {
+    ) -> anyhow::Result<bool> {
         if !self.animated.get() {
-            return Ok(());
+            return Ok(false);
         }
         let snapshot = context.snapshot()?;
         let Some(fling) = Fling::from_velocity(velocity, window.unwrap_or(snapshot.viewport))
         else {
-            return Ok(());
+            return Ok(false);
         };
         let origin = to_point(snapshot.offset);
         let target = std::array::from_fn(|i| origin[i] + fling.distance[i]);
-        if clamp(target, snapshot) != origin {
-            context.0.activity.input()?;
-            self.start(
-                context,
-                SegmentKind::Fling,
-                origin,
-                target,
-                fling.duration,
-                fling.easing,
-            )?;
+        if clamp(target, snapshot) == origin {
+            return Ok(false);
         }
-        Ok(())
+        context.0.activity.input()?;
+        self.start(
+            context,
+            SegmentKind::Fling,
+            origin,
+            target,
+            fling.duration,
+            fling.easing,
+        )?;
+        Ok(true)
     }
 
     fn start(

@@ -1,4 +1,4 @@
-param([Parameter(Mandatory = $true)][string]$Executable, [string]$CaseId, [switch]$Fling)
+param([Parameter(Mandatory = $true)][string]$Executable, [string]$CaseId, [switch]$Fling, [switch]$Interruptions)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
@@ -10,8 +10,11 @@ $element = [System.Windows.Automation.AutomationElement]
 $scope = [System.Windows.Automation.TreeScope]::Descendants
 $exe = (Resolve-Path -LiteralPath $Executable).Path
 $root = Split-Path -Parent $PSScriptRoot
-$matrix = if ($Fling) { 'fling' } else { 'touch' }
-$cases = Get-Content -LiteralPath (Join-Path $root "tests/fixtures/scroll-area-$matrix-cases.json") -Raw | ConvertFrom-Json
+$timed = $Fling -or $Interruptions
+$fixture = if ($timed) { 'fling' } else { 'touch' }
+$matrix = if ($Interruptions) { 'fling-interruptions' } else { $fixture }
+$cases = Get-Content -LiteralPath (Join-Path $root "tests/fixtures/scroll-area-$fixture-cases.json") -Raw | ConvertFrom-Json
+$cases = @($cases | Where-Object { [bool]$_.interrupt -eq [bool]$Interruptions })
 if ($CaseId) { $cases = @($cases | Where-Object id -eq $CaseId) }
 if (!$cases) { throw 'No matching Scroll Area touch case' }
 
@@ -87,9 +90,25 @@ function Measure-Touch($Case, [string]$Style, [string]$Mode) {
             throw "Fixture does not own the foreground touch point for $Style $Mode $($Case.id)"
         }
         $state = @{ held = $null }
-        if ($Fling) {
+        $interruption = $null
+        if ($timed) {
+            if ($Interruptions) {
+                $outerBounds = $outer.Current.BoundingRectangle
+                $tapX = [int]($outerBounds.X + $Case.interrupt[0] * $scale)
+                $tapY = [int]($outerBounds.Y + $Case.interrupt[1] * $scale)
+                if ($element::FromPoint([Windows.Point]::new($tapX, $tapY)).Current.ProcessId -ne $process.Id) {
+                    throw "Fixture does not own interruption point for $($Case.id)"
+                }
+            }
             [WindowsTouch]::TimedTrace($xs, $ys, $Case.interval, $Case.release)
-            Start-Sleep -Milliseconds 2300
+            if ($Interruptions) {
+                Start-Sleep -Milliseconds 75
+                $before = Read-State
+                [WindowsTouch]::Tap($tapX, $tapY)
+                Start-Sleep -Milliseconds 50
+                $interruption = [ordered]@{ before = $before; after = (Read-State); followup = $null }
+            }
+            Start-Sleep -Milliseconds $(if ($Interruptions) { 650 } else { 2300 })
         } else {
             $duration = if ($xs.Length -eq 1) { 45 } else { 55 }
             $hold = if ($xs.Length -eq 1) { 0 } else { 3 }
@@ -97,7 +116,16 @@ function Measure-Touch($Case, [string]$Style, [string]$Mode) {
             Start-Sleep -Milliseconds 300
         }
         if ([WindowsTouch]::GetForegroundWindow() -ne $process.MainWindowHandle) { throw 'Fixture lost the foreground during its touch trace' }
-        [ordered]@{ style = $Style; mode = $Mode; id = $Case.id; dpi = $dpi; initial = $initial; held = $state.held; settled = (Read-State) }
+        $result = [ordered]@{ style = $Style; mode = $Mode; id = $Case.id; dpi = $dpi; initial = $initial; held = $state.held; settled = (Read-State) }
+        if ($Interruptions) {
+            if ($Case.interruptButton) {
+                [WindowsTouch]::Tap($tapX, $tapY)
+                Start-Sleep -Milliseconds 400
+                $interruption.followup = Read-State
+            }
+            $result.interruption = $interruption
+        }
+        $result
     } finally {
         if (!$process.HasExited) {
             [void]$process.CloseMainWindow()

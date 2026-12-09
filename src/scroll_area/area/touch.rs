@@ -42,17 +42,15 @@ impl TouchPan {
             let time = event.sample_time();
             match event.phase {
                 TouchPhase::Started => {
-                    let route = registry
-                        .upgrade()
-                        .and_then(|registry| registry.touch_route(owner, event.origin_path()));
-                    input.replace(route.map(|route| {
-                        for viewport in &route {
-                            if let Some(context) = viewport.context() {
-                                context.viewport_motion().cancel_fling();
-                            }
+                    let route = registry.upgrade().and_then(|registry| {
+                        if registry.interrupt_touch_fling() {
+                            // Chromium consumes the touch used to stop a running fling. The
+                            // next contact can activate normally or start a new pan.
+                            event.contact().claim();
                         }
-                        Pan::new(position, route, time)
-                    }));
+                        registry.touch_route(owner, event.origin_path())
+                    });
+                    input.replace(route.map(|route| Pan::new(position, route, time)));
                 }
                 TouchPhase::Moved => {
                     // Release the gesture borrow before scroll observers can change visibility.
@@ -73,10 +71,10 @@ impl TouchPan {
                 }
                 TouchPhase::Ended => {
                     let pan = input.take();
-                    if let Some((context, velocity)) = pan.and_then(|pan| pan.release(time)) {
-                        context
-                            .viewport_motion()
-                            .fling(&context, velocity, window_size.get())?;
+                    if let Some((context, velocity)) = pan.and_then(|pan| pan.release(time))
+                        && let Some(registry) = registry.upgrade()
+                    {
+                        registry.start_touch_fling(&context, velocity, window_size.get())?;
                     }
                 }
                 TouchPhase::Cancelled => {

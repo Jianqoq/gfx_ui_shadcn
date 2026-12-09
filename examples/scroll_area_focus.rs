@@ -72,7 +72,7 @@ struct Body {
     inner: ScrollArea<InnerBody>,
 }
 
-#[component(hierarchy:root {scope setup})]
+#[component(hierarchy:root {scope setup interrupt})]
 struct Scene {
     #[child]
     root: Rect,
@@ -80,6 +80,8 @@ struct Scene {
     scope: DirectionProvider<ScrollArea<Body>>,
     #[child]
     setup: Button,
+    #[child]
+    interrupt: Button,
 }
 
 fn place(widget: &mut impl StyleExt, [x, y, width, height]: [f32; 4]) {
@@ -215,7 +217,9 @@ impl WidgetInit for Scene {
                 label: "Run",
                 ..Default::default()
             },
-            events,
+            ButtonEvents {
+                on_activate: events.on_activate.clone(),
+            },
         )?;
         place(target.as_mut(), dimensions(&fixture["target"]));
         target
@@ -273,6 +277,22 @@ impl WidgetInit for Scene {
             .automation_id("setup");
         if touch.is_some() {
             self.setup.root.semantic_value(&activation);
+        }
+        let interrupt_button = touch
+            .as_ref()
+            .is_some_and(|touch| touch["interruptButton"] == true);
+        self.interrupt.visible(interrupt_button);
+        if interrupt_button {
+            self.interrupt.configure(
+                ctx,
+                &theme,
+                ButtonProps {
+                    label: "Activate",
+                    ..Default::default()
+                },
+                events,
+            )?;
+            place(self.interrupt.as_mut(), [310., 190., 60., 30.]);
         }
         Ok(())
     }

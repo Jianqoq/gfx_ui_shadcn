@@ -18,20 +18,44 @@ def by_case(reports):
     return rows
 
 
+def check_interruption(row, case):
+    interruption = row["interruption"]
+    before, after, followup = (interruption[key] for key in ("before", "after", "followup"))
+    settled = row["settled"]
+    active = "inner" if "inner" in case else "outer"
+    released_y = case[active][1] - case["path"][-1][1] - 15
+    uninterrupted_y = 158 if active == "inner" else 274
+    # Present clocks differ. Verify interruption during motion, then require the visible
+    # offset to stay put and the interrupting tap to produce no activation in each runtime.
+    if not released_y < before[active][1] <= after[active][1] < uninterrupted_y:
+        raise SystemExit(f"Contact did not interrupt a running fling: {row}")
+    if after != settled or settled["activations"] != 0:
+        raise SystemExit(f"Scroll or click continued after the interrupting touch: {row}")
+    if case.get("interruptButton") and followup != {**settled, "activations": 1}:
+        raise SystemExit(f"The next tap did not activate the button exactly once: {row}")
+    if active == "inner" and settled["outer"] != row["initial"]["outer"]:
+        raise SystemExit(f"Nested interruption moved its outer viewport: {row}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--without-prediction", action="store_true")
+    parser.add_argument("--interruptions", action="store_true")
     args = parser.parse_args()
-    fixture = read("tests/fixtures/scroll-area-fling-cases.json")
+    fixture = {
+        case["id"]: case for case in read("tests/fixtures/scroll-area-fling-cases.json")
+        if ("interrupt" in case) == args.interruptions
+    }
     expected = {
-        (style, mode, case["id"])
+        (style, mode, case)
         for style in ("nova", "vega")
         for mode in ("light", "dark")
         for case in fixture
     }
     profile = "-raw" if args.without_prediction else ""
-    browser = read(f"artifacts/scroll-area-fling-browser{profile}.json")
-    native = by_case(read("artifacts/scroll-area-fling-native.json")["reports"])
+    matrix = "fling-interruptions" if args.interruptions else "fling"
+    browser = read(f"artifacts/scroll-area-{matrix}-browser{profile}.json")
+    native = by_case(read(f"artifacts/scroll-area-{matrix}-native.json")["reports"])
     reference = by_case(browser["reports"])
     if native.keys() != expected or reference.keys() != expected:
         raise SystemExit("Incomplete Scroll Area fling matrix")
@@ -43,14 +67,20 @@ def main():
             raise SystemExit(f"Expected the 96 DPI reference display for {key}")
         if actual["initial"] != chromium["initial"]:
             raise SystemExit(f"Initial offsets differ for {key}: {actual['initial']} / {chromium['initial']}")
-        rows.append({
+        row = {
             "style": key[0],
             "mode": key[1],
             "id": key[2],
             "initial": actual["initial"],
             "windows": actual["settled"],
             "chromium": chromium["settled"],
-        })
+        }
+        if args.interruptions:
+            for measurement in (actual, chromium):
+                check_interruption(measurement, fixture[key[2]])
+            row["windows_interruption"] = actual["interruption"]
+            row["chromium_interruption"] = chromium["interruption"]
+        rows.append(row)
     different = sum(row["windows"] != row["chromium"] for row in rows)
     summary = {
         "browser": browser["browser"],
@@ -60,10 +90,13 @@ def main():
         "settled_differences": different,
         "reports": rows,
     }
-    output = ROOT / f"artifacts/scroll-area-fling-comparison{profile}.json"
+    output = ROOT / f"artifacts/scroll-area-{matrix}-comparison{profile}.json"
     output.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    print(f"{len(rows)} input paths, {different} settled differences")
-    if args.without_prediction and different:
+    if args.interruptions:
+        print(f"{len(rows)} input paths stopped in both runtimes; {different} different stop positions")
+    else:
+        print(f"{len(rows)} input paths, {different} settled differences")
+    if args.without_prediction and not args.interruptions and different:
         raise SystemExit("Controlled Chromium and Windows fling endpoints differ")
 
 

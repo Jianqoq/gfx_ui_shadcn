@@ -53,7 +53,7 @@ and the viewport's CSS direction determine the final velocity axes.
 
 Keyboard and touch inertia share the viewport's existing Motion binding. A fling samples
 the desktop curve before clamping each position against live scroll bounds. Reaching an
-edge keeps the original gesture owner. A new contact on the same scroll route, keyboard
+edge keeps the original gesture owner. A new contact in the same window, keyboard
 navigation, direct scroll assignment and the instant motion policy can stop the fling.
 The instance retires the curve as soon as every moving axis hits its boundary.
 [Chromium velocity tracker](https://chromium.googlesource.com/chromium/src/+/main/ui/events/velocity_tracker/velocity_tracker.cc)
@@ -80,11 +80,6 @@ for its 8 px discrepancy.
 Simultaneous gestures, prediction, mixed input sequences and real monitor DPI transitions
 require separate acceptance.
 
-In the first mixed-input trace, a touch in another part of the same window interrupted
-Chromium's fling around 179 px. The native fling continued to 274 px. An in-viewport
-touch stopped both at roughly 184 px. The native interruption is currently scoped to
-the original Scroll Area route.
-
 [Chromium scroll prediction](https://chromium-review.googlesource.com/c/chromium/src/+/7676337)
 [Windows and Chromium offsets](screenshots/scroll-area-fling/evidence.json)
 
@@ -95,4 +90,37 @@ cargo build --release --locked --features dx12 --example scroll_area_focus
 ./tools/capture_scroll_area_touch.ps1 -Executable target/release/examples/scroll_area_focus.exe -Fling
 python tools/compare_scroll_area_fling.py
 python tools/compare_scroll_area_fling.py --without-prediction
+```
+
+## Interrupting touch inertia
+
+In the first mixed-input trace, a touch elsewhere in the window stopped Chromium at
+179 px. The native viewport continued to 274 px because it checked only the route
+under the new contact.
+
+The window's scroll viewport registry holds a weak reference to the active touch fling.
+A raw touch down consumes that reference before selecting a route for direct panning.
+When the reference points to a running fling, the contact claims its compatibility click.
+The touch used to stop a moving view can still become a pan after recognition. A subsequent
+tap can activate a button normally. A finished fling or a viewport now animated by a
+keyboard step leaves regular taps available. Separate windows have separate registry entries.
+[Chromium fling cancellation](https://chromium.googlesource.com/chromium/src/+/main/components/input/fling_controller.cc)
+[Chromium touchscreen tap suppression](https://chromium.googlesource.com/chromium/src/+/main/components/input/touchscreen_tap_suppression_controller.cc)
+
+All 16 Windows DX12 paths matched the interruption behavior in Chromium with and without
+prediction. The paths cover the original viewport, a blank spot, a button, and a nested
+viewport interrupted by a touch on its outer viewport. Neither runtime moved between
+its post-touch and settled snapshots. All four interrupting button taps left the activation
+count at zero, and each follow-up tap incremented it once. The absolute stop positions
+use independently timed presentation and snapshot paths. In the blank-spot case Windows
+stopped between 191 and 200 px, short of the uninterrupted 274 px.
+[Recorded input and stop states](screenshots/scroll-area-fling/interruption-evidence.json)
+
+```powershell
+node reference/capture-scroll-area-fling.mjs --interruptions
+node reference/capture-scroll-area-fling.mjs --interruptions --without-prediction
+cargo build --release --locked --features dx12 --example scroll_area_focus
+./tools/capture_scroll_area_touch.ps1 -Executable target/release/examples/scroll_area_focus.exe -Interruptions
+python tools/compare_scroll_area_fling.py --interruptions
+python tools/compare_scroll_area_fling.py --interruptions --without-prediction
 ```
