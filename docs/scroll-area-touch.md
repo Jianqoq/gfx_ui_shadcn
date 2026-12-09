@@ -293,12 +293,26 @@ three-finger control stops at 80 px in both native and fixed-time Chromium. All
 offsets. The timed opposition paths still settle at 122 px at both release delays.
 [Notification sampling and fling measurements](screenshots/scroll-area-fling/contact-notification-evidence.json)
 
-The four-finger controls expose a separate fractional offset difference. Their
-unrounded pan offsets are 38.5 px and 39 px. Both expose a held offset of 39 px.
-Chromium settles at 107 px and 108 px respectively with nearly identical release
-velocities. Native currently initializes both flings from the visible 39 px offset
-and settles at 108 px in each case. The drag's fractional remainder is lost at
-the transition to inertia.
+## Fractional drag-to-fling handoff
+
+The two four-finger controls reach unrounded pan offsets of 38.5 px and 39 px.
+Both expose a held offset of 39 px. With nearly identical release velocities,
+Chromium settles at 107 px and 108 px respectively. The previous native path
+started both flings at the exposed offset and settled at 108 px in both cases.
+
+The native pan carries the unrounded position through to the inertia curve.
+Viewport samples still round exposed offsets in signed CSS coordinates. If a
+scroll moves an axis between the last drag update and release, the current
+offset supplies that axis's origin. The regression reproduces the original 1 px
+difference and checks both the exact integer case and an intervening explicit
+scroll. An RTL regression also checks how the fraction carries between moves.
+
+In three replays of each control on Windows DX12 at 96 DPI, the fractional
+case now stopped at 107 px and the integer case at 108 px. A separate held
+replay of each control still showed 39 px before inertia.
+All 140 existing direct-pan trajectories and 668 held samples also matched
+Chromium with either prediction setting.
+[Drag-to-fling measurements](screenshots/scroll-area-fling/fractional-handoff-evidence.json)
 
 ## Interrupting touch inertia
 

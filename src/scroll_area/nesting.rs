@@ -81,10 +81,14 @@ impl ScrollViewports {
     pub(super) fn start_touch_fling(
         &self,
         context: &ScrollAreaContext,
+        origin: [f64; 2],
         velocity: [f64; 2],
         window: Option<(f32, f32)>,
     ) -> anyhow::Result<()> {
-        if context.viewport_motion().fling(context, velocity, window)? {
+        if context
+            .viewport_motion()
+            .fling(context, origin, velocity, window)?
+        {
             self.touch_fling.replace(Rc::downgrade(&context.0));
         }
         Ok(())
@@ -230,12 +234,12 @@ mod tests {
             scroll.measure((200., 100.), (200., 300.)).unwrap();
 
             registry
-                .start_touch_fling(&scroll, [1000., 0.], None)
+                .start_touch_fling(&scroll, [0., 0.], [1000., 0.], None)
                 .unwrap();
             assert!(!registry.interrupt_touch_fling());
 
             registry
-                .start_touch_fling(&scroll, [0., 1000.], None)
+                .start_touch_fling(&scroll, [0., 0.], [0., 1000.], None)
                 .unwrap();
             assert!(!other_window.interrupt_touch_fling());
             assert!(registry.interrupt_touch_fling());
@@ -243,7 +247,7 @@ mod tests {
             assert_eq!(scroll.snapshot().unwrap().offset, (0., 0.));
 
             registry
-                .start_touch_fling(&scroll, [0., 1000.], None)
+                .start_touch_fling(&scroll, [0., 0.], [0., 1000.], None)
                 .unwrap();
             scroll.viewport_motion().cancel();
             assert!(!registry.interrupt_touch_fling());
@@ -268,7 +272,7 @@ mod tests {
             assert!(!registry.touchscreen_scrolling());
 
             registry
-                .start_touch_fling(&scroll, [0., 1000.], None)
+                .start_touch_fling(&scroll, [0., 0.], [0., 1000.], None)
                 .unwrap();
             assert!(!ScrollViewports::default().touchscreen_scrolling());
             assert!(registry.touchscreen_scrolling());
@@ -277,7 +281,7 @@ mod tests {
             assert!(!registry.touchscreen_scrolling());
 
             registry
-                .start_touch_fling(&scroll, [0., 1000.], None)
+                .start_touch_fling(&scroll, [0., 0.], [0., 1000.], None)
                 .unwrap();
             assert!(registry.touchscreen_scrolling());
             ctx.remove(viewport).unwrap();

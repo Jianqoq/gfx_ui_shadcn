@@ -1,0 +1,61 @@
+{
+  "scope": "Windows DX12 at 96 DPI and fixed-timestamp Chromium controls",
+  "previous_shadcn": "6043cf693cd9b852bcd90cbddd2285c98e63b216",
+  "renderer": "dd47f940780d9eba6aff5da2bbef44e2cad9aac6",
+  "chromium": "158.0.8127.108",
+  "browser_reference": "contact-notification-evidence.json",
+  "native_executable_sha256": "b9468ae9383e1c80561d00edd7174dc414a27a9244372d951783abc57e0ca44d",
+  "direct_pan": {
+    "trajectories": 140,
+    "held_samples": 668,
+    "chromium_prediction": ["default", "disabled"],
+    "held_or_settled_differences": 0
+  },
+  "timed_release": {
+    "trajectories_passing_contact_checks": 28,
+    "live_chromium_endpoint_differences_default": 23,
+    "live_chromium_endpoint_differences_without_prediction": 14
+  },
+  "cases": {
+    "notification-fling-4-moving-contacts": {
+      "unrounded_held_y": 38.5,
+      "windows_held_frames_y": [
+        0.0,
+        17.0,
+        17.0,
+        17.0,
+        22.0,
+        28.0,
+        33.0,
+        39.0
+      ],
+      "chromium_settled_y": 107,
+      "windows_before_settled_y": 108,
+      "windows_after_settled_y": [
+        107.0,
+        107.0,
+        107.0
+      ]
+    },
+    "notification-fling-4-integer-handoff": {
+      "unrounded_held_y": 39,
+      "windows_held_frames_y": [
+        0.0,
+        17.0,
+        17.0,
+        17.0,
+        23.0,
+        28.0,
+        34.0,
+        39.0
+      ],
+      "chromium_settled_y": 108,
+      "windows_before_settled_y": 108,
+      "windows_after_settled_y": [
+        108.0,
+        108.0,
+        108.0
+      ]
+    }
+  }
+}

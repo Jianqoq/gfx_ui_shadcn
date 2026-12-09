@@ -542,9 +542,16 @@ fn diagonal_slop_and_fractional_rtl_offsets_preserve_motion_on_the_intended_axes
         offset: (40., 50.25),
         direction: Direction::Rtl,
     };
-    let (raw, rounded) = position_after(snapshot, Vec2::new(-9.5, 0.));
-    assert_eq!(raw, Vec2::new(49.5, 50.25));
-    assert_eq!(rounded, Vec2::new(49., 50.25));
+    let first = DragPosition::after(snapshot, None, Vec2::new(-9.5, 0.));
+    assert_eq!(first.raw, [49.5, 50.25]);
+    assert_eq!(first.presented, (49., 50.25));
+    let held = ScrollAreaSnapshot {
+        offset: first.presented,
+        ..snapshot
+    };
+    let next = DragPosition::after(held, Some(first), Vec2::new(-0.5, 0.));
+    assert_eq!(next.raw, [50., 50.25]);
+    assert_eq!(next.presented, (50., 50.25));
 }
 
 #[test]
@@ -605,12 +612,72 @@ fn release_velocity_uses_each_pointer_notification_in_a_frame() {
                 context.scroll_to(x, y).unwrap();
             }
             assert_eq!(context.snapshot().unwrap().offset, (0., 57.));
-            let (_, [x, velocity]) = pan.release(time(160), &[1, 2]).unwrap();
+            let Release {
+                velocity: [x, velocity],
+                ..
+            } = pan.release(time(160), &[1, 2]).unwrap();
             assert_eq!(x, 0.);
             assert!(
                 (velocity - expected_velocity).abs() < 1e-6,
                 "first notification {reported}: {velocity} != {expected_velocity}"
             );
+        }
+    });
+}
+
+#[test]
+fn fling_preserves_the_fractional_drag_position() {
+    with_build_context(|ctx| {
+        let area = ScrollArea::<Rect>::build(ctx).unwrap();
+        let viewport = area.inner.viewport.id();
+        let owner = area.inner.root.id();
+        let context = area.context();
+        context.measure((160., 160.), (360., 520.)).unwrap();
+        let registry = ScrollViewports::window(ctx).upgrade().unwrap();
+        let time = |ms| Some(Duration::from_millis(ms));
+        let point = |y| TouchPoint {
+            id: 1,
+            origin: (0., 0.),
+            previous_position: (0., y),
+            position: (0., y),
+        };
+
+        for (drag, override_y, settled) in [
+            (38.5, None, 107.),
+            (39., None, 108.),
+            (38.5, Some(44.), 113.),
+        ] {
+            context.scroll_to(0., 0.).unwrap();
+            let route = registry
+                .touch_route(viewport, [viewport].into_iter())
+                .unwrap();
+            let mut pan = Pan::new(Vec2::ZERO, route, time(0), &[point(0.)], Some(1));
+            let held = move_single(&mut pan, Vec2::new(0., -15. - drag), time(20)).unwrap();
+            assert!(held.claim);
+            let (_, (x, y)) = held.scroll.unwrap();
+            context.scroll_to(x, y).unwrap();
+            assert_eq!(context.snapshot().unwrap().offset.1, 39.);
+            if let Some(y) = override_y {
+                context.scroll_to(0., y).unwrap();
+            }
+            // Keep the velocity identical even though the held positions differ.
+            pan.velocity.record(time(80), [point(-12.08)]);
+            pan.velocity.record(time(100), [point(-24.16)]);
+            let Release {
+                context,
+                origin,
+                velocity,
+            } = pan.release(time(120), &[1]).unwrap();
+            assert!((velocity[1] - 604.).abs() < 1e-3);
+            registry
+                .start_touch_fling(&context, origin, velocity, None)
+                .unwrap();
+            ctx.motion_manager.update_animations().unwrap();
+            ctx.motion_manager
+                .seek_component_animations(&owner, Duration::from_secs(1))
+                .unwrap();
+            ctx.motion_manager.update_animations().unwrap();
+            assert_eq!(context.snapshot().unwrap().offset.1, settled);
         }
     });
 }

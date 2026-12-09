@@ -104,10 +104,18 @@ impl TouchPan {
                     let pan = input.take();
                     if let Some(registry) = registry.upgrade() {
                         registry.end_touch_pan(owner);
-                        if let Some((context, velocity)) =
-                            pan.and_then(|pan| pan.release(time, event.released_ids()))
+                        if let Some(Release {
+                            context,
+                            origin,
+                            velocity,
+                        }) = pan.and_then(|pan| pan.release(time, event.released_ids()))
                         {
-                            registry.start_touch_fling(&context, velocity, window_size.get())?;
+                            registry.start_touch_fling(
+                                &context,
+                                origin,
+                                velocity,
+                                window_size.get(),
+                            )?;
                         }
                     }
                 }
@@ -208,7 +216,7 @@ struct Pan {
     rail: Rail,
     route: Vec<TouchViewport>,
     target: Option<usize>,
-    remainder: Vec2,
+    drag_position: Option<DragPosition>,
     velocity: ContactVelocity,
     contacts: SmallVec<[TouchPoint; 2]>,
 }
@@ -216,6 +224,12 @@ struct Pan {
 struct Movement {
     claim: bool,
     scroll: Option<(ScrollAreaContext, (f32, f32))>,
+}
+
+struct Release {
+    context: ScrollAreaContext,
+    origin: [f64; 2],
+    velocity: [f64; 2],
 }
 
 impl Pan {
@@ -243,7 +257,7 @@ impl Pan {
             rail: Rail::Pending,
             route,
             target: None,
-            remainder: Vec2::ZERO,
+            drag_position: None,
             velocity,
             contacts: SmallVec::from_slice(points),
         }
@@ -449,9 +463,9 @@ impl Pan {
                 .context()
                 .and_then(|context| context.snapshot().ok())
                 .is_some_and(|snapshot| {
-                    let (result, _) = position_after(snapshot, delta);
-                    let (x, y) = snapshot.offset;
-                    result.x != f64::from(x) || result.y != f64::from(y)
+                    let [x, y] = DragPosition::after(snapshot, None, delta).raw;
+                    let (offset_x, offset_y) = snapshot.offset;
+                    x != f64::from(offset_x) || y != f64::from(offset_y)
                 })
         });
     }
@@ -459,16 +473,12 @@ impl Pan {
     fn scroll_by(&mut self, delta: Vec2) -> Option<(ScrollAreaContext, (f32, f32))> {
         let context = self.route[self.target?].context()?;
         let snapshot = context.snapshot().ok()?;
-        let (raw, rounded) = position_after(snapshot, delta + self.remainder);
-        self.remainder = raw - rounded;
-        Some((context, (rounded.x as f32, rounded.y as f32)))
+        let position = DragPosition::after(snapshot, self.drag_position, delta);
+        self.drag_position = Some(position);
+        Some((context, position.presented))
     }
 
-    fn release(
-        self,
-        time: Option<Duration>,
-        released: &[u32],
-    ) -> Option<(ScrollAreaContext, [f64; 2])> {
+    fn release(self, time: Option<Duration>, released: &[u32]) -> Option<Release> {
         let context = self.route[self.target?].context()?;
         let mut velocity = -self.velocity.release(time, released)?;
         match self.rail {
@@ -476,10 +486,15 @@ impl Pan {
             Rail::Vertical(_) => velocity.x = 0.,
             Rail::Pending | Rail::Free => {}
         }
-        if context.snapshot().ok()?.direction == Direction::Rtl {
+        let snapshot = context.snapshot().ok()?;
+        if snapshot.direction == Direction::Rtl {
             velocity.x = -velocity.x;
         }
-        Some((context, [velocity.x, velocity.y]))
+        Some(Release {
+            context,
+            origin: DragPosition::origin(snapshot, self.drag_position),
+            velocity: [velocity.x, velocity.y],
+        })
     }
 }
 
@@ -540,27 +555,57 @@ fn point_delta(from: (f32, f32), to: (f32, f32)) -> Vec2 {
     )
 }
 
-fn position_after(snapshot: ScrollAreaSnapshot, delta: Vec2) -> (Vec2, Vec2) {
-    let (x, y) = snapshot.offset;
-    let (max_x, max_y) = snapshot.maximum();
-    let sign = if snapshot.direction == Direction::Rtl {
-        -1.
-    } else {
-        1.
-    };
-    let apply = |offset: f32, max: f32, delta: f64, sign: f64| {
-        let offset = f64::from(offset);
-        if delta == 0. {
-            return (offset, offset);
+#[derive(Clone, Copy)]
+struct DragPosition {
+    raw: [f64; 2],
+    presented: (f32, f32),
+    direction: Direction,
+}
+
+impl DragPosition {
+    fn origin(snapshot: ScrollAreaSnapshot, previous: Option<Self>) -> [f64; 2] {
+        let (x, y) = snapshot.offset;
+        let mut origin = [f64::from(x), f64::from(y)];
+        if let Some(previous) = previous {
+            // Keep the fractional position for the fling as well as later drag moves.
+            // A scroll that has since moved an axis takes precedence on that axis.
+            if x == previous.presented.0 && snapshot.direction == previous.direction {
+                origin[0] = previous.raw[0];
+            }
+            if y == previous.presented.1 {
+                origin[1] = previous.raw[1];
+            }
         }
-        let max = f64::from(max);
-        let raw = (offset + delta * sign).clamp(0., max);
-        let rounded = (round_scroll_offset(raw * sign) * sign).clamp(0., max);
-        (raw, rounded)
-    };
-    let (x, rounded_x) = apply(x, max_x, delta.x, sign);
-    let (y, rounded_y) = apply(y, max_y, delta.y, 1.);
-    (Vec2::new(x, y), Vec2::new(rounded_x, rounded_y))
+        origin
+    }
+
+    fn after(snapshot: ScrollAreaSnapshot, previous: Option<Self>, delta: Vec2) -> Self {
+        let [x, y] = Self::origin(snapshot, previous);
+        let (max_x, max_y) = snapshot.maximum();
+        let (offset_x, offset_y) = snapshot.offset;
+        let sign = if snapshot.direction == Direction::Rtl {
+            -1.
+        } else {
+            1.
+        };
+        let apply = |origin: f64, offset: f32, max: f32, delta: f64, sign: f64| {
+            let max = f64::from(max);
+            let raw = (origin + delta * sign).clamp(0., max);
+            let presented = if delta == 0. {
+                offset
+            } else {
+                (round_scroll_offset(raw * sign) * sign).clamp(0., max) as f32
+            };
+            (raw, presented)
+        };
+        let (x, presented_x) = apply(x, offset_x, max_x, delta.x, sign);
+        let (y, presented_y) = apply(y, offset_y, max_y, delta.y, 1.);
+        Self {
+            raw: [x, y],
+            presented: (presented_x, presented_y),
+            direction: snapshot.direction,
+        }
+    }
 }
 
 #[cfg(test)]

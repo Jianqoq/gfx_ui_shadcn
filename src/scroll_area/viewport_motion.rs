@@ -140,6 +140,7 @@ impl ViewportMotion {
     pub fn fling(
         &self,
         context: &ScrollAreaContext,
+        origin: [f64; 2],
         velocity: [f64; 2],
         window: Option<(f32, f32)>,
     ) -> anyhow::Result<bool> {
@@ -151,7 +152,7 @@ impl ViewportMotion {
         else {
             return Ok(false);
         };
-        let origin = to_point(snapshot.offset);
+        let origin = clamp(origin, snapshot);
         let target = std::array::from_fn(|i| origin[i] + fling.distance[i]);
         if clamp(target, snapshot) == origin {
             return Ok(false);
@@ -360,6 +361,18 @@ mod tests {
         ctx.motion_manager.update_animations().unwrap();
     }
 
+    fn fling_down(scroll: &ScrollAreaContext) {
+        scroll
+            .viewport_motion()
+            .fling(
+                scroll,
+                to_point(scroll.snapshot().unwrap().offset),
+                [0., 1000.],
+                Some((540., 320.)),
+            )
+            .unwrap();
+    }
+
     #[test]
     fn queued_keys_use_the_destination_and_a_reverse_preserves_velocity() {
         with_build_context(|ctx| {
@@ -443,15 +456,11 @@ mod tests {
             let owner = area.inner.root.id();
             let motion = scroll.viewport_motion();
             scroll.scroll_to(30.25, 335.).unwrap();
-            motion
-                .fling(&scroll, [0., 1000.], Some((540., 320.)))
-                .unwrap();
+            fling_down(&scroll);
             seek(ctx, owner, 45);
             assert_eq!(scroll.snapshot().unwrap().offset, (30.25, 362.));
             assert!(motion.segment.get().is_none());
-            motion
-                .fling(&scroll, [0., 1000.], Some((540., 320.)))
-                .unwrap();
+            fling_down(&scroll);
             assert!(motion.segment.get().is_none());
         });
     }
@@ -469,9 +478,7 @@ mod tests {
             let owner = area.inner.root.id();
             let input = scroll.viewport_motion();
             scroll.scroll_to(0., 85.).unwrap();
-            input
-                .fling(&scroll, [0., 1000.], Some((540., 320.)))
-                .unwrap();
+            fling_down(&scroll);
             seek(ctx, owner, 60);
             let (_, y) = scroll.snapshot().unwrap().offset;
             assert!(y > 85.);
@@ -497,9 +504,7 @@ mod tests {
             let owner = area.inner.root.id();
             let motion = scroll.viewport_motion();
             scroll.scroll_to(30.25, 10.).unwrap();
-            motion
-                .fling(&scroll, [0., 1000.], Some((540., 320.)))
-                .unwrap();
+            fling_down(&scroll);
             seek(ctx, owner, 60);
             let offset = scroll.snapshot().unwrap().offset;
             assert!((10. ..199.).contains(&offset.1));
@@ -507,18 +512,14 @@ mod tests {
             seek(ctx, owner, 150);
             assert_eq!(scroll.snapshot().unwrap().offset, (30.25, offset.1 + 40.));
 
-            motion
-                .fling(&scroll, [0., 1000.], Some((540., 320.)))
-                .unwrap();
+            fling_down(&scroll);
             seek(ctx, owner, 60);
             let offset = scroll.snapshot().unwrap().offset;
             theme.motion.set(MotionPolicy::Instant);
             seek(ctx, owner, 500);
             assert_eq!(scroll.snapshot().unwrap().offset, offset);
             assert!(motion.segment.get().is_none());
-            motion
-                .fling(&scroll, [0., 1000.], Some((540., 320.)))
-                .unwrap();
+            fling_down(&scroll);
             assert!(motion.segment.get().is_none());
         });
     }
