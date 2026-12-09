@@ -1,0 +1,12 @@
+[
+  {"id":"viewport-same-axis","point":[190,100],"wheel":[0,40]},
+  {"id":"viewport-reversal","point":[190,100],"wheel":[0,-40]},
+  {"id":"viewport-cross-axis","point":[190,100],"wheel":[40,0],"outer":[0,100]},
+  {"id":"viewport-after-keyboard","point":[190,100],"wheel":[0,40],"delay":210},
+  {"id":"rail-same-axis","point":[258,80],"wheel":[0,40],"target":"rail"},
+  {"id":"viewport-rtl-cross-axis","fixture":"partial-rtl","point":[190,100],"wheel":[-40,0],"outer":[0,100]},
+  {"id":"nested-wheel-on-active","fixture":"nested","outer":[50,200],"inner":[20,70],"focus":"inner","point":[180,65],"wheel":[0,40],"target":"inner"},
+  {"id":"nested-wheel-on-parent","fixture":"nested","outer":[50,200],"inner":[20,70],"focus":"inner","point":[88,65],"wheel":[0,40]},
+  {"id":"nested-wheel-on-child","fixture":"nested","outer":[50,200],"inner":[20,70],"point":[180,65],"wheel":[0,40],"target":"inner"},
+  {"id":"nested-wheel-at-child-edge","fixture":"nested","outer":[50,200],"inner":[20,258],"focus":"inner","key":"ArrowRight","point":[180,65],"wheel":[0,40],"target":"inner"}
+]

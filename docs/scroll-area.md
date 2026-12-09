@@ -198,6 +198,8 @@ scales of 100%, 125%, 150% and 200%.
 
 Keyboard motion now follows the source's desktop curve and retargets through the existing
 native Motion binding. Routed navigation from descendant buttons preserves their activation keys.
+The Windows comparison also covers default viewport wheel input, wheel input over the scrollbar,
+and wheel chaining during a keyboard animation.
 [Keyboard paths and comparison](scroll-area-keyboard.md)
 
 Direct native touch panning matches the pinned Chromium viewport for nested ownership, signed

@@ -94,7 +94,7 @@ pub(super) fn install(
             1.
         };
         // gfx_ui wheel events are native wheel units; semantic scrolling remains exact pixels.
-        let d = c.scroll_by(
+        let d = c.viewport_wheel_by(
             -x * super::super::WHEEL_PIXELS * sign,
             -y * super::super::WHEEL_PIXELS,
         )?;

@@ -242,8 +242,17 @@ impl ScrollAreaContext {
         }
         Ok(changed)
     }
-    /// Return actual movement so nested regions can pass unused wheel/semantic deltas outward.
+    /// Return actual movement so nested regions can pass unused deltas outward.
     pub fn scroll_by(&self, x: f32, y: f32) -> anyhow::Result<(f32, f32)> {
+        self.scroll_by_delta(x, y, false)
+    }
+
+    /// Return the default wheel delta this viewport accepts before chaining to ancestors.
+    pub(super) fn viewport_wheel_by(&self, x: f32, y: f32) -> anyhow::Result<(f32, f32)> {
+        self.scroll_by_delta(x, y, true)
+    }
+
+    fn scroll_by_delta(&self, x: f32, y: f32, viewport_wheel: bool) -> anyhow::Result<(f32, f32)> {
         self.live()?;
         anyhow::ensure!(
             x.is_finite() && y.is_finite(),
@@ -254,9 +263,19 @@ impl ScrollAreaContext {
         let next = |value: f32, delta: f32, max: f32| {
             (f64::from(value) + f64::from(delta)).clamp(0., f64::from(max)) as f32
         };
-        self.scroll_to(next(s.offset.0, x, m.0), next(s.offset.1, y, m.1))?;
-        let n = self.0.snapshot.get_val().offset;
-        Ok((n.0 - s.offset.0, n.1 - s.offset.1))
+        let next = (next(s.offset.0, x, m.0), next(s.offset.1, y, m.1));
+        let accepted = if viewport_wheel && self.viewport_motion().keyboard_active() {
+            // Chromium reports wheel activity at the available offset. The next presented
+            // position still belongs to the running keyboard curve, on both axes.
+            if next != s.offset {
+                self.0.activity.scroll_event(next)?;
+            }
+            next
+        } else {
+            self.scroll_to(next.0, next.1)?;
+            self.0.snapshot.get_val().offset
+        };
+        Ok((accepted.0 - s.offset.0, accepted.1 - s.offset.1))
     }
     pub fn overflow_state(&self) -> anyhow::Result<ScrollOverflowState> {
         let s = self.snapshot()?.source_metrics();

@@ -63,3 +63,42 @@ cargo build --release --locked --features dx12 --example scroll_area_focus
 # Run the built example for each style, mode and operation in the fixture.
 python tools/compare_scroll_area_keyboard.py
 ```
+
+## Wheel input during keyboard motion
+
+The native viewport used the same offset assignment for a default wheel and for explicit
+scrolling. That shifted the active keyboard curve by the wheel delta. A 40 px wheel step
+during an ArrowDown animation moved the native stop from 140 to 180 px. Chromium accepted
+the wheel offset and delivered its scroll event, and the presented keyboard path still
+settled at 140 px. Chromium handles compositor offset updates separately from assignments
+that adjust an active scroll animation.
+[Chromium scroll offset routing](https://chromium.googlesource.com/chromium/src.git/+/88c928788852dad1fa6cdd43a2560dcda5d9b2b1/third_party/blink/renderer/core/scroll/scrollable_area.cc#358)
+
+The viewport still accounts for the wheel delta that fits in its current range and reports
+per-axis scrolling activity. During its own keyboard animation, the viewport continues to
+present the keyboard path on both axes. Unused deltas can reach an enclosing viewport.
+A wheel over the scrollbar applies the source's explicit position assignment and shifts
+the curve. A wheel in a different viewport or after keyboard completion scrolls normally.
+[Base UI 1.6.0 scrollbar wheel handler](https://github.com/mui/base-ui/blob/v1.6.0/packages/react/src/scroll-area/scrollbar/ScrollAreaScrollbar.tsx#L103-L139)
+
+Across Nova and Vega light and dark, the native baseline had 20 settled-offset differences
+in 40 paths. The corrected build matches all 40 paths for initial and settled positions,
+focus, per-axis activity and the allowed position progression between frames. This includes
+same-axis and opposite wheel input, LTR and RTL cross-axis input, a wheel after the animation,
+the scrollbar route, an independently scrolling nested viewport and wheel chaining at its edge.
+
+The 92 earlier keyboard paths also pass at the same timing tolerance. The archived
+Nova light PageDown reference had a 54 ms gap across the 75% milestone. Three Chromium
+recaptures reached the sampled milestone at 103 to 106 ms. The native sample reached
+it at 98 ms. The current fixture uses the first new measurement at 104 ms, from the
+same browser and source bytes. The archived modifiers evidence still describes its
+original fixture.
+[Offsets, capture hashes and baseline differences](screenshots/scroll-area-keyboard/wheel-evidence.json)
+
+```shell
+node reference/capture-scroll-area-keyboard-wheel.mjs
+cargo build --release --locked --features dx12 --example scroll_area_focus
+# SHADCN_CAPTURE=1, SHADCN_STYLE=nova|vega, SHADCN_MODE=light|dark
+# SHADCN_SCROLL_KEYBOARD_WHEEL is the id from each case.
+python tools/compare_scroll_area_keyboard_wheel.py
+```

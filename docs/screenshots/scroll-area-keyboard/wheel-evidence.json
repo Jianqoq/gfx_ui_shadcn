@@ -1,0 +1,240 @@
+{
+  "scope": "Windows DX12 desktop, default viewport and authored scrollbar wheel during keyboard motion",
+  "previous_shadcn": "4f1dafd2051fa529ac8586dcdc687bf2f70fd845",
+  "renderer": "dd47f940780d9eba6aff5da2bbef44e2cad9aac6",
+  "browser": "158.0.8127.108",
+  "browser_fixture_sha256": "88cf90d31489ba737a6e7a16cbac794e3a15e5e9129d703190cfd0617551996a",
+  "native_executable_sha256": "c40fc4ecd7d2e6f7d58a36d5899bdc7ede0ccf3753500a3761b2c924024aec0d",
+  "paths": 40,
+  "previous_settled_offset_differences": 20,
+  "settled_offset_differences": 0,
+  "focus_differences": 0,
+  "axis_activity_differences": 0,
+  "previous_nova_light_failures": [
+    {
+      "operation": "viewport-same-axis",
+      "initial": [
+        [
+          50.0,
+          100.0
+        ]
+      ],
+      "previous": [
+        [
+          50.0,
+          180.0
+        ]
+      ],
+      "native": [
+        [
+          50.0,
+          140.0
+        ]
+      ],
+      "chromium": [
+        [
+          50,
+          140
+        ]
+      ],
+      "activity": [
+        [
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "operation": "viewport-reversal",
+      "initial": [
+        [
+          50.0,
+          100.0
+        ]
+      ],
+      "previous": [
+        [
+          50.0,
+          100.0
+        ]
+      ],
+      "native": [
+        [
+          50.0,
+          140.0
+        ]
+      ],
+      "chromium": [
+        [
+          50,
+          140
+        ]
+      ],
+      "activity": [
+        [
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "operation": "viewport-cross-axis",
+      "initial": [
+        [
+          0.0,
+          100.0
+        ]
+      ],
+      "previous": [
+        [
+          40.0,
+          140.0
+        ]
+      ],
+      "native": [
+        [
+          0.0,
+          140.0
+        ]
+      ],
+      "chromium": [
+        [
+          0,
+          140
+        ]
+      ],
+      "activity": [
+        [
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "operation": "viewport-rtl-cross-axis",
+      "initial": [
+        [
+          0.0,
+          100.0
+        ]
+      ],
+      "previous": [
+        [
+          -40.0,
+          140.0
+        ]
+      ],
+      "native": [
+        [
+          0.0,
+          140.0
+        ]
+      ],
+      "chromium": [
+        [
+          0,
+          140
+        ]
+      ],
+      "activity": [
+        [
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "operation": "nested-wheel-on-active",
+      "initial": [
+        [
+          50.0,
+          200.0
+        ],
+        [
+          20.0,
+          70.0
+        ]
+      ],
+      "previous": [
+        [
+          50.0,
+          200.0
+        ],
+        [
+          20.0,
+          150.0
+        ]
+      ],
+      "native": [
+        [
+          50.0,
+          200.0
+        ],
+        [
+          20.0,
+          110.0
+        ]
+      ],
+      "chromium": [
+        [
+          50,
+          200
+        ],
+        [
+          20,
+          110
+        ]
+      ],
+      "activity": [
+        [
+          false,
+          false
+        ],
+        [
+          true,
+          true
+        ]
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "file": "browser-scroll-area-nova-light-keyboard-wheel-viewport-same-axis.png",
+      "sha256": "cafd9fa061f1f6459dd955ecdf6bc8df563b5905a3c36f9c62def220d0408fc9"
+    },
+    {
+      "file": "native-scroll-area-nova-light-keyboard-wheel-viewport-same-axis.png",
+      "sha256": "f23da7a9548a45c20a75a6f72344f1922711d529e4c4f298762d7b81550701a5"
+    },
+    {
+      "file": "browser-scroll-area-vega-dark-keyboard-wheel-nested-wheel-at-child-edge.png",
+      "sha256": "806f9eec7e0075eb8d3353b001a376d08165bd64c73e56ff56fc678ec4b33e92"
+    },
+    {
+      "file": "native-scroll-area-vega-dark-keyboard-wheel-nested-wheel-at-child-edge.png",
+      "sha256": "89940f489d4f20fdee86bbeec51c4cf436e9160bfe85653cdd4203d352560d25"
+    }
+  ],
+  "existing_keyboard_regression": {
+    "paths": 92,
+    "maximum_time_milestone_difference_ms": 8,
+    "fixture_sha256": "b1a71f8b2f2995e4943290b6d406b93f859b550e3210736224ec3bc27fcc11dc",
+    "page_down_repeated_source_measurements": {
+      "original_75_percent_sample_bracket_ms": [
+        82,
+        136
+      ],
+      "native_first_75_percent_sample_ms": 98,
+      "new_source_first_75_percent_samples_ms": [
+        104,
+        103,
+        106
+      ],
+      "maximum_milestone_differences_ms": [
+        7,
+        8,
+        8
+      ]
+    }
+  }
+}

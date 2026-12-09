@@ -273,6 +273,12 @@ impl ViewportMotion {
         Ok(())
     }
 
+    pub fn keyboard_active(&self) -> bool {
+        self.segment
+            .get()
+            .is_some_and(|s| s.kind == SegmentKind::Keyboard)
+    }
+
     pub fn fling_active(&self) -> bool {
         self.segment
             .get()
