@@ -2,6 +2,18 @@ use super::*;
 use crate::scroll_area::ScrollArea;
 use gfx_ui::{build::Widget, elements::Rect, testing::with_build_context};
 
+fn move_single(pan: &mut Pan, position: Vec2, time: Option<Duration>) -> Option<Movement> {
+    pan.update(
+        position,
+        time,
+        &[TouchPoint {
+            id: 1,
+            origin: (0., 0.),
+            position: (position.x as f32, position.y as f32),
+        }],
+    )
+}
+
 #[test]
 fn changing_contacts_preserves_the_scroll_owner_and_clears_centroid_velocity() {
     with_build_context(|ctx| {
@@ -14,15 +26,15 @@ fn changing_contacts_preserves_the_scroll_owner_and_clears_centroid_velocity() {
             .touch_route(viewport, [viewport].into_iter())
             .unwrap();
         let time = |ms| Some(Duration::from_millis(ms));
-        let mut pan = Pan::new(Vec2::ZERO, route, time(1));
-        assert!(pan.update(Vec2::new(0., -10.), time(11)).is_none());
-        let first = pan.update(Vec2::new(0., -40.), time(41)).unwrap();
+        let mut pan = Pan::new(Vec2::ZERO, route, time(1), &[]);
+        assert!(move_single(&mut pan, Vec2::new(0., -10.), time(11)).is_none());
+        let first = move_single(&mut pan, Vec2::new(0., -40.), time(41)).unwrap();
         assert!(first.claim);
         assert_eq!(first.scroll.unwrap().1, (0., 25.));
         context.scroll_to(0., 25.).unwrap();
         pan.rebase(Vec2::new(20., -60.), time(45));
         assert_eq!(context.snapshot().unwrap().offset, (0., 25.));
-        let next = pan.update(Vec2::new(20., -108.), time(65)).unwrap();
+        let next = move_single(&mut pan, Vec2::new(20., -108.), time(65)).unwrap();
         assert!(!next.claim);
         let (owner, offset) = next.scroll.unwrap();
         assert!(Rc::ptr_eq(&owner.0, &context.0));
@@ -30,6 +42,131 @@ fn changing_contacts_preserves_the_scroll_owner_and_clears_centroid_velocity() {
         pan.rebase(Vec2::new(0., -108.), time(70));
         assert!(pan.release(time(75)).is_none());
     });
+}
+
+#[test]
+fn first_scroll_averages_individual_slop_corrections_and_keeps_the_fraction() {
+    with_build_context(|ctx| {
+        let area = ScrollArea::<Rect>::build(ctx).unwrap();
+        let viewport = area.inner.viewport.id();
+        let context = area.context();
+        context.measure((160., 160.), (360., 520.)).unwrap();
+        let registry = ScrollViewports::window(ctx).upgrade().unwrap();
+        let route = registry
+            .touch_route(viewport, [viewport].into_iter())
+            .unwrap();
+        let mut pan = Pan::new(Vec2::ZERO, route, None, &[]);
+        assert!(move_single(&mut pan, Vec2::new(0., -10.), None).is_none());
+        pan.rebase(Vec2::new(14., -10.), None);
+        let points = |first_y| {
+            [
+                TouchPoint {
+                    id: 1,
+                    origin: (0., 0.),
+                    position: (0., first_y),
+                },
+                TouchPoint {
+                    id: 2,
+                    origin: (28., -10.),
+                    position: (28., -10.),
+                },
+            ]
+        };
+        assert!(
+            pan.update(Vec2::new(14., -12.5), None, &points(-15.))
+                .is_none()
+        );
+        let first = pan
+            .update(Vec2::new(14., -15.), None, &points(-20.))
+            .unwrap();
+        assert!(first.claim);
+        assert_eq!(first.scroll.unwrap().1, (0., 3.));
+        context.scroll_to(0., 3.).unwrap();
+        let next = pan
+            .update(Vec2::new(14., -18.), None, &points(-26.))
+            .unwrap();
+        assert!(!next.claim);
+        assert_eq!(next.scroll.unwrap().1, (0., 6.));
+    });
+}
+
+#[test]
+fn opposite_contacts_are_combined_before_any_scroll_is_applied() {
+    with_build_context(|ctx| {
+        let area = ScrollArea::<Rect>::build(ctx).unwrap();
+        let viewport = area.inner.viewport.id();
+        let context = area.context();
+        context.measure((160., 160.), (360., 520.)).unwrap();
+        let registry = ScrollViewports::window(ctx).upgrade().unwrap();
+        let route = || {
+            registry
+                .touch_route(viewport, [viewport].into_iter())
+                .unwrap()
+        };
+        let mut pan = Pan::new(Vec2::new(14., 0.), route(), None, &[]);
+        let mut points = [
+            TouchPoint {
+                id: 1,
+                origin: (0., 0.),
+                position: (0., -40.),
+            },
+            TouchPoint {
+                id: 2,
+                origin: (28., 0.),
+                position: (28., 40.),
+            },
+        ];
+        assert!(pan.update(Vec2::new(14., 0.), None, &points).is_none());
+        points[1].position.1 = 10.;
+        let step = pan.update(Vec2::new(14., -15.), None, &points).unwrap();
+        assert!(step.claim);
+        assert_eq!(step.scroll.unwrap().1, (0., 13.));
+
+        let mut pan = Pan::new(Vec2::new(14., 0.), route(), None, &[]);
+        let three = [
+            TouchPoint {
+                id: 1,
+                origin: (0., 0.),
+                position: (0., -4.),
+            },
+            TouchPoint {
+                id: 2,
+                origin: (14., 0.),
+                position: (14., -4.),
+            },
+            TouchPoint {
+                id: 3,
+                origin: (28., 0.),
+                position: (28., -4.),
+            },
+        ];
+        let step = pan.update(Vec2::new(14., -4.), None, &three).unwrap();
+        assert!(step.claim);
+        assert_eq!(step.scroll.unwrap().1, (0., 4.));
+    });
+}
+
+#[test]
+fn a_contact_lifting_before_scroll_retires_the_pending_gesture() {
+    let points = [
+        TouchPoint {
+            id: 1,
+            origin: (0., 0.),
+            position: (0., -8.),
+        },
+        TouchPoint {
+            id: 2,
+            origin: (28., -12.),
+            position: (28., -22.),
+        },
+    ];
+    for remaining in [&points[..1], &points[1..]] {
+        let mut pan = Pan::new(Vec2::new(14., -15.), Vec::new(), None, &points);
+        assert!(!pan.change_contacts(Vec2::new(14., -18.), None, remaining));
+    }
+    let mut pan = Pan::new(Vec2::ZERO, Vec::new(), None, &points[..1]);
+    assert!(pan.change_contacts(Vec2::new(14., -15.), None, &points));
+    assert!(!pan.change_contacts(Vec2::new(28., -22.), None, &points[1..]));
 }
 
 #[test]
@@ -57,24 +194,23 @@ fn one_pan_claims_after_slop_and_keeps_the_inner_owner_at_its_edge() {
                 .touch_route(outer_id, [inner_id, outer_id].into_iter())
                 .is_none()
         );
-        let mut drag = Pan::new(Vec2::ZERO, route(), None);
-        assert!(drag.update(Vec2::new(0., -15.), None).is_none());
-        let first = drag.update(Vec2::new(0., -21.), None).unwrap();
+        let mut drag = Pan::new(Vec2::ZERO, route(), None, &[]);
+        assert!(move_single(&mut drag, Vec2::new(0., -15.), None).is_none());
+        let first = move_single(&mut drag, Vec2::new(0., -21.), None).unwrap();
         assert!(first.claim);
         let (target, offset) = first.scroll.unwrap();
         assert!(Rc::ptr_eq(&target.0, &inner.0));
         assert_eq!(offset, (50., 246.));
         target.scroll_to(offset.0, offset.1).unwrap();
-        let next = drag.update(Vec2::new(0., -64.), None).unwrap();
+        let next = move_single(&mut drag, Vec2::new(0., -64.), None).unwrap();
         assert!(!next.claim);
         let (target, offset) = next.scroll.unwrap();
         assert!(Rc::ptr_eq(&target.0, &inner.0));
         assert_eq!(offset, (50., 258.));
         target.scroll_to(offset.0, offset.1).unwrap();
 
-        let mut next_drag = Pan::new(Vec2::ZERO, route(), None);
-        let (target, offset) = next_drag
-            .update(Vec2::new(0., -64.), None)
+        let mut next_drag = Pan::new(Vec2::ZERO, route(), None, &[]);
+        let (target, offset) = move_single(&mut next_drag, Vec2::new(0., -64.), None)
             .unwrap()
             .scroll
             .unwrap();

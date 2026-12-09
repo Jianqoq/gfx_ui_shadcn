@@ -1,0 +1,112 @@
+{
+  "renderer": "daa54f50eeb50a529ee345559d179e5742c5d97a",
+  "backend": "Windows DX12",
+  "input": "Win32 InjectTouchInput in both windows",
+  "dpi": 96,
+  "browser": "158.0.8127.108",
+  "paths": 36,
+  "held_samples": 220,
+  "held_differences": {
+    "default": 0,
+    "without_prediction": 0
+  },
+  "settled_differences": {
+    "default": 0,
+    "without_prediction": 0
+  },
+  "source_sha256": {
+    "examples/scroll_area_focus.rs": "da29289fe62317bca2d1fecdd103c1554486f3a845b603f40f2140e74e3f5a16",
+    "reference/capture-scroll-area-fling.mjs": "a4b0d3a03a543636b1f64793654aae5b13ab4e918088c1b27426b85cd0940d33",
+    "reference/scroll-area-focus.tsx": "47bde23e0e00d1884685b0ca97786915761fc8e5de8d5bf99de3c43233b77bc8",
+    "tests/fixtures/scroll-area-sequence-cases.json": "ebeaa70d7d64762f9bda98af7ce3ed07139a37763c7bafbc80ab38d6b7759aa7",
+    "tools/capture_browser_touch_frames.ps1": "e8819e33054d3a7ee4553d2eb942cfb5b337595daaf13bc58795712f48229776",
+    "tools/capture_scroll_area_touch.ps1": "673bb78a5756f55e7b4c9f9441ea1696a8b6e0608884c68716d954de3c295072",
+    "tools/compare_scroll_area_fling.py": "16fd5f4b8e29c793980ad829d4bec35c291d94ee02a52f2686934f2d044f5379",
+    "tools/windows_touch.cs": "9dcc1a6dc5166c62579ae9d487531aa113277e8acbb399105aa22c29e34ea7a4"
+  },
+  "columns": [
+    "style",
+    "mode",
+    "case",
+    "held_y",
+    "settled_y"
+  ],
+  "unmatched_same_frame_start": {
+    "format": "frames of [id, x, y] displacements from the test origin",
+    "frames": [
+      [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          28,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          -40
+        ],
+        [
+          1,
+          28,
+          10
+        ]
+      ]
+    ],
+    "dpi": 96,
+    "paths": 4,
+    "windows_settled_y": 13,
+    "chromium_settled_y_without_prediction": 8
+  },
+  "reports": [
+    ["nova", "dark", "lift-before-slop", [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 0.0],
+    ["nova", "dark", "lift-original-contact", [0.0, 25.0, 25.0, 41.0, 41.0, 65.0, 89.0], 89.0],
+    ["nova", "dark", "lift-second-before-slop", [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 0.0],
+    ["nova", "dark", "lift-second-contact", [0.0, 25.0, 25.0, 41.0, 41.0, 57.0, 73.0], 73.0],
+    ["nova", "dark", "opposing-contacts", [0.0, 25.0, 25.0, 25.0, 25.0, 25.0], 25.0],
+    ["nova", "dark", "opposing-motion-at-scroll-start", [0.0, 0.0, 13.0, 8.0], 8.0],
+    ["nova", "dark", "paired-contacts", [0.0, 25.0, 25.0, 41.0, 57.0, 73.0], 73.0],
+    ["nova", "dark", "primary-crosses-slop-after-join", [0.0, 0.0, 0.0, 0.0, 3.0, 6.0], 6.0],
+    ["nova", "dark", "second-crosses-slop-before-original", [0.0, 0.0, 0.0, 3.0, 6.0], 6.0],
+    ["nova", "light", "lift-before-slop", [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 0.0],
+    ["nova", "light", "lift-original-contact", [0.0, 25.0, 25.0, 41.0, 41.0, 65.0, 89.0], 89.0],
+    ["nova", "light", "lift-second-before-slop", [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 0.0],
+    ["nova", "light", "lift-second-contact", [0.0, 25.0, 25.0, 41.0, 41.0, 57.0, 73.0], 73.0],
+    ["nova", "light", "opposing-contacts", [0.0, 25.0, 25.0, 25.0, 25.0, 25.0], 25.0],
+    ["nova", "light", "opposing-motion-at-scroll-start", [0.0, 0.0, 13.0, 8.0], 8.0],
+    ["nova", "light", "paired-contacts", [0.0, 25.0, 25.0, 41.0, 57.0, 73.0], 73.0],
+    ["nova", "light", "primary-crosses-slop-after-join", [0.0, 0.0, 0.0, 0.0, 3.0, 6.0], 6.0],
+    ["nova", "light", "second-crosses-slop-before-original", [0.0, 0.0, 0.0, 3.0, 6.0], 6.0],
+    ["vega", "dark", "lift-before-slop", [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 0.0],
+    ["vega", "dark", "lift-original-contact", [0.0, 25.0, 25.0, 41.0, 41.0, 65.0, 89.0], 89.0],
+    ["vega", "dark", "lift-second-before-slop", [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 0.0],
+    ["vega", "dark", "lift-second-contact", [0.0, 25.0, 25.0, 41.0, 41.0, 57.0, 73.0], 73.0],
+    ["vega", "dark", "opposing-contacts", [0.0, 25.0, 25.0, 25.0, 25.0, 25.0], 25.0],
+    ["vega", "dark", "opposing-motion-at-scroll-start", [0.0, 0.0, 13.0, 8.0], 8.0],
+    ["vega", "dark", "paired-contacts", [0.0, 25.0, 25.0, 41.0, 57.0, 73.0], 73.0],
+    ["vega", "dark", "primary-crosses-slop-after-join", [0.0, 0.0, 0.0, 0.0, 3.0, 6.0], 6.0],
+    ["vega", "dark", "second-crosses-slop-before-original", [0.0, 0.0, 0.0, 3.0, 6.0], 6.0],
+    ["vega", "light", "lift-before-slop", [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 0.0],
+    ["vega", "light", "lift-original-contact", [0.0, 25.0, 25.0, 41.0, 41.0, 65.0, 89.0], 89.0],
+    ["vega", "light", "lift-second-before-slop", [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 0.0],
+    ["vega", "light", "lift-second-contact", [0.0, 25.0, 25.0, 41.0, 41.0, 57.0, 73.0], 73.0],
+    ["vega", "light", "opposing-contacts", [0.0, 25.0, 25.0, 25.0, 25.0, 25.0], 25.0],
+    ["vega", "light", "opposing-motion-at-scroll-start", [0.0, 0.0, 13.0, 8.0], 8.0],
+    ["vega", "light", "paired-contacts", [0.0, 25.0, 25.0, 41.0, 57.0, 73.0], 73.0],
+    ["vega", "light", "primary-crosses-slop-after-join", [0.0, 0.0, 0.0, 0.0, 3.0, 6.0], 6.0],
+    ["vega", "light", "second-crosses-slop-before-original", [0.0, 0.0, 0.0, 3.0, 6.0], 6.0]
+  ]
+}

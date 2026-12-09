@@ -168,10 +168,11 @@ absence. A kept-mounted rail remains structurally present even when caller visib
 Remaining axes include arbitrary additional/custom ScrollBar placement and overrides,
 independently authored CSS directions on custom hosts, stationary pointer behavior when
 mounting and during CSS-only visibility and occlusion changes, remaining descendant keyboard
-modifiers and mixed input, touch prediction, multi-contact recognition, pinch behavior and
-inertia, Windows monitor DPI transitions, and complete focus-outline, transition and raster
-review. Known upstream layout limitations must be recorded without component-local translations
-or a Taffy fork.
+modifiers and mixed input, touch prediction, contact order within the first scroll frame,
+three or more simultaneous contacts, pinch
+behavior, multi-contact inertia, Windows monitor DPI transitions, and complete focus-outline,
+transition and raster review. Known upstream layout limitations must be recorded without
+component-local translations or a Taffy fork.
 
 Windows descendant focus scrolling now matches the Chromium reference for 76 windows and
 228 recorded states. The scenarios include a focus transfer during a nested viewport resize.

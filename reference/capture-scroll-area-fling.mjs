@@ -1,5 +1,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {spawn} from 'node:child_process';
+import {randomUUID} from 'node:crypto';
+import {createInterface} from 'node:readline';
 import {createServer} from 'vite';
 import {chromium} from 'playwright-core';
 import './generate-scroll-area.mjs';
@@ -13,33 +16,41 @@ const fixturePath = `scroll-area-${sequence ? 'sequence' : mixedWheel ? 'wheel' 
 const fixtures = JSON.parse(await fs.readFile(path.join(repo, 'tests/fixtures', fixturePath), 'utf8'));
 const cases = fixtures.filter(scenario => Boolean(scenario.interrupt) === interruptions);
 const raw = process.argv.includes('--without-prediction');
+const executablePath = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 
-async function captureContactFrames(page, cdp, origin, frames) {
+async function captureContactFrames(page, origin, frames) {
   const read = () => page.evaluate(() => window.flingCapture().state);
+  // CDP touch emulation can split a complete frame and miss a second finger's slop.
+  // Drive both native windows through the same injection helper for this matrix.
+  const title = 'Scroll Area fixture ' + randomUUID();
+  await page.evaluate(value => { document.title = value; }, title);
+  await page.bringToFront();
+  const child = spawn('pwsh', [
+    '-NoProfile', '-NonInteractive', '-File', path.join(repo, 'tools/capture_browser_touch_frames.ps1'),
+    '-Title', title, '-ProcessName', path.parse(executablePath).name,
+  ], {windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'], timeout: 20000});
+  let errors = '';
+  child.stderr.setEncoding('utf8').on('data', data => { errors += data; });
+  const exited = new Promise(resolve => {
+    child.once('error', resolve);
+    child.once('close', resolve);
+  });
+  child.stdin.on('error', () => {});
+  child.stdin.write(JSON.stringify({origin, frames}) + '\n');
   const reports = [];
-  let active = [];
-  for (const frame of frames) {
-    const next = frame.map(([id, x, y]) => ({id, x: origin[0] + x, y: origin[1] + y}));
-    const lifted = active.filter(contact => !next.some(point => point.id === contact.id));
-    const joined = next.filter(contact => !active.some(point => point.id === contact.id));
-    if (lifted.length) {
-      await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: lifted});
+  try {
+    for await (const line of createInterface({input: child.stdout})) {
+      if (line !== 'sample') throw new Error(line);
+      reports.push(await read());
+      child.stdin.write('next\n');
     }
-    if (joined.length) {
-      await cdp.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: joined});
-    }
-    const moved = next.filter(contact => active.some(
-      point => point.id === contact.id && (point.x !== contact.x || point.y !== contact.y),
-    ));
-    if (moved.length) {
-      await cdp.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: moved});
-    }
-    active = next;
-    await page.waitForTimeout(65);
-    reports.push(await read());
+  } finally {
+    child.stdin.end();
   }
-  await page.waitForTimeout(150);
-  await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
+  const result = await exited;
+  if (result instanceof Error) throw result;
+  if (result !== 0) throw new Error(errors || 'Browser touch injection did not complete');
+  if (reports.length !== frames.length) throw new Error('Incomplete browser touch samples');
   await page.waitForTimeout(300);
   return {frames: reports, settled: await read()};
 }
@@ -56,14 +67,17 @@ let browser;
 try {
   await server.listen();
   browser = await chromium.launch({
-    executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',
-    headless: true,
-    args: raw ? ['--disable-features=ResamplingScrollEvents,ResampleScrollEventsForFling'] : [],
+    executablePath,
+    headless: !sequence,
+    args: [
+      ...(raw ? ['--disable-features=ResamplingScrollEvents,ResampleScrollEventsForFling'] : []),
+      ...(sequence ? ['--touch-events=enabled', '--force-renderer-accessibility'] : []),
+    ],
   });
   const reports = [];
   for (const style of ['nova', 'vega']) for (const mode of ['light', 'dark']) {
-    const page = await browser.newPage({viewport: {width: 540, height: 320}, hasTouch: true});
-    const cdp = await page.context().newCDPSession(page);
+    const page = await browser.newPage({viewport: {width: 540, height: 320}, hasTouch: !sequence});
+    const cdp = sequence ? null : await page.context().newCDPSession(page);
     let navigations = 0;
     page.on('framenavigated', frame => {
       if (frame === page.mainFrame()) navigations++;
@@ -141,7 +155,7 @@ try {
       }, scenario);
       const initial = await page.evaluate(() => window.flingCapture().state);
       if (sequence) {
-        const result = await captureContactFrames(page, cdp, points.origin, scenario.frames);
+        const result = await captureContactFrames(page, points.origin, scenario.frames);
         if (navigations !== navigation) throw new Error(`Scroll Area reloaded during ${style} ${mode} ${scenario.id}`);
         reports.push({style, mode, id: scenario.id, initial, ...result});
         console.log(style, mode, scenario.id, result.settled);

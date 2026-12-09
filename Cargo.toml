@@ -15,13 +15,14 @@ metal = ["gfx_ui/metal"]
 vulkan = ["gfx_ui/vulkan"]
 
 [dependencies]
-gfx_ui = { git = "https://github.com/Jianqoq/renderer.git", rev = "f42d9c40b541e43a8996cc3f41ff62da08acbbbb", default-features = false }
+gfx_ui = { git = "https://github.com/Jianqoq/renderer.git", rev = "daa54f50eeb50a529ee345559d179e5742c5d97a", default-features = false }
 anyhow = "1.0"
 jiff = "=0.2.38"
 unicode-segmentation = "1.12"
 unicode-properties = "0.1.4"
 skrifa = "=0.44.0"
 ryu-js = "1.0.3"
+smallvec = "1.16.0"
 icu_collator = { version = "=2.4.0", default-features = false, features = ["serde"] }
 icu_experimental = { version = "=0.7.0", default-features = false, features = ["serde"] }
 icu_plurals = { version = "=2.4.0", default-features = false, features = ["serde", "unstable"] }

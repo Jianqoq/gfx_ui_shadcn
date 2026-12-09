@@ -111,15 +111,33 @@ The results matched with default prediction and with prediction disabled. Pinch 
 multi-contact release velocity need their own comparisons.
 [Recorded touch offsets](screenshots/scroll-area-fling/sequence-evidence.json)
 
-The verified sequences begin with a recognized single-finger pan. A separate comparison
-joined the second finger after the first had moved 10 px, inside the 15 px threshold, and
-then moved the first finger to 26 px with the second held in place. Chromium advanced 6 px
-while Windows remained at zero. A two-finger start with unequal opposing movement advanced
-Chromium by 8 px and Windows by zero when the first finger moved up 40 px and the second
-moved down 10 px. Chromium checks each contact against its own initial position before
-subtracting slop from the first scroll delta. A centroid alone preserves
-movement after recognition and loses the individual distances required to match its start.
+Before scroll recognition, the centroid does not identify which contact crossed its own
+15 px slop. The original Windows comparison stayed at zero while Chromium advanced by
+6 px after one contact moved past slop and by 8 px after opposing movement. Scroll Area
+now computes the first delta by removing each active contact's slop from its own displacement
+and then averaging. Later moves use the centroid step. Lifting either finger before scroll
+recognition ends the pending pan, matching the desktop browser's observed touch path.
 [Chromium first scroll delta](https://github.com/chromium/chromium/blob/main/ui/events/gesture_detection/gesture_provider.cc)
+
+The sequence oracle sends the same Win32 touch frames to the native component and to a
+dedicated Chromium test window. CDP emulation missed scroll recognition from the second
+finger alone even with Chromium prediction disabled. Windows reserves three-finger swipes
+for desktop gestures, and the three-finger injection lost fixture focus. Desktop verification
+for three or more contacts remains open.
+[Windows touch gestures](https://support.microsoft.com/en-us/windows/hardware/input-devices/touch-gestures-for-windows)
+
+The expanded comparison matches all 36 paths and their 220 held samples at 96 DPI with
+default Chromium prediction and with prediction disabled. Moving either contact past
+slop on its own reaches 6 px. Applying the opposing contact movement in a separate frame
+reaches 8 px. Lifting either contact before recognition keeps the viewport at zero.
+[Recorded scroll-start comparisons](screenshots/scroll-area-fling/sequence-start-evidence.json)
+
+A separate initial-motion trace moved the original contact up 40 px and the second contact
+down 10 px in the same Win32 frame. The native component applied the full frame as one
+step and reached 13 px. Chromium reached 8 px in each theme, as it does with the original
+contact processed before the other. Reversing the injection array order retained 8 px.
+The first-scroll calculation still needs to account for the order in which native pointer
+notifications cross slop within the first frame.
 
 ```powershell
 node reference/capture-scroll-area-fling.mjs --sequence --without-prediction

@@ -11,9 +11,10 @@ use crate::{
 use gfx_ui::{
     build::BuildContext,
     ids::ElementId,
-    interaction::{TouchObserver, TouchPhase, WindowTouch},
+    interaction::{TouchObserver, TouchPhase, TouchPoint, WindowTouch},
     lib::peniko::kurbo::Vec2,
 };
+use smallvec::SmallVec;
 use std::{
     cell::{Cell, RefCell},
     rc::{Rc, Weak},
@@ -53,18 +54,27 @@ impl TouchPan {
                         }
                         registry.touch_route(owner, event.origin_path())
                     });
-                    input.replace(route.map(|route| Pan::new(position, route, time)));
+                    input.replace(
+                        route.map(|route| Pan::new(position, route, time, event.points())),
+                    );
                 }
                 TouchPhase::Moved => {
                     // Release the gesture borrow before scroll observers can change visibility.
-                    let movement = input.borrow_mut().as_mut().and_then(|pan| {
+                    let movement = {
+                        let mut input = input.borrow_mut();
                         if event.contacts_changed() {
-                            pan.rebase(position, time);
+                            if input.as_mut().is_some_and(|pan| {
+                                !pan.change_contacts(position, time, event.points())
+                            }) {
+                                input.take();
+                            }
                             None
                         } else {
-                            pan.update(position, time)
+                            input
+                                .as_mut()
+                                .and_then(|pan| pan.update(position, time, event.points()))
                         }
-                    });
+                    };
                     if let Some(movement) = movement {
                         if movement.claim {
                             event.contact().claim();
@@ -178,6 +188,7 @@ struct Pan {
     target: Option<usize>,
     remainder: Vec2,
     samples: VelocitySamples,
+    pending_contacts: SmallVec<[u32; 2]>,
 }
 
 struct Movement {
@@ -186,7 +197,12 @@ struct Movement {
 }
 
 impl Pan {
-    fn new(origin: Vec2, route: Vec<TouchViewport>, time: Option<Duration>) -> Self {
+    fn new(
+        origin: Vec2,
+        route: Vec<TouchViewport>,
+        time: Option<Duration>,
+        points: &[TouchPoint],
+    ) -> Self {
         let mut samples = VelocitySamples::default();
         samples.record(time, origin);
         Self {
@@ -198,7 +214,32 @@ impl Pan {
             target: None,
             remainder: Vec2::ZERO,
             samples,
+            pending_contacts: points.iter().map(|point| point.id).collect(),
         }
+    }
+
+    fn change_contacts(
+        &mut self,
+        position: Vec2,
+        time: Option<Duration>,
+        points: &[TouchPoint],
+    ) -> bool {
+        if !self.recognized {
+            // Windows Chromium ends a pending pan when a contact lifts. Surviving
+            // fingers continue only if the viewport was already scrolling.
+            if self
+                .pending_contacts
+                .iter()
+                .any(|id| points.binary_search_by_key(id, |point| point.id).is_err())
+            {
+                return false;
+            }
+            self.pending_contacts.clear();
+            self.pending_contacts
+                .extend(points.iter().map(|point| point.id));
+        }
+        self.rebase(position, time);
+        true
     }
 
     fn rebase(&mut self, position: Vec2, time: Option<Duration>) {
@@ -210,21 +251,45 @@ impl Pan {
         self.samples.record(time, position);
     }
 
-    fn update(&mut self, position: Vec2, time: Option<Duration>) -> Option<Movement> {
+    fn update(
+        &mut self,
+        position: Vec2,
+        time: Option<Duration>,
+        points: &[TouchPoint],
+    ) -> Option<Movement> {
         self.samples.record(time, position);
         let total = self.origin - position;
+        let mut delta = self.previous - position;
+        self.previous = position;
         let claim = !self.recognized;
-        let delta = if claim {
-            let distance = total.hypot();
-            if distance <= TOUCH_SLOP {
+        if claim {
+            // The first scroll removes the slop before averaging: crossing one finger's
+            // threshold can move the viewport even if the centroid stayed inside its slop.
+            // Three or more fingers already rule out a tap, so use the raw centroid step.
+            if points.len() < 3 {
+                delta = points
+                    .iter()
+                    .map(|point| {
+                        let offset = Vec2::new(
+                            f64::from(point.origin.0) - f64::from(point.position.0),
+                            f64::from(point.origin.1) - f64::from(point.position.1),
+                        );
+                        let distance = offset.hypot();
+                        if distance > TOUCH_SLOP {
+                            offset * ((distance - TOUCH_SLOP) / distance)
+                        } else {
+                            Vec2::ZERO
+                        }
+                    })
+                    .sum::<Vec2>()
+                    / points.len().max(1) as f64;
+            }
+            if delta == Vec2::ZERO {
                 return None;
             }
             self.recognized = true;
-            total * ((distance - TOUCH_SLOP) / distance)
-        } else {
-            self.previous - position
-        };
-        self.previous = position;
+            self.pending_contacts.clear();
+        }
         let delta = self.rail.delta(total, delta);
         if claim {
             // A nested viewport that is already at its boundary can yield to its parent.
