@@ -1,0 +1,560 @@
+[
+  {
+    "phase": "initial",
+    "boxes": {
+      "progress": {
+        "x": 24,
+        "y": 24,
+        "width": 108.4375,
+        "height": 16
+      },
+      "execution": {
+        "x": 24,
+        "y": 56,
+        "width": 560,
+        "height": 272.5
+      },
+      "execution-title": {
+        "x": 24,
+        "y": 56,
+        "width": 121.515625,
+        "height": 22
+      },
+      "execution-description": {
+        "x": 24,
+        "y": 78,
+        "width": 560,
+        "height": 20
+      },
+      "execution-choices": {
+        "x": 24,
+        "y": 114,
+        "width": 560,
+        "height": 166.5
+      },
+      "market": {
+        "x": 24,
+        "y": 114,
+        "width": 560,
+        "height": 62.5
+      },
+      "limit": {
+        "x": 24,
+        "y": 184.5,
+        "width": 560,
+        "height": 44
+      },
+      "stop": {
+        "x": 24,
+        "y": 236.5,
+        "width": 560,
+        "height": 44
+      },
+      "other": {
+        "x": 24,
+        "y": 296.5,
+        "width": 560,
+        "height": 32
+      },
+      "actions": {
+        "x": 24,
+        "y": 344.5,
+        "width": 560,
+        "height": 32
+      },
+      "next": {
+        "x": 530.671875,
+        "y": 344.5,
+        "width": 53.328125,
+        "height": 32
+      }
+    },
+    "focus": null,
+    "entries": [],
+    "progress": {
+      "name": "Questionnaire progress",
+      "text": "Question 1 of 3",
+      "value": 1,
+      "min": 1,
+      "max": 3
+    }
+  },
+  {
+    "phase": "invalid",
+    "boxes": {
+      "progress": {
+        "x": 24,
+        "y": 24,
+        "width": 108.4375,
+        "height": 16
+      },
+      "execution": {
+        "x": 24,
+        "y": 56,
+        "width": 560,
+        "height": 316.5
+      },
+      "execution-title": {
+        "x": 24,
+        "y": 56,
+        "width": 121.515625,
+        "height": 22
+      },
+      "execution-description": {
+        "x": 24,
+        "y": 78,
+        "width": 560,
+        "height": 20
+      },
+      "execution-choices": {
+        "x": 24,
+        "y": 114,
+        "width": 560,
+        "height": 166.5
+      },
+      "market": {
+        "x": 24,
+        "y": 114,
+        "width": 560,
+        "height": 62.5
+      },
+      "limit": {
+        "x": 24,
+        "y": 184.5,
+        "width": 560,
+        "height": 44
+      },
+      "stop": {
+        "x": 24,
+        "y": 236.5,
+        "width": 560,
+        "height": 44
+      },
+      "other": {
+        "x": 24,
+        "y": 296.5,
+        "width": 560,
+        "height": 32
+      },
+      "execution-error": {
+        "x": 24,
+        "y": 352.5,
+        "width": 560,
+        "height": 20
+      },
+      "actions": {
+        "x": 24,
+        "y": 388.5,
+        "width": 560,
+        "height": 32
+      },
+      "next": {
+        "x": 530.671875,
+        "y": 388.5,
+        "width": 53.328125,
+        "height": 32
+      }
+    },
+    "focus": "market",
+    "entries": [],
+    "progress": {
+      "name": "Questionnaire progress",
+      "text": "Question 1 of 3",
+      "value": 1,
+      "min": 1,
+      "max": 3
+    }
+  },
+  {
+    "phase": "selected",
+    "boxes": {
+      "progress": {
+        "x": 24,
+        "y": 24,
+        "width": 108.4375,
+        "height": 16
+      },
+      "execution": {
+        "x": 24,
+        "y": 56,
+        "width": 560,
+        "height": 272.5
+      },
+      "execution-title": {
+        "x": 24,
+        "y": 56,
+        "width": 121.515625,
+        "height": 22
+      },
+      "execution-description": {
+        "x": 24,
+        "y": 78,
+        "width": 560,
+        "height": 20
+      },
+      "execution-choices": {
+        "x": 24,
+        "y": 114,
+        "width": 560,
+        "height": 166.5
+      },
+      "market": {
+        "x": 24,
+        "y": 114,
+        "width": 560,
+        "height": 62.5
+      },
+      "limit": {
+        "x": 24,
+        "y": 184.5,
+        "width": 560,
+        "height": 44
+      },
+      "stop": {
+        "x": 24,
+        "y": 236.5,
+        "width": 560,
+        "height": 44
+      },
+      "other": {
+        "x": 24,
+        "y": 296.5,
+        "width": 560,
+        "height": 32
+      },
+      "actions": {
+        "x": 24,
+        "y": 344.5,
+        "width": 560,
+        "height": 32
+      },
+      "next": {
+        "x": 530.671875,
+        "y": 344.5,
+        "width": 53.328125,
+        "height": 32
+      }
+    },
+    "focus": "limit",
+    "entries": [
+      [
+        "execution",
+        "limit"
+      ]
+    ],
+    "progress": {
+      "name": "Questionnaire progress",
+      "text": "Question 1 of 3",
+      "value": 1,
+      "min": 1,
+      "max": 3
+    }
+  },
+  {
+    "phase": "second",
+    "boxes": {
+      "progress": {
+        "x": 24,
+        "y": 24,
+        "width": 108.4375,
+        "height": 16
+      },
+      "sizing": {
+        "x": 24,
+        "y": 56,
+        "width": 560,
+        "height": 134
+      },
+      "sizing-title": {
+        "x": 24,
+        "y": 56,
+        "width": 109.609375,
+        "height": 22
+      },
+      "sizing-choices": {
+        "x": 24,
+        "y": 94,
+        "width": 560,
+        "height": 96
+      },
+      "fixed": {
+        "x": 24,
+        "y": 94,
+        "width": 560,
+        "height": 44
+      },
+      "risk": {
+        "x": 24,
+        "y": 146,
+        "width": 560,
+        "height": 44
+      },
+      "actions": {
+        "x": 24,
+        "y": 206,
+        "width": 560,
+        "height": 32
+      },
+      "previous": {
+        "x": 24,
+        "y": 206,
+        "width": 80.078125,
+        "height": 32
+      },
+      "skip": {
+        "x": 471.609375,
+        "y": 206,
+        "width": 51.0625,
+        "height": 32
+      },
+      "next": {
+        "x": 530.671875,
+        "y": 206,
+        "width": 53.328125,
+        "height": 32
+      }
+    },
+    "focus": "sizing",
+    "entries": [
+      [
+        "execution",
+        "limit"
+      ]
+    ],
+    "progress": {
+      "name": "Questionnaire progress",
+      "text": "Question 2 of 3",
+      "value": 2,
+      "min": 1,
+      "max": 3
+    }
+  },
+  {
+    "phase": "multiple",
+    "boxes": {
+      "progress": {
+        "x": 24,
+        "y": 24,
+        "width": 108.4375,
+        "height": 16
+      },
+      "sizing": {
+        "x": 24,
+        "y": 56,
+        "width": 560,
+        "height": 134
+      },
+      "sizing-title": {
+        "x": 24,
+        "y": 56,
+        "width": 109.609375,
+        "height": 22
+      },
+      "sizing-choices": {
+        "x": 24,
+        "y": 94,
+        "width": 560,
+        "height": 96
+      },
+      "fixed": {
+        "x": 24,
+        "y": 94,
+        "width": 560,
+        "height": 44
+      },
+      "risk": {
+        "x": 24,
+        "y": 146,
+        "width": 560,
+        "height": 44
+      },
+      "actions": {
+        "x": 24,
+        "y": 206,
+        "width": 560,
+        "height": 32
+      },
+      "previous": {
+        "x": 24,
+        "y": 206,
+        "width": 80.078125,
+        "height": 32
+      },
+      "skip": {
+        "x": 471.609375,
+        "y": 206,
+        "width": 51.0625,
+        "height": 32
+      },
+      "next": {
+        "x": 530.671875,
+        "y": 206,
+        "width": 53.328125,
+        "height": 32
+      }
+    },
+    "focus": "risk",
+    "entries": [
+      [
+        "execution",
+        "limit"
+      ],
+      [
+        "sizing",
+        "fixed"
+      ],
+      [
+        "sizing",
+        "risk"
+      ]
+    ],
+    "progress": {
+      "name": "Questionnaire progress",
+      "text": "Question 2 of 3",
+      "value": 2,
+      "min": 1,
+      "max": 3
+    }
+  },
+  {
+    "phase": "skipped",
+    "boxes": {
+      "progress": {
+        "x": 24,
+        "y": 24,
+        "width": 108.4375,
+        "height": 16
+      },
+      "notes": {
+        "x": 24,
+        "y": 56,
+        "width": 560,
+        "height": 70
+      },
+      "notes-title": {
+        "x": 24,
+        "y": 56,
+        "width": 104.09375,
+        "height": 22
+      },
+      "note": {
+        "x": 24,
+        "y": 94,
+        "width": 560,
+        "height": 32
+      },
+      "actions": {
+        "x": 24,
+        "y": 142,
+        "width": 560,
+        "height": 32
+      },
+      "previous": {
+        "x": 24,
+        "y": 142,
+        "width": 80.078125,
+        "height": 32
+      },
+      "submit": {
+        "x": 515.140625,
+        "y": 142,
+        "width": 68.859375,
+        "height": 32
+      }
+    },
+    "focus": "notes",
+    "entries": [
+      [
+        "execution",
+        "limit"
+      ]
+    ],
+    "progress": {
+      "name": "Questionnaire progress",
+      "text": "Question 3 of 3",
+      "value": 3,
+      "min": 1,
+      "max": 3
+    }
+  },
+  {
+    "phase": "reset",
+    "boxes": {
+      "progress": {
+        "x": 24,
+        "y": 24,
+        "width": 108.4375,
+        "height": 16
+      },
+      "execution": {
+        "x": 24,
+        "y": 56,
+        "width": 560,
+        "height": 272.5
+      },
+      "execution-title": {
+        "x": 24,
+        "y": 56,
+        "width": 121.515625,
+        "height": 22
+      },
+      "execution-description": {
+        "x": 24,
+        "y": 78,
+        "width": 560,
+        "height": 20
+      },
+      "execution-choices": {
+        "x": 24,
+        "y": 114,
+        "width": 560,
+        "height": 166.5
+      },
+      "market": {
+        "x": 24,
+        "y": 114,
+        "width": 560,
+        "height": 62.5
+      },
+      "limit": {
+        "x": 24,
+        "y": 184.5,
+        "width": 560,
+        "height": 44
+      },
+      "stop": {
+        "x": 24,
+        "y": 236.5,
+        "width": 560,
+        "height": 44
+      },
+      "other": {
+        "x": 24,
+        "y": 296.5,
+        "width": 560,
+        "height": 32
+      },
+      "actions": {
+        "x": 24,
+        "y": 344.5,
+        "width": 560,
+        "height": 32
+      },
+      "next": {
+        "x": 530.671875,
+        "y": 344.5,
+        "width": 53.328125,
+        "height": 32
+      }
+    },
+    "focus": "execution",
+    "entries": [],
+    "progress": {
+      "name": "Questionnaire progress",
+      "text": "Question 1 of 3",
+      "value": 1,
+      "min": 1,
+      "max": 3
+    }
+  }
+]

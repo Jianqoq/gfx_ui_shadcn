@@ -1,0 +1,103 @@
+{
+  "scope": "Windows DX12 desktop, Nova and Vega, light and dark, 520 and 720 logical pixels",
+  "renderer": "6a02d9a69caabc735977262182554dea7464d21e",
+  "native_executable_sha256": "d2910e3b6a3c71cbc82c6535445ba632d1534b89a02579103a54d9772fe8f917",
+  "source_hashes": {
+    "Cargo.toml": "89fba8c79530315eeb07e3546fa1efb8bfd8712f029cc247b1589be2136765a1",
+    "Cargo.lock": "2b14cb5cf2637ed3c210dd01b9a0577f7a6bddd62f77090719263c91d3c6d5af",
+    "src/questionnaire.rs": "ad21889a74fd0dec2b37fb647fd381d79906cd791a7d0d14f416242c7e0f8499",
+    "examples/questionnaire.rs": "4a177bdca85dc92e1525f56df0f9bf5ffd111a24b417f3bb460209d7b9482912",
+    "examples/questionnaire/scene.rs": "e37b3f143ad8625da87025a109307c672514f7805d4d1a148eae8f19b000f2cf",
+    "upstream/base/questionnaire.tsx": "8db2dcd740e76717774c62f0bd834f5f260c737c2c5d4f003364a9414cedd94d",
+    "reference/questionnaire.tsx": "e5ed1a4e9f516b77ae59914a6b4a2be266780bbfc0cfa63d383c205863090ced",
+    "reference/questionnaire.html": "5c5bab8b9f10ac28ecdace2f84c702118686959322c510f848ea79613baf8439",
+    "reference/capture-questionnaire.mjs": "823a692cf9775307fd486905985c678ad2fd4083d10edf39a4814334c8c2f92b",
+    "tools/compare_questionnaire.py": "e4d32da6a4f2dcafa0f080cc9fd13459bdeee937038dd48916fe6c5cd4f3b222",
+    "tests/questionnaire_accessibility.rs": "5b09e5fa543499f64ec9044af0b71343c2a6f9c723e9adec56c6b5e4b6a8050a",
+    "tests/questionnaire_selection.rs": "83614bdcecd5fc8f97fccc7afff238e2729f38cd1ee637c7d282241894c3790b",
+    "src/questionnaire/actions.rs": "7e6b7a2ca1319722d4413d098fd9366cab484ea912eda88ee4c2a1bab5510cf0",
+    "src/questionnaire/answer.rs": "9e287ae9d030061df4d99e88f507b2f4b4f449bc5d21c12bdeb2d22b35bffa5d",
+    "src/questionnaire/choice.rs": "d7b66bd9152947e673a1030174d7dcbd2fed1f7f26068e368185a70d01f728d5",
+    "src/questionnaire/input.rs": "2b067e7899b16a8f14f26ee1ed9cf1c6a6af8eb9d4daefb1aa1e4345822d94b5",
+    "src/questionnaire/item/model.rs": "fc2c6de4454eb54e7a63a1586909277a6291e40c3845eb9f95664585de87230e",
+    "src/questionnaire/item.rs": "7e77ed957de9b8478b6d8069c32d4909ffb78195114299db37d293cbc12d4aa6",
+    "src/questionnaire/model/keyboard.rs": "e8af9f55132a858822b3fa53024dadcb2d0b0ef80d6dc574208fc330f518a1a5",
+    "src/questionnaire/model/tests.rs": "b5327e3bc86f84890f567141ce489a91a424b73425ebf88331b26dc58e689100",
+    "src/questionnaire/model.rs": "91229d5b93fd007d6baed5967934a715b007471d9b48ba43a250df27f0512dda",
+    "src/questionnaire/parts.rs": "c6bf208133d3a50c0f4b7f42e3a420efe08bd8ed9724bde2bb3ef4a3670cfd8a",
+    "src/questionnaire/root.rs": "a605f8f5cf494e134258e4f32e8dab2050d8ff077477cc810d00af542654f2f2",
+    "src/questionnaire/state.rs": "961d61faa30e94f7585740ccfacfe3abd3479bbe10a491869532861d7367719a"
+  },
+  "capture_hashes": {
+    "browser-nova-light-520.json": "9c7b7398ef9d34aba217968ab714afcae998bac2b9b6e974eebc3e73ccf2b0ca",
+    "native-nova-light-520.json": "081aed78267494e2652277a9dbf0f12ddf6a480ee7d6789deb365adf20e06d19",
+    "browser-nova-light-720.json": "55697aab4f8b5cc608ea7c68669f87446526acdfd03504e5a2330c92f3b061ce",
+    "native-nova-light-720.json": "17e69ce3ee157617267e5382356f6d66a86ce094877f58f0c0c1a630f2668b60",
+    "browser-nova-dark-520.json": "9c7b7398ef9d34aba217968ab714afcae998bac2b9b6e974eebc3e73ccf2b0ca",
+    "native-nova-dark-520.json": "081aed78267494e2652277a9dbf0f12ddf6a480ee7d6789deb365adf20e06d19",
+    "browser-nova-dark-720.json": "55697aab4f8b5cc608ea7c68669f87446526acdfd03504e5a2330c92f3b061ce",
+    "native-nova-dark-720.json": "17e69ce3ee157617267e5382356f6d66a86ce094877f58f0c0c1a630f2668b60",
+    "browser-vega-light-520.json": "30f44c929a0fc005300574ba6b4728bb4776d5ff69c60226f6b5d4c967b78722",
+    "native-vega-light-520.json": "4aed94084f04bd9bcbe4c4202f8bc814e341fdfffc07f3da71fdc23b597c1019",
+    "browser-vega-light-720.json": "c2654c73c26d01fddaf6ed346ce45283622ad5db59fb39f001d68ded4474a26d",
+    "native-vega-light-720.json": "dbec1d9f12d18bd6fc2ab116ba7d1c3d7f73f7041614c3beee86e25d366cf3d3",
+    "browser-vega-dark-520.json": "30f44c929a0fc005300574ba6b4728bb4776d5ff69c60226f6b5d4c967b78722",
+    "native-vega-dark-520.json": "4aed94084f04bd9bcbe4c4202f8bc814e341fdfffc07f3da71fdc23b597c1019",
+    "browser-vega-dark-720.json": "c2654c73c26d01fddaf6ed346ce45283622ad5db59fb39f001d68ded4474a26d",
+    "native-vega-dark-720.json": "dbec1d9f12d18bd6fc2ab116ba7d1c3d7f73f7041614c3beee86e25d366cf3d3",
+    "browser-nova-light-720-invalid.png": "6ba4d0bf2a96269158f425a1d53346ccbf29c5cdd8460a28fbf915d86d7f0200",
+    "native-nova-light-720-invalid.png": "02e56c224701ba75db810e0263810ed07e0b24324be0945f385139dcc907dcb1",
+    "browser-vega-dark-520-multiple.png": "419f4cc5a405c7c5f2f6f3e6e24286aaa5e815f6199a6fa49cb375d76cd27bd2",
+    "native-vega-dark-520-multiple.png": "c1d070072d6f29a33c44b99cc0e136d23347bd64bec94d4530ff704997828d74"
+  },
+  "cases": {
+    "nova-light-520": {
+      "states": 7,
+      "bounds": 72,
+      "max_layout_error": 0.015625,
+      "max_title_width_error": 0.015625
+    },
+    "nova-light-720": {
+      "states": 7,
+      "bounds": 72,
+      "max_layout_error": 0.015625,
+      "max_title_width_error": 0.015625
+    },
+    "nova-dark-520": {
+      "states": 7,
+      "bounds": 72,
+      "max_layout_error": 0.015625,
+      "max_title_width_error": 0.015625
+    },
+    "nova-dark-720": {
+      "states": 7,
+      "bounds": 72,
+      "max_layout_error": 0.015625,
+      "max_title_width_error": 0.015625
+    },
+    "vega-light-520": {
+      "states": 7,
+      "bounds": 72,
+      "max_layout_error": 0.015625,
+      "max_title_width_error": 0.015625
+    },
+    "vega-light-720": {
+      "states": 7,
+      "bounds": 72,
+      "max_layout_error": 0.015625,
+      "max_title_width_error": 0.015625
+    },
+    "vega-dark-520": {
+      "states": 7,
+      "bounds": 72,
+      "max_layout_error": 0.015625,
+      "max_title_width_error": 0.015625
+    },
+    "vega-dark-720": {
+      "states": 7,
+      "bounds": 72,
+      "max_layout_error": 0.015625,
+      "max_title_width_error": 0.015625
+    }
+  }
+}

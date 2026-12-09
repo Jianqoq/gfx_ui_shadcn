@@ -36,22 +36,33 @@ retires the old theme observer. Generic Input/Textarea keep their ordinary selec
 The regression covers theme updates/rebinding; the shared Badge selection-ink scene separately
 checks actual glyph replacement. Highlight decoration/font-range geometry remains a separate gate.
 
-## Verification
+The Progress part publishes the current numeric step and its readable label together. The source's
+generated “Question n of m” label remains available to assistive technology when an application
+formats the visible text. The readable label and numeric range clear when the last step retires.
+Previously the native progress bar exposed the number without the source's readable value. The
+regression checks controlled navigation and clearing on the same semantic node.
+
+## Windows desktop acceptance
 
 Run the example with `SHADCN_CAPTURE=1` and choose `nova-light-720`, `vega-dark-520`, or any
 other combination of the two styles, modes, and widths via `SHADCN_QUESTIONNAIRE`.
 `node reference/capture-questionnaire.mjs` records the same journey with the lock-pinned
 `@shadcn/react` source and the generated official registry wrappers.
-`python tools/compare_questionnaire.py` checks stable geometry, focus and ordered form values.
+`python tools/compare_questionnaire.py` checks geometry, focus, readable and numeric progress,
+and ordered form values. The eight current DX12 windows match all 56 states and 576 rectangles.
+The maximum difference, including intrinsic title widths, is 0.016 logical px. The same journey
+checks validation focus, shortcuts, restoring answers, skipped values, keyboard submission,
+and reset while the input remains focused.
 
-[Geometry comparison](screenshots/questionnaire-comparison.json) ·
-[Nova native](screenshots/native-questionnaire-nova-light-720-initial.png) ·
-[Nova Chromium](screenshots/browser-questionnaire-nova-light-720-initial.png) ·
-[Vega native](screenshots/native-questionnaire-vega-dark-520-multiple.png) ·
-[Vega Chromium](screenshots/browser-questionnaire-vega-dark-520-multiple.png)
+[Current DX12 and Chromium evidence](screenshots/questionnaire-windows/evidence.json) ·
+[Nova native](screenshots/questionnaire-windows/native-nova-light-720-invalid.png) ·
+[Nova Chromium](screenshots/questionnaire-windows/browser-nova-light-720-invalid.png) ·
+[Vega native](screenshots/questionnaire-windows/native-vega-dark-520-multiple.png) ·
+[Vega Chromium](screenshots/questionnaire-windows/browser-vega-dark-520-multiple.png)
 
-Intrinsic title widths differ slightly between the native and Chromium text engines. The public
-Input part currently uses a native single-line editor with an optional constraint callback. HTML
-input subtypes, arbitrary focused descendants outside the owned parts, platform assistive
-announcements, RTL and per-frame motion fidelity remain open. The parity entry remains
-`in_progress`.
+### Remaining platform and composition differences
+
+The Input part supports a native single-line editor with an optional constraint callback.
+HTML input subtypes, arbitrary focused descendants outside the owned parts, screen-reader live
+announcements, RTL, touch, other operating systems and per-frame motion retain separate
+verification needs.

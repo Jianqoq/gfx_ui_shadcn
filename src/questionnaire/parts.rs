@@ -56,6 +56,10 @@ fn paint(
     bindings.value([t.dependency()], move || Brush::Solid(pick(t.get_val())))
 }
 
+fn step_label(reading: QuestionnaireSnapshot) -> String {
+    format!("Question {} of {}", reading.current, reading.total)
+}
+
 impl QuestionnaireProgress {
     pub fn configure(
         &mut self,
@@ -63,9 +67,7 @@ impl QuestionnaireProgress {
         theme: &Theme,
         questionnaire: &QuestionnaireContext,
     ) -> gfx_ui::errors::Result<()> {
-        self.configure_with_formatter(ctx, theme, questionnaire, |s| {
-            format!("Question {} of {}", s.current, s.total)
-        })
+        self.configure_with_formatter(ctx, theme, questionnaire, step_label)
     }
     pub fn configure_with_formatter(
         &mut self,
@@ -93,9 +95,12 @@ impl QuestionnaireProgress {
             if let Ok(range) = SemanticNumericRange::new(1.0, state.total as f64) {
                 semantics.set_numeric_range(range);
                 semantics.set_value(state.current as f64);
+                // The source keeps the generated spoken step label when callers replace its text.
+                semantics.set_value_text(step_label(state));
             } else {
                 semantics.clear_numeric_range();
                 semantics.clear_value();
+                semantics.clear_value_text();
             }
         });
         self.root

@@ -1,4 +1,4 @@
-"""Compare stable Questionnaire bounds, focus and form entries against pinned Chromium."""
+"""Compare Questionnaire bounds, focus, progress and form entries against pinned Chromium."""
 import itertools
 import json
 from pathlib import Path
@@ -19,7 +19,7 @@ for style, mode, width in itertools.product(("nova", "vega"), ("light", "dark"),
     structural_error = title_width_error = 0.0
     for original, translated in zip(browser, native):
         phase = original["phase"]
-        for property in ("focus", "entries"):
+        for property in ("focus", "entries", "progress"):
             assert original[property] == translated[property], (case, phase, property)
         assert original["boxes"].keys() == translated["boxes"].keys(), (case, phase, "parts")
         for part, bounds in original["boxes"].items():

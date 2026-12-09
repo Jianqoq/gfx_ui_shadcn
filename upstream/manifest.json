@@ -4109,7 +4109,10 @@
         "src/questionnaire/model/tests.rs",
         "examples/questionnaire.rs",
         "reference/capture-questionnaire.mjs",
-        "cli/tests/source_install.rs"
+        "cli/tests/source_install.rs",
+        "tests/questionnaire_accessibility.rs",
+        "tests/questionnaire_selection.rs",
+        "tools/compare_questionnaire.py"
       ],
       "visual_captures": [
         "docs/screenshots/browser-questionnaire-nova-light-720-initial.png",
@@ -4122,9 +4125,10 @@
         "docs/screenshots/native-questionnaire-vega-dark-520-multiple.png",
         "docs/screenshots/browser-questionnaire-vega-dark-520-skipped.png",
         "docs/screenshots/native-questionnaire-vega-dark-520-skipped.png",
-        "docs/screenshots/questionnaire-comparison.json"
+        "docs/screenshots/questionnaire-comparison.json",
+        "docs/screenshots/questionnaire-windows/evidence.json"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

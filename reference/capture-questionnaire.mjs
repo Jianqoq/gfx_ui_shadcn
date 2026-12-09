@@ -50,7 +50,21 @@ try {
           return [node.dataset.testid, { x, y, width, height }]
         }))
         const focus = document.activeElement?.closest("[data-testid]")?.dataset?.testid ?? null
-        return { boxes, focus, entries: Array.from(new FormData(form).entries()) }
+        const progress = form.querySelector('[data-testid="progress"]')
+        if (progress.getAttribute("role") !== "progressbar" || progress.tabIndex >= 0) {
+          throw Error("Expected a non-focusable progress bar")
+        }
+        const attribute = name => {
+          const value = progress.getAttribute(name)
+          return value === null ? null : Number(value)
+        }
+        return {
+          boxes, focus, entries: Array.from(new FormData(form).entries()),
+          progress: {
+            name: progress.getAttribute("aria-label"), text: progress.getAttribute("aria-valuetext"),
+            value: attribute("aria-valuenow"), min: attribute("aria-valuemin"), max: attribute("aria-valuemax"),
+          },
+        }
       })
       states.push({ phase, ...state })
       if (image) await page.screenshot({ path: path.join(artifacts, "browser-questionnaire-" + key + "-" + phase + ".png") })

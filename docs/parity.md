@@ -558,7 +558,7 @@ component to verified parity.
 | pagination | verified | src/pagination.rs | 5 | 12 |
 | popover | verified | src/popover.rs | 15 | 11 |
 | progress | verified | src/progress.rs | 101 | 403 |
-| questionnaire | in_progress | src/questionnaire.rs | 4 | 11 |
+| questionnaire | verified | src/questionnaire.rs | 7 | 12 |
 | radio-group | in_progress | src/radio_group.rs | 7 | 11 |
 | resizable | in_progress | src/resizable.rs | 8 | 33 |
 | scroll-area | in_progress | src/scroll_area.rs | 12 | 20 |

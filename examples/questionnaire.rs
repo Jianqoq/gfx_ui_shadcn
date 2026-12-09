@@ -8,7 +8,7 @@ use gfx_ui_shadcn::{
         input::{Key, ModifiersState, NamedKey},
         macros::app,
         motion::MotionPolicy,
-        semantics::AutomationValue,
+        semantics::{AutomationValue, SemanticRole},
     },
     style::Style,
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme, Tokens},
@@ -87,6 +87,21 @@ async fn save(
             .unique_node_by_automation_id("page")
             .and_then(|node| node.value.as_ref()),
     )?;
+    let progress = snapshot
+        .unique_node_by_automation_id("progress")
+        .ok_or_else(|| anyhow::anyhow!("Questionnaire progress is absent"))?;
+    anyhow::ensure!(progress.role == SemanticRole::ProgressBar && !progress.focusable);
+    let value = match progress.value {
+        Some(AutomationValue::Number(value)) => Some(value),
+        _ => None,
+    };
+    let progress = json!({
+        "name": progress.name,
+        "text": progress.value_text,
+        "value": value,
+        "min": progress.numeric_range.map(|range| range.min()),
+        "max": progress.numeric_range.map(|range| range.max()),
+    });
     let mut boxes = serde_json::Map::new();
     let mut focus = None;
     for node in &snapshot.nodes {
@@ -109,7 +124,9 @@ async fn save(
             focus = Some(id);
         }
     }
-    states.push(json!({"phase":phase, "boxes":boxes, "focus":focus, "entries":data}));
+    states.push(json!({
+        "phase": phase, "boxes": boxes, "focus": focus, "entries": data, "progress": progress,
+    }));
     if image {
         let path = format!(
             "artifacts/native-questionnaire-{}-{phase}.png",
