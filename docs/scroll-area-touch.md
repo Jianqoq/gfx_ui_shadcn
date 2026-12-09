@@ -126,18 +126,34 @@ for desktop gestures, and the three-finger injection lost fixture focus. Desktop
 for three or more contacts remains open.
 [Windows touch gestures](https://support.microsoft.com/en-us/windows/hardware/input-devices/touch-gestures-for-windows)
 
-The expanded comparison matches all 36 paths and their 220 held samples at 96 DPI with
+The earlier expanded comparison matched all 36 paths and their 220 held samples at 96 DPI with
 default Chromium prediction and with prediction disabled. Moving either contact past
 slop on its own reaches 6 px. Applying the opposing contact movement in a separate frame
 reaches 8 px. Lifting either contact before recognition keeps the viewport at zero.
 [Recorded scroll-start comparisons](screenshots/scroll-area-fling/sequence-start-evidence.json)
 
-A separate initial-motion trace moved the original contact up 40 px and the second contact
-down 10 px in the same Win32 frame. The native component applied the full frame as one
-step and reached 13 px. Chromium reached 8 px in each theme, as it does with the original
-contact processed before the other. Reversing the injection array order retained 8 px.
-The first-scroll calculation still needs to account for the order in which native pointer
-notifications cross slop within the first frame.
+Moving the original contact up 40 px and the second contact down 10 px in one Win32
+frame previously advanced the native viewport by 13 px. Chromium advanced it by 8 px.
+The renderer now supplies the first notification's contact ID and the preceding location
+of every point. Scroll Area checks slop at the first notification's positions. If that
+notification starts scrolling, any remaining movement in the frame contributes its raw
+centroid delta. The combined delta is constrained to the viewport range and applied once.
+Subsequent frames use the full centroid movement.
+
+The Windows DX12 comparison matched Chromium in 56 paths at 96 DPI, including all 284 held
+samples and final offsets, with both prediction settings. The same-frame regression now
+scrolls 8 px before a subsequent move takes it to 24 px. Reversing the injection array
+still yields 8 px. The matrix also covers a stationary centroid, the second contact
+crossing slop in the same frame and reversal near the viewport boundary.
+[Recorded frame-order comparisons](screenshots/scroll-area-fling/sequence-frame-order-evidence.json)
+
+Separate traces included movement on the frame that adds or lifts a contact. While
+scrolling, the original contact moved up 16 px in the frame that added the second one.
+Chromium applied that movement before rebasing and finished at 57 px. The native viewport
+finished at 41 px. On the frame that lifted the second contact and moved the original
+one up 16 px, Chromium moved 8 px before rebasing and finished at 65 px. The native
+viewport finished at 57 px. Those contact changes still need to preserve movement that
+precedes the centroid rebase.
 
 ```powershell
 node reference/capture-scroll-area-fling.mjs --sequence --without-prediction

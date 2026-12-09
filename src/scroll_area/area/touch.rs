@@ -70,9 +70,9 @@ impl TouchPan {
                             }
                             None
                         } else {
-                            input
-                                .as_mut()
-                                .and_then(|pan| pan.update(position, time, event.points()))
+                            input.as_mut().and_then(|pan| {
+                                pan.update(position, time, event.points(), event.reported_id())
+                            })
                         }
                     };
                     if let Some(movement) = movement {
@@ -256,41 +256,30 @@ impl Pan {
         position: Vec2,
         time: Option<Duration>,
         points: &[TouchPoint],
+        reported_id: Option<u32>,
     ) -> Option<Movement> {
         self.samples.record(time, position);
-        let total = self.origin - position;
-        let mut delta = self.previous - position;
-        self.previous = position;
+        let raw = std::mem::replace(&mut self.previous, position) - position;
         let claim = !self.recognized;
-        if claim {
-            // The first scroll removes the slop before averaging: crossing one finger's
-            // threshold can move the viewport even if the centroid stayed inside its slop.
-            // Three or more fingers already rule out a tap, so use the raw centroid step.
-            if points.len() < 3 {
-                delta = points
-                    .iter()
-                    .map(|point| {
-                        let offset = Vec2::new(
-                            f64::from(point.origin.0) - f64::from(point.position.0),
-                            f64::from(point.origin.1) - f64::from(point.position.1),
-                        );
-                        let distance = offset.hypot();
-                        if distance > TOUCH_SLOP {
-                            offset * ((distance - TOUCH_SLOP) / distance)
-                        } else {
-                            Vec2::ZERO
-                        }
-                    })
-                    .sum::<Vec2>()
-                    / points.len().max(1) as f64;
-            }
-            if delta == Vec2::ZERO {
-                return None;
-            }
+        let (delta, first_position) = if claim {
+            let start = initial_scroll(points, reported_id, position, raw)?;
             self.recognized = true;
             self.pending_contacts.clear();
-        }
-        let delta = self.rail.delta(total, delta);
+            start
+        } else {
+            (raw, position)
+        };
+        let delta = self.rail.delta(self.origin - first_position, delta);
+        // Chromium applies the scroll updates sharing a frame together. Its first
+        // update still decides which viewport owns the gesture.
+        let frame_delta = if first_position != position {
+            delta
+                + self
+                    .rail
+                    .delta(self.origin - position, first_position - position)
+        } else {
+            delta
+        };
         if claim {
             // A nested viewport that is already at its boundary can yield to its parent.
             // Once this gesture selects a viewport, reaching another boundary keeps that owner.
@@ -308,7 +297,7 @@ impl Pan {
         let scroll = self.target.and_then(|target| {
             let context = self.route[target].context()?;
             let snapshot = context.snapshot().ok()?;
-            let (raw, rounded) = position_after(snapshot, delta + self.remainder);
+            let (raw, rounded) = position_after(snapshot, frame_delta + self.remainder);
             self.remainder = raw - rounded;
             Some((context, (rounded.x as f32, rounded.y as f32)))
         });
@@ -328,6 +317,63 @@ impl Pan {
         }
         Some((context, [velocity.x, velocity.y]))
     }
+}
+
+fn initial_scroll(
+    points: &[TouchPoint],
+    reported_id: Option<u32>,
+    position: Vec2,
+    raw: Vec2,
+) -> Option<(Vec2, Vec2)> {
+    if let [a, b] = points {
+        let ordered = match reported_id {
+            Some(id) if id == a.id => Some((a, b)),
+            Some(id) if id == b.id => Some((b, a)),
+            _ => None,
+        };
+        if let Some((first, other)) = ordered
+            && first.position != first.previous_position
+            && other.position != other.previous_position
+        {
+            // Chromium can start on the first pointer notification while the other
+            // contact is still at its preceding position. Its move then scrolls normally.
+            let delta = (past_slop(first.origin, first.position)
+                + past_slop(other.origin, other.previous_position))
+                * 0.5;
+            if delta != Vec2::ZERO {
+                let remaining = point_delta(other.previous_position, other.position) * 0.5;
+                return Some((delta, position + remaining));
+            }
+        }
+    }
+    // Remove slop per finger before averaging. Three or more contacts already rule out a tap.
+    let delta = if points.len() < 3 {
+        points
+            .iter()
+            .map(|point| past_slop(point.origin, point.position))
+            .sum::<Vec2>()
+            / points.len().max(1) as f64
+    } else {
+        raw
+    };
+    (delta != Vec2::ZERO).then_some((delta, position))
+}
+
+fn past_slop(origin: (f32, f32), position: (f32, f32)) -> Vec2 {
+    let offset = point_delta(origin, position);
+    let distance = offset.hypot();
+    if distance > TOUCH_SLOP {
+        offset * ((distance - TOUCH_SLOP) / distance)
+    } else {
+        Vec2::ZERO
+    }
+}
+
+fn point_delta(from: (f32, f32), to: (f32, f32)) -> Vec2 {
+    Vec2::new(
+        f64::from(from.0) - f64::from(to.0),
+        f64::from(from.1) - f64::from(to.1),
+    )
 }
 
 fn position_after(snapshot: ScrollAreaSnapshot, delta: Vec2) -> (Vec2, Vec2) {

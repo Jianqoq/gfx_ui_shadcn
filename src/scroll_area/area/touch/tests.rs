@@ -9,8 +9,10 @@ fn move_single(pan: &mut Pan, position: Vec2, time: Option<Duration>) -> Option<
         &[TouchPoint {
             id: 1,
             origin: (0., 0.),
+            previous_position: (pan.previous.x as f32, pan.previous.y as f32),
             position: (position.x as f32, position.y as f32),
         }],
+        Some(1),
     )
 }
 
@@ -63,27 +65,29 @@ fn first_scroll_averages_individual_slop_corrections_and_keeps_the_fraction() {
                 TouchPoint {
                     id: 1,
                     origin: (0., 0.),
+                    previous_position: (0., -10.),
                     position: (0., first_y),
                 },
                 TouchPoint {
                     id: 2,
                     origin: (28., -10.),
+                    previous_position: (28., -10.),
                     position: (28., -10.),
                 },
             ]
         };
         assert!(
-            pan.update(Vec2::new(14., -12.5), None, &points(-15.))
+            pan.update(Vec2::new(14., -12.5), None, &points(-15.), Some(1))
                 .is_none()
         );
         let first = pan
-            .update(Vec2::new(14., -15.), None, &points(-20.))
+            .update(Vec2::new(14., -15.), None, &points(-20.), Some(1))
             .unwrap();
         assert!(first.claim);
         assert_eq!(first.scroll.unwrap().1, (0., 3.));
         context.scroll_to(0., 3.).unwrap();
         let next = pan
-            .update(Vec2::new(14., -18.), None, &points(-26.))
+            .update(Vec2::new(14., -18.), None, &points(-26.), Some(1))
             .unwrap();
         assert!(!next.claim);
         assert_eq!(next.scroll.unwrap().1, (0., 6.));
@@ -91,7 +95,7 @@ fn first_scroll_averages_individual_slop_corrections_and_keeps_the_fraction() {
 }
 
 #[test]
-fn opposite_contacts_are_combined_before_any_scroll_is_applied() {
+fn first_scroll_uses_the_reported_point_and_applies_bounds_to_the_frame_delta() {
     with_build_context(|ctx| {
         let area = ScrollArea::<Rect>::build(ctx).unwrap();
         let viewport = area.inner.viewport.id();
@@ -103,47 +107,51 @@ fn opposite_contacts_are_combined_before_any_scroll_is_applied() {
                 .touch_route(viewport, [viewport].into_iter())
                 .unwrap()
         };
-        let mut pan = Pan::new(Vec2::new(14., 0.), route(), None, &[]);
-        let mut points = [
-            TouchPoint {
-                id: 1,
-                origin: (0., 0.),
-                position: (0., -40.),
-            },
-            TouchPoint {
-                id: 2,
-                origin: (28., 0.),
-                position: (28., 40.),
-            },
-        ];
-        assert!(pan.update(Vec2::new(14., 0.), None, &points).is_none());
-        points[1].position.1 = 10.;
-        let step = pan.update(Vec2::new(14., -15.), None, &points).unwrap();
-        assert!(step.claim);
-        assert_eq!(step.scroll.unwrap().1, (0., 13.));
-
-        let mut pan = Pan::new(Vec2::new(14., 0.), route(), None, &[]);
-        let three = [
-            TouchPoint {
-                id: 1,
-                origin: (0., 0.),
-                position: (0., -4.),
-            },
-            TouchPoint {
-                id: 2,
-                origin: (14., 0.),
-                position: (14., -4.),
-            },
-            TouchPoint {
-                id: 3,
-                origin: (28., 0.),
-                position: (28., -4.),
-            },
-        ];
-        let step = pan.update(Vec2::new(14., -4.), None, &three).unwrap();
-        assert!(step.claim);
-        assert_eq!(step.scroll.unwrap().1, (0., 4.));
+        // ID order and notification order are independent.
+        for (reported, start, first_y, second_y, expected) in [
+            (42, 0., -40., 10., 8.),
+            (3, 0., -40., 10., 13.),
+            (42, 100., -40., 40., 93.),
+            (42, 10., 40., -40., 18.),
+        ] {
+            context.scroll_to(0., start).unwrap();
+            let mut pan = Pan::new(Vec2::new(14., 0.), route(), None, &[]);
+            let points = [
+                TouchPoint {
+                    id: 3,
+                    origin: (28., 0.),
+                    previous_position: (28., 0.),
+                    position: (28., second_y),
+                },
+                TouchPoint {
+                    id: 42,
+                    origin: (0., 0.),
+                    previous_position: (0., 0.),
+                    position: (0., first_y),
+                },
+            ];
+            let position = Vec2::new(14., f64::from(first_y + second_y) * 0.5);
+            let step = pan.update(position, None, &points, Some(reported)).unwrap();
+            assert!(step.claim);
+            assert_eq!(step.scroll.unwrap().1, (0., expected));
+        }
     });
+}
+
+#[test]
+fn three_contacts_start_from_the_raw_centroid_step() {
+    let points = [0., 14., 28.].map(|x| TouchPoint {
+        id: x as u32,
+        origin: (x, 0.),
+        previous_position: (x, 0.),
+        position: (x, -4.),
+    });
+    let position = Vec2::new(14., -4.);
+    let raw = Vec2::new(0., 4.);
+    assert_eq!(
+        initial_scroll(&points, Some(0), position, raw),
+        Some((raw, position))
+    );
 }
 
 #[test]
@@ -152,11 +160,13 @@ fn a_contact_lifting_before_scroll_retires_the_pending_gesture() {
         TouchPoint {
             id: 1,
             origin: (0., 0.),
+            previous_position: (0., 0.),
             position: (0., -8.),
         },
         TouchPoint {
             id: 2,
             origin: (28., -12.),
+            previous_position: (28., -12.),
             position: (28., -22.),
         },
     ];

@@ -97,6 +97,62 @@
     ]
   },
   {
+    "id": "opposing-start-in-one-frame",
+    "fixture": "far",
+    "outer": [0, 0],
+    "origin": [100, 128],
+    "frames": [
+      [[0, 0, 0]],
+      [[0, 0, 0], [1, 28, 0]],
+      [[0, 0, -40], [1, 28, 10]],
+      [[0, 0, -56], [1, 28, -6]]
+    ]
+  },
+  {
+    "id": "opposing-start-reversed-injection-array",
+    "fixture": "far",
+    "outer": [0, 0],
+    "origin": [100, 128],
+    "frames": [
+      [[0, 0, 0]],
+      [[0, 0, 0], [1, 28, 0]],
+      [[1, 28, 10], [0, 0, -40]]
+    ]
+  },
+  {
+    "id": "second-crosses-slop-in-one-frame",
+    "fixture": "far",
+    "outer": [0, 0],
+    "origin": [100, 128],
+    "frames": [
+      [[0, 0, 0]],
+      [[0, 0, 0], [1, 28, 0]],
+      [[0, 0, 10], [1, 28, -40]]
+    ]
+  },
+  {
+    "id": "same-frame-start-with-stationary-centroid",
+    "fixture": "far",
+    "outer": [0, 100],
+    "origin": [100, 128],
+    "frames": [
+      [[0, 0, 0]],
+      [[0, 0, 0], [1, 28, 0]],
+      [[0, 0, -40], [1, 28, 40]]
+    ]
+  },
+  {
+    "id": "same-frame-start-clamps-before-reversal",
+    "fixture": "far",
+    "outer": [0, 10],
+    "origin": [100, 114],
+    "frames": [
+      [[0, 0, 0]],
+      [[0, 0, 0], [1, 28, 0]],
+      [[0, 0, 40], [1, 28, -40]]
+    ]
+  },
+  {
     "id": "lift-before-slop",
     "fixture": "far",
     "outer": [0, 0],
