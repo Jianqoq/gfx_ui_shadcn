@@ -4224,9 +4224,10 @@
         "docs/screenshots/native-resizable-vega-dark-vertical-initial.png",
         "docs/screenshots/browser-resizable-vega-dark-vertical-tab.png",
         "docs/screenshots/native-resizable-vega-dark-vertical-tab.png",
-        "docs/screenshots/resizable-cursor-comparison.json"
+        "docs/screenshots/resizable-cursor-comparison.json",
+        "docs/screenshots/resizable-windows/evidence.json"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

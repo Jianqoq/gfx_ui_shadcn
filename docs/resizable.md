@@ -103,7 +103,19 @@ same build passed the existing 248 layout and interaction states. Run
 after the cursor and layout captures to bind both sets of evidence.
 [Cursor and regression measurements](screenshots/resizable-cursor-comparison.json)
 
+## Windows desktop acceptance
+
+The current Release renderer passed 32 DX12 windows across Nova and Vega in
+both light and dark mode. The 248 layout states and 160 cursor states match
+the pinned Chromium comparison. Across 1,680 rectangles, the maximum geometry
+difference is 0.0094 logical px. All color samples from the 16 screenshot pairs
+match exactly. The same binary verifies captured drags, direction changes at
+constraints, keyboard resizing, collapse, double-click reset and native
+splitter value updates.
+
+[Current Windows and Chromium evidence](screenshots/resizable-windows/evidence.json)
+
 Physical touch, overlapping groups that resize simultaneously, native
-double-click timing preferences, and non-Windows capture remain open parity
-items. Set `coarse_pointer` explicitly to select the coarse hit target on a host
-that supplies coarse pointer input.
+double-click timing preferences, and non-Windows capture retain separate
+verification needs. Set `coarse_pointer` explicitly to select the coarse hit
+target on a host that supplies coarse pointer input.

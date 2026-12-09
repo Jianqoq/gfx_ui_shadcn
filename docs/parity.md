@@ -560,7 +560,7 @@ component to verified parity.
 | progress | verified | src/progress.rs | 101 | 403 |
 | questionnaire | verified | src/questionnaire.rs | 7 | 12 |
 | radio-group | verified | src/radio_group.rs | 12 | 12 |
-| resizable | in_progress | src/resizable.rs | 8 | 33 |
+| resizable | verified | src/resizable.rs | 8 | 34 |
 | scroll-area | in_progress | src/scroll_area.rs | 12 | 20 |
 | select | in_progress | src/select.rs | 26 | 193 |
 | separator | verified | src/separator.rs | 7 | 4 |

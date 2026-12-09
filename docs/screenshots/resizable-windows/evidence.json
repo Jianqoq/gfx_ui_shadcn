@@ -1,0 +1,920 @@
+{
+  "chromium": "158.0.8127.108",
+  "renderer_revision": "6a02d9a69caabc735977262182554dea7464d21e",
+  "executable_sha256": "3dc2bb5b991a3445845691eabc8e4cfd1628d48b8824a3626aae746b89aafe79",
+  "source_sha256": {
+    "upstream/base/resizable.tsx": "7971b48619d5e322ca95e29b2a2ff72eacb95b730d1fcbdead94511dae056e83",
+    "reference/resizable.tsx": "dd285a4c33884b907c11c45597ea7344233c848207eecf9ed60046c83df75e30",
+    "reference/capture-resizable-cursor.mjs": "98ed9872eabee1fc7004e5a1aecbacbc29fe23bba1e769a9de2dac8c5542fc83",
+    "reference/resizable-deps/package-lock.json": "7163a53cd1770e51ce5bac7fe5f616c15c559b696790f5389ed5567ce2702e1b",
+    "reference/resizable-deps/node_modules/react-resizable-panels/dist/react-resizable-panels.js": "80f2ca401daeb88a80225cee142fb7e43b65594cc66facbc22b7299457a7ca18",
+    "Cargo.lock": "2b14cb5cf2637ed3c210dd01b9a0577f7a6bddd62f77090719263c91d3c6d5af",
+    "examples/resizable.rs": "c7deaa9a123adb34fc60f514eeff4913bad33dff539e6367b4c3a8f01413b8b4",
+    "examples/resizable/cursor.rs": "06a4c2d2090daf432a13589fc9ba3af7ced49a01e5d1875402b12a4ad5b29f56",
+    "examples/resizable/scene.rs": "9e9003a23f36092c31a44821bc92f503bb3808fbc80fc7a8e84afa4182009f45",
+    "src/resizable/group.rs": "f54bad495bc1b2e3907907789f7d45f364e5cc5b0895eb40eb7a347438c77eca",
+    "src/resizable/model.rs": "ddb1014c4abaf5dbef8c5df42e6753931c4a74c2126d3cfb8b83c51697900ffa",
+    "src/resizable/model/resize.rs": "9fd040de5a531ae080bba8f53cdf0eb43b23cef5d6b16a146956adf6b0b7c7f2",
+    "tools/compare_resizable_cursor.py": "3e0d6e2086a53a0ebbd91722e692ed6d9d3273475b9322b9c3ae217849c809e1"
+  },
+  "browser_capture_sha256": {
+    "browser-resizable-cursor.json": "6d34b4841a8cd08519ed37ab3ace2bccc3896433c3238b093613f3aa3f3e475d",
+    "browser-resizable.json": "bc3dbc812c48927180fe66dddf34e5d49820a7aecb4f2a8d9b8af946d547117e"
+  },
+  "native_capture_sha256": {
+    "native-resizable-cursor-nova-light-ltr-horizontal.json": "f3cf46f44a120f463ed644d858635274a7a4532223faca6d6445d75a1af35757",
+    "native-resizable-cursor-nova-light-ltr-vertical.json": "b02e816fb8d5572570fda9a6e39a9f532c6127b2734330be9325bcf4a81adb74",
+    "native-resizable-cursor-nova-light-rtl-horizontal.json": "acbcccefbc7881267f4239b0382a3ef4ca02accf5f3a2399327cb3bfdd241229",
+    "native-resizable-cursor-nova-light-ltr-horizontal-edges.json": "2a7524a9adb68216627a2b5621634f6ad6a09e520727eec913ac9c80fa302776",
+    "native-resizable-cursor-nova-dark-ltr-horizontal.json": "a943f1edfdbe49eb3cb060fafda67418456fef8561be433d7c7fbdbd1b4f031b",
+    "native-resizable-cursor-nova-dark-ltr-vertical.json": "6ddfb28cf8391aff6a7628a3b549f6432c0d589627d756abeb0bfa0a2ac90157",
+    "native-resizable-cursor-nova-dark-rtl-horizontal.json": "add0de85cd25bff57306b28b87aa627a5b2ec08941119ad283f12206b1f88ad5",
+    "native-resizable-cursor-nova-dark-ltr-horizontal-edges.json": "58ce9b4b1e73deda8b7e5775d0c2113fce7f12f539a0067595ec6eaf2b98f58b",
+    "native-resizable-cursor-vega-light-ltr-horizontal.json": "6861ac01f74709466f24e95aad03e73000fccfcb9105490fc06f763e5dd1d480",
+    "native-resizable-cursor-vega-light-ltr-vertical.json": "c5f0b64ffc25740b2a9618a516a20542cab54d30dff77b0ff962ff7c481907c2",
+    "native-resizable-cursor-vega-light-rtl-horizontal.json": "356e40f76880b3ab24414afab2d72fcc38a2a8348933677ed1dfff024476c083",
+    "native-resizable-cursor-vega-light-ltr-horizontal-edges.json": "7a3fbb4d98bd6484ff86edafe41509886c6e81f2484d34a0fefa976e9b7e217e",
+    "native-resizable-cursor-vega-dark-ltr-horizontal.json": "fb697b346ead1824954fb1b08fb3be2f0cb570cf9f30a906c75c534de584f3a3",
+    "native-resizable-cursor-vega-dark-ltr-vertical.json": "fd05de1429fd7f16389975910b10184c7b4778a7be299cf1f07d82fbf818c654",
+    "native-resizable-cursor-vega-dark-rtl-horizontal.json": "3420fd448d048fb4e9087787e97d75e3ed9f89a12b8a463b48c41d41c2e2b30e",
+    "native-resizable-cursor-vega-dark-ltr-horizontal-edges.json": "8ba900044510eb668811555fdb64e07d696ebcafcc23d1c912743e6432d94c8d",
+    "native-resizable-nova-light-ltr-horizontal.json": "038e99224978eefd23938d3b1834d64acffa4cb4a02364f14aa41a8b914df1f8",
+    "native-resizable-nova-light-ltr-vertical.json": "c5682a557689cbf34c7f763b38f0d2ad91b4c170908d414311b364d35c3cefae",
+    "native-resizable-nova-light-rtl-horizontal.json": "34159de71ff9c60455c5a89bbcf6374940908ef402c2c9e09b40daf1e6bd8b9d",
+    "native-resizable-nova-light-ltr-horizontal-edges.json": "a60d158c7aacf42df3172d0b162746cf8ede46195ffd73aade6bac2f17ddddc6",
+    "native-resizable-nova-dark-ltr-horizontal.json": "038e99224978eefd23938d3b1834d64acffa4cb4a02364f14aa41a8b914df1f8",
+    "native-resizable-nova-dark-ltr-vertical.json": "c5682a557689cbf34c7f763b38f0d2ad91b4c170908d414311b364d35c3cefae",
+    "native-resizable-nova-dark-rtl-horizontal.json": "34159de71ff9c60455c5a89bbcf6374940908ef402c2c9e09b40daf1e6bd8b9d",
+    "native-resizable-nova-dark-ltr-horizontal-edges.json": "a60d158c7aacf42df3172d0b162746cf8ede46195ffd73aade6bac2f17ddddc6",
+    "native-resizable-vega-light-ltr-horizontal.json": "038e99224978eefd23938d3b1834d64acffa4cb4a02364f14aa41a8b914df1f8",
+    "native-resizable-vega-light-ltr-vertical.json": "c5682a557689cbf34c7f763b38f0d2ad91b4c170908d414311b364d35c3cefae",
+    "native-resizable-vega-light-rtl-horizontal.json": "34159de71ff9c60455c5a89bbcf6374940908ef402c2c9e09b40daf1e6bd8b9d",
+    "native-resizable-vega-light-ltr-horizontal-edges.json": "a60d158c7aacf42df3172d0b162746cf8ede46195ffd73aade6bac2f17ddddc6",
+    "native-resizable-vega-dark-ltr-horizontal.json": "038e99224978eefd23938d3b1834d64acffa4cb4a02364f14aa41a8b914df1f8",
+    "native-resizable-vega-dark-ltr-vertical.json": "c5682a557689cbf34c7f763b38f0d2ad91b4c170908d414311b364d35c3cefae",
+    "native-resizable-vega-dark-rtl-horizontal.json": "34159de71ff9c60455c5a89bbcf6374940908ef402c2c9e09b40daf1e6bd8b9d",
+    "native-resizable-vega-dark-ltr-horizontal-edges.json": "a60d158c7aacf42df3172d0b162746cf8ede46195ffd73aade6bac2f17ddddc6"
+  },
+  "cursor_profiles": [
+    {
+      "scene": "nova-light-ltr-horizontal",
+      "maximum_layout_delta_percentage_points": 0.0,
+      "states": [
+        {
+          "phase": "hover",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "reached-high",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "blocked-high",
+          "cursor": "w-resize"
+        },
+        {
+          "phase": "perpendicular",
+          "cursor": "w-resize"
+        },
+        {
+          "phase": "reversed",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "reached-low",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "blocked-low",
+          "cursor": "e-resize"
+        },
+        {
+          "phase": "released",
+          "cursor": "auto"
+        },
+        {
+          "phase": "hover-again",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "disabled",
+          "cursor": "auto"
+        }
+      ]
+    },
+    {
+      "scene": "nova-light-ltr-vertical",
+      "maximum_layout_delta_percentage_points": 0.0,
+      "states": [
+        {
+          "phase": "hover",
+          "cursor": "ns-resize"
+        },
+        {
+          "phase": "reached-high",
+          "cursor": "ns-resize"
+        },
+        {
+          "phase": "blocked-high",
+          "cursor": "n-resize"
+        },
+        {
+          "phase": "perpendicular",
+          "cursor": "n-resize"
+        },
+        {
+          "phase": "reversed",
+          "cursor": "ns-resize"
+        },
+        {
+          "phase": "reached-low",
+          "cursor": "ns-resize"
+        },
+        {
+          "phase": "blocked-low",
+          "cursor": "s-resize"
+        },
+        {
+          "phase": "released",
+          "cursor": "auto"
+        },
+        {
+          "phase": "hover-again",
+          "cursor": "ns-resize"
+        },
+        {
+          "phase": "disabled",
+          "cursor": "auto"
+        }
+      ]
+    },
+    {
+      "scene": "nova-light-rtl-horizontal",
+      "maximum_layout_delta_percentage_points": 0.0,
+      "states": [
+        {
+          "phase": "hover",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "reached-high",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "blocked-high",
+          "cursor": "w-resize"
+        },
+        {
+          "phase": "perpendicular",
+          "cursor": "w-resize"
+        },
+        {
+          "phase": "reversed",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "reached-low",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "blocked-low",
+          "cursor": "e-resize"
+        },
+        {
+          "phase": "released",
+          "cursor": "auto"
+        },
+        {
+          "phase": "hover-again",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "disabled",
+          "cursor": "auto"
+        }
+      ]
+    },
+    {
+      "scene": "nova-light-ltr-horizontal-edges",
+      "maximum_layout_delta_percentage_points": 0.0379999999999967,
+      "states": [
+        {
+          "phase": "hover",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "reached-high",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "blocked-high",
+          "cursor": "w-resize"
+        },
+        {
+          "phase": "perpendicular",
+          "cursor": "w-resize"
+        },
+        {
+          "phase": "reversed",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "reached-low",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "blocked-low",
+          "cursor": "e-resize"
+        },
+        {
+          "phase": "released",
+          "cursor": "auto"
+        },
+        {
+          "phase": "hover-again",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "disabled",
+          "cursor": "auto"
+        }
+      ]
+    },
+    {
+      "scene": "nova-dark-ltr-horizontal",
+      "maximum_layout_delta_percentage_points": 0.0,
+      "states": [
+        {
+          "phase": "hover",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "reached-high",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "blocked-high",
+          "cursor": "w-resize"
+        },
+        {
+          "phase": "perpendicular",
+          "cursor": "w-resize"
+        },
+        {
+          "phase": "reversed",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "reached-low",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "blocked-low",
+          "cursor": "e-resize"
+        },
+        {
+          "phase": "released",
+          "cursor": "auto"
+        },
+        {
+          "phase": "hover-again",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "disabled",
+          "cursor": "auto"
+        }
+      ]
+    },
+    {
+      "scene": "nova-dark-ltr-vertical",
+      "maximum_layout_delta_percentage_points": 0.0,
+      "states": [
+        {
+          "phase": "hover",
+          "cursor": "ns-resize"
+        },
+        {
+          "phase": "reached-high",
+          "cursor": "ns-resize"
+        },
+        {
+          "phase": "blocked-high",
+          "cursor": "n-resize"
+        },
+        {
+          "phase": "perpendicular",
+          "cursor": "n-resize"
+        },
+        {
+          "phase": "reversed",
+          "cursor": "ns-resize"
+        },
+        {
+          "phase": "reached-low",
+          "cursor": "ns-resize"
+        },
+        {
+          "phase": "blocked-low",
+          "cursor": "s-resize"
+        },
+        {
+          "phase": "released",
+          "cursor": "auto"
+        },
+        {
+          "phase": "hover-again",
+          "cursor": "ns-resize"
+        },
+        {
+          "phase": "disabled",
+          "cursor": "auto"
+        }
+      ]
+    },
+    {
+      "scene": "nova-dark-rtl-horizontal",
+      "maximum_layout_delta_percentage_points": 0.0,
+      "states": [
+        {
+          "phase": "hover",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "reached-high",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "blocked-high",
+          "cursor": "w-resize"
+        },
+        {
+          "phase": "perpendicular",
+          "cursor": "w-resize"
+        },
+        {
+          "phase": "reversed",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "reached-low",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "blocked-low",
+          "cursor": "e-resize"
+        },
+        {
+          "phase": "released",
+          "cursor": "auto"
+        },
+        {
+          "phase": "hover-again",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "disabled",
+          "cursor": "auto"
+        }
+      ]
+    },
+    {
+      "scene": "nova-dark-ltr-horizontal-edges",
+      "maximum_layout_delta_percentage_points": 0.0379999999999967,
+      "states": [
+        {
+          "phase": "hover",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "reached-high",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "blocked-high",
+          "cursor": "w-resize"
+        },
+        {
+          "phase": "perpendicular",
+          "cursor": "w-resize"
+        },
+        {
+          "phase": "reversed",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "reached-low",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "blocked-low",
+          "cursor": "e-resize"
+        },
+        {
+          "phase": "released",
+          "cursor": "auto"
+        },
+        {
+          "phase": "hover-again",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "disabled",
+          "cursor": "auto"
+        }
+      ]
+    },
+    {
+      "scene": "vega-light-ltr-horizontal",
+      "maximum_layout_delta_percentage_points": 0.0,
+      "states": [
+        {
+          "phase": "hover",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "reached-high",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "blocked-high",
+          "cursor": "w-resize"
+        },
+        {
+          "phase": "perpendicular",
+          "cursor": "w-resize"
+        },
+        {
+          "phase": "reversed",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "reached-low",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "blocked-low",
+          "cursor": "e-resize"
+        },
+        {
+          "phase": "released",
+          "cursor": "auto"
+        },
+        {
+          "phase": "hover-again",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "disabled",
+          "cursor": "auto"
+        }
+      ]
+    },
+    {
+      "scene": "vega-light-ltr-vertical",
+      "maximum_layout_delta_percentage_points": 0.0,
+      "states": [
+        {
+          "phase": "hover",
+          "cursor": "ns-resize"
+        },
+        {
+          "phase": "reached-high",
+          "cursor": "ns-resize"
+        },
+        {
+          "phase": "blocked-high",
+          "cursor": "n-resize"
+        },
+        {
+          "phase": "perpendicular",
+          "cursor": "n-resize"
+        },
+        {
+          "phase": "reversed",
+          "cursor": "ns-resize"
+        },
+        {
+          "phase": "reached-low",
+          "cursor": "ns-resize"
+        },
+        {
+          "phase": "blocked-low",
+          "cursor": "s-resize"
+        },
+        {
+          "phase": "released",
+          "cursor": "auto"
+        },
+        {
+          "phase": "hover-again",
+          "cursor": "ns-resize"
+        },
+        {
+          "phase": "disabled",
+          "cursor": "auto"
+        }
+      ]
+    },
+    {
+      "scene": "vega-light-rtl-horizontal",
+      "maximum_layout_delta_percentage_points": 0.0,
+      "states": [
+        {
+          "phase": "hover",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "reached-high",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "blocked-high",
+          "cursor": "w-resize"
+        },
+        {
+          "phase": "perpendicular",
+          "cursor": "w-resize"
+        },
+        {
+          "phase": "reversed",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "reached-low",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "blocked-low",
+          "cursor": "e-resize"
+        },
+        {
+          "phase": "released",
+          "cursor": "auto"
+        },
+        {
+          "phase": "hover-again",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "disabled",
+          "cursor": "auto"
+        }
+      ]
+    },
+    {
+      "scene": "vega-light-ltr-horizontal-edges",
+      "maximum_layout_delta_percentage_points": 0.0379999999999967,
+      "states": [
+        {
+          "phase": "hover",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "reached-high",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "blocked-high",
+          "cursor": "w-resize"
+        },
+        {
+          "phase": "perpendicular",
+          "cursor": "w-resize"
+        },
+        {
+          "phase": "reversed",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "reached-low",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "blocked-low",
+          "cursor": "e-resize"
+        },
+        {
+          "phase": "released",
+          "cursor": "auto"
+        },
+        {
+          "phase": "hover-again",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "disabled",
+          "cursor": "auto"
+        }
+      ]
+    },
+    {
+      "scene": "vega-dark-ltr-horizontal",
+      "maximum_layout_delta_percentage_points": 0.0,
+      "states": [
+        {
+          "phase": "hover",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "reached-high",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "blocked-high",
+          "cursor": "w-resize"
+        },
+        {
+          "phase": "perpendicular",
+          "cursor": "w-resize"
+        },
+        {
+          "phase": "reversed",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "reached-low",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "blocked-low",
+          "cursor": "e-resize"
+        },
+        {
+          "phase": "released",
+          "cursor": "auto"
+        },
+        {
+          "phase": "hover-again",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "disabled",
+          "cursor": "auto"
+        }
+      ]
+    },
+    {
+      "scene": "vega-dark-ltr-vertical",
+      "maximum_layout_delta_percentage_points": 0.0,
+      "states": [
+        {
+          "phase": "hover",
+          "cursor": "ns-resize"
+        },
+        {
+          "phase": "reached-high",
+          "cursor": "ns-resize"
+        },
+        {
+          "phase": "blocked-high",
+          "cursor": "n-resize"
+        },
+        {
+          "phase": "perpendicular",
+          "cursor": "n-resize"
+        },
+        {
+          "phase": "reversed",
+          "cursor": "ns-resize"
+        },
+        {
+          "phase": "reached-low",
+          "cursor": "ns-resize"
+        },
+        {
+          "phase": "blocked-low",
+          "cursor": "s-resize"
+        },
+        {
+          "phase": "released",
+          "cursor": "auto"
+        },
+        {
+          "phase": "hover-again",
+          "cursor": "ns-resize"
+        },
+        {
+          "phase": "disabled",
+          "cursor": "auto"
+        }
+      ]
+    },
+    {
+      "scene": "vega-dark-rtl-horizontal",
+      "maximum_layout_delta_percentage_points": 0.0,
+      "states": [
+        {
+          "phase": "hover",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "reached-high",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "blocked-high",
+          "cursor": "w-resize"
+        },
+        {
+          "phase": "perpendicular",
+          "cursor": "w-resize"
+        },
+        {
+          "phase": "reversed",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "reached-low",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "blocked-low",
+          "cursor": "e-resize"
+        },
+        {
+          "phase": "released",
+          "cursor": "auto"
+        },
+        {
+          "phase": "hover-again",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "disabled",
+          "cursor": "auto"
+        }
+      ]
+    },
+    {
+      "scene": "vega-dark-ltr-horizontal-edges",
+      "maximum_layout_delta_percentage_points": 0.0379999999999967,
+      "states": [
+        {
+          "phase": "hover",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "reached-high",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "blocked-high",
+          "cursor": "w-resize"
+        },
+        {
+          "phase": "perpendicular",
+          "cursor": "w-resize"
+        },
+        {
+          "phase": "reversed",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "reached-low",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "blocked-low",
+          "cursor": "e-resize"
+        },
+        {
+          "phase": "released",
+          "cursor": "auto"
+        },
+        {
+          "phase": "hover-again",
+          "cursor": "ew-resize"
+        },
+        {
+          "phase": "disabled",
+          "cursor": "auto"
+        }
+      ]
+    }
+  ],
+  "existing_layout_profiles": [
+    {
+      "scene": "nova-light-ltr-horizontal",
+      "states": 20,
+      "matched_bounds": 138,
+      "maximum_geometry_error_px": 0.009369,
+      "maximum_range_error_percentage_points": 0.029
+    },
+    {
+      "scene": "nova-light-ltr-vertical",
+      "states": 20,
+      "matched_bounds": 138,
+      "maximum_geometry_error_px": 0.0075,
+      "maximum_range_error_percentage_points": 0.0
+    },
+    {
+      "scene": "nova-light-rtl-horizontal",
+      "states": 18,
+      "matched_bounds": 124,
+      "maximum_geometry_error_px": 0.009369,
+      "maximum_range_error_percentage_points": 0.0
+    },
+    {
+      "scene": "nova-light-ltr-horizontal-edges",
+      "states": 4,
+      "matched_bounds": 20,
+      "maximum_geometry_error_px": 0.007492,
+      "maximum_range_error_percentage_points": 0.0
+    },
+    {
+      "scene": "nova-dark-ltr-horizontal",
+      "states": 20,
+      "matched_bounds": 138,
+      "maximum_geometry_error_px": 0.009369,
+      "maximum_range_error_percentage_points": 0.029
+    },
+    {
+      "scene": "nova-dark-ltr-vertical",
+      "states": 20,
+      "matched_bounds": 138,
+      "maximum_geometry_error_px": 0.0075,
+      "maximum_range_error_percentage_points": 0.0
+    },
+    {
+      "scene": "nova-dark-rtl-horizontal",
+      "states": 18,
+      "matched_bounds": 124,
+      "maximum_geometry_error_px": 0.009369,
+      "maximum_range_error_percentage_points": 0.0
+    },
+    {
+      "scene": "nova-dark-ltr-horizontal-edges",
+      "states": 4,
+      "matched_bounds": 20,
+      "maximum_geometry_error_px": 0.007492,
+      "maximum_range_error_percentage_points": 0.0
+    },
+    {
+      "scene": "vega-light-ltr-horizontal",
+      "states": 20,
+      "matched_bounds": 138,
+      "maximum_geometry_error_px": 0.009369,
+      "maximum_range_error_percentage_points": 0.029
+    },
+    {
+      "scene": "vega-light-ltr-vertical",
+      "states": 20,
+      "matched_bounds": 138,
+      "maximum_geometry_error_px": 0.0075,
+      "maximum_range_error_percentage_points": 0.0
+    },
+    {
+      "scene": "vega-light-rtl-horizontal",
+      "states": 18,
+      "matched_bounds": 124,
+      "maximum_geometry_error_px": 0.009369,
+      "maximum_range_error_percentage_points": 0.0
+    },
+    {
+      "scene": "vega-light-ltr-horizontal-edges",
+      "states": 4,
+      "matched_bounds": 20,
+      "maximum_geometry_error_px": 0.007492,
+      "maximum_range_error_percentage_points": 0.0
+    },
+    {
+      "scene": "vega-dark-ltr-horizontal",
+      "states": 20,
+      "matched_bounds": 138,
+      "maximum_geometry_error_px": 0.009369,
+      "maximum_range_error_percentage_points": 0.029
+    },
+    {
+      "scene": "vega-dark-ltr-vertical",
+      "states": 20,
+      "matched_bounds": 138,
+      "maximum_geometry_error_px": 0.0075,
+      "maximum_range_error_percentage_points": 0.0
+    },
+    {
+      "scene": "vega-dark-rtl-horizontal",
+      "states": 18,
+      "matched_bounds": 124,
+      "maximum_geometry_error_px": 0.009369,
+      "maximum_range_error_percentage_points": 0.0
+    },
+    {
+      "scene": "vega-dark-ltr-horizontal-edges",
+      "states": 4,
+      "matched_bounds": 20,
+      "maximum_geometry_error_px": 0.007492,
+      "maximum_range_error_percentage_points": 0.0
+    }
+  ],
+  "existing_screenshots": {
+    "pairs": 16,
+    "maximum_color_channel_delta": 0
+  },
+  "compiled_from_shadcn": "4c00f27f95d4f2119e649b396aad5365441fe9aa",
+  "native_windows": 32,
+  "samples": {
+    "browser-resizable-nova-light-horizontal-tab.png": "d0de90ca7ab4badd29307c08e998e7b963ae74d86ed18cdba3684416ee222f8d",
+    "native-resizable-nova-light-horizontal-tab.png": "8f36e8f2b48a72f3d8a94241130f2b54d74ad2279915348759393f9658e19339"
+  }
+}
