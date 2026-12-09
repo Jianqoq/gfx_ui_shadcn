@@ -559,7 +559,7 @@ component to verified parity.
 | popover | verified | src/popover.rs | 15 | 11 |
 | progress | verified | src/progress.rs | 101 | 403 |
 | questionnaire | verified | src/questionnaire.rs | 7 | 12 |
-| radio-group | in_progress | src/radio_group.rs | 7 | 11 |
+| radio-group | verified | src/radio_group.rs | 12 | 12 |
 | resizable | in_progress | src/resizable.rs | 8 | 33 |
 | scroll-area | in_progress | src/scroll_area.rs | 12 | 20 |
 | select | in_progress | src/select.rs | 26 | 193 |

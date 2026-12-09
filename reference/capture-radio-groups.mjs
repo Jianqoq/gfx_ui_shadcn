@@ -2,6 +2,25 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
 
+async function captureFormReset(form) {
+  const read = phase => form.evaluate((form, phase) => ({
+    phase, valid: form.checkValidity(), entries: [...new FormData(form)],
+    selected: form.querySelector('[role="radio"][aria-checked="true"]')?.getAttribute("aria-label") ?? null,
+    changes: JSON.parse(form.dataset.changes),
+  }), phase);
+  const states = [await read("initial")];
+  await form.getByRole("radio", { name: "Form A" }).click();
+  states.push(await read("selected"));
+  await form.evaluate(form => form.reset());
+  states.push(await read("reset"));
+  await form.getByRole("radio", { name: "Form A" }).click();
+  states.push(await read("reactivated"));
+  await form.evaluate(form => form.reset());
+  await form.getByRole("radio", { name: "Form B" }).click();
+  states.push(await read("selected-default"));
+  return states;
+}
+
 export async function captureRadioGroups(page, artifacts) {
   for (const style of ["nova", "vega"]) {
     await page.setViewportSize({ width: 1120, height: 1000 });
@@ -64,10 +83,14 @@ export async function captureRadioGroups(page, artifacts) {
     assert.equal((await state("hidden")).value, "a");
     const normal = nodes.find(n => n.id === "light-normal-a");
     assert.deepEqual(normal.hit, { left: "-12px", right: "-12px", top: "-8px", bottom: "-8px", width: "38px", height: "30px" });
-    const form = await page.getByTestId("form").evaluate(n => ({ valid: n.checkValidity(), data: [...new FormData(n)] }));
+    const formHost = page.getByTestId("form");
+    const form = await formHost.evaluate(n => ({ valid: n.checkValidity(), data: [...new FormData(n)] }));
     assert.equal(form.valid, true);
     assert.deepEqual(form.data, [["choice", "b"]]);
-    await fs.writeFile(path.join(artifacts, `browser-radio-groups-${style}.json`), JSON.stringify({ nodes, steps, form, disabledFocus }, null, 2) + "\n");
+    const formReset = await captureFormReset(formHost);
+    const formResetEmpty = await captureFormReset(page.getByTestId("empty-form"));
+    await fs.writeFile(path.join(artifacts, `browser-radio-groups-${style}.json`),
+      JSON.stringify({ nodes, steps, form, formReset, formResetEmpty, disabledFocus }, null, 2) + "\n");
   }
 }
 if (process.argv[1] === import.meta.filename) {

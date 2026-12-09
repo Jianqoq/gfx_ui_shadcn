@@ -26,6 +26,7 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     visible: RefCell<Option<Rc<dyn Fn() -> bool>>>,
     native_button: Cell<bool>,
     fieldset: OnceCell<crate::fieldset::Reading>,
+    default_input_checked: OnceCell<bool>,
     pub checked: StateCell<bool>,
     pub flags: StateCell<Flags>,
 }
@@ -89,6 +90,7 @@ impl<T: Clone + PartialEq + 'static> Default for Member<T> {
             visible: RefCell::default(),
             native_button: Cell::default(),
             fieldset: OnceCell::new(),
+            default_input_checked: OnceCell::new(),
             checked: StateCell::default(),
             flags: StateCell::default(),
         }))
@@ -136,6 +138,12 @@ impl<T: Clone + PartialEq + 'static> Member<T> {
     }
     pub fn matches(&self, value: Option<&T>) -> bool {
         self.0.value.borrow().as_ref() == value
+    }
+    pub fn remember_default_input(&self, checked: bool) {
+        self.0.default_input_checked.get_or_init(|| checked);
+    }
+    pub fn default_input_checked(&self) -> bool {
+        self.0.default_input_checked.get().copied().unwrap_or(false)
     }
     pub fn model(&self) -> Option<Model<T>> {
         self.0

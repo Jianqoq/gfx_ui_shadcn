@@ -38,6 +38,12 @@ impl<T: Clone + PartialEq + 'static> Default for Config<T> {
         }
     }
 }
+#[derive(Clone, Copy)]
+struct InputReset {
+    value_revision: u64,
+    checked: Option<ElementId>,
+}
+
 pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     pub alive: Cell<bool>,
     pub generation: Cell<u64>,
@@ -46,6 +52,7 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     config: RefCell<Config<T>>,
     items: RefCell<HashMap<ElementId, Weak<ItemInner<T>>>>,
     order: RefCell<Vec<ElementId>>,
+    input_reset: Cell<Option<InputReset>>,
     highlighted: Cell<Option<usize>>,
     touched: Cell<bool>,
     membership: Cell<u64>,
@@ -67,6 +74,7 @@ impl<T: Clone + PartialEq + 'static> Default for Model<T> {
             config: RefCell::default(),
             items: RefCell::default(),
             order: RefCell::default(),
+            input_reset: Cell::default(),
             highlighted: Cell::default(),
             touched: Cell::default(),
             membership: Cell::default(),
@@ -121,6 +129,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             name: props.name.map(str::to_owned),
             form: props.form.map(str::to_owned),
         });
+        self.0.input_reset.set(None);
         self.refresh();
     }
     pub fn state(&self) -> RadioGroupState<T> {
@@ -205,9 +214,13 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             stack.extend(ctx.tree.children(id)?.into_iter().rev());
         }
         *self.0.order.borrow_mut() = order;
-        if self.0.highlighted.get().is_none() && !self.0.order.borrow().is_empty() {
-            let items = self.ordered();
-            let current = self.state().value.get_ref().clone();
+        let items = self.ordered();
+        let state = self.state();
+        let current = state.value.get_ref();
+        for item in &items {
+            item.remember_default_input(current.is_some() && item.matches(current.as_ref()));
+        }
+        if self.0.highlighted.get().is_none() && !items.is_empty() {
             let index = items
                 .iter()
                 .position(|m| m.matches(current.as_ref()) && current.is_some())
@@ -215,6 +228,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 .unwrap_or(0);
             self.0.highlighted.set(Some(index));
         }
+        drop(current);
         self.0.prepared.set(Some(version));
         self.refresh();
         Ok(())
@@ -323,11 +337,45 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 && item.belongs_to(self)
                 && self.0.order.borrow().contains(&item.id())
         };
+        // React's tracker still records the rendered value after HTML reset. An activation can
+        // restore the native checkedness even when there is no new rendered value to propose.
+        if self.0.input_reset.get().is_some() && valid() && !item.flags().input_disabled {
+            self.0.input_reset.set(None);
+        }
         let callback = self.0.config.borrow().events.on_value_change.clone();
         state::propose(&state, &next, valid, |next| match callback {
             Some(f) => f(next, e),
             None => Ok(crate::checkable::ChangeDecision::Accept),
         })
+    }
+    pub fn reset_inputs(&self) {
+        // Hidden inputs keep their original default checkedness. A later default-checked
+        // input wins in native form order, including a disabled input.
+        let checked = self
+            .ordered()
+            .into_iter()
+            .rfind(Member::default_input_checked)
+            .map(|item| item.id());
+        let value_revision = self.state().value.revision();
+        self.0.input_reset.set(Some(InputReset {
+            value_revision,
+            checked,
+        }));
+    }
+    pub fn checked_input<'a>(
+        &self,
+        members: &'a [Member<T>],
+        state: &RadioGroupState<T>,
+    ) -> Option<&'a Member<T>> {
+        if let Some(reset) = self.0.input_reset.get()
+            && reset.value_revision == state.value.revision()
+        {
+            return members.iter().find(|item| reset.checked == Some(item.id()));
+        }
+        let value = state.value.get_ref();
+        value
+            .as_ref()
+            .and_then(|value| members.iter().find(|item| item.matches(Some(value))))
     }
     pub fn submission(&self) -> Option<RadioGroupSubmission<T>> {
         if !self.0.alive.get() {
@@ -338,13 +386,19 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             return None;
         }
         let name = c.name.clone().filter(|name| !name.is_empty())?;
-        let value = c.state.value.get_ref().clone()?;
+        let state = c.state.clone();
         let form = c.form.clone();
         drop(c);
-        self.ordered()
-            .iter()
-            .any(|m| m.matches(Some(&value)) && !m.flags().input_disabled)
-            .then_some(RadioGroupSubmission { name, form, value })
+        let members = self.ordered();
+        let item = self.checked_input(&members, &state)?;
+        if item.flags().input_disabled {
+            return None;
+        }
+        Some(RadioGroupSubmission {
+            name,
+            form,
+            value: item.value()?,
+        })
     }
     pub fn retire(&self) {
         self.0.alive.set(false);

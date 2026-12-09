@@ -6,7 +6,7 @@ use gfx_ui_shadcn::{
         app::{AppRunner, Window, WindowConfig, WindowFlags},
         build::{BuildContext, Widget, WidgetInit},
         elements::{Rect, Text},
-        input::{Key, NamedKey},
+        input::{Key, MouseButton, NamedKey},
         layout::StyleExt,
         macros::{app, component},
         prelude::*,
@@ -342,7 +342,11 @@ fn main() -> anyhow::Result<()> {
                 ui.press_key(Key::Named(NamedKey::Space)).await?;ui.wait_for_id("light-disabled-log").value("0:").await?;
                 ui.screenshot_full().await?.save(format!("artifacts/native-radio-groups-{style}-disabled-focus.png"))?;
                 for kind in ["controlled","veto","reentrant"]{
-                    ui.find_by_id(format!("light-{kind}-a")).await?.click().await?;
+                    let item = ui.find_by_id(format!("light-{kind}-a")).await?.snapshot().await?;
+                    let center = item.bounds.center().ok_or_else(|| anyhow::anyhow!("Missing radio bounds"))?;
+                    // The expanded hit child receives the actual pointer and forwards activation.
+                    // The strict selector helper requires the top hit ID to be the radio itself.
+                    ui.click(center, MouseButton::Left).await?;
                     ui.wait_for_id(format!("light-{kind}-log")).value("1:a").await?;
                     ui.wait_for_id(format!("light-{kind}-{}",if kind=="reentrant"{"c"}else{"b"})).checked(true).await?;
                 }

@@ -30,6 +30,20 @@ function DirectionState({ id }) {
   const direction = useDirection();
   return <span data-testid={id}>{direction}</span>;
 }
+function ResetForm({ id, defaultValue }: { id: string; defaultValue?: string }) {
+  const form = React.useRef<HTMLFormElement>(null);
+  const changes = React.useRef<string[]>([]);
+  return <form ref={form} data-testid={id} data-changes="[]">
+    <RadioGroup name="choice" defaultValue={defaultValue} required onValueChange={value => {
+      changes.current.push(value);
+      form.current!.dataset.changes = JSON.stringify(changes.current);
+    }}>
+      <RadioGroupItem value="a" aria-label="Form A" />
+      <RadioGroupItem value="b" aria-label="Form B" />
+      <RadioGroupItem value="c" aria-label="Form C" disabled />
+    </RadioGroup>
+  </form>;
+}
 export function RadioGroups({ style, theme }) {
   return <div style={{ display: "flex", width: 1120, minHeight: 1000 }}>
     {["light", "dark"].map(mode => <section key={mode}
@@ -58,11 +72,8 @@ export function RadioGroups({ style, theme }) {
         <Selection key={kind} id={`test-${kind}`} kind={kind} log />)}
       <DirectionProvider direction="rtl"><Selection id="test-rtl" kind="rtl" log /></DirectionProvider>
       <button data-testid="after">After groups</button>
-      <form data-testid="form"><RadioGroup name="choice" defaultValue="b" required>
-        <RadioGroupItem value="a" aria-label="Form A" />
-        <RadioGroupItem value="b" aria-label="Form B" />
-        <RadioGroupItem value="c" aria-label="Form C" disabled />
-      </RadioGroup></form>
+      <ResetForm id="form" defaultValue="b" />
+      <ResetForm id="empty-form" />
     </div>
   </div>;
 }

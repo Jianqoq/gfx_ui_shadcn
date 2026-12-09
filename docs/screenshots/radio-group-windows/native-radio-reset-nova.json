@@ -1,0 +1,71 @@
+[
+  {
+    "changes": [],
+    "entries": [
+      [
+        "choice",
+        "b"
+      ]
+    ],
+    "phase": "initial",
+    "selected": "Form B",
+    "valid": true
+  },
+  {
+    "changes": [
+      "a"
+    ],
+    "entries": [
+      [
+        "choice",
+        "a"
+      ]
+    ],
+    "phase": "selected",
+    "selected": "Form A",
+    "valid": true
+  },
+  {
+    "changes": [
+      "a"
+    ],
+    "entries": [
+      [
+        "choice",
+        "b"
+      ]
+    ],
+    "phase": "reset",
+    "selected": "Form A",
+    "valid": true
+  },
+  {
+    "changes": [
+      "a"
+    ],
+    "entries": [
+      [
+        "choice",
+        "a"
+      ]
+    ],
+    "phase": "reactivated",
+    "selected": "Form A",
+    "valid": true
+  },
+  {
+    "changes": [
+      "a",
+      "b"
+    ],
+    "entries": [
+      [
+        "choice",
+        "b"
+      ]
+    ],
+    "phase": "selected-default",
+    "selected": "Form B",
+    "valid": true
+  }
+]

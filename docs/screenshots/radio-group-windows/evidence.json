@@ -1,0 +1,84 @@
+{
+  "scope": "Windows DX12 Radio Group, Nova and Vega in both color modes",
+  "renderer": "6a02d9a69caabc735977262182554dea7464d21e",
+  "native_windows": 94,
+  "normal": {
+    "native_binary_sha256": "223c6287bd10eb77dd5df6f24c449a3eba6bf0436c645b29562125b2e3d34579",
+    "layout": {
+      "nova": {
+        "radio_rectangles": 62,
+        "maximum_edges_difference": 0.01043701171875
+      },
+      "vega": {
+        "radio_rectangles": 62,
+        "maximum_edges_difference": 0.01043701171875
+      }
+    }
+  },
+  "reset": {
+    "native_binary_sha256": "005ff3730f30502f8c7ff8898d8e7198a324a4b2edb491b935c5765dc0294fe7",
+    "cases": {
+      "nova": {
+        "states": 5,
+        "browser_sha256": "25add8e6ccd67dbe7521d023ebecc6922ad2f583d9117cf3b80d5bfe1ad2c295",
+        "native_sha256": "d0f64436536240af8153d824dd0a8dd9590331debac100ea6a8977714465d4f0"
+      },
+      "nova-empty": {
+        "states": 5,
+        "browser_sha256": "25add8e6ccd67dbe7521d023ebecc6922ad2f583d9117cf3b80d5bfe1ad2c295",
+        "native_sha256": "32e9179a56ac9640811bc82ae89fe3230ec1edcc8485795984a2732ca67bef6c"
+      },
+      "vega": {
+        "states": 5,
+        "browser_sha256": "3153991d77631653bcc0b85195600809031efe44266d4701d2a4af3300307e16",
+        "native_sha256": "d0f64436536240af8153d824dd0a8dd9590331debac100ea6a8977714465d4f0"
+      },
+      "vega-empty": {
+        "states": 5,
+        "browser_sha256": "3153991d77631653bcc0b85195600809031efe44266d4701d2a4af3300307e16",
+        "native_sha256": "32e9179a56ac9640811bc82ae89fe3230ec1edcc8485795984a2732ca67bef6c"
+      }
+    }
+  },
+  "fieldset": {
+    "native_binary_sha256": "c42190d8bb6a8c73480c4460b2e8ec8833c80f083f11193d63acbba93395ca79",
+    "reference_sha256": "a4e85d1a4ecff90d55d7556bd418d79dbe538d32146461ef8d1a78f1c7adebe6",
+    "scenes": 88,
+    "states": 1224,
+    "differences": []
+  },
+  "source_hashes": {
+    "Cargo.toml": "89fba8c79530315eeb07e3546fa1efb8bfd8712f029cc247b1589be2136765a1",
+    "Cargo.lock": "2b14cb5cf2637ed3c210dd01b9a0577f7a6bddd62f77090719263c91d3c6d5af",
+    "src/radio_group.rs": "2bbc4be3573cc97d62194d4ab178729de5157073b724c942542d9dcbd2478bf4",
+    "upstream/base/radio-group.tsx": "c27fecb49f924d324d8c3d1354434508be0b59f202878d9713b8c1af1ebf5afa",
+    "reference/capture-radio-groups.mjs": "25d1e1c487fdbbcee96040b3d0bc8f38f273b87f216e5609411feb937ff966ca",
+    "reference/radio-groups.tsx": "a5644c623629de38d3f78628e91e11df100c081a3be226da5d5fc578fc2a90ed",
+    "examples/radio_groups.rs": "9537641cfdac844434c20ba64ba9d830e92027c63d104128a33135841cd1909e",
+    "examples/radio_reset.rs": "43307cf7b2f04c389ef1e12da23bb5b09007ce64d72155bebd76136f28dc8f00",
+    "tools/compare_radio_reset.py": "36cd7c34be06a0dc54a02de2e28e8862a05a942055b2aa66607aad6d2ab40571",
+    "examples/radio_fieldset.rs": "8256b58ff743ab7ebd424cea419651f6d0d78cf71aa0a48ca9ae7f58b8f2a994",
+    "examples/radio_fieldset/capture.rs": "5b2b4391f10801af0ffb6e6092e8471b6fae6f0713ee3b348286d39fb7b67279",
+    "tests/fixtures/radio-fieldset-browser.json": "a4e85d1a4ecff90d55d7556bd418d79dbe538d32146461ef8d1a78f1c7adebe6",
+    "examples/support/radio_fieldset_fixture.rs": "9deef17d2fa171e60dc8cfff669712d3d40232dbc635abb173eeec22dc4eceb2",
+    "src/radio_group/form.rs": "27b78efb5ba75f3ad4dd8c3c126169953a7cdf0040bce97037a43f184d864087",
+    "src/radio_group/item.rs": "d0a11c5483125441e2d621aca0fb4c1ca3f644c576c2ffbf4ecafe728634a76b",
+    "src/radio_group/member.rs": "b685356812139dbf926a1e2ac8ee1558d1a2b4c3f3df974fc34f70f172c44c55",
+    "src/radio_group/model.rs": "14c1df00926f785ab34dddcd4ad54510a3dbd3f4c2948ecede486528f08683b9",
+    "src/radio_group/state.rs": "62fa1a51f91e056c05d9210929b78416fc9744ff53546e68f76ff45f788ffff3"
+  },
+  "captures": {
+    "browser-radio-groups-nova.json": "25add8e6ccd67dbe7521d023ebecc6922ad2f583d9117cf3b80d5bfe1ad2c295",
+    "native-radio-groups-nova.json": "3b622ff729e00748129002d203a583132a026515a8d2112ebfd7526443d4923e",
+    "browser-radio-groups-nova.png": "b519f2cdd96c3d6060c1160b95120c91c621eef08ac404a0b5b38bfcc00f5662",
+    "native-radio-groups-nova.png": "ed9daf94cab06be41b086fe443bb96e7662f9411ea0ad35e922d42032156dd23",
+    "native-radio-reset-nova.json": "d0f64436536240af8153d824dd0a8dd9590331debac100ea6a8977714465d4f0",
+    "native-radio-reset-nova-empty.json": "32e9179a56ac9640811bc82ae89fe3230ec1edcc8485795984a2732ca67bef6c",
+    "browser-radio-groups-vega.json": "3153991d77631653bcc0b85195600809031efe44266d4701d2a4af3300307e16",
+    "native-radio-groups-vega.json": "ad34cea910a0499b7f2cf914e7ab2124e5a90c2c257576539b07e6f306193cac",
+    "browser-radio-groups-vega.png": "a1e0a33f2023983a1b7f1579118139f51963ea230b9e176df5962cfd755daa5a",
+    "native-radio-groups-vega.png": "8aea998477c5e252b54842511aff04f0d54ca189bcbf84c68f823a49f42ce33b",
+    "native-radio-reset-vega.json": "d0f64436536240af8153d824dd0a8dd9590331debac100ea6a8977714465d4f0",
+    "native-radio-reset-vega-empty.json": "32e9179a56ac9640811bc82ae89fe3230ec1edcc8485795984a2732ca67bef6c"
+  }
+}

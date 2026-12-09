@@ -54,6 +54,15 @@ failed first with the old value still selected despite the correct callback log.
 Lifetime/generation, explicit cancellation and reentrant authored publications
 continue to protect the commit.
 
+HTML form reset restores each hidden radio's original checkedness. The Base selection and the
+checked styling remain tied to the application's current value. The native form adapter
+previously read that rendered selection directly, so reset could leave the wrong submitted
+value and required state. The radio group now retains each mounted input's default and
+publishes the reset choice to both the form and typed submission. Keyboard activation of the
+already rendered selection re-establishes its native checkedness without another change
+callback. The comparison includes an initially empty required group, where reset clears the
+submitted entry and makes the group invalid again.
+
 Item contexts are weak. Native Core unmount callbacks may be delayed relative to
 Rust widget drop, so widget drop retires membership and typed values immediately;
 the eventual Core unmount callback is idempotent. The regression first reproduced
@@ -75,7 +84,7 @@ includes caption focus on read-only items, one change on selection, and
 author names reached through a wrapping group.
 [Specialized native controls](label.md#specialized-native-controls)
 
-## Evidence and remaining gates
+## Earlier FieldSet verification
 
 The independent browser host uses untouched pinned generated RadioGroup,
 RadioGroupItem, FieldSet and FieldLegend wrappers. Its source hashes include the
@@ -98,12 +107,9 @@ would otherwise report stale diagnostics. All three actual semantic roots must
 exist before capture. Binary/source hashes are recorded in
 [`screenshots/radio-fieldset.json`](screenshots/radio-fieldset.json).
 
-This is scope, form and callback acceptance, not full Radio Group conformance.
-The old whole-subtree FieldSet/Field/FieldLabel gates still need the remaining
-native participants migrated before removal. Physical pointer/keyboard behavior
-under those gates, portal/native ancestry boundaries, native hidden-input reset,
-whole-root opacity/ring overlap, full raster fidelity and Motion fidelity remain
-open. No registry entry is promoted by this checkpoint.
+At this checkpoint, the capture covered scoped form participation and pointer
+callbacks. It predated the hidden-input reset regression and the current
+Windows desktop verification.
 
 ```shell
 node reference/capture-radio-fieldset.mjs
@@ -115,7 +121,7 @@ python tools/capture_radio_fieldset.py --exe G:/Code/northstar-trading-app/targe
 The example path above uses this workspace's shared Cargo target directory; a
 standalone checkout should pass its own built Release executable path.
 
-## Validation checkpoint
+## Earlier validation checkpoint
 
 The locked Release workspace suite passes 757 tests (three existing ignored tests,
 73 suites). Formatting and strict workspace/all-target Release Clippy pass. A
@@ -124,5 +130,30 @@ differences and records the final executable hash. The existing Nova and Vega
 RadioGroup automation also passes arrow/Space/Enter, disabled-span focus,
 controlled, cancelled and reentrant pointer transactions and RTL navigation;
 its [separate regression record](screenshots/radio-fieldset-radio-regression.json)
-identifies the executable and fresh artifacts. These passes do not close the
-remaining full-component gates listed above.
+identifies the executable and fresh artifacts from that checkpoint.
+
+## Windows desktop acceptance
+
+- The current DX12 run repeated 88 FieldSet windows and matched all 1,224 input
+  scope, selection, validity, callback and FormData states.
+- Four reset windows matched 20 states across Nova and Vega, including the
+  default and initially empty required groups. The native test checks the typed
+  submission alongside the bound form and verifies rendered checkedness through
+  the actual radio semantic nodes.
+- Two ordinary component windows passed keyboard navigation, RTL, controlled
+  and vetoed pointer changes, and native disabled and read-only behavior. All
+  124 radio rectangles match within 0.011 logical px. The pointer driver clicks
+  the actual window coordinates so the expanded hit child can forward activation
+  to the owning radio. The strict semantic click helper checks exact hit IDs.
+
+[Current Windows and Chromium evidence](screenshots/radio-group-windows/evidence.json)
+
+Reproduce the reset path with `node reference/capture-radio-groups.mjs`, the
+Release DX12 `radio_reset` example, and
+`python tools/compare_radio_reset.py --exe <compiled executable>`.
+
+### Remaining platform and composition differences
+
+Broader overlapping Field/FieldSet pointer and focus cases, portal ancestry,
+arbitrary rendered roots, touch, other operating systems, and full raster and
+per-frame motion comparisons retain separate verification needs.
