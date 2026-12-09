@@ -1,0 +1,70 @@
+{
+  "renderer": "14eaafd974530353f3096c367b1a028fd2368cfa",
+  "backend": "Windows DX12",
+  "dpi": 96,
+  "browser": "158.0.8127.108",
+  "paths": 28,
+  "all_initial_states_equal": true,
+  "all_activations_zero": true,
+  "default_settled_differences": 24,
+  "controlled_settled_differences": 0,
+  "controlled_browser_switch": "--disable-features=ResamplingScrollEvents,ResampleScrollEventsForFling",
+  "quiet_release_regression": {
+    "paths": 40,
+    "states": 120,
+    "differences": 0
+  },
+  "source_sha256": {
+    "tests/fixtures/scroll-area-fling-cases.json": "eab3abe2dd7e85ef6d1181fee37344f245d4be211d65af7c75a379bb91ab679c",
+    "tests/fixtures/scroll-area-touch-browser.json": "aa52122053f14eb5c17ec06928f49d25c45b9e44a5ba465fa2c4e2413ebec26a",
+    "reference/capture-scroll-area-fling.mjs": "b66b430d8f1ea95592d14877403cecf652b41f0a5f929aa2602e09dabf312fa7",
+    "examples/scroll_area_focus.rs": "5e5e8469cf64d39916ae3c639e45d73913120f89b35c62f0644b8b049f0770f4",
+    "tools/capture_scroll_area_touch.ps1": "a1585cf23773c76fb37cc9c4484a7a9ea1ef178c4c67627aced6413b0c3e5dca",
+    "tools/windows_touch.cs": "61b92b0716d01f1e55f20208ea94c26d339d5a3dd00b2f47de1ffa87c57ff868",
+    "tools/compare_scroll_area_fling.py": "755dc1550992162ef1753be036ce2b023e8cfcad8b2a2c3be924859225882666"
+  },
+  "columns": [
+    "style",
+    "mode",
+    "case",
+    "initial",
+    "windows",
+    "chromium_default",
+    "chromium_without_prediction"
+  ],
+  "offset_format": "[outer [x,y], inner [x,y] or null], signed CSS coordinates",
+  "nova_light_single_feature_disabled": {
+    "ResamplingScrollEvents": {"fast-vertical": 274, "held-vertical": 85},
+    "ResampleScrollEventsForFling": {"fast-vertical": 280, "held-vertical": 93}
+  },
+  "reports": [
+    ["nova", "dark", "fast-diagonal", [[0, 0], null], [[122, 152], null], [[122, 158], null], [[122, 152], null]],
+    ["nova", "dark", "fast-horizontal", [[0, 25], null], [[113, 25], null], [[118, 25], null], [[113, 25], null]],
+    ["nova", "dark", "fast-rtl", [[-25, 50], null], [[-138, 50], null], [[-141, 50], null], [[-138, 50], null]],
+    ["nova", "dark", "fast-vertical", [[0, 0], null], [[0, 274], null], [[0, 279], null], [[0, 274], null]],
+    ["nova", "dark", "held-vertical", [[0, 0], null], [[0, 85], null], [[0, 93], null], [[0, 85], null]],
+    ["nova", "dark", "nested-edge", [[60, 200], [50, 165]], [[60, 200], [50, 258]], [[60, 200], [50, 258]], [[60, 200], [50, 258]]],
+    ["nova", "dark", "reverse-vertical", [[0, 275], null], [[0, 89], null], [[0, 86], null], [[0, 89], null]],
+    ["nova", "light", "fast-diagonal", [[0, 0], null], [[122, 152], null], [[122, 155], null], [[122, 152], null]],
+    ["nova", "light", "fast-horizontal", [[0, 25], null], [[113, 25], null], [[118, 25], null], [[113, 25], null]],
+    ["nova", "light", "fast-rtl", [[-25, 50], null], [[-138, 50], null], [[-143, 50], null], [[-138, 50], null]],
+    ["nova", "light", "fast-vertical", [[0, 0], null], [[0, 274], null], [[0, 282], null], [[0, 274], null]],
+    ["nova", "light", "held-vertical", [[0, 0], null], [[0, 85], null], [[0, 93], null], [[0, 85], null]],
+    ["nova", "light", "nested-edge", [[60, 200], [50, 165]], [[60, 200], [50, 258]], [[60, 200], [50, 258]], [[60, 200], [50, 258]]],
+    ["nova", "light", "reverse-vertical", [[0, 275], null], [[0, 89], null], [[0, 83], null], [[0, 89], null]],
+    ["vega", "dark", "fast-diagonal", [[0, 0], null], [[122, 152], null], [[122, 158], null], [[122, 152], null]],
+    ["vega", "dark", "fast-horizontal", [[0, 25], null], [[113, 25], null], [[118, 25], null], [[113, 25], null]],
+    ["vega", "dark", "fast-rtl", [[-25, 50], null], [[-138, 50], null], [[-143, 50], null], [[-138, 50], null]],
+    ["vega", "dark", "fast-vertical", [[0, 0], null], [[0, 274], null], [[0, 282], null], [[0, 274], null]],
+    ["vega", "dark", "held-vertical", [[0, 0], null], [[0, 85], null], [[0, 93], null], [[0, 85], null]],
+    ["vega", "dark", "nested-edge", [[60, 200], [50, 165]], [[60, 200], [50, 258]], [[60, 200], [50, 258]], [[60, 200], [50, 258]]],
+    ["vega", "dark", "reverse-vertical", [[0, 275], null], [[0, 89], null], [[0, 83], null], [[0, 89], null]],
+    ["vega", "light", "fast-diagonal", [[0, 0], null], [[122, 152], null], [[122, 158], null], [[122, 152], null]],
+    ["vega", "light", "fast-horizontal", [[0, 25], null], [[113, 25], null], [[118, 25], null], [[113, 25], null]],
+    ["vega", "light", "fast-rtl", [[-25, 50], null], [[-138, 50], null], [[-141, 50], null], [[-138, 50], null]],
+    ["vega", "light", "fast-vertical", [[0, 0], null], [[0, 274], null], [[0, 282], null], [[0, 274], null]],
+    ["vega", "light", "held-vertical", [[0, 0], null], [[0, 85], null], [[0, 93], null], [[0, 85], null]],
+    ["vega", "light", "nested-edge", [[60, 200], [50, 165]], [[60, 200], [50, 258]], [[60, 200], [50, 258]], [[60, 200], [50, 258]]],
+    ["vega", "light", "reverse-vertical", [[0, 275], null], [[0, 89], null], [[0, 85], null], [[0, 89], null]]
+  ]
+}

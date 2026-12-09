@@ -129,7 +129,7 @@ pub(super) fn install(
                 _ => None,
             };
             if let Some(navigation) = navigation {
-                c.keyboard().press(&c, navigation)?;
+                c.viewport_motion().press(&c, navigation)?;
             }
         }
         Ok(())
@@ -143,7 +143,7 @@ pub(super) fn install(
         if e.event.focused == viewport_id && shifted.get() {
             return Ok(true);
         }
-        if c.keyboard().press(&c, e.event.navigation)? {
+        if c.viewport_motion().press(&c, e.event.navigation)? {
             e.request_redraw();
             return Ok(true);
         }

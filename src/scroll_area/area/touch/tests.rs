@@ -27,24 +27,24 @@ fn one_pan_claims_after_slop_and_keeps_the_inner_owner_at_its_edge() {
                 .touch_route(outer_id, [inner_id, outer_id].into_iter())
                 .is_none()
         );
-        let mut drag = Pan::new(Vec2::ZERO, route());
-        assert!(drag.update(Vec2::new(0., -15.)).is_none());
-        let first = drag.update(Vec2::new(0., -21.)).unwrap();
+        let mut drag = Pan::new(Vec2::ZERO, route(), None);
+        assert!(drag.update(Vec2::new(0., -15.), None).is_none());
+        let first = drag.update(Vec2::new(0., -21.), None).unwrap();
         assert!(first.claim);
         let (target, offset) = first.scroll.unwrap();
         assert!(Rc::ptr_eq(&target.0, &inner.0));
         assert_eq!(offset, (50., 246.));
         target.scroll_to(offset.0, offset.1).unwrap();
-        let next = drag.update(Vec2::new(0., -64.)).unwrap();
+        let next = drag.update(Vec2::new(0., -64.), None).unwrap();
         assert!(!next.claim);
         let (target, offset) = next.scroll.unwrap();
         assert!(Rc::ptr_eq(&target.0, &inner.0));
         assert_eq!(offset, (50., 258.));
         target.scroll_to(offset.0, offset.1).unwrap();
 
-        let mut next_drag = Pan::new(Vec2::ZERO, route());
+        let mut next_drag = Pan::new(Vec2::ZERO, route(), None);
         let (target, offset) = next_drag
-            .update(Vec2::new(0., -64.))
+            .update(Vec2::new(0., -64.), None)
             .unwrap()
             .scroll
             .unwrap();

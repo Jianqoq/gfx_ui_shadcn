@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Threading;
 
@@ -142,6 +143,45 @@ public static class WindowsTouch
         if (xs.Length == 0 || xs.Length != ys.Length || interval <= 0 || hold < 0)
             throw new ArgumentException("A touch trace needs matching coordinates and valid timing");
         Gesture(xs, ys, interval, hold, -1, beforeRelease);
+    }
+
+    public static void TimedTrace(int[] xs, int[] ys, int interval, int release)
+    {
+        if (xs.Length < 2 || xs.Length != ys.Length || interval <= 0 || release <= 0)
+            throw new ArgumentException("A timed trace needs matching coordinates and valid timing");
+
+        var frame = new TouchInfo[1];
+        var start = Stopwatch.GetTimestamp();
+        int sent = 0;
+        try
+        {
+            for (int i = 0; i < xs.Length; i++)
+            {
+                frame[0] = Contact(0, InRange | InContact | (i == 0 ? Down : Update), xs[i], ys[i]);
+                frame[0].pointer.performanceCount = (ulong)WaitForSample(start, i * interval);
+                Check(InjectTouchInput(1, frame), "Timed touch sample");
+                sent++;
+            }
+        }
+        finally
+        {
+            if (sent > 0)
+            {
+                var elapsed = (sent - 1) * interval + release;
+                frame[0] = Contact(0, Up, xs[sent - 1], ys[sent - 1]);
+                frame[0].pointer.performanceCount = (ulong)WaitForSample(start, elapsed);
+                Check(InjectTouchInput(1, frame), "Timed touch up");
+            }
+        }
+    }
+
+    static long WaitForSample(long start, int offset)
+    {
+        var stamp = start + Stopwatch.Frequency * offset / 1000;
+        var remaining = (stamp - Stopwatch.GetTimestamp()) * 1000 / Stopwatch.Frequency;
+        if (remaining > 4) Thread.Sleep((int)(remaining - 3));
+        while (Stopwatch.GetTimestamp() < stamp) Thread.SpinWait(12);
+        return stamp;
     }
 
     static TouchInfo Contact(uint id, uint flags, int x, int y)

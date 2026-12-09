@@ -1,6 +1,7 @@
-//! The viewport owns keyboard destinations. Motion owns time, easing and velocity.
+//! A viewport shares one Motion binding between keyboard scrolling and touch inertia.
 use super::{
     ScrollAreaContext, ScrollAreaSnapshot, WHEEL_PIXELS,
+    fling::Fling,
     geometry::round_scroll_offset,
     model::Model,
     scroll_timing::{SCROLL_EPSILON, keyframes, retarget_timing},
@@ -10,7 +11,7 @@ use gfx_ui::{
     build::BuildContext,
     ids::ElementId,
     interaction::component_event::ScrollNavigation,
-    motion::{MotionPolicy, binding::NumberMotion},
+    motion::{Ease, MotionPolicy, binding::NumberMotion},
 };
 use std::{cell::Cell, rc::Weak, time::Duration};
 
@@ -18,10 +19,17 @@ const KEYBOARD_TIME: Duration = Duration::from_millis(150);
 
 #[derive(Clone, Copy)]
 struct Segment {
+    kind: SegmentKind,
     origin: [f64; 2],
     current: [f64; 2],
     target: [f64; 2],
     generation: u64,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum SegmentKind {
+    Keyboard,
+    Fling,
 }
 
 impl Segment {
@@ -33,16 +41,17 @@ impl Segment {
     }
 }
 
-pub(super) struct KeyboardScroll {
+pub(super) struct ViewportMotion {
     track: NumberMotion,
     segment: Cell<Option<Segment>>,
     generation: Cell<u64>,
     sampled_generation: Cell<u64>,
     sampled_displacement: Cell<f64>,
+    sampled_kind: Cell<SegmentKind>,
     animated: Cell<bool>,
 }
 
-impl KeyboardScroll {
+impl ViewportMotion {
     pub fn new(ctx: &mut BuildContext, owner: ElementId, model: Weak<Model>) -> Self {
         let errors = ctx.error_reporter();
         let completion = model.clone();
@@ -52,8 +61,8 @@ impl KeyboardScroll {
             .property(keyframes(0., 1.), move |progress| {
                 if let Some(model) = model.upgrade() {
                     let context = ScrollAreaContext(model);
-                    if let Some(keyboard) = context.0.keyboard.get() {
-                        match keyboard.apply(&context, f64::from(progress)) {
+                    if let Some(motion) = context.0.viewport_motion.get() {
+                        match motion.apply(&context, f64::from(progress)) {
                             Ok(()) => errors.clear(),
                             Err(error) => errors.report(error),
                         }
@@ -62,12 +71,12 @@ impl KeyboardScroll {
             })
             .on_complete(move || {
                 if let Some(model) = completion.upgrade()
-                    && let Some(keyboard) = model.keyboard.get()
-                    && keyboard.segment.get().is_some_and(|segment| {
-                        segment.generation == keyboard.sampled_generation.get()
+                    && let Some(motion) = model.viewport_motion.get()
+                    && motion.segment.get().is_some_and(|segment| {
+                        segment.generation == motion.sampled_generation.get()
                     })
                 {
-                    keyboard.segment.set(None);
+                    motion.segment.set(None);
                 }
             })
             .build_with_velocity_trigger();
@@ -78,6 +87,7 @@ impl KeyboardScroll {
             generation: Cell::new(0),
             sampled_generation: Cell::new(0),
             sampled_displacement: Cell::new(0.),
+            sampled_kind: Cell::new(SegmentKind::Keyboard),
             animated: Cell::new(true),
         }
     }
@@ -88,7 +98,10 @@ impl KeyboardScroll {
         navigation: ScrollNavigation,
     ) -> anyhow::Result<bool> {
         let snapshot = context.snapshot()?;
-        let previous = self.segment.get();
+        let previous = self
+            .segment
+            .get()
+            .filter(|s| s.kind == SegmentKind::Keyboard);
         let offset = to_point(snapshot.offset);
         let current = previous.map_or(offset, |segment| segment.current);
         let base = clamp(previous.map_or(offset, |segment| segment.target), snapshot);
@@ -96,38 +109,89 @@ impl KeyboardScroll {
             return Ok(false);
         };
         if target == base {
-            return Ok(previous.is_some());
+            return Ok(previous.is_some() || self.cancel_fling());
         }
         context.0.activity.input()?;
         let displacement = dominant([target[0] - current[0], target[1] - current[1]]);
         if !self.animated.get() || displacement.abs() < SCROLL_EPSILON {
             self.cancel();
-            context.set_keyboard_offset(target[0] as f32, target[1] as f32)?;
+            context.set_motion_offset(target[0] as f32, target[1] as f32)?;
             return Ok(true);
         }
         // Several keys can queue in one frame. The installed track's velocity still belongs
         // to the sampled segment until Motion consumes the replacement.
-        let velocity = if previous.is_some() {
+        let velocity = if previous.is_some() && self.sampled_kind.get() == SegmentKind::Keyboard {
             self.sampled_displacement.get() * self.track.velocity().unwrap_or(0.)
         } else {
             0.
         };
         let (duration, easing) = retarget_timing(KEYBOARD_TIME, displacement, velocity);
+        self.start(
+            context,
+            SegmentKind::Keyboard,
+            current,
+            target,
+            duration,
+            easing,
+        )?;
+        Ok(true)
+    }
+
+    pub fn fling(
+        &self,
+        context: &ScrollAreaContext,
+        velocity: [f64; 2],
+        window: Option<(f32, f32)>,
+    ) -> anyhow::Result<()> {
+        if !self.animated.get() {
+            return Ok(());
+        }
+        let snapshot = context.snapshot()?;
+        let Some(fling) = Fling::from_velocity(velocity, window.unwrap_or(snapshot.viewport))
+        else {
+            return Ok(());
+        };
+        let origin = to_point(snapshot.offset);
+        let target = std::array::from_fn(|i| origin[i] + fling.distance[i]);
+        if clamp(target, snapshot) != origin {
+            context.0.activity.input()?;
+            self.start(
+                context,
+                SegmentKind::Fling,
+                origin,
+                target,
+                fling.duration,
+                fling.easing,
+            )?;
+        }
+        Ok(())
+    }
+
+    fn start(
+        &self,
+        context: &ScrollAreaContext,
+        kind: SegmentKind,
+        origin: [f64; 2],
+        target: [f64; 2],
+        duration: Duration,
+        easing: Ease,
+    ) -> anyhow::Result<()> {
         anyhow::ensure!(
             self.track
                 .animate(easing, duration, Duration::ZERO, keyframes(0., 1.)),
-            "Scroll Area keyboard motion has retired"
+            "Scroll Area viewport motion has retired"
         );
         let generation = self.generation.get().wrapping_add(1);
         self.generation.set(generation);
         self.segment.set(Some(Segment {
-            origin: current,
-            current,
+            kind,
+            origin,
+            current: origin,
             target,
             generation,
         }));
         context.0.request_redraw();
-        Ok(true)
+        Ok(())
     }
 
     fn apply(&self, context: &ScrollAreaContext, progress: f64) -> anyhow::Result<()> {
@@ -140,6 +204,7 @@ impl KeyboardScroll {
         });
         self.sampled_generation.set(segment.generation);
         self.sampled_displacement.set(segment.dominant_delta());
+        self.sampled_kind.set(segment.kind);
         self.segment.set(Some(segment));
         let offset = to_point(snapshot.offset);
         let mut position = clamp(segment.current, snapshot);
@@ -155,7 +220,24 @@ impl KeyboardScroll {
                 round_scroll_offset(position[axis] * sign) * sign
             };
         }
-        context.set_keyboard_offset(position[0] as f32, position[1] as f32)?;
+        context.set_motion_offset(position[0] as f32, position[1] as f32)?;
+        // Clip the sampled position, not the destination. Rescaling the destination changes
+        // speed as a short viewport approaches an edge, and can incorrectly hand off to a parent.
+        let maximum = to_point(snapshot.maximum());
+        if segment.kind == SegmentKind::Fling
+            && (0..2).all(|i| {
+                let delta = segment.target[i] - segment.origin[i];
+                delta == 0.
+                    || delta.is_sign_positive() && segment.current[i] >= maximum[i]
+                    || delta.is_sign_negative() && segment.current[i] <= 0.
+            })
+            && self
+                .segment
+                .get()
+                .is_some_and(|active| active.generation == segment.generation)
+        {
+            self.cancel();
+        }
         Ok(())
     }
 
@@ -183,9 +265,22 @@ impl KeyboardScroll {
         self.animated.set(animated);
         if !animated && let Some(segment) = self.segment.get() {
             self.cancel();
-            context.set_keyboard_offset(segment.target[0] as f32, segment.target[1] as f32)?;
+            if segment.kind == SegmentKind::Keyboard {
+                context.set_motion_offset(segment.target[0] as f32, segment.target[1] as f32)?;
+            }
         }
         Ok(())
+    }
+
+    pub fn cancel_fling(&self) -> bool {
+        let active = self
+            .segment
+            .get()
+            .is_some_and(|s| s.kind == SegmentKind::Fling);
+        if active {
+            self.cancel();
+        }
+        active
     }
 
     pub fn cancel(&self) {
@@ -266,7 +361,7 @@ mod tests {
             crate::test_frames::idle(area.as_mut(), ctx, (238., 158.)).unwrap();
             let scroll = area.context();
             let owner = area.inner.root.id();
-            let input = scroll.keyboard();
+            let input = scroll.viewport_motion();
             let y = || scroll.snapshot().unwrap().offset.1;
             scroll.scroll_to(50., 100.).unwrap();
             for _ in 0..2 {
@@ -303,7 +398,7 @@ mod tests {
             crate::test_frames::idle(area.as_mut(), ctx, (238., 158.)).unwrap();
             let scroll = area.context();
             let owner = area.inner.root.id();
-            let input = scroll.keyboard();
+            let input = scroll.viewport_motion();
             scroll.scroll_to(50., 100.).unwrap();
             input.press(&scroll, ScrollNavigation::End).unwrap();
             seek(ctx, owner, 60);
@@ -322,6 +417,71 @@ mod tests {
             assert_eq!(scroll.snapshot().unwrap().offset, (20., 224.));
             seek(ctx, owner, 150);
             assert_eq!(scroll.snapshot().unwrap().offset, (20., 224.));
+        });
+    }
+
+    #[test]
+    fn touch_momentum_clips_at_the_edge_without_stretching_the_curve() {
+        with_build_context(|ctx| {
+            let mut area = ScrollArea::<Rect>::build(ctx).unwrap();
+            area.width(px(238.)).height(px(158.));
+            area.content_mut().width(px(360.)).height(px(520.));
+            area.configure(ctx, &Theme::default(), Default::default())
+                .unwrap();
+            crate::test_frames::idle(area.as_mut(), ctx, (238., 158.)).unwrap();
+            let scroll = area.context();
+            let owner = area.inner.root.id();
+            let motion = scroll.viewport_motion();
+            scroll.scroll_to(30.25, 335.).unwrap();
+            motion
+                .fling(&scroll, [0., 1000.], Some((540., 320.)))
+                .unwrap();
+            seek(ctx, owner, 45);
+            assert_eq!(scroll.snapshot().unwrap().offset, (30.25, 362.));
+            assert!(motion.segment.get().is_none());
+            motion
+                .fling(&scroll, [0., 1000.], Some((540., 320.)))
+                .unwrap();
+            assert!(motion.segment.get().is_none());
+        });
+    }
+
+    #[test]
+    fn keyboard_and_instant_policy_take_over_at_the_current_touch_position() {
+        with_build_context(|ctx| {
+            let mut area = ScrollArea::<Rect>::build(ctx).unwrap();
+            let theme = Theme::default();
+            area.width(px(238.)).height(px(158.));
+            area.content_mut().width(px(360.)).height(px(520.));
+            area.configure(ctx, &theme, Default::default()).unwrap();
+            crate::test_frames::idle(area.as_mut(), ctx, (238., 158.)).unwrap();
+            let scroll = area.context();
+            let owner = area.inner.root.id();
+            let motion = scroll.viewport_motion();
+            scroll.scroll_to(30.25, 10.).unwrap();
+            motion
+                .fling(&scroll, [0., 1000.], Some((540., 320.)))
+                .unwrap();
+            seek(ctx, owner, 60);
+            let offset = scroll.snapshot().unwrap().offset;
+            assert!((10. ..199.).contains(&offset.1));
+            assert!(motion.press(&scroll, ScrollNavigation::Down).unwrap());
+            seek(ctx, owner, 150);
+            assert_eq!(scroll.snapshot().unwrap().offset, (30.25, offset.1 + 40.));
+
+            motion
+                .fling(&scroll, [0., 1000.], Some((540., 320.)))
+                .unwrap();
+            seek(ctx, owner, 60);
+            let offset = scroll.snapshot().unwrap().offset;
+            theme.motion.set(MotionPolicy::Instant);
+            seek(ctx, owner, 500);
+            assert_eq!(scroll.snapshot().unwrap().offset, offset);
+            assert!(motion.segment.get().is_none());
+            motion
+                .fling(&scroll, [0., 1000.], Some((540., 320.)))
+                .unwrap();
+            assert!(motion.segment.get().is_none());
         });
     }
 }

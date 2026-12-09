@@ -33,6 +33,7 @@ mod keyboard;
 const FIXTURES: &str = include_str!("../tests/fixtures/scroll-area-focus-cases.json");
 const REFERENCE: &str = "tests/fixtures/scroll-area-focus-browser.json";
 const TOUCH_CASES: &str = include_str!("../tests/fixtures/scroll-area-touch-cases.json");
+const FLING_CASES: &str = include_str!("../tests/fixtures/scroll-area-fling-cases.json");
 
 fn choice() -> (String, String, String) {
     (
@@ -126,10 +127,15 @@ impl WidgetInit for Scene {
         let touch = std::env::var("SHADCN_SCROLL_TOUCH")
             .ok()
             .map(|id| {
-                serde_json::from_str::<Vec<Value>>(TOUCH_CASES)?
-                    .into_iter()
-                    .find(|case| case["id"] == id)
-                    .ok_or_else(|| anyhow::anyhow!("Unknown touch case {id}"))
+                for cases in [TOUCH_CASES, FLING_CASES] {
+                    if let Some(case) = serde_json::from_str::<Vec<Value>>(cases)?
+                        .into_iter()
+                        .find(|case| case["id"] == id)
+                    {
+                        return Ok(case);
+                    }
+                }
+                anyhow::bail!("Unknown touch case {id}")
             })
             .transpose()?;
         let theme = Theme::new(

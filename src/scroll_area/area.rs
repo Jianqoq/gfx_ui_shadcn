@@ -269,9 +269,10 @@ fn before<C: Widget + StyleExt + 'static>(
     let visible = v.inner.before_compute_layout(ctx, parent_visible)?;
     // A visible parent can contain a hidden area. Retire hover from effective visibility.
     v.pointer.set_enabled(visible);
-    v.touch.set_enabled(visible && v.user_scroll.get_val());
+    v.touch
+        .prepare(visible && v.user_scroll.get_val(), ctx.viewport_size());
     if !visible {
-        v.context.keyboard().cancel();
+        v.context.viewport_motion().cancel();
         if v.context.0.activity.state.get_val().hovering {
             v.context.0.activity.hover(false)?;
         }
@@ -380,7 +381,7 @@ impl<C: Widget + StyleExt + 'static> ScrollArea<C> {
             enabled.set_if_changed(value);
             focusable.set_if_changed(value);
             if !value {
-                context.keyboard().cancel();
+                context.viewport_motion().cancel();
             }
         });
     }
@@ -447,7 +448,7 @@ impl<C: Widget + StyleExt + 'static> ScrollArea<C> {
         let context = self.context.clone();
         let errors = ctx.error_reporter();
         self.bindings.watch(&theme.motion, move |policy| {
-            if let Err(error) = context.keyboard().set_policy(&context, policy) {
+            if let Err(error) = context.viewport_motion().set_policy(&context, policy) {
                 errors.report(error);
             }
         });

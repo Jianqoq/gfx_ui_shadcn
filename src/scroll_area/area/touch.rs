@@ -3,6 +3,7 @@ use crate::{
     direction::Direction,
     scroll_area::{
         ScrollAreaContext, ScrollAreaSnapshot,
+        fling::VelocitySamples,
         geometry::round_scroll_offset,
         nesting::{ScrollViewports, TouchViewport},
     },
@@ -13,7 +14,11 @@ use gfx_ui::{
     interaction::{TouchObserver, TouchPhase, WindowTouch},
     lib::peniko::kurbo::Vec2,
 };
-use std::{cell::RefCell, rc::Rc};
+use std::{
+    cell::{Cell, RefCell},
+    rc::Rc,
+    time::Duration,
+};
 
 const TOUCH_SLOP: f64 = 15.;
 const RAIL_RATIO: f64 = 1.25;
@@ -21,6 +26,7 @@ const RAIL_CHANNEL: f64 = TOUCH_SLOP * 1.5 * 3.;
 
 pub(super) struct TouchPan {
     observer: TouchObserver,
+    window: Rc<Cell<Option<(f32, f32)>>>,
     gesture: Rc<RefCell<Option<Pan>>>,
 }
 
@@ -29,42 +35,65 @@ impl TouchPan {
         let registry = ScrollViewports::window(ctx);
         let gesture = Rc::new(RefCell::<Option<Pan>>::new(None));
         let input = gesture.clone();
+        let window: Rc<Cell<Option<(f32, f32)>>> = Rc::default();
+        let window_size = window.clone();
         let observer = ctx.touch_observer(owner, move |event| {
             let position = touch_position(event);
+            let time = event.sample_time();
             match event.phase {
                 TouchPhase::Started => {
                     let route = registry
                         .upgrade()
                         .and_then(|registry| registry.touch_route(owner, event.origin_path()));
-                    input.replace(route.map(|route| Pan::new(position, route)));
+                    input.replace(route.map(|route| {
+                        for viewport in &route {
+                            if let Some(context) = viewport.context() {
+                                context.viewport_motion().cancel_fling();
+                            }
+                        }
+                        Pan::new(position, route, time)
+                    }));
                 }
                 TouchPhase::Moved => {
                     // Release the gesture borrow before scroll observers can change visibility.
                     let movement = input
                         .borrow_mut()
                         .as_mut()
-                        .and_then(|pan| pan.update(position));
+                        .and_then(|pan| pan.update(position, time));
                     if let Some(movement) = movement {
                         if movement.claim {
                             event.contact().claim();
                         }
                         if let Some((context, offset)) = movement.scroll {
-                            context.keyboard().cancel();
+                            context.viewport_motion().cancel();
                             context.0.activity.input()?;
                             context.scroll_to(offset.0, offset.1)?;
                         }
                     }
                 }
-                TouchPhase::Ended | TouchPhase::Cancelled => {
+                TouchPhase::Ended => {
+                    let pan = input.take();
+                    if let Some((context, velocity)) = pan.and_then(|pan| pan.release(time)) {
+                        context
+                            .viewport_motion()
+                            .fling(&context, velocity, window_size.get())?;
+                    }
+                }
+                TouchPhase::Cancelled => {
                     input.replace(None);
                 }
             }
             Ok(())
         })?;
-        Ok(Self { observer, gesture })
+        Ok(Self {
+            observer,
+            gesture,
+            window,
+        })
     }
 
-    pub fn set_enabled(&self, enabled: bool) {
+    pub fn prepare(&self, enabled: bool, window: Option<(f32, f32)>) {
+        self.window.set(window);
         if !enabled {
             self.gesture.replace(None);
         }
@@ -131,6 +160,7 @@ struct Pan {
     route: Vec<TouchViewport>,
     target: Option<usize>,
     remainder: Vec2,
+    samples: VelocitySamples,
 }
 
 struct Movement {
@@ -139,7 +169,9 @@ struct Movement {
 }
 
 impl Pan {
-    fn new(origin: Vec2, route: Vec<TouchViewport>) -> Self {
+    fn new(origin: Vec2, route: Vec<TouchViewport>, time: Option<Duration>) -> Self {
+        let mut samples = VelocitySamples::default();
+        samples.record(time, origin);
         Self {
             origin,
             previous: origin,
@@ -148,10 +180,12 @@ impl Pan {
             route,
             target: None,
             remainder: Vec2::ZERO,
+            samples,
         }
     }
 
-    fn update(&mut self, position: Vec2) -> Option<Movement> {
+    fn update(&mut self, position: Vec2, time: Option<Duration>) -> Option<Movement> {
+        self.samples.record(time, position);
         let total = self.origin - position;
         let claim = !self.recognized;
         let delta = if claim {
@@ -188,6 +222,20 @@ impl Pan {
             Some((context, (rounded.x as f32, rounded.y as f32)))
         });
         Some(Movement { claim, scroll })
+    }
+
+    fn release(self, time: Option<Duration>) -> Option<(ScrollAreaContext, [f64; 2])> {
+        let context = self.route[self.target?].context()?;
+        let mut velocity = -self.samples.release(time)?;
+        match self.rail {
+            Rail::Horizontal(_) => velocity.y = 0.,
+            Rail::Vertical(_) => velocity.x = 0.,
+            Rail::Pending | Rail::Free => {}
+        }
+        if context.snapshot().ok()?.direction == Direction::Rtl {
+            velocity.x = -velocity.x;
+        }
+        Some((context, [velocity.x, velocity.y]))
     }
 }
 

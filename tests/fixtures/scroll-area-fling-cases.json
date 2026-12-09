@@ -1,0 +1,9 @@
+[
+  {"id":"fast-vertical","fixture":"far","outer":[0,0],"origin":[141,128],"path":[[0,0],[0,-20],[0,-40],[0,-60],[0,-80],[0,-100]],"interval":20,"release":9},
+  {"id":"held-vertical","fixture":"far","outer":[0,0],"origin":[141,128],"path":[[0,0],[0,-20],[0,-40],[0,-60],[0,-80],[0,-100]],"interval":20,"release":180},
+  {"id":"reverse-vertical","fixture":"far","outer":[0,275],"origin":[141,30],"path":[[0,0],[0,16],[0,32],[0,48],[0,64],[0,80]],"interval":20,"release":9},
+  {"id":"fast-horizontal","fixture":"far","outer":[0,25],"origin":[141,128],"path":[[0,0],[-12,0],[-24,0],[-36,0],[-48,0],[-60,0]],"interval":20,"release":9},
+  {"id":"fast-rtl","fixture":"fractional-center-rtl","outer":[25,50],"origin":[65,128],"path":[[0,0],[12,0],[24,0],[36,0],[48,0],[60,0]],"interval":20,"release":9},
+  {"id":"fast-diagonal","fixture":"far","outer":[0,0],"origin":[141,128],"path":[[0,0],[-14,-14],[-28,-28],[-42,-42],[-56,-56],[-70,-70]],"interval":20,"release":9},
+  {"id":"nested-edge","fixture":"nested","outer":[60,200],"inner":[50,165],"origin":[50,70],"path":[[0,0],[0,-12],[0,-24],[0,-36],[0,-48],[0,-60]],"interval":20,"release":9}
+]

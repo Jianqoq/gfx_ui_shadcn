@@ -1,4 +1,4 @@
-param([Parameter(Mandatory = $true)][string]$Executable, [string]$CaseId)
+param([Parameter(Mandatory = $true)][string]$Executable, [string]$CaseId, [switch]$Fling)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
@@ -10,7 +10,8 @@ $element = [System.Windows.Automation.AutomationElement]
 $scope = [System.Windows.Automation.TreeScope]::Descendants
 $exe = (Resolve-Path -LiteralPath $Executable).Path
 $root = Split-Path -Parent $PSScriptRoot
-$cases = Get-Content -LiteralPath (Join-Path $root 'tests/fixtures/scroll-area-touch-cases.json') -Raw | ConvertFrom-Json
+$matrix = if ($Fling) { 'fling' } else { 'touch' }
+$cases = Get-Content -LiteralPath (Join-Path $root "tests/fixtures/scroll-area-$matrix-cases.json") -Raw | ConvertFrom-Json
 if ($CaseId) { $cases = @($cases | Where-Object id -eq $CaseId) }
 if (!$cases) { throw 'No matching Scroll Area touch case' }
 
@@ -86,10 +87,15 @@ function Measure-Touch($Case, [string]$Style, [string]$Mode) {
             throw "Fixture does not own the foreground touch point for $Style $Mode $($Case.id)"
         }
         $state = @{ held = $null }
-        $duration = if ($xs.Length -eq 1) { 45 } else { 55 }
-        $hold = if ($xs.Length -eq 1) { 0 } else { 3 }
-        [WindowsTouch]::Trace($xs, $ys, $duration, $hold, [Action]{ $state.held = Read-State })
-        Start-Sleep -Milliseconds 300
+        if ($Fling) {
+            [WindowsTouch]::TimedTrace($xs, $ys, $Case.interval, $Case.release)
+            Start-Sleep -Milliseconds 2300
+        } else {
+            $duration = if ($xs.Length -eq 1) { 45 } else { 55 }
+            $hold = if ($xs.Length -eq 1) { 0 } else { 3 }
+            [WindowsTouch]::Trace($xs, $ys, $duration, $hold, [Action]{ $state.held = Read-State })
+            Start-Sleep -Milliseconds 300
+        }
         if ([WindowsTouch]::GetForegroundWindow() -ne $process.MainWindowHandle) { throw 'Fixture lost the foreground during its touch trace' }
         [ordered]@{ style = $Style; mode = $Mode; id = $Case.id; dpi = $dpi; initial = $initial; held = $state.held; settled = (Read-State) }
     } finally {
@@ -110,6 +116,7 @@ $reports = @(foreach ($style in 'nova', 'vega') {
         }
     }
 })
-$out = Join-Path $root $(if ($CaseId) { "artifacts/scroll-area-touch-$CaseId-native.json" } else { 'artifacts/scroll-area-touch-native.json' })
+$suffix = if ($CaseId) { "-$CaseId" } else { '' }
+$out = Join-Path $root "artifacts/scroll-area-$matrix$suffix-native.json"
 [IO.Directory]::CreateDirectory((Split-Path $out)) | Out-Null
 [IO.File]::WriteAllText($out, ((ConvertTo-Json @{ reports = $reports } -Depth 9) + "`n"))

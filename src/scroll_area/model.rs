@@ -1,7 +1,7 @@
 use super::{
     activity::{Activity, ScrollActivity},
-    keyboard::KeyboardScroll,
     rails::Rails,
+    viewport_motion::ViewportMotion,
 };
 use crate::{direction::Direction, owner::Owner};
 use gfx_ui::{
@@ -108,7 +108,7 @@ pub(super) struct Model {
     alive: Rc<Cell<bool>>,
     pub snapshot: StateCell<ScrollAreaSnapshot>,
     pub activity: Rc<Activity>,
-    pub keyboard: OnceCell<KeyboardScroll>,
+    pub viewport_motion: OnceCell<ViewportMotion>,
     pub viewport_direction: StateCell<Direction>,
     pub corner: StateCell<(f32, f32)>,
     pub rails: Rc<Rails>,
@@ -155,7 +155,7 @@ impl ScrollAreaContext {
         let model = Rc::new(Model {
             owner: Owner::new(ctx, root, "Scroll Area")?,
             activity: Activity::new(ctx, root)?,
-            keyboard: OnceCell::new(),
+            viewport_motion: OnceCell::new(),
             viewport_direction,
             alive,
             snapshot: StateCell::default(),
@@ -166,8 +166,8 @@ impl ScrollAreaContext {
             redraw: root.get_base().get_redraw_signal(),
         });
         model
-            .keyboard
-            .get_or_init(|| KeyboardScroll::new(ctx, root.id(), Rc::downgrade(&model)));
+            .viewport_motion
+            .get_or_init(|| ViewportMotion::new(ctx, root.id(), Rc::downgrade(&model)));
         Ok(Self(model))
     }
     pub(super) fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
@@ -181,8 +181,11 @@ impl ScrollAreaContext {
         self.live()?;
         Ok(self.0.snapshot.get_val())
     }
-    pub(super) fn keyboard(&self) -> &KeyboardScroll {
-        self.0.keyboard.get().expect("Scroll Area keyboard binding")
+    pub(super) fn viewport_motion(&self) -> &ViewportMotion {
+        self.0
+            .viewport_motion
+            .get()
+            .expect("Scroll Area viewport motion binding")
     }
     /// Commit the CSS coordinate system at the fallible preparation barrier. The browser keeps
     /// signed scrollLeft and clamps it to the new bounds; it does not preserve an inline distance.
@@ -192,7 +195,7 @@ impl ScrollAreaContext {
         if old.direction == direction {
             return Ok(false);
         }
-        self.keyboard().cancel();
+        self.viewport_motion().cancel();
         let mut next = old;
         next.direction = direction;
         next.offset.0 = next.inline_offset(old.scroll_left());
@@ -207,11 +210,11 @@ impl ScrollAreaContext {
         self.set_offset(x, y, true)
     }
 
-    pub(super) fn set_keyboard_offset(&self, x: f32, y: f32) -> anyhow::Result<bool> {
+    pub(super) fn set_motion_offset(&self, x: f32, y: f32) -> anyhow::Result<bool> {
         self.set_offset(x, y, false)
     }
 
-    fn set_offset(&self, x: f32, y: f32, adjust_keyboard: bool) -> anyhow::Result<bool> {
+    fn set_offset(&self, x: f32, y: f32, adjust_motion: bool) -> anyhow::Result<bool> {
         self.live()?;
         anyhow::ensure!(
             x.is_finite() && y.is_finite(),
@@ -222,10 +225,10 @@ impl ScrollAreaContext {
         let m = s.maximum();
         s.offset = (x.clamp(0., m.0), y.clamp(0., m.1));
         let changed = previous != s.offset;
+        if adjust_motion && !self.viewport_motion().cancel_fling() && changed {
+            self.viewport_motion().adjust(previous, s.offset);
+        }
         if changed {
-            if adjust_keyboard {
-                self.keyboard().adjust(previous, s.offset);
-            }
             self.0.activity.scroll_event(s.offset)?;
             self.0.snapshot.set(s);
             self.0.request_redraw();
