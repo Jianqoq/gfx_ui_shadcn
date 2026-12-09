@@ -5347,9 +5347,12 @@
         "docs/screenshots/native-toast-vega-dark-360-collapsed.png",
         "docs/screenshots/browser-toast-vega-dark-360-updated.png",
         "docs/screenshots/native-toast-vega-dark-360-updated.png",
-        "docs/screenshots/toast-comparison.json"
+        "docs/screenshots/toast-comparison.json",
+        "docs/screenshots/toast-windows/evidence.json",
+        "docs/screenshots/toast-windows/native-toast-vega-dark-360-collapsed.png",
+        "docs/screenshots/toast-windows/browser-toast-vega-dark-360-collapsed.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

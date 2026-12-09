@@ -574,7 +574,7 @@ component to verified parity.
 | table | verified | src/table.rs | 92 | 75 |
 | tabs | verified | src/tabs.rs | 6 | 24 |
 | textarea | verified | src/textarea.rs | 6 | 8 |
-| toast | in_progress | src/toast.rs | 4 | 11 |
+| toast | verified | src/toast.rs | 4 | 14 |
 | toggle-group | in_progress | src/toggle_group.rs | 11 | 46 |
 | toggle | verified | src/toggle.rs | 14 | 30 |
 | tooltip | in_progress | src/tooltip.rs | 11 | 40 |

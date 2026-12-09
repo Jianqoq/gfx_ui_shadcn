@@ -1,0 +1,53 @@
+{
+  "scope": "Windows DX12 desktop, pinned shadcn Base Toast in Nova/Vega and both color modes",
+  "pinned_shadcn_source": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "renderer": "6a02d9a69caabc735977262182554dea7464d21e",
+  "native_library_tree": "6b27a00ae478f127c5c39aae36c60f5ad1b06f39",
+  "native_executable_sha256": "4b724fac263378bcc91c0508c787994c41258ea240eca05744340b7cd6fc5b06",
+  "chromium_version": "158.0.8127.108",
+  "native_windows": 9,
+  "native_capture_ledger_sha256": "433e58a9024553d4ff4e761f87af893c75caa948dc67c43930cd7234a09580c3",
+  "source_sha256": {
+    "Cargo.lock": "2b14cb5cf2637ed3c210dd01b9a0577f7a6bddd62f77090719263c91d3c6d5af",
+    "upstream/base/toast.tsx": "7109c9718288d39c49fe62e5a55a19a63a56ab60e950619df64d30d63564c0b9",
+    "examples/toast.rs": "3133a81538594a9453ac8828f61486d4c74c63626e2de2f3cbe6c3507263b514",
+    "reference/toast.tsx": "4d9a0e58ee281714d031b02c7dd3dd849d741a33a51be627dd9b7f48fe641409",
+    "reference/capture-toast.mjs": "27e8dac0ea3d973eed102b2376ed825ffe953170c0a35058a636ba367feecc9e",
+    "tools/compare_toast.py": "1105a5f75d4f41bed84254d0b100cb8851ea600ce2bb3ab8df97017f3e052cbe"
+  },
+  "browser_scene_sha256": {
+    "nova-light-360": "1a7193861278e0e02b49eed554cb137861f1dc76fdab7cec1bf11f3dd42c1c34",
+    "nova-light-820": "c1405ea308dc9a1d8dc0ea34c0ca1b6f6592cc962b95ee5baefbac6e272f8524",
+    "nova-dark-360": "1a7193861278e0e02b49eed554cb137861f1dc76fdab7cec1bf11f3dd42c1c34",
+    "nova-dark-820": "c1405ea308dc9a1d8dc0ea34c0ca1b6f6592cc962b95ee5baefbac6e272f8524",
+    "vega-light-360": "1a7193861278e0e02b49eed554cb137861f1dc76fdab7cec1bf11f3dd42c1c34",
+    "vega-light-820": "c1405ea308dc9a1d8dc0ea34c0ca1b6f6592cc962b95ee5baefbac6e272f8524",
+    "vega-dark-360": "1a7193861278e0e02b49eed554cb137861f1dc76fdab7cec1bf11f3dd42c1c34",
+    "vega-dark-820": "c1405ea308dc9a1d8dc0ea34c0ca1b6f6592cc962b95ee5baefbac6e272f8524"
+  },
+  "settled_states": 64,
+  "measured_boxes": 160,
+  "maximum_geometry_delta_px": 3.0517578125e-05,
+  "exact_sampled_surface_pixels": 80,
+  "surface_pixel_receipt_sha256": "5d9d075a1de3cfcaa940fc43c228062112d102ff974b35284bbb0c60bdf13c89",
+  "live_motion_profile": "nova-light-820",
+  "live_motion_state_sha256": "6395ce9159b741f1577a6b90d06008d574545085a3e44e1f476839312edf4162",
+  "verified_live_motion_behaviors": [
+    "loading spinner lifetime",
+    "hover pause and timeout",
+    "close target hit area",
+    "swipe exclusion when originating on Close",
+    "Escape immediately after focus"
+  ],
+  "chromium_fixture_notice": "Base UI ResizeObserver reports undelivered notifications during size transitions.",
+  "saved_images_sha256": {
+    "native-toast-vega-dark-360-collapsed.png": "d8395732f412fedd88acae602a67349576fe01e9fc91cea36fdf5af47138eead",
+    "browser-toast-vega-dark-360-collapsed.png": "9e60cf5f019f1bd815caf3385d8cbbdcdadafd83d70188bdcac6497ed7ff1eb3"
+  },
+  "release_tests": {
+    "passed": 1821,
+    "ignored": 8,
+    "failures": 0
+  },
+  "strict_release_all_target_clippy": "passed on identical Rust tree"
+}

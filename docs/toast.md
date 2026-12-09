@@ -65,7 +65,21 @@ hit slop, overlapping swipe targets and Escape immediately after focusing a noti
 [Vega native](screenshots/native-toast-vega-dark-360-collapsed.png) ·
 [Vega Chromium](screenshots/browser-toast-vega-dark-360-collapsed.png)
 
-The Chromium fixture records settled frames after the original CSS transitions. The locked
-browser primitive reports ResizeObserver delivery warnings while its transitioning heights
-settle. Native window-activation timer behavior, touch swipes, anchored toasts, high-priority
-assistive announcements and complete per-frame and cross-platform parity remain open.
+## Windows desktop acceptance
+
+The current DX12 build passed nine native windows. The settled matrix matched
+64 registration, input, focus and stack states. All 160 measured rectangles
+agree within 0.000031 logical px and all 80 sampled card pixels match
+Chromium exactly. The separate live Motion window passed loading-icon
+lifetime, hover pause and expiry, the expanded Close hit target, swipe
+exclusion on Close and Escape immediately after focusing a notice.
+
+The Chromium fixture records settled frames after the original CSS transitions.
+The locked browser primitive reports ResizeObserver delivery warnings while its
+transitioning heights settle. Window-activation timer behavior, touch swipes,
+anchored toasts, high-priority assistive announcements and full per-frame
+and cross-platform review retain separate verification needs.
+
+[Current evidence](screenshots/toast-windows/evidence.json) ·
+[Native collapsed stack](screenshots/toast-windows/native-toast-vega-dark-360-collapsed.png) ·
+[Chromium collapsed stack](screenshots/toast-windows/browser-toast-vega-dark-360-collapsed.png)
