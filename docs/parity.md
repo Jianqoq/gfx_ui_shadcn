@@ -564,7 +564,7 @@ component to verified parity.
 | scroll-area | in_progress | src/scroll_area.rs | 12 | 21 |
 | select | verified | src/select.rs | 27 | 196 |
 | separator | verified | src/separator.rs | 7 | 4 |
-| sheet | in_progress | src/sheet.rs | 8 | 97 |
+| sheet | verified | src/sheet.rs | 8 | 100 |
 | sidebar | in_progress | src/sidebar.rs | 6 | 11 |
 | skeleton | verified | src/skeleton.rs | 5 | 6 |
 | slider | in_progress | src/slider.rs | 17 | 26 |

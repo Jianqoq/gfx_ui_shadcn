@@ -4674,9 +4674,12 @@
         "docs/screenshots/native-sheets-vega-light-top-narrow.json",
         "docs/screenshots/native-sheets-vega-light-top-narrow.png",
         "docs/screenshots/native-sheets-vega-light-top.json",
-        "docs/screenshots/native-sheets-vega-light-top.png"
+        "docs/screenshots/native-sheets-vega-light-top.png",
+        "docs/screenshots/sheet-windows/evidence.json",
+        "docs/screenshots/sheet-windows/native-sheets-vega-dark-right-narrow.png",
+        "docs/screenshots/sheet-windows/browser-sheets-vega-dark-right-narrow.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

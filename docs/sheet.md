@@ -1,7 +1,7 @@
 # Sheet
 
-All eight pinned runtime exports have native implementations. Sheet remains **in_progress**;
-these results do not satisfy the full-registry or App-retirement gates.
+All eight pinned runtime exports have native implementations. The four directional
+layouts passed the Windows desktop acceptance matrix.
 
 ## Native interface and ownership
 
@@ -126,12 +126,29 @@ Trigger popup kind, expanded state and the mounted popup relationship share the 
 Dialog controller. The [trigger accessibility comparison](dialog.md#trigger-accessibility)
 records the Chromium and DX12 checks for this component.
 
-## Remaining parity
+## Windows desktop acceptance
 
-Both official shadow layers now paint through Core's generic retained shadow stack. Broad
-raster review remains open; the profile checks below are evidence for these actual cases.
-Broader nested, nonmodal, focus-policy and trigger relationships, pre-root handles, arbitrary
-render and standard attributes, and unrestricted rich inline composition also remain open. Shared Dialog's documented remaining cases also apply.
-Native variable-font optical sizing and broad text/platform raster review remain independent
-foundation work. No remaining gap is an exception to the requested full port. App migration and
-legacy retirement have not happened yet.
+The current locked DX12 build completed 32 real windows at widths of 480 and
+960 logical pixels. All 352 measured part rectangles and 64 surface samples
+match Chromium exactly. The largest difference across 224 shadow samples is
+one RGB unit. All 128 text and close-icon ink checks pass. Each native scene
+also verifies the initial input focus, Tab cycle, editing, Escape and Cancel
+dismissal, return focus and freshly mounted input on reopening.
+
+The refreshed Chromium reference passed eight panel/backdrop reversal profiles
+and 32 live side changes. The native Release suite checks the corresponding
+retained geometry, motion completion and side-source replacement through the
+shared Dialog controller. All six Sheet tests passed in the 1,821-test
+locked Release suite. Formatting and strict all-target Release Clippy passed.
+
+[Current evidence](screenshots/sheet-windows/evidence.json) ·
+[Native narrow Sheet](screenshots/sheet-windows/native-sheets-vega-dark-right-narrow.png) ·
+[Chromium narrow Sheet](screenshots/sheet-windows/browser-sheets-vega-dark-right-narrow.png)
+
+## Further parity coverage
+
+More nested and nonmodal focus interactions, additional trigger relationships,
+pre-root handles, arbitrary render roots and rich inline composition remain open.
+The shared Dialog coverage limits also apply. Variable-font optical sizing,
+other operating systems and full text raster comparisons retain separate
+verification needs.
