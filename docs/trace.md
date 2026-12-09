@@ -123,9 +123,22 @@ The Pending alpha is a compositor group around the entire TraceLine. A surface
 opacity alone affects only its background. The regression scenes compare both
 behaviors against the pinned source.
 
-Remaining fidelity gates cover arbitrary HTML selector and render overrides, mixed-script
-RTL text shaping, touch, additional platform accessibility, and synchronized per-frame
-raster comparison. The Trace entry remains in progress.
+## Current Windows desktop acceptance
+
+The current Release DX12 build passed all 16 windows. The 12 settled windows
+matched 84 states and 3,156 rectangles. The maximum geometry difference
+remains 0.015625 logical px, and every sampled pixel in the 72 paired images
+matches current Chromium. The four Motion windows pass shimmer visibility,
+reduced-motion behavior, closing and reversal with the original content
+identity still mounted.
+
+Arbitrary HTML selector and render overrides, mixed-script RTL shaping,
+touch, additional platform accessibility and synchronized per-frame raster
+comparison retain separate verification needs.
+
+[Current evidence](screenshots/trace-windows/evidence.json) ·
+[Native narrow Trace](screenshots/trace-windows/native-trace-vega-dark-narrow-focus.png) ·
+[Chromium narrow Trace](screenshots/trace-windows/browser-trace-vega-dark-narrow-focus.png)
 
 [Recorded comparison](trace-native.json)
 

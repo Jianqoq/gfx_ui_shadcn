@@ -578,7 +578,7 @@ component to verified parity.
 | toggle-group | verified | src/toggle_group.rs | 11 | 49 |
 | toggle | verified | src/toggle.rs | 14 | 30 |
 | tooltip | verified | src/tooltip.rs | 11 | 43 |
-| trace | in_progress | src/trace.rs | 4 | 8 |
+| trace | verified | src/trace.rs | 4 | 11 |
 
 ## Installed-source browser reference correction
 

@@ -5594,9 +5594,12 @@
         "docs/screenshots/native-trace-nova-light-rtl-initial.png",
         "docs/screenshots/browser-trace-nova-light-rtl-initial.png",
         "docs/screenshots/native-trace-dark-motion-ltr-shimmer.png",
-        "docs/screenshots/browser-trace-motion-dark-ltr.png"
+        "docs/screenshots/browser-trace-motion-dark-ltr.png",
+        "docs/screenshots/trace-windows/evidence.json",
+        "docs/screenshots/trace-windows/native-trace-vega-dark-narrow-focus.png",
+        "docs/screenshots/trace-windows/browser-trace-vega-dark-narrow-focus.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     }
   ],

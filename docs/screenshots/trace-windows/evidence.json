@@ -1,0 +1,153 @@
+{
+  "scope": "Windows DX12 desktop, pinned shadcn Base Trace Nova/Vega light/dark",
+  "pinned_shadcn_source": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "renderer": "6a02d9a69caabc735977262182554dea7464d21e",
+  "native_library_tree": "6b27a00ae478f127c5c39aae36c60f5ad1b06f39",
+  "browser": "158.0.8127.108",
+  "browser_capture_sha256": "b51c437d99c8a565637176073d4ba3e2e206901ac26f4fcc60337d57c2e3a764",
+  "native_executable_sha256": "55c90a663882253c8628bea60e5b1b12506fb9685cb73adb0b5328be6b6ccc1c",
+  "native_ledger_sha256": "d1fdf2454b21e0fa60a077dbd1a60e053f17cd98ed5f419a40d68fcebac81fc6",
+  "native_windows": 16,
+  "settled_layout_profiles": 12,
+  "settled_states": 84,
+  "checked_bounds": 3156,
+  "max_geometry_delta_px": 0.015625,
+  "compared_image_pairs": 72,
+  "max_sampled_rgb_channel_delta": 0,
+  "motion_profiles": [
+    {
+      "scene": "light-motion-ltr",
+      "source_shimmer": {
+        "ch": 8.828125,
+        "name": "tw-shimmer",
+        "duration": "2s",
+        "easing": "linear",
+        "direction": "normal",
+        "image": "linear-gradient(110deg, oklch(0.556 0 0) calc(50% - 66.4961px), oklch(0.556 0 0 / 0.6) calc(50% - 33.248px), oklch(0.556 0 0 / 0.2) 50%, oklch(0.556 0 0 / 0.6) calc(50% + 33.248px), oklch(0.556 0 0) calc(50% + 66.4961px))",
+        "size": "calc(200% + 132.992px) 100%"
+      },
+      "source_panel": {
+        "property": "height",
+        "duration": "0.2s",
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      "native": {
+        "exit_retained": true,
+        "full_height": 57.5,
+        "hidden_shimmer_reaches_idle": true,
+        "opening_height": 1.3984159231185913,
+        "reduced_motion_restores_solid": true,
+        "reversal_retains_identity": true,
+        "reversed_open": true,
+        "shimmer_max_channel_change": 112
+      },
+      "sha256": {
+        "browser-trace-motion-light-ltr.png": "f5408ac7a43459188d688819013fa7dbcbf7d03cb4bc80f2d27e5560512fdbe0",
+        "native-trace-light-motion-ltr-shimmer.png": "a0fe50cbc36107c3203c7aea22b27035e0fc12b18ff5e21b88dfba07293746ad"
+      }
+    },
+    {
+      "scene": "light-motion-rtl",
+      "source_shimmer": {
+        "ch": 8.828125,
+        "name": "tw-shimmer",
+        "duration": "2s",
+        "easing": "linear",
+        "direction": "reverse",
+        "image": "linear-gradient(110deg, oklch(0.556 0 0) calc(50% - 66.4961px), oklch(0.556 0 0 / 0.6) calc(50% - 33.248px), oklch(0.556 0 0 / 0.2) 50%, oklch(0.556 0 0 / 0.6) calc(50% + 33.248px), oklch(0.556 0 0) calc(50% + 66.4961px))",
+        "size": "calc(200% + 132.992px) 100%"
+      },
+      "source_panel": {
+        "property": "height",
+        "duration": "0.2s",
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      "native": {
+        "exit_retained": true,
+        "full_height": 57.5,
+        "hidden_shimmer_reaches_idle": true,
+        "opening_height": 1.2843669652938843,
+        "reduced_motion_restores_solid": true,
+        "reversal_retains_identity": true,
+        "reversed_open": true,
+        "shimmer_max_channel_change": 112
+      },
+      "sha256": {
+        "browser-trace-motion-light-rtl.png": "6c8e786a1bdbed8581d52abf5c9dc39ad52dd5c08b0809c4daf40bc9a17e7e46",
+        "native-trace-light-motion-rtl-shimmer.png": "2707f5d8ec24ed76b7e8e3f8e4f0aa28b17ac1103810ccd0ee5e8e7d86af4079"
+      }
+    },
+    {
+      "scene": "dark-motion-ltr",
+      "source_shimmer": {
+        "ch": 8.828125,
+        "name": "tw-shimmer",
+        "duration": "2s",
+        "easing": "linear",
+        "direction": "normal",
+        "image": "linear-gradient(110deg, oklch(0.708 0 0) calc(50% - 66.4961px), oklch(0.854 0 0) calc(50% - 33.248px), oklch(1 0 0) 50%, oklch(0.854 0 0) calc(50% + 33.248px), oklch(0.708 0 0) calc(50% + 66.4961px))",
+        "size": "calc(200% + 132.992px) 100%"
+      },
+      "source_panel": {
+        "property": "height",
+        "duration": "0.2s",
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      "native": {
+        "exit_retained": true,
+        "full_height": 57.5,
+        "hidden_shimmer_reaches_idle": true,
+        "opening_height": 1.0084675550460815,
+        "reduced_motion_restores_solid": true,
+        "reversal_retains_identity": true,
+        "reversed_open": true,
+        "shimmer_max_channel_change": 94
+      },
+      "sha256": {
+        "browser-trace-motion-dark-ltr.png": "3f9a611aca68753aba296164c660fcb555cfb1bda9a3791ad46db3732d9da041",
+        "native-trace-dark-motion-ltr-shimmer.png": "5e5217ca5e0e2e5c3f339d73dc64a90128323823c4a410d9bd3ae16f4a301db6"
+      }
+    },
+    {
+      "scene": "dark-motion-rtl",
+      "source_shimmer": {
+        "ch": 8.828125,
+        "name": "tw-shimmer",
+        "duration": "2s",
+        "easing": "linear",
+        "direction": "reverse",
+        "image": "linear-gradient(110deg, oklch(0.708 0 0) calc(50% - 66.4961px), oklch(0.854 0 0) calc(50% - 33.248px), oklch(1 0 0) 50%, oklch(0.854 0 0) calc(50% + 33.248px), oklch(0.708 0 0) calc(50% + 66.4961px))",
+        "size": "calc(200% + 132.992px) 100%"
+      },
+      "source_panel": {
+        "property": "height",
+        "duration": "0.2s",
+        "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      "native": {
+        "exit_retained": true,
+        "full_height": 57.5,
+        "hidden_shimmer_reaches_idle": true,
+        "opening_height": 1.18186354637146,
+        "reduced_motion_restores_solid": true,
+        "reversal_retains_identity": true,
+        "reversed_open": true,
+        "shimmer_max_channel_change": 94
+      },
+      "sha256": {
+        "browser-trace-motion-dark-rtl.png": "fcba8bf3f894a8399dd839b8c746703ab87c9f40900b8c598058ddfe05c2bb06",
+        "native-trace-dark-motion-rtl-shimmer.png": "7a782668b89da7926ec467cded49c705906e7ae69f3981bc111092e970c67f2b"
+      }
+    }
+  ],
+  "saved_images_sha256": {
+    "native-trace-vega-dark-narrow-focus.png": "8d759b72917506985bcc8c699171e0c542feb094bce53cc18232a97ac409d5fe",
+    "browser-trace-vega-dark-narrow-focus.png": "935f1ba16077a5e97731e7a6a30ee37d6a15e86fb55e38e38f69e09f5a88e430"
+  },
+  "release_tests": {
+    "passed": 1821,
+    "ignored": 8,
+    "failures": 0
+  },
+  "strict_release_all_target_clippy": "passed on identical Rust tree"
+}
