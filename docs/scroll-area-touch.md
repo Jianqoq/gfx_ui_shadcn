@@ -291,6 +291,35 @@ three-finger control stops at 80 px in both native and fixed-time Chromium. All
 offsets. The timed opposition paths still settle at 122 px at both release delays.
 [Notification sampling and fling measurements](screenshots/scroll-area-fling/contact-notification-evidence.json)
 
+## Windows message timing and the final inertia samples
+
+The Windows DX12 recipient received the requested 20 ms hardware intervals
+in all six replays of the equal-speed and faster-contact cases. Chromium's
+Win32 path assigns time when it handles each pointer message. Its captured
+timestamps varied even while the injected contact positions and notification
+order agreed with the fixture. The comparison ran with Chromium prediction
+and page pinch zoom disabled.
+[Chromium Win32 touch timestamps](https://chromium.googlesource.com/chromium/src/+/master/ui/views/win/hwnd_message_handler.cc#3854)
+
+Replaying Chromium's nine captured event histories through DevTools reproduced
+every live endpoint and every release velocity within 0.03 px/s. The faster
+contact stopped from 79 to 212 px across six recordings. Replacing those
+timestamps with a uniform 20 ms frame time gave 144 px, matching all three
+native replays. The two paths still use the same movement coordinates.
+
+The equal-speed control isolated a separate end-of-animation effect. Native
+used the complete curve distance and reached 96 px. In ten fixed-time
+Chromium runs, the measured release velocities were within 0.014 px/s of
+451.515 px/s. Chromium delivered between 95.415 and 95.503 px of cumulative
+scroll movement. The exposed position rounded to 95 px in nine runs and
+96 px in one. The latter shared its release velocity with several 95 px
+replays. Chromium's fling controller filters increments at or below 0.1 px
+and finishes without delivering movement from the expiration sample. The
+full analytic endpoint is about 95.529 px, so the last delivered sample
+can fall on either side of the rounding boundary.
+[Chromium fling update and completion](https://chromium.googlesource.com/chromium/src/+/main/components/input/fling_controller.cc#218)
+[Input clocks, replay results and tail samples](screenshots/scroll-area-fling/release-clock-evidence.json)
+
 ## Fractional drag-to-fling handoff
 
 The two four-finger controls reach unrounded pan offsets of 38.5 px and 39 px.
