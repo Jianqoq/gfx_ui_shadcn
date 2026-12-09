@@ -174,7 +174,7 @@ Remaining axes include arbitrary additional/custom ScrollBar placement and overr
 CSS direction inherited through arbitrary custom hosts, stationary pointer behavior when
 mounting and during CSS-only visibility and occlusion changes, mixed keyboard and pointer
 input, touch prediction and near-boundary scroll batching, three or
-more simultaneous contacts, pinch behavior, multi-contact inertia, Windows monitor DPI
+more simultaneous contacts, multi-contact inertia, Windows monitor DPI
 transitions, and complete focus-outline, transition and raster review. Known upstream
 layout limitations must be recorded without component-local translations or a Taffy fork.
 
@@ -203,7 +203,9 @@ and wheel chaining during a keyboard animation.
 [Keyboard paths and comparison](scroll-area-keyboard.md)
 
 Direct native touch panning matches the pinned Chromium viewport for nested ownership, signed
-offsets and the transition from taps to drags. Timed touch release now runs the desktop inertia
+offsets and the transition from taps to drags. The two-finger pinch comparison
+records browser page zoom separately from the component's matching scroll
+offsets. Timed touch release runs the desktop inertia
 curve through the shared Motion binding. Adding or lifting fingers keeps the same viewport
 and rebases the touch centroid. The comparison keeps Chromium's default prediction differences
 visible alongside the controlled curve.

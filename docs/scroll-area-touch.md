@@ -111,8 +111,8 @@ The held-contact matrix checks each offset after both fingers move together or i
 directions, and after either finger lifts while the other continues moving. It waits before
 the final release to isolate panning. Windows at 96 DPI matched Chromium in all 16 Nova
 and Vega paths across light and dark mode, including 104 held samples and all final offsets.
-The results matched with default prediction and with prediction disabled. Pinch behavior
-needs a separate comparison.
+The results matched with default prediction and with prediction disabled. A separate
+comparison below covers two-finger pinch and the browser's page zoom.
 [Recorded touch offsets](screenshots/scroll-area-fling/sequence-evidence.json)
 
 Before scroll recognition, the centroid does not identify which contact crossed its own
@@ -313,6 +313,22 @@ replay of each control still showed 39 px before inertia.
 All 140 existing direct-pan trajectories and 668 held samples also matched
 Chromium with either prediction setting.
 [Drag-to-fling measurements](screenshots/scroll-area-fling/fractional-handoff-evidence.json)
+
+## Two-finger pinch and page zoom
+
+The 96 DPI Windows test sent the same touch frames to native DX12 and Chromium.
+Four paths combine finger spread with vertical or horizontal translation. Two
+paths spread or close the fingers around a stationary center. With Chromium's
+page pinch zoom disabled, all six paths matched their initial and final scroll
+positions and all 22 held samples. The comparison includes an interior starting
+offset to expose movement in either direction.
+
+With page pinch zoom enabled, the spreading fingers changed Chromium's visual
+viewport scale to 1.12. The final horizontal scroll offset changed from 48 px
+in the controlled run to 53 px. Closing the fingers changed the final offset
+from 53 px to 45 px with the page scale at its 1.0 minimum. The evidence records
+these browser-host page zoom results separately from Scroll Area panning.
+[Pinch inputs and measurements](screenshots/scroll-area-fling/pinch-evidence.json)
 
 ## Interrupting touch inertia
 

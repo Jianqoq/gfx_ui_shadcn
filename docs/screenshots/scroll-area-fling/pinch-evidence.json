@@ -1,0 +1,375 @@
+{
+  "scope": "Windows DX12 and Chromium on the same desktop display, Nova light, Win32 touch injection",
+  "dpi": 96,
+  "renderer": "dd47f940780d9eba6aff5da2bbef44e2cad9aac6",
+  "chromium": "158.0.8127.108",
+  "native_executable_sha256": "b9468ae9383e1c80561d00edd7174dc414a27a9244372d951783abc57e0ca44d",
+  "browser_control_flag": "--disable-pinch",
+  "matching_scroll_trajectories": 6,
+  "matching_held_samples": 22,
+  "existing_panel_fixture": "tests/fixtures/scroll-area-sequence-cases.json",
+  "additional_inputs": {
+    "pinch-only-open": {
+      "fixture": "far",
+      "outer": [
+        50,
+        100
+      ],
+      "origin": [
+        100,
+        75
+      ],
+      "frames": [
+        [
+          [
+            0,
+            -25,
+            0
+          ],
+          [
+            1,
+            25,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            -35,
+            0
+          ],
+          [
+            1,
+            35,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            -45,
+            0
+          ],
+          [
+            1,
+            45,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            -60,
+            0
+          ],
+          [
+            1,
+            60,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            -70,
+            0
+          ],
+          [
+            1,
+            70,
+            0
+          ]
+        ]
+      ]
+    },
+    "pinch-only-close": {
+      "fixture": "far",
+      "outer": [
+        50,
+        100
+      ],
+      "origin": [
+        100,
+        75
+      ],
+      "frames": [
+        [
+          [
+            0,
+            -70,
+            0
+          ],
+          [
+            1,
+            70,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            -60,
+            0
+          ],
+          [
+            1,
+            60,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            -45,
+            0
+          ],
+          [
+            1,
+            45,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            -35,
+            0
+          ],
+          [
+            1,
+            35,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            -25,
+            0
+          ],
+          [
+            1,
+            25,
+            0
+          ]
+        ]
+      ]
+    }
+  },
+  "cases": {
+    "spread-vertical-start": {
+      "initial_scroll": [
+        0,
+        0
+      ],
+      "native_and_chromium_control_held": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          38
+        ]
+      ],
+      "native_and_chromium_control_settled": [
+        0,
+        38
+      ],
+      "chromium_default_settled": [
+        0,
+        38
+      ],
+      "chromium_default_page_scale": 1,
+      "chromium_default_page_offset": [
+        0,
+        0
+      ]
+    },
+    "spread-vertical-interior": {
+      "initial_scroll": [
+        50,
+        100
+      ],
+      "native_and_chromium_control_held": [
+        [
+          50,
+          100
+        ],
+        [
+          50,
+          116
+        ],
+        [
+          50,
+          138
+        ]
+      ],
+      "native_and_chromium_control_settled": [
+        50,
+        138
+      ],
+      "chromium_default_settled": [
+        50,
+        138
+      ],
+      "chromium_default_page_scale": 1,
+      "chromium_default_page_offset": [
+        0,
+        0
+      ]
+    },
+    "spread-vertical-reverse-order": {
+      "initial_scroll": [
+        50,
+        100
+      ],
+      "native_and_chromium_control_held": [
+        [
+          50,
+          100
+        ],
+        [
+          50,
+          116
+        ],
+        [
+          50,
+          138
+        ]
+      ],
+      "native_and_chromium_control_settled": [
+        50,
+        138
+      ],
+      "chromium_default_settled": [
+        50,
+        138
+      ],
+      "chromium_default_page_scale": 1,
+      "chromium_default_page_offset": [
+        0,
+        0
+      ]
+    },
+    "spread-horizontal-start": {
+      "initial_scroll": [
+        50,
+        100
+      ],
+      "native_and_chromium_control_held": [
+        [
+          50,
+          100
+        ],
+        [
+          66,
+          100
+        ],
+        [
+          88,
+          100
+        ]
+      ],
+      "native_and_chromium_control_settled": [
+        88,
+        100
+      ],
+      "chromium_default_settled": [
+        88,
+        100
+      ],
+      "chromium_default_page_scale": 1,
+      "chromium_default_page_offset": [
+        0,
+        0
+      ]
+    },
+    "pinch-only-open": {
+      "initial_scroll": [
+        50,
+        100
+      ],
+      "native_and_chromium_control_held": [
+        [
+          50,
+          100
+        ],
+        [
+          50,
+          100
+        ],
+        [
+          48,
+          100
+        ],
+        [
+          48,
+          100
+        ],
+        [
+          48,
+          100
+        ]
+      ],
+      "native_and_chromium_control_settled": [
+        48,
+        100
+      ],
+      "chromium_default_settled": [
+        53,
+        100
+      ],
+      "chromium_default_page_scale": 1.12,
+      "chromium_default_page_offset": [
+        13,
+        11
+      ]
+    },
+    "pinch-only-close": {
+      "initial_scroll": [
+        50,
+        100
+      ],
+      "native_and_chromium_control_held": [
+        [
+          50,
+          100
+        ],
+        [
+          50,
+          100
+        ],
+        [
+          53,
+          100
+        ],
+        [
+          53,
+          100
+        ],
+        [
+          53,
+          100
+        ]
+      ],
+      "native_and_chromium_control_settled": [
+        53,
+        100
+      ],
+      "chromium_default_settled": [
+        45,
+        100
+      ],
+      "chromium_default_page_scale": 1,
+      "chromium_default_page_offset": [
+        0,
+        0
+      ]
+    }
+  }
+}
