@@ -1,3 +1,4 @@
+mod focus;
 mod input;
 use super::{
     ScrollBar,
@@ -13,7 +14,7 @@ use crate::{
 };
 use gfx_ui::{
     Brush, Color,
-    build::{BuildContext, Widget},
+    build::{BuildContext, SceneInfo, Widget},
     elements::{DynChildren, Empty, Rect},
     ids::ElementId,
     layout::{LayoutTree, StyleExt},
@@ -75,6 +76,7 @@ pub struct ScrollArea<C: Widget + StyleExt + 'static = DynChildren> {
     viewport_tab_stop: StateCell<Option<bool>>,
     attributes: [Part; 2],
     pointer: gfx_ui::interaction::PointerObserver,
+    reveal: focus::Reveal,
     post_measure: Option<Box<PostMeasure>>,
 }
 fn build<C: Widget + StyleExt + 'static>(
@@ -210,6 +212,7 @@ fn build<C: Widget + StyleExt + 'static>(
             handle.set_tab_stop(tab_stop);
         });
         let user_scroll = StateCell::new(true);
+        let reveal = focus::Reveal::install(ctx, inner.viewport.id(), &user_scroll)?;
         super::nesting::ScrollViewports::register(
             ctx,
             inner.viewport.as_mut(),
@@ -244,6 +247,7 @@ fn build<C: Widget + StyleExt + 'static>(
             viewport_tab_stop,
             attributes,
             pointer,
+            reveal,
             post_measure: None,
         }))
     })
@@ -265,20 +269,31 @@ fn before<C: Widget + StyleExt + 'static>(
     v.inner.horizontal.enabled(v.context.0.horizontal.get_val());
     v.inner.before_compute_layout(ctx, visible)
 }
+fn scene<C: Widget + StyleExt + 'static>(
+    v: &mut ScrollArea<C>,
+    ctx: &mut SceneCtx,
+) -> gfx_ui::errors::Result<SceneInfo> {
+    // A focus transfer can arrive in the same input transaction as a resize. Publish
+    // the new range before the nested scene so outer ancestors see the inner reveal.
+    if v.reveal.has_pending() && v.measure_viewport(ctx.tree)? {
+        ctx.request_redraw();
+    }
+    v.reveal.scene(ctx, v.inner.viewport.id(), |ctx| {
+        v.inner.after_compute_layout(ctx)
+    })
+}
 fn after<C: Widget + StyleExt + 'static>(
     v: &mut ScrollArea<C>,
     ctx: &mut SceneCtx,
 ) -> gfx_ui::errors::Result<bool> {
-    let viewport = ctx.tree.layout(v.inner.viewport.id())?;
-    let mut changed = v.context.measure(
-        (viewport.size.width, viewport.size.height),
-        (
-            viewport.scrollable_overflow_rect.right,
-            viewport.scrollable_overflow_rect.bottom,
-        ),
-    )?;
+    let mut changed = v.measure_viewport(ctx.tree)?;
     if let Some(post_measure) = &v.post_measure {
         changed |= post_measure(ctx.tree, v.inner.viewport.id(), &v.context)?;
+    }
+    // Metrics and post-measure updates may replace the translation sampled by the scene.
+    // The alias rebuilds in that case and the pending focus reads the next committed scene.
+    if !changed {
+        changed |= v.reveal.apply(&v.context)?;
     }
     v.refresh_attributes()?;
     if changed {
@@ -295,8 +310,19 @@ fn hit<C: Widget + StyleExt + 'static>(
 ) -> gfx_ui::errors::Result<bool> {
     v.inner.hit_test(out, p, clip)
 }
-native_alias!([<C:Widget+StyleExt+'static>] ScrollArea<C> => Surface<C>,build:build,before:before,hit:hit,after:after);
+native_alias!([<C:Widget+StyleExt+'static>] ScrollArea<C> => Surface<C>,build:build,before:before,hit:hit,scene:scene,after:after);
 impl<C: Widget + StyleExt + 'static> ScrollArea<C> {
+    fn measure_viewport(&self, tree: &LayoutTree) -> gfx_ui::errors::Result<bool> {
+        let viewport = tree.layout(self.inner.viewport.id())?;
+        Ok(self.context.measure(
+            (viewport.size.width, viewport.size.height),
+            (
+                viewport.scrollable_overflow_rect.right,
+                viewport.scrollable_overflow_rect.bottom,
+            ),
+        )?)
+    }
+
     /// Run after scroll metrics are updated, including on frames with unchanged dimensions.
     pub(crate) fn set_post_measure(
         &mut self,

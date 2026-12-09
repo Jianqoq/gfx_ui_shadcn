@@ -1,0 +1,80 @@
+{
+  "status": "desktop focus comparison passed",
+  "scope": "Windows DX12 descendant focus ownership, target border boxes and signed scroll offsets",
+  "pinned_shadcn_source": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "renderer": "6a02d9a69caabc735977262182554dea7464d21e",
+  "browser": "158.0.8127.108",
+  "browser_fixture_sha256": "f3da40e9ba7cc4cf30ad84791aa7b7b53b8c2bdd443c1169d9c447592c0fd35f",
+  "native_executable_sha256": "847083e71121bfc14b5108cbee79d59467f150500a819d1c7ca5413e2be2a523",
+  "native_windows": 76,
+  "states": 228,
+  "differences": 0,
+  "maximum_absolute_deltas_css_px": {
+    "target": 0,
+    "outer": 0,
+    "inner": 0
+  },
+  "matrix": {
+    "nova-light": {
+      "windows": 19,
+      "states": 57
+    },
+    "nova-dark": {
+      "windows": 19,
+      "states": 57
+    },
+    "vega-light": {
+      "windows": 19,
+      "states": 57
+    },
+    "vega-dark": {
+      "windows": 19,
+      "states": 57
+    }
+  },
+  "prior_regression_matrix": {
+    "default": {
+      "windows": 16,
+      "states": 144,
+      "raw_differences": 48
+    },
+    "style": {
+      "windows": 16,
+      "states": 144,
+      "raw_differences": 56
+    },
+    "activity": {
+      "windows": 12,
+      "states": 180,
+      "raw_differences": 0
+    },
+    "composition": {
+      "windows": 8,
+      "states": 80,
+      "raw_differences": 60
+    },
+    "direction": {
+      "windows": 32,
+      "states": 352,
+      "raw_differences": 0
+    }
+  },
+  "captures": [
+    {
+      "file": "native-scroll-area-nova-light-focus-far-focused.png",
+      "sha256": "1c94b54f82ba6671fed911207f54d796223cfc0962bb60f992a34cc2b3c139bd"
+    },
+    {
+      "file": "browser-scroll-area-nova-light-focus-far-focused.png",
+      "sha256": "26f2822ec65d8af45b7da4c6aa66110b6a533e666deb5ba9cb0442fe198be340"
+    },
+    {
+      "file": "native-scroll-area-vega-dark-focus-nested-resize-focused.png",
+      "sha256": "416370dfe5de2ed84d21e42f3ef40c6662b7b70965f98e95c1ffc1a11029ed8d"
+    },
+    {
+      "file": "browser-scroll-area-vega-dark-focus-nested-resize-focused.png",
+      "sha256": "53fa42cd120f3b9627d357257737961eceee00a0405d1ef0e8d383cb88f75471"
+    }
+  ]
+}

@@ -1,0 +1,4815 @@
+{
+  "browser": "158.0.8127.108",
+  "sources": {
+    "tests/fixtures/scroll-area-focus-cases.json": "7e623da3d0778021251dc0ca414f00f22fb2336524c94c7afa690bba72b8ae15",
+    "upstream/base/scroll-area.tsx": "7e49845827447091a6493473779a05ba45cb8302e3703a6f9e4225dd6315cce2",
+    "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/scroll-area-focus.tsx": "47bde23e0e00d1884685b0ca97786915761fc8e5de8d5bf99de3c43233b77bc8",
+    "reference/scroll-area-focus.html": "dc53452f87d80ddaa00bf3973b7beafec27fd5a2534fcda28b177926bd567469",
+    "reference/capture-scroll-area-focus.mjs": "8cdb20aa578c55fc2be53ab0270b4a4abc4748ba32a0703dec2197ab05474868",
+    "reference/generate-scroll-area.mjs": "477d93effe18b7f4f5f857605d78e3c9794d69f487657345750670e12ede8862",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/registry-base.mjs": "511aae725ef53697bb12659698490014fc0907c0eddb22a7e46370b5977e1965",
+    "upstream/build/base-registry.ts": "a88f29a51b466d8a71ff933e1de99d808805b83bdf98a102bf9b696037426476",
+    "reference/vite.config.mjs": "f2d9fc04bc385b3c153c74101ef18bcc71865b7c551c5bd2d92c5594ae2893f5",
+    "reference/cn.ts": "64fc84c1be627f0d586fb4ba64d824a1604f44282381f5bae68cdf86e10bb6ec",
+    "reference/package.json": "dae48f0d5517fae5a0434a8deb8e0582e29e56175c120ae9b4a43e05b1d83d1c",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "upstream/themes.ts": "60cb5ed25f7b39d9973e2280f476dd2119a4268317f45bd7ee3cac7883db8ea0",
+    "upstream/reference-globals.css": "c5e271374236f23bcfd559ce64aaf6b8641ee7276156c0f803dd9cb24277af12",
+    "upstream/build/shadcn-tailwind-4.23.0.css": "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae",
+    "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+    "reference/node_modules/@base-ui/react/scroll-area/root/ScrollAreaRoot.mjs": "26b76c49d2f54655097ff683dff22be9a78f0c900706020bdf6ab8636cd8da47",
+    "reference/node_modules/@base-ui/react/scroll-area/viewport/ScrollAreaViewport.mjs": "9f0415aa4e0f65ac67f700f56541345b7983869dd08d776004ed54a0ac84a4a2",
+    "reference/node_modules/@base-ui/react/scroll-area/scrollbar/ScrollAreaScrollbar.mjs": "2bf07b278a5f2005e6ddd21ff1960c406e4e706b41848cc73ac6f9ee7d2d1e6c",
+    "reference/node_modules/@base-ui/react/scroll-area/thumb/ScrollAreaThumb.mjs": "6419e4b25c82b275b24ebc574ad4a4ef4ad55938375f90a8572e96ad5d4e914b",
+    "reference/node_modules/@base-ui/react/scroll-area/corner/ScrollAreaCorner.mjs": "72b5222681131a442a2ad08ad86fe547fa2e01cef0b139e15c14236ad0fbd48a",
+    "reference/node_modules/@base-ui/react/scroll-area/constants.mjs": "caaa4e8bd517b73473784cfba28b97ef65ea1600a6b82f556d3fcbfce681e0d8",
+    "reference/node_modules/@base-ui/react/scroll-area/utils/getOffset.mjs": "c0cf13a4d1e3209d3d475225aa6188473e5befe6c167dd162c91e9687126ffa5",
+    "reference/node_modules/@base-ui/react/direction-provider/DirectionProvider.mjs": "4a5ead4fa62a727d1383362e0c1428896c6e6fd5760a5a71b1be3c7bd6422430"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "focus-visible",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-visible-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              65,
+              65,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-visible-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              65,
+              65,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-visible-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              65,
+              65,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "focus-partial-trailing",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-partial-trailing-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              240,
+              170,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-partial-trailing-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              240,
+              159,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              11
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-partial-trailing-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              240,
+              159,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              11
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "focus-touching",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-touching-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              263,
+              65,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-touching-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              141,
+              65,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-touching-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              141,
+              65,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              0
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "focus-far",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-far-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              305,
+              345,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-far-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              183,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              253
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-far-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              183,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              253
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "focus-partial-leading",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-partial-leading-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              5,
+              11,
+              48,
+              24
+            ],
+            "outer": [
+              100,
+              137
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-partial-leading-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              5,
+              25,
+              48,
+              24
+            ],
+            "outer": [
+              100,
+              123
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-partial-leading-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              5,
+              25,
+              48,
+              24
+            ],
+            "outer": [
+              100,
+              123
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "focus-covers-viewport",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-covers-viewport-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              -5,
+              -51,
+              300,
+              300
+            ],
+            "outer": [
+              50,
+              100
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-covers-viewport-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              -5,
+              -51,
+              300,
+              300
+            ],
+            "outer": [
+              50,
+              100
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-covers-viewport-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              -5,
+              -51,
+              300,
+              300
+            ],
+            "outer": [
+              50,
+              100
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "focus-oversized-trailing",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-oversized-trailing-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              125,
+              180,
+              220,
+              260
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-oversized-trailing-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              125,
+              25,
+              220,
+              260
+            ],
+            "outer": [
+              0,
+              155
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-oversized-trailing-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              125,
+              25,
+              220,
+              260
+            ],
+            "outer": [
+              0,
+              155
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "focus-far-rtl",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-far-rtl-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              -92,
+              345,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-far-rtl-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              30,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              -122,
+              253
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-far-rtl-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              30,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              -122,
+              253
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "focus-fractional-center",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-fractional-center-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              270,
+              345,
+              49,
+              25
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-fractional-center-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              119,
+              91,
+              49,
+              25
+            ],
+            "outer": [
+              151,
+              254
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-fractional-center-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              119,
+              91,
+              49,
+              25
+            ],
+            "outer": [
+              151,
+              254
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "focus-fractional-center-rtl",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-fractional-center-rtl-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              -32,
+              345,
+              51,
+              25
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-fractional-center-rtl-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              118,
+              91,
+              51,
+              25
+            ],
+            "outer": [
+              -150,
+              254
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-fractional-center-rtl-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              118,
+              91,
+              51,
+              25
+            ],
+            "outer": [
+              -150,
+              254
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "focus-partial-rtl",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-partial-rtl-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              18,
+              169,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-partial-rtl-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              18,
+              159,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              10
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-partial-rtl-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              18,
+              159,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              10
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "focus-tab-far",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-tab-far-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              305,
+              345,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-tab-far-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              183,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              253
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-tab-far-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              183,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              253
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "focus-tab-partial",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-tab-partial-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              240,
+              170,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-tab-partial-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              240,
+              159,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              11
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-tab-partial-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              240,
+              159,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              11
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "focus-pointer-partial",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-pointer-partial-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              80,
+              166,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-pointer-partial-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              80,
+              166,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-pointer-partial-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              80,
+              166,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "focus-translated",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-translated-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              264,
+              192,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-translated-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              142,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              100
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-translated-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              142,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              100
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "focus-nested",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-nested-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              394,
+              476,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-nested-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              235,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              173
+            ],
+            "inner": [
+              159,
+              211
+            ]
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-nested-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              235,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              173
+            ],
+            "inner": [
+              159,
+              211
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "focus-nested-partial",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-nested-partial-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              310,
+              316,
+              75,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-nested-partial-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              188,
+              92,
+              75,
+              24
+            ],
+            "outer": [
+              122,
+              212
+            ],
+            "inner": [
+              0,
+              12
+            ]
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-nested-partial-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              188,
+              92,
+              75,
+              24
+            ],
+            "outer": [
+              122,
+              212
+            ],
+            "inner": [
+              0,
+              12
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "focus-nested-oversized",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-nested-oversized-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              215,
+              311,
+              48,
+              220
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-nested-oversized-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              215,
+              53,
+              48,
+              220
+            ],
+            "outer": [
+              0,
+              173
+            ],
+            "inner": [
+              0,
+              85
+            ]
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-nested-oversized-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              215,
+              53,
+              48,
+              220
+            ],
+            "outer": [
+              0,
+              173
+            ],
+            "inner": [
+              0,
+              85
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "focus-nested-resize",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-nested-resize-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              394,
+              476,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-nested-resize-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              235,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              198
+            ],
+            "inner": [
+              159,
+              186
+            ]
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-light-focus-nested-resize-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              235,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              198
+            ],
+            "inner": [
+              159,
+              186
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "focus-visible",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-visible-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              65,
+              65,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-visible-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              65,
+              65,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-visible-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              65,
+              65,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "focus-partial-trailing",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-partial-trailing-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              240,
+              170,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-partial-trailing-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              240,
+              159,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              11
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-partial-trailing-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              240,
+              159,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              11
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "focus-touching",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-touching-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              263,
+              65,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-touching-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              141,
+              65,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-touching-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              141,
+              65,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              0
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "focus-far",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-far-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              305,
+              345,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-far-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              183,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              253
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-far-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              183,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              253
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "focus-partial-leading",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-partial-leading-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              5,
+              11,
+              48,
+              24
+            ],
+            "outer": [
+              100,
+              137
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-partial-leading-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              5,
+              25,
+              48,
+              24
+            ],
+            "outer": [
+              100,
+              123
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-partial-leading-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              5,
+              25,
+              48,
+              24
+            ],
+            "outer": [
+              100,
+              123
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "focus-covers-viewport",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-covers-viewport-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              -5,
+              -51,
+              300,
+              300
+            ],
+            "outer": [
+              50,
+              100
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-covers-viewport-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              -5,
+              -51,
+              300,
+              300
+            ],
+            "outer": [
+              50,
+              100
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-covers-viewport-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              -5,
+              -51,
+              300,
+              300
+            ],
+            "outer": [
+              50,
+              100
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "focus-oversized-trailing",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-oversized-trailing-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              125,
+              180,
+              220,
+              260
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-oversized-trailing-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              125,
+              25,
+              220,
+              260
+            ],
+            "outer": [
+              0,
+              155
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-oversized-trailing-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              125,
+              25,
+              220,
+              260
+            ],
+            "outer": [
+              0,
+              155
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "focus-far-rtl",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-far-rtl-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              -92,
+              345,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-far-rtl-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              30,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              -122,
+              253
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-far-rtl-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              30,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              -122,
+              253
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "focus-fractional-center",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-fractional-center-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              270,
+              345,
+              49,
+              25
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-fractional-center-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              119,
+              91,
+              49,
+              25
+            ],
+            "outer": [
+              151,
+              254
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-fractional-center-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              119,
+              91,
+              49,
+              25
+            ],
+            "outer": [
+              151,
+              254
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "focus-fractional-center-rtl",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-fractional-center-rtl-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              -32,
+              345,
+              51,
+              25
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-fractional-center-rtl-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              118,
+              91,
+              51,
+              25
+            ],
+            "outer": [
+              -150,
+              254
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-fractional-center-rtl-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              118,
+              91,
+              51,
+              25
+            ],
+            "outer": [
+              -150,
+              254
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "focus-partial-rtl",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-partial-rtl-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              18,
+              169,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-partial-rtl-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              18,
+              159,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              10
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-partial-rtl-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              18,
+              159,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              10
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "focus-tab-far",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-tab-far-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              305,
+              345,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-tab-far-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              183,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              253
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-tab-far-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              183,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              253
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "focus-tab-partial",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-tab-partial-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              240,
+              170,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-tab-partial-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              240,
+              159,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              11
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-tab-partial-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              240,
+              159,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              11
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "focus-pointer-partial",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-pointer-partial-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              80,
+              166,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-pointer-partial-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              80,
+              166,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-pointer-partial-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              80,
+              166,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "focus-translated",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-translated-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              264,
+              192,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-translated-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              142,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              100
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-translated-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              142,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              100
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "focus-nested",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-nested-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              394,
+              476,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-nested-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              235,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              173
+            ],
+            "inner": [
+              159,
+              211
+            ]
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-nested-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              235,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              173
+            ],
+            "inner": [
+              159,
+              211
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "focus-nested-partial",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-nested-partial-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              310,
+              316,
+              75,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-nested-partial-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              188,
+              92,
+              75,
+              24
+            ],
+            "outer": [
+              122,
+              212
+            ],
+            "inner": [
+              0,
+              12
+            ]
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-nested-partial-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              188,
+              92,
+              75,
+              24
+            ],
+            "outer": [
+              122,
+              212
+            ],
+            "inner": [
+              0,
+              12
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "focus-nested-oversized",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-nested-oversized-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              215,
+              311,
+              48,
+              220
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-nested-oversized-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              215,
+              53,
+              48,
+              220
+            ],
+            "outer": [
+              0,
+              173
+            ],
+            "inner": [
+              0,
+              85
+            ]
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-nested-oversized-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              215,
+              53,
+              48,
+              220
+            ],
+            "outer": [
+              0,
+              173
+            ],
+            "inner": [
+              0,
+              85
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "focus-nested-resize",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-nested-resize-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              394,
+              476,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-nested-resize-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              235,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              198
+            ],
+            "inner": [
+              159,
+              186
+            ]
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-nova-dark-focus-nested-resize-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              235,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              198
+            ],
+            "inner": [
+              159,
+              186
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "focus-visible",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-visible-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              65,
+              65,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-visible-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              65,
+              65,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-visible-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              65,
+              65,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "focus-partial-trailing",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-partial-trailing-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              240,
+              170,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-partial-trailing-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              240,
+              159,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              11
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-partial-trailing-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              240,
+              159,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              11
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "focus-touching",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-touching-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              263,
+              65,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-touching-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              141,
+              65,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-touching-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              141,
+              65,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              0
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "focus-far",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-far-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              305,
+              345,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-far-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              183,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              253
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-far-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              183,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              253
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "focus-partial-leading",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-partial-leading-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              5,
+              11,
+              48,
+              24
+            ],
+            "outer": [
+              100,
+              137
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-partial-leading-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              5,
+              25,
+              48,
+              24
+            ],
+            "outer": [
+              100,
+              123
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-partial-leading-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              5,
+              25,
+              48,
+              24
+            ],
+            "outer": [
+              100,
+              123
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "focus-covers-viewport",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-covers-viewport-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              -5,
+              -51,
+              300,
+              300
+            ],
+            "outer": [
+              50,
+              100
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-covers-viewport-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              -5,
+              -51,
+              300,
+              300
+            ],
+            "outer": [
+              50,
+              100
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-covers-viewport-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              -5,
+              -51,
+              300,
+              300
+            ],
+            "outer": [
+              50,
+              100
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "focus-oversized-trailing",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-oversized-trailing-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              125,
+              180,
+              220,
+              260
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-oversized-trailing-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              125,
+              25,
+              220,
+              260
+            ],
+            "outer": [
+              0,
+              155
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-oversized-trailing-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              125,
+              25,
+              220,
+              260
+            ],
+            "outer": [
+              0,
+              155
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "focus-far-rtl",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-far-rtl-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              -92,
+              345,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-far-rtl-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              30,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              -122,
+              253
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-far-rtl-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              30,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              -122,
+              253
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "focus-fractional-center",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-fractional-center-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              270,
+              345,
+              49,
+              25
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-fractional-center-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              119,
+              91,
+              49,
+              25
+            ],
+            "outer": [
+              151,
+              254
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-fractional-center-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              119,
+              91,
+              49,
+              25
+            ],
+            "outer": [
+              151,
+              254
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "focus-fractional-center-rtl",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-fractional-center-rtl-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              -32,
+              345,
+              51,
+              25
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-fractional-center-rtl-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              118,
+              91,
+              51,
+              25
+            ],
+            "outer": [
+              -150,
+              254
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-fractional-center-rtl-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              118,
+              91,
+              51,
+              25
+            ],
+            "outer": [
+              -150,
+              254
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "focus-partial-rtl",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-partial-rtl-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              18,
+              169,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-partial-rtl-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              18,
+              159,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              10
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-partial-rtl-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              18,
+              159,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              10
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "focus-tab-far",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-tab-far-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              305,
+              345,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-tab-far-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              183,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              253
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-tab-far-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              183,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              253
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "focus-tab-partial",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-tab-partial-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              240,
+              170,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-tab-partial-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              240,
+              159,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              11
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-tab-partial-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              240,
+              159,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              11
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "focus-pointer-partial",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-pointer-partial-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              80,
+              166,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-pointer-partial-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              80,
+              166,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-pointer-partial-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              80,
+              166,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "focus-translated",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-translated-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              264,
+              192,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-translated-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              142,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              100
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-translated-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              142,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              100
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "focus-nested",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-nested-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              394,
+              476,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-nested-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              235,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              173
+            ],
+            "inner": [
+              159,
+              211
+            ]
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-nested-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              235,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              173
+            ],
+            "inner": [
+              159,
+              211
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "focus-nested-partial",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-nested-partial-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              310,
+              316,
+              75,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-nested-partial-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              188,
+              92,
+              75,
+              24
+            ],
+            "outer": [
+              122,
+              212
+            ],
+            "inner": [
+              0,
+              12
+            ]
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-nested-partial-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              188,
+              92,
+              75,
+              24
+            ],
+            "outer": [
+              122,
+              212
+            ],
+            "inner": [
+              0,
+              12
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "focus-nested-oversized",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-nested-oversized-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              215,
+              311,
+              48,
+              220
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-nested-oversized-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              215,
+              53,
+              48,
+              220
+            ],
+            "outer": [
+              0,
+              173
+            ],
+            "inner": [
+              0,
+              85
+            ]
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-nested-oversized-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              215,
+              53,
+              48,
+              220
+            ],
+            "outer": [
+              0,
+              173
+            ],
+            "inner": [
+              0,
+              85
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "focus-nested-resize",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-nested-resize-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              394,
+              476,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-nested-resize-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              235,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              198
+            ],
+            "inner": [
+              159,
+              186
+            ]
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-light-focus-nested-resize-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              235,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              198
+            ],
+            "inner": [
+              159,
+              186
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "focus-visible",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-visible-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              65,
+              65,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-visible-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              65,
+              65,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-visible-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              65,
+              65,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "focus-partial-trailing",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-partial-trailing-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              240,
+              170,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-partial-trailing-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              240,
+              159,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              11
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-partial-trailing-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              240,
+              159,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              11
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "focus-touching",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-touching-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              263,
+              65,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-touching-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              141,
+              65,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-touching-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              141,
+              65,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              0
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "focus-far",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-far-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              305,
+              345,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-far-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              183,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              253
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-far-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              183,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              253
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "focus-partial-leading",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-partial-leading-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              5,
+              11,
+              48,
+              24
+            ],
+            "outer": [
+              100,
+              137
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-partial-leading-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              5,
+              25,
+              48,
+              24
+            ],
+            "outer": [
+              100,
+              123
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-partial-leading-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              5,
+              25,
+              48,
+              24
+            ],
+            "outer": [
+              100,
+              123
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "focus-covers-viewport",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-covers-viewport-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              -5,
+              -51,
+              300,
+              300
+            ],
+            "outer": [
+              50,
+              100
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-covers-viewport-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              -5,
+              -51,
+              300,
+              300
+            ],
+            "outer": [
+              50,
+              100
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-covers-viewport-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              -5,
+              -51,
+              300,
+              300
+            ],
+            "outer": [
+              50,
+              100
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "focus-oversized-trailing",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-oversized-trailing-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              125,
+              180,
+              220,
+              260
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-oversized-trailing-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              125,
+              25,
+              220,
+              260
+            ],
+            "outer": [
+              0,
+              155
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-oversized-trailing-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              125,
+              25,
+              220,
+              260
+            ],
+            "outer": [
+              0,
+              155
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "focus-far-rtl",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-far-rtl-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              -92,
+              345,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-far-rtl-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              30,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              -122,
+              253
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-far-rtl-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              30,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              -122,
+              253
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "focus-fractional-center",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-fractional-center-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              270,
+              345,
+              49,
+              25
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-fractional-center-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              119,
+              91,
+              49,
+              25
+            ],
+            "outer": [
+              151,
+              254
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-fractional-center-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              119,
+              91,
+              49,
+              25
+            ],
+            "outer": [
+              151,
+              254
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "focus-fractional-center-rtl",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-fractional-center-rtl-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              -32,
+              345,
+              51,
+              25
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-fractional-center-rtl-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              118,
+              91,
+              51,
+              25
+            ],
+            "outer": [
+              -150,
+              254
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-fractional-center-rtl-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              118,
+              91,
+              51,
+              25
+            ],
+            "outer": [
+              -150,
+              254
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "focus-partial-rtl",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-partial-rtl-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              18,
+              169,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-partial-rtl-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              18,
+              159,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              10
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-partial-rtl-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              18,
+              159,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              10
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "focus-tab-far",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-tab-far-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              305,
+              345,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-tab-far-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              183,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              253
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-tab-far-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              183,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              253
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "focus-tab-partial",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-tab-partial-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              240,
+              170,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-tab-partial-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              240,
+              159,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              11
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-tab-partial-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              240,
+              159,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              11
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "focus-pointer-partial",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-pointer-partial-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              80,
+              166,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-pointer-partial-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              80,
+              166,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-pointer-partial-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              80,
+              166,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "focus-translated",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-translated-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              264,
+              192,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-translated-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              142,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              100
+            ],
+            "inner": null
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-translated-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              142,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              122,
+              100
+            ],
+            "inner": null
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "focus-nested",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-nested-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              394,
+              476,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-nested-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              235,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              173
+            ],
+            "inner": [
+              159,
+              211
+            ]
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-nested-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              235,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              173
+            ],
+            "inner": [
+              159,
+              211
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "focus-nested-partial",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-nested-partial-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              310,
+              316,
+              75,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-nested-partial-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              188,
+              92,
+              75,
+              24
+            ],
+            "outer": [
+              122,
+              212
+            ],
+            "inner": [
+              0,
+              12
+            ]
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-nested-partial-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              188,
+              92,
+              75,
+              24
+            ],
+            "outer": [
+              122,
+              212
+            ],
+            "inner": [
+              0,
+              12
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "focus-nested-oversized",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-nested-oversized-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              215,
+              311,
+              48,
+              220
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-nested-oversized-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              215,
+              53,
+              48,
+              220
+            ],
+            "outer": [
+              0,
+              173
+            ],
+            "inner": [
+              0,
+              85
+            ]
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-nested-oversized-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              215,
+              53,
+              48,
+              220
+            ],
+            "outer": [
+              0,
+              173
+            ],
+            "inner": [
+              0,
+              85
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "focus-nested-resize",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-nested-resize-initial.png",
+          "state": {
+            "focused": false,
+            "target": [
+              394,
+              476,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              0
+            ],
+            "inner": [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "op": "focused",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-nested-resize-focused.png",
+          "state": {
+            "focused": true,
+            "target": [
+              235,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              198
+            ],
+            "inner": [
+              159,
+              186
+            ]
+          }
+        },
+        {
+          "op": "repeat",
+          "frame": "artifacts/browser-scroll-area-vega-dark-focus-nested-resize-repeat.png",
+          "state": {
+            "focused": true,
+            "target": [
+              235,
+              92,
+              48,
+              24
+            ],
+            "outer": [
+              0,
+              198
+            ],
+            "inner": [
+              159,
+              186
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

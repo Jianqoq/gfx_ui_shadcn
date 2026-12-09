@@ -4276,7 +4276,9 @@
         "src/data/tests.rs",
         "src/part_index/tests.rs",
         "tests/scroll_area_direction.rs",
-        "tests/scroll_area_text_direction.rs"
+        "tests/scroll_area_text_direction.rs",
+        "src/scroll_area/area/focus.rs",
+        "examples/scroll_area_focus.rs"
       ],
       "visual_captures": [
         "docs/screenshots/scroll-area-native-nova-light.png",
@@ -4307,7 +4309,12 @@
         "docs/screenshots/scroll-area-text-direction/native-scroll-area-nova-light-text-direction-rtl-inherit-initial.png",
         "docs/screenshots/scroll-area-text-direction/browser-scroll-area-nova-light-text-direction-rtl-inherit-initial.png",
         "docs/screenshots/scroll-area-text-direction/native-scroll-area-vega-dark-text-direction-rtl-center-initial.png",
-        "docs/screenshots/scroll-area-text-direction/browser-scroll-area-vega-dark-text-direction-rtl-center-initial.png"
+        "docs/screenshots/scroll-area-text-direction/browser-scroll-area-vega-dark-text-direction-rtl-center-initial.png",
+        "docs/screenshots/scroll-area-focus/evidence.json",
+        "docs/screenshots/scroll-area-focus/native-scroll-area-nova-light-focus-far-focused.png",
+        "docs/screenshots/scroll-area-focus/browser-scroll-area-nova-light-focus-far-focused.png",
+        "docs/screenshots/scroll-area-focus/native-scroll-area-vega-dark-focus-nested-resize-focused.png",
+        "docs/screenshots/scroll-area-focus/browser-scroll-area-vega-dark-focus-nested-resize-focused.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

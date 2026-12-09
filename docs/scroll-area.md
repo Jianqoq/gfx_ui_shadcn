@@ -167,15 +167,19 @@ queries and structural membership. Caller visibility and caller data aliases can
 absence. A kept-mounted rail remains structurally present even when caller visibility hides it.
 Remaining axes include arbitrary additional/custom ScrollBar placement and overrides,
 independently authored CSS directions on custom hosts, stationary-pointer hover
-when mounting or changing layout, native/platform smooth keyboard/touch behavior, descendant focus scrolling, high-DPI
+when mounting or changing layout, native/platform smooth keyboard/touch behavior, high-DPI
 pointer matrices, and complete focus-outline/transition/raster review. Known upstream layout
 limitations must be recorded without component-local translations or a Taffy fork.
 
-Programmatic descendant focus has a confirmed desktop difference. A 48×24 button started at
-`(305, 345)` in both the official Chromium scene and a native DX12 scene with the same scrollport
-and content dimensions. Chromium focused it and scrolled to `(122, 253)`, bringing the button to
-`(183, 92)`. Native focus reached the button, and its bounds stayed at `(305, 345)`. This is an
-open interaction gate. [HTML focus behavior](https://html.spec.whatwg.org/multipage/interaction.html#dom-focus-dev)
+Windows descendant focus scrolling now matches the Chromium reference for 76 windows and
+228 recorded states. The scenarios include a focus transfer during a nested viewport resize.
+[Focus behavior, regressions and captures](scroll-area-focus.md)
+
+Stationary-pointer hover has a confirmed desktop difference. With the pointer held at
+`(310, 100)`, moving the area from x=24 to x=110 brings its viewport under the pointer.
+Chromium emits pointer enter and the rails report hovering. Native activity stays false until
+the pointer moves. Chromium also emits pointer leave and enter when resizing the area's edge
+past a fixed pointer.
 
 The source's first corner measurement can also differ from its subsequent measured thumb after a
 scroll. Capture the actual pinned source behavior; do not rewrite browser expectations to a native
@@ -490,7 +494,7 @@ match after its existing scroll notifications. Native measures committed geometr
 as part of layout. The unmodified browser comparison above retains every timing
 difference.
 
-The locked Release suite passes 1,823 tests across 186 suites, with eight existing
+The locked Release suite passes 1,825 tests across 187 suites, with eight existing
 ignores. Rust formatting, strict all-target Release Clippy and the 64-component,
 387-export source audit pass.
 

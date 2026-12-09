@@ -1,0 +1,21 @@
+[
+  {"name":"visible","target":[40,40,48,24]},
+  {"name":"partial-trailing","target":[215,145,48,24]},
+  {"name":"touching","target":[238,40,48,24]},
+  {"name":"far","target":[280,320,48,24]},
+  {"name":"partial-leading","target":[80,123,48,24],"start":[100,137]},
+  {"name":"covers-viewport","target":[20,24,300,300],"start":[50,100]},
+  {"name":"oversized-trailing","target":[100,155,220,260]},
+  {"name":"far-rtl","target":[5,320,48,24],"rtl":true},
+  {"name":"fractional-center","target":[245,320,49,25],"contentWidth":480},
+  {"name":"fractional-center-rtl","target":[185,320,51,25],"contentWidth":480,"rtl":true},
+  {"name":"partial-rtl","target":[115,144,48,24],"rtl":true},
+  {"name":"tab-far","target":[280,320,48,24],"action":"tab"},
+  {"name":"tab-partial","target":[215,145,48,24],"action":"tab"},
+  {"name":"pointer-partial","target":[55,141,48,24],"action":"pointer"},
+  {"name":"translated","target":[215,145,48,24],"translate":[24,22]},
+  {"name":"nested","target":[204,250,48,24],"nested":true},
+  {"name":"nested-partial","target":[120,90,75,24],"nested":true},
+  {"name":"nested-oversized","target":[25,85,48,220],"nested":true},
+  {"name":"nested-resize","target":[204,250,48,24],"nested":true,"action":"resize"}
+]
