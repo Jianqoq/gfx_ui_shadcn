@@ -1,13 +1,35 @@
-# Slider: native parts, controller and source oracles
+# Slider
 
 The pinned official Slider exports one wrapper. It uses Base UI Root/Control/Track/Indicator/Thumb
 with edge-aligned thumbs by default and the installed Nova/Vega recipes. The public
-Root override is now available as SliderState.thumb_alignment; see [alignment](slider-alignment.md). The native module is `src/slider.rs`
-and the CLI can install its source and required dependencies. Installation is distinct from
-verification: the port remains `in_progress`. Numeric semantics, retained native parts, pointer
-transactions, form projection and typed locale/format options have bounded evidence. Full Field interaction,
-public Root metadata now has [bounded evidence](slider-accessibility.md). Platform name resolution,
-automatic label composition, raster/motion and high-DPI acceptance still need completion.
+Root override is available as [`SliderState::thumb_alignment`](slider-alignment.md).
+The native module is `src/slider.rs`, and the CLI can install its source and dependencies.
+
+## Windows desktop acceptance
+
+The current locked build passed 196 native windows across Nova and Vega in light
+and dark mode. The standard matrix matched 1,300 keyboard, pointer, resize,
+direction and controlled-value states across 100 windows. The separate native
+matrices matched 400 focus and hit-target states, 156 live direction states,
+and 256 accessibility and form-related states. The current Chromium captures
+reproduced the pinned focus, direction and accessibility observations.
+
+All 64 sampled thumb-center pixels match Chromium exactly. The largest difference
+across 64 sampled outer-halo pixels is two RGB units. The 32 Windows UI Automation
+windows reproduced the expected initial names and descriptions under the native
+ordered-unique relationship contract. Twenty property readings retain the
+documented difference for repeated HTML ID references. Chromium can repeat the
+same label or description text. Native relationships preserve target order and
+deduplicate IDs.
+
+Full Field/submission behavior, dynamic UI Automation and assistive speech,
+arbitrary compositions, per-frame motion/raster comparison and additional DPI
+and operating-system coverage retain separate verification needs. The sections
+below preserve the earlier implementation and acceptance checkpoints.
+
+[Current evidence](screenshots/slider-windows/evidence.json) ·
+[Native hover capture](screenshots/slider-windows/native-slider-paint-nova-light-range-hover-outer.png) ·
+[Chromium hover capture](screenshots/slider-windows/browser-slider-paint-nova-light-range-hover-outer.png)
 
 ## Authoritative evidence
 

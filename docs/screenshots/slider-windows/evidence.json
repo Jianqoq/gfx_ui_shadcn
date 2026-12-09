@@ -1,0 +1,93 @@
+{
+  "scope": "Windows DX12 desktop and Windows UI Automation; pinned Base Slider Nova/Vega light/dark",
+  "pinned_shadcn_source": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "renderer": "6a02d9a69caabc735977262182554dea7464d21e",
+  "native_library_tree": "6b27a00ae478f127c5c39aae36c60f5ad1b06f39",
+  "sources_sha256": {
+    "Cargo.lock": "2b14cb5cf2637ed3c210dd01b9a0577f7a6bddd62f77090719263c91d3c6d5af",
+    "upstream/base/slider.tsx": "0255828e9c4477580d1428ae633f322434d2d652939272720d6980736465d712",
+    "examples/sliders.rs": "0a07e964f2813a8d063dafa333afe2ed30f0536ea244ab897212a1bab37e85eb",
+    "examples/sliders/capture.rs": "2722f8b48a5cc02ecd0526e94d91577597a0cdbaa4a656d815ad392b0db512b7",
+    "examples/slider_direction.rs": "b601956b9a9e92fe447d66ece78a24237e0daf6f495685b9e2ff590d2f072196",
+    "examples/slider_paint.rs": "24ec8e023e396ad2d36db4e3e9df15041fc37a59138ef3be3197cec6829c7013",
+    "examples/slider_accessibility.rs": "0630fbba5ddc102f8a22da1ac5963f68af77e94423e01692c3f945132dc6c2c7",
+    "tools/compare_sliders.py": "9782a19b5a1bf5aace04d2194f41c470723e37b16e28ba47a66bf85bf78927b7",
+    "tools/compare_slider_paint.py": "f6b0489c2892d82d19dc34bb398085f8b251faedfe1d45e1c9e26505a2845b58",
+    "tools/compare_slider_platform.py": "0f14e8ba339ceb87a41eec9e3805427427fb70fe8c7be071bd6067224cacc9ab"
+  },
+  "native_windows": 196,
+  "window_pointer_keyboard_geometry": {
+    "scenes": 100,
+    "states": 1300,
+    "recorded_differences": 0,
+    "exe_sha256": "4184d15feef96731d2e55c0c7f1d07cf5eff9ec568d62674f6f6da89bd1cb08f",
+    "reference_sha256": "829efa185bc97d0efcc660fbc68b9e881c7731eb95c77fbe2e60c784b91348b7"
+  },
+  "focus_overlap_and_expanded_hit": {
+    "scenes": 20,
+    "states": 400,
+    "recorded_differences": 0,
+    "exe_sha256": "eb47dd99cbb7dd89badd81b15d9330a63907ff66ace33fb58250f140cef8f518"
+  },
+  "live_inline_direction": {
+    "scenes": 12,
+    "states": 156,
+    "exe_sha256": "84796e64209d8fb1a21bbe24142222263f09bc0eaa7a52b9a32702c9a38e1539"
+  },
+  "raw_accessibility_and_focus": {
+    "scenes": 32,
+    "states": 256,
+    "exe_sha256": "96bcb48d8d51e8ff01d349fa609051bc7b2c0cc5e14dd95621c60f5321d5a725"
+  },
+  "windows_uia_initial_properties": {
+    "scenes": 32,
+    "known_repeated_idref_differences": 20,
+    "report_sha256": "c76c6f161cf0e0eceed91a3e2fa154d572a5eaa5bf993f001edcf8b814202ac4"
+  },
+  "current_browser_oracles": {
+    "paint": {
+      "locked_browser": "156.0.8078.82",
+      "current_browser": "158.0.8127.108",
+      "reports": 20,
+      "sources_and_observations_equal": true,
+      "reference_sha256": "02022f4970bdfe7939674fb4ebd95ac6925f5b20098cc29d78d75fab707a19d3",
+      "current_capture_sha256": "63fddfa863da353845b2802472fa7bf53917518f441394d3c21990b7d03d59a8"
+    },
+    "direction": {
+      "locked_browser": "158.0.8127.108",
+      "current_browser": "158.0.8127.108",
+      "reports": 12,
+      "sources_and_observations_equal": true,
+      "reference_sha256": "b68e978802c8e153106e9cd95c2e905e8441b47c645314282c2e585aeeedbfc1",
+      "current_capture_sha256": "b68e978802c8e153106e9cd95c2e905e8441b47c645314282c2e585aeeedbfc1"
+    },
+    "accessibility": {
+      "locked_browser": "156.0.8078.82",
+      "current_browser": "158.0.8127.108",
+      "reports": 32,
+      "sources_and_observations_equal": true,
+      "reference_sha256": "1d2ddac524956c139c24a9d593277da9d9bd1f782f0eae4f9eadb965adacb3d6",
+      "current_capture_sha256": "d54d5887e6b90a2402e8888aae97ec60d87673e8befbf1a17443196559ab2fb7"
+    }
+  },
+  "sampled_colors": {
+    "thumb_center": {
+      "samples": 64,
+      "max_rgb_channel_delta": 0
+    },
+    "halo": {
+      "samples": 64,
+      "max_rgb_channel_delta": 2
+    }
+  },
+  "saved_images_sha256": {
+    "native-slider-paint-nova-light-range-hover-outer.png": "03b51653f1ca60a1f063ec4d686a8e606a36f99804ae45fd3894c9f7d8954e99",
+    "browser-slider-paint-nova-light-range-hover-outer.png": "5e9d23fe52bc4d9343922fa64e8d00f964081ebb655204beac001190f03fef2a"
+  },
+  "release_tests": {
+    "passed": 1821,
+    "ignored": 8,
+    "failures": 0
+  },
+  "strict_release_all_target_clippy": "passed on identical Rust tree"
+}
