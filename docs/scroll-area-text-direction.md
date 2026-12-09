@@ -52,6 +52,27 @@ direction. See [Scroll Area](scroll-area.md) for the full Windows interaction an
 ![Chromium Vega dark, centered RTL](screenshots/scroll-area-text-direction/browser-scroll-area-vega-dark-text-direction-rtl-center-initial.png)
 
 
+## Keyboard movement to offscreen paragraphs
+
+A 23 CSS px text viewport shows the first of three identical AAPL paragraphs.
+The Scroll Area supplies RTL direction and the text declares physical left
+alignment. Chromium keeps the caret at byte 0 on both Down presses and the
+subsequent Up. Before the fix, native Auto moved to byte 3 on the first Down
+and the projected Balance path moved to byte 4.
+
+Renderer `557af5957f09c5a5e4b24924c0d680bb9f19d51b` prepares offscreen no-wrap rows with
+the same glyph coordinates as visible rows. Default vertical movement also
+uses those prepared coordinates. The shared repair preserves source ranges
+and uses the official Cosmic Text revision. The renderer regression exercises
+Auto and Balance before another paint. The Scroll Area regression reaches the
+same code through inherited direction and the public editing handle.
+
+The new Windows DX12 executable reproduced all 72 windows and 504 browser
+comparison states within the existing tolerance. A separate 150-state glyph
+comparison retained identical native coordinates before and after the caret
+fix. [Retest revision, capture hashes and offsets](screenshots/scroll-area-text-direction/evidence.json)
+
+
 ## Narrow content and end ellipsis
 
 The Windows DX12 comparison uses 80 CSS px of content width and the bundled 14 px Inter font.
