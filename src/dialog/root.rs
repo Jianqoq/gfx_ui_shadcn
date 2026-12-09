@@ -2,7 +2,7 @@ use super::{
     DialogContent, DialogContext, DialogEvents, DialogFocus, DialogLayout, DialogState,
     lifecycle::DialogStatus, model::Model,
 };
-use crate::{bindings::Bindings, theme::Theme};
+use crate::{bindings::Bindings, popup_retirement::PopupRetirements, theme::Theme};
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::DynSlot,
@@ -69,6 +69,11 @@ impl<P: Clone + 'static> Dialog<P> {
             .lifecycle
             .slot
             .replace(Some(self.root.handle()));
+        self.model
+            .0
+            .lifecycle
+            .retirements
+            .replace(ctx.window_shared(PopupRetirements::default));
         self.model.init_timeline(ctx, self.id());
         let lease = RootLease(self.model.clone());
         ctx.on_unmount(self.id(), move |_| {
@@ -78,6 +83,10 @@ impl<P: Clone + 'static> Dialog<P> {
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        let retirements = self.model.0.lifecycle.retirements.borrow().upgrade();
+        if retirements.is_some_and(|retirements| retirements.contains_ancestor(ctx, self.id())) {
+            return Ok(());
+        }
         let result = self
             .model
             .prepare_passive_focus(ctx)
@@ -341,12 +350,14 @@ impl<P: Clone + 'static> Dialog<P> {
                                 show_close: &current.show_close,
                                 presentation: &model.0.presentation,
                                 anchor: &model.0.anchor,
+                                anchor_clipped: &model.0.anchor_clipped,
                             },
                             &host,
                         )?;
                         content.visible(&current.present);
                         let popup = content.panel().id();
                         current.popup.set(Some(popup));
+                        current.surface.set(Some(content.id()));
                         model
                             .0
                             .popup_semantics

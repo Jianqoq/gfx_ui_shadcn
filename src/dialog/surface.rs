@@ -55,6 +55,7 @@ pub(crate) struct SurfaceSources<'a> {
     pub show_close: &'a StateCell<bool>,
     pub presentation: &'a StateCell<Presentation>,
     pub anchor: &'a StateCell<Option<AnchorRect>>,
+    pub anchor_clipped: &'a StateCell<bool>,
 }
 pub(crate) trait PopupSurface<P: Clone + 'static>:
     Widget + StyleExt + WidgetTraceNode

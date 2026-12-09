@@ -367,7 +367,7 @@ impl DropdownMenuItem {
         )?;
         submenu
             .dialog
-            .register_anchor(ctx, id, &self.geometry, &self.bindings)?;
+            .register_anchor(ctx, id, &self.geometry, None, &self.bindings)?;
         let hover_link =
             submenu
                 .dialog

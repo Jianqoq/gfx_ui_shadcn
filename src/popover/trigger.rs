@@ -12,7 +12,7 @@ use gfx_ui::{
     build::{BuildContext, HandlerScope, Widget},
     macros::WidgetTrace,
     scene::scene_ctx::SceneCtx,
-    var::StateCell,
+    var::{StateCell, batch},
 };
 use std::{cell::RefCell, rc::Rc};
 #[derive(WidgetTrace)]
@@ -21,6 +21,7 @@ pub struct PopoverTrigger<W: DialogAction = DialogButton, P: Clone + 'static = (
     pub inner: Box<DialogTrigger<W, P>>,
     bindings: Bindings,
     geometry: StateCell<Option<AnchorRect>>,
+    anchor_clipped: StateCell<bool>,
     visible: bool,
     link: Rc<RefCell<Option<crate::dialog::HoverLink<P>>>>,
     enter_scope: HandlerScope,
@@ -37,6 +38,7 @@ fn build<W: DialogAction, P: Clone + 'static>(
         inner,
         bindings,
         geometry: StateCell::new(None),
+        anchor_clipped: StateCell::new(false),
         visible: true,
         link,
         enter_scope: HandlerScope::default(),
@@ -52,22 +54,32 @@ fn before<W: DialogAction, P: Clone + 'static>(
     value.ensure_hover_handlers(ctx);
     value.visible = visible;
     if !visible {
-        value.geometry.set_if_changed(None);
+        batch(|| {
+            value.geometry.set_if_changed(None);
+            value.anchor_clipped.set_if_changed(false);
+        });
     }
     Ok(visible)
 }
 fn after<W: DialogAction, P: Clone + 'static>(
     value: &mut PopoverTrigger<W, P>,
-    _: &mut SceneCtx,
+    scene: &mut SceneCtx,
 ) -> gfx_ui::errors::Result<bool> {
     if value.visible {
         let bounds = value.inner.get_base().world_bounds();
-        value.geometry.set_if_changed(Some(AnchorRect {
-            x: bounds.x0,
-            y: bounds.y0,
-            width: bounds.width(),
-            height: bounds.height(),
-        }));
+        let clipped = bounds.area() > 0.0
+            && scene
+                .clipped_window_bounds(bounds)
+                .is_none_or(|visible| visible.area() <= 0.0);
+        batch(|| {
+            value.geometry.set_if_changed(Some(AnchorRect {
+                x: bounds.x0,
+                y: bounds.y0,
+                width: bounds.width(),
+                height: bounds.height(),
+            }));
+            value.anchor_clipped.set_if_changed(clipped);
+        });
     }
     Ok(false)
 }
@@ -166,7 +178,13 @@ impl<W: DialogAction, P: Clone + 'static> PopoverTrigger<W, P> {
         options.get_val().validate()?;
         configure(&mut self.inner, ctx, props.action, props.payload)?;
         self.bindings.clear();
-        context.register_anchor(ctx, self.id(), &self.geometry, &self.bindings)?;
+        context.register_anchor(
+            ctx,
+            self.id(),
+            &self.geometry,
+            Some(&self.anchor_clipped),
+            &self.bindings,
+        )?;
         let link = context.register_hover(ctx, self.id(), &options, &self.bindings)?;
         self.link.replace(Some(link));
         let slot = self.link.clone();

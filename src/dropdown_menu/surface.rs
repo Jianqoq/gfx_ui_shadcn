@@ -612,6 +612,7 @@ mod tests {
                             show_close: &StateCell::new(false),
                             presentation: &StateCell::new(Presentation::Dialog),
                             anchor: &StateCell::new(None),
+                            anchor_clipped: &StateCell::new(false),
                         },
                         &SurfaceConfig {
                             menu,

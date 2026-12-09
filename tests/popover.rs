@@ -1,12 +1,15 @@
 #[path = "support/frames.rs"]
 mod frames;
 use gfx_ui_shadcn::{
-    button::{Button, ButtonEvents, ButtonProps},
+    button::{Button, ButtonEvents, ButtonProps, ButtonVariant},
     gfx_ui::{
         self,
         build::{BuildContext, Widget},
         elements::Rect,
+        layout::StyleExt,
         macros::component,
+        motion::MotionPolicy,
+        prelude::*,
         testing::with_build_context,
         var::StateCell,
     },
@@ -217,6 +220,206 @@ fn an_unpositioned_or_fully_hidden_anchor_removes_input_and_semantics_without_lo
             id
         );
         assert!(content.inner.root.interaction_handle().is_enabled());
+    });
+}
+
+#[component(hierarchy:root {clip {trigger} popup})]
+struct ClippedPopover {
+    #[child]
+    root: Rect,
+    #[child]
+    clip: Rect,
+    #[child]
+    trigger: PopoverTrigger<Button>,
+    #[child]
+    popup: Popover,
+}
+
+#[test]
+fn a_root_popover_keeps_its_content_through_late_and_clipped_anchor_states() {
+    use gfx_ui::var::State;
+    use std::{
+        cell::{Cell, RefCell},
+        rc::Rc,
+    };
+
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        theme.motion.set(MotionPolicy::Instant);
+        let mut scene = ClippedPopover::build(ctx).unwrap();
+        scene.root.width(pct(100.0)).height(pct(100.0));
+        scene
+            .clip
+            .position(absolute())
+            .inset_left(px(100.0))
+            .inset_top(px(80.0))
+            .width(px(176.0))
+            .height(px(60.0));
+        scene.clip.clip_children(true);
+        scene.trigger.visible(false);
+        let state = PopoverState::new(true);
+        let colors = theme.clone();
+        let samples = Rc::new(Cell::new(0));
+        let measure = samples.clone();
+        let offsets = State::new(PositionOffsets::default().with_side(move |_| {
+            measure.set(measure.get() + 1);
+            4.0
+        }));
+        let placement = Rc::new(RefCell::new(None));
+        let observed = placement.clone();
+        scene
+            .popup
+            .configure::<Body, _>(
+                ctx,
+                &theme,
+                &state,
+                PopoverProps {
+                    offsets: Some(&offsets),
+                    ..Default::default()
+                },
+                PopoverEvents::default(),
+                move |content, ctx, _| {
+                    content.inner.popup.automation_id("popover");
+                    observed.replace(Some(content.placement()));
+                    let body = content.body_mut();
+                    body.configure(ctx, &colors)?;
+                    body.action.automation_id("action");
+                    Ok(())
+                },
+            )
+            .unwrap();
+
+        let waiting = frames::idle(scene.as_mut(), ctx, (640.0, 480.0)).unwrap();
+        let waiting_action = waiting.unique_node_by_automation_id("action").unwrap();
+        let id = waiting_action.id;
+        let context = scene.popup.context();
+        scene
+            .trigger
+            .configure(
+                ctx,
+                &theme,
+                &context,
+                PopoverTriggerProps::new(ButtonProps {
+                    label: "Popover",
+                    variant: ButtonVariant::Outline,
+                    ..Default::default()
+                }),
+                PopoverActionEvents::default(),
+            )
+            .unwrap();
+        scene
+            .trigger
+            .visible(true)
+            .position(absolute())
+            .inset_left(px(10.0))
+            .inset_top(px(10.0));
+        let shown = frames::idle(scene.as_mut(), ctx, (640.0, 480.0)).unwrap();
+        assert_eq!(shown.unique_node_by_automation_id("action").unwrap().id, id);
+        assert_ne!(
+            shown.unique_node_by_automation_id("action").unwrap().bounds,
+            waiting_action.bounds
+        );
+        let placement = placement.borrow().clone().unwrap();
+        let before = placement.get_val().unwrap();
+        assert!(!before.anchor_hidden);
+        let before_calls = samples.get();
+        assert!(before_calls > 0);
+        let visible_bounds = shown
+            .unique_node_by_automation_id("popover")
+            .unwrap()
+            .bounds;
+        for (height, clipped) in [(8.0, true), (20.0, false), (60.0, false)] {
+            scene.clip.height(px(height));
+            let snapshot = frames::idle(scene.as_mut(), ctx, (640.0, 480.0)).unwrap();
+            assert_eq!(
+                snapshot.unique_node_by_automation_id("action").unwrap().id,
+                id
+            );
+            assert_eq!(
+                snapshot
+                    .unique_node_by_automation_id("popover")
+                    .unwrap()
+                    .bounds,
+                visible_bounds
+            );
+            assert_eq!(
+                placement.get_val(),
+                Some(Placement {
+                    anchor_hidden: clipped,
+                    ..before
+                })
+            );
+            assert_eq!(
+                samples.get(),
+                before_calls,
+                "clipping does not run offset callbacks"
+            );
+        }
+    });
+}
+
+#[component(hierarchy:root {inner})]
+struct NestedPopoverBody {
+    #[child]
+    root: Rect,
+    #[child]
+    inner: Popover,
+}
+
+#[test]
+fn closing_nested_popovers_together_retires_the_authored_subtree() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        theme.motion.set(MotionPolicy::Instant);
+        let mut outer = Popover::<()>::build(ctx).unwrap();
+        let outer_state = PopoverState::new(true);
+        let inner_state = PopoverState::new(true);
+        let inner = inner_state.clone();
+        let colors = theme.clone();
+        outer
+            .configure::<NestedPopoverBody, _>(
+                ctx,
+                &theme,
+                &outer_state,
+                PopoverProps::default(),
+                PopoverEvents::default(),
+                move |content, ctx, _| {
+                    content.inner.popup.automation_id("outer");
+                    content.body_mut().inner.configure::<Body, _>(
+                        ctx,
+                        &colors,
+                        &inner,
+                        PopoverProps::default(),
+                        PopoverEvents::default(),
+                        |content, _, _| {
+                            content.inner.popup.automation_id("inner");
+                            Ok(())
+                        },
+                    )
+                },
+            )
+            .unwrap();
+        let open = frames::idle(outer.as_mut(), ctx, (640.0, 480.0)).unwrap();
+        let first = open.unique_node_by_automation_id("inner").unwrap().id;
+        assert!(open.unique_node_by_automation_id("outer").is_some());
+
+        gfx_ui::var::batch(|| {
+            inner_state.open.set(false);
+            outer_state.open.set(false);
+        });
+        let closed = frames::idle(outer.as_mut(), ctx, (640.0, 480.0)).unwrap();
+        assert!(closed.unique_node_by_automation_id("outer").is_none());
+        assert!(closed.unique_node_by_automation_id("inner").is_none());
+
+        gfx_ui::var::batch(|| {
+            outer_state.open.set(true);
+            inner_state.open.set(true);
+        });
+        let reopened = frames::idle(outer.as_mut(), ctx, (640.0, 480.0)).unwrap();
+        assert_ne!(
+            reopened.unique_node_by_automation_id("inner").unwrap().id,
+            first
+        );
     });
 }
 

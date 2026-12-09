@@ -26,6 +26,7 @@ pub(super) struct Trigger<P: Clone + 'static> {
     pub disabled: StateCell<bool>,
     pub expanded: StateCell<bool>,
     pub geometry: Option<StateCell<Option<crate::anchored::AnchorRect>>>,
+    pub anchor_clipped: Option<StateCell<bool>>,
     pub hover: Option<StateCell<super::hover::PopoverHoverOptions>>,
 }
 pub(super) struct Inner<P: Clone + 'static> {
@@ -35,6 +36,7 @@ pub(super) struct Inner<P: Clone + 'static> {
     pub hover: RefCell<super::hover::Hover>,
     pub passive: super::passive::Passive,
     pub anchor: StateCell<Option<crate::anchored::AnchorRect>>,
+    pub anchor_clipped: StateCell<bool>,
     pub close_parts: RefCell<HashMap<ElementId, u64>>,
     pub generation: Cell<u64>,
     pub command: Cell<u64>,
@@ -68,6 +70,7 @@ impl<P: Clone + 'static> Default for Model<P> {
             hover: RefCell::default(),
             passive: super::passive::Passive::default(),
             anchor: StateCell::new(None),
+            anchor_clipped: StateCell::new(false),
             close_parts: RefCell::default(),
             generation: Cell::new(0),
             command: Cell::new(0),
@@ -222,6 +225,7 @@ impl<P: Clone + 'static> DialogContext<P> {
         ctx: &BuildContext,
         id: ElementId,
         source: &StateCell<Option<crate::anchored::AnchorRect>>,
+        clipped: Option<&StateCell<bool>>,
         bindings: &Bindings,
     ) -> anyhow::Result<()> {
         let model = self.validate(ctx)?;
@@ -231,10 +235,11 @@ impl<P: Clone + 'static> DialogContext<P> {
                 .get_mut(&id)
                 .ok_or_else(|| anyhow::anyhow!("Popover anchor is not a registered trigger"))?;
             entry.geometry = Some(source.clone());
+            entry.anchor_clipped = clipped.cloned();
             entry.lease
         };
         let context = self.clone();
-        bindings.watch(source, move |_| {
+        let update = move || {
             if let Ok(model) = context.model()
                 && model
                     .0
@@ -246,7 +251,12 @@ impl<P: Clone + 'static> DialogContext<P> {
             {
                 model.publish_anchor();
             }
-        });
+        };
+        let geometry_changed = update.clone();
+        bindings.watch(source, move |_| geometry_changed());
+        if let Some(clipped) = clipped {
+            bindings.watch(clipped, move |_| update());
+        }
         model.publish_anchor();
         Ok(())
     }
@@ -326,17 +336,28 @@ impl<P: Clone + 'static> Model<P> {
                     .anchor
                     .set(Some(crate::anchored::AnchorRect::default()));
             }
+            self.0.anchor_clipped.set_if_changed(false);
             return;
         }
         let id = self.state().trigger.get_val();
-        let value = id.and_then(|id| {
-            self.0
-                .triggers
-                .borrow()
-                .get(&id)
-                .and_then(|t| t.geometry.as_ref().and_then(StateCell::get_val))
+        let (bounds, clipped) = {
+            let triggers = self.0.triggers.borrow();
+            id.and_then(|id| triggers.get(&id))
+                .map(|trigger| {
+                    (
+                        trigger.geometry.as_ref().and_then(StateCell::get_val),
+                        trigger
+                            .anchor_clipped
+                            .as_ref()
+                            .is_some_and(StateCell::get_val),
+                    )
+                })
+                .unwrap_or_default()
+        };
+        batch(|| {
+            self.0.anchor.set_if_changed(bounds);
+            self.0.anchor_clipped.set_if_changed(clipped);
         });
-        self.0.anchor.set_if_changed(value);
     }
     pub fn dismiss_reason(
         &self,
@@ -647,6 +668,7 @@ impl<P: Clone + 'static> Model<P> {
                 disabled,
                 expanded: expanded.clone(),
                 geometry: None,
+                anchor_clipped: None,
                 hover: None,
             },
         );
@@ -778,6 +800,7 @@ mod tests {
                     disabled: StateCell::new(false),
                     expanded: StateCell::new(false),
                     geometry: None,
+                    anchor_clipped: None,
                     hover: None,
                 },
             );

@@ -423,6 +423,7 @@ mod tests {
                 disabled: StateCell::new(false),
                 expanded: StateCell::new(false),
                 geometry: None,
+                anchor_clipped: None,
                 hover: None,
             },
         );
@@ -471,6 +472,7 @@ mod tests {
                 disabled: StateCell::new(false),
                 expanded: StateCell::new(false),
                 geometry: None,
+                anchor_clipped: None,
                 hover: None,
             },
         );

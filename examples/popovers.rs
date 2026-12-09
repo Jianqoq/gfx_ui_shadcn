@@ -18,9 +18,12 @@ use gfx_ui_shadcn::{
 #[path = "support/capture.rs"]
 mod capture;
 mod popovers {
+    pub mod body;
     pub mod hover;
     pub mod scenario;
 }
+use popovers::body::Body;
+
 fn env(key: &str, fallback: &str) -> String {
     std::env::var(key).unwrap_or_else(|_| fallback.to_owned())
 }
@@ -35,51 +38,6 @@ fn kind() -> &'static str {
         Ok("hover-disabled") => "hover-disabled",
         Ok("hover-modal") => "hover-modal",
         _ => "default",
-    }
-}
-#[component(hierarchy:root {header {title description} action})]
-struct Body {
-    #[child]
-    root: Rect,
-    #[child]
-    header: PopoverHeader,
-    #[child]
-    title: PopoverTitle,
-    #[child]
-    description: PopoverDescription,
-    #[child]
-    action: Button,
-}
-impl Body {
-    fn configure(
-        &mut self,
-        ctx: &mut BuildContext,
-        context: &PopoverContext,
-    ) -> gfx_ui::errors::Result<()> {
-        let theme = context.theme()?;
-        self.header.configure(ctx, &theme)?;
-        self.header.automation_id("header");
-        self.title.configure_in(ctx, &theme, context)?;
-        self.title
-            .root
-            .text("Dimensions".to_owned())
-            .automation_id("title");
-        self.description.configure_in(ctx, &theme, context)?;
-        self.description
-            .root
-            .text("Set the dimensions for the layer.".to_owned())
-            .automation_id("description");
-        self.action.configure(
-            ctx,
-            &theme,
-            ButtonProps {
-                label: "Apply",
-                ..Default::default()
-            },
-            ButtonEvents::default(),
-        )?;
-        self.action.automation_id("action");
-        Ok(())
     }
 }
 #[component(hierarchy:root {trigger second outside events phase counter completed popup},initialize:initialize)]
@@ -175,7 +133,9 @@ impl Scene {
             },
             |content, ctx, context| {
                 content.inner.popup.automation_id("content");
-                content.body_mut().configure(ctx, context)
+                content
+                    .body_mut()
+                    .configure(ctx, context, ButtonEvents::default())
             },
         )?;
         let disabled = StateCell::new(kind() == "hover-disabled");

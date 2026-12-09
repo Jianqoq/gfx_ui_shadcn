@@ -264,7 +264,7 @@ impl<W: DialogAction> MenubarTrigger<W> {
             expanded.clone(),
             &self.bindings,
         )?;
-        dialog.register_anchor(ctx, id, &self.geometry, &self.bindings)?;
+        dialog.register_anchor(ctx, id, &self.geometry, None, &self.bindings)?;
         let visible = self.visible.clone();
         let unavailable = disabled.clone();
         let available = self.bindings.cell(

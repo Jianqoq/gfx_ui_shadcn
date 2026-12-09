@@ -1,0 +1,47 @@
+{
+  "chromium": "158.0.8127.108",
+  "browser_sha256": "6ea44ba0f4689a7d9d7051a975cd767531b36051fcb525e06657caaf8a9c6d5b",
+  "native_binary_sha256": "4508dd1b60ff8a9b7ec773e435be1f62252c9289dc86aa27b5df4d87fce9bc4a",
+  "native_sources": {
+    "Cargo.lock": "2b14cb5cf2637ed3c210dd01b9a0577f7a6bddd62f77090719263c91d3c6d5af",
+    "Cargo.toml": "89fba8c79530315eeb07e3546fa1efb8bfd8712f029cc247b1589be2136765a1",
+    "examples/popover_clipping.rs": "ff0331a6997ddb7f8eb14993b9532235652fda314b40fb5ca4eac6fda8a79497",
+    "examples/popovers/body.rs": "6affe7b5e0c6c7006d7653c08cbf86825ca5fd9c3d2b40bb34549a09e406e2cd",
+    "src/anchored_panel.rs": "47fe5ec57e3425ad9b6bd5ec1cc2e1c823acf3522a2f84eb5c55408b0c82820e",
+    "src/anchored_view.rs": "30749ba63d0d2f7ef21e64b631308631b15f8d1d28e6e3dfd0ed8b43ea7a4749",
+    "src/dialog/model.rs": "7ceaaf09ecb130efc445250beee0762caca388b0258d2f5992cf5ac856bb9de8",
+    "src/dialog/lifecycle.rs": "be51e6ebfbde2d83b43276867f2a4b00b51413b212c59424e066de185f802cd2",
+    "src/dialog/root.rs": "52e349ba01aa98bf57d4c0cfc82f7b9e9bb76968644c725990eb9e9de04f0311",
+    "src/dialog/surface.rs": "004c50cad25f5023f8c6a956c200718f4f13f4bbd307701e85888fb88aefa56a",
+    "src/popup_retirement.rs": "99d52285ab432811799fb6e84a2ec6b2e4d52b7d3208d698cc8f8d6704a03ade",
+    "src/popover/trigger.rs": "f0683ef6d0792e93bcdbaf5b56360208d55d56583fef4ed760a064d181235293",
+    "tests/popover.rs": "c56a4cc7dcbf7f6ace1ca1c3c2bbbc0b387d0f7555b0410598e8d555aefce3e4",
+    "tools/compare_popover_clipping.py": "886e86ecce38eb9d8215ccc0097f422ff2b76d6135d49a61e3007e1786e4899c"
+  },
+  "scenes": [
+    {
+      "case": "normal",
+      "states": 5,
+      "rectangles": 15,
+      "maximum_delta": 0.0146484375,
+      "journal": "native-popover-clipping-normal.json",
+      "journal_sha256": "66441ec29a3d4ce7e78c45296d12a3b2890a7941e6d5404c9711b75d5a687c0e",
+      "images": {
+        "browser-popover-clipping.png": "4204b87913613d5ed50e7330a9f3a38e1516d886e1975c23418e013024038b1c",
+        "native-popover-clipping.png": "623b297ef8f9c255b7907ae70091d5d383995c913c908b5dd1bbd82234418e08"
+      }
+    },
+    {
+      "case": "late",
+      "states": 2,
+      "rectangles": 5,
+      "maximum_delta": 0.0146484375,
+      "journal": "native-popover-clipping-late.json",
+      "journal_sha256": "b50790ce8056b867ca063484ca9735043375604d74d8926b216e50e961e90c39",
+      "images": {
+        "browser-popover-late-anchor.png": "42bf10634689b25a7661a74cc11c27b1a65ccd061013d1bbf7218df1e15c84fb",
+        "native-popover-late-anchor.png": "a543451accac5c0eaf13d48b4a3696972a11d786c12a2ce6a858ddb21cd824a8"
+      }
+    }
+  ]
+}

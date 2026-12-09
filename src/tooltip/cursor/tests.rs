@@ -230,6 +230,7 @@ fn rejected_content_reconfiguration_preserves_the_working_cursor_projection() {
                     show_close: &StateCell::new(false),
                     presentation: &StateCell::new(crate::dialog::Presentation::Tooltip),
                     anchor: &anchor,
+                    anchor_clipped: &StateCell::new(false),
                 },
                 &crate::tooltip::content::ContentConfiguration {
                     cursor: tracking.clone(),

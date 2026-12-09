@@ -140,7 +140,7 @@ impl<W: DialogAction, P: Clone + 'static> HoverCardTrigger<W, P> {
         )?;
         context
             .base
-            .register_anchor(ctx, self.id(), &self.native.geometry, b)?;
+            .register_anchor(ctx, self.id(), &self.native.geometry, None, b)?;
         let source = accepted.clone();
         let hover = b.cell([source.dependency()], move || {
             let value = source.get_val();

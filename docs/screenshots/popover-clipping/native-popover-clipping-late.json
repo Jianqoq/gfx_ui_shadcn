@@ -1,0 +1,53 @@
+[
+  {
+    "actionHit": true,
+    "anchor": null,
+    "anchorHidden": null,
+    "clip": {
+      "height": 60.0,
+      "width": 176.0,
+      "x": 100.0,
+      "y": 80.0
+    },
+    "events": [
+      "complete:true"
+    ],
+    "expanded": null,
+    "focus": "action",
+    "phase": "late-absent",
+    "popup": {
+      "height": 104.0,
+      "width": 288.0,
+      "x": 0.0,
+      "y": 0.0
+    }
+  },
+  {
+    "actionHit": true,
+    "anchor": {
+      "height": 32.0,
+      "width": 77.6103515625,
+      "x": 111.0,
+      "y": 91.0
+    },
+    "anchorHidden": false,
+    "clip": {
+      "height": 60.0,
+      "width": 176.0,
+      "x": 100.0,
+      "y": 80.0
+    },
+    "events": [
+      "complete:true"
+    ],
+    "expanded": true,
+    "focus": "action",
+    "phase": "late-mount",
+    "popup": {
+      "height": 104.0,
+      "width": 288.0,
+      "x": 6.0,
+      "y": 127.0
+    }
+  }
+]

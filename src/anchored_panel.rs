@@ -9,6 +9,7 @@ pub trait PanelRecipe: 'static {
     fn anchored<'a>(props: Self::Props<'a>) -> AnchoredContentProps<'a>;
     const WIDTH: f32;
     const ROLE: SemanticRole;
+    const ROOT_KEEPS_OPEN_WITHOUT_ANCHOR: bool = false;
     fn gap(style: Style) -> f32;
     fn radius(style: Style) -> f32;
 }
@@ -21,6 +22,7 @@ impl PanelRecipe for PopoverRecipe {
     }
     const WIDTH: f32 = 288.0;
     const ROLE: SemanticRole = SemanticRole::Dialog;
+    const ROOT_KEEPS_OPEN_WITHOUT_ANCHOR: bool = true;
     fn gap(style: Style) -> f32 {
         if style == Style::Nova { 10.0 } else { 16.0 }
     }
@@ -167,7 +169,9 @@ impl<W: Widget + StyleExt + 'static, R: PanelRecipe> AnchoredPanel<W, R> {
         theme: &Theme,
         props: R::Props<'_>,
     ) -> gfx_ui::errors::Result<()> {
-        self.configure_viewport(ctx, theme, R::anchored(props), None)
+        self.configure_viewport(ctx, theme, R::anchored(props), None)?;
+        self.layout.set_keep_open_without_anchor(false);
+        Ok(())
     }
     fn configure_viewport(
         self: &mut Box<Self>,
@@ -298,6 +302,9 @@ impl<
             },
             Some(&config.viewport),
         )?;
+        self.layout
+            .set_keep_open_without_anchor(R::ROOT_KEEPS_OPEN_WITHOUT_ANCHOR);
+        self.layout.bind_anchor_clipping(sources.anchor_clipped);
         context.register_hover_popup(
             ctx,
             self.popup_id(),

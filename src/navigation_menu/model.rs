@@ -7,7 +7,10 @@ use super::{
     NavigationMenuChangeEvent, NavigationMenuChangeReason as Reason, NavigationMenuEvents,
     NavigationMenuProps, NavigationMenuState, Orientation, Placement, hierarchy::Hierarchy,
 };
-use crate::{bindings::Bindings, direction::DirectionReading, owner::Owner};
+use crate::{
+    bindings::Bindings, direction::DirectionReading, owner::Owner,
+    popup_retirement::PopupRetirements,
+};
 use gfx_ui::{
     build::{BuildContext, Widget},
     ids::ElementId,
@@ -118,6 +121,7 @@ pub(super) struct Model<T: Clone + PartialEq + 'static> {
     bindings: Bindings,
     entries: RefCell<Entries<T>>,
     hierarchy: Weak<Hierarchy>,
+    retirements: Weak<PopupRetirements>,
     nesting: Cell<(Option<u64>, bool)>,
     sources: RefCell<Vec<Rc<mount::Source<T>>>>,
     pub direction: DirectionReading,
@@ -169,6 +173,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             bindings,
             entries: RefCell::default(),
             hierarchy: hierarchy.clone(),
+            retirements: ctx.window_shared(PopupRetirements::default),
             nesting: Cell::default(),
             sources: RefCell::default(),
             direction,

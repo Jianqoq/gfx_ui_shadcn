@@ -1,0 +1,250 @@
+{
+  "chromium": "158.0.8127.108",
+  "sources": {
+    "reference/capture-popover-clipping.mjs": "2ccdb36fc7e5074dcb584f0ebc194218a4f6816b1740ff8a83b4cfb8201f4f29",
+    "reference/popover-clipping.html": "32a11e3cf938ad916d8484de303a9a7a508d424fb3254692399edcb8821c62df",
+    "reference/popover-clipping.tsx": "31b57f5f0ae8d6f20b0eb749c6b8e09a46630de0417fb9d6f40d1ded51dd6606",
+    "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "reference/generated/reference.css": "a88e07677b34416e98b84f85ae45bd8e88521b37c7518534eba1b59c378b4191",
+    "upstream/base/popover.tsx": "935bab728b60fd867384ebc6097d6a46c937423e015503e0251999b686f38bb7",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+  },
+  "reports": [
+    {
+      "late": false,
+      "phases": [
+        {
+          "phase": "visible",
+          "anchor": {
+            "x": 111,
+            "y": 91,
+            "width": 77.625,
+            "height": 32
+          },
+          "clip": {
+            "x": 100,
+            "y": 80,
+            "width": 176,
+            "height": 60
+          },
+          "popup": {
+            "x": 6,
+            "y": 127,
+            "width": 288,
+            "height": 104
+          },
+          "expanded": "true",
+          "anchorHidden": false,
+          "side": "bottom",
+          "visibility": "visible",
+          "opacity": 1,
+          "pointerEvents": "auto",
+          "actionHit": true,
+          "focus": "action",
+          "events": [
+            "true:trigger-press",
+            "complete:true"
+          ]
+        },
+        {
+          "phase": "partially-clipped",
+          "anchor": {
+            "x": 111,
+            "y": 124,
+            "width": 77.625,
+            "height": 32
+          },
+          "clip": {
+            "x": 100,
+            "y": 80,
+            "width": 176,
+            "height": 60
+          },
+          "popup": {
+            "x": 6,
+            "y": 160,
+            "width": 288,
+            "height": 104
+          },
+          "expanded": "true",
+          "anchorHidden": false,
+          "side": "bottom",
+          "visibility": "visible",
+          "opacity": 1,
+          "pointerEvents": "auto",
+          "actionHit": true,
+          "focus": "action",
+          "events": [
+            "true:trigger-press",
+            "complete:true"
+          ]
+        },
+        {
+          "phase": "ancestor-hidden",
+          "anchor": {
+            "x": 111,
+            "y": 151,
+            "width": 77.625,
+            "height": 32
+          },
+          "clip": {
+            "x": 100,
+            "y": 80,
+            "width": 176,
+            "height": 60
+          },
+          "popup": {
+            "x": 6,
+            "y": 187,
+            "width": 288,
+            "height": 104
+          },
+          "expanded": "true",
+          "anchorHidden": true,
+          "side": "bottom",
+          "visibility": "visible",
+          "opacity": 1,
+          "pointerEvents": "auto",
+          "actionHit": true,
+          "focus": "action",
+          "events": [
+            "true:trigger-press",
+            "complete:true"
+          ]
+        },
+        {
+          "phase": "viewport-hidden",
+          "anchor": {
+            "x": 111,
+            "y": 561,
+            "width": 77.625,
+            "height": 32
+          },
+          "clip": {
+            "x": 100,
+            "y": 80,
+            "width": 176,
+            "height": 60
+          },
+          "popup": {
+            "x": 6,
+            "y": 453,
+            "width": 288,
+            "height": 104
+          },
+          "expanded": "true",
+          "anchorHidden": true,
+          "side": "top",
+          "visibility": "visible",
+          "opacity": 1,
+          "pointerEvents": "auto",
+          "actionHit": false,
+          "focus": "action",
+          "events": [
+            "true:trigger-press",
+            "complete:true"
+          ]
+        },
+        {
+          "phase": "restored",
+          "anchor": {
+            "x": 111,
+            "y": 91,
+            "width": 77.625,
+            "height": 32
+          },
+          "clip": {
+            "x": 100,
+            "y": 80,
+            "width": 176,
+            "height": 60
+          },
+          "popup": {
+            "x": 6,
+            "y": 127,
+            "width": 288,
+            "height": 104
+          },
+          "expanded": "true",
+          "anchorHidden": false,
+          "side": "bottom",
+          "visibility": "visible",
+          "opacity": 1,
+          "pointerEvents": "auto",
+          "actionHit": true,
+          "focus": "action",
+          "events": [
+            "true:trigger-press",
+            "complete:true"
+          ]
+        }
+      ]
+    },
+    {
+      "late": true,
+      "phases": [
+        {
+          "phase": "late-absent",
+          "anchor": null,
+          "clip": {
+            "x": 100,
+            "y": 80,
+            "width": 176,
+            "height": 60
+          },
+          "popup": {
+            "x": 0,
+            "y": 0,
+            "width": 288,
+            "height": 104
+          },
+          "expanded": null,
+          "anchorHidden": false,
+          "side": "bottom",
+          "visibility": "visible",
+          "opacity": 0,
+          "pointerEvents": "auto",
+          "actionHit": true,
+          "focus": "action",
+          "events": [
+            "complete:true"
+          ]
+        },
+        {
+          "phase": "late-mount",
+          "anchor": {
+            "x": 111,
+            "y": 91,
+            "width": 77.625,
+            "height": 32
+          },
+          "clip": {
+            "x": 100,
+            "y": 80,
+            "width": 176,
+            "height": 60
+          },
+          "popup": {
+            "x": 6,
+            "y": 127,
+            "width": 288,
+            "height": 104
+          },
+          "expanded": "true",
+          "anchorHidden": false,
+          "side": "bottom",
+          "visibility": "visible",
+          "opacity": 1,
+          "pointerEvents": "auto",
+          "actionHit": true,
+          "focus": "action",
+          "events": [
+            "complete:true"
+          ]
+        }
+      ]
+    }
+  ]
+}

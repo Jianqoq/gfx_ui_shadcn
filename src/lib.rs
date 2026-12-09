@@ -66,6 +66,7 @@ mod part_index;
 mod passive_trigger;
 pub mod popover;
 mod popup_parts;
+mod popup_retirement;
 mod portal_boundary;
 pub mod progress;
 pub mod prose;

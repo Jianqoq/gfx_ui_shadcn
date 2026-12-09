@@ -83,22 +83,6 @@ impl Hierarchy {
             .find_map(|node| roots.get(&node.id())?.upgrade())
     }
 
-    pub fn panel(&self, id: ElementId) -> Option<Rc<KeyboardScope>> {
-        self.groups.borrow().get(&id)?.upgrade()
-    }
-
-    pub fn retiring_ancestor(&self, ctx: &BuildContext, id: ElementId) -> bool {
-        let groups = self.groups.borrow();
-        ctx.tree.node(id).is_ok_and(|node| {
-            node.ancestors().skip(1).any(|ancestor| {
-                groups
-                    .get(&ancestor.id())
-                    .and_then(Weak::upgrade)
-                    .is_some_and(|group| group.retiring.get())
-            })
-        })
-    }
-
     fn list_orientation(&self, ctx: &BuildContext, id: ElementId) -> Option<Orientation> {
         let roots = self.roots.borrow();
         let mut menus = ctx

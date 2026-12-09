@@ -1,9 +1,10 @@
 //! Keep a live panel until its replacement is committed and its exit has settled.
 use super::{Model, NavigationMenuContext};
-use crate::navigation_menu::keyboard_scope::KeyboardScope;
+use crate::popup_retirement::PopupRetirements;
 use gfx_ui::{
     build::BuildContext,
     elements::{DynChildId, DynMutationOutcome, DynMutationTicket},
+    ids::ElementId,
 };
 use std::{cell::Cell, rc::Rc};
 
@@ -69,10 +70,13 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         if sources.is_empty() {
             return Ok(false);
         }
-        let hierarchy = self.hierarchy.upgrade().expect("live menu has a hierarchy");
+        let retirements = self
+            .retirements
+            .upgrade()
+            .expect("live menu has retirement state");
         // The ancestor's native removal already owns this subtree. A child mutation queued
         // in the same layout pass would be rejected when the ancestor destroys its host.
-        if hierarchy.retiring_ancestor(ctx, self.root) {
+        if retirements.contains_ancestor(ctx, self.root) {
             return Ok(false);
         }
         let pose = self.presentation.panels.get_val();
@@ -89,12 +93,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             let visible =
                 panel.is_some_and(|id| pose.active == Some(id) || pose.outgoing == Some(id));
             let desired = source.keep_mounted || selected || visible;
-            let retiring = if desired {
-                None
-            } else {
-                panel.and_then(|id| hierarchy.panel(id))
-            };
-            if source.sync(desired, &context, retiring)? && selected {
+            if source.sync(desired, &context, &retirements, panel)? && selected {
                 waiting = true;
             }
         }
@@ -107,7 +106,8 @@ impl<T: Clone + PartialEq + 'static> Source<T> {
         self: &Rc<Self>,
         desired: bool,
         menu: &NavigationMenuContext<T>,
-        retiring: Option<Rc<KeyboardScope>>,
+        retirements: &Rc<PopupRetirements>,
+        panel: Option<ElementId>,
     ) -> anyhow::Result<bool> {
         match self.status.get() {
             Status::Idle if desired => {
@@ -134,15 +134,12 @@ impl<T: Clone + PartialEq + 'static> Source<T> {
             Status::Mounted(child) if !desired => {
                 let ticket = (self.remove)(child)?;
                 self.status.set(Status::Removing);
-                if let Some(panel) = &retiring {
-                    panel.retiring.set(true);
+                if let Some(panel) = panel {
+                    retirements.track(panel, &ticket);
                 }
                 let source = Rc::downgrade(self);
                 let menu = menu.clone();
                 ticket.on_complete(move |outcome| {
-                    if let Some(panel) = retiring {
-                        panel.retiring.set(false);
-                    }
                     if let Some(source) = source.upgrade() {
                         source.status.set(
                             if matches!(outcome, DynMutationOutcome::Committed { .. }) {

@@ -3539,7 +3539,10 @@
         "src/hover_corridor.rs",
         "examples/popovers/hover.rs",
         "tools/compare_popover_hover.py",
-        "tests/portal_css_boundaries.rs"
+        "tests/portal_css_boundaries.rs",
+        "reference/capture-popover-clipping.mjs",
+        "examples/popover_clipping.rs",
+        "tools/compare_popover_clipping.py"
       ],
       "visual_captures": [
         "docs/screenshots/browser-button-group-popup-nova-light-horizontal-focus.png",
@@ -3551,9 +3554,10 @@
         "docs/screenshots/native-popovers-vega-light.png",
         "docs/screenshots/browser-popovers-vega-light.png",
         "docs/screenshots/native-popovers-vega-dark.png",
-        "docs/screenshots/browser-popovers-vega-dark.png"
+        "docs/screenshots/browser-popovers-vega-dark.png",
+        "docs/screenshots/popover-clipping/evidence.json"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

@@ -1,0 +1,147 @@
+[
+  {
+    "actionHit": true,
+    "anchor": {
+      "height": 32.0,
+      "width": 77.6103515625,
+      "x": 111.0,
+      "y": 91.0
+    },
+    "anchorHidden": false,
+    "clip": {
+      "height": 60.0,
+      "width": 176.0,
+      "x": 100.0,
+      "y": 80.0
+    },
+    "events": [
+      "true:trigger-press",
+      "complete:true"
+    ],
+    "expanded": true,
+    "focus": "action",
+    "phase": "visible",
+    "popup": {
+      "height": 104.0,
+      "width": 288.0,
+      "x": 6.0,
+      "y": 127.0
+    }
+  },
+  {
+    "actionHit": true,
+    "anchor": {
+      "height": 32.0,
+      "width": 77.6103515625,
+      "x": 111.0,
+      "y": 124.0
+    },
+    "anchorHidden": false,
+    "clip": {
+      "height": 60.0,
+      "width": 176.0,
+      "x": 100.0,
+      "y": 80.0
+    },
+    "events": [
+      "true:trigger-press",
+      "complete:true"
+    ],
+    "expanded": true,
+    "focus": "action",
+    "phase": "partially-clipped",
+    "popup": {
+      "height": 104.0,
+      "width": 288.0,
+      "x": 6.0,
+      "y": 160.0
+    }
+  },
+  {
+    "actionHit": true,
+    "anchor": {
+      "height": 32.0,
+      "width": 77.6103515625,
+      "x": 111.0,
+      "y": 151.0
+    },
+    "anchorHidden": true,
+    "clip": {
+      "height": 60.0,
+      "width": 176.0,
+      "x": 100.0,
+      "y": 80.0
+    },
+    "events": [
+      "true:trigger-press",
+      "complete:true"
+    ],
+    "expanded": true,
+    "focus": "action",
+    "phase": "ancestor-hidden",
+    "popup": {
+      "height": 104.0,
+      "width": 288.0,
+      "x": 6.0,
+      "y": 187.0
+    }
+  },
+  {
+    "actionHit": false,
+    "anchor": {
+      "height": 32.0,
+      "width": 77.6103515625,
+      "x": 111.0,
+      "y": 561.0
+    },
+    "anchorHidden": true,
+    "clip": {
+      "height": 60.0,
+      "width": 176.0,
+      "x": 100.0,
+      "y": 80.0
+    },
+    "events": [
+      "true:trigger-press",
+      "complete:true"
+    ],
+    "expanded": true,
+    "focus": "action",
+    "phase": "viewport-hidden",
+    "popup": {
+      "height": 104.0,
+      "width": 288.0,
+      "x": 6.0,
+      "y": 453.0
+    }
+  },
+  {
+    "actionHit": true,
+    "anchor": {
+      "height": 32.0,
+      "width": 77.6103515625,
+      "x": 111.0,
+      "y": 91.0
+    },
+    "anchorHidden": false,
+    "clip": {
+      "height": 60.0,
+      "width": 176.0,
+      "x": 100.0,
+      "y": 80.0
+    },
+    "events": [
+      "true:trigger-press",
+      "complete:true"
+    ],
+    "expanded": true,
+    "focus": "action",
+    "phase": "restored",
+    "popup": {
+      "height": 104.0,
+      "width": 288.0,
+      "x": 6.0,
+      "y": 127.0
+    }
+  }
+]

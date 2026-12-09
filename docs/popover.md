@@ -20,6 +20,11 @@ Dialog/Sheet/AlertDialog and anchored Popover. It does not reuse any retired com
 Separate host adapters provide their actual surfaces. Policy updates and multiple-trigger
 switching keep the popup/body identity. Unmount/reconfiguration retires observers and part leases.
 
+Dialog surfaces and Navigation Menu panels share a window-local record of queued native
+removals. Once an outer surface schedules removal, its logical descendants leave their
+teardown to that transaction. A rejected removal releases the record with its ticket.
+This fixes the rejected child mutation caused by simultaneous nested popup closes.
+
 ## Position and presentation
 
 Position defaults to Bottom / Center / side_offset=4 / align_offset=0. Physical and logical sides
@@ -41,9 +46,16 @@ error channel; a rejected configure does not retire the previous valid bindings.
 Nova uses width 288px, 10px padding/gap, 14/20px Inter, radius-lg and source ring/shadow layers.
 Vega uses 16px padding/gap and radius-md. The retained 100ms fade/zoom/side-slide follows the resolved
 physical/logical side and transform origin; settled paint uses shared primitive pixel fitting.
-When the anchor is unpositioned or fully outside the viewport, the internal positioner suppresses
-input and semantic exposure independently of measurement. This fixes invisible interactive
-content at its availability source, and preserves caller-owned Popup attributes and child identity.
+Stock Popover keeps the open popup's focus and input ownership while waiting for a late anchor.
+Its initial opacity is zero. Once positioned, the popup stays painted and interactive when the
+reference is clipped. The anchor-hidden status uses the actual renderer clip chain and viewport,
+while placement still uses the full reference rectangle. This matches the stock Positioner's
+status attribute and opacity behavior. Changing only the clip updates status without redoing
+placement or calling application-supplied offsets.
+
+Standalone PopoverContent retains its existing availability contract. Its internal positioner
+gates input and accessibility while unpositioned or clipped, while the caller's Popup attributes
+and child measurement remain intact.
 
 ## Input and focus
 
@@ -95,6 +107,8 @@ replacement. A failed timer arm never leaves a phantom reservation.
 
 - tests/popover.rs covers all six parts, live geometry, retained child identity, rejected
   configuration, controlled defaults, and hidden/unpositioned measurement/input/semantics.
+  It also verifies that a clip-only change keeps the same popup and does not rerun offsets,
+  and that simultaneously closing nested Popovers retires the authored subtree once.
 - src/anchored/tests.rs consumes the independently generated official geometry oracle and checks
   invalid/overflow cases. src/dialog/model.rs exercises actual Close registration/removal.
 - reference/popovers.tsx imports the actual pinned installed source. Browser and native scenarios
@@ -109,25 +123,38 @@ replacement. A failed timer arm never leaves a phantom reservation.
 - Nine additional native and browser cases compare open-change reasons, completion events,
   focus, activation counts and final visibility: rest/corridor, close delay, quick/patient clicks,
   trigger switching/Escape, controlled state, close veto, disabled triggers and modal hover.
+- Two [Windows DX12 and Chromium captures](screenshots/popover-clipping/evidence.json)
+  cover seven states and 20 rectangles, with a maximum difference of 0.015px. They check partial
+  clipping, clipping by an ancestor or viewport, restoration, and a default-open popup whose
+  trigger mounts later. The browser records the focused element and pointer hit target, and
+  the native fixture verifies the corresponding focus and delivers a click to the action. The
+  screenshot shows the native button after that click and marks the clip container in the browser.
+  The late popup is initially invisible and remains interactive before its anchor mounts.
 
 Reproduce with release tests, node reference/capture-popovers.mjs, the popovers example with
 SHADCN_CAPTURE=1 in all style/mode combinations plus SHADCN_KIND=controlled/veto/modal, and
 python tools/compare_popovers.py. Hover evidence uses node reference/capture-popover-hover.mjs,
 SHADCN_KIND=hover/hover-controlled/hover-veto/hover-disabled/hover-modal with SHADCN_HOVER_CASE,
 SHADCN_HOVER_DELAY and SHADCN_HOVER_CLOSE_DELAY, then python tools/compare_popover_hover.py.
-The build links only pinned private Git gfx_ui/macros revisions. This checkpoint passed all 316
-release tests, formatting, strict all-target release Clippy and the 28 real DX12 window scenarios.
+For clipping, run `node reference/capture-popover-clipping.mjs` and pass the Release
+`popover_clipping` executable to `python tools/compare_popover_clipping.py --exe`.
+The build links the matching pinned Git gfx_ui and macros revisions.
 
 Trigger popup kind, expanded state and the mounted popup relationship share the native
 Dialog controller. The [trigger accessibility comparison](dialog.md#trigger-accessibility)
 records the Chromium and DX12 checks for this component.
 
-## Remaining completion gates
+## Windows desktop scope
 
-The entry remains in_progress. Clipping-ancestor hide beyond the viewport and late/unavailable anchor entry behavior; broader arbitrary render/attribute composition; touch, nested floating
-interaction and complete motion/reduced-motion/DPR coverage are not yet proven. These are
-remaining requirements, not compatibility exceptions or an accepted narrower success criterion.
-The whole 64-component registry and actual App migration/legacy retirement remain unfinished.
+Verified on Windows DX12 for the stock parts, mouse and keyboard interaction, and the native
+composition documented above. Simultaneous state-driven nested close is covered by a Release
+regression. Arbitrary DOM attributes and render overrides, touch and other operating systems,
+and the full motion, reduced-motion and device-scale matrix remain outside this acceptance.
+
+The source installer copies Popover and Navigation Menu into an independent project and the
+installed sources compile in Release with the verified dependency lock. Resolving a new lock
+fails in the offline index because the renderer's inherited Serde minimum is 1.0.229 and that
+version is yanked. This also affects the two existing clean-project installer integration tests.
 
 
 ## Shared native placement

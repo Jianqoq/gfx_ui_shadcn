@@ -1,5 +1,6 @@
 //! Native popup timelines and the root's dynamic slot share the open and exit lifecycle.
 use super::{DialogChangeReason, DialogContext, model::Model, movement::Movement};
+use crate::popup_retirement::PopupRetirements;
 use gfx_ui::{
     build::BuildContext,
     elements::{DynMutationOutcome, DynMutationTicket, DynSlotHandle},
@@ -13,7 +14,7 @@ use gfx_ui::{
 };
 use std::{
     cell::{Cell, RefCell},
-    rc::Rc,
+    rc::{Rc, Weak},
     time::Duration,
 };
 
@@ -40,6 +41,8 @@ pub(super) struct Lifecycle {
     pub phase: Cell<DialogStatus>,
     pub slot: RefCell<Option<DynSlotHandle>>,
     pub popup: Cell<Option<ElementId>>,
+    pub surface: Cell<Option<ElementId>>,
+    pub retirements: RefCell<Weak<PopupRetirements>>,
     pub movement: RefCell<Option<Movement>>,
     pub scope_pending: Cell<bool>,
     pub dismiss_options: Cell<Option<gfx_ui::scene::event_ctx::DismissScopeOptions>>,
@@ -71,6 +74,8 @@ impl Default for Lifecycle {
             phase: Cell::new(DialogStatus::Closed),
             slot: RefCell::default(),
             popup: Cell::new(None),
+            surface: Cell::new(None),
+            retirements: RefCell::default(),
             movement: RefCell::default(),
             scope_pending: Cell::new(false),
             dismiss_options: Cell::new(None),
@@ -376,6 +381,7 @@ impl<P: Clone + 'static> Model<P> {
             return;
         }
         l.popup.set(None);
+        l.surface.set(None);
         if self.0.presentation.get_val().is_sheet() {
             self.cancel_timeline();
         }
@@ -402,6 +408,11 @@ impl<P: Clone + 'static> Model<P> {
             .ok_or_else(|| anyhow::anyhow!("Dialog is not mounted"))?;
         let ticket = slot.clear()?;
         l.phase.set(DialogStatus::Removing);
+        if let Some(surface) = l.surface.get()
+            && let Some(retirements) = l.retirements.borrow().upgrade()
+        {
+            retirements.track(surface, &ticket);
+        }
         self.cancel_movement();
         let serial = l.serial.get();
         let weak = self.context();

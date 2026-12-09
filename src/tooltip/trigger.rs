@@ -156,7 +156,7 @@ impl<W: DialogAction, P: Clone + 'static> TooltipTrigger<W, P> {
         )?;
         context
             .base
-            .register_anchor(ctx, self.id(), &self.native.geometry, b)?;
+            .register_anchor(ctx, self.id(), &self.native.geometry, None, b)?;
         let provider = context.delays()?;
         let p = provider.clone();
         let value = accepted.clone();
