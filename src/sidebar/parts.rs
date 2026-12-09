@@ -167,7 +167,7 @@ impl<W: Widget + StyleExt + 'static> SidebarContent<W> {
         let b = part.bindings();
         b.clear();
         self.root
-            .configure(ctx, theme, ScrollAreaProps::default())?;
+            .configure_viewport(ctx, theme, ScrollAreaProps::default(), false)?;
         let f = part.facts();
         let scroll = b.cell([f.dependency()], move || !f.get_val().icon());
         self.root.set_bare_viewport(scroll.as_state());

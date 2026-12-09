@@ -177,6 +177,11 @@ Windows descendant focus scrolling now matches the Chromium reference for 76 win
 228 recorded states. The scenarios include a focus transfer during a nested viewport resize.
 [Focus behavior, regressions and captures](scroll-area-focus.md)
 
+The keyboard-visible ring now follows the source's 150 ms box-shadow transition. It
+animates spread and opacity through the same native Motion binding and retains the
+viewport's inherited corner radius. Pointer focus keeps the ring hidden.
+[Focus ring timing and raster comparison](scroll-area-focus-ring.md)
+
 Committed geometry can change Scroll Area hover with the pointer held in place. Moving,
 resizing, and moving a nested viewport now use the renderer's existing hit refresh.
 Pure CSS visibility and occlusion timing still has raw differences in Chromium.

@@ -1,0 +1,402 @@
+{
+  "renderer": "e5b6ca2788f82e0ca15fbb4a60a18d78883c671f",
+  "backend": "Windows DX12",
+  "browser": "158.0.8127.108",
+  "dpi": 96,
+  "viewport_css_px": [
+    25,
+    25,
+    238,
+    158
+  ],
+  "radius_css_px": 8,
+  "transition_duration_ms": 150,
+  "native_executable_sha256": "2dc57269ab3f1f74ae6644afd21ee1cde6189fbc8fff48b90c498740c4444e98",
+  "sources_sha256": {
+    "Cargo.lock": "33f1d64bf25280216fff000d4c17165a2f7a48aab2e6f5276eb8bf0333703c87",
+    "src/scroll_area/area.rs": "5ae0514c30c78d3376f626826b982dca161951650b8df6b8b7232f493f239a73",
+    "src/motion/shadows.rs": "98f1abc8cef40d738e1cb752fbfebb842bca1eed9e890760a168b2fd2c4dd428",
+    "src/scroll_area/bar/skin.rs": "37164fadb3da4680368b3682f8c40715743e52e2c081db1e296b29937c4c7dbe",
+    "src/code_block/content.rs": "b4dafb7134e2987622ddb3a9de1380c7eb9a2712d779a8525ab93a0f0bee2945",
+    "src/sidebar/parts.rs": "3548212794ef1233dfb5cd76fcc5d25cafccc5a7371a92f93a21d903b3507829",
+    "examples/scroll_areas.rs": "a72042ee257d4c608340d710194b116dc51b56c33a65ae63b1a5042d86ca4848",
+    "examples/scroll_areas/focus_ring_capture.rs": "922d9bbba54b3cb077653a269bd271ab683a5e53f0386cfdf3f930b9956b26db",
+    "upstream/base/scroll-area.tsx": "7e49845827447091a6493473779a05ba45cb8302e3703a6f9e4225dd6315cce2",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "upstream/build/shadcn-tailwind-4.23.0.css": "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae",
+    "reference/scroll-area-style.tsx": "653ffa66ff60a546ea07004fa58de7122911c6b82ff94a9fb8290c6c0efa9ecb",
+    "reference/capture-scroll-area-focus-ring.mjs": "63530de1c4d9a41cdb0f30b6a5fcdab9b01908a608fa1dca3346adca6aa9d5f3",
+    "tools/compare_scroll_area_focus_ring.py": "5d9925aa8d3ccd98ef636eb678443bb6472ba9b2c586c3b9f4268a0ffcae0adb"
+  },
+  "reports_sha256": {
+    "native-nova-light": "3ba022296e18c52b1c79bfe3b0b9d95555c7d1919d7b22f3745c3bb3b03a5ed8",
+    "native-nova-dark": "e0137fcdac820806ec7a1f1cc0cd9d74a3854336485fba856ff5b758b3fe0d77",
+    "native-vega-light": "9707ad140a24c398fa7b8bacefaf7b8d9e9091761fdf9ffabb7a393af9c2e1a1",
+    "native-vega-dark": "ca5b1399e76cc052a8c79338a37a10fb5fb4b8ac114dd20e846532012a75fc1e",
+    "browser-nova-light": "817351c2baf38e99de758ec87188205209e943937ec92b59d45b332bae8643f3",
+    "browser-nova-dark": "8e03e0932f8bd1f0080fbe71ed9b7a6eaa0eeb9cdc7b9b51447f47aaef12e702",
+    "browser-vega-light": "2eb8900d784dd4f8bc52b286eb92705e68d87cab2817246d9ffd9bbd6cd15eff",
+    "browser-vega-dark": "d84fc226a0ae9acf1c4982a4b72f8c41f384a49b2d44cd44bccf2fef831a5b85"
+  },
+  "windows": 4,
+  "frames": 36,
+  "pixel_pairs": {
+    "straight": 102528,
+    "rounded": 57600
+  },
+  "max_channel_delta": {
+    "straight": 1,
+    "rounded": 2
+  },
+  "frames_by_theme": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "samples": [
+        {
+          "phase": "initial",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "9b6b0594ebadf9d13634191fa1267ae9453bdace9a58c73d12d34f829e9fbf8b",
+            "native": "53e1ba84d73b293859132e7963555bcdab8378282a46c7e976ef95d035226c41"
+          }
+        },
+        {
+          "phase": "focus-0",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "9b6b0594ebadf9d13634191fa1267ae9453bdace9a58c73d12d34f829e9fbf8b",
+            "native": "53e1ba84d73b293859132e7963555bcdab8378282a46c7e976ef95d035226c41"
+          }
+        },
+        {
+          "phase": "focus-30",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "cc917189ff717dc862a216595ab8d9395de56d876719815b27d4bdb0029d0b27",
+            "native": "19c9140cda91f24b16b16c067e48140625858857d70194e65d63bb8160507b4c"
+          }
+        },
+        {
+          "phase": "focus-75",
+          "straight": 1,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "d0ef53c056d27395bd1b44f8351eb9c3f18ac1a03319bae8e379ec030a74bf59",
+            "native": "0997546fbf1f6e43e69426dccf3d622f9d33024025ae272645a206b96ea72cc9"
+          }
+        },
+        {
+          "phase": "focus-150",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "bead59602d8855a3f0763801764afbb02994b157e5c2198f8a54f2d7027ca7ec",
+            "native": "aaaaa02a1cb50709d226895e5e5f2e1328f965b5d4701818c805dce414e3df57"
+          }
+        },
+        {
+          "phase": "blur-0",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "8756347d2e48be726f0da0a465c601b74922d164886f96511d1eea6711449eed",
+            "native": "aaaaa02a1cb50709d226895e5e5f2e1328f965b5d4701818c805dce414e3df57"
+          }
+        },
+        {
+          "phase": "blur-75",
+          "straight": 0,
+          "rounded": 2,
+          "frame_hashes": {
+            "browser": "40c3c0cafad266fd788c23c9248467f3b92ed5c2d8a98e7c32ee7273a47e5db6",
+            "native": "bb3bd6ed16a814aa921af3193dd124e0a90fd3a2494e8ad50f3b428bdb11d796"
+          }
+        },
+        {
+          "phase": "blur-150",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "825461e0170809ffb70fbd769d06a531b5f2be97cd524f790d2f4122e8bb112f",
+            "native": "ca8113579f00c52a585889b910deb991391494dc2dd558976997db4c7a3eace3"
+          }
+        },
+        {
+          "phase": "pointer",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "7f3ce31ad0c0ce909193ff7e38219fa1c7a5c021b5d9108bbbaf85f39ea34471",
+            "native": "53e1ba84d73b293859132e7963555bcdab8378282a46c7e976ef95d035226c41"
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "samples": [
+        {
+          "phase": "initial",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "14c586fd7fdaf6949bf405300b256e20a91c0e644ba11c75cd10c4123c21e654",
+            "native": "ca5b41cd145ad112616ae617481f4e7dc922497c68bf920562b430dcdae25622"
+          }
+        },
+        {
+          "phase": "focus-0",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "14c586fd7fdaf6949bf405300b256e20a91c0e644ba11c75cd10c4123c21e654",
+            "native": "ca5b41cd145ad112616ae617481f4e7dc922497c68bf920562b430dcdae25622"
+          }
+        },
+        {
+          "phase": "focus-30",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "298f78ee3426a5739ab3e37a1e305d99700ad146a662114e7f4fbcab5d3448a1",
+            "native": "05337e5766f3a79172bebcb098fdfec88a5f5ca918a7581fdd2d6a12320aef6e"
+          }
+        },
+        {
+          "phase": "focus-75",
+          "straight": 1,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "7dc400fb46786e5d8b798fa939895f0688dae855cc912b0243072fcc8c3b295f",
+            "native": "0e76557334c583eda028798865f6d89925bfd24c96a868e019a5728a97dcfe33"
+          }
+        },
+        {
+          "phase": "focus-150",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "86c8ed1b69258e447836c677a985ba2ec98fd23107d0bc46cb1eb536d00c08ad",
+            "native": "727da007f1ede82ce1ea85ef4d341a06ddbb77b2d93c2cb2c08de1c65cd18c7a"
+          }
+        },
+        {
+          "phase": "blur-0",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "a81f4df10a6db7efdc485e7255c14a1f8a5c1e6c6a9d4be5aa4b1e3fe8768cd5",
+            "native": "727da007f1ede82ce1ea85ef4d341a06ddbb77b2d93c2cb2c08de1c65cd18c7a"
+          }
+        },
+        {
+          "phase": "blur-75",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "d91e2beac491837d03f992cdca0d8b67bf98794295a17bf6fa0be6d71a9896a0",
+            "native": "06c88b484d2f09180f42fc7dfe103d57a9ef26e23619915a534fc1ab0b6219f2"
+          }
+        },
+        {
+          "phase": "blur-150",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "44a79c87c4ffd6df155b123d18958f0df18e52fa3ba0e1549a9cd534dc8ca055",
+            "native": "2af1df78e92c1f78162c777a0921b22f4514884ad067a5f2c083e9196a96f9a5"
+          }
+        },
+        {
+          "phase": "pointer",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "924b2125883f4abbe17c9a3da32166b0ee5d48195f4f92c68bd080fe636f7157",
+            "native": "9010c9493b8d20927da701b41e6558ef5fd4309ed7feef7b3b911f4191925576"
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "samples": [
+        {
+          "phase": "initial",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "06e8ca4e5c031c9238aebf359376283fe0ef305a6dd547d40437b8ea35499434",
+            "native": "45571bca03f88091e9d352b4a3ac7d02cc1f59546387cb80131a02bb786d54c7"
+          }
+        },
+        {
+          "phase": "focus-0",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "06e8ca4e5c031c9238aebf359376283fe0ef305a6dd547d40437b8ea35499434",
+            "native": "45571bca03f88091e9d352b4a3ac7d02cc1f59546387cb80131a02bb786d54c7"
+          }
+        },
+        {
+          "phase": "focus-30",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "e6fcdffe05e1c5e3ca0434728511dc5380a89865469ca8452eab28f7e7eec932",
+            "native": "8e8f96408887eacd17209cacb847481750bfd64d9bfac3bf6aecf8c5e0f3e588"
+          }
+        },
+        {
+          "phase": "focus-75",
+          "straight": 1,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "59a7fb17fa073efc3346149f43254ca4f21c376af7bb2d581942e7b3a7cd33d9",
+            "native": "0888e52410729612cc204287642525706fa9437abc5ee45f696b90c82422b9c4"
+          }
+        },
+        {
+          "phase": "focus-150",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "99bb95556780b450a59bf114dfa5ff39fd84552ae080fe389876214de4a845e1",
+            "native": "a5202cc2852d568fb674838051decb7dc77009bd619461ea486646db51d7a814"
+          }
+        },
+        {
+          "phase": "blur-0",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "4940d17cf5bbcfc66501d06cbcc09dcc97f208e3498d8f0a88af892a54470a9b",
+            "native": "a5202cc2852d568fb674838051decb7dc77009bd619461ea486646db51d7a814"
+          }
+        },
+        {
+          "phase": "blur-75",
+          "straight": 0,
+          "rounded": 2,
+          "frame_hashes": {
+            "browser": "29e7d6391788f67400a5b700565aab060f8d79c5628d521f0d558622540090ba",
+            "native": "5b0b5a4de650d001d52bb881d0d52c3dd8e0dc456f846d4631ec5a3880c583e6"
+          }
+        },
+        {
+          "phase": "blur-150",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "cb76b9b758a2403cfe005d226a8d700ba40b5882d4ecd357da250d08f91c4172",
+            "native": "134e9bf7e7cb946cc61b62326d44d2586b69bacdf90c17bd860212cd435a8608"
+          }
+        },
+        {
+          "phase": "pointer",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "b8dc83ec1a144fa6b8acd30f644226e85549d6df5325c26f79f43b39cfbee54c",
+            "native": "45571bca03f88091e9d352b4a3ac7d02cc1f59546387cb80131a02bb786d54c7"
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "samples": [
+        {
+          "phase": "initial",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "3af387b9f298f0e3e7d3d0fcafc2d8e667037efe9ba141303ce15095c01759bc",
+            "native": "90d5da4b6657eaf5ca0352ba28ba841c1e89aa92b1e5fbf2fe748d47801dbf0a"
+          }
+        },
+        {
+          "phase": "focus-0",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "3af387b9f298f0e3e7d3d0fcafc2d8e667037efe9ba141303ce15095c01759bc",
+            "native": "90d5da4b6657eaf5ca0352ba28ba841c1e89aa92b1e5fbf2fe748d47801dbf0a"
+          }
+        },
+        {
+          "phase": "focus-30",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "fb24f0222b5966146bef6b89d8b65530f89c35013debb0550f2510b6401b3f50",
+            "native": "822011d728d4db984e35c6f23413e6d83b30ab8d20aa4d9e0a4dc81c989bb3f1"
+          }
+        },
+        {
+          "phase": "focus-75",
+          "straight": 1,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "eb9a2f659479ead633f3544bc332847eeeecab739f17fa0d3c46dd587a40699a",
+            "native": "56173db6fef1ceaab092f7c276c9db771993e59da6b96b0ad1b2482ada05ad8f"
+          }
+        },
+        {
+          "phase": "focus-150",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "15d5d9e9b075a232ff2f2c4c673476194e32d2960e62e740421829f692b170d5",
+            "native": "b0cc498d9bbc970913036e613092acaac43d7d48f61dc42b08c14ff24217c98b"
+          }
+        },
+        {
+          "phase": "blur-0",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "252bf57f2ed267cf4ca06d2da38dda930d45b548a0284df657009fcee73ba8fa",
+            "native": "b0cc498d9bbc970913036e613092acaac43d7d48f61dc42b08c14ff24217c98b"
+          }
+        },
+        {
+          "phase": "blur-75",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "68c914427e3e0cbf8fd96db6c948603119b8dab23560a08008da22aa945f059b",
+            "native": "c9a76ae6ebd4ab38ba0164ae5ceb730d80aee2ac820fd04587182e65afa68f28"
+          }
+        },
+        {
+          "phase": "blur-150",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "0ae34baf7dce23946345473c208911c35f30625692ac03f55caf116814326945",
+            "native": "65392ce156bbf5d480d77b4479b8d78689292e50ce366b725ee694db2ca95c62"
+          }
+        },
+        {
+          "phase": "pointer",
+          "straight": 0,
+          "rounded": 1,
+          "frame_hashes": {
+            "browser": "ff7893ddf7b877e3c71a1aca515943726e4d3f8d762906763a987d64c1baa71b",
+            "native": "90d5da4b6657eaf5ca0352ba28ba841c1e89aa92b1e5fbf2fe748d47801dbf0a"
+          }
+        }
+      ]
+    }
+  ]
+}

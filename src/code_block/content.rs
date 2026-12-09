@@ -13,7 +13,6 @@ use crate::{
 };
 use body::CodeBlockBody;
 use gfx_ui::{
-    Color,
     build::{BuildContext, Recording, RenderCtx, Widget},
     elements::TextSelectionHandle,
     hit_test::result::BoxHitTestResult,
@@ -84,7 +83,7 @@ impl CodeBlockContent {
         b.clear();
         let options = state.options.clone();
         let wrap = b.cell([options.dependency()], move || !options.get_val().wrap);
-        self.inner.configure(
+        self.inner.configure_viewport(
             ctx,
             theme,
             ScrollAreaProps {
@@ -92,6 +91,7 @@ impl CodeBlockContent {
                 accessible_name: name,
                 ..Default::default()
             },
+            false,
         )?;
         self.inner
             .inner
@@ -121,8 +121,7 @@ impl CodeBlockContent {
             .flex_grow(1.)
             .flex_shrink(1.)
             .margin_right(&right)
-            .margin_bottom(&bottom)
-            .ring(0., Color::TRANSPARENT);
+            .margin_bottom(&bottom);
         self.inner
             .inner
             .vertical

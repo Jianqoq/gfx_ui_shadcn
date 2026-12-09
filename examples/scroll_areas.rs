@@ -26,6 +26,8 @@ use sha2::{Digest, Sha256};
 use std::time::Duration;
 #[path = "scroll_areas/activity_capture.rs"]
 mod activity_capture;
+#[path = "scroll_areas/focus_ring_capture.rs"]
+mod focus_ring_capture;
 fn choice() -> (String, String, String) {
     (
         std::env::var("SHADCN_STYLE").unwrap_or_else(|_| "nova".into()),
@@ -93,7 +95,9 @@ impl WidgetInit for Scene {
                 Style::Nova
             },
         );
-        theme.motion.set(gfx_ui::motion::MotionPolicy::Instant);
+        if scene != focus_ring_capture::CASE {
+            theme.motion.set(gfx_ui::motion::MotionPolicy::Instant);
+        }
         self.root
             .display(Display::Block)
             .width(pct(100.))
@@ -192,6 +196,9 @@ impl WidgetInit for Scene {
             .direction(gfx_ui::text::TextDirection::Ltr)
             .wrap(gfx_ui::text::TextWrap::None);
         let c = self.area.root.context();
+        if scene == focus_ring_capture::CASE {
+            focus_ring_capture::register(ctx, self.id(), self.area.root.inner.viewport.id())?;
+        }
         let viewport_handle = self.area.root.inner.viewport.interaction_handle();
         let status = State::new(serde_json::to_string(&json!({"offset":[0.,0.]}))?);
         let output = status.clone();
@@ -334,6 +341,9 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     let (style, mode, scene) = choice();
     if scene.starts_with("activity-") {
         return activity_capture::capture(ui, style, mode, scene).await;
+    }
+    if scene == focus_ring_capture::CASE {
+        return focus_ring_capture::capture(ui, style, mode).await;
     }
     let prefix = format!("artifacts/native-scroll-area-{style}-{mode}-{scene}");
     ui.wait_for_id("area").visible().await?;

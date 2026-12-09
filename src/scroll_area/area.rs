@@ -10,6 +10,7 @@ use super::{
 use crate::{
     bindings::Bindings,
     direction::{Direction, DirectionReading, use_direction},
+    motion::{self, RingShadows},
     native_alias::native_alias,
     theme::{Theme, alpha},
 };
@@ -373,7 +374,6 @@ impl<C: Widget + StyleExt + 'static> ScrollArea<C> {
     /// Use the same viewport with CSS overflow-hidden behavior and no scrollbar ink.
     pub(crate) fn set_bare_viewport(&mut self, user_scroll: &StateCell<bool>) {
         self.inner.vertical.enabled(false);
-        self.inner.viewport.ring(0.0, Color::TRANSPARENT);
         let enabled = self.user_scroll.clone();
         let focusable = self.viewport_focusable.clone();
         let context = self.context.clone();
@@ -407,6 +407,17 @@ impl<C: Widget + StyleExt + 'static> ScrollArea<C> {
         ctx: &mut BuildContext,
         theme: &Theme,
         props: ScrollAreaProps<'_>,
+    ) -> gfx_ui::errors::Result<()> {
+        self.configure_viewport(ctx, theme, props, true)
+    }
+
+    /// Composite viewports can provide focus paint on their own surface.
+    pub(crate) fn configure_viewport(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        props: ScrollAreaProps<'_>,
+        show_focus_ring: bool,
     ) -> gfx_ui::errors::Result<()> {
         self.context.validate(ctx)?;
         self.direction.prepare(ctx)?;
@@ -461,18 +472,46 @@ impl<C: Widget + StyleExt + 'static> ScrollArea<C> {
         self.inner
             .viewport
             .accessible_name(props.accessible_name.to_owned());
-        let (tokens, focus) = (theme.tokens.clone(), self.focused.clone());
-        self.inner.viewport.ring(
-            &self.bindings.cell(
-                [focus.dependency()],
-                move || if focus.get_val() { 3. } else { 0. },
-            ),
-            self.bindings.value([tokens.dependency()], move || {
-                Brush::Solid(alpha(tokens.get_val().ring, 0.5))
-            }),
-        );
+        if show_focus_ring {
+            self.bind_focus_ring(ctx, theme);
+        } else {
+            self.inner.viewport.clear_ring();
+        }
         self.refresh_attributes()?;
         Ok(())
+    }
+
+    fn bind_focus_ring(&mut self, ctx: &mut BuildContext, theme: &Theme) {
+        let (tokens, focus) = (theme.tokens.clone(), self.focused.clone());
+        let target = self
+            .bindings
+            .cell([tokens.dependency(), focus.dependency()], move || {
+                let focused = focus.get_val();
+                let color = if focused {
+                    alpha(tokens.get_val().ring, 0.5)
+                } else {
+                    Color::TRANSPARENT
+                };
+                RingShadows::target(color, focused, false)
+            });
+        // Chromium computes outline-style: none. The visible ring is its 150 ms
+        // box-shadow transition from a transparent zero-spread shadow.
+        let ring = motion::bind(
+            ctx,
+            self.inner.viewport.id(),
+            &self.bindings,
+            target.as_state(),
+            &theme.motion,
+        );
+        let spread = ring.clone();
+        self.inner.viewport.ring(
+            &self
+                .bindings
+                .cell([spread.dependency()], move || spread.get_val().ring().0),
+            self.bindings.value([ring.dependency()], move || {
+                Brush::Solid(ring.get_val().ring().1)
+            }),
+        );
     }
 }
 
@@ -480,6 +519,65 @@ impl<C: Widget + StyleExt + 'static> ScrollArea<C> {
 mod tests {
     use super::*;
     use gfx_ui::testing::with_build_context;
+
+    #[test]
+    fn viewport_focus_ring_interpolates_with_the_authored_shadow_timing() {
+        use gfx_ui::motion::MotionPolicy;
+        use std::time::Duration;
+
+        with_build_context(|ctx| {
+            let mut area = ScrollArea::<Rect>::build(ctx).unwrap();
+            let theme = Theme::default();
+            area.configure(ctx, &theme, ScrollAreaProps::default())
+                .unwrap();
+            let viewport = area.inner.viewport.id();
+            assert_eq!(area.inner.viewport.get_ring_width(), Some(0.));
+
+            area.focused.set(true);
+            ctx.motion_manager.update_animations().unwrap();
+            for id in ctx.motion_manager.get_component_animations(&viewport) {
+                ctx.motion_manager.pause_animation(id);
+            }
+            ctx.motion_manager
+                .seek_component_animations(&viewport, Duration::from_millis(75))
+                .unwrap();
+            ctx.motion_manager.update_animations().unwrap();
+            let middle = area.inner.viewport.get_ring_width().unwrap();
+            assert!(
+                (middle - 2.32668).abs() < 0.00002,
+                "expected CSS midpoint, reached {middle}"
+            );
+
+            area.focused.set(false);
+            ctx.motion_manager.update_animations().unwrap();
+            let tracks = ctx.motion_manager.get_component_animations(&viewport);
+            assert_eq!(tracks.len(), 1);
+            let duration = ctx.motion_manager.get(tracks[0]).unwrap().duration;
+            assert!((duration.as_secs_f64() - 0.116334).abs() < 0.000002);
+            assert_eq!(area.inner.viewport.get_ring_width(), Some(middle));
+
+            theme.motion.set(MotionPolicy::Instant);
+            ctx.motion_manager.update_animations().unwrap();
+            assert_eq!(area.inner.viewport.get_ring_width(), Some(0.));
+            area.focused.set(true);
+            ctx.motion_manager.update_animations().unwrap();
+            assert_eq!(area.inner.viewport.get_ring_width(), Some(3.));
+            theme
+                .motion
+                .set(MotionPolicy::Animated(Duration::from_millis(150)));
+            area.focused.set(false);
+            ctx.motion_manager.update_animations().unwrap();
+            assert!(ctx.motion_manager.has_running_animations());
+            area.configure_viewport(ctx, &theme, ScrollAreaProps::default(), false)
+                .unwrap();
+            ctx.motion_manager.update_animations().unwrap();
+            assert!(!ctx.motion_manager.has_running_animations());
+            assert_eq!(area.inner.viewport.get_ring_width(), None);
+            area.focused.set(true);
+            ctx.motion_manager.update_animations().unwrap();
+            assert!(!ctx.motion_manager.has_running_animations());
+        });
+    }
 
     #[test]
     fn hiding_the_area_root_clears_pointer_activity_with_a_visible_parent() {

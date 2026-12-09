@@ -28,6 +28,10 @@ impl RingShadows {
         }
     }
 
+    pub(crate) fn ring(self) -> (f32, Color) {
+        (self.spread, self.ring)
+    }
+
     pub(crate) fn layers(self) -> Vec<RectShadowLayer> {
         let ring = self.spread > 0.0 && self.ring.a != 0;
         let outline = self.outline.a != 0;
