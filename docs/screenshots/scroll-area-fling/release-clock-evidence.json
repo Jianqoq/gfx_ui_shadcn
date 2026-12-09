@@ -297,5 +297,29 @@
       ],
       "last_progress_samples_ms": [131.777, 138.794, 145.73, 152.627, 159.583, 166.605, 173.49, 180.428]
     }
-  ]
+  ],
+  "tail_delivery": {
+    "base_shadcn": "039a125c6d1588ae453535a5725d3a44594fccf9",
+    "native_executable_sha256": "38e486cbb1afa7228c4a0f6fe8d7e438a9fc9d87f87479465b188111e0899066",
+    "native_variants_in_order": [
+      "nova light",
+      "nova dark",
+      "vega light",
+      "vega dark"
+    ],
+    "native_capture_sha256": "561e0291368b15dc58dae0e3df011702cda53ffcbd8d2da79ea1d38eaa4b622e",
+    "chromium_fixed_timestamp_capture_sha256": "d06b39be0724e28121432414cba7d9abe6970b242b8bcea173f32352e710216a",
+    "chromium_move_interval_us": 20000,
+    "chromium_prediction": false,
+    "chromium_page_pinch": false,
+    "settled_two_contact_offsets_css_px": {
+      "paired-equal-speed": {"windows_y": [95, 95, 95, 95], "chromium_y": [95, 95, 95], "chromium_release_y_px_per_second": [-451.5146484375, -451.5146484375, -451.5110473632812]},
+      "last-contact-faster": {"windows_y": [144, 144, 144, 144], "chromium_y": [144, 144, 144], "chromium_release_y_px_per_second": [-677.2725219726562, -677.261962890625, -677.2759399414062]},
+      "last-contact-slower": {"windows_y": [67, 67, 67, 67], "chromium_y": [67, 67, 67], "chromium_release_y_px_per_second": [-225.7588195800781, -225.7588195800781, -225.7561950683594]},
+      "early-second-lift": {"windows_y": [64, 64, 64, 64], "chromium_y": [64, 64, 64], "chromium_release_y_px_per_second": [-200.0006713867188, -200.0057067871094, -199.9987030029297]},
+      "opposing-release": {"windows_y": [27, 27, 27, 27], "chromium_y": [27, 27, 27], "chromium_release_y_px_per_second": [null, null, null]},
+      "stationary-final-contact": {"windows_y": [42, 42, 42, 42], "chromium_y": [42, 42, 42], "chromium_release_y_px_per_second": [null, null, null]},
+      "stale-paired-release": {"windows_y": [57, 57, 57, 57], "chromium_y": [57, 57, 57], "chromium_release_y_px_per_second": [null, null, null]}
+    }
+  }
 }

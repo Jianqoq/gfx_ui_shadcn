@@ -674,6 +674,10 @@ fn fling_preserves_the_fractional_drag_position() {
                 .unwrap();
             ctx.motion_manager.update_animations().unwrap();
             ctx.motion_manager
+                .seek_component_animations(&owner, Duration::from_millis(260))
+                .unwrap();
+            ctx.motion_manager.update_animations().unwrap();
+            ctx.motion_manager
                 .seek_component_animations(&owner, Duration::from_secs(1))
                 .unwrap();
             ctx.motion_manager.update_animations().unwrap();

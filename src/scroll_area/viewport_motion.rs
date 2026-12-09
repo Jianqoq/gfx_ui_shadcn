@@ -16,6 +16,7 @@ use gfx_ui::{
 use std::{cell::Cell, rc::Weak, time::Duration};
 
 const KEYBOARD_TIME: Duration = Duration::from_millis(150);
+const MIN_FLING_DELTA: f64 = 0.1;
 
 #[derive(Clone, Copy)]
 struct Segment {
@@ -23,6 +24,7 @@ struct Segment {
     origin: [f64; 2],
     current: [f64; 2],
     target: [f64; 2],
+    last_progress: f64,
     generation: u64,
 }
 
@@ -33,11 +35,29 @@ enum SegmentKind {
 }
 
 impl Segment {
-    fn dominant_delta(self) -> f64 {
-        dominant([
-            self.target[0] - self.origin[0],
-            self.target[1] - self.origin[1],
-        ])
+    fn displacement(self) -> [f64; 2] {
+        std::array::from_fn(|axis| self.target[axis] - self.origin[axis])
+    }
+
+    fn sample(&mut self, progress: f64) -> bool {
+        let travel = self.displacement();
+        if self.kind == SegmentKind::Keyboard {
+            self.current = std::array::from_fn(|axis| self.origin[axis] + travel[axis] * progress);
+            return true;
+        }
+        let step = progress - self.last_progress;
+        if step <= 0. {
+            return false;
+        }
+        self.last_progress = progress;
+        let delta = travel.map(|distance| distance * step);
+        // Chromium advances the curve before filtering subpixel updates.
+        // The expiration sample ends the fling without moving the viewport.
+        if progress >= 1. || dominant(delta).abs() <= MIN_FLING_DELTA {
+            return false;
+        }
+        self.current = std::array::from_fn(|axis| self.current[axis] + delta[axis]);
+        true
     }
 }
 
@@ -190,6 +210,7 @@ impl ViewportMotion {
             origin,
             current: origin,
             target,
+            last_progress: 0.,
             generation,
         }));
         context.0.request_redraw();
@@ -201,13 +222,15 @@ impl ViewportMotion {
             return Ok(());
         };
         let snapshot = context.snapshot()?;
-        segment.current = std::array::from_fn(|axis| {
-            segment.origin[axis] + (segment.target[axis] - segment.origin[axis]) * progress
-        });
+        let moved = segment.sample(progress);
         self.sampled_generation.set(segment.generation);
-        self.sampled_displacement.set(segment.dominant_delta());
+        self.sampled_displacement
+            .set(dominant(segment.displacement()));
         self.sampled_kind.set(segment.kind);
         self.segment.set(Some(segment));
+        if !moved {
+            return Ok(());
+        }
         let offset = to_point(snapshot.offset);
         let mut position = clamp(segment.current, snapshot);
         for axis in 0..2 {
@@ -466,6 +489,54 @@ mod tests {
     }
 
     #[test]
+    fn a_fling_does_not_publish_tiny_updates_or_its_completed_sample() {
+        with_build_context(|ctx| {
+            let area = ScrollArea::<Rect>::build(ctx).unwrap();
+            let scroll = area.context();
+            scroll.measure((240., 160.), (360., 520.)).unwrap();
+            scroll.scroll_to(30.25, 57.).unwrap();
+            let motion = scroll.viewport_motion();
+            let velocity = [0., 451.5151515152];
+            let window = (540., 320.);
+            let distance = Fling::from_velocity(velocity, window).unwrap().distance[1];
+            assert!(distance > 38.52 && distance < 38.6);
+
+            for tiny_tail in [false, true] {
+                scroll.scroll_to(30.25, 57.).unwrap();
+                assert!(
+                    motion
+                        .fling(&scroll, [30.25, 57.], velocity, Some(window))
+                        .unwrap()
+                );
+                motion.apply(&scroll, 38.49 / distance).unwrap();
+                assert_eq!(scroll.snapshot().unwrap().offset, (30.25, 95.));
+                if tiny_tail {
+                    motion.apply(&scroll, 38.52 / distance).unwrap();
+                    assert_eq!(scroll.snapshot().unwrap().offset, (30.25, 95.));
+                }
+                motion.apply(&scroll, 1.).unwrap();
+                assert_eq!(scroll.snapshot().unwrap().offset, (30.25, 95.));
+                motion.cancel();
+            }
+
+            scroll.scroll_to(30.25, 57.).unwrap();
+            assert!(
+                motion
+                    .fling(&scroll, [30.25, 57.], velocity, Some(window))
+                    .unwrap()
+            );
+            for sample in 1..=12 {
+                motion
+                    .apply(&scroll, f64::from(sample) * 0.09 / distance)
+                    .unwrap();
+            }
+            assert_eq!(scroll.snapshot().unwrap().offset, (30.25, 57.));
+            motion.apply(&scroll, 1.68 / distance).unwrap();
+            assert_eq!(scroll.snapshot().unwrap().offset, (30.25, 58.));
+        });
+    }
+
+    #[test]
     fn explicit_scroll_during_a_fling_translates_its_remaining_path_on_both_axes() {
         with_build_context(|ctx| {
             let mut area = ScrollArea::<Rect>::build(ctx).unwrap();
@@ -485,6 +556,7 @@ mod tests {
 
             scroll.scroll_to(40., y - 40.).unwrap();
             assert!(input.fling_active());
+            seek(ctx, owner, 430);
             seek(ctx, owner, 500);
             assert_eq!(scroll.snapshot().unwrap().offset, (40., 234.));
             assert!(!input.fling_active());

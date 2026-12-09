@@ -61,6 +61,10 @@ the desktop curve before clamping each position against live scroll bounds. Reac
 edge keeps the original gesture owner. A new contact in the same window, keyboard
 navigation and the instant motion policy can stop the fling.
 The instance retires the curve as soon as every moving axis hits its boundary.
+The native fling advances on Motion samples, publishes an increment when either
+axis moves more than 0.1 logical px, and consumes smaller increments without
+adding them to later movement. The expiration sample retires the fling at its
+last published offset.
 [Chromium velocity tracker](https://chromium.googlesource.com/chromium/src/+/main/ui/events/velocity_tracker/velocity_tracker.cc)
 [Chromium desktop deceleration curve](https://chromium.googlesource.com/chromium/src/+/main/ui/events/gestures/physics_based_fling_curve.cc)
 [Win32 pointer timestamps](https://learn.microsoft.com/en-us/windows/win32/api/winuser/ns-winuser-pointer_info)
@@ -319,6 +323,32 @@ full analytic endpoint is about 95.529 px, so the last delivered sample
 can fall on either side of the rounding boundary.
 [Chromium fling update and completion](https://chromium.googlesource.com/chromium/src/+/main/components/input/fling_controller.cc#218)
 [Input clocks, replay results and tail samples](screenshots/scroll-area-fling/release-clock-evidence.json)
+
+With the fix, each of the seven two-contact cases settled at the same
+position in Windows DX12 and in Chromium with matched input timestamps.
+The native matrix covers Nova and Vega in light and dark mode (28 runs).
+Chromium replayed each case three times with the fixture's 20 ms move
+intervals and release delays, with scroll prediction and page pinch zoom
+disabled.
+
+| Release case | Settled offset in both (CSS px) |
+| --- | ---: |
+| Equal speed | 95 |
+| Faster last contact | 144 |
+| Slower last contact | 67 |
+| Early second lift | 64 |
+| Opposing contacts | 27 |
+| Stationary last contact | 42 |
+| Stale release | 57 |
+
+All 28 single-contact endpoints also matched the existing Chromium
+comparison with prediction disabled. The default-prediction comparison
+retains its 24 endpoint differences. The four-contact controls preserved
+the 107 px fractional start result and the 108 px integer start result.
+All 140 held-contact paths matched at each of their 668 samples. All
+32 mixed-wheel paths matched with prediction disabled. In 16 touch
+interruption paths, both runtimes stopped scrolling after the new contact
+and preserved the expected button activation behavior.
 
 ## Fractional drag-to-fling handoff
 
