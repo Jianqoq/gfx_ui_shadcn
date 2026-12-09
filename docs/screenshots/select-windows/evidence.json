@@ -1,0 +1,155 @@
+{
+  "scope": "Windows DX12 desktop, pinned shadcn Base, Nova/Vega, light/dark",
+  "locked_release_tests": {
+    "passed": 1821,
+    "failed": 0,
+    "ignored": 8,
+    "suites": 186
+  },
+  "strict_release_all_target_clippy": "passed",
+  "pinned_shadcn_source": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "renderer": "6a02d9a69caabc735977262182554dea7464d21e",
+  "native_library_source_tree": "6b27a00ae478f127c5c39aae36c60f5ad1b06f39",
+  "cargo_lock_sha256": "2b14cb5cf2637ed3c210dd01b9a0577f7a6bddd62f77090719263c91d3c6d5af",
+  "disabled_trigger_scenario_source_sha256": "391ead36d5ebbf4bd918fbe8bd3160a62ada58548edc628bf69caad4c12007c8",
+  "native_binaries_sha256": {
+    "selects-current.exe": "fc54085c9b0a87fc07df6e82a87a539dfe307893bd8cfd57399f72926517956d",
+    "selects-desktop.exe": "a646fcd028559ed270e589b057fa0f7ae19c59875eb0b4282cdc03d44fa7daea",
+    "select_fieldset-current.exe": "8f8d4f0b40699d095b0f3f1c94f10ba3968cbc561282790742283c3603184011",
+    "select_item_content-current.exe": "289b8d8c3586ab48b6c840c285dcf2dd553220e70163c52e0d03fee2c1cced8f",
+    "select_trigger_availability-current.exe": "31aa1f94a70b539312339c388cf7088d8168e02c42b758aef0a2d7def8f2de6d"
+  },
+  "fresh_chromium_fixtures": {
+    "select-browser.json": {
+      "locked_fixture_sha256": "d69a7c7c18fb933b3e9ea3e778a416f8dffbe8816ca10309e17a88c0e0c91751",
+      "current_capture_sha256": "d69a7c7c18fb933b3e9ea3e778a416f8dffbe8816ca10309e17a88c0e0c91751",
+      "current_browser": "158.0.8127.108",
+      "report_count": 2,
+      "same_reports": true
+    },
+    "select-item-content-browser.json": {
+      "locked_fixture_sha256": "79727fc2e7e56d30ef5661beac6da31db5c3cd5e3fb0e72e59a76e7171a04490",
+      "current_capture_sha256": "79727fc2e7e56d30ef5661beac6da31db5c3cd5e3fb0e72e59a76e7171a04490",
+      "current_browser": "158.0.8127.108",
+      "report_count": 16,
+      "same_reports": true
+    },
+    "select-trigger-availability-browser.json": {
+      "locked_fixture_sha256": "3d21833e2536b460f06c8662e63f631167e00da79e40ea4f68cbbe165df891d4",
+      "current_capture_sha256": "3d21833e2536b460f06c8662e63f631167e00da79e40ea4f68cbbe165df891d4",
+      "current_browser": "158.0.8127.108",
+      "report_count": 4,
+      "same_reports": true
+    },
+    "select-focus-browser.json": {
+      "locked_fixture_sha256": "87dd4b52c1383b8ff0f789664c8e9ca3bf9c71d4b77c444faaa78a502892830c",
+      "current_capture_sha256": "87dd4b52c1383b8ff0f789664c8e9ca3bf9c71d4b77c444faaa78a502892830c",
+      "current_browser": "158.0.8127.108",
+      "report_count": 28,
+      "same_reports": true
+    },
+    "select-fieldset-browser.json": {
+      "locked_fixture_sha256": "87462aeb92f91e8ab3cf1284ec87f00dd152060d85ee2d33187dc09f3a9b516d",
+      "current_capture_sha256": "adc6d35fdb36387c9cd3d7c3009662198f4e1cadff54ae3e42fb0a62c58b79e8",
+      "current_browser": "158.0.8127.108",
+      "report_count": 96,
+      "same_reports": true
+    }
+  },
+  "case_ledgers_sha256": {
+    "select-current-basic.json": "89c0cb0fbbd31f2f5ecc68f91c4df339f40759f0a5b9b801506077ef6ab1de06",
+    "select-current-interactions.json": "4cbd7cd3b2b967b0a16ef8ee69b81a6716038856c1ad6a65645c8e2302c3e0af"
+  },
+  "additional_locked_fixtures_sha256": {
+    "select-pointer-browser.json": "b0e111203154d5993cccfa1e96a6c901f8578e763060532fada6f669344e48f5",
+    "select-forms-browser.json": "92c498eb55cb7e1ca6994db728bcd3e0ef8e51572665c92271ce003f8df0dbab",
+    "select-accessibility-browser.json": "fc9eee1f4f922fc6f7e393b3af506fec3459199974e26215bf28efa799bc3b00",
+    "select-dynamic-browser.json": "03e35a481827ce43fffb4c4eb7934b5da006fdd66270cef0fbeb77267151eaa4",
+    "select-scroll-browser.json": "8d442b699b4d070def357a6ae6c7a687eaec51d1047d1710f9566978abc647b8",
+    "select-removals-browser.json": "e276ae40b299dd502336d3a80089445ae201f319df7fd4e6239b866ba7667bec"
+  },
+  "passed_native_windows": 314,
+  "passed_windows_by_suite": {
+    "closed": 2,
+    "rich": 16,
+    "availability": 8,
+    "pointer": 32,
+    "focus": 28,
+    "forms": 32,
+    "accessibility": 16,
+    "dynamic": 4,
+    "scroll": 8,
+    "removals": 40,
+    "popup": 28,
+    "fieldset": 96,
+    "focus-paint": 4
+  },
+  "standard_trigger_rectangles": 144,
+  "trigger_max_geometry_delta_logical_px": 0.0,
+  "selected_popup_rectangles": 52,
+  "selected_popup_max_geometry_delta_logical_px": 0.0,
+  "selected_popup_paint_samples_within_one_rgb_unit": 20,
+  "closed_trigger_paint_samples": 16,
+  "closed_trigger_samples_within_one_rgb_unit_of_archived_chromium": 16,
+  "closed_trigger_rounded_samples_differing_against_current_chromium": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "case": "invalid",
+      "pixel": [
+        26,
+        423
+      ],
+      "native": [
+        252,
+        225,
+        226
+      ],
+      "current_chromium": [
+        253,
+        228,
+        229
+      ],
+      "archived_chromium": [
+        253,
+        225,
+        226
+      ],
+      "max_channel_difference": 3
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "case": "invalid",
+      "pixel": [
+        546,
+        423
+      ],
+      "native": [
+        68,
+        31,
+        32
+      ],
+      "current_chromium": [
+        62,
+        29,
+        30
+      ],
+      "archived_chromium": [
+        69,
+        32,
+        32
+      ],
+      "max_channel_difference": 6
+    }
+  ],
+  "focus_paint_samples": 12,
+  "focus_group_label_ink_checks": 4,
+  "fieldset_states": 1344,
+  "fieldset_disabled_ring_checks": 4,
+  "fieldset_differences": 0,
+  "saved_focused_item_images_sha256": {
+    "browser-rich-select.png": "ba7ba87dc3d3a4b0f401e48e1c1539f40919003326c0a8f0e9a515e337339ae9",
+    "native-rich-select.png": "5b8a73697b1ca74550bc5b68edb72add14b77229281b56eb880eca110ae446b8"
+  }
+}

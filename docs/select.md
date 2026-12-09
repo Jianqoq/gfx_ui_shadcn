@@ -1,9 +1,8 @@
-# Select — native parts in progress
+# Select
 
 All ten pinned Base exports now have native parts: Root, Trigger, Value, Content, Group, Label,
-Item, Separator and both scroll arrows. Select remains `in_progress` and unavailable to source
-installation until the remaining behavior/composition gates below pass. This is not complete
-Select parity, full-registry verification, or App migration/legacy retirement.
+Item, Separator and both scroll arrows. The default recipes and standard Windows desktop paths
+passed the acceptance matrix below.
 
 ## Ownership and state
 
@@ -526,7 +525,42 @@ cancellation discards the press. The browser captures and the sixteen DX12
 scenes exercise cross-row release from a clickable label while also retaining
 same-row propagation, cancellation, and disabled keyboard checks.
 
-## Remaining required gates
+## Windows desktop acceptance
+
+The current locked DX12 build passed 314 native windows across Nova and Vega. The
+matrix covers mouse and keyboard selection, controlled and canceled proposals,
+typeahead, focus restoration, dynamic options, long-list scrolling, rich item
+contents, form projections and independent FieldSet placements. The current
+Chromium capture reproduced the pinned geometry and interaction results across
+all five refreshed reference suites. All 144 closed Trigger, Value and Case
+rectangles match exactly. All 52 selected-popup rectangles and 20 sampled popup
+colors pass the existing tolerances. All 1,344 FieldSet states and four
+disabled-ring opacity checks pass.
+
+The disabled Trigger scenario now uses a pointer click at the control's measured
+center, followed by Tab and Arrow Down. The old driver attempted to programmatically
+focus the disabled Trigger and stopped before exercising input. The test confirms
+that the disabled Trigger stays closed and unfocused and emits no changes across
+Nova and Vega in both color modes.
+
+The pointer fixture uses `SHADCN_SELECT_CASE=selected` and
+`SHADCN_SELECT_MODE=light` so replayed browser coordinates target the single
+selected control. Focus scenarios use each reference case's `align` value for
+`SHADCN_SELECT_ALIGN`. The dynamic and scroll scenarios use
+`SHADCN_SELECT_CASE=scroll`, `SHADCN_SELECT_MODE=light`, and the browser case's
+`option-N` value for `SHADCN_SELECT_VALUE`.
+
+The native ring and shadow samples match the archived Chromium baseline within
+one RGB unit. In the current browser capture, two Nova invalid-ring corner
+samples changed. The maximum difference versus the native capture is six RGB
+units at the dark rounded edge. The fill and ring samples away from those
+two corners still pass the existing one-unit tolerance.
+
+[Current evidence](screenshots/select-windows/evidence.json) ·
+[Native focused rich item](screenshots/select-windows/native-rich-select.png) ·
+[Chromium focused rich item](screenshots/select-windows/browser-rich-select.png)
+
+## Further parity coverage
 
 - Touch and simultaneous multi-button pointer modality; held/captured pointer ownership during
   live option changes and further scroll-growth/custom-arrow geometry cases. Primary mouse

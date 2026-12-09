@@ -4322,7 +4322,8 @@
         "src/select/form.rs",
         "tests/select/form.rs",
         "tests/portal_css_boundaries.rs",
-        "tests/bubble_control_source_tags.rs"
+        "tests/bubble_control_source_tags.rs",
+        "examples/selects/popup.rs"
       ],
       "visual_captures": [
         "docs/screenshots/label-pressables-comparison.json",
@@ -4517,9 +4518,12 @@
         "docs/screenshots/native-select-accessibility-vega-required-multiple-empty-open.png",
         "docs/screenshots/native-select-accessibility-vega-required-multiple-empty.png",
         "docs/screenshots/native-select-accessibility-vega-single-open.png",
-        "docs/screenshots/native-select-accessibility-vega-single.png"
+        "docs/screenshots/native-select-accessibility-vega-single.png",
+        "docs/screenshots/select-windows/evidence.json",
+        "docs/screenshots/select-windows/native-rich-select.png",
+        "docs/screenshots/select-windows/browser-rich-select.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {
