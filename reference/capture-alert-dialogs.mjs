@@ -93,5 +93,54 @@ try {
   else {await page.mouse.click(10,700);assert.equal(await page.getByTestId("content").isVisible(),true);await page.keyboard.press("Escape");await settle(page);assert.equal(await page.getByTestId("content").isVisible(),kind==="veto");}
   scenes.push({kind,state:await page.evaluate(()=>window.alertState)});
  }
- assert.deepEqual(errors,[]);await fs.writeFile(path.join(out,"browser-alert-dialogs.json"),JSON.stringify(scenes,null,2)+"\n");console.log("Official Alert Dialog: 32 layout captures; forced modality/no-outside, first-tabbable focus, Action staying open, Escape/Cancel restoration and controlled/veto passed");
+ const rich=[];
+ for(const style of ["nova","vega"]) for(const mode of ["light","dark"]) for(const width of [480,960]) {
+  await page.setViewportSize({width,height:720});
+  await page.goto(`http://127.0.0.1:4185/?scene=alert-dialogs&style=${style}&mode=${mode}&kind=rich`);
+  await settle(page);
+  await page.getByTestId("trigger").click();
+  const dialog=page.getByRole("alertdialog");
+  const policy=page.getByRole("link",{name:"removal policy"});
+  await policy.waitFor();
+  await settle(page);
+  assert.equal(await policy.evaluate(node=>node===document.activeElement),true);
+  const description=page.getByTestId("description");
+  assert.equal(await dialog.getAttribute("aria-describedby"),await description.getAttribute("id"));
+  assert.equal(await description.textContent(),"Read the removal policy before you continue.");
+  await page.keyboard.press("Space");
+  assert.equal(await page.evaluate(()=>window.alertState.links),0);
+  await page.keyboard.press("Enter");
+  assert.equal(await page.evaluate(()=>window.alertState.links),1);
+  await page.keyboard.press("Tab");
+  assert.equal(await page.evaluate(()=>document.activeElement.dataset.testid),"cancel");
+  await policy.hover();
+  const link=await policy.evaluate(node=>{
+   const style=getComputedStyle(node);
+   const {x,y,width,height}=node.getBoundingClientRect();
+   return {x,y,width,height,decoration:style.textDecorationLine,offset:style.textUnderlineOffset,
+     color:style.color,foreground:getComputedStyle(document.querySelector("main")).color};
+  });
+  assert.equal(link.decoration,"underline");
+  assert.equal(link.offset,"3px");
+  assert.equal(link.color,link.foreground);
+  const key=`${style}-${mode}-default-plain${width<640?"-narrow":""}-case-rich`;
+  await page.screenshot({path:path.join(out,`browser-alert-dialogs-${key}.png`),animations:"disabled"});
+  const original=await policy.elementHandle();
+  await page.keyboard.press("Escape");
+  await dialog.waitFor({state:"detached"});
+  assert.equal(await page.evaluate(()=>document.activeElement.dataset.testid),"trigger");
+  await page.getByTestId("trigger").click();
+  await policy.waitFor();
+  await settle(page);
+  assert.equal(await policy.evaluate((node, prior)=>node===document.activeElement&&node!==prior,original),true);
+  await original.dispose();
+  await page.getByTestId("cancel").click();
+  await dialog.waitFor({state:"detached"});
+  assert.equal(await page.evaluate(()=>document.activeElement.dataset.testid),"trigger");
+  rich.push({key,style,mode,width,link,state:await page.evaluate(()=>window.alertState)});
+ }
+ assert.deepEqual(errors,[]);
+ await fs.writeFile(path.join(out,"browser-alert-dialogs.json"),JSON.stringify(scenes,null,2)+"\n");
+ await fs.writeFile(path.join(out,"browser-alert-dialogs-rich.json"),JSON.stringify(rich,null,2)+"\n");
+ console.log("Official Alert Dialog: 32 layout captures, three policy cases and eight rich link cases passed");
 }finally{await browser?.close();await server.close();}

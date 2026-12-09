@@ -1,8 +1,26 @@
 # Alert Dialog
 
-All twelve pinned exports have native parts. AlertDialog remains **in_progress**; the open parity
-items below are part of the full port, not exceptions to it. The implementation is native Rust
-and shares Dialog's controller rather than introducing a browser or another animation engine.
+All twelve pinned exports have native parts. Alert Dialog shares the native Dialog controller
+and uses its existing Motion tracks.
+
+## Current Windows desktop acceptance
+
+All 43 Release DX12 windows pass, including 32 layout profiles, three policy cases and eight
+rich-link profiles. The plain profiles match 192 structure boxes within 0.024414 logical px,
+96 surface samples and 80 neutral ink checks. Chromium also passes 28 description wrapping
+and width checks at the source breakpoints.
+
+The rich profiles verify first focus on the link, Enter activation, Space behavior, Tab order,
+Escape/Cancel focus restoration and a fresh linked body on reopening. Link boxes match within
+0.008789 logical px. The 708 measured underline columns agree in integrated contrast
+within one channel level. Native fits the stroke to a single pixel in Nova while Chromium
+spreads it across two half-coverage rows, moving the stroke center by up to 0.5 px.
+The locked Release suite passes 1,822 tests across 186 suites, with eight existing ignores.
+Rust formatting, strict all-target Release Clippy and the 64-component, 387-export source audit pass.
+
+[Current evidence](screenshots/alert-dialog-windows/evidence.json) ·
+[Native link](screenshots/alert-dialog-windows/native-alert-dialogs-nova-light-default-plain-narrow-case-rich.png) ·
+[Chromium link](screenshots/alert-dialog-windows/browser-alert-dialogs-nova-light-default-plain-narrow-case-rich.png)
 
 ## Composition and confirmation policies
 
@@ -63,6 +81,27 @@ The fix corrects the translated track definition; it does not modify Taffy. Defa
 column-reverse below 640px and row/end above it. Nova supplies its muted/50 full-bleed footer,
 border and 16px padding; Vega has no extra footer decoration.
 
+## Composed title and description
+
+`AlertDialogTitle<W>` and `AlertDialogDescription<W>` accept an authored native root such as
+`InlineText`. Keep `configure_in` for plain strings. For rich content, configure the part's
+theme and accessible text with `configure_content_in`, then configure its public `root`.
+The title and description remain the actual targets of the popup's labelled-by and described-by
+relations. The caller can pass a live string state for the accessible text.
+
+The old parts could only create a single Text node, so there was no place for independently
+focusable links or styled native content. The same typography now lives on the part for both
+forms. A composed Description adopts the source direct-link recipe with a 3 px underline
+offset and foreground hover. InlineText projects those links from the shared paragraph
+layout and passes activation to the host. Composed title and description identities survive
+viewport and theme changes.
+
+The native fixture first found Cancel focused in all eight rich cases while Chromium focused
+the preceding link. The popup mount hook had chosen its initial target before a nested
+InlineText mutation committed. The shared dialog controller now observes the physical mount
+and enters the scope after queued body children settle. It chooses the first target once from
+the committed order. Closing and remounting clear the pending entry state.
+
 ## Actual evidence
 
 The official harness installs the hash-pinned source and Base UI 1.6.0. Nova/Vega, Light/Dark,
@@ -92,8 +131,8 @@ Trigger popup kind, expanded state and the mounted popup relationship share the 
 Dialog controller. The [trigger accessibility comparison](dialog.md#trigger-accessibility)
 records the Chromium and DX12 checks for this component.
 
-## Remaining parity
+## Separate verification scope
 
-Richer inline content, links, render and standard attributes, broader nested focus and payload
-relationships, and transition reversals still need complete native parity. Full registry
-verification, App migration and legacy retirement remain unfinished. Text clarity's separate root-cause fix is documented in [Text clarity](text-clarity.md).
+Arbitrary HTML render tags and DOM attributes, touch, other platform accessibility bridges,
+and broader nested payload or synchronized transition checks retain separate verification needs.
+DirectWrite and Chromium text raster differences are tracked in [Text clarity](text-clarity.md).

@@ -420,6 +420,10 @@ lost valid direct-child styling behind an assembly host. A live regression chang
 Portal and tag without rebuilding the link. The other EmptyDescription regressions cover native
 color resolution, direct and outer precedence, caller customization and dynamic commitment.
 
+When InlineText is the authored source part itself, as in a composed AlertDialogDescription,
+its projected anchors see the part's own scope. A separate TextLink still searches its physical
+ancestors. Inline groups determine whether each anchor is a direct child.
+
 ## Passive rich captions and shared selection policy
 
 InlineText formats its content once and preserves native anchor surfaces. Before layout it reads

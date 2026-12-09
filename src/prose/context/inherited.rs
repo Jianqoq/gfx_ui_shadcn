@@ -122,6 +122,28 @@ impl Descendants {
         explicit.map_or(Ok(None), |scope| scope.link_recipe(ctx, id))
     }
 
+    pub fn inline_link_recipe(
+        &self,
+        ctx: &BuildContext,
+        formatter: ElementId,
+        explicit: Option<&ProseContext>,
+    ) -> anyhow::Result<Option<LinkRecipe>> {
+        // When InlineText is itself the styled source part, its direct projected anchors
+        // belong to that part. Real standalone links still search only their ancestors.
+        if let Some(index) = self.0.upgrade()
+            && index.source.is_mounted(ctx, formatter)
+            && let Some(scope) = index
+                .scopes
+                .borrow()
+                .get(&formatter)
+                .and_then(Weak::upgrade)
+            && scope.alive.get()
+        {
+            return Ok(Some(scope.links));
+        }
+        self.link_recipe(ctx, formatter, explicit)
+    }
+
     pub fn paragraph_spacing(
         &self,
         ctx: &BuildContext,

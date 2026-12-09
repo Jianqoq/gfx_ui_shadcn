@@ -8,13 +8,13 @@ use crate::{
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
-    elements::{DynChildren, SvgChildPlacement, SvgDescendantStyle, Text},
+    elements::{DynChildren, SvgChildPlacement, SvgDescendantStyle},
     ids::ElementId,
     layout::StyleExt,
     lib::taffy::{self, GridPlacement, GridTemplateComponent, Line},
     prelude::*,
     props::{BorderRadius, BorderWidths},
-    semantics::SemanticRole,
+    semantics::{SemanticRole, SemanticText},
     text::{TextAlign, TextStyle, TextWeight, TextWrap},
     var::{DerivedCell, StateCell},
 };
@@ -244,72 +244,57 @@ pub(super) fn media_svg(
 
 pub(super) fn text(
     ctx: &mut BuildContext,
-    root: &mut Box<Text>,
+    root: &mut impl StyleExt,
     part: &Part,
     theme: &Theme,
-    text: &str,
+    name: impl Into<SemanticText>,
     viewport: &StateCell<f32>,
 ) -> gfx_ui::errors::Result<()> {
     let b = &part.bindings;
     let title = part.kind() == Kind::Title;
-    root.text(text.to_owned())
-        .accessible_name(text.to_owned())
-        .family(FONT_FAMILY)
-        .semantic_role(if title {
-            SemanticRole::Heading
-        } else {
-            SemanticRole::Paragraph
-        });
-    if title {
-        root.semantic_heading_level(std::num::NonZeroUsize::new(2).unwrap())
-            .weight(TextWeight::MEDIUM);
+    root.accessible_name(name).semantic_role(if title {
+        SemanticRole::Heading
     } else {
-        // The paragraph uses the available grid column when text wraps, while a short
-        // description still fits its own text under the header's normal item alignment.
-        root.fit_wrapped_width(true);
-        let viewport = viewport.clone();
-        ctx.provide_default_text_style(
-            root.id(),
-            b.value([viewport.dependency()], move || TextStyle {
-                wrap: Some(TextWrap::Word),
-                wrap_style: Some(description_wrap(viewport.get_val())),
-                ..Default::default()
-            }),
-        )?;
-    }
-    let s = theme.style.clone();
-    root.font_size(&b.cell([s.dependency()], move || {
-        if title {
-            if s.get_val() == Style::Nova {
-                16.0
-            } else {
-                18.0
-            }
-        } else {
-            14.0
-        }
-    }));
-    let s = theme.style.clone();
-    root.line_height(&b.cell([s.dependency()], move || {
-        if title {
-            if s.get_val() == Style::Nova {
-                24.0
-            } else {
-                28.0
-            }
-        } else {
-            20.0
-        }
-    }));
-    let t = theme.tokens.clone();
-    root.color(b.value([t.dependency()], move || {
-        Brush::Solid(if title {
-            t.get_val().popover_foreground
-        } else {
-            t.get_val().muted_foreground
-        })
-    }));
+        SemanticRole::Paragraph
+    });
+    let style = theme.style.clone();
+    let tokens = theme.tokens.clone();
+    let viewport = viewport.clone();
+    // Apply typography to the part so plain text and authored inline children inherit
+    // the same source recipe and keep caller-authored typography overrides.
+    ctx.provide_default_text_style(
+        root.id(),
+        b.value(
+            [
+                style.dependency(),
+                tokens.dependency(),
+                viewport.dependency(),
+            ],
+            move || {
+                let (size, line_height, color) = if title {
+                    let (size, height) = match style.get_val() {
+                        Style::Nova => (16.0, 24.0),
+                        _ => (18.0, 28.0),
+                    };
+                    (size, height, tokens.get_val().popover_foreground)
+                } else {
+                    (14.0, 20.0, tokens.get_val().muted_foreground)
+                };
+                TextStyle {
+                    family: Some(FONT_FAMILY),
+                    font_size: Some(size),
+                    line_height: Some(line_height.into()),
+                    weight: title.then_some(TextWeight::MEDIUM),
+                    wrap: (!title).then_some(TextWrap::Word),
+                    wrap_style: (!title).then(|| description_wrap(viewport.get_val())),
+                    color: Some(Brush::Solid(color)),
+                    ..Default::default()
+                }
+            },
+        ),
+    )?;
     if title {
+        root.semantic_heading_level(std::num::NonZeroUsize::new(2).unwrap());
         let f = part.facts();
         root.grid_column(b.value([f.dependency()], move || {
             placement(

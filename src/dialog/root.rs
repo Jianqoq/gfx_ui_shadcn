@@ -92,6 +92,7 @@ impl<P: Clone + 'static> Dialog<P> {
             .prepare_passive_focus(ctx)
             .and_then(|_| self.model.prepare(ctx));
         if result.is_ok() {
+            self.model.enter_prepared(ctx);
             self.model.sync_dismiss_scope(ctx);
         }
         // Source useScrollLock follows logical open/modal, independently of Popup's physical
@@ -364,14 +365,13 @@ impl<P: Clone + 'static> Dialog<P> {
                             .replace(Some(content.panel().semantics_handle()));
                         model.associate();
                         let mounted = context.clone();
-                        content.panel().on_mounted(ctx, move |e| {
-                            mounted.model()?.mounted(serial, e);
-                            Ok(())
-                        });
+                        content
+                            .panel()
+                            .on_mounted(ctx, move |e| mounted.model()?.mounted(serial, e));
                         let visible = context.clone();
                         content.panel().on_visible(ctx, move |e| {
                             if e.event.visible {
-                                visible.model()?.mounted(serial, e);
+                                visible.model()?.mounted(serial, e)?;
                             }
                             Ok(())
                         });

@@ -516,7 +516,7 @@ component to verified parity.
 | Component | Native status | Native module | Test references | Evidence files |
 | --- | --- | --- | --- | --- |
 | accordion | verified | src/accordion.rs | 14 | 46 |
-| alert-dialog | in_progress | src/alert_dialog.rs | 4 | 64 |
+| alert-dialog | verified | src/alert_dialog.rs | 7 | 69 |
 | alert | verified | src/alert.rs | 2 | 16 |
 | aspect-ratio | verified | src/aspect_ratio.rs | 5 | 2 |
 | attachment | in_progress | src/attachment.rs | 6 | 13 |
@@ -1593,10 +1593,9 @@ limitation; broader component motion/composition/raster gates remain in_progress
 ## Alert Dialog and native clarity
 
 All twelve AlertDialog exports now have native parts using the shared modal controller and a
-window-local structural selector cache. Thirty-two actual windows exercise the source size/media,
-breakpoint, theme and interaction matrix. This entry remains in_progress: measured text-box,
-automatic SVG defaults and broader arbitrary-content/state cases remain open. See
-[Alert Dialog](alert-dialog.md) for precise evidence and gaps.
+window-local structural selector cache. The 43-window Windows acceptance includes the source
+size/media matrix, text and SVG metrics, composed links, and initial focus after nested body
+mounting. See [current Alert Dialog evidence](alert-dialog.md#current-windows-desktop-acceptance).
 
 The reported native text softness had two independently reproduced configuration causes: unfitted
 fractional paint and a Windows UI RGB-mask default. Core now provides fitted resting UI paint and

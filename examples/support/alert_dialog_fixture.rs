@@ -5,21 +5,24 @@ use gfx_ui_shadcn::{
     gfx_ui::{
         build::{BuildContext, Widget},
         elements::{Rect, Svg},
+        errors::Result,
         macros::component,
         var::{State, StateCell},
     },
+    prose::{InlineContent, InlineLink, InlineNode, InlineText, TextLinkEvents},
+    theme::Theme,
 };
 const ICON: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg>"#;
 macro_rules! form {
-    ($name:ident, $($media:ident $icon:ident)?) => {
+    ($name:ident, $title:ty, $description:ty, $configure:ident, $($media:ident $icon:ident)?) => {
         #[component(hierarchy:root {header {$($media {$icon})? title description} footer {cancel action}})]
         pub struct $name {
             #[child] pub root: Rect,
             #[child] pub header: AlertDialogHeader,
             $(#[child] pub $media: AlertDialogMedia,
               #[child] pub $icon: Svg,)?
-            #[child] pub title: AlertDialogTitle,
-            #[child] pub description: AlertDialogDescription,
+            #[child] pub title: $title,
+            #[child] pub description: $description,
             #[child] pub footer: AlertDialogFooter,
             #[child] pub cancel: AlertDialogCancel,
             #[child] pub action: AlertDialogAction,
@@ -43,13 +46,8 @@ macro_rules! form {
                     self.$icon.data(ICON)?;
                     self.$icon.automation_id("icon");
                 )?
-                self.title.configure_in(ctx, &theme, "Are you absolutely sure?", context)?;
+                $configure(&mut self.title, &mut self.description, ctx, &theme, context, phase)?;
                 self.title.automation_id("title");
-                self.description.configure_in(
-                    ctx, &theme,
-                    "This action cannot be undone. This will permanently delete your account and remove your data from our servers.",
-                    context,
-                )?;
                 self.description.automation_id("description");
                 self.footer.configure(ctx, &theme, AlertDialogPartProps::default())?;
                 self.footer.automation_id("footer");
@@ -75,5 +73,76 @@ macro_rules! form {
         }
     };
 }
-form!(Plain,);
-form!(Media, media icon);
+form!(
+    Plain,
+    AlertDialogTitle,
+    AlertDialogDescription,
+    configure_plain,
+);
+form!(Media, AlertDialogTitle, AlertDialogDescription, configure_plain, media icon);
+form!(
+    Rich,
+    AlertDialogTitle<InlineText>,
+    AlertDialogDescription<InlineText>,
+    configure_rich,
+);
+
+const TITLE: &str = "Are you absolutely sure?";
+
+fn configure_plain(
+    title: &mut AlertDialogTitle,
+    description: &mut AlertDialogDescription,
+    ctx: &mut BuildContext,
+    theme: &Theme,
+    context: &AlertDialogContext,
+    _: &State<String>,
+) -> Result<()> {
+    title.configure_in(ctx, theme, TITLE, context)?;
+    description.configure_in(
+        ctx,
+        theme,
+        "This action cannot be undone. This will permanently delete your account and remove your data from our servers.",
+        context,
+    )
+}
+
+fn configure_rich(
+    title: &mut AlertDialogTitle<InlineText>,
+    description: &mut AlertDialogDescription<InlineText>,
+    ctx: &mut BuildContext,
+    theme: &Theme,
+    context: &AlertDialogContext,
+    phase: &State<String>,
+) -> Result<()> {
+    title.configure_content_in(ctx, theme, TITLE, context)?;
+    title.root.configure(
+        ctx,
+        theme,
+        None,
+        InlineContent::new([InlineNode::text(TITLE)])?,
+        TextLinkEvents::default(),
+    )?;
+    let content = InlineContent::new([
+        InlineNode::text("Read the "),
+        InlineNode::Link(InlineLink {
+            id: "policy".into(),
+            href: Some("#removal-policy".into()),
+            accessible_name: None,
+            children: vec![InlineNode::text("removal policy")],
+        }),
+        InlineNode::text(" before you continue."),
+    ])?;
+    description.configure_content_in(ctx, theme, content.text(), context)?;
+    let output = phase.clone();
+    description.root.configure(
+        ctx,
+        theme,
+        None,
+        content,
+        TextLinkEvents::new(move |href, _| {
+            output.set(format!("link:{href}"));
+            Ok(())
+        }),
+    )?;
+    Ok(())
+}

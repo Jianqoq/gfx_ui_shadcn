@@ -45,6 +45,7 @@ pub(super) struct Lifecycle {
     pub retirements: RefCell<Weak<PopupRetirements>>,
     pub movement: RefCell<Option<Movement>>,
     pub scope_pending: Cell<bool>,
+    mount_observed: Cell<bool>,
     pub dismiss_options: Cell<Option<gfx_ui::scene::event_ctx::DismissScopeOptions>>,
     pub initial_focus: Cell<gfx_ui::scene::focus_scope::FocusScopeInitialFocus>,
     pub serial: Cell<u64>,
@@ -78,6 +79,7 @@ impl Default for Lifecycle {
             retirements: RefCell::default(),
             movement: RefCell::default(),
             scope_pending: Cell::new(false),
+            mount_observed: Cell::new(false),
             dismiss_options: Cell::new(None),
             initial_focus: Cell::new(
                 gfx_ui::scene::focus_scope::FocusScopeInitialFocus::FirstTabbable,
@@ -344,10 +346,28 @@ impl<P: Clone + 'static> Model<P> {
         }
         self.invalidate();
     }
-    pub fn mounted<E>(&self, serial: u64, e: &mut gfx_ui::scene::event_ctx::EventCtx<E>) {
+    pub fn mounted<E>(
+        &self,
+        serial: u64,
+        event: &mut gfx_ui::scene::event_ctx::EventCtx<E>,
+    ) -> anyhow::Result<()> {
         let l = &self.0.lifecycle;
         if !self.0.alive.get()
             || l.serial.get() != serial
+            || !self.effective_open()
+            || l.phase.get() != DialogStatus::Mounting
+        {
+            return Ok(());
+        }
+        l.mount_observed.set(true);
+        self.enter_prepared(&mut event.build_context()?);
+        Ok(())
+    }
+
+    pub(super) fn enter_prepared(&self, ctx: &mut BuildContext) {
+        let l = &self.0.lifecycle;
+        if !l.mount_observed.get()
+            || !self.0.alive.get()
             || !self.effective_open()
             || l.phase.get() != DialogStatus::Mounting
         {
@@ -355,13 +375,19 @@ impl<P: Clone + 'static> Model<P> {
         }
         if let Some(popup) = l.popup.get() {
             if !self.is_passive() {
-                let options = self.entry_scope_options(popup, e.focused_element());
-                if !e.activate_focus_scope_with_options(popup, options) {
+                // The outer popup can mount before nested body factories commit. Select
+                // initial focus once those native children can enter the same Tab order.
+                if ctx.has_pending_widget_mutations() {
+                    return;
+                }
+                let options = self.entry_scope_options(popup, ctx.focused_element());
+                if !ctx.activate_focus_scope_with_options(popup, options) {
                     return;
                 }
                 l.scope_pending.set(true);
                 l.scope_options.set(Some(options));
             }
+            l.mount_observed.set(false);
             l.opened.set(true);
             let presentation = self.0.presentation.get_val();
             if presentation.is_sheet() {
@@ -382,6 +408,7 @@ impl<P: Clone + 'static> Model<P> {
         }
         l.popup.set(None);
         l.surface.set(None);
+        l.mount_observed.set(false);
         if self.0.presentation.get_val().is_sheet() {
             self.cancel_timeline();
         }
@@ -484,6 +511,7 @@ impl<P: Clone + 'static> Model<P> {
                 l.present.set(true);
                 l.phase.set(DialogStatus::Mounting);
                 l.opened.set(false);
+                l.mount_observed.set(false);
                 let weak = self.context();
                 factory(&slot, weak.clone(), serial)?.on_complete(move |outcome| {
                     if let Ok(m) = weak.model()

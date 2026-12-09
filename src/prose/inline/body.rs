@@ -238,9 +238,11 @@ impl Widget for InlineBody {
         let explicit = self.context.as_ref();
         let key = self.descendants.key(ctx, explicit);
         if self.prepared != Some(key) {
-            let recipe =
-                self.descendants
-                    .link_recipe(ctx, self.formatter.unwrap_or(self.id()), explicit)?;
+            let recipe = self.descendants.inline_link_recipe(
+                ctx,
+                self.formatter.unwrap_or(self.id()),
+                explicit,
+            )?;
             self.recipe.set_if_changed(recipe);
             self.prepared = Some(key);
         }

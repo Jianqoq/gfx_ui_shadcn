@@ -121,12 +121,21 @@ impl ProseScope {
         ctx: &mut BuildContext,
         owner: &impl Widget,
     ) -> anyhow::Result<Self> {
+        Self::direct_link_descendants_with_style(ctx, owner, 4, true)
+    }
+
+    pub fn direct_link_descendants_with_style(
+        ctx: &mut BuildContext,
+        owner: &impl Widget,
+        offset: u8,
+        primary_hover: bool,
+    ) -> anyhow::Result<Self> {
         let inherited = Descendants::new(ctx, owner);
         Self::with_links(
             ctx,
             owner.id(),
             None,
-            LinkRecipe::direct(4, true),
+            LinkRecipe::direct(offset, primary_hover),
             None,
             inherited,
         )

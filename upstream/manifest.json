@@ -107,7 +107,10 @@
         "tests/alert_dialog.rs",
         "src/part_index/tests.rs",
         "src/popup_parts/tests.rs",
-        "src/dialog/model.rs"
+        "src/dialog/model.rs",
+        "examples/alert_dialogs/scenario.rs",
+        "reference/capture-alert-dialogs.mjs",
+        "tools/compare_alert_dialog_rich.py"
       ],
       "visual_captures": [
         "docs/screenshots/browser-alert-dialogs-nova-dark-default-media-narrow.png",
@@ -173,9 +176,14 @@
         "docs/screenshots/native-alert-dialogs-vega-light-sm-media-narrow.png",
         "docs/screenshots/native-alert-dialogs-vega-light-sm-media.png",
         "docs/screenshots/native-alert-dialogs-vega-light-sm-plain-narrow.png",
-        "docs/screenshots/native-alert-dialogs-vega-light-sm-plain.png"
+        "docs/screenshots/native-alert-dialogs-vega-light-sm-plain.png",
+        "docs/screenshots/alert-dialog-windows/evidence.json",
+        "docs/screenshots/alert-dialog-windows/native-alert-dialogs-nova-light-default-plain-narrow-case-rich.png",
+        "docs/screenshots/alert-dialog-windows/browser-alert-dialogs-nova-light-default-plain-narrow-case-rich.png",
+        "docs/screenshots/alert-dialog-windows/native-alert-dialogs-vega-dark-default-media.png",
+        "docs/screenshots/alert-dialog-windows/browser-alert-dialogs-vega-dark-default-media.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

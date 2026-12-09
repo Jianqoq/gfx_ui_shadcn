@@ -28,6 +28,7 @@ fn kind() -> &'static str {
         Ok("controlled") => "controlled",
         Ok("veto") => "veto",
         Ok("false-policy") => "false-policy",
+        Ok("rich") => "rich",
         _ => "default",
     }
 }
@@ -109,7 +110,16 @@ impl Scene {
         };
         let phase = self.phase.clone();
         let actions = StateCell::new(0);
-        if std::env::var_os("SHADCN_MEDIA").is_some() {
+        if kind() == "rich" {
+            self.alert.configure::<fixture::Rich, _>(
+                ctx,
+                &theme,
+                &state,
+                props,
+                events,
+                move |body, ctx, context| body.configure(ctx, context, &phase, &actions),
+            )?;
+        } else if std::env::var_os("SHADCN_MEDIA").is_some() {
             self.alert.configure::<fixture::Media, _>(
                 ctx,
                 &theme,

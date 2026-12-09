@@ -68,7 +68,11 @@ actual popup unmount, not at exit-start.
 
 A native touch opening with the default initial-focus policy focuses the popup itself. Mouse,
 keyboard and accessibility openings focus the first tabbable control when present. Explicit targets,
-preserved focus and custom resolvers take precedence. The trigger reads the device from the
+preserved focus and custom resolvers take precedence. Scope entry waits for already queued body
+children to finish mounting. This lets a nested native link take its authored place in the initial
+Tab order and keeps later body updates from rerunning the entry policy.
+
+The trigger reads the device from the
 matching native release, and the model carries it through the accepted opening. This fixes the
 old path where touch used the same initial target as a mouse and focused the editor immediately.
 

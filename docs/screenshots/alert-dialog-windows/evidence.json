@@ -1,0 +1,335 @@
+{
+  "scope": "Windows DX12 desktop, shadcn Base Alert Dialog Nova/Vega light/dark",
+  "pinned_shadcn_source": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "renderer": "6a02d9a69caabc735977262182554dea7464d21e",
+  "browser": "158.0.8127.108",
+  "native": {
+    "artifacts": [
+      {
+        "case": "nova-light-default-plain-case-rich",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "nova-light-default-plain-narrow-case-rich",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "nova-dark-default-plain-case-rich",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "nova-dark-default-plain-narrow-case-rich",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "vega-light-default-plain-case-rich",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "vega-light-default-plain-narrow-case-rich",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "vega-dark-default-plain-case-rich",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "vega-dark-default-plain-narrow-case-rich",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "nova-light-default-plain",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "nova-light-default-plain-narrow",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "nova-light-default-media",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "nova-light-default-media-narrow",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "nova-light-sm-plain",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "nova-light-sm-plain-narrow",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "nova-light-sm-media",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "nova-light-sm-media-narrow",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "nova-dark-default-plain",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "nova-dark-default-plain-narrow",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "nova-dark-default-media",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "nova-dark-default-media-narrow",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "nova-dark-sm-plain",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "nova-dark-sm-plain-narrow",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "nova-dark-sm-media",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "nova-dark-sm-media-narrow",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "vega-light-default-plain",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "vega-light-default-plain-narrow",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "vega-light-default-media",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "vega-light-default-media-narrow",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "vega-light-sm-plain",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "vega-light-sm-plain-narrow",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "vega-light-sm-media",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "vega-light-sm-media-narrow",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "vega-dark-default-plain",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "vega-dark-default-plain-narrow",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "vega-dark-default-media",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "vega-dark-default-media-narrow",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "vega-dark-sm-plain",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "vega-dark-sm-plain-narrow",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "vega-dark-sm-media",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "vega-dark-sm-media-narrow",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "nova-light-default-plain-case-controlled",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "nova-light-default-plain-case-veto",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "case": "nova-light-default-plain-case-false-policy",
+        "pass": true,
+        "exit": 0
+      }
+    ],
+    "exe_sha256": "4dc3567c64dcc2228d9fb4fea0fc3ff84951f86bf942088c4482e080487ffe1c"
+  },
+  "before_focus_fix": {
+    "artifacts": [
+      {
+        "case": "nova-light-default-plain-case-rich",
+        "pass": false,
+        "exit": 1,
+        "initial_focus": "cancel",
+        "link_present": true,
+        "expected_initial_focus": "removal policy"
+      },
+      {
+        "case": "nova-light-default-plain-narrow-case-rich",
+        "pass": false,
+        "exit": 1,
+        "initial_focus": "cancel",
+        "link_present": true,
+        "expected_initial_focus": "removal policy"
+      },
+      {
+        "case": "nova-dark-default-plain-case-rich",
+        "pass": false,
+        "exit": 1,
+        "initial_focus": "cancel",
+        "link_present": true,
+        "expected_initial_focus": "removal policy"
+      },
+      {
+        "case": "nova-dark-default-plain-narrow-case-rich",
+        "pass": false,
+        "exit": 1,
+        "initial_focus": "cancel",
+        "link_present": true,
+        "expected_initial_focus": "removal policy"
+      },
+      {
+        "case": "vega-light-default-plain-case-rich",
+        "pass": false,
+        "exit": 1,
+        "initial_focus": "cancel",
+        "link_present": true,
+        "expected_initial_focus": "removal policy"
+      },
+      {
+        "case": "vega-light-default-plain-narrow-case-rich",
+        "pass": false,
+        "exit": 1,
+        "initial_focus": "cancel",
+        "link_present": true,
+        "expected_initial_focus": "removal policy"
+      },
+      {
+        "case": "vega-dark-default-plain-case-rich",
+        "pass": false,
+        "exit": 1,
+        "initial_focus": "cancel",
+        "link_present": true,
+        "expected_initial_focus": "removal policy"
+      },
+      {
+        "case": "vega-dark-default-plain-narrow-case-rich",
+        "pass": false,
+        "exit": 1,
+        "initial_focus": "cancel",
+        "link_present": true,
+        "expected_initial_focus": "removal policy"
+      }
+    ],
+    "exe_sha256": "dbba2069b9762c5251ea537d6a82dac6ae0d17f408791b6d864ad9acfc80ebc0"
+  },
+  "comparison_plain": [
+    "192 AlertDialog structure boxes match (max 0.024414px); 96 surfaces and 80 neutral ink checks; 32 real interaction sequences passed",
+    "32 title boxes match (max 0.015625px) and 32 description boxes match (max 0.000000px)"
+  ],
+  "comparison_rich": [
+    "8 rich Alert Dialog links match (max 0.008789px), 708 underline columns; stroke center max 0.500px, integrated contrast max 1"
+  ],
+  "source_fingerprints": {
+    "Cargo.lock": "2b14cb5cf2637ed3c210dd01b9a0577f7a6bddd62f77090719263c91d3c6d5af",
+    "examples/alert_dialogs.rs": "edc61aa3d5dc35e495d247de8bd12071c125f250d19273fec43c6c4fdbcd087a",
+    "examples/alert_dialogs/scenario.rs": "3fcb69dd71b8944e284b0a0f3e731d44f44d8fb85dac5875ec0036142e7ba17f",
+    "examples/support/alert_dialog_fixture.rs": "f1a46dd98d012a45eb84c2ff18853135b1798a5c5fd1e7d696222d727c73ad39",
+    "reference/alert-dialogs.tsx": "fc9160893c0dd7b911cfa7c63d278c4b8728e94d4c5b89c9b070c9f82ebae105",
+    "reference/capture-alert-dialogs.mjs": "6fad3c02ffbbbd46bef5680876741392e57048d171dac19aac3b482f812c41e4",
+    "src/alert_dialog/parts.rs": "f33b409a3959d7ff6533e3b821126584a0b1e24c2504c1bdc0e72ec5800321cf",
+    "src/alert_dialog/skin.rs": "a4d9cb276086a0b3dbca896d676f73672598fadb9372e8bc6c8dc235aa991404",
+    "src/dialog/lifecycle.rs": "3fe624f9cebee7796c4cc5c478596ab5ada01d8952b3e5ed67d888bd4d6d7467",
+    "src/dialog/root.rs": "ae38821b62205c581c773bc5127faab8c6f3aa7765494d2b8d42627eae7a3098",
+    "src/prose/context.rs": "4e83b4983ce0f51cb922ae6eff8f54c95e713cda0d01d50d1657a8ee44d17957",
+    "src/prose/context/inherited.rs": "937f3838764457d924243dfeb076eacd2f9b33d24a4b66096f5f9344bc23ae37",
+    "src/prose/inline/body.rs": "dbdab2aac5ec18e02629c7d7055390d49fb59b6eab35d98d27b6b389bdacb6be",
+    "tests/alert_dialog.rs": "3d7aa840ea84294753b13ec223a85f515fc50b73526d051b7afc16546e724c3f",
+    "tools/compare_alert_dialog_rich.py": "3b58a3bff0156401b02230b85afc72f7035e4df4a848b4c1d43759bd29c51e67"
+  },
+  "measurements_sha256": {
+    "browser-alert-dialogs.json": "fd2d8ea93179861dac57962327d3d34e6e67ee4039bcb3229e9d86d53f5a4d87",
+    "browser-alert-dialogs-rich.json": "526d106347e18a75dfd64ecb85298f0a92381d3b543147156458cfa706f77698",
+    "native-current-ledger.json": "1bfb0f5397254099244957ed5303a2818f6423a18a8446ae97bfb6d8a18c5f9e"
+  },
+  "retained_images": {
+    "native-alert-dialogs-nova-light-default-plain-narrow-case-rich.png": "680d2d36f3cd8dca08fc69d5691377b086ed7a1f81b41b0daf8db450028fc390",
+    "browser-alert-dialogs-nova-light-default-plain-narrow-case-rich.png": "c3da5b221f4691cb244fc7199d20d8f64faa11dbf659054d7cb5e92dcf0d94e4",
+    "native-alert-dialogs-vega-dark-default-media.png": "a4da700ff5e29895ef1fd1b3ffad77c0230c7be2f7e330431133c221a2c867da",
+    "browser-alert-dialogs-vega-dark-default-media.png": "d1ce45b196d5613af123f3edb27d3506f5339399e471a344da82f4b72db7b469"
+  },
+  "scope_differences": [
+    "Native text fits the line of the underline to device pixels, while Chromium splits half-pixel lines over two rows.",
+    "DirectWrite and Chromium glyph antialiasing differ.",
+    "Arbitrary DOM tags/render attributes, other platform adapters and touch remain separate. The fixtures cover direct-link composition and desktop focus, cancellation and true remount."
+  ]
+}

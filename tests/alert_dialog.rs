@@ -19,6 +19,56 @@ use gfx_ui_shadcn::{
 mod fixture;
 #[path = "support/frames.rs"]
 mod frames;
+
+#[test]
+fn composed_alert_text_keeps_the_popup_relations_and_actionable_link_across_resize() {
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        let theme = Theme::default();
+        theme.motion.set(MotionPolicy::Instant);
+        let mut alert: Box<AlertDialog> = AlertDialog::build(ctx).unwrap();
+        let phase = State::new(String::new());
+        let actions = StateCell::new(0);
+        alert
+            .configure::<fixture::Rich, _>(
+                ctx,
+                &theme,
+                &AlertDialogState::new(true),
+                AlertDialogProps::default(),
+                AlertDialogEvents::default(),
+                move |body, ctx, context| body.configure(ctx, context, &phase, &actions),
+            )
+            .unwrap();
+        let mut identity = None;
+        for (style, width) in [(Style::Nova, 960.0), (Style::Vega, 480.0)] {
+            theme.style.set(style);
+            let scene = frames::idle(alert.as_mut(), ctx, (width, 720.0)).unwrap();
+            let popup = scene.unique_node_by_automation_id("content").unwrap();
+            let heading = scene.unique_node_by_automation_id("title").unwrap();
+            let description = scene.unique_node_by_automation_id("description").unwrap();
+            let link = scene
+                .nodes
+                .iter()
+                .find(|n| n.role == SemanticRole::Link)
+                .unwrap();
+            assert_eq!(heading.role, SemanticRole::Heading);
+            assert_eq!(description.role, SemanticRole::Paragraph);
+            assert_eq!(popup.labelled_by, [heading.id]);
+            assert_eq!(popup.described_by, [description.id]);
+            assert_eq!(heading.name.as_deref(), Some("Are you absolutely sure?"));
+            assert_eq!(
+                description.name.as_deref(),
+                Some("Read the removal policy before you continue.")
+            );
+            assert_eq!(link.name.as_deref(), Some("removal policy"));
+            assert!(link.focusable && link.invokable);
+            assert!(heading.bounds.height > 0.0 && description.bounds.height > 0.0);
+            let ids = (heading.id, description.id, link.id);
+            assert_eq!(*identity.get_or_insert(ids), ids);
+        }
+    });
+}
+
 #[test]
 fn sizes_roles_styles_and_live_media_structure_match_the_pinned_alert_dialog_without_generated_close()
  {
