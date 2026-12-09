@@ -1,0 +1,171 @@
+{
+  "renderer": "b3cafedfd2d9b6cf28419aec0f9b06b729ea4487",
+  "previous_renderer": "e5b6ca2788f82e0ca15fbb4a60a18d78883c671f",
+  "cosmic_text": "5ea7aae78611652a6c88ba84d8ef3e3099fb32cf",
+  "browser": "158.0.8127.108",
+  "backend": "Windows DX12",
+  "native_executables_sha256": {
+    "scroll_area_rtl_wrap_probe": "e6dd7b1b2b425f4b1cfe3aa3a7861c00a9a40a5fe57b85191772547558ff57a5",
+    "scroll_area_text_direction": "a7f19e45d99a143f03173dd8f55bbd49fdffa80ac27271b1e9784d4e8a74c1ef"
+  },
+  "browser_report_sha256": {
+    "scroll-area-rtl-ellipsis-probe-browser.json": "0bbf037d786cf1040ff8498e6e26fec1a76a90a40d62efd7d7a98a08cafd054f",
+    "scroll-area-rtl-wrap-probe-browser.json": "e590f07c5d6cc53cad3c4fa7aa38bc1a3fd46bb2ab68fa48c98de7f5fe71a737",
+    "scroll-area-text-direction-browser.json": "acc17bbda9a8a0308f0be37f36b73191aec61c362671b412e178d00c9ac176de"
+  },
+  "verification_inputs_sha256": {
+    "Cargo.toml": "bde6e1891eb5e83929b97baa439322a8e3384fa6b79e57717e6cd9d957546d64",
+    "Cargo.lock": "b7c5f193e85c5a81496c7ca3b112dd4732bdb64e3509b6771d7b30b576181e06",
+    "examples/scroll_area_rtl_wrap_probe.rs": "02b9e6b069895509c06fee39c76c0bcf932e81cb8650aebd6df9c52bc1b1519d",
+    "artifacts/scroll_area_rtl_wrap_probe_capture.rs": "dbfe107c03ac5d2f7d01a038052e41555fd8bc0dab2d9079bfb4da6b5d197a73",
+    "examples/scroll_area_text_direction.rs": "9bdb443a38d18f7107c9bb2a691a8cfde30b5d28cc02e0dc5a36727c898c7134",
+    "examples/scroll_area_text_direction/capture.rs": "902ea3d9e938865a19f5516504a8802371b6375b99a0ab5064ad56430177c129"
+  },
+  "shape_scope": "Fitting first word under a one-line end-ellipsis policy",
+  "before": {
+    "scenes": 5,
+    "states": 35,
+    "max_geometry_delta_css_px": 36.380859375,
+    "differences": 11,
+    "initial_word": [
+      {
+        "case": "rtl-inherit",
+        "native": {
+          "width": 36.380859375,
+          "x": 210.619140625
+        },
+        "browser": {
+          "x": 210.609375,
+          "width": 36.390625
+        }
+      },
+      {
+        "case": "rtl-left",
+        "native": {
+          "width": 36.380859375,
+          "x": 130.619140625
+        },
+        "browser": {
+          "x": 167,
+          "width": 36.390625
+        }
+      },
+      {
+        "case": "rtl-center",
+        "native": {
+          "width": 36.380859375,
+          "x": 170.619140625
+        },
+        "browser": {
+          "x": 188.796875,
+          "width": 36.390625
+        }
+      },
+      {
+        "case": "rtl-right",
+        "native": {
+          "width": 36.380859375,
+          "x": 210.619140625
+        },
+        "browser": {
+          "x": 210.609375,
+          "width": 36.390625
+        }
+      },
+      {
+        "case": "ltr-left",
+        "native": {
+          "width": 36.380859375,
+          "x": 41.0
+        },
+        "browser": {
+          "x": 41,
+          "width": 36.390625
+        }
+      }
+    ]
+  },
+  "after": {
+    "scenes": 5,
+    "states": 35,
+    "max_geometry_delta_css_px": 0.0126953125,
+    "differences": 0,
+    "initial_word": [
+      {
+        "case": "rtl-inherit",
+        "native": {
+          "width": 36.380859375,
+          "x": 210.619140625
+        },
+        "browser": {
+          "x": 210.609375,
+          "width": 36.390625
+        }
+      },
+      {
+        "case": "rtl-left",
+        "native": {
+          "width": 36.380859375,
+          "x": 167.0
+        },
+        "browser": {
+          "x": 167,
+          "width": 36.390625
+        }
+      },
+      {
+        "case": "rtl-center",
+        "native": {
+          "width": 36.380859375,
+          "x": 188.8095703125
+        },
+        "browser": {
+          "x": 188.796875,
+          "width": 36.390625
+        }
+      },
+      {
+        "case": "rtl-right",
+        "native": {
+          "width": 36.380859375,
+          "x": 210.619140625
+        },
+        "browser": {
+          "x": 210.609375,
+          "width": 36.390625
+        }
+      },
+      {
+        "case": "ltr-left",
+        "native": {
+          "width": 36.380859375,
+          "x": 41.0
+        },
+        "browser": {
+          "x": 41,
+          "width": 36.390625
+        }
+      }
+    ]
+  },
+  "unellipsized_text_regressions": {
+    "scroll-area-rtl-wrap-probe": {
+      "scenes": 5,
+      "states": 35,
+      "differences": [],
+      "verified": false
+    },
+    "scroll-area-text-direction": {
+      "scenes": 72,
+      "states": 504,
+      "differences": [],
+      "verified": false
+    }
+  },
+  "screenshots_sha256": {
+    "rtl-end-ellipsis-before.png": "80a47cc6ccba7dadad60cefa2ae4a34231a3ddcea0a7bc505c1810d9dc9547af",
+    "rtl-end-ellipsis-after.png": "3b2ae8eef85bf79132b380af77d8566b006e3385cd27c7869846e51b504307ff",
+    "rtl-end-ellipsis-browser.png": "68285c577f2005e7f4c0c1b99fa0abbaeb59346a867d9eda5ba92f68c4661a10"
+  },
+  "remaining_visual_difference": "Overflowing mixed-direction lines retain different visible source clusters."
+}
