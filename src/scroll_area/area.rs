@@ -1,5 +1,6 @@
 mod focus;
 mod input;
+mod touch;
 use super::{
     ScrollBar,
     attributes::{Kind, Part},
@@ -76,6 +77,7 @@ pub struct ScrollArea<C: Widget + StyleExt + 'static = DynChildren> {
     viewport_tab_stop: StateCell<Option<bool>>,
     attributes: [Part; 2],
     pointer: input::Pointer,
+    touch: touch::TouchPan,
     reveal: focus::Reveal,
     post_measure: Option<Box<PostMeasure>>,
 }
@@ -226,6 +228,7 @@ fn build<C: Widget + StyleExt + 'static>(
             &context,
             &user_scroll,
         )?;
+        let touch = touch::TouchPan::install(ctx, inner.viewport.id())?;
         let redraw = inner.root.get_base().get_redraw_signal();
         bindings.watch(&context.0.snapshot, move |_| redraw.set(true));
         let redraw = inner.root.get_base().get_redraw_signal();
@@ -247,6 +250,7 @@ fn build<C: Widget + StyleExt + 'static>(
             viewport_tab_stop,
             attributes,
             pointer,
+            touch,
             reveal,
             post_measure: None,
         }))
@@ -265,6 +269,7 @@ fn before<C: Widget + StyleExt + 'static>(
     let visible = v.inner.before_compute_layout(ctx, parent_visible)?;
     // A visible parent can contain a hidden area. Retire hover from effective visibility.
     v.pointer.set_enabled(visible);
+    v.touch.set_enabled(visible && v.user_scroll.get_val());
     if !visible {
         v.context.keyboard().cancel();
         if v.context.0.activity.state.get_val().hovering {

@@ -11,7 +11,7 @@ use gfx_ui::{
 };
 use std::{
     cell::RefCell,
-    collections::HashMap,
+    collections::{HashMap, HashSet},
     rc::{Rc, Weak},
 };
 
@@ -22,6 +22,22 @@ struct Source {
 }
 
 #[derive(Clone)]
+pub(super) struct TouchViewport {
+    context: Weak<Model>,
+    user_scroll: StateCell<bool>,
+}
+
+impl TouchViewport {
+    pub(super) fn context(&self) -> Option<ScrollAreaContext> {
+        if self.user_scroll.get_val() {
+            self.context.upgrade().map(ScrollAreaContext)
+        } else {
+            None
+        }
+    }
+}
+
+#[derive(Clone)]
 pub(crate) struct ScrollViewport {
     pub context: ScrollAreaContext,
     pub transform: Affine,
@@ -29,7 +45,10 @@ pub(crate) struct ScrollViewport {
 }
 
 #[derive(Default)]
-pub(crate) struct ScrollViewports(RefCell<HashMap<ElementId, Source>>);
+pub(crate) struct ScrollViewports {
+    sources: RefCell<HashMap<ElementId, Source>>,
+    touch_barriers: RefCell<HashSet<ElementId>>,
+}
 
 impl ScrollViewports {
     pub fn window(ctx: &mut BuildContext) -> Weak<Self> {
@@ -48,10 +67,10 @@ impl ScrollViewports {
         let live = registry.upgrade().expect("window owns its viewport index");
         on_native_retire(ctx, viewport, move || {
             if let Some(registry) = registry.upgrade() {
-                registry.0.borrow_mut().remove(&viewport_id);
+                registry.sources.borrow_mut().remove(&viewport_id);
             }
         })?;
-        live.0.borrow_mut().insert(
+        live.sources.borrow_mut().insert(
             viewport_id,
             Source {
                 context: Rc::downgrade(&context.0),
@@ -69,7 +88,7 @@ impl ScrollViewports {
         viewports: &mut Vec<ScrollViewport>,
     ) -> anyhow::Result<()> {
         viewports.clear();
-        let entries = self.0.borrow();
+        let entries = self.sources.borrow();
         for node in tree.node(start)?.ancestors() {
             if let Some(source) = entries.get(&node.id())
                 && source.user_scroll.get_val()
@@ -91,6 +110,54 @@ impl ScrollViewports {
             }
         }
         Ok(())
+    }
+
+    /// The source ScrollBar uses touch-action:none. A contact on a rail bypasses viewport pan.
+    pub(super) fn block_touch_pan(
+        ctx: &mut BuildContext,
+        track: &impl Widget,
+    ) -> gfx_ui::errors::Result<()> {
+        let registry = Self::window(ctx);
+        let track_id = track.id();
+        registry
+            .upgrade()
+            .expect("window owns its viewport index")
+            .touch_barriers
+            .borrow_mut()
+            .insert(track_id);
+        on_native_retire(ctx, track, move || {
+            if let Some(registry) = registry.upgrade() {
+                registry.touch_barriers.borrow_mut().remove(&track_id);
+            }
+        })
+    }
+
+    pub(super) fn touch_route(
+        &self,
+        owner: ElementId,
+        path: impl Iterator<Item = ElementId>,
+    ) -> Option<Vec<TouchViewport>> {
+        let sources = self.sources.borrow();
+        let barriers = self.touch_barriers.borrow();
+        let mut route = Vec::new();
+        for id in path {
+            if barriers.contains(&id) {
+                return None;
+            }
+            if let Some(source) = sources
+                .get(&id)
+                .filter(|source| source.user_scroll.get_val())
+            {
+                if route.is_empty() && id != owner {
+                    return None;
+                }
+                route.push(TouchViewport {
+                    context: source.context.clone(),
+                    user_scroll: source.user_scroll.clone(),
+                });
+            }
+        }
+        (!route.is_empty()).then_some(route)
     }
 }
 

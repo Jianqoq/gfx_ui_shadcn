@@ -5,7 +5,7 @@ use gfx_ui::{
     build::{BuildContext, Widget},
     elements::Rect,
     input::{ElementState, Key, ModifiersState, NamedKey},
-    interaction::{PointerObserver, component_event::ScrollNavigation},
+    interaction::{PointerDevice, PointerObserver, component_event::ScrollNavigation},
     var::StateCell,
 };
 use std::{cell::Cell, rc::Rc};
@@ -41,7 +41,9 @@ pub(super) fn install(
         let hovering = event.is_within(root_id);
         let within_viewport = hovering && event.is_within(viewport_id);
         let was_in_viewport = previous_viewport.replace(within_viewport);
-        if activity.state.get_val().hovering != hovering {
+        if (!hovering || event.device() != PointerDevice::Touch)
+            && activity.state.get_val().hovering != hovering
+        {
             activity.hover(hovering)?;
         }
         if within_viewport && (!event.is_hover_refresh() || !was_in_viewport) {

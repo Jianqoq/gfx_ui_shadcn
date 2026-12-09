@@ -317,6 +317,7 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
             thumb_bounds: Cell::default(),
         });
         let presence = crate::data::Presence::new(ctx, inner.root.as_ref(), &data.mounted)?;
+        super::nesting::ScrollViewports::block_touch_pan(ctx, inner.root.as_ref())?;
         let d = data.clone();
         ctx.on_unmount(inner.id(), move |_| {
             d.stop_thin_interaction();

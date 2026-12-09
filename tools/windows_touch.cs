@@ -137,6 +137,13 @@ public static class WindowsTouch
         Gesture(xs, ys, 20, 10, secondContactStep, beforeRelease);
     }
 
+    public static void Trace(int[] xs, int[] ys, int interval, int hold, Action beforeRelease)
+    {
+        if (xs.Length == 0 || xs.Length != ys.Length || interval <= 0 || hold < 0)
+            throw new ArgumentException("A touch trace needs matching coordinates and valid timing");
+        Gesture(xs, ys, interval, hold, -1, beforeRelease);
+    }
+
     static TouchInfo Contact(uint id, uint flags, int x, int y)
     {
         return new TouchInfo

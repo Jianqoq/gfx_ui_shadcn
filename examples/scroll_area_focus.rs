@@ -32,6 +32,7 @@ mod keyboard;
 
 const FIXTURES: &str = include_str!("../tests/fixtures/scroll-area-focus-cases.json");
 const REFERENCE: &str = "tests/fixtures/scroll-area-focus-browser.json";
+const TOUCH_CASES: &str = include_str!("../tests/fixtures/scroll-area-touch-cases.json");
 
 fn choice() -> (String, String, String) {
     (
@@ -122,6 +123,15 @@ impl WidgetInit for Scene {
     fn init(self: &mut Box<Self>, ctx: &mut BuildContext, _: ()) -> anyhow::Result<()> {
         let (style, mode, case) = choice();
         let fixture = fixture(&case)?;
+        let touch = std::env::var("SHADCN_SCROLL_TOUCH")
+            .ok()
+            .map(|id| {
+                serde_json::from_str::<Vec<Value>>(TOUCH_CASES)?
+                    .into_iter()
+                    .find(|case| case["id"] == id)
+                    .ok_or_else(|| anyhow::anyhow!("Unknown touch case {id}"))
+            })
+            .transpose()?;
         let theme = Theme::new(
             if mode == "dark" {
                 Mode::Dark
@@ -156,6 +166,7 @@ impl WidgetInit for Scene {
             .automation_id("outer-body");
         let nested = fixture["nested"] == true;
         let inner_height = StateCell::new(Dimension::length(104.));
+        let inner_scroll = body.inner.context();
         body.target.visible(!nested);
         body.inner.visible(nested);
         let target = if nested {
@@ -179,6 +190,18 @@ impl WidgetInit for Scene {
         } else {
             &mut body.target
         };
+        let activation = gfx_ui::var::State::new("0".to_owned());
+        let presses = activation.clone();
+        let events = if touch.is_some() {
+            let count = std::cell::Cell::new(0);
+            ButtonEvents::new(move |_| {
+                count.set(count.get() + 1);
+                presses.set(count.get().to_string());
+                Ok(())
+            })
+        } else {
+            ButtonEvents::default()
+        };
         target.configure(
             ctx,
             &theme,
@@ -186,7 +209,7 @@ impl WidgetInit for Scene {
                 label: "Run",
                 ..Default::default()
             },
-            ButtonEvents::default(),
+            events,
         )?;
         place(target.as_mut(), dimensions(&fixture["target"]));
         target
@@ -202,13 +225,18 @@ impl WidgetInit for Scene {
         }
         let target_id = target.id();
         let resize = fixture["action"] == "resize";
-        let [x, y] = if std::env::var_os("SHADCN_SCROLL_KEYBOARD").is_some() {
+        let [x, y] = if let Some(touch) = &touch {
+            dimensions(&touch["outer"])
+        } else if std::env::var_os("SHADCN_SCROLL_KEYBOARD").is_some() {
             [50., 100.]
         } else if fixture["start"].is_null() {
             [0., 0.]
         } else {
             dimensions(&fixture["start"])
         };
+        let start_inner = touch.as_ref().and_then(|touch| {
+            (!touch["inner"].is_null()).then(|| dimensions::<2>(&touch["inner"]))
+        });
         self.setup.configure(
             ctx,
             &theme,
@@ -225,6 +253,9 @@ impl WidgetInit for Scene {
                     );
                 } else {
                     scroll.scroll_to(x, y)?;
+                    if let Some([x, y]) = start_inner {
+                        inner_scroll.scroll_to(x, y)?;
+                    }
                 }
                 Ok(())
             }),
@@ -234,6 +265,9 @@ impl WidgetInit for Scene {
             .inset_left(px(24.))
             .inset_top(px(224.))
             .automation_id("setup");
+        if touch.is_some() {
+            self.setup.root.semantic_value(&activation);
+        }
         Ok(())
     }
 }

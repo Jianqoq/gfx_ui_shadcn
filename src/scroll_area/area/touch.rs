@@ -1,0 +1,218 @@
+//! Direct panning uses the contact's original physical scroll route.
+use crate::{
+    direction::Direction,
+    scroll_area::{
+        ScrollAreaContext, ScrollAreaSnapshot,
+        geometry::round_scroll_offset,
+        nesting::{ScrollViewports, TouchViewport},
+    },
+};
+use gfx_ui::{
+    build::BuildContext,
+    ids::ElementId,
+    interaction::{TouchObserver, TouchPhase, WindowTouch},
+    lib::peniko::kurbo::Vec2,
+};
+use std::{cell::RefCell, rc::Rc};
+
+const TOUCH_SLOP: f64 = 15.;
+const RAIL_RATIO: f64 = 1.25;
+const RAIL_CHANNEL: f64 = TOUCH_SLOP * 1.5 * 3.;
+
+pub(super) struct TouchPan {
+    observer: TouchObserver,
+    gesture: Rc<RefCell<Option<Pan>>>,
+}
+
+impl TouchPan {
+    pub fn install(ctx: &mut BuildContext, owner: ElementId) -> gfx_ui::errors::Result<Self> {
+        let registry = ScrollViewports::window(ctx);
+        let gesture = Rc::new(RefCell::<Option<Pan>>::new(None));
+        let input = gesture.clone();
+        let observer = ctx.touch_observer(owner, move |event| {
+            let position = touch_position(event);
+            match event.phase {
+                TouchPhase::Started => {
+                    let route = registry
+                        .upgrade()
+                        .and_then(|registry| registry.touch_route(owner, event.origin_path()));
+                    input.replace(route.map(|route| Pan::new(position, route)));
+                }
+                TouchPhase::Moved => {
+                    // Release the gesture borrow before scroll observers can change visibility.
+                    let movement = input
+                        .borrow_mut()
+                        .as_mut()
+                        .and_then(|pan| pan.update(position));
+                    if let Some(movement) = movement {
+                        if movement.claim {
+                            event.contact().claim();
+                        }
+                        if let Some((context, offset)) = movement.scroll {
+                            context.keyboard().cancel();
+                            context.0.activity.input()?;
+                            context.scroll_to(offset.0, offset.1)?;
+                        }
+                    }
+                }
+                TouchPhase::Ended | TouchPhase::Cancelled => {
+                    input.replace(None);
+                }
+            }
+            Ok(())
+        })?;
+        Ok(Self { observer, gesture })
+    }
+
+    pub fn set_enabled(&self, enabled: bool) {
+        if !enabled {
+            self.gesture.replace(None);
+        }
+        self.observer.set_enabled(enabled);
+    }
+}
+
+fn touch_position(event: WindowTouch<'_>) -> Vec2 {
+    Vec2::new(f64::from(event.position.0), f64::from(event.position.1))
+}
+
+#[derive(Clone, Copy, Default)]
+enum Rail {
+    #[default]
+    Pending,
+    Free,
+    Horizontal(Vec2),
+    Vertical(Vec2),
+}
+
+impl Rail {
+    fn delta(&mut self, total: Vec2, delta: Vec2) -> Vec2 {
+        let (x, y) = (total.x.abs(), total.y.abs());
+        if matches!(self, Self::Pending) && total.hypot2() > TOUCH_SLOP * TOUCH_SLOP {
+            if x > y * RAIL_RATIO && y < 2. * TOUCH_SLOP {
+                *self = Self::Horizontal(Vec2::ZERO);
+            } else if y > x * RAIL_RATIO && x < 2. * TOUCH_SLOP {
+                *self = Self::Vertical(Vec2::ZERO);
+            } else if x > 2. * TOUCH_SLOP && y > 2. * TOUCH_SLOP {
+                *self = Self::Free;
+            }
+        }
+        let (accumulated, horizontal) = match self {
+            Self::Horizontal(distances) => (distances, true),
+            Self::Vertical(distances) => (distances, false),
+            _ => return delta,
+        };
+        *accumulated += Vec2::new(delta.x.abs(), delta.y.abs());
+        let (main, cross) = if horizontal {
+            (accumulated.x, accumulated.y)
+        } else {
+            (accumulated.y, accumulated.x)
+        };
+        if cross > RAIL_CHANNEL {
+            *self = Self::Free;
+            return delta;
+        }
+        if main > RAIL_CHANNEL {
+            *accumulated = Vec2::ZERO;
+        }
+        if horizontal {
+            Vec2::new(delta.x, 0.)
+        } else {
+            Vec2::new(0., delta.y)
+        }
+    }
+}
+
+struct Pan {
+    origin: Vec2,
+    previous: Vec2,
+    recognized: bool,
+    rail: Rail,
+    route: Vec<TouchViewport>,
+    target: Option<usize>,
+    remainder: Vec2,
+}
+
+struct Movement {
+    claim: bool,
+    scroll: Option<(ScrollAreaContext, (f32, f32))>,
+}
+
+impl Pan {
+    fn new(origin: Vec2, route: Vec<TouchViewport>) -> Self {
+        Self {
+            origin,
+            previous: origin,
+            recognized: false,
+            rail: Rail::Pending,
+            route,
+            target: None,
+            remainder: Vec2::ZERO,
+        }
+    }
+
+    fn update(&mut self, position: Vec2) -> Option<Movement> {
+        let total = self.origin - position;
+        let claim = !self.recognized;
+        let delta = if claim {
+            let distance = total.hypot();
+            if distance <= TOUCH_SLOP {
+                return None;
+            }
+            self.recognized = true;
+            total * ((distance - TOUCH_SLOP) / distance)
+        } else {
+            self.previous - position
+        };
+        self.previous = position;
+        let delta = self.rail.delta(total, delta);
+        if claim {
+            // A nested viewport that is already at its boundary can yield to its parent.
+            // Once this gesture selects a viewport, reaching another boundary keeps that owner.
+            self.target = self.route.iter().position(|viewport| {
+                viewport
+                    .context()
+                    .and_then(|context| context.snapshot().ok())
+                    .is_some_and(|snapshot| {
+                        let (result, _) = position_after(snapshot, delta);
+                        let (x, y) = snapshot.offset;
+                        result.x != f64::from(x) || result.y != f64::from(y)
+                    })
+            });
+        }
+        let scroll = self.target.and_then(|target| {
+            let context = self.route[target].context()?;
+            let snapshot = context.snapshot().ok()?;
+            let (raw, rounded) = position_after(snapshot, delta + self.remainder);
+            self.remainder = raw - rounded;
+            Some((context, (rounded.x as f32, rounded.y as f32)))
+        });
+        Some(Movement { claim, scroll })
+    }
+}
+
+fn position_after(snapshot: ScrollAreaSnapshot, delta: Vec2) -> (Vec2, Vec2) {
+    let (x, y) = snapshot.offset;
+    let (max_x, max_y) = snapshot.maximum();
+    let sign = if snapshot.direction == Direction::Rtl {
+        -1.
+    } else {
+        1.
+    };
+    let apply = |offset: f32, max: f32, delta: f64, sign: f64| {
+        let offset = f64::from(offset);
+        if delta == 0. {
+            return (offset, offset);
+        }
+        let max = f64::from(max);
+        let raw = (offset + delta * sign).clamp(0., max);
+        let rounded = (round_scroll_offset(raw * sign) * sign).clamp(0., max);
+        (raw, rounded)
+    };
+    let (x, rounded_x) = apply(x, max_x, delta.x, sign);
+    let (y, rounded_y) = apply(y, max_y, delta.y, 1.);
+    (Vec2::new(x, y), Vec2::new(rounded_x, rounded_y))
+}
+
+#[cfg(test)]
+mod tests;

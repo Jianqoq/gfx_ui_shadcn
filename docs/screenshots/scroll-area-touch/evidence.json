@@ -1,0 +1,375 @@
+{
+  "scope": "Windows DX12 held primary contact and quiet release. Inertial release and platform variants have separate validation.",
+  "pinned_shadcn_source": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "renderer": "a29a3d07717e81d3776270c60466e06c3ad83e92",
+  "native_executable_sha256": "7417bd65fef5b766ab23d6548bb5ec10f39098f436d291a6f48350a582d53e24",
+  "native_capture_sha256": "162b2a1149d56f93f44fa5c057a027789fac03a319410a765576d7598ea9450e",
+  "failed_first_vertical_offset": {
+    "initial": [
+      0.0,
+      0.0
+    ],
+    "afterRelease": [
+      0.0,
+      0.0
+    ],
+    "settled": [
+      0.0,
+      0.0
+    ]
+  },
+  "browser": "158.0.8127.108",
+  "browser_fixture_sha256": "aa52122053f14eb5c17ec06928f49d25c45b9e44a5ba465fa2c4e2413ebec26a",
+  "windows_dpi": [
+    96
+  ],
+  "paths": 40,
+  "states": 120,
+  "differences": [],
+  "representative_native_paths": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "id": "vertical",
+      "dpi": 96,
+      "initial": {
+        "outer": [
+          0.0,
+          0.0
+        ],
+        "inner": null,
+        "activations": 0
+      },
+      "held": {
+        "outer": [
+          0.0,
+          85.0
+        ],
+        "inner": null,
+        "activations": 0
+      },
+      "settled": {
+        "outer": [
+          0.0,
+          85.0
+        ],
+        "inner": null,
+        "activations": 0
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "id": "horizontal",
+      "dpi": 96,
+      "initial": {
+        "outer": [
+          0.0,
+          0.0
+        ],
+        "inner": null,
+        "activations": 0
+      },
+      "held": {
+        "outer": [
+          69.0,
+          0.0
+        ],
+        "inner": null,
+        "activations": 0
+      },
+      "settled": {
+        "outer": [
+          69.0,
+          0.0
+        ],
+        "inner": null,
+        "activations": 0
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "id": "diagonal",
+      "dpi": 96,
+      "initial": {
+        "outer": [
+          0.0,
+          0.0
+        ],
+        "inner": null,
+        "activations": 0
+      },
+      "held": {
+        "outer": [
+          57.0,
+          58.0
+        ],
+        "inner": null,
+        "activations": 0
+      },
+      "settled": {
+        "outer": [
+          57.0,
+          58.0
+        ],
+        "inner": null,
+        "activations": 0
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "id": "rtl",
+      "dpi": 96,
+      "initial": {
+        "outer": [
+          -40.0,
+          50.0
+        ],
+        "inner": null,
+        "activations": 0
+      },
+      "held": {
+        "outer": [
+          -109.0,
+          50.0
+        ],
+        "inner": null,
+        "activations": 0
+      },
+      "settled": {
+        "outer": [
+          -109.0,
+          50.0
+        ],
+        "inner": null,
+        "activations": 0
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "id": "tap",
+      "dpi": 96,
+      "initial": {
+        "outer": [
+          0.0,
+          0.0
+        ],
+        "inner": null,
+        "activations": 0
+      },
+      "held": {
+        "outer": [
+          0.0,
+          0.0
+        ],
+        "inner": null,
+        "activations": 0
+      },
+      "settled": {
+        "outer": [
+          0.0,
+          0.0
+        ],
+        "inner": null,
+        "activations": 1
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "id": "inside-slop",
+      "dpi": 96,
+      "initial": {
+        "outer": [
+          0.0,
+          0.0
+        ],
+        "inner": null,
+        "activations": 0
+      },
+      "held": {
+        "outer": [
+          0.0,
+          0.0
+        ],
+        "inner": null,
+        "activations": 0
+      },
+      "settled": {
+        "outer": [
+          0.0,
+          0.0
+        ],
+        "inner": null,
+        "activations": 1
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "id": "drag-button",
+      "dpi": 96,
+      "initial": {
+        "outer": [
+          0.0,
+          0.0
+        ],
+        "inner": null,
+        "activations": 0
+      },
+      "held": {
+        "outer": [
+          0.0,
+          30.0
+        ],
+        "inner": null,
+        "activations": 0
+      },
+      "settled": {
+        "outer": [
+          0.0,
+          30.0
+        ],
+        "inner": null,
+        "activations": 0
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "id": "inner",
+      "dpi": 96,
+      "initial": {
+        "outer": [
+          60.0,
+          200.0
+        ],
+        "inner": [
+          50.0,
+          100.0
+        ],
+        "activations": 0
+      },
+      "held": {
+        "outer": [
+          60.0,
+          200.0
+        ],
+        "inner": [
+          50.0,
+          149.0
+        ],
+        "activations": 0
+      },
+      "settled": {
+        "outer": [
+          60.0,
+          200.0
+        ],
+        "inner": [
+          50.0,
+          149.0
+        ],
+        "activations": 0
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "id": "inner-edge",
+      "dpi": 96,
+      "initial": {
+        "outer": [
+          60.0,
+          200.0
+        ],
+        "inner": [
+          50.0,
+          258.0
+        ],
+        "activations": 0
+      },
+      "held": {
+        "outer": [
+          60.0,
+          249.0
+        ],
+        "inner": [
+          50.0,
+          258.0
+        ],
+        "activations": 0
+      },
+      "settled": {
+        "outer": [
+          60.0,
+          249.0
+        ],
+        "inner": [
+          50.0,
+          258.0
+        ],
+        "activations": 0
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "id": "inner-near-edge",
+      "dpi": 96,
+      "initial": {
+        "outer": [
+          60.0,
+          200.0
+        ],
+        "inner": [
+          50.0,
+          240.0
+        ],
+        "activations": 0
+      },
+      "held": {
+        "outer": [
+          60.0,
+          200.0
+        ],
+        "inner": [
+          50.0,
+          258.0
+        ],
+        "activations": 0
+      },
+      "settled": {
+        "outer": [
+          60.0,
+          200.0
+        ],
+        "inner": [
+          50.0,
+          258.0
+        ],
+        "activations": 0
+      }
+    }
+  ],
+  "prior_regression_matrix": {
+    "default": {
+      "windows": 16,
+      "states": 144,
+      "raw_differences": 48
+    },
+    "hover": {
+      "windows": 20,
+      "states": 84,
+      "raw_differences": 12
+    },
+    "focus": {
+      "windows": 76,
+      "states": 228,
+      "raw_differences": 0
+    }
+  }
+}

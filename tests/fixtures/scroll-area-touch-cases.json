@@ -1,0 +1,12 @@
+[
+  {"id":"vertical","fixture":"far","outer":[0,0],"origin":[141,128],"path":[[0,0],[0,-24],[0,-44],[0,-66],[0,-84],[0,-100]]},
+  {"id":"horizontal","fixture":"far","outer":[0,0],"origin":[141,128],"path":[[0,0],[-22,-2],[-38,-4],[-51,-6],[-66,-8],[-84,-9]]},
+  {"id":"diagonal","fixture":"far","outer":[0,0],"origin":[141,128],"path":[[0,0],[-12,-13],[-25,-25],[-39,-43],[-52,-55],[-67,-69]]},
+  {"id":"rtl","fixture":"fractional-center-rtl","outer":[40,50],"origin":[65,128],"path":[[0,0],[22,1],[38,2],[51,3],[66,4],[84,6]]},
+  {"id":"tap","fixture":"visible","outer":[0,0],"origin":[62,60],"path":[[0,0]]},
+  {"id":"inside-slop","fixture":"visible","outer":[0,0],"origin":[62,60],"path":[[0,0],[0,-4],[0,-8],[0,-12]]},
+  {"id":"drag-button","fixture":"visible","outer":[0,0],"origin":[62,60],"path":[[0,0],[0,-18],[0,-25],[0,-35],[0,-45]]},
+  {"id":"inner","fixture":"nested","outer":[60,200],"inner":[50,100],"origin":[50,70],"path":[[0,0],[0,-11],[0,-21],[0,-32],[0,-43],[0,-53],[0,-64]]},
+  {"id":"inner-edge","fixture":"nested","outer":[60,200],"inner":[50,258],"origin":[50,70],"path":[[0,0],[0,-11],[0,-21],[0,-32],[0,-43],[0,-53],[0,-64]]},
+  {"id":"inner-near-edge","fixture":"nested","outer":[60,200],"inner":[50,240],"origin":[50,70],"path":[[0,0],[0,-11],[0,-21],[0,-32],[0,-43],[0,-53],[0,-64]]}
+]
