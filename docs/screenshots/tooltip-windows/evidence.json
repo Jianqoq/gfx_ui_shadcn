@@ -1,0 +1,89 @@
+{
+  "scope": "Windows DX12 desktop, pinned shadcn Base Tooltip Nova/Vega light/dark",
+  "pinned_shadcn_source": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "renderer": "6a02d9a69caabc735977262182554dea7464d21e",
+  "native_library_tree": "6b27a00ae478f127c5c39aae36c60f5ad1b06f39",
+  "chromium_version": "158.0.8127.108",
+  "sources_sha256": {
+    "Cargo.lock": "2b14cb5cf2637ed3c210dd01b9a0577f7a6bddd62f77090719263c91d3c6d5af",
+    "upstream/base/tooltip.tsx": "dc5ec917d8276af9d66e7c951b0608d67c149bcb311072166bc8ce67ee2b7488",
+    "examples/tooltips.rs": "97281d77e44c3cf2165dd001c4dc3f401957fcbf93d6dd5a2101c9c0c3940937",
+    "examples/tooltip_contents.rs": "6439839d2bb3184198de9d9ea62d604340d566ee4680f0957978304fc01a727c",
+    "examples/tooltip_cursor.rs": "5e845dabf41fb16346eaaf53044f0d7f689d3bc9d2be943996f38023f4fa432b",
+    "examples/tooltip_cursor/scenario.rs": "f48f59c8c05ca8348789430a33d2880f84c0a876e6eb8c438091b072473fad97",
+    "reference/capture-tooltips.mjs": "236e2bb081b35e9781c8df9abda7c0a3b2c213123562cc2c353210deb8363530",
+    "reference/capture-tooltip-edges.mjs": "6225f3c69c15faaff0fcb22ac7f3a52d913b5dde85507a3baac9b691f7886c95",
+    "reference/capture-tooltip-cursor.mjs": "16f7e12a1cd7b95e520a86ce9bff8c3daf9c602b7e7d5f7a66159653a1d821c8",
+    "tools/compare_tooltips.py": "0d08485f05f021462b20874cb22c84e4faf12f4e7330c6872d82d1b098494346",
+    "tools/compare_tooltip_content.py": "02c7fe8bd9a04a1d8a3e755edb64c4bac558944d22e6bc444f1b61701ffbfa52"
+  },
+  "native_binary_sha256": {
+    "tooltip_contents": "228dc2c29961bd2a264013891fde5ab7b97be91dd454371e25c4c3d258fbbb29",
+    "tooltips": "b3ed17122fc25d6e038bcd75c370932ced139576b613231dee2ee7590628a70a",
+    "tooltip_cursor": "4af94817ba2c06917e2e7aba45783708e96e124be3e7b1a919bc523907e2928d"
+  },
+  "native_windows": 42,
+  "native_case_ledger_sha256": "827c9763d41205e6d250a457f16b16a55136742c8d861aef3b07da833ddc2def",
+  "refreshed_chromium_fixtures": {
+    "tooltips-browser-layout": {
+      "scenes": 16,
+      "sha256": "b3ef1308b652870ac670ed7d9e6c6f8f7a11af13d73a3f25558f08e8680ac3e6",
+      "matches_locked": true
+    },
+    "tooltips-browser-transactions": {
+      "scenes": 7,
+      "sha256": "68d68ecd721faf4e25b4d0618682c6771056145db78257b34eb63f2dd268d83f",
+      "matches_locked": true
+    },
+    "tooltip-input-edges": {
+      "scenes": 3,
+      "sha256": "20b22eadd72af7cda7f16add0fbc44468207f393133bda74809eaeb2a7352c12",
+      "matches_locked": true
+    },
+    "tooltip-cursor": {
+      "scenes": 16,
+      "sha256": "c596fd33d3597f42539f43d4d3182bb4254b46e223cdadf2ef60f2cec6d7ff89",
+      "matches_locked": true
+    },
+    "tooltip-composition": {
+      "scenes": 3,
+      "sha256": "3928550fd6ee76b9571bc760d934b467b89f43c699c7f4b1b6f09b9e776671e7",
+      "matches_locked": true
+    },
+    "tooltip-client-boxes": {
+      "scenes": 6,
+      "sha256": "43233a17934c321766cfe5579c301db590c201aacae662baa929a62a6cc270ad",
+      "matches_locked": true
+    }
+  },
+  "tooltip_content": {
+    "scenes": 16,
+    "geometry_rectangles": 864,
+    "maximum_delta_px": 0.0078125,
+    "decorative_arrows": 288,
+    "arrow_paint_samples_within_two_rgb_units": 1440
+  },
+  "trigger_provider": {
+    "transactions": 7,
+    "edge_sequences": 3,
+    "identical_interaction_readings": 87,
+    "geometry_rectangles": 28,
+    "geometry_delta_px": 0.013671875
+  },
+  "cursor_tracking": {
+    "scenes": 16,
+    "states": 112,
+    "geometry_rectangles": 224,
+    "maximum_delta_px": 0.01171875
+  },
+  "saved_images_sha256": {
+    "native-tooltips-vega-dark-rtl-rtl.png": "d83be9eb2240e941b460a7e5dbcdeb95e2f5860171d92bec271d4446a5afdb67",
+    "browser-tooltips-vega-dark-rtl-rtl.png": "a5faa889081d712eff2db6c25250af723c257930d5b4c7abef12b1957f18bd89"
+  },
+  "release_tests": {
+    "passed": 1821,
+    "ignored": 8,
+    "failures": 0
+  },
+  "strict_release_all_target_clippy": "passed on identical Rust tree"
+}

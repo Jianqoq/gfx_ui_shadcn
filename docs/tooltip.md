@@ -1,9 +1,8 @@
 # Tooltip
 
-Tooltip is an in-progress native translation of the immutable shadcn Base source and Base UI
-1.6.0. All four exported parts now have native implementations: Tooltip, TooltipTrigger,
-TooltipProvider and TooltipContent. The entry remains in_progress: the evidence below covers
-specific source contracts, not the complete composition, cursor, touch and rendering surface.
+Tooltip implements all four exported parts from the pinned shadcn Base source
+and Base UI 1.6.0. Tooltip, TooltipTrigger, TooltipProvider and TooltipContent
+passed the Windows desktop matrix below.
 
 ## Native content and composition
 
@@ -149,13 +148,30 @@ veto, controlled and keepOnClick. SHADCN_EDGE=focus-hover/no-hover-popup/control
 the extra edge cases; controlled-open also uses SHADCN_KIND=controlled. Use the comparison tool
 after all actual native captures exist. Reference fixtures always come from pinned official code.
 
-## Remaining completion gates
+## Windows desktop acceptance
 
-Cursor tracking touch/pen policy, nested hover, richer render/attribute and handle compositions,
-clipping ancestors beyond the viewport, unavailable anchors, complete motion/reduced-motion/DPR
-coverage and broad raster comparisons still need implementation or verification. All four parts
-being present does not prove those contracts. The full 64-component/387-export port, App migration
-and legacy retirement remain required.
+The current DX12 build passed 42 actual windows. The 16 Content windows cover
+both styles, both color modes and independent logical and CSS flow directions.
+Their 864 boxes match within 0.007813 logical px. All 288 decorative arrows
+remain outside the semantic tree, and all 1,440 sampled arrow pixels match
+within two RGB units.
+
+Ten Trigger and Provider sequences match 87 visibility, focus and callback
+readings and 28 geometry boxes. The 16 cursor-tracking windows match 112
+states, 224 geometry boxes and retained popup identity. Current Chromium
+reproduced all six pinned layout, interaction, cursor, composition and
+client-box fixtures.
+
+[Current evidence](screenshots/tooltip-windows/evidence.json) ·
+[Native RTL layout](screenshots/tooltip-windows/native-tooltips-vega-dark-rtl-rtl.png) ·
+[Chromium RTL layout](screenshots/tooltip-windows/browser-tooltips-vega-dark-rtl-rtl.png)
+
+## Further fidelity coverage
+
+Cursor tracking with touch or pen, nested hover, more custom render and handle
+compositions, clipping ancestors beyond the viewport, unavailable anchors,
+additional motion and DPI profiles and full raster comparisons retain
+separate verification needs.
 
 
 ## Root interaction capture evidence

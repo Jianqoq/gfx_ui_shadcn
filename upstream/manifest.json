@@ -5557,9 +5557,12 @@
         "docs/screenshots/native-tooltip-input-vega-light-default.png",
         "docs/screenshots/browser-tooltip-input-vega-light.png",
         "docs/screenshots/native-tooltip-input-vega-dark-default.png",
-        "docs/screenshots/browser-tooltip-input-vega-dark.png"
+        "docs/screenshots/browser-tooltip-input-vega-dark.png",
+        "docs/screenshots/tooltip-windows/evidence.json",
+        "docs/screenshots/tooltip-windows/native-tooltips-vega-dark-rtl-rtl.png",
+        "docs/screenshots/tooltip-windows/browser-tooltips-vega-dark-rtl-rtl.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

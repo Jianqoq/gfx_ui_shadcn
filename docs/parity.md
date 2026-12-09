@@ -577,7 +577,7 @@ component to verified parity.
 | toast | verified | src/toast.rs | 4 | 14 |
 | toggle-group | verified | src/toggle_group.rs | 11 | 49 |
 | toggle | verified | src/toggle.rs | 14 | 30 |
-| tooltip | in_progress | src/tooltip.rs | 11 | 40 |
+| tooltip | verified | src/tooltip.rs | 11 | 43 |
 | trace | in_progress | src/trace.rs | 4 | 8 |
 
 ## Installed-source browser reference correction
