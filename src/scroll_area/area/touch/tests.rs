@@ -3,6 +3,36 @@ use crate::scroll_area::ScrollArea;
 use gfx_ui::{build::Widget, elements::Rect, testing::with_build_context};
 
 #[test]
+fn changing_contacts_preserves_the_scroll_owner_and_clears_centroid_velocity() {
+    with_build_context(|ctx| {
+        let area = ScrollArea::<Rect>::build(ctx).unwrap();
+        let viewport = area.inner.viewport.id();
+        let context = area.context();
+        context.measure((160., 160.), (360., 520.)).unwrap();
+        let registry = ScrollViewports::window(ctx).upgrade().unwrap();
+        let route = registry
+            .touch_route(viewport, [viewport].into_iter())
+            .unwrap();
+        let time = |ms| Some(Duration::from_millis(ms));
+        let mut pan = Pan::new(Vec2::ZERO, route, time(1));
+        assert!(pan.update(Vec2::new(0., -10.), time(11)).is_none());
+        let first = pan.update(Vec2::new(0., -40.), time(41)).unwrap();
+        assert!(first.claim);
+        assert_eq!(first.scroll.unwrap().1, (0., 25.));
+        context.scroll_to(0., 25.).unwrap();
+        pan.rebase(Vec2::new(20., -60.), time(45));
+        assert_eq!(context.snapshot().unwrap().offset, (0., 25.));
+        let next = pan.update(Vec2::new(20., -108.), time(65)).unwrap();
+        assert!(!next.claim);
+        let (owner, offset) = next.scroll.unwrap();
+        assert!(Rc::ptr_eq(&owner.0, &context.0));
+        assert_eq!(offset, (0., 73.));
+        pan.rebase(Vec2::new(0., -108.), time(70));
+        assert!(pan.release(time(75)).is_none());
+    });
+}
+
+#[test]
 fn one_pan_claims_after_slop_and_keeps_the_inner_owner_at_its_edge() {
     with_build_context(|ctx| {
         let mut area = ScrollArea::<ScrollArea<Rect>>::build(ctx).unwrap();

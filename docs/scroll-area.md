@@ -168,9 +168,10 @@ absence. A kept-mounted rail remains structurally present even when caller visib
 Remaining axes include arbitrary additional/custom ScrollBar placement and overrides,
 independently authored CSS directions on custom hosts, stationary pointer behavior when
 mounting and during CSS-only visibility and occlusion changes, remaining descendant keyboard
-modifiers and mixed input, touch prediction and simultaneous gestures, Windows monitor DPI
-transitions, and complete focus-outline, transition and raster review. Known upstream layout
-limitations must be recorded without component-local translations or a Taffy fork.
+modifiers and mixed input, touch prediction, multi-contact recognition, pinch behavior and
+inertia, Windows monitor DPI transitions, and complete focus-outline, transition and raster
+review. Known upstream layout limitations must be recorded without component-local translations
+or a Taffy fork.
 
 Windows descendant focus scrolling now matches the Chromium reference for 76 windows and
 228 recorded states. The scenarios include a focus transfer during a nested viewport resize.
@@ -191,8 +192,9 @@ native Motion binding. Routed navigation from descendant buttons preserves their
 
 Direct native touch panning matches the pinned Chromium viewport for nested ownership, signed
 offsets and the transition from taps to drags. Timed touch release now runs the desktop inertia
-curve through the shared Motion binding. The comparison keeps Chromium's default prediction
-differences visible alongside the controlled curve.
+curve through the shared Motion binding. Adding or lifting fingers keeps the same viewport
+and rebases the touch centroid. The comparison keeps Chromium's default prediction differences
+visible alongside the controlled curve.
 [Touch gesture paths and comparison](scroll-area-touch.md)
 
 The source's first corner measurement can also differ from its subsequent measured thumb after a

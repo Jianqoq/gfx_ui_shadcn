@@ -40,7 +40,7 @@ impl TouchPan {
         let input = gesture.clone();
         let window: Rc<Cell<Option<(f32, f32)>>> = Rc::default();
         let window_size = window.clone();
-        let observer = ctx.touch_observer(owner, move |event| {
+        let observer = ctx.touch_sequence_observer(owner, move |event| {
             let position = touch_position(event);
             let time = event.sample_time();
             match event.phase {
@@ -57,10 +57,14 @@ impl TouchPan {
                 }
                 TouchPhase::Moved => {
                     // Release the gesture borrow before scroll observers can change visibility.
-                    let movement = input
-                        .borrow_mut()
-                        .as_mut()
-                        .and_then(|pan| pan.update(position, time));
+                    let movement = input.borrow_mut().as_mut().and_then(|pan| {
+                        if event.contacts_changed() {
+                            pan.rebase(position, time);
+                            None
+                        } else {
+                            pan.update(position, time)
+                        }
+                    });
                     if let Some(movement) = movement {
                         if movement.claim {
                             event.contact().claim();
@@ -195,6 +199,15 @@ impl Pan {
             remainder: Vec2::ZERO,
             samples,
         }
+    }
+
+    fn rebase(&mut self, position: Vec2, time: Option<Duration>) {
+        // Adding or lifting a finger changes the centroid without moving the content. Keep the
+        // chosen viewport, but measure the next movement and its velocity from the new centroid.
+        self.origin = position;
+        self.previous = position;
+        self.samples = VelocitySamples::default();
+        self.samples.record(time, position);
     }
 
     fn update(&mut self, position: Vec2, time: Option<Duration>) -> Option<Movement> {

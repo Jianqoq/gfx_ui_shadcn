@@ -35,6 +35,7 @@ const REFERENCE: &str = "tests/fixtures/scroll-area-focus-browser.json";
 const TOUCH_CASES: &str = include_str!("../tests/fixtures/scroll-area-touch-cases.json");
 const FLING_CASES: &str = include_str!("../tests/fixtures/scroll-area-fling-cases.json");
 const WHEEL_CASES: &str = include_str!("../tests/fixtures/scroll-area-wheel-cases.json");
+const SEQUENCE_CASES: &str = include_str!("../tests/fixtures/scroll-area-sequence-cases.json");
 
 fn choice() -> (String, String, String) {
     (
@@ -132,7 +133,7 @@ impl WidgetInit for Scene {
         let touch = std::env::var("SHADCN_SCROLL_TOUCH")
             .ok()
             .map(|id| {
-                for cases in [TOUCH_CASES, FLING_CASES, WHEEL_CASES] {
+                for cases in [TOUCH_CASES, FLING_CASES, WHEEL_CASES, SEQUENCE_CASES] {
                     if let Some(case) = serde_json::from_str::<Vec<Value>>(cases)?
                         .into_iter()
                         .find(|case| case["id"] == id)

@@ -8,10 +8,42 @@ const root = import.meta.dirname;
 const repo = path.resolve(root, '..');
 const interruptions = process.argv.includes('--interruptions');
 const mixedWheel = process.argv.includes('--mixed-wheel');
-const fixturePath = mixedWheel ? 'scroll-area-wheel-cases.json' : 'scroll-area-fling-cases.json';
+const sequence = process.argv.includes('--sequence');
+const fixturePath = `scroll-area-${sequence ? 'sequence' : mixedWheel ? 'wheel' : 'fling'}-cases.json`;
 const fixtures = JSON.parse(await fs.readFile(path.join(repo, 'tests/fixtures', fixturePath), 'utf8'));
 const cases = fixtures.filter(scenario => Boolean(scenario.interrupt) === interruptions);
 const raw = process.argv.includes('--without-prediction');
+
+async function captureContactFrames(page, cdp, origin, frames) {
+  const read = () => page.evaluate(() => window.flingCapture().state);
+  const reports = [];
+  let active = [];
+  for (const frame of frames) {
+    const next = frame.map(([id, x, y]) => ({id, x: origin[0] + x, y: origin[1] + y}));
+    const lifted = active.filter(contact => !next.some(point => point.id === contact.id));
+    const joined = next.filter(contact => !active.some(point => point.id === contact.id));
+    if (lifted.length) {
+      await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: lifted});
+    }
+    if (joined.length) {
+      await cdp.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: joined});
+    }
+    const moved = next.filter(contact => active.some(
+      point => point.id === contact.id && (point.x !== contact.x || point.y !== contact.y),
+    ));
+    if (moved.length) {
+      await cdp.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: moved});
+    }
+    active = next;
+    await page.waitForTimeout(65);
+    reports.push(await read());
+  }
+  await page.waitForTimeout(150);
+  await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
+  await page.waitForTimeout(300);
+  return {frames: reports, settled: await read()};
+}
+
 const server = await createServer({
   root, configFile: path.join(root, 'vite.config.mjs'),
   cacheDir: path.join(repo, `artifacts/.vite-scroll-area-fling${raw ? '-raw' : ''}`),
@@ -108,6 +140,13 @@ try {
         return {origin: [bounds.x + scenario.origin[0], bounds.y + scenario.origin[1]], interrupt};
       }, scenario);
       const initial = await page.evaluate(() => window.flingCapture().state);
+      if (sequence) {
+        const result = await captureContactFrames(page, cdp, points.origin, scenario.frames);
+        if (navigations !== navigation) throw new Error(`Scroll Area reloaded during ${style} ${mode} ${scenario.id}`);
+        reports.push({style, mode, id: scenario.id, initial, ...result});
+        console.log(style, mode, scenario.id, result.settled);
+        continue;
+      }
       const start = Date.now();
       for (const [index, [x, y]] of scenario.path.entries()) {
         const timestamp = start + index * scenario.interval;
@@ -163,7 +202,7 @@ try {
     await page.close();
   }
   await fs.mkdir(path.join(repo, 'artifacts'), {recursive: true});
-  const matrix = mixedWheel ? 'mixed-wheel' : interruptions ? 'fling-interruptions' : 'fling';
+  const matrix = sequence ? 'sequence' : mixedWheel ? 'mixed-wheel' : interruptions ? 'fling-interruptions' : 'fling';
   const output = `artifacts/scroll-area-${matrix}-browser${raw ? '-raw' : ''}.json`;
   await fs.writeFile(path.join(repo, output), JSON.stringify({browser: await browser.version(), reports}, null, 2) + '\n');
 } finally {

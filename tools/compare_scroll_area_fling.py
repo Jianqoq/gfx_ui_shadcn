@@ -1,4 +1,4 @@
-"""Compare the Windows and Chromium touch flings at the same input timestamps."""
+"""Compare Windows and Chromium touch gestures for the shared input fixtures."""
 
 import argparse
 import json
@@ -61,8 +61,9 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--interruptions", action="store_true")
     mode.add_argument("--mixed-wheel", action="store_true")
+    mode.add_argument("--sequence", action="store_true")
     args = parser.parse_args()
-    fixture_path = "wheel" if args.mixed_wheel else "fling"
+    fixture_path = "sequence" if args.sequence else "wheel" if args.mixed_wheel else "fling"
     fixture = {
         case["id"]: case for case in read(f"tests/fixtures/scroll-area-{fixture_path}-cases.json")
         if ("interrupt" in case) == args.interruptions
@@ -74,7 +75,10 @@ def main():
         for case in fixture
     }
     profile = "-raw" if args.without_prediction else ""
-    matrix = "mixed-wheel" if args.mixed_wheel else "fling-interruptions" if args.interruptions else "fling"
+    matrix = (
+        "sequence" if args.sequence else "mixed-wheel" if args.mixed_wheel
+        else "fling-interruptions" if args.interruptions else "fling"
+    )
     browser = read(f"artifacts/scroll-area-{matrix}-browser{profile}.json")
     native = by_case(read(f"artifacts/scroll-area-{matrix}-native.json")["reports"])
     reference = by_case(browser["reports"])
@@ -109,6 +113,15 @@ def main():
             )
             row["windows_wheel"] = actual["wheel"]
             row["chromium_wheel"] = chromium["wheel"]
+        if args.sequence:
+            for measurement in (actual, chromium):
+                frames = measurement["frames"]
+                if len(frames) != len(fixture[key[2]]["frames"]):
+                    raise SystemExit(f"Missing contact frames for {key}")
+                if frames[-1] != measurement["settled"] or any(frame["activations"] for frame in frames):
+                    raise SystemExit(f"Unexpected release motion or activation for {key}: {measurement}")
+            row["windows_frames"] = actual["frames"]
+            row["chromium_frames"] = chromium["frames"]
         rows.append(row)
     different = sum(row["windows"] != row["chromium"] for row in rows)
     summary = {
@@ -121,7 +134,12 @@ def main():
     }
     output = ROOT / f"artifacts/scroll-area-{matrix}-comparison{profile}.json"
     output.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    if args.interruptions:
+    if args.sequence:
+        matched = sum(row["windows_frames"] == row["chromium_frames"] for row in rows)
+        print(f"{matched}/{len(rows)} contact paths matched at every held sample; {different} settled differences")
+        if args.without_prediction and (matched != len(rows) or different):
+            raise SystemExit("Controlled Chromium and Windows contact paths differ")
+    elif args.interruptions:
         print(f"{len(rows)} input paths stopped in both runtimes; {different} different stop positions")
     elif args.mixed_wheel:
         print(f"{len(rows)} mixed wheel paths; {different} settled offset differences")

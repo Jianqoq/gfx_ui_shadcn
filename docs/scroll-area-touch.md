@@ -4,7 +4,7 @@ The Windows viewport previously registered wheel, semantic-scroll and keyboard h
 a raw touch gesture. A 100 px upward swipe kept the scroll offset at zero in the isolated DX12
 fixture. The official Chromium viewport moved by 85 logical px after its 15 px recognition slop.
 Touch promotion in the renderer preserves ordinary taps, but it does not provide native viewport
-panning. Subscribing to the primary contact addresses the missing input path.
+panning. The native touch observer supplies the missing input path.
 
 The pan starts in the contact's original physical layout domain. It selects the nearest viewport
 that can move in the requested direction and keeps that viewport for the rest of the contact. An
@@ -77,13 +77,8 @@ release. Turning off only `ResampleScrollEventsForFling` produced 280 px and 93 
 The held release has no inertia, so prediction during active finger motion accounts
 for its 8 px discrepancy.
 
-Simultaneous gestures, prediction, mixed input sequences and real monitor DPI transitions
-require separate acceptance.
-
-A held two-contact probe starts with a 40 px single-finger move and adds a second contact.
-Moving the two fingers together another 48 px advances Chromium to 73 px. Windows stays
-at 25 px because the second contact cancels the renderer's primary-touch stream. With
-the two contacts moving in opposing directions, both runtimes stay at 25 px.
+Prediction, further mixed input sequences and real monitor DPI transitions require separate
+acceptance.
 
 [Chromium scroll prediction](https://chromium-review.googlesource.com/c/chromium/src/+/7676337)
 [Windows and Chromium offsets](screenshots/scroll-area-fling/evidence.json)
@@ -95,6 +90,44 @@ cargo build --release --locked --features dx12 --example scroll_area_focus
 ./tools/capture_scroll_area_touch.ps1 -Executable target/release/examples/scroll_area_focus.exe -Fling
 python tools/compare_scroll_area_fling.py
 python tools/compare_scroll_area_fling.py --without-prediction
+```
+
+## Multiple contacts
+
+The previous primary-only subscription stopped a recognized pan when a second finger landed.
+Moving both fingers another 48 px left Windows at its initial 25 px offset while Chromium
+reached 73 px. Scroll Area now observes the centroid of each complete Win32 touch frame, so
+simultaneous opposing movement has a zero delta. Joining or lifting a finger rebases the
+centroid and its velocity history. The original viewport stays in control until the last
+finger lifts.
+[Chromium touch focus](https://github.com/chromium/chromium/blob/main/ui/events/gesture_detection/gesture_detector.cc)
+[Win32 pointer frames](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getpointerframeinfo)
+
+The held-contact matrix checks each offset after both fingers move together or in opposite
+directions, and after either finger lifts while the other continues moving. It waits before
+the final release to isolate panning. Windows at 96 DPI matched Chromium in all 16 Nova
+and Vega paths across light and dark mode, including 104 held samples and all final offsets.
+The results matched with default prediction and with prediction disabled. Pinch behavior and
+multi-contact release velocity need their own comparisons.
+[Recorded touch offsets](screenshots/scroll-area-fling/sequence-evidence.json)
+
+The verified sequences begin with a recognized single-finger pan. A separate comparison
+joined the second finger after the first had moved 10 px, inside the 15 px threshold, and
+then moved the first finger to 26 px with the second held in place. Chromium advanced 6 px
+while Windows remained at zero. A two-finger start with unequal opposing movement advanced
+Chromium by 8 px and Windows by zero when the first finger moved up 40 px and the second
+moved down 10 px. Chromium checks each contact against its own initial position before
+subtracting slop from the first scroll delta. A centroid alone preserves
+movement after recognition and loses the individual distances required to match its start.
+[Chromium first scroll delta](https://github.com/chromium/chromium/blob/main/ui/events/gesture_detection/gesture_provider.cc)
+
+```powershell
+node reference/capture-scroll-area-fling.mjs --sequence --without-prediction
+node reference/capture-scroll-area-fling.mjs --sequence
+cargo build --release --locked --features dx12 --example scroll_area_focus
+./tools/capture_scroll_area_touch.ps1 -Executable target/release/examples/scroll_area_focus.exe -Sequence
+python tools/compare_scroll_area_fling.py --sequence --without-prediction
+python tools/compare_scroll_area_fling.py --sequence
 ```
 
 ## Interrupting touch inertia

@@ -1,4 +1,4 @@
-param([Parameter(Mandatory = $true)][string]$Executable, [string]$CaseId, [switch]$Fling, [switch]$Interruptions, [switch]$MixedWheel)
+param([Parameter(Mandatory = $true)][string]$Executable, [string]$CaseId, [switch]$Fling, [switch]$Interruptions, [switch]$MixedWheel, [switch]$Sequence)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
@@ -11,7 +11,7 @@ $scope = [System.Windows.Automation.TreeScope]::Descendants
 $exe = (Resolve-Path -LiteralPath $Executable).Path
 $root = Split-Path -Parent $PSScriptRoot
 $timed = $Fling -or $Interruptions -or $MixedWheel
-$fixture = if ($MixedWheel) { 'wheel' } elseif ($timed) { 'fling' } else { 'touch' }
+$fixture = if ($Sequence) { 'sequence' } elseif ($MixedWheel) { 'wheel' } elseif ($timed) { 'fling' } else { 'touch' }
 $matrix = if ($MixedWheel) { 'mixed-wheel' } elseif ($Interruptions) { 'fling-interruptions' } else { $fixture }
 $cases = Get-Content -LiteralPath (Join-Path $root "tests/fixtures/scroll-area-$fixture-cases.json") -Raw | ConvertFrom-Json
 $cases = @($cases | Where-Object { [bool]$_.interrupt -eq [bool]$Interruptions })
@@ -93,13 +93,18 @@ function Measure-Touch($Case, [string]$Style, [string]$Mode) {
         $bounds = if ($nested) { $inner.Current.BoundingRectangle } else { $outer.Current.BoundingRectangle }
         $x = $bounds.X + $Case.origin[0] * $scale
         $y = $bounds.Y + $Case.origin[1] * $scale
-        $xs = [int[]]@($Case.path | ForEach-Object { [int]($x + $_[0] * $scale) })
-        $ys = [int[]]@($Case.path | ForEach-Object { [int]($y + $_[1] * $scale) })
-        $hit = $element::FromPoint([Windows.Point]::new($xs[0], $ys[0]))
+        if ($Sequence) {
+            $startPoint = [Windows.Point]::new($x + $Case.frames[0][0][1] * $scale, $y + $Case.frames[0][0][2] * $scale)
+        } else {
+            $xs = [int[]]@($Case.path | ForEach-Object { [int]($x + $_[0] * $scale) })
+            $ys = [int[]]@($Case.path | ForEach-Object { [int]($y + $_[1] * $scale) })
+            $startPoint = [Windows.Point]::new($xs[0], $ys[0])
+        }
+        $hit = $element::FromPoint($startPoint)
         if ($hit.Current.ProcessId -ne $process.Id -or [WindowsTouch]::GetForegroundWindow() -ne $process.MainWindowHandle) {
             throw "Fixture does not own the foreground touch point for $Style $Mode $($Case.id)"
         }
-        $state = @{ held = $null; wheel = $null }
+        $state = @{ held = $null; wheel = $null; frames = [Collections.Generic.List[object]]::new() }
         function Invoke-MixedWheel {
             Start-Sleep -Milliseconds $Case.wheel.after
             $before = Read-State
@@ -118,7 +123,27 @@ function Measure-Touch($Case, [string]$Style, [string]$Mode) {
             $state.wheel = [ordered]@{before = $before; after = (Read-State) }
         }
         $interruption = $null
-        if ($timed) {
+        if ($Sequence) {
+            $frames = [Collections.Generic.List[int[]]]::new()
+            foreach ($sample in $Case.frames) {
+                $scaled = foreach ($point in $sample) {
+                    $px = [int]($x + $point[1] * $scale)
+                    $py = [int]($y + $point[2] * $scale)
+                    if ($element::FromPoint([Windows.Point]::new($px, $py)).Current.ProcessId -ne $process.Id) {
+                        throw "Contact frame extends outside fixture for $($Case.id)"
+                    }
+                    [int]$point[0]; $px; $py
+                }
+                $frames.Add([int[]]@($scaled))
+            }
+            [WindowsTouch]::ContactFrames($frames.ToArray(), [Action]{
+                if ([WindowsTouch]::GetForegroundWindow() -ne $process.MainWindowHandle) {
+                    throw 'Fixture lost the foreground during its touch sequence'
+                }
+                $state.frames.Add((Read-State))
+            })
+            Start-Sleep -Milliseconds 300
+        } elseif ($timed) {
             if ($Interruptions) {
                 $outerBounds = $outer.Current.BoundingRectangle
                 $tapX = [int]($outerBounds.X + $Case.interrupt[0] * $scale)
@@ -147,6 +172,7 @@ function Measure-Touch($Case, [string]$Style, [string]$Mode) {
         if ([WindowsTouch]::GetForegroundWindow() -ne $process.MainWindowHandle) { throw 'Fixture lost the foreground during its touch trace' }
         $result = [ordered]@{ style = $Style; mode = $Mode; id = $Case.id; dpi = $dpi; initial = $initial; held = $state.held; settled = (Read-State) }
         if ($MixedWheel) { $result.wheel = $state.wheel }
+        if ($Sequence) { $result.frames = $state.frames.ToArray() }
         if ($Interruptions) {
             if ($Case.interruptButton) {
                 [WindowsTouch]::Tap($tapX, $tapY)

@@ -164,6 +164,56 @@ public static class WindowsTouch
         TimedTrace(xs, ys, interval, release, null);
     }
 
+    // Each frame lists the contacts still down as consecutive id, x, y triples.
+    public static void ContactFrames(int[][] frames, Action readState)
+    {
+        var active = new bool[2];
+        var last = new TouchInfo[2];
+        var frame = new TouchInfo[2];
+        try
+        {
+            foreach (var points in frames)
+            {
+                var present = new bool[2];
+                uint count = 0;
+                for (int i = 0; i < points.Length; i += 3)
+                {
+                    int id = points[i];
+                    if (id < 0 || id >= active.Length || present[id])
+                        throw new ArgumentException("Invalid contact ID in frame");
+                    present[id] = true;
+                    frame[count++] = Contact((uint)id, InRange | InContact | (active[id] ? Update : Down),
+                        points[i + 1], points[i + 2]);
+                }
+                for (int id = 0; id < active.Length; id++)
+                {
+                    if (active[id] && !present[id])
+                    {
+                        frame[count] = last[id];
+                        frame[count++].pointer.flags = Up;
+                    }
+                }
+                if (count > 0) Check(InjectTouchInput(count, frame), "Touch contacts");
+                for (int i = 0; i < count; i++) last[frame[i].pointer.id] = frame[i];
+                active = present;
+                Thread.Sleep(65);
+                readState();
+            }
+            Thread.Sleep(150); // Isolate direct panning from fling.
+        }
+        finally
+        {
+            uint count = 0;
+            for (int id = 0; id < active.Length; id++)
+            {
+                if (!active[id]) continue;
+                frame[count] = last[id];
+                frame[count++].pointer.flags = Up;
+            }
+            if (count > 0) Check(InjectTouchInput(count, frame), "Touch contacts up");
+        }
+    }
+
     public static void TimedTrace(int[] xs, int[] ys, int interval, int release, Action beforeRelease)
     {
         if (xs.Length < 2 || xs.Length != ys.Length || interval <= 0 || release <= 0)
