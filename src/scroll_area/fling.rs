@@ -42,17 +42,16 @@ impl VelocitySamples {
             return;
         };
         let sample = Sample { time, position };
-        let previous = self.recent().next();
-        if let Some(last) = previous {
-            match time.checked_sub(last.time) {
-                Some(Duration::ZERO) => {
-                    self.samples[(self.next + CAPACITY - 1) % CAPACITY] = sample;
-                    return;
-                }
-                Some(gap) if gap < MOVE_GAP => {}
-                _ => self.len = 0,
-            }
+        let last = self.recent().next();
+        if let Some(last) = last
+            && time
+                .checked_sub(last.time)
+                .is_none_or(|gap| gap >= MOVE_GAP)
+        {
+            self.len = 0;
         }
+        // Distinct pointer notifications can share a hardware timestamp. Keep
+        // each position, including the earlier positions of peers in that frame.
         self.samples[self.next] = sample;
         self.next = (self.next + 1) % CAPACITY;
         self.len = (self.len + 1).min(CAPACITY);
@@ -161,12 +160,12 @@ mod tests {
     }
 
     #[test]
-    fn velocity_ignores_duplicate_time_and_expires_on_stale_or_missing_input() {
+    fn velocity_retains_distinct_samples_at_the_same_time_and_expires_on_stale_input() {
         let mut samples = VelocitySamples::default();
         samples.record(Some(ms(0)), Vec2::ZERO);
         samples.record(Some(ms(12)), Vec2::new(60., 0.));
         samples.record(Some(ms(12)), Vec2::new(12., 0.));
-        assert_eq!(samples.release(Some(ms(91))), Some(Vec2::new(1000., 0.)));
+        assert!((samples.release(Some(ms(91))).unwrap().x - 3000.).abs() < 1e-8);
         assert_eq!(samples.release(Some(ms(92))), None);
         assert_eq!(samples.release(None), None);
         samples.record(Some(ms(52)), Vec2::new(52., 0.));

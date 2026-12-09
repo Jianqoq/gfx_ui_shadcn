@@ -227,7 +227,7 @@ impl Pan {
         first_notification: Option<u32>,
     ) -> Self {
         let mut velocity = ContactVelocity::default();
-        velocity.record(time, points.iter().copied());
+        velocity.record_arrivals(time, &[], points, first_notification, false);
         let direction_contact = points
             .iter()
             .find(|point| Some(point.id) == first_notification)
@@ -326,8 +326,14 @@ impl Pan {
         } else {
             before
         };
-        self.velocity
-            .change_contacts(time, &self.contacts, points, moves_before_change, released);
+        self.velocity.change_contacts(
+            time,
+            &self.contacts,
+            points,
+            reported_id,
+            moves_before_change,
+            released,
+        );
         let mut frame_delta = Vec2::ZERO;
         if first_delta != Vec2::ZERO {
             self.observe_direction(points, reported_id, true);
@@ -401,12 +407,7 @@ impl Pan {
         points: &[TouchPoint],
         reported_id: Option<u32>,
     ) -> Option<Movement> {
-        if points
-            .iter()
-            .any(|point| point.position != point.previous_position)
-        {
-            self.velocity.record(time, points.iter().copied());
-        }
+        self.velocity.record_moves(time, points, reported_id);
         self.set_contacts(points);
         let raw = std::mem::replace(&mut self.previous, position) - position;
         let claim = !self.recognized;

@@ -13,17 +13,78 @@ impl ContactVelocity {
         points: impl IntoIterator<Item = TouchPoint>,
     ) {
         for point in points {
-            let index = self.0.iter().position(|(id, _)| *id == point.id);
-            let samples = if let Some(index) = index {
-                &mut self.0[index].1
-            } else {
-                self.0.push((point.id, VelocitySamples::default()));
-                &mut self.0.last_mut().unwrap().1
-            };
-            samples.record(
-                time,
-                Vec2::new(f64::from(point.position.0), f64::from(point.position.1)),
-            );
+            self.samples(point.id)
+                .record(time, position(point.position));
+        }
+    }
+
+    pub(super) fn record_moves(
+        &mut self,
+        time: Option<Duration>,
+        points: &[TouchPoint],
+        reported_id: Option<u32>,
+    ) {
+        let notifications = points
+            .iter()
+            .filter(|point| point.position != point.previous_position)
+            .count();
+        if notifications == 0 {
+            return;
+        }
+        if notifications == 1 {
+            self.record(time, points.iter().copied());
+            return;
+        }
+
+        // A move samples every active pointer. A pointer keeps its previous
+        // position until its own notification reaches the tracker.
+        let mut preceding = 0;
+        for point in notification_order(points, reported_id) {
+            let moved = point.position != point.previous_position;
+            let earlier = if moved { preceding } else { 0 };
+            let samples = self.samples(point.id);
+            let previous = position(point.previous_position);
+            let current = position(point.position);
+            for _ in 0..earlier {
+                samples.record(time, previous);
+            }
+            for _ in earlier..notifications {
+                samples.record(time, current);
+            }
+            preceding += usize::from(moved);
+        }
+    }
+
+    pub(super) fn record_arrivals(
+        &mut self,
+        time: Option<Duration>,
+        previous: &[TouchPoint],
+        points: &[TouchPoint],
+        reported_id: Option<u32>,
+        moves_before_change: bool,
+    ) {
+        let was_active = |point: &TouchPoint| previous.iter().any(|old| old.id == point.id);
+        let mut arrivals = notification_order(points, reported_id)
+            .filter(|point| !was_active(point))
+            .peekable();
+        if arrivals.peek().is_none() {
+            return;
+        }
+        let mut active: SmallVec<[TouchPoint; 2]> = points
+            .iter()
+            .filter(|point| was_active(point))
+            .map(|point| TouchPoint {
+                position: if moves_before_change {
+                    point.position
+                } else {
+                    point.previous_position
+                },
+                ..*point
+            })
+            .collect();
+        for point in arrivals {
+            active.push(*point);
+            self.record(time, active.iter().copied());
         }
     }
 
@@ -32,35 +93,47 @@ impl ContactVelocity {
         time: Option<Duration>,
         previous: &[TouchPoint],
         points: &[TouchPoint],
+        reported_id: Option<u32>,
         moves_before_change: bool,
         released: &[u32],
     ) {
-        let moved = points
-            .iter()
-            .any(|point| point.position != point.previous_position);
-        if !released.is_empty() && moves_before_change && moved {
+        if moves_before_change {
             // Include every preceding move in the opposition check. An up event
             // itself has no movement sample for the contact that left.
-            self.record(
-                time,
-                previous.iter().map(|old| {
+            let contacts: SmallVec<[TouchPoint; 2]> = previous
+                .iter()
+                .map(|old| {
                     points
                         .binary_search_by_key(&old.id, |point| point.id)
-                        .map_or(*old, |index| points[index])
-                }),
-            );
+                        .map_or(
+                            TouchPoint {
+                                previous_position: old.position,
+                                ..*old
+                            },
+                            |index| points[index],
+                        )
+                })
+                .collect();
+            self.record_moves(time, &contacts, reported_id);
         }
         if self.opposed(time, released) {
             self.0.clear();
         }
         self.0
             .retain(|(id, _)| points.iter().any(|point| point.id == *id));
-        let joined = points
-            .iter()
-            .any(|point| previous.iter().all(|old| old.id != point.id));
-        if joined || (moved && !moves_before_change) {
-            self.record(time, points.iter().copied());
+        self.record_arrivals(time, previous, points, reported_id, moves_before_change);
+        if !moves_before_change {
+            self.record_moves(time, points, reported_id);
         }
+    }
+
+    fn samples(&mut self, id: u32) -> &mut VelocitySamples {
+        let index = self.0.iter().position(|(active, _)| *active == id);
+        if let Some(index) = index {
+            return &mut self.0[index].1;
+        }
+        self.0.push((id, VelocitySamples::default()));
+        &mut self.0.last_mut().unwrap().1
     }
 
     pub(super) fn release(&self, time: Option<Duration>, released: &[u32]) -> Option<Vec2> {
@@ -91,4 +164,20 @@ impl ContactVelocity {
                 .any(|(other, other_velocity)| other != id && velocity.dot(*other_velocity) < 0.)
         })
     }
+}
+
+fn position((x, y): (f32, f32)) -> Vec2 {
+    Vec2::new(f64::from(x), f64::from(y))
+}
+
+fn notification_order(
+    points: &[TouchPoint],
+    reported_id: Option<u32>,
+) -> impl Iterator<Item = &TouchPoint> {
+    let first = points.iter().find(|point| Some(point.id) == reported_id);
+    first.into_iter().chain(
+        points
+            .iter()
+            .filter(move |point| Some(point.id) != reported_id),
+    )
 }

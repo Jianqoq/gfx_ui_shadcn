@@ -1,0 +1,263 @@
+{
+  "scope": "Windows DX12 at 96 DPI, physical contact frames and fixed-timestamp Chromium controls",
+  "previous_shadcn": "e3efe448d8a1c9f7bb16c010cec9d9c76bfd035b",
+  "renderer": "dd47f940780d9eba6aff5da2bbef44e2cad9aac6",
+  "chromium": "158.0.8127.108",
+  "native_executable_sha256": "454affc0718d29c6dc3e677714117f3e8a7cef21aa7bc18840cc025d4368d78b",
+  "held_fixture_sha256": "6ad97207578143600d5144ee803e366465abe747277a80fb30f10f7108949eff",
+  "native_held_capture_sha256": "ee7b739c7f87f292bc649817a70fb7d52091ca1ad37ee112efc6f3d715d5be0c",
+  "direct_pan": {
+    "default": {
+      "trajectories": 140,
+      "held_samples": 668,
+      "held_or_settled_differences": 0,
+      "chromium_capture_sha256": "ecc0c6744edab7ddb965534037511773b544e0f783296c90962fce3ef1b61337"
+    },
+    "without_prediction": {
+      "trajectories": 140,
+      "held_samples": 668,
+      "held_or_settled_differences": 0,
+      "chromium_capture_sha256": "ecc0c6744edab7ddb965534037511773b544e0f783296c90962fce3ef1b61337"
+    }
+  },
+  "win32_move_order": {
+    "3": {
+      "injected_update_ids": [
+        [2, 0, 1],
+        [2, 1, 0]
+      ],
+      "observed_win32_update_ids_by_down_order": [
+        [0, 1, 2],
+        [0, 1, 2]
+      ]
+    },
+    "4": {
+      "injected_update_ids": [
+        [3, 1, 0, 2],
+        [2, 3, 1, 0]
+      ],
+      "observed_win32_update_ids_by_down_order": [
+        [0, 1, 2, 3],
+        [0, 1, 2, 3]
+      ]
+    }
+  },
+  "physical_timed_release": {
+    "native_paths": 28,
+    "native_stops_across_four_style_mode_pairs": {
+      "early-second-lift": {
+        "before": 65,
+        "after": 65
+      },
+      "last-contact-faster": {
+        "before": 125,
+        "after": 144
+      },
+      "last-contact-slower": {
+        "before": 65,
+        "after": 67
+      },
+      "opposing-release": {
+        "before": 27,
+        "after": 27
+      },
+      "paired-equal-speed": {
+        "before": 87,
+        "after": 96
+      },
+      "stale-paired-release": {
+        "before": 57,
+        "after": 57
+      },
+      "stationary-final-contact": {
+        "before": 42,
+        "after": 42
+      }
+    },
+    "chromium_endpoint_differences": {
+      "default": 23,
+      "without_prediction": 14
+    }
+  },
+  "faster_second_contact": {
+    "previous_native_y": 125,
+    "current_native_y": [144, 144, 144],
+    "fixed_timestamp_chromium_y": 144
+  },
+  "quiet_opposition_native_y_after_20_and_160_ms": [122, 122],
+  "fixed_timestamp_controls": {
+    "notification-fling-3-moving-contacts": {
+      "chromium_y": 80,
+      "chromium_vy": -459.649658203125,
+      "previous_windows_y": 70,
+      "windows_y": 80,
+      "input": {
+        "outer": [0, 0],
+        "origin": [100, 113],
+        "interval": 20,
+        "release": 20,
+        "frames": [
+          [
+            [0, -42, 0],
+            [1, -14, 0]
+          ],
+          [
+            [0, -42, -24],
+            [1, -14, -24]
+          ],
+          [
+            [0, -42, -24],
+            [1, -14, -24],
+            [2, 14, -24]
+          ],
+          [
+            [0, -42, -26],
+            [1, -14, -28],
+            [2, 14, -32]
+          ],
+          [
+            [0, -42, -28],
+            [1, -14, -32],
+            [2, 14, -40]
+          ],
+          [
+            [0, -42, -30],
+            [1, -14, -36],
+            [2, 14, -48]
+          ],
+          [
+            [0, -42, -32],
+            [1, -14, -40],
+            [2, 14, -56]
+          ],
+          [
+            [0, -42, -34],
+            [1, -14, -44],
+            [2, 14, -64]
+          ]
+        ]
+      }
+    },
+    "notification-fling-4-moving-contacts": {
+      "chromium_y": 107,
+      "chromium_vy": -603.70556640625,
+      "previous_windows_y": 86,
+      "windows_held_y": 39,
+      "windows_y": 108,
+      "input": {
+        "outer": [0, 0],
+        "origin": [100, 113],
+        "interval": 20,
+        "release": 20,
+        "frames": [
+          [
+            [0, -42, 0],
+            [1, -14, 0]
+          ],
+          [
+            [0, -42, -24],
+            [1, -14, -24]
+          ],
+          [
+            [0, -42, -24],
+            [1, -14, -24],
+            [2, 14, -24]
+          ],
+          [
+            [0, -42, -24],
+            [1, -14, -24],
+            [2, 14, -24],
+            [3, 42, -24]
+          ],
+          [
+            [0, -42, -26],
+            [1, -14, -28],
+            [2, 14, -30],
+            [3, 42, -34]
+          ],
+          [
+            [0, -42, -28],
+            [1, -14, -32],
+            [2, 14, -36],
+            [3, 42, -44]
+          ],
+          [
+            [0, -42, -30],
+            [1, -14, -36],
+            [2, 14, -42],
+            [3, 42, -54]
+          ],
+          [
+            [0, -42, -32],
+            [1, -14, -40],
+            [2, 14, -48],
+            [3, 42, -64]
+          ]
+        ]
+      }
+    },
+    "notification-fling-4-integer-handoff": {
+      "chromium_y": 108,
+      "chromium_vy": -603.71044921875,
+      "windows_held_y": 39,
+      "windows_y": 108,
+      "input": {
+        "outer": [0, 0],
+        "origin": [100, 113],
+        "interval": 20,
+        "release": 20,
+        "frames": [
+          [
+            [0, -42, 0],
+            [1, -14, 0]
+          ],
+          [
+            [0, -42, -24],
+            [1, -14, -25]
+          ],
+          [
+            [0, -42, -24],
+            [1, -14, -25],
+            [2, 14, -24]
+          ],
+          [
+            [0, -42, -24],
+            [1, -14, -25],
+            [2, 14, -24],
+            [3, 42, -24]
+          ],
+          [
+            [0, -42, -26],
+            [1, -14, -29],
+            [2, 14, -30],
+            [3, 42, -34]
+          ],
+          [
+            [0, -42, -28],
+            [1, -14, -33],
+            [2, 14, -36],
+            [3, 42, -44]
+          ],
+          [
+            [0, -42, -30],
+            [1, -14, -37],
+            [2, 14, -42],
+            [3, 42, -54]
+          ],
+          [
+            [0, -42, -32],
+            [1, -14, -41],
+            [2, 14, -48],
+            [3, 42, -64]
+          ]
+        ]
+      }
+    }
+  },
+  "fractional_handoff_open": {
+    "unrounded_vertical_offset_fractional_case": 38.5,
+    "unrounded_vertical_offset_integer_case": 39,
+    "published_vertical_offset_both_cases": 39,
+    "previous_contact_sampling_four_contact_fling_y": 86
+  }
+}

@@ -51,6 +51,11 @@ latest move, with a linear fit for two samples. It uses the last 100 ms, resets 
 40 ms gap between moves and suppresses inertia at an 80 ms release gap. The recognized rail
 and the viewport's CSS direction determine the final velocity axes.
 
+Each changed pointer contributes a sample for every active contact. Earlier notifications
+sample a contact at its previous position until that contact's own update arrives. The
+sampler retains distinct notifications at the same hardware timestamp. The viewport still
+uses one complete frame for displacement and painting.
+
 Keyboard and touch inertia share the viewport's existing Motion binding. A fling samples
 the desktop curve before clamping each position against live scroll bounds. Reaching an
 edge keeps the original gesture owner. A new contact in the same window, keyboard
@@ -274,6 +279,26 @@ contact's notification reaches the tracker, gives −677.27 px/s. Starting from 
 the same deceleration formula predicts 125 and 144 px respectively. This identifies
 the input samples as the source of the fixed-time gap in the faster-finger case.
 [Chromium least squares sample history](https://chromium.googlesource.com/chromium/src/+/9d52191cb6730215bebb9e7063f0072ee24e103f/ui/events/velocity_tracker/velocity_tracker.cc#397)
+
+Scroll Area starts velocity sampling with the contact identified by the renderer's first
+message. The remaining active contacts follow ID order. Win32 traces of three and four
+moving contacts retained that order when the input arrays were permuted. A stationary
+contact contributes its position to other contacts' samples. The browser skips an
+otherwise unchanged pointer update. Contact arrivals record the membership in effect at
+that notification, and the opposition check reads every sample preceding a lift.
+
+The live Windows faster-finger trace now stops at 144 px in three replays. The
+three-finger control stops at 80 px in both native and fixed-time Chromium. All
+140 held-contact trajectories retain their matching 668 samples and quiet release
+offsets. The timed opposition paths still settle at 122 px at both release delays.
+[Notification sampling and fling measurements](screenshots/scroll-area-fling/contact-notification-evidence.json)
+
+The four-finger controls expose a separate fractional offset difference. Their
+unrounded pan offsets are 38.5 px and 39 px. Both expose a held offset of 39 px.
+Chromium settles at 107 px and 108 px respectively with nearly identical release
+velocities. Native currently initializes both flings from the visible 39 px offset
+and settles at 108 px in each case. The drag's fractional remainder is lost at
+the transition to inertia.
 
 ## Interrupting touch inertia
 
