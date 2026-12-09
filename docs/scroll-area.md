@@ -289,7 +289,9 @@ All captured fields in the initial, move and refreshed phases match. These diffe
 pinned source's cached corner/ref measurements; native measurement updates immediately. The oracle
 and comparator have no acceptance exceptions. Rail boxes and corner variables alone do not verify
 thumb raster, focus or arbitrary composition, and the component remains in_progress/unverified.
-Duplicate-axis pointer behavior and the earlier remaining gates still require separate work.
+Track clicks, thumb drags and shared thumb geometry for duplicate-axis bars have a separate
+desktop comparison. Wheel-listener attachment order and the earlier gates still need review.
+[Duplicate-axis behavior and evidence](scroll-area-duplicate.md)
 Independent viewport/track direction contexts now have their own source/native matrix; see
 [direction semantics](scroll-area-direction.md).
 

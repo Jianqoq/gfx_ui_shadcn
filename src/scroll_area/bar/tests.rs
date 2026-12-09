@@ -1,4 +1,9 @@
 use super::*;
+fn vertical_position(data: &Data, along: f32) -> (f32, f32) {
+    let point = data.inverse.get().inverse() * Point::new(5., f64::from(along));
+    (point.x as f32, point.y as f32)
+}
+
 #[test]
 fn rail_wheels_use_only_their_own_axis_and_report_activity_without_viewport_input() {
     gfx_ui::testing::with_build_context(|ctx| {
@@ -38,17 +43,10 @@ fn the_first_captured_move_scrolls_and_enters_scrolling_state() {
             .unwrap();
         crate::test_frames::idle(area.as_mut(), ctx, (200., 100.)).unwrap();
         let d = &area.inner.vertical.data;
-        let (start, length) = d.thumb_bounds.get();
-        let point = start + length / 2.;
+        let center = d.thumb_bounds.get().center();
+        let point = (center.x as f32, center.y as f32);
         d.press(point, false).unwrap();
-        d.start_drag(
-            point,
-            RailPoint {
-                along: f64::from(point + 18.),
-                across: 5.,
-            },
-        )
-        .unwrap();
+        d.start_drag(point, (point.0, point.1 + 18.)).unwrap();
         assert_eq!(area.context().snapshot().unwrap().offset.1, 92.);
         assert!(area.context().activity().unwrap().scrolling_y);
         d.end_drag(false).unwrap();
@@ -66,7 +64,16 @@ fn pointer_mapping_uses_the_measured_thumb_when_a_caller_overrides_its_length() 
         area.inner.vertical.thumb_mut().height(px(60.));
         crate::test_frames::idle(area.as_mut(), ctx, (200., 100.)).unwrap();
         assert_eq!(area.inner.vertical.thumb().get_base().get_size().1, 60.);
-        assert_eq!(area.inner.vertical.data.geometry.get().input_travel(), 38.);
+        assert_eq!(
+            area.inner
+                .vertical
+                .data
+                .track()
+                .unwrap()
+                .input
+                .input_travel(),
+            38.
+        );
     });
 }
 #[test]
@@ -78,7 +85,7 @@ fn a_retired_scroll_context_is_not_treated_as_an_unconfigured_bar() {
         bar.configure(ctx, &Theme::default(), &c, ScrollBarProps::default())
             .unwrap();
         root.drop_widget(ctx).unwrap();
-        assert!(bar.data.press(0., false).is_err());
+        assert!(bar.data.press((0., 0.), false).is_err());
     });
 }
 
@@ -104,7 +111,11 @@ fn a_css_rtl_track_under_ltr_context_keeps_the_sources_negative_unclamped_target
         crate::test_frames::idle(area.as_mut(), ctx, (240., 160.)).unwrap();
         area.context().scroll_to(61., 0.).unwrap();
         crate::test_frames::idle(area.as_mut(), ctx, (240., 160.)).unwrap();
-        area.inner.horizontal.data.press(3., false).unwrap();
+        let bar = &area.inner.horizontal;
+        let bounds = bar.get_base().world_bounds();
+        bar.data
+            .press((bounds.x0 as f32 + 3., bounds.center().y as f32), false)
+            .unwrap();
         let browser: serde_json::Value = serde_json::from_str(include_str!(
             "../../../tests/fixtures/scroll-area-direction-browser.json"
         ))
@@ -160,28 +171,22 @@ fn thin_scrollbar_clicks_keep_pending_steps_on_release_but_cancel_on_capture_los
                 .unwrap();
             ctx.motion_manager.update_animations().unwrap();
         };
-        data.press(95., false).unwrap();
+        let position = |along| vertical_position(data, along);
+        data.press(position(95.), false).unwrap();
         assert_eq!(offset(), 0.);
-        data.start_drag(
-            95.,
-            RailPoint {
-                along: 70.,
-                across: 5.,
-            },
-        )
-        .unwrap();
+        data.start_drag(position(95.), position(70.)).unwrap();
         assert_eq!(offset(), 0.);
         assert!(data.pressed.get().is_none());
         data.end_drag(false).unwrap();
         seek(ctx, 100);
         assert!((offset() - 20.).abs() <= 0.5);
 
-        data.press(95., false).unwrap();
+        data.press(position(95.), false).unwrap();
         data.end_drag(false).unwrap();
         seek(ctx, 300);
         assert_eq!(offset(), 80.);
 
-        data.press(5., false).unwrap();
+        data.press(position(5.), false).unwrap();
         seek(ctx, 80);
         let interrupted = offset();
         assert!(interrupted < 80. && interrupted > 40.);
@@ -189,34 +194,20 @@ fn thin_scrollbar_clicks_keep_pending_steps_on_release_but_cancel_on_capture_los
         seek(ctx, 300);
         assert_eq!(offset(), interrupted);
 
-        data.press(64., true).unwrap();
+        data.press(position(64.), true).unwrap();
         let jumped = offset();
         assert!(jumped > 240.);
-        data.start_drag(
-            64.,
-            RailPoint {
-                along: 70.,
-                across: 5.,
-            },
-        )
-        .unwrap();
+        data.start_drag(position(64.), position(70.)).unwrap();
         assert!(offset() > jumped);
         data.end_drag(false).unwrap();
         let dragged = offset();
         seek(ctx, 300);
         assert_eq!(offset(), dragged);
-        data.press(64., true).unwrap();
+        data.press(position(64.), true).unwrap();
         assert!(matches!(data.pressed.get(), Some(ThumbDrag::Thin(_))));
         let interrupted = offset();
         data.stop_thin_interaction();
-        data.start_drag(
-            64.,
-            RailPoint {
-                along: 75.,
-                across: 5.,
-            },
-        )
-        .unwrap();
+        data.start_drag(position(64.), position(75.)).unwrap();
         assert_eq!(offset(), interrupted);
         assert!(data.pressed.get().is_none());
     });
@@ -241,7 +232,7 @@ fn repeated_thin_scrollbar_clicks_keep_the_velocity_of_the_visible_step() {
         let owner = bar.inner.root.id();
         let offset = || area.context().snapshot().unwrap().offset.1;
         let click = |point| {
-            data.press(point, false).unwrap();
+            data.press(vertical_position(data, point), false).unwrap();
             data.end_drag(false).unwrap();
         };
         let seek = |ctx: &mut BuildContext, ms| {

@@ -1,0 +1,106 @@
+{
+  "status": "desktop track and thumb comparison passed; wheel binding differences recorded",
+  "scope": "Windows DX12 same-axis rails with different lengths and positions, both axes and both palettes",
+  "pinned_shadcn_source": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "renderer": "28ccae40cfda7543e06e0130640c4ed1f787d357",
+  "browser": "158.0.8127.108",
+  "browser_fixture_sha256": "1836d230683e77f25444187146fccce7f93409293fefa8e869bef67834d7a94e",
+  "native_executable_sha256": "6680a3a121f7f10e3f57b185f7896a5bda531e51608db09a2cab191d60c0be61",
+  "native_windows": 8,
+  "states": 72,
+  "matched_non_wheel_states": 56,
+  "maximum_absolute_deltas_css_px": {
+    "offset": 0.0,
+    "lengths": 0.01514434814453125,
+    "starts": 0.0
+  },
+  "raw_differences": [
+    "nova-light-duplicate-vertical.base-wheel.offset[1]: browser=0 native=40",
+    "nova-light-duplicate-vertical.base-wheel.starts[1]: browser=42 native=50.39439010620117",
+    "nova-light-duplicate-vertical.extra-wheel.offset[1]: browser=80 native=40",
+    "nova-light-duplicate-vertical.extra-wheel.starts[1]: browser=58.788780212402344 native=50.39439010620117",
+    "nova-light-duplicate-horizontal.base-wheel.offset[0]: browser=0 native=40",
+    "nova-light-duplicate-horizontal.base-wheel.starts[1]: browser=54 native=62.300994873046875",
+    "nova-light-duplicate-horizontal.extra-wheel.offset[0]: browser=80 native=40",
+    "nova-light-duplicate-horizontal.extra-wheel.starts[1]: browser=70.60198974609375 native=62.300994873046875",
+    "nova-dark-duplicate-vertical.base-wheel.offset[1]: browser=0 native=40",
+    "nova-dark-duplicate-vertical.base-wheel.starts[1]: browser=42 native=50.39439010620117",
+    "nova-dark-duplicate-vertical.extra-wheel.offset[1]: browser=80 native=40",
+    "nova-dark-duplicate-vertical.extra-wheel.starts[1]: browser=58.788780212402344 native=50.39439010620117",
+    "nova-dark-duplicate-horizontal.base-wheel.offset[0]: browser=0 native=40",
+    "nova-dark-duplicate-horizontal.base-wheel.starts[1]: browser=54 native=62.300994873046875",
+    "nova-dark-duplicate-horizontal.extra-wheel.offset[0]: browser=80 native=40",
+    "nova-dark-duplicate-horizontal.extra-wheel.starts[1]: browser=70.60198974609375 native=62.300994873046875",
+    "vega-light-duplicate-vertical.base-wheel.offset[1]: browser=0 native=40",
+    "vega-light-duplicate-vertical.base-wheel.starts[1]: browser=42 native=50.39439010620117",
+    "vega-light-duplicate-vertical.extra-wheel.offset[1]: browser=80 native=40",
+    "vega-light-duplicate-vertical.extra-wheel.starts[1]: browser=58.788780212402344 native=50.39439010620117",
+    "vega-light-duplicate-horizontal.base-wheel.offset[0]: browser=0 native=40",
+    "vega-light-duplicate-horizontal.base-wheel.starts[1]: browser=54 native=62.300994873046875",
+    "vega-light-duplicate-horizontal.extra-wheel.offset[0]: browser=80 native=40",
+    "vega-light-duplicate-horizontal.extra-wheel.starts[1]: browser=70.60198974609375 native=62.300994873046875",
+    "vega-dark-duplicate-vertical.base-wheel.offset[1]: browser=0 native=40",
+    "vega-dark-duplicate-vertical.base-wheel.starts[1]: browser=42 native=50.39439010620117",
+    "vega-dark-duplicate-vertical.extra-wheel.offset[1]: browser=80 native=40",
+    "vega-dark-duplicate-vertical.extra-wheel.starts[1]: browser=58.788780212402344 native=50.39439010620117",
+    "vega-dark-duplicate-horizontal.base-wheel.offset[0]: browser=0 native=40",
+    "vega-dark-duplicate-horizontal.base-wheel.starts[1]: browser=54 native=62.300994873046875",
+    "vega-dark-duplicate-horizontal.extra-wheel.offset[0]: browser=80 native=40",
+    "vega-dark-duplicate-horizontal.extra-wheel.starts[1]: browser=70.60198974609375 native=62.300994873046875"
+  ],
+  "prior_regression_matrix": {
+    "default": {
+      "windows": 16,
+      "states": 144,
+      "raw_differences": 48
+    },
+    "style": {
+      "windows": 16,
+      "states": 144,
+      "raw_differences": 56
+    },
+    "activity": {
+      "windows": 12,
+      "states": 180,
+      "raw_differences": 0
+    },
+    "composition": {
+      "windows": 8,
+      "states": 80,
+      "raw_differences": 60
+    },
+    "direction": {
+      "windows": 32,
+      "states": 352,
+      "raw_differences": 0
+    },
+    "focus": {
+      "windows": 76,
+      "states": 228,
+      "raw_differences": 0
+    },
+    "hover": {
+      "windows": 20,
+      "states": 84,
+      "raw_differences": 12
+    }
+  },
+  "captures": [
+    {
+      "file": "native-scroll-area-nova-light-duplicate-vertical-base-thumb.png",
+      "sha256": "65563449106fd51529c1724328bf7314df0388ab768389e00edf21d35402bd4a"
+    },
+    {
+      "file": "browser-scroll-area-nova-light-duplicate-vertical-base-thumb.png",
+      "sha256": "8cbfe41b5b0cf40679ff0d4616a6bdbfa2b26ef53f3498a0969d1fa406e4225a"
+    },
+    {
+      "file": "native-scroll-area-vega-dark-duplicate-horizontal-base-track.png",
+      "sha256": "8616af9f807296cd228d73a1456486b8ac58b4798bc18a97e8f91961e5b9ad97"
+    },
+    {
+      "file": "browser-scroll-area-vega-dark-duplicate-horizontal-base-track.png",
+      "sha256": "0a7cddc89c32f1e9631540f7cfdb2e8d13234f1a57e06ed8872f7f5f7efd1bec"
+    }
+  ]
+}

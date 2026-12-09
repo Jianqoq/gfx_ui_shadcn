@@ -1,12 +1,13 @@
-//! Read committed layout metrics; update only the source thumb's intrinsic length and transform.
-use super::{BarGeometry, ScrollBar};
-use crate::{direction::Direction, scroll_area::ScrollOrientation};
-use gfx_ui::{
-    build::Widget,
-    layout::StyleExt,
-    lib::peniko::kurbo::{Affine, Point},
-    scene::scene_ctx::SceneCtx,
+//! Measure real tracks and publish the viewport's shared thumb size for each axis.
+use super::ScrollBar;
+use crate::{
+    direction::Direction,
+    scroll_area::{ScrollOrientation, geometry::BarGeometry, rails::Track},
 };
+use gfx_ui::{
+    build::Widget, layout::StyleExt, lib::peniko::kurbo::Affine, scene::scene_ctx::SceneCtx,
+};
+
 pub(super) fn measure(value: &mut ScrollBar, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<bool> {
     value.refresh_attributes()?;
     let Some(c) = value.data.context.borrow().clone() else {
@@ -15,8 +16,9 @@ pub(super) fn measure(value: &mut ScrollBar, ctx: &mut SceneCtx) -> gfx_ui::erro
     let s = c.snapshot()?;
     let axis = value.data.orientation.get_val();
     let horizontal = axis == ScrollOrientation::Horizontal;
-    // A pre sets its CSS direction independently of the surrounding text direction.
-    let behavior_direction = if value.data.thin.get() {
+    let thin = value.data.thin.get();
+    // CSS direction and the viewport's behavioral Direction context are independent.
+    let behavior_direction = if thin {
         s.direction
     } else {
         c.0.viewport_direction.get_val()
@@ -35,7 +37,7 @@ pub(super) fn measure(value: &mut ScrollBar, ctx: &mut SceneCtx) -> gfx_ui::erro
     } else {
         root.padding.top + root.padding.bottom
     };
-    // The pinned source doubles margin-inline-start in horizontal orientation for Safari.
+    // The source doubles margin-inline-start in horizontal orientation for Safari.
     let margin = if horizontal {
         if css_rtl {
             thumb.margin.right * 2.
@@ -51,50 +53,68 @@ pub(super) fn measure(value: &mut ScrollBar, ctx: &mut SceneCtx) -> gfx_ui::erro
         (s.viewport.1, s.content.1, s.offset.1)
     };
     let geometry = BarGeometry::calculate(viewport, content, span, padding, margin)?;
-    let delta = geometry.visual_offset(offset, rtl);
-    let motion = if horizontal {
-        (f64::from(delta), 0.)
-    } else {
-        (0., f64::from(delta))
+    let mounted = value.data.mounted.get_val();
+    let refs = value.data.reference.borrow();
+    let Some(reference) = refs.as_ref() else {
+        return Ok(false);
     };
-    let changed = value.data.length.get_val() != geometry.length
-        || value.data.motion.get_val() != Affine::translate(motion);
-    value.data.length.set_if_changed(geometry.length);
-    value.data.motion.set_if_changed(Affine::translate(motion));
-    // The source's transform uses the computed length, while pointer math uses actual offsetWidth/Height.
-    // A caller's size/border/padding override must therefore stay authoritative for interaction.
-    let mut input = geometry;
-    input.length = if horizontal {
-        thumb.size.width
+    let rails = &c.0.rails;
+    reference.update(axis, mounted, (root.size.width, root.size.height))?;
+    let current = reference.is_current(rails, axis);
+    let mut changed = if current {
+        rails.set_thumb_length(axis, geometry.length)
+    } else if !rails.has_current(axis) {
+        // The source computes the variable from the viewport when the object ref is empty.
+        let fallback = BarGeometry::calculate(viewport, content, viewport, 0., 0.)?;
+        rails.set_thumb_length(axis, fallback.length)
     } else {
-        thumb.size.height
+        false
     };
-    value.data.geometry.set(input);
-    if value.inner.root.is_visible() {
-        let inverse = value
-            .inner
-            .root
-            .get_base()
-            .validated_world_transform(value.inner.id())?
-            .inverse();
-        value.data.inverse.set(inverse);
-        let local = inverse * value.inner.thumb.get_base().world_transform() * Point::ORIGIN;
-        let extent = if horizontal {
-            value.inner.thumb.get_base().get_size().0
+    if current || thin {
+        let delta = geometry.visual_offset(offset, rtl);
+        let translation = if horizontal {
+            (f64::from(delta), 0.)
         } else {
-            value.inner.thumb.get_base().get_size().1
+            (0., f64::from(delta))
         };
-        value.data.thumb_bounds.set((
-            if horizontal {
-                local.x as f32
+        let motion = Affine::translate(translation);
+        changed |= value.data.motion.get_val() != motion;
+        value.data.motion.set_if_changed(motion);
+    } else if !mounted {
+        // Source render-null destroys the old thumb and its inline transform.
+        changed |= value.data.motion.get_val() != Affine::IDENTITY;
+        value.data.motion.set_if_changed(Affine::IDENTITY);
+    }
+    if value.inner.root.is_visible() {
+        let base = value.inner.root.get_base();
+        let inverse = base.validated_world_transform(value.inner.id())?.inverse();
+        value.data.inverse.set(inverse);
+        let thumb_base = value.inner.thumb.get_base();
+        value.data.thumb_bounds.set(thumb_base.world_bounds());
+        if current {
+            let track_bounds = base.world_bounds();
+            let mut input = geometry;
+            // CSS offsetWidth/Height reads the caller's actual thumb, including overrides.
+            input.length = if horizontal {
+                thumb.size.width
             } else {
-                local.y as f32
-            },
-            extent,
-        ));
-        if value.data.thin.get()
-            && let Some(hold) = value.data.thin_hold.get()
-        {
+                thumb.size.height
+            };
+            reference.publish_track(Some(Track {
+                origin: if horizontal {
+                    track_bounds.x0
+                } else {
+                    track_bounds.y0
+                } as f32,
+                input,
+            }));
+        }
+        if thin && let Some(hold) = value.data.thin_hold.get() {
+            let extent = if horizontal {
+                thumb_base.get_size().0
+            } else {
+                thumb_base.get_size().1
+            };
             let (cross, origin) = if horizontal {
                 (root.size.height, thumb.location.x)
             } else {
@@ -114,10 +134,8 @@ pub(super) fn measure(value: &mut ScrollBar, ctx: &mut SceneCtx) -> gfx_ui::erro
                 },
             )?;
         }
-    }
-    let mounted = value.data.mounted.get_val();
-    if let Some(reference) = value.data.reference.borrow().as_ref() {
-        reference.update(axis, mounted, (root.size.width, root.size.height))?;
+    } else if current {
+        reference.publish_track(None);
     }
     Ok(changed)
 }

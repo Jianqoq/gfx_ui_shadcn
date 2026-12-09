@@ -1,5 +1,5 @@
 //! Native equivalents of the source's two scrollbar refs. No search/fallback invents a new ref.
-use super::ScrollOrientation;
+use super::{ScrollOrientation, geometry::BarGeometry};
 use gfx_ui::var::StateCell;
 use std::{
     cell::{Cell, RefCell},
@@ -9,12 +9,21 @@ use std::{
 struct Entry {
     axis: Cell<Option<ScrollOrientation>>,
     size: Cell<(f32, f32)>,
+    track: Cell<Option<Track>>,
 }
+
+#[derive(Clone, Copy)]
+pub(super) struct Track {
+    pub origin: f32,
+    pub input: BarGeometry,
+}
+
 pub(super) struct Rails {
     alive: Cell<bool>,
     both: Cell<bool>,
     slots: RefCell<[Option<Weak<Entry>>; 2]>,
     corner: StateCell<(f32, f32)>,
+    pub thumb_size: StateCell<(f32, f32)>,
 }
 fn index(axis: ScrollOrientation) -> usize {
     usize::from(axis == ScrollOrientation::Vertical)
@@ -26,6 +35,7 @@ impl Rails {
             both: Cell::new(false),
             slots: RefCell::new([None, None]),
             corner,
+            thumb_size: StateCell::new((16., 16.)),
         })
     }
     pub fn register(self: &Rc<Self>) -> anyhow::Result<Reference> {
@@ -35,6 +45,7 @@ impl Rails {
             entry: Rc::new(Entry {
                 axis: Cell::new(None),
                 size: Cell::new((0., 0.)),
+                track: Cell::new(None),
             }),
         })
     }
@@ -46,6 +57,28 @@ impl Rails {
     pub fn retire(&self) {
         self.alive.set(false);
         self.slots.replace([None, None]);
+    }
+    fn current(&self, axis: ScrollOrientation) -> Option<Rc<Entry>> {
+        self.slots.borrow()[index(axis)].as_ref()?.upgrade()
+    }
+    pub fn track(&self, axis: ScrollOrientation) -> Option<Track> {
+        self.current(axis)?.track.get()
+    }
+    pub fn has_current(&self, axis: ScrollOrientation) -> bool {
+        self.current(axis).is_some()
+    }
+    pub fn set_thumb_length(&self, axis: ScrollOrientation, length: f32) -> bool {
+        let old = self.thumb_size.get_val();
+        let mut size = old;
+        match axis {
+            ScrollOrientation::Horizontal => size.0 = length,
+            ScrollOrientation::Vertical => size.1 = length,
+        }
+        if size == old {
+            return false;
+        }
+        self.thumb_size.set(size);
+        true
     }
     fn refresh(&self) {
         if !self.alive.get() {
@@ -72,6 +105,14 @@ impl Reference {
     pub fn belongs_to(&self, rails: &Rc<Rails>) -> bool {
         self.rails.ptr_eq(&Rc::downgrade(rails))
     }
+    pub fn is_current(&self, rails: &Rails, axis: ScrollOrientation) -> bool {
+        rails
+            .current(axis)
+            .is_some_and(|entry| Rc::ptr_eq(&entry, &self.entry))
+    }
+    pub fn publish_track(&self, track: Option<Track>) {
+        self.entry.track.set(track);
+    }
     pub fn update(
         &self,
         axis: ScrollOrientation,
@@ -96,6 +137,7 @@ impl Reference {
         }
         self.entry.size.set(size);
         if old != next {
+            self.entry.track.set(None);
             let mut slots = rails.slots.borrow_mut();
             // The pinned merged object-ref cleanup clears its axis unconditionally, even if
             // another bar wrote it later. Detaching does not discover a previous mounted bar.

@@ -139,22 +139,22 @@ pub(super) fn configure(
         }),
     );
     inner.thumb.flex(1.);
-    let (axis, length) = (data.orientation.clone(), data.length.clone());
+    let (axis, size) = (data.orientation.clone(), area.0.rails.thumb_size.clone());
     inner
         .thumb
-        .width(&b.cell([axis.dependency(), length.dependency()], move || {
+        .width(&b.cell([axis.dependency(), size.dependency()], move || {
             if axis.get_val() == ScrollOrientation::Horizontal {
-                Dimension::length(length.get_val())
+                Dimension::length(size.get_val().0)
             } else {
                 Dimension::auto()
             }
         }));
-    let (axis, length) = (data.orientation.clone(), data.length.clone());
+    let (axis, size) = (data.orientation.clone(), area.0.rails.thumb_size.clone());
     inner
         .thumb
-        .height(&b.cell([axis.dependency(), length.dependency()], move || {
+        .height(&b.cell([axis.dependency(), size.dependency()], move || {
             if axis.get_val() == ScrollOrientation::Vertical {
-                Dimension::length(length.get_val())
+                Dimension::length(size.get_val().1)
             } else {
                 Dimension::auto()
             }

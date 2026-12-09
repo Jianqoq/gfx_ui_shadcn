@@ -1,7 +1,7 @@
 use super::{
     ScrollAreaContext, ScrollOrientation,
     attributes::{Kind, Part},
-    geometry::BarGeometry,
+    rails::Track,
 };
 use crate::{
     bindings::Bindings,
@@ -15,7 +15,7 @@ use gfx_ui::{
     build::{BuildContext, Widget},
     elements::Rect,
     layout::StyleExt,
-    lib::peniko::kurbo::{Affine, Point},
+    lib::peniko::kurbo::{Affine, Point, Rect as Bounds},
     macros::{WidgetTrace, component},
     prelude::*,
     var::StateCell,
@@ -63,15 +63,13 @@ struct Data {
     keep: StateCell<bool>,
     enabled: StateCell<bool>,
     mounted: StateCell<bool>,
-    geometry: Cell<BarGeometry>,
     inverse: Cell<Affine>,
     pressed: Cell<Option<ThumbDrag>>,
     thin: Cell<bool>,
     thin_hold: OnceCell<thin::Hold>,
     scale: Cell<f32>,
-    length: StateCell<f32>,
     motion: StateCell<Affine>,
-    thumb_bounds: Cell<(f32, f32)>,
+    thumb_bounds: Cell<Bounds>,
 }
 impl Data {
     fn point(&self, x: f32, y: f32) -> RailPoint {
@@ -87,6 +85,33 @@ impl Data {
                 across: p.y,
             }
         }
+    }
+    fn axis_position(&self, (x, y): (f32, f32)) -> f32 {
+        match self.orientation.get_val() {
+            ScrollOrientation::Horizontal => x,
+            ScrollOrientation::Vertical => y,
+        }
+    }
+    fn track(&self) -> Option<Track> {
+        self.context
+            .borrow()
+            .as_ref()?
+            .0
+            .rails
+            .track(self.orientation.get_val())
+    }
+    fn hit_current_thumb(&self, (x, y): (f32, f32)) -> bool {
+        let context = self.context.borrow();
+        let Some(area) = context.as_ref() else {
+            return false;
+        };
+        self.reference.borrow().as_ref().is_some_and(|reference| {
+            reference.is_current(&area.0.rails, self.orientation.get_val())
+                && self
+                    .thumb_bounds
+                    .get()
+                    .contains(Point::new(x.into(), y.into()))
+        })
     }
     fn offset(&self) -> anyhow::Result<Option<f32>> {
         self.context
@@ -118,37 +143,43 @@ impl Data {
         }
         Ok(())
     }
-    fn press(&self, point: f32, jump: bool) -> anyhow::Result<()> {
+    fn press(&self, position: (f32, f32), jump: bool) -> anyhow::Result<()> {
         if self.thin.get()
             && let Some(hold) = self.thin_hold.get()
         {
+            let point = self.point(position.0, position.1).along as f32;
             self.pressed
                 .set(hold.press(self, point, jump)?.map(ThumbDrag::Thin));
             return Ok(());
         }
-        let g = self.geometry.get();
+        let Some(mut offset) = self.offset()? else {
+            return Ok(());
+        };
+        let Some(track) = self.track() else {
+            return Ok(());
+        };
+        let point = self.axis_position(position);
         let axis = self.orientation.get_val();
-        let (start, length) = self.thumb_bounds.get();
-        if point < start || point > start + length {
+        // The root reads the current axis refs even when an earlier track caught the press.
+        if !self.hit_current_thumb(position) {
             let rtl =
                 axis == ScrollOrientation::Horizontal && self.direction.get_val() == Direction::Rtl;
-            let mut value = g.offset_at(point, rtl);
+            let mut value = track.input.offset_at(point - track.origin, rtl);
             // The pinned track handler chooses the RTL sign from the current raw scrollLeft.
-            if rtl && self.offset()?.is_some_and(|offset| offset <= 0.) {
+            if rtl && offset <= 0. {
                 value = -value;
             }
             self.set_offset(value)?;
             if let Some(c) = self.context.borrow().as_ref() {
                 c.0.activity.direct_scroll(c.snapshot()?.offset)?;
             }
+            offset = self.offset()?.unwrap_or(offset);
         }
-        self.pressed.set(
-            self.offset()?
-                .map(|offset| ThumbDrag::Standard { point, offset }),
-        );
+        self.pressed
+            .set(Some(ThumbDrag::Standard { point, offset }));
         Ok(())
     }
-    fn start_drag(&self, start: f32, point: RailPoint) -> anyhow::Result<()> {
+    fn start_drag(&self, start: (f32, f32), point: (f32, f32)) -> anyhow::Result<()> {
         // Thin rails only capture a thumb or Shift jump on pointer down. An arrow
         // hold or an interaction retired by hiding must not turn into a new drag.
         if !self.thin.get() && self.pressed.get().is_none() {
@@ -213,7 +244,7 @@ impl Data {
         }
         Ok(())
     }
-    fn drag(&self, point: RailPoint) -> anyhow::Result<()> {
+    fn drag(&self, position: (f32, f32)) -> anyhow::Result<()> {
         let Some(pressed) = self.pressed.get() else {
             return Ok(());
         };
@@ -225,19 +256,24 @@ impl Data {
                 point: start,
                 offset,
             } => {
-                let g = self.geometry.get();
+                let Some(track) = self.track() else {
+                    return Ok(());
+                };
+                let g = track.input;
                 let travel = g.input_travel();
                 if travel <= 0. {
                     return Ok(());
                 }
                 // The source adds physical displacement to raw scrollLeft independently
                 // of either useDirection context.
-                let delta = (f64::from(point.along as f32) - f64::from(start)) / f64::from(travel)
+                let delta = (f64::from(self.axis_position(position)) - f64::from(start))
+                    / f64::from(travel)
                     * f64::from(g.maximum);
                 self.set_offset((f64::from(offset) + delta) as f32)
             }
             ThumbDrag::Thin(mut drag) => {
                 if let Some(hold) = self.thin_hold.get() {
+                    let point = self.point(position.0, position.1);
                     let rail = hold.rail();
                     let target = drag.update(rail, point, cfg!(windows), || self.offset())?;
                     self.pressed.set(Some(ThumbDrag::Thin(drag)));
@@ -292,15 +328,13 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
             keep: StateCell::new(false),
             enabled: StateCell::new(false),
             mounted: StateCell::new(false),
-            geometry: Cell::default(),
             inverse: Cell::new(Affine::IDENTITY),
             pressed: Cell::new(None),
             thin: Cell::new(false),
             thin_hold: OnceCell::new(),
             scale: Cell::new(ctx.scale_factor()),
-            length: StateCell::new(0.),
             motion: StateCell::new(Affine::IDENTITY),
-            thumb_bounds: Cell::new((0., 0.)),
+            thumb_bounds: Cell::default(),
         });
         let presence = crate::data::Presence::new(ctx, inner.root.as_ref(), &data.mounted)?;
         let d = data.clone();
@@ -314,10 +348,7 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
         inner
             .root
             .on_mouse_down(ctx, gfx_ui::input::MouseButton::Left, move |e| {
-                d.press(
-                    d.point(e.event.x, e.event.y).along as f32,
-                    e.event.modifiers.shift_key(),
-                )?;
+                d.press((e.event.x, e.event.y), e.event.modifiers.shift_key())?;
                 if let Some(hold) = d.thin_hold.get() {
                     hold.move_pointer(&d, Some((e.event.x, e.event.y)))?;
                 }
@@ -337,14 +368,11 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
         });
         let d = data.clone();
         inner.root.on_drag_started(ctx, move |e| {
-            d.start_drag(
-                d.point(e.event.start_x, e.event.start_y).along as f32,
-                d.point(e.event.x, e.event.y),
-            )
+            d.start_drag((e.event.start_x, e.event.start_y), (e.event.x, e.event.y))
         });
         let d = data.clone();
         inner.root.on_drag(ctx, move |e| {
-            d.drag(d.point(e.event.x, e.event.y))?;
+            d.drag((e.event.x, e.event.y))?;
             e.request_redraw();
             Ok(())
         });

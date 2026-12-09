@@ -1,4 +1,32 @@
 use super::*;
+
+#[test]
+fn an_earlier_bar_does_not_supply_pointer_geometry_after_the_current_ref_is_removed() {
+    let rails = Rails::new(StateCell::default());
+    let axis = ScrollOrientation::Vertical;
+    let geometry = |span| BarGeometry::calculate(100., 500., span, 2., 0.).unwrap();
+    let first = rails.register().unwrap();
+    first.update(axis, true, (10., 100.)).unwrap();
+    first.publish_track(Some(Track {
+        origin: 4.,
+        input: geometry(100.),
+    }));
+    let second = rails.register().unwrap();
+    second.update(axis, true, (20., 64.)).unwrap();
+    second.publish_track(Some(Track {
+        origin: 20.,
+        input: geometry(64.),
+    }));
+    assert!(!first.is_current(&rails, axis));
+    assert!(second.is_current(&rails, axis));
+    assert_eq!(rails.track(axis).unwrap().origin, 20.);
+    assert_eq!(rails.track(axis).unwrap().input.span, 64.);
+
+    second.update(axis, false, (20., 64.)).unwrap();
+    assert!(rails.track(axis).is_none());
+    assert!(!first.is_current(&rails, axis));
+}
+
 #[test]
 fn last_attached_axis_ref_controls_corner_and_detach_has_no_invented_fallback() {
     let corner = StateCell::new((0., 0.));
