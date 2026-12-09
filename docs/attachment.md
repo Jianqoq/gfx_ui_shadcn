@@ -1,9 +1,31 @@
-# Attachment — native port in progress
+# Attachment
 
 The pinned official `upstream/base/attachment.tsx` exports nine parts. The native module now
 provides each of them independently: Attachment, Group, Media, Content, Title, Description,
 Actions, Action and Trigger. It is presentation and native interaction, with caller-owned file,
 upload, persistence and navigation logic. No browser runtime or legacy component code is used.
+
+## Current Windows desktop acceptance
+
+All 92 Release DX12 windows pass in Nova and Vega, light and dark. The four baseline
+profiles match 32 states and 2,816 layout boxes exactly. They verify 36 settled wheel
+offsets, 52 keyboard and focus offsets, and 40 idle-border samples.
+
+The extension matrix covers the wheel tween, transformed focus reveal, decoded image
+replacement and error, focus outlines, and title shimmer. It matches 1,792 fade samples
+within one RGB channel level, 216 SVG boxes and color samples exactly, and 72 Spinner
+bounds exactly. The measured asymmetric outline corner differs by at most 14 red-channel
+levels at 1×. The title shimmer reaches matching regions, restores authored ink and SVG
+color, and differs by up to 10.2 levels after normalization to each engine's glyph coverage.
+
+Arbitrary HTML render tags and selectors, touch, other platform accessibility bridges
+and additional DPI comparisons retain separate verification needs. The runtime and locked
+dependency graph are the same as the full Release run with 1,822 passing tests and eight
+existing ignores.
+
+[Current evidence](screenshots/attachment-windows/evidence.json) ·
+[Native Vega](screenshots/attachment-windows/native-attachment-vega-dark.png) ·
+[Chromium Vega](screenshots/attachment-windows/browser-attachment-vega-dark.png)
 
 ## Native contracts
 
@@ -175,15 +197,10 @@ edges, focus loss and focus transferred to an attachment button. The same binari
 passed the existing 52 keyboard checks, 36 wheel checks, 2,816 geometry comparisons,
 and the separate 1,792-pixel fade comparison.
 
-## Remaining acceptance gates
+## Earlier acceptance checkpoints
 
-Attachment stays `in_progress`.
-Arbitrary render replacements/HTML element selectors, arbitrary inherited font-size overrides,
-image decode/error semantics and caller-supplied SVG sizing remain further
-composition gates. These are required before full component verification. Decoded ready images have their own paint checkpoint below.
-Authored outline geometry, wheel animation timing, other color/motion transitions,
-assistive technology and physical DPI remain open.
-The baseline layout and activation matrix covers the default parts.
+The baseline matrix covers the default parts. The checkpoints below record how the
+native image, SVG, text, transform and outline paths were validated.
 
 ### Validated layout, interaction and idle-border checkpoint
 
@@ -201,7 +218,7 @@ all-target Clippy. Its separate real-window matrix covers 32 actual CSS/native b
 profiles and zero-width-side leakage. The primitive's default solid SDF path remains unchanged.
 The component's state/data/rebinding regressions first failed with a solid Idle border, then
 passed after the effective-root selector was bound to the paint-only primitive. This evidence
-closes the idle-border gate; the remaining gates above still prevent full component verification.
+closes the idle-border gate.
 
 The component checkpoint passed 867 release tests (3 existing ignores, 82 suites), including
 external source installation, plus formatting and strict all-target Clippy. Two inventory

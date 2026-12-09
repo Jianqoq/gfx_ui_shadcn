@@ -1,0 +1,644 @@
+{
+  "scope": "Windows DX12 desktop, pinned shadcn Base Attachment Nova/Vega light/dark",
+  "pinned_shadcn_source": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "renderer": "6a02d9a69caabc735977262182554dea7464d21e",
+  "native_library_tree": "ea6292ac8ce2ef817b24b72838435f1920b859f3",
+  "browser": "158.0.8127.108",
+  "native": {
+    "windows": [
+      {
+        "kind": "wheel",
+        "case": "nova-light",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "wheel",
+        "case": "nova-dark",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "wheel",
+        "case": "vega-light",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "wheel",
+        "case": "vega-dark",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "base",
+        "case": "nova-light",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "base",
+        "case": "nova-dark",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "base",
+        "case": "vega-light",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "base",
+        "case": "vega-dark",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "fade",
+        "case": "nova-light",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "fade",
+        "case": "nova-dark",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "fade",
+        "case": "vega-light",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "fade",
+        "case": "vega-dark",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "group-focus",
+        "case": "nova-light-ltr",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "group-focus",
+        "case": "nova-light-rtl",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "group-focus",
+        "case": "nova-dark-ltr",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "group-focus",
+        "case": "nova-dark-rtl",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "group-focus",
+        "case": "vega-light-ltr",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "group-focus",
+        "case": "vega-light-rtl",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "group-focus",
+        "case": "vega-dark-ltr",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "group-focus",
+        "case": "vega-dark-rtl",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "image",
+        "case": "nova-light",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "image",
+        "case": "nova-dark",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "image",
+        "case": "vega-light",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "image",
+        "case": "vega-dark",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "svg",
+        "case": "nova-light-direct",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "svg",
+        "case": "nova-light-wrapped",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "svg",
+        "case": "nova-light-authored",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "svg",
+        "case": "nova-dark-direct",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "svg",
+        "case": "nova-dark-wrapped",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "svg",
+        "case": "nova-dark-authored",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "svg",
+        "case": "vega-light-direct",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "svg",
+        "case": "vega-light-wrapped",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "svg",
+        "case": "vega-light-authored",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "svg",
+        "case": "vega-dark-direct",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "svg",
+        "case": "vega-dark-wrapped",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "svg",
+        "case": "vega-dark-authored",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "spinner",
+        "case": "nova-light-direct",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "spinner",
+        "case": "nova-light-wrapped",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "spinner",
+        "case": "nova-light-authored",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "spinner",
+        "case": "nova-dark-direct",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "spinner",
+        "case": "nova-dark-wrapped",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "spinner",
+        "case": "nova-dark-authored",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "spinner",
+        "case": "vega-light-direct",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "spinner",
+        "case": "vega-light-wrapped",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "spinner",
+        "case": "vega-light-authored",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "spinner",
+        "case": "vega-dark-direct",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "spinner",
+        "case": "vega-dark-wrapped",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "spinner",
+        "case": "vega-dark-authored",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "shimmer",
+        "case": "nova-light-ltr",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "shimmer",
+        "case": "vega-dark-rtl",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "shimmer",
+        "case": "nova-dark-reduce",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "shimmer",
+        "case": "vega-light-reduce",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "nova-light-default",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "nova-light-asymmetric",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "nova-light-border",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "nova-light-outside",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "nova-light-inside",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "nova-light-attachment",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "nova-light-in-flow",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "nova-light-positioned",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "nova-light-positive-stack",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "nova-light-negative-stack",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "nova-dark-default",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "nova-dark-asymmetric",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "nova-dark-border",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "nova-dark-outside",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "nova-dark-inside",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "nova-dark-attachment",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "nova-dark-in-flow",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "nova-dark-positioned",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "nova-dark-positive-stack",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "nova-dark-negative-stack",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "vega-light-default",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "vega-light-asymmetric",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "vega-light-border",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "vega-light-outside",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "vega-light-inside",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "vega-light-attachment",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "vega-light-in-flow",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "vega-light-positioned",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "vega-light-positive-stack",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "vega-light-negative-stack",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "vega-dark-default",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "vega-dark-asymmetric",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "vega-dark-border",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "vega-dark-outside",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "vega-dark-inside",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "vega-dark-attachment",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "vega-dark-in-flow",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "vega-dark-positioned",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "vega-dark-positive-stack",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "outline",
+        "case": "vega-dark-negative-stack",
+        "pass": true,
+        "exit": 0
+      }
+    ],
+    "exe_sha256": {
+      "attachment": "907674fa73fcf0c5e71c04060ddcc1c2b2a61f383143413fce584826bb31c5a8",
+      "attachment_fade": "6dd5739c6f2cba17649dd27d43c687d06ebc7711115383410b51fd25563f551f",
+      "attachment_title_shimmer": "0a7b5ccdb68fb63f2cde743b9da6abe136bad07bd936f7c836fc452b810d8efa"
+    }
+  },
+  "native_window_counts": {
+    "wheel": 4,
+    "base": 4,
+    "fade": 4,
+    "group-focus": 8,
+    "image": 4,
+    "svg": 12,
+    "spinner": 12,
+    "shimmer": 4,
+    "outline": 40
+  },
+  "baseline_compare": {
+    "windows": 4,
+    "states": 32,
+    "boxes": 2816,
+    "maximum_geometry_error_px": 0.0
+  },
+  "idle_border_samples": 40,
+  "wheel_offsets": 36,
+  "keyboard_offsets": 52,
+  "fade_samples": [
+    "nova/dark: 448 sampled pixels, max channel delta 1",
+    "nova/light: 448 sampled pixels, max channel delta 1",
+    "vega/dark: 448 sampled pixels, max channel delta 1",
+    "vega/light: 448 sampled pixels, max channel delta 1"
+  ],
+  "matched_svg_geometry_and_rgb_samples": 216,
+  "matched_spinner_bounds": 72,
+  "outline_corner_max_red_delta": 14,
+  "title_shimmer": [
+    "nova-light-ltr: source [[80.15, 0.0], [0.0, 86.2]], native [[76.0, 0.0], [0.0, 76.0]]; restored glyphs and SVG match",
+    "vega-dark-rtl: source [[0.0, 101.31], [99.45, 0.0]], native [[0.0, 95.0], [95.0, 0.0]]; restored glyphs and SVG match",
+    "nova-dark-reduce: source [], native []; restored glyphs and SVG match",
+    "vega-light-reduce: source [], native []; restored glyphs and SVG match"
+  ],
+  "browser_checks_sha256": {
+    "check-attachment-fade": "49cb4c5c9885575ea2600b546b0bd6e97018c1f2fed87a46051b5a8cdb45eb6f",
+    "check-attachment-fallback": "47437d3acea16eb14d3e1fe0fcfd22022af7184414fc4d76203ab2cdab21a744",
+    "check-attachment-group-authored-outline": "589c3a404fceb40f5b95f72e9cbbf5501683c4b87cb2c276b8035466e9982a3b",
+    "check-attachment-group-flex": "b7e41104241ce3bb5da684d6233a0ace7e596cd4e60b0fa0074cc249b305e555",
+    "check-attachment-group-focus": "39954bdc1f301f15d06a06903d06bbdcc01ed3b09b39d90dea7afc29215b5ead",
+    "check-attachment-group-transformed-focus": "c4a02469dff527410a8be6f89910bfb1365dbb16a4881744cc8a48e4ccdbc3e0",
+    "check-attachment-image-cover": "8df0baeb02d2bc841ca5dd454cb1cd7d94c288aa903d43018014c9bb9321aaa3",
+    "check-attachment-keyboard": "956efcf5a80e7eca07bbf5b3318db89d86c786b90c18a53220cd1f8af60e5856",
+    "check-attachment-line-height": "fb8c5c7cf722af1a535b02427a3184703674eb0ed46b4f6fc43e260f8d546e67",
+    "check-attachment-media-spinner": "9453fd13b6870afeb26d237c99ac3d111f2c05c1cb80531a54854c5bb6d66396",
+    "check-attachment-media-svg": "38caaa2e1a54e480a919d9df62338d3ab21a140213cfc363d423b42375740cbd",
+    "check-attachment-snap": "9584a7643fae02373d2610ad22c2b6770e965021089adbf23d578873ac79f7b3",
+    "check-attachment-title-shimmer": "dfbe16c0095aedbc7867c7596d4b85d94a8eca85dd3555a1623c0f1dc98cda46",
+    "check-attachment-wheel-timing": "aa5117d03a0584f7add0f65a3739dae4c86bfc21a0ff9cd6374023c75e62bfa9"
+  },
+  "measurements_sha256": {
+    "tests\\fixtures\\attachment-browser.json": "11fad595135855de049f184fdc173df27dbd5a1389969ca22e5c3d1bb2fc9896",
+    "tests\\fixtures\\attachment-fade-browser.json": "203bd88bd773c0cf5a3ac6016b6fc8d11dad6df0efa62cb38d0daad1bbb47804",
+    "comparison-pure-png.json": "7fbe69c7277b2f6eb031fc4e3a6f713b2dbaa4296598ee2697fe22519eafaddb",
+    "artifacts\\native-current-ledger.json": "0d674a253b09a4b9e83c84fa360303c5eca0e2abcf814bb94457104afba0a739"
+  },
+  "retained_images": {
+    "native-attachment-vega-dark.png": "3ceb3fb8050ec575cbce1c72419d4d910e6fcf3cf22fbbba9bb86ee6a72c922e",
+    "native-nova-light-ltr-early.png": "a678b07e4d3abf93e1886fb202f6c852d72b4d015d4c4505b7af316e77b151de",
+    "native-attachment-idle-nova-light.png": "870374358be0c3aae0f2a7e0301bedc5cefcd132fcb6141b159962a211edff1a",
+    "native-attachment-idle-nova-dark.png": "12213a246488f8fbbfb3224c3891ed8210890a5ac69e44ca4d723f7a1cdc5a41",
+    "native-attachment-idle-vega-light.png": "870374358be0c3aae0f2a7e0301bedc5cefcd132fcb6141b159962a211edff1a",
+    "native-attachment-idle-vega-dark.png": "12213a246488f8fbbfb3224c3891ed8210890a5ac69e44ca4d723f7a1cdc5a41",
+    "browser-attachment-vega-dark.png": "8405667d94b1931f5187d5d938cb70addeb040341be5356b3522a315b77c5435",
+    "browser-nova-light-ltr-early.png": "2dd6ead3977e830e94b398ce1ab364dc3ae4cb3489d81079bc247df87c891fe6",
+    "browser-attachment-idle-nova-light.png": "9cb1c428b4bc4a9afa7061963f789194d5d24b7fa87d146e702d8220c3654271",
+    "browser-attachment-idle-nova-dark.png": "de5662399ec4f3eaf9f72dc97d4d0536eac92647bf7790c2681ba3c6b9f82045",
+    "browser-attachment-idle-vega-light.png": "9cb1c428b4bc4a9afa7061963f789194d5d24b7fa87d146e702d8220c3654271",
+    "browser-attachment-idle-vega-dark.png": "de5662399ec4f3eaf9f72dc97d4d0536eac92647bf7790c2681ba3c6b9f82045"
+  },
+  "scope_differences": [
+    "Measured curved-edge antialiasing is retained as a bounded paint difference at one device pixel per logical pixel.",
+    "Title shimmer paint gain is normalized to each engine's own glyph coverage.",
+    "Arbitrary HTML render tags/selectors, touch, other platform accessibility and additional DPI comparisons retain separate verification."
+  ]
+}

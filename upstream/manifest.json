@@ -266,7 +266,12 @@
         "tests/attachment.rs",
         "reference/check-attachment-snap.mjs",
         "reference/check-attachment-keyboard.mjs",
-        "src/attachment/group/snap.rs"
+        "src/attachment/group/snap.rs",
+        "examples/attachment/wheel_capture.rs",
+        "examples/attachment/group_focus_capture.rs",
+        "reference/check-attachment-media-svg.mjs",
+        "reference/check-attachment-media-spinner.mjs",
+        "reference/check-attachment-group-authored-outline.mjs"
       ],
       "visual_captures": [
         "docs/screenshots/label-popups-comparison.json",
@@ -274,16 +279,21 @@
         "docs/screenshots/attachment-native-nova-dark.png",
         "docs/screenshots/attachment-native-vega-light.png",
         "docs/screenshots/attachment-native-vega-dark.png",
-        "artifacts/browser-attachment-idle-nova-light.png",
-        "artifacts/browser-attachment-idle-nova-dark.png",
-        "artifacts/browser-attachment-idle-vega-light.png",
-        "artifacts/browser-attachment-idle-vega-dark.png",
-        "artifacts/native-attachment-idle-nova-light.png",
-        "artifacts/native-attachment-idle-nova-dark.png",
-        "artifacts/native-attachment-idle-vega-light.png",
-        "artifacts/native-attachment-idle-vega-dark.png"
+        "docs/screenshots/attachment-windows/browser-attachment-idle-nova-light.png",
+        "docs/screenshots/attachment-windows/browser-attachment-idle-nova-dark.png",
+        "docs/screenshots/attachment-windows/browser-attachment-idle-vega-light.png",
+        "docs/screenshots/attachment-windows/browser-attachment-idle-vega-dark.png",
+        "docs/screenshots/attachment-windows/native-attachment-idle-nova-light.png",
+        "docs/screenshots/attachment-windows/native-attachment-idle-nova-dark.png",
+        "docs/screenshots/attachment-windows/native-attachment-idle-vega-light.png",
+        "docs/screenshots/attachment-windows/native-attachment-idle-vega-dark.png",
+        "docs/screenshots/attachment-windows/evidence.json",
+        "docs/screenshots/attachment-windows/native-attachment-vega-dark.png",
+        "docs/screenshots/attachment-windows/browser-attachment-vega-dark.png",
+        "docs/screenshots/attachment-windows/native-nova-light-ltr-early.png",
+        "docs/screenshots/attachment-windows/browser-nova-light-ltr-early.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

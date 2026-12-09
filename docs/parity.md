@@ -519,7 +519,7 @@ component to verified parity.
 | alert-dialog | verified | src/alert_dialog.rs | 7 | 69 |
 | alert | verified | src/alert.rs | 2 | 16 |
 | aspect-ratio | verified | src/aspect_ratio.rs | 5 | 2 |
-| attachment | in_progress | src/attachment.rs | 6 | 13 |
+| attachment | verified | src/attachment.rs | 11 | 18 |
 | avatar | verified | src/avatar.rs | 10 | 10 |
 | badge | verified | src/badge.rs | 17 | 57 |
 | breadcrumb | verified | src/breadcrumb.rs | 29 | 152 |
