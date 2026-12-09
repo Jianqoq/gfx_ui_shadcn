@@ -575,7 +575,7 @@ component to verified parity.
 | tabs | verified | src/tabs.rs | 6 | 24 |
 | textarea | verified | src/textarea.rs | 6 | 8 |
 | toast | verified | src/toast.rs | 4 | 14 |
-| toggle-group | in_progress | src/toggle_group.rs | 11 | 46 |
+| toggle-group | verified | src/toggle_group.rs | 11 | 49 |
 | toggle | verified | src/toggle.rs | 14 | 30 |
 | tooltip | in_progress | src/tooltip.rs | 11 | 40 |
 | trace | in_progress | src/trace.rs | 4 | 8 |
@@ -1241,10 +1241,9 @@ The native regression compares actual item and group bounds, gap, per-side paddi
 corner radii, label font size, icon dimensions and retained pressed state. The DX12 scene exercises
 the same reconfiguration with the selected item focused.
 
-ToggleGroup remains in_progress pending wider custom-child cases, other cross-state transition
-cases, and broader RTL/raster fidelity. The Toolbar composition supplies the root, group and button
-parts used by ToggleGroup. Other Base Toolbar parts and third-party render integrations
-still lack native/browser coverage.
+ToggleGroup passed the Windows desktop value, availability, layout and Toolbar
+matrices. Wider custom children, additional transitions, RTL raster and other
+Toolbar parts retain separate verification needs. [Toggle Group desktop scope](toggle-group.md)
 The shared custom-content route also reaches ToggleGroupItem and preserves item-before-group
 callbacks. The custom content checks above cover that path.
 

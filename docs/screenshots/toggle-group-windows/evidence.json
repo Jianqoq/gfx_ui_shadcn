@@ -1,0 +1,71 @@
+{
+  "scope": "Windows DX12 desktop, pinned Base Nova/Vega light/dark Toggle Group",
+  "pinned_shadcn_source": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "renderer": "6a02d9a69caabc735977262182554dea7464d21e",
+  "native_library_tree": "6b27a00ae478f127c5c39aae36c60f5ad1b06f39",
+  "sources_sha256": {
+    "Cargo.lock": "2b14cb5cf2637ed3c210dd01b9a0577f7a6bddd62f77090719263c91d3c6d5af",
+    "upstream/base/toggle-group.tsx": "2562e00c69ad2ad15e4ce9fdbcf4c9cc42223b7ce7340db0ad3d203f23177c21",
+    "examples/toggle_groups.rs": "645034956db52dd0a3c592acb9ba7bc8fc1d99b8650cfd4db44e8af3166765a2",
+    "examples/toggle_group_values.rs": "1e2056c1d6c236438ec6aa6152e900cf47c4dc2c1d465d7c02a432eb1bd6441c",
+    "examples/toggle_group_layout.rs": "7bb83aeaebd42ffdc6da2e72d77ac59da6d729437ed18d21f707d19ef25f4df4",
+    "examples/toggle_group_toolbar.rs": "ac9754e977c8622b53eb479d6dbff7ca5308a6cf08a7f2404ba983dac6108fac",
+    "examples/toggle_group_availability.rs": "cfde59b50ae713451a8ebe3ef85beeced855b7fc729aa54f523afe64e61bd3b1",
+    "reference/capture-toggle-groups.mjs": "296a9f9153d77c1c04da5356a170e5939199c3ab40b79e4881289f0e5f9f8cca"
+  },
+  "native_windows": 50,
+  "native_binary_sha256": {
+    "toggle_groups": "49e868b7b1924a9a33c3c2f902b0fed57682bca7eedcf7cb8752b420101cc9d3",
+    "toggle_group_values": "53289cddf8b50ffd47c83e3596e81c002cf116ad5737cdb50dc842163ff102e2",
+    "toggle_group_toolbar": "88f9cedae955e05aa44dff30f14d1df74a543dc94696abf2e83301b204f1bfe0",
+    "toggle_group_layout": "897bcd251712e8bfbd245ed67362ff812223bbd52cfa833cda097a750a05a6d0",
+    "toggle_group_availability": "67b755e007b524609c98f896f05236d06cb4a424a369fbdafcdc0def0268a516"
+  },
+  "native_capture_ledger_sha256": "f6320978685d4223742b4f8b8be700ab8b378464dc83e3d5b718d3406c1a6f07",
+  "ordinary_profiles": 2,
+  "ordinary_chromium_metrics_sha256": {
+    "nova": "b3c738361fc6c3108df9e14619eefab35741b2dd21112233feefab9e043dc077",
+    "vega": "3188d2d71f3eaea84441fc7e5d5591f6d693c706c21ca84de0daca1e0f0fd442"
+  },
+  "current_reference_profiles": {
+    "values": {
+      "profiles": 4,
+      "phases": 52,
+      "browser": "158.0.8127.108",
+      "reference_sha256": "49c8508b0f5cc366045b41442e48b4f92baa11a284d14ca998e8e4ab0ebc3cbf",
+      "current_capture_sha256": "49c8508b0f5cc366045b41442e48b4f92baa11a284d14ca998e8e4ab0ebc3cbf"
+    },
+    "toolbar": {
+      "profiles": 12,
+      "phases": 164,
+      "browser": "158.0.8127.108",
+      "reference_sha256": "bde155b711c26f9cd5f9d0b2f44636b1c314e580189c561091e69b7e01ef9338",
+      "current_capture_sha256": "bde155b711c26f9cd5f9d0b2f44636b1c314e580189c561091e69b7e01ef9338"
+    },
+    "layout": {
+      "profiles": 16,
+      "phases": 0,
+      "browser": "158.0.8127.108",
+      "reference_sha256": "34cfd6317e7082e9ccfef5afeb9133f01b9d3b7ad651e10d3b9f64bac66df8c1",
+      "current_capture_sha256": "34cfd6317e7082e9ccfef5afeb9133f01b9d3b7ad651e10d3b9f64bac66df8c1"
+    },
+    "availability": {
+      "profiles": 16,
+      "phases": 228,
+      "browser": "158.0.8127.108",
+      "reference_sha256": "3e15eebccac98f32f0a91764753677ee6ea2533724d22c36c15569b66614041c",
+      "current_capture_sha256": "3e15eebccac98f32f0a91764753677ee6ea2533724d22c36c15569b66614041c"
+    }
+  },
+  "live_layout_settled_checkpoints": 64,
+  "saved_images_sha256": {
+    "native-toggle-group-values-vega-dark.png": "9e67e6ae73e68aedd82868d95b5637eadc00912d8c6a924b44778faefb58db13",
+    "browser-toggle-group-values-vega-dark.png": "881d539b006f3c4145b0c98698f83c836fc5b7baaee4cba5820d5d7d8104cb02"
+  },
+  "release_tests": {
+    "passed": 1821,
+    "ignored": 8,
+    "failures": 0
+  },
+  "strict_release_all_target_clippy": "passed on identical Rust tree"
+}

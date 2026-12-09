@@ -5423,9 +5423,12 @@
         "docs/screenshots/toggle-group-toolbar/browser-toggle-group-toolbar-vega-dark-vertical.png",
         "docs/screenshots/toggle-group-toolbar/native-toggle-group-toolbar-vega-dark-vertical.png",
         "docs/screenshots/toggle-motion/browser-toggle-motion-vega-dark-joined-quarter.png",
-        "docs/screenshots/toggle-motion/native-toggle-motion-vega-dark-joined-quarter.png"
+        "docs/screenshots/toggle-motion/native-toggle-motion-vega-dark-joined-quarter.png",
+        "docs/screenshots/toggle-group-windows/evidence.json",
+        "docs/screenshots/toggle-group-windows/native-toggle-group-values-vega-dark.png",
+        "docs/screenshots/toggle-group-windows/browser-toggle-group-values-vega-dark.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {
