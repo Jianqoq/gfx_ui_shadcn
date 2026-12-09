@@ -290,8 +290,9 @@ pinned source's cached corner/ref measurements; native measurement updates immed
 and comparator have no acceptance exceptions. Rail boxes and corner variables alone do not verify
 thumb raster, focus or arbitrary composition, and the component remains in_progress/unverified.
 Track clicks, thumb drags and shared thumb geometry for duplicate-axis bars have a separate
-desktop comparison. Wheel-listener attachment order and the earlier gates still need review.
-[Duplicate-axis behavior and evidence](scroll-area-duplicate.md)
+desktop comparison. The wheel matrix exercises the effect bindings when tracks start together,
+mount later, or unmount and remount. [Duplicate-axis behavior and evidence](scroll-area-duplicate.md),
+[Wheel attachment](scroll-area-wheel-bindings.md)
 Independent viewport/track direction contexts now have their own source/native matrix; see
 [direction semantics](scroll-area-direction.md).
 

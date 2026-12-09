@@ -1,15 +1,18 @@
 //! Native equivalents of the source's two scrollbar refs. No search/fallback invents a new ref.
 use super::{ScrollOrientation, geometry::BarGeometry};
-use gfx_ui::var::StateCell;
+use gfx_ui::{build::BuildContext, ids::ElementId, var::StateCell};
 use std::{
     cell::{Cell, RefCell},
     rc::{Rc, Weak},
 };
+mod wheel;
+pub(super) use wheel::Route as WheelRoute;
 
 struct Entry {
     axis: Cell<Option<ScrollOrientation>>,
     size: Cell<(f32, f32)>,
     track: Cell<Option<Track>>,
+    wheel: wheel::Part,
 }
 
 #[derive(Clone, Copy)]
@@ -24,6 +27,7 @@ pub(super) struct Rails {
     slots: RefCell<[Option<Weak<Entry>>; 2]>,
     corner: StateCell<(f32, f32)>,
     pub thumb_size: StateCell<(f32, f32)>,
+    wheels: wheel::Bindings,
 }
 fn index(axis: ScrollOrientation) -> usize {
     usize::from(axis == ScrollOrientation::Vertical)
@@ -36,6 +40,7 @@ impl Rails {
             slots: RefCell::new([None, None]),
             corner,
             thumb_size: StateCell::new((16., 16.)),
+            wheels: wheel::Bindings::default(),
         })
     }
     pub fn register(self: &Rc<Self>) -> anyhow::Result<Reference> {
@@ -46,6 +51,7 @@ impl Rails {
                 axis: Cell::new(None),
                 size: Cell::new((0., 0.)),
                 track: Cell::new(None),
+                wheel: wheel::Part::default(),
             }),
         })
     }
@@ -57,6 +63,14 @@ impl Rails {
     pub fn retire(&self) {
         self.alive.set(false);
         self.slots.replace([None, None]);
+        self.wheels.retire();
+    }
+    pub fn install_wheel_commit(
+        self: &Rc<Self>,
+        ctx: &mut BuildContext,
+        root: ElementId,
+    ) -> anyhow::Result<()> {
+        self.wheels.install(self, ctx, root)
     }
     fn current(&self, axis: ScrollOrientation) -> Option<Rc<Entry>> {
         self.slots.borrow()[index(axis)].as_ref()?.upgrade()
@@ -113,6 +127,18 @@ impl Reference {
     pub fn publish_track(&self, track: Option<Track>) {
         self.entry.track.set(track);
     }
+    pub fn stage_wheel(&self, route: Option<WheelRoute>) {
+        if let Some(rails) = self.rails.upgrade().filter(|rails| rails.alive.get()) {
+            rails.wheels.stage(&self.entry, route);
+        }
+    }
+    pub fn visit_wheel_routes(&self, visit: impl FnMut(WheelRoute)) {
+        if let Some(rails) = self.rails.upgrade().filter(|rails| rails.alive.get()) {
+            // Native input can arrive after settled layout and before its next frame callback.
+            rails.wheels.flush(&rails);
+            self.entry.wheel.visit(visit);
+        }
+    }
     pub fn update(
         &self,
         axis: ScrollOrientation,
@@ -155,6 +181,7 @@ impl Reference {
 }
 impl Drop for Reference {
     fn drop(&mut self) {
+        self.entry.wheel.retire();
         if let Some(axis) = self.entry.axis.take()
             && let Some(rails) = self.rails.upgrade()
             && rails.alive.get()

@@ -30,16 +30,17 @@ Viewport offsets and both thumb positions match exactly. The largest thumb lengt
 difference is 0.01515 logical px. Another 180 native windows replayed the previous
 1,212 states with the same comparison results.
 
-The raw comparator records 32 fields across 16 wheel states. In the initial
+The first checkpoint recorded 32 differences across 16 wheel states. In the initial
 Chromium mount the wheel effects of both ScrollBar parts attach to the last track.
 One 40 px wheel over it scrolls 80 px. The earlier track receives neither effect.
-The current native wheel handlers still belong to the individual tracks.
+The native wheel handlers then belonged to the individual tracks.
 
 A separate Chromium check started with only the earlier track and mounted the other
 one later. Each then handled a 40 px wheel once. Starting with both tracks, removing
 the later track and mounting it again left the first track at zero and the new track
 at 40 px. The wheel effect retains the element it bound to across unrelated ref changes.
-[Comparison and capture hashes](screenshots/scroll-area-duplicate/evidence.json)
+[Wheel attachment fix and dynamic comparison](scroll-area-wheel-bindings.md).
+[Original geometry checkpoint and capture hashes](screenshots/scroll-area-duplicate/evidence.json)
 
 ```shell
 node reference/capture-scroll-area-duplicate.mjs

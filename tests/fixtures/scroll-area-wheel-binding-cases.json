@@ -1,0 +1,84 @@
+{
+  "late": [
+    {
+      "op": "initial-base",
+      "rail": "base"
+    },
+    {
+      "op": "mount-extra"
+    },
+    {
+      "op": "mounted-base",
+      "rail": "base"
+    },
+    {
+      "op": "mounted-extra",
+      "rail": "extra"
+    },
+    {
+      "op": "control-extra",
+      "rail": "extra",
+      "kind": "control"
+    },
+    {
+      "op": "cross-extra",
+      "rail": "extra",
+      "kind": "cross"
+    },
+    {
+      "op": "near-end-extra",
+      "rail": "extra",
+      "kind": "near-end"
+    },
+    {
+      "op": "at-end-extra",
+      "rail": "extra",
+      "kind": "at-end"
+    },
+    {
+      "op": "remove-extra"
+    },
+    {
+      "op": "remaining-base",
+      "rail": "base"
+    }
+  ],
+  "remount": [
+    {
+      "op": "initial-base",
+      "rail": "base"
+    },
+    {
+      "op": "initial-extra",
+      "rail": "extra"
+    },
+    {
+      "op": "near-end-extra",
+      "rail": "extra",
+      "kind": "near-end"
+    },
+    {
+      "op": "at-end-extra",
+      "rail": "extra",
+      "kind": "at-end"
+    },
+    {
+      "op": "remove-extra"
+    },
+    {
+      "op": "remaining-base",
+      "rail": "base"
+    },
+    {
+      "op": "restore-extra"
+    },
+    {
+      "op": "restored-base",
+      "rail": "base"
+    },
+    {
+      "op": "restored-extra",
+      "rail": "extra"
+    }
+  ]
+}

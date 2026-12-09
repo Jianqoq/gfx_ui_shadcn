@@ -133,6 +133,7 @@ impl ScrollAreaContext {
         let alive = Rc::new(Cell::new(true));
         let corner = StateCell::new((0., 0.));
         let rails = Rails::new(corner.clone());
+        rails.install_wheel_commit(ctx, root.id())?;
         let lease = Lifetime {
             alive: alive.clone(),
             rails: rails.clone(),

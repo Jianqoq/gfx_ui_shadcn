@@ -1,7 +1,7 @@
 use super::{
     ScrollAreaContext, ScrollOrientation,
     attributes::{Kind, Part},
-    rails::Track,
+    rails::{Track, WheelRoute},
 };
 use crate::{
     bindings::Bindings,
@@ -192,42 +192,22 @@ impl Data {
         let Some(c) = self.context.borrow().clone() else {
             return Ok(false);
         };
-        let s = c.snapshot()?;
-        let horizontal = self.orientation.get_val() == ScrollOrientation::Horizontal;
-        let amount = -if horizontal { x } else { y } * super::WHEEL_PIXELS;
-        if amount == 0. {
-            return Ok(false);
+        let mut s = c.snapshot()?;
+        let mut handled = false;
+        if self.thin.get() {
+            let route = WheelRoute {
+                axis: self.orientation.get_val(),
+                direction: s.direction,
+            };
+            handled = route.apply(&mut s, x, y);
+        } else if let Some(reference) = self.reference.borrow().as_ref() {
+            reference.visit_wheel_routes(|route| handled |= route.apply(&mut s, x, y));
         }
-        let maximum = if horizontal {
-            s.maximum().0
-        } else {
-            s.maximum().1
-        };
-        let direction = if self.thin.get() {
-            s.direction
-        } else {
-            self.direction.get_val()
-        };
-        let rtl = horizontal && direction == Direction::Rtl;
-        let (min, max) = if rtl { (-maximum, 0.) } else { (0., maximum) };
-        let value = if horizontal {
-            s.scroll_left()
-        } else {
-            s.offset.1
-        };
-        if value <= min && amount < 0. || value >= max && amount > 0. {
-            return Ok(false);
+        if handled {
+            c.scroll_to(s.offset.0, s.offset.1)?;
+            c.0.activity.direct_scroll(c.snapshot()?.offset)?;
         }
-        let next =
-            (f64::from(value) + f64::from(amount)).clamp(f64::from(min), f64::from(max)) as f32;
-        if horizontal {
-            c.scroll_to(s.inline_offset(next), s.offset.1)?;
-        } else {
-            c.scroll_to(s.offset.0, next)?;
-        }
-        c.0.activity.direct_scroll(c.snapshot()?.offset)?;
-        // The source prevents a valid rail wheel even when CSS clamps its context-based target.
-        Ok(true)
+        Ok(handled)
     }
 
     fn end_drag(&self, cancelled: bool) -> anyhow::Result<()> {
@@ -360,7 +340,7 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
                 return Ok(());
             }
             let (x, y) = e.remaining_delta();
-            // Source prevents the wheel default only when this rail can move its own axis.
+            // Any listener that accepts the wheel prevents the default for the whole event.
             if d.wheel(x, y)? {
                 e.consume_delta(x, y);
             }

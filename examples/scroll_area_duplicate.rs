@@ -6,16 +6,20 @@ use gfx_ui_shadcn::{
         app::{AppRunner, Window, WindowConfig, WindowFlags},
         automation::{AutomationScenario, UiAutomation},
         build::{BuildContext, Widget, WidgetInit},
-        elements::Rect,
-        input::MouseButton,
+        elements::{DynSlot, DynSlotHandle, Rect},
+        input::{ModifiersState, MouseButton},
+        interaction::PointerEvents,
         layout::StyleExt,
         lib::taffy::Display,
         macros::{app, component},
         prelude::*,
         semantics::{AutomationBounds, AutomationValue},
-        var::{State, WatchHandle},
+        var::{State, StateCell, WatchHandle},
     },
-    scroll_area::{ScrollArea, ScrollAreaProps, ScrollBar, ScrollBarProps, ScrollOrientation},
+    scroll_area::{
+        ScrollArea, ScrollAreaContext, ScrollAreaProps, ScrollBar, ScrollBarProps,
+        ScrollOrientation,
+    },
     style::Style,
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme},
 };
@@ -24,6 +28,8 @@ use sha2::{Digest, Sha256};
 use std::time::Duration;
 
 const REFERENCE: &str = "tests/fixtures/scroll-area-duplicate-browser.json";
+const WHEEL_REFERENCE: &str = "tests/fixtures/scroll-area-wheel-bindings-browser.json";
+const WHEEL_CASES: &str = include_str!("../tests/fixtures/scroll-area-wheel-binding-cases.json");
 
 fn choice() -> (String, String, String) {
     (
@@ -33,15 +39,21 @@ fn choice() -> (String, String, String) {
     )
 }
 
-#[component(hierarchy:area {extra})]
+fn mount_case() -> String {
+    std::env::var("SHADCN_DUPLICATE_MOUNT").unwrap_or_else(|_| "both".into())
+}
+
+#[component(hierarchy:area {extra slot})]
 struct Panel {
     #[child]
     area: ScrollArea<Rect>,
     #[child]
     extra: ScrollBar,
+    #[child]
+    slot: DynSlot,
 }
 
-#[component(hierarchy:root {panel reset status})]
+#[component(hierarchy:root {panel reset near_end at_end toggle status})]
 struct Scene {
     #[child]
     root: Rect,
@@ -50,9 +62,71 @@ struct Scene {
     #[child]
     reset: Button,
     #[child]
+    near_end: Button,
+    #[child]
+    at_end: Button,
+    #[child]
+    toggle: Button,
+    #[child]
     status: Rect,
     #[default(None)]
     watch: Option<WatchHandle>,
+}
+
+fn configure_extra(
+    extra: &mut ScrollBar,
+    ctx: &mut BuildContext,
+    theme: &Theme,
+    area: &ScrollAreaContext,
+    horizontal: bool,
+) -> gfx_ui::errors::Result<()> {
+    extra.configure(
+        ctx,
+        theme,
+        area,
+        ScrollBarProps {
+            orientation: if horizontal {
+                ScrollOrientation::Horizontal
+            } else {
+                ScrollOrientation::Vertical
+            },
+            ..Default::default()
+        },
+    )?;
+    let auto = gfx_ui::lib::taffy::LengthPercentageAuto::auto();
+    if horizontal {
+        extra
+            .inset_left(px(28.))
+            .inset_right(auto)
+            .inset_top(px(83.))
+            .inset_bottom(auto)
+            .width(px(136.))
+            .height(px(20.));
+    } else {
+        extra
+            .inset_left(auto)
+            .inset_right(px(68.))
+            .inset_top(px(16.))
+            .inset_bottom(auto)
+            .width(px(20.))
+            .height(px(112.));
+    }
+    extra.automation_id("extra");
+    extra.thumb_mut().automation_id("extra-thumb");
+    extra.set_pointer_events(PointerEvents::Auto);
+    Ok(())
+}
+
+fn mount_extra(
+    slot: &DynSlotHandle,
+    theme: Theme,
+    area: ScrollAreaContext,
+    horizontal: bool,
+) -> anyhow::Result<()> {
+    slot.set_with::<ScrollBar, _>(move |bar, ctx| {
+        configure_extra(bar, ctx, &theme, &area, horizontal)
+    })?;
+    Ok(())
 }
 
 impl WidgetInit for Scene {
@@ -61,6 +135,7 @@ impl WidgetInit for Scene {
     fn init(self: &mut Box<Self>, ctx: &mut BuildContext, _: ()) -> anyhow::Result<()> {
         let (style, mode, axis) = choice();
         let horizontal = axis == "horizontal";
+        let mount = mount_case();
         let theme = Theme::new(
             if mode == "dark" {
                 Mode::Dark
@@ -109,40 +184,85 @@ impl WidgetInit for Scene {
         base.automation_id("base");
         base.thumb_mut().automation_id("base-thumb");
         let context = area.context();
-        let extra = &mut self.panel.extra;
-        extra.configure(
-            ctx,
-            &theme,
-            &context,
-            ScrollBarProps {
-                orientation: if horizontal {
-                    ScrollOrientation::Horizontal
-                } else {
-                    ScrollOrientation::Vertical
-                },
-                ..Default::default()
-            },
-        )?;
-        let auto = gfx_ui::lib::taffy::LengthPercentageAuto::auto();
-        if horizontal {
-            extra
-                .inset_left(px(28.))
-                .inset_right(auto)
-                .inset_top(px(83.))
-                .inset_bottom(auto)
-                .width(px(136.))
-                .height(px(20.));
+        if mount == "both" {
+            configure_extra(&mut self.panel.extra, ctx, &theme, &context, horizontal)?;
+            self.panel.slot.visible(false);
+            self.near_end.visible(false);
+            self.at_end.visible(false);
+            self.toggle.visible(false);
         } else {
-            extra
-                .inset_left(auto)
-                .inset_right(px(68.))
-                .inset_top(px(16.))
-                .inset_bottom(auto)
-                .width(px(20.))
-                .height(px(112.));
+            self.panel.extra.visible(false);
+            self.panel
+                .slot
+                .position(absolute())
+                .inset_top(px(0.))
+                .inset_left(px(0.))
+                .width(pct(100.))
+                .height(pct(100.));
+            self.panel
+                .slot
+                .surface_mut()
+                .color(gfx_ui::Color::TRANSPARENT);
+            self.panel.slot.set_pointer_events(PointerEvents::None);
+            let slot = self.panel.slot.handle();
+            let shown = StateCell::new(mount == "remount");
+            if shown.get_val() {
+                mount_extra(&slot, theme.clone(), context.clone(), horizontal)?;
+            }
+            let t = theme.clone();
+            let c = context.clone();
+            self.toggle.configure(
+                ctx,
+                &theme,
+                ButtonProps {
+                    label: "Toggle extra",
+                    ..Default::default()
+                },
+                ButtonEvents::new(move |_| {
+                    let next = !shown.get_val();
+                    if next {
+                        mount_extra(&slot, t.clone(), c.clone(), horizontal)?;
+                    } else {
+                        slot.clear()?;
+                    }
+                    shown.set(next);
+                    Ok(())
+                }),
+            )?;
+            self.toggle
+                .position(absolute())
+                .inset_left(px(272.))
+                .inset_top(px(224.))
+                .automation_id("toggle");
+            for (button, id, label, x, inset) in [
+                (&mut self.near_end, "near-end", "Near end", 106., 20.),
+                (&mut self.at_end, "at-end", "End", 212., 0.),
+            ] {
+                let c = context.clone();
+                button.configure(
+                    ctx,
+                    &theme,
+                    ButtonProps {
+                        label,
+                        ..Default::default()
+                    },
+                    ButtonEvents::new(move |_| {
+                        let (x, y) = c.snapshot()?.maximum();
+                        if horizontal {
+                            c.scroll_to(x - inset, 0.)?;
+                        } else {
+                            c.scroll_to(0., y - inset)?;
+                        }
+                        Ok(())
+                    }),
+                )?;
+                button
+                    .position(absolute())
+                    .inset_left(px(x))
+                    .inset_top(px(224.))
+                    .automation_id(id);
+            }
         }
-        extra.automation_id("extra");
-        extra.thumb_mut().automation_id("extra-thumb");
         let value = State::new("[0.0,0.0]".to_owned());
         self.status
             .position(absolute())
@@ -224,6 +344,10 @@ async fn record(
 
 async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     let (style, mode, axis) = choice();
+    let mount = mount_case();
+    if mount != "both" {
+        return capture_mount(ui, &style, &mode, &axis, &mount).await;
+    }
     let scene = format!("duplicate-{axis}");
     let prefix = format!("artifacts/native-scroll-area-{style}-{mode}-{scene}");
     let horizontal = axis == "horizontal";
@@ -273,6 +397,83 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
         serde_json::to_string_pretty(&json!({
             "style":style,"mode":mode,"scene":scene,"phases":phases,
             "capture_completed":true,"reference_sha256":format!("{:x}",Sha256::digest(std::fs::read(REFERENCE)?))
+        }))?,
+    )?;
+    Ok(())
+}
+
+async fn capture_mount(
+    ui: UiAutomation,
+    style: &str,
+    mode: &str,
+    axis: &str,
+    mount: &str,
+) -> anyhow::Result<()> {
+    let scene = format!("wheel-bindings-{axis}-{mount}");
+    let prefix = format!("artifacts/native-scroll-area-{style}-{mode}-{scene}");
+    let horizontal = axis == "horizontal";
+    let cases: Value = serde_json::from_str(WHEEL_CASES)?;
+    let steps = cases[mount]
+        .as_array()
+        .ok_or_else(|| anyhow::anyhow!("Unknown mount case {mount}"))?;
+    ui.wait_for_id("base").visible().await?;
+    let mut phases = Vec::new();
+    for step in steps {
+        let op = step["op"].as_str().unwrap();
+        if let Some(rail) = step["rail"].as_str() {
+            let setup = match step["kind"].as_str() {
+                Some("near-end") => "near-end",
+                Some("at-end") => "at-end",
+                _ => "reset",
+            };
+            ui.find_by_id(setup).await?.click().await?;
+            ui.wait_until_idle(Duration::from_secs(3)).await?;
+            let rect = ui.find_by_id(rail).await?.snapshot().await?.bounds;
+            ui.move_mouse(position(rect, horizontal, 0.72)).await?;
+            let control = step["kind"] == "control";
+            if control {
+                ui.set_modifiers(ModifiersState::CONTROL).await?;
+            }
+            let wheel_horizontal = if step["kind"] == "cross" {
+                !horizontal
+            } else {
+                horizontal
+            };
+            let (x, y) = if wheel_horizontal {
+                (-1., 0.)
+            } else {
+                (0., -1.)
+            };
+            ui.scroll(x, y).await?;
+            if control {
+                ui.set_modifiers(ModifiersState::empty()).await?;
+            }
+        } else {
+            ui.find_by_id("toggle").await?.click().await?;
+        }
+        ui.wait_until_idle(Duration::from_secs(3)).await?;
+        let snapshot = ui.semantics_snapshot().await?;
+        let status = snapshot
+            .nodes
+            .iter()
+            .find(|n| n.automation_id.as_deref() == Some("status"))
+            .and_then(|n| n.value.as_ref());
+        let Some(AutomationValue::Text(offset)) = status else {
+            anyhow::bail!("Missing viewport offset");
+        };
+        let extra = snapshot
+            .nodes
+            .iter()
+            .any(|n| n.automation_id.as_deref() == Some("extra") && n.visible);
+        let frame = format!("{prefix}-{op}.png");
+        ui.screenshot_full().await?.save(&frame)?;
+        phases.push(json!({"op":op,"frame":frame,"state":{"offset":serde_json::from_str::<Value>(offset)?,"extraMounted":extra}}));
+    }
+    std::fs::write(
+        format!("{prefix}.json"),
+        serde_json::to_string_pretty(&json!({
+            "style":style,"mode":mode,"scene":scene,"phases":phases,
+            "capture_completed":true,"reference_sha256":format!("{:x}",Sha256::digest(std::fs::read(WHEEL_REFERENCE)?))
         }))?,
     )?;
     Ok(())

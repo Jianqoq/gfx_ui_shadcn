@@ -2,7 +2,11 @@
 use super::ScrollBar;
 use crate::{
     direction::Direction,
-    scroll_area::{ScrollOrientation, geometry::BarGeometry, rails::Track},
+    scroll_area::{
+        ScrollOrientation,
+        geometry::BarGeometry,
+        rails::{Track, WheelRoute},
+    },
 };
 use gfx_ui::{
     build::Widget, layout::StyleExt, lib::peniko::kurbo::Affine, scene::scene_ctx::SceneCtx,
@@ -60,6 +64,10 @@ pub(super) fn measure(value: &mut ScrollBar, ctx: &mut SceneCtx) -> gfx_ui::erro
     };
     let rails = &c.0.rails;
     reference.update(axis, mounted, (root.size.width, root.size.height))?;
+    reference.stage_wheel((mounted && !thin).then(|| WheelRoute {
+        axis,
+        direction: value.data.direction.get_val(),
+    }));
     let current = reference.is_current(rails, axis);
     let mut changed = if current {
         rails.set_thumb_length(axis, geometry.length)

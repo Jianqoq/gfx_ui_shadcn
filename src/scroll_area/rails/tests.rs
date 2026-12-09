@@ -1,4 +1,72 @@
 use super::*;
+use crate::direction::Direction;
+
+fn installed(part: &Reference) -> Vec<WheelRoute> {
+    let mut routes = Vec::new();
+    part.visit_wheel_routes(|route| routes.push(route));
+    routes
+}
+
+#[test]
+fn simultaneous_wheel_effects_stay_with_the_original_target_across_remount() {
+    let rails = Rails::new(StateCell::default());
+    let axis = ScrollOrientation::Vertical;
+    let route = WheelRoute {
+        axis,
+        direction: Direction::Ltr,
+    };
+    let base = rails.register().unwrap();
+    let extra = rails.register().unwrap();
+    for part in [&base, &extra] {
+        part.update(axis, true, (10., 100.)).unwrap();
+        part.stage_wheel(Some(route));
+    }
+    assert!(installed(&base).is_empty());
+    assert_eq!(installed(&extra), [route, route]);
+
+    extra.update(axis, false, (10., 100.)).unwrap();
+    extra.stage_wheel(None);
+    assert!(installed(&base).is_empty());
+    assert!(installed(&extra).is_empty());
+
+    // The native widget is retained while its source-equivalent host is replaced.
+    extra.update(axis, true, (10., 100.)).unwrap();
+    extra.stage_wheel(Some(route));
+    assert!(installed(&base).is_empty());
+    assert_eq!(installed(&extra), [route]);
+}
+
+#[test]
+fn changing_one_effect_rebinds_it_without_moving_an_unrelated_listener() {
+    let rails = Rails::new(StateCell::default());
+    let axis = ScrollOrientation::Horizontal;
+    let ltr = WheelRoute {
+        axis,
+        direction: Direction::Ltr,
+    };
+    let rtl = WheelRoute {
+        axis,
+        direction: Direction::Rtl,
+    };
+    let earlier = rails.register().unwrap();
+    earlier.update(axis, true, (100., 10.)).unwrap();
+    earlier.stage_wheel(Some(ltr));
+    assert_eq!(installed(&earlier), [ltr]);
+
+    let later = rails.register().unwrap();
+    later.update(axis, true, (80., 20.)).unwrap();
+    later.stage_wheel(Some(ltr));
+    assert_eq!(installed(&earlier), [ltr]);
+    assert_eq!(installed(&later), [ltr]);
+
+    earlier.stage_wheel(Some(rtl));
+    assert!(installed(&earlier).is_empty());
+    assert_eq!(installed(&later), [ltr, rtl]);
+    drop(earlier);
+    assert_eq!(installed(&later), [ltr]);
+    rails.retire();
+    assert!(installed(&later).is_empty());
+}
 
 #[test]
 fn an_earlier_bar_does_not_supply_pointer_geometry_after_the_current_ref_is_removed() {
