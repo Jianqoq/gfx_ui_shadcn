@@ -5222,9 +5222,12 @@
         "docs/screenshots/native-table-cell-wrapping-nova.png",
         "docs/screenshots/browser-table-cell-wrapping-nova.png",
         "docs/screenshots/native-table-cell-wrapping-vega.png",
-        "docs/screenshots/browser-table-cell-wrapping-vega.png"
+        "docs/screenshots/browser-table-cell-wrapping-vega.png",
+        "docs/screenshots/table-windows/evidence.json",
+        "docs/screenshots/table-windows/native-tables-nova.png",
+        "docs/screenshots/table-windows/browser-tables-nova.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

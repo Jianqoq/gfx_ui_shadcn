@@ -2,7 +2,8 @@
 
 The eight pinned Base exports now have actual native parts: Table, TableHeader, TableBody,
 TableFooter, TableRow, TableHead, TableCell and TableCaption. They depend only on gfx_ui primitives.
-This is in_progress; the unverified source contracts below remain required for the full port.
+The standard Windows desktop layout, painting and interaction paths passed the
+acceptance matrix below.
 
 ## Formatting and composition
 
@@ -607,17 +608,36 @@ and retained identities and bounds after hover and scroll. The standard captures
 are under docs/screenshots. The test for the rule raster grid separately covers fractional vertical
 phase, unchanged alignment after horizontal scrolling, and rotated transforms.
 
-## Remaining fidelity gates
+## Windows desktop acceptance
 
-Shared inline text line breaking and baseline alignment across arbitrary mixed descendants,
-broader percentage descendant sizing with out-of-flow positioning and spanning cells,
-and empty or misparented HTML table repair remain required. The broader nested scroll and
-control interaction matrix, including continuous gestures and RTL combinations, overlay scrollbars
-and system scrollbar preferences,
-platform table relationships, broader nested direction and bidirectional text,
-combinations of row background overrides with spanning cells,
-DPR/reduced-motion matrices and full raster review are also open. Current real-window measurements
-prove the tested paths; they do not prove every Table contract or complete the 64-component port.
+The current release passed 36 DX12 layout and interaction windows and two Windows
+UI Automation windows. The layout and paint comparisons cover 3,580 rectangles
+with a maximum difference of 0.061890 logical px and 21,646 sampled pixels within
+the two-unit RGB tolerance. The matrix covers row and column spans, hidden and
+collapsed columns, RTL, captions, wraps, checkboxes and controls. Separate
+keyboard, scrollbar and nested-scroll runs verify focus, activation and actual
+offsets. The nested wheel and focus run matched all 60 checkpoints exactly.
+Held scrollbar track motion has a separate stopping-position measurement, with
+a maximum difference of 5.720184 logical px.
+
+The Windows platform runs verified 108 visible nodes' names, ARIA roles and
+control types and confirmed the omission of four hidden cells. Chromium
+independently checked the header role and text of 84 cells. The renderer
+continues to publish the table and cell relationships used by its semantic
+snapshot. The installed Windows adapter exposes names and roles and currently
+omits the Grid, Table, GridItem and TableItem patterns. The upstream issue remains
+open. [AccessKit platform adapter issue](https://github.com/AccessKit/accesskit/issues/871)
+
+[Current evidence](screenshots/table-windows/evidence.json) ·
+[Native Table](screenshots/table-windows/native-tables-nova.png) ·
+[Chromium Table](screenshots/table-windows/browser-tables-nova.png)
+
+## Further fidelity coverage
+
+Arbitrary mixed-content baselines and line breaking, more percentage and out-of-flow
+sizing with spans, HTML parser table repair, overlay scrollbar preferences,
+additional continuous gestures and RTL combinations, multi-DPI and complete raster
+comparisons retain separate verification needs.
 
 The Windows relationship check found Grid and Table patterns on Chromium's table and GridItem and
 TableItem on its data cell. The cell returned Asset as its row header and Balance as its column

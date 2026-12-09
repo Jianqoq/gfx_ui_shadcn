@@ -1,0 +1,152 @@
+{
+  "scope": "Windows DX12 desktop and Windows UI Automation, pinned shadcn Base Nova/Vega light/dark",
+  "pinned_shadcn_source": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "renderer": "6a02d9a69caabc735977262182554dea7464d21e",
+  "native_library_tree": "6b27a00ae478f127c5c39aae36c60f5ad1b06f39",
+  "sources_sha256": {
+    "upstream/base/table.tsx": "77d15e11fcf1fb2f5e1b814aa64868e7644bb59c5e1498ecb93bcbdca1c7a070",
+    "Cargo.lock": "2b14cb5cf2637ed3c210dd01b9a0577f7a6bddd62f77090719263c91d3c6d5af",
+    "examples/tables.rs": "6e988f84fd752dccfe41e01e47da2546781d03e72f636e233f1afcd4d4ef391b",
+    "examples/support/table_fixture.rs": "731d041e2c6943dc791fd209221484462f5aa4d5dcd16e53ed9aa80fad55b070",
+    "tools/compare_tables.py": "def67e200525ad7ad9c50dfc9e8495054a71b759aca5babac0b3cc40062f7148",
+    "tools/compare_table_nested_scroll.py": "6ad9c1c75132b6e48d885f4fea1af09647d81195552b8eed3703ac24619a4636",
+    "tools/compare_table_keyboard.py": "b1067275678b9dd7947501c569a19776ae86425646f2c0cd424f2794f290bb3a",
+    "tools/compare_table_scrollbar.py": "708cec02c4e59564ef0c8f5e1843b4899de17f8e5926537c1704f9439380824f",
+    "tools/compare_table_dual_scroll.py": "2ce4a443495c225a456ee1b463b4e89bdc7321fd44217501778e4671abff5e8a",
+    "tools/capture_table_uia_names.ps1": "12dc962dc59d85377b1d37651f6298a6c337233ce6642771b26cf0b6eb891744",
+    "reference/capture-tables.mjs": "f8304a9ed8f2ece4683eceed5d54e21ef6e5bd23ddd7bce7b23d287331cf8366",
+    "reference/capture-table-header-roles.mjs": "cc87f7860d2f817ef0483aaab00c32b9968c1d8bdcbb4d9e96312ca9abd41974"
+  },
+  "native_executable_sha256": "208586c1ccb7134d783dfcdc9cf3a74251c53e08e2f21db7b1607d8e227bd7f9",
+  "native_matrix_windows": 36,
+  "native_uia_windows": 2,
+  "native_report_ledger_sha256": "7aa7ccd8e9b815e287742f4d60479223759a89b5ece368659317be616140cdb2",
+  "chromium_version": "158.0.8127.108",
+  "chromium_standard_report_sha256": {
+    "locked": "b039f81366e48b9b3e5c84d1535817d9334d07bb6eb78144adb7cdfdcb97bc56",
+    "refreshed": "b039f81366e48b9b3e5c84d1535817d9334d07bb6eb78144adb7cdfdcb97bc56"
+  },
+  "chromium_other_reports_sha256": {
+    "browser-table-block-sizing.json": "c3e0f449ea1a7f0d9d2e25203f35a6e4e958d6c2b40adade209af92b09421be6",
+    "browser-table-caption-sizing.json": "6db82f1f89beaf0f00450d4897881c2300b7e6469d4a932201d671bca2e5efcd",
+    "browser-table-cell-wrapping.json": "be92f4e9090be9ae7e5aa806bb0f127edfdfe194afa0769800337f778e127fa3",
+    "browser-table-column-collapse.json": "af009512e9f13be45606632e705ee5507394960fae71d194c06f1603df6238a9",
+    "browser-table-column-paint.json": "552ac8bbd2d7178fb8a7b5d8e1fd602f380820d74e8baad4cb3030fc2bcc8f18",
+    "browser-table-columns.json": "39a362ba57f3c7e4306e67793d2b4ef43a77bc2b86b17faea115885f807a8e6d",
+    "browser-table-controls.json": "c447efdcc88dc3f87d8ff8240b47f21253d54853f3c75edb78674643e7a6b7e9",
+    "browser-table-dual-scroll.json": "ca584e08c59e654150f22fe4d2412485b9e2a6c330d97e7b1f97f8498c3da39e",
+    "browser-table-keyboard.json": "687135c8e292178b667cda060872fb5a7fcf0756d7eaf1a04cbef4fc10f0fa87",
+    "browser-table-mixed-flow.json": "660b48c5f6c37f8c9b3c9c248e9bb242ae6d9f980a968a6cd0f2b59bf0901eff",
+    "browser-table-nested-scroll.json": "95c749cc568634e575a2cb56920de6c9c372f6b689d4ba695af0467fc1576995",
+    "browser-table-rtl.json": "f1d87ed3c62f68a9b094aa7fd627dae2a508ac409fe428c7e46d2cde815f1b9e",
+    "browser-table-scrollbar.json": "1e83a00426918beb784050f8e98577f0562c7480a3f57e2b3408cc165073ebe4",
+    "browser-table-sections.json": "52635796f8fabc60dfd52ec045cd4c1478be054d3e03de17ab966a266334d30f",
+    "browser-table-sizing.json": "89bd880ca786191578be45122799458d59743154f21855ce88ebdf9b4421c571",
+    "browser-table-spans.json": "ab0cbb9141f96f89e295041b4044081a9d6f46799fa8acf79dfaed0ddd7ab8af"
+  },
+  "chromium_header_role_and_text_cells": 84,
+  "measured_layout_rectangles": 3580,
+  "maximum_layout_delta_logical_px": 0.06189,
+  "layout_and_part_paint_samples": 21646,
+  "layout_paint_and_input_comparisons": {
+    "standard": [
+      "Table: 316 native/browser boxes; maximum raw delta 0.061890px",
+      "Table: 22 actual paint samples matched (2 levels/channel tolerance)"
+    ],
+    "row-spans": [
+      "Table: 288 native/browser boxes; maximum raw delta 0.036987px",
+      "Table: 12 actual paint samples matched (2 levels/channel tolerance)"
+    ],
+    "sections": [
+      "Table: 180 native/browser boxes; maximum raw delta 0.000000px",
+      "Table: 20 actual paint samples matched (2 levels/channel tolerance)"
+    ],
+    "controls": [
+      "Table: 76 native/browser boxes; maximum raw delta 0.036026px",
+      "Table: 36 actual paint samples matched (2 levels/channel tolerance)"
+    ],
+    "rtl": [
+      "Table: 296 native/browser boxes; maximum raw delta 0.036987px",
+      "Table: 44 actual paint samples matched (2 levels/channel tolerance)",
+      "Table: 20 text alignment samples matched (2 logical pixels tolerance)"
+    ],
+    "columns": [
+      "Table: 396 native/browser boxes; maximum raw delta 0.020828px",
+      "Table: 264 actual paint samples matched (2 levels/channel tolerance)"
+    ],
+    "column-collapse": [
+      "Table: 516 native/browser boxes; maximum raw delta 0.011719px",
+      "Table: 17924 actual paint samples matched (2 levels/channel tolerance)",
+      "Table: 8 text alignment samples matched (2 logical pixels tolerance)"
+    ],
+    "column-paint": [
+      "Table: 288 native/browser boxes; maximum raw delta 0.000000px",
+      "Table: 3084 actual paint samples matched (2 levels/channel tolerance)"
+    ],
+    "inline-sizing": [
+      "Table: 456 native/browser boxes; maximum raw delta 0.014221px",
+      "Table: 24 actual paint samples matched (2 levels/channel tolerance)"
+    ],
+    "block-sizing": [
+      "Table: 208 native/browser boxes; maximum raw delta 0.025909px",
+      "Table: 20 actual paint samples matched (2 levels/channel tolerance)"
+    ],
+    "caption-sizing": [
+      "Table: 244 native/browser boxes; maximum raw delta 0.014648px",
+      "Table: 68 text alignment samples matched (2 logical pixels tolerance)"
+    ],
+    "cell-wrapping": [
+      "Table: 184 native/browser boxes; maximum raw delta 0.015625px",
+      "Table: 100 text alignment samples matched (2 logical pixels tolerance)"
+    ],
+    "mixed-flow": [
+      "Table: 132 native/browser boxes; maximum raw delta 0.011719px",
+      "Table: 196 actual paint samples matched (2 levels/channel tolerance)"
+    ],
+    "keyboard": [
+      "Table keyboard: 56 focus/offset observations, maximum scroll delta 0.178711px",
+      "Table keyboard: 112 focus outline samples matched (2 levels/channel tolerance)"
+    ],
+    "scrollbar": [
+      "Table scrollbar: 16 gutter layouts, 44 pointer/keyboard checks; maximum offset delta 1.000000px",
+      "Table scrollbar: 252 track and thumb pixel samples matched (2 levels/channel tolerance)",
+      "Table scrollbar: 12 centered 9px thumb spans matched within one raster row",
+      "Table scrollbar: 4 held endpoint and track sequences matched the browser checkpoints; maximum track stopping delta 5.720184px"
+    ],
+    "dual-scroll": [
+      "Table dual scroll: 16 layouts (0.0000px maximum geometry delta), 88 input checks (1.0000px maximum offset delta), 216 chrome samples"
+    ],
+    "nested-scroll": [
+      "Nested Table: 60 wheel/focus checks, 0.0000px maximum offset delta"
+    ]
+  },
+  "windows_uia_name_role_and_type": {
+    "nova": {
+      "style": "nova",
+      "verified": 54,
+      "hidden": 2,
+      "pattern_counts": {}
+    },
+    "vega": {
+      "style": "vega",
+      "verified": 54,
+      "hidden": 2,
+      "pattern_counts": {}
+    }
+  },
+  "windows_platform_table_patterns_boundary": {
+    "windows_adapter_version": "0.35.2",
+    "grid_table_and_cell_relationship_patterns_observed": false,
+    "upstream_issue": "https://github.com/AccessKit/accesskit/issues/871"
+  },
+  "saved_images_sha256": {
+    "native-tables-nova.png": "77d85d061c92039f6272bcaefac27ae008a249f97bd713a20c5e3602a5bd84fe",
+    "browser-tables-nova.png": "4f34ebcd8bd72a14f70e28286ffacfd14580ad104999f263888cd9d7426c903f"
+  },
+  "release_tests": {
+    "passed": 1821,
+    "ignored": 8,
+    "failures": 0
+  },
+  "strict_release_all_target_clippy": "passed on identical Rust tree"
+}
