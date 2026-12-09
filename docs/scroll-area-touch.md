@@ -125,11 +125,9 @@ recognition ends the pending pan, matching the desktop browser's observed touch 
 
 The sequence oracle sends the same Win32 touch frames to the native component and to a
 dedicated Chromium test window. CDP emulation missed scroll recognition from the second
-finger alone even with Chromium prediction disabled. Windows reserves three-finger swipes
-for desktop gestures, and the three-finger injection lost fixture focus. Desktop verification
-of a gesture that starts with three or more contacts remains open. The staggered joins
-below start with two contacts and keep the fixture focused.
-[Windows touch gestures](https://support.microsoft.com/en-us/windows/hardware/input-devices/touch-gestures-for-windows)
+finger alone even with Chromium prediction disabled. The direct Windows comparison below
+identifies which starts reach the application. The staggered joins start with two contacts
+and keep the fixture focused.
 
 The earlier expanded comparison matched all 36 paths and their 220 held samples at 96 DPI with
 default Chromium prediction and with prediction disabled. Moving either contact past
@@ -329,6 +327,24 @@ in the controlled run to 53 px. Closing the fingers changed the final offset
 from 53 px to 45 px with the page scale at its 1.0 minimum. The evidence records
 these browser-host page zoom results separately from Scroll Area panning.
 [Pinch inputs and measurements](screenshots/scroll-area-fling/pinch-evidence.json)
+
+## Windows ownership of simultaneous touches
+
+The same Win32 touch injection produced 16 matching held samples across four
+short simultaneous starts with three or four contacts. The view stayed at
+`[50, 100]` through release in both fixtures. Chromium received zero document
+touch events. A two-finger control delivered seven document touch events and
+advanced both views to `[50, 130]`, with all five held samples matching.
+
+Longer simultaneous three- and four-finger swipes transferred foreground
+ownership from Chromium to the Windows shell at the fourth frame, with the
+fingers 27 px above their starting positions. The input guard stopped each
+replay at that frame. Windows documents that its touchscreen shortcuts can
+reserve three- and four-finger interactions. Component behavior when Windows
+delivers these simultaneous starts with its shortcuts disabled still needs a
+paired native and browser capture.
+[Windows touch gestures](https://support.microsoft.com/en-us/windows/hardware/input-devices/touch-gestures-for-windows)
+[Input, scroll states and foreground evidence](screenshots/scroll-area-fling/windows-gesture-ownership-evidence.json)
 
 ## Interrupting touch inertia
 
