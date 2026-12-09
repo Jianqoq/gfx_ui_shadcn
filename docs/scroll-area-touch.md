@@ -187,6 +187,39 @@ python tools/compare_scroll_area_fling.py --sequence --without-prediction
 python tools/compare_scroll_area_fling.py --sequence
 ```
 
+## Direction lock during two-contact starts
+
+Scroll Area uses the leading contact's displacement from its original down position
+to select the horizontal or vertical axis. The centroid and each contact's slop
+correction still supply the actual scroll distance. For a frame with two move
+notifications, the direction decision sees the leading contact at the position
+available at each notification before filtering its share of the scroll delta.
+Changing the contacts can still rebase the scrolling centroid. The direction
+decision keeps its original down position.
+[Chromium direction lock](https://chromium.googlesource.com/chromium/src.git/+/0917ec4328dc20b59887d78f76b9f075e12e5f7f/ui/events/gesture_detection/snap_scroll_controller.cc#54)
+
+Previously the direction decision used the centroid too. With the leading contact's
+first movement at 15 by 22 px, the intermediate centroid moved about 13 px, below
+the 15 px direction threshold. The first partial scroll escaped the vertical lock
+and left a 3 px horizontal offset. Selecting the axis before applying the partial
+delta fixes that early displacement while preserving the vertical delta.
+
+Windows DX12 at 96 DPI matches Chromium in all 96 paths and 440 held samples with
+default prediction and with prediction disabled. The 16 added paths cover vertical
+and horizontal starts, a nonzero scroll position and reversed notification order.
+A separate replay of the full spread and drag preserves the original scroll axis
+through release and matches Chromium with page magnification disabled. All 28
+native release endpoints match their prior capture.
+[Direction-lock comparisons](screenshots/scroll-area-fling/direction-lock-evidence.json)
+
+Starting with two contacts makes it possible to introduce a third and fourth contact
+while the Windows test window keeps focus. Those longer paths still expose a
+membership timing difference. When the third contact joins, the observed native
+offset is 30 px where Chromium has already reached 33 px. The browser records both
+existing contacts' movement before the third contact's down event. The native
+handler applies only the first reported contact's movement with the old count.
+The three- and four-contact paths settle 3 and 4 px short of Chromium, respectively.
+
 ## Interrupting touch inertia
 
 In the first mixed-input trace, a touch elsewhere in the window stopped Chromium at

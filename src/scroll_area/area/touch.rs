@@ -56,9 +56,9 @@ impl TouchPan {
                         }
                         registry.touch_route(owner, event.origin_path())
                     });
-                    input.replace(
-                        route.map(|route| Pan::new(position, route, time, event.points())),
-                    );
+                    input.replace(route.map(|route| {
+                        Pan::new(position, route, time, event.points(), event.reported_id())
+                    }));
                 }
                 TouchPhase::Moved => {
                     // Release the gesture borrow before scroll observers can change visibility.
@@ -155,7 +155,7 @@ enum Rail {
 }
 
 impl Rail {
-    fn delta(&mut self, total: Vec2, delta: Vec2) -> Vec2 {
+    fn observe(&mut self, total: Vec2) {
         let (x, y) = (total.x.abs(), total.y.abs());
         if matches!(self, Self::Pending) && total.hypot2() > TOUCH_SLOP * TOUCH_SLOP {
             if x > y * RAIL_RATIO && y < 2. * TOUCH_SLOP {
@@ -166,6 +166,9 @@ impl Rail {
                 *self = Self::Free;
             }
         }
+    }
+
+    fn constrain(&mut self, delta: Vec2) -> Vec2 {
         let (accumulated, horizontal) = match self {
             Self::Horizontal(distances) => (distances, true),
             Self::Vertical(distances) => (distances, false),
@@ -192,8 +195,14 @@ impl Rail {
     }
 }
 
+#[derive(Clone, Copy)]
+struct DirectionContact {
+    id: u32,
+    down: (f32, f32),
+}
+
 struct Pan {
-    origin: Vec2,
+    direction_contact: Option<DirectionContact>,
     previous: Vec2,
     recognized: bool,
     rail: Rail,
@@ -215,11 +224,20 @@ impl Pan {
         route: Vec<TouchViewport>,
         time: Option<Duration>,
         points: &[TouchPoint],
+        first_notification: Option<u32>,
     ) -> Self {
         let mut velocity = ContactVelocity::default();
         velocity.record(time, points.iter().copied());
+        let direction_contact = points
+            .iter()
+            .find(|point| Some(point.id) == first_notification)
+            .or_else(|| points.first())
+            .map(|point| DirectionContact {
+                id: point.id,
+                down: point.origin,
+            });
         Self {
-            origin,
+            direction_contact,
             previous: origin,
             recognized: false,
             rail: Rail::Pending,
@@ -303,21 +321,20 @@ impl Pan {
         };
         self.velocity
             .change_contacts(time, &self.contacts, points, reported_id, released);
-        self.set_contacts(points);
         let mut frame_delta = Vec2::ZERO;
         if first_delta != Vec2::ZERO {
-            frame_delta += self
-                .rail
-                .delta(self.origin - (self.previous - before), first_delta);
+            self.observe_direction(points, reported_id);
+            frame_delta += self.rail.constrain(first_delta);
         }
         if pending_lift {
             self.start_scrolling(frame_delta);
         }
 
-        self.rebase(position);
+        self.set_contacts(points);
+        self.previous = position;
         if after != Vec2::ZERO {
-            self.origin += after;
-            frame_delta += self.rail.delta(after, after);
+            self.observe_direction(points, None);
+            frame_delta += self.rail.constrain(after);
         }
         if frame_delta == Vec2::ZERO && !pending_lift {
             return None;
@@ -333,9 +350,36 @@ impl Pan {
         self.contacts.extend_from_slice(points);
     }
 
-    fn rebase(&mut self, position: Vec2) {
-        self.origin = position;
-        self.previous = position;
+    fn observe_direction(&mut self, points: &[TouchPoint], first_notification: Option<u32>) {
+        if !matches!(self.rail, Rail::Pending) {
+            return;
+        }
+        // Chromium snaps from the leading pointer's displacement from the original down.
+        // The centroid and each contact's slop still determine the scroll displacement.
+        if let Some(contact) = self.direction_contact {
+            if let Some(point) = points.iter().find(|point| point.id == contact.id) {
+                let position = if first_notification.is_some_and(|id| id != contact.id) {
+                    point.previous_position
+                } else {
+                    point.position
+                };
+                self.rail.observe(point_delta(contact.down, position));
+                return;
+            }
+            if first_notification.is_some()
+                && let Some(point) = self.contacts.iter().find(|point| point.id == contact.id)
+            {
+                self.rail.observe(point_delta(contact.down, point.position));
+                return;
+            }
+        }
+        if let Some(point) = points.first() {
+            let down = self
+                .direction_contact
+                .map_or(point.origin, |contact| contact.down);
+            self.direction_contact = Some(DirectionContact { id: point.id, down });
+            self.rail.observe(point_delta(down, point.position));
+        }
     }
 
     fn update(
@@ -355,18 +399,22 @@ impl Pan {
         let raw = std::mem::replace(&mut self.previous, position) - position;
         let claim = !self.recognized;
         let (delta, first_position) = if claim {
-            initial_scroll(points, reported_id, position, raw)?
+            let Some(first) = initial_scroll(points, reported_id, position, raw) else {
+                self.observe_direction(points, None);
+                return None;
+            };
+            first
         } else {
             (raw, position)
         };
-        let delta = self.rail.delta(self.origin - first_position, delta);
+        let split = first_position != position;
+        self.observe_direction(points, if split { reported_id } else { None });
+        let delta = self.rail.constrain(delta);
         // Chromium applies the scroll updates sharing a frame together. Its first
         // update still decides which viewport owns the gesture.
-        let frame_delta = if first_position != position {
-            delta
-                + self
-                    .rail
-                    .delta(self.origin - position, first_position - position)
+        let frame_delta = if split {
+            self.observe_direction(points, None);
+            delta + self.rail.constrain(first_position - position)
         } else {
             delta
         };

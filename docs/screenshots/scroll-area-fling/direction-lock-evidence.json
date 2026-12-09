@@ -1,0 +1,479 @@
+{
+  "scope": "Windows DX12 at 96 DPI, desktop Scroll Area contact paths",
+  "previous_shadcn": "8d040f4485fda34ab85231c13af6e62cfe2f4db4",
+  "renderer": "dd47f940780d9eba6aff5da2bbef44e2cad9aac6",
+  "chromium": "158.0.8127.108",
+  "fixture_sha256": "35fde38c6bf8dc8317e950e3ec5314fb811d89c2365b52b3fc311828d9bc260d",
+  "native_executable_sha256": "01e2d02cfee3f08e7149344ca5ae35ec406d93bfd86ed790df94943545b3ec67",
+  "matrix": {
+    "-default": {
+      "paths": 96,
+      "held_samples": 440,
+      "held_or_settled_differences": 0,
+      "chromium_capture_sha256": "422cc80aac9de74eff4a6e166964257545337011fae208459f8ddd5c874d4de2"
+    },
+    "-raw": {
+      "paths": 96,
+      "held_samples": 440,
+      "held_or_settled_differences": 0,
+      "chromium_capture_sha256": "422cc80aac9de74eff4a6e166964257545337011fae208459f8ddd5c874d4de2"
+    }
+  },
+  "examples_in_nova_light": {
+    "spread-vertical-start": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        16.0
+      ],
+      [
+        0.0,
+        38.0
+      ]
+    ],
+    "spread-vertical-interior": [
+      [
+        50.0,
+        100.0
+      ],
+      [
+        50.0,
+        116.0
+      ],
+      [
+        50.0,
+        138.0
+      ]
+    ],
+    "spread-vertical-reverse-order": [
+      [
+        50.0,
+        100.0
+      ],
+      [
+        50.0,
+        116.0
+      ],
+      [
+        50.0,
+        138.0
+      ]
+    ],
+    "spread-horizontal-start": [
+      [
+        50.0,
+        100.0
+      ],
+      [
+        66.0,
+        100.0
+      ],
+      [
+        88.0,
+        100.0
+      ]
+    ]
+  },
+  "full_spread_and_pan_without_page_zoom": {
+    "previous_native": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        3.0,
+        16.0
+      ],
+      [
+        3.0,
+        38.0
+      ],
+      [
+        3.0,
+        62.0
+      ]
+    ],
+    "native": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        16.0
+      ],
+      [
+        0.0,
+        38.0
+      ],
+      [
+        0.0,
+        62.0
+      ]
+    ],
+    "chromium": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        16
+      ],
+      [
+        0,
+        38
+      ],
+      [
+        0,
+        62
+      ]
+    ]
+  },
+  "release_paths": {
+    "paths": 28,
+    "native_endpoint_regressions": 0,
+    "chromium_endpoint_differences": 12
+  },
+  "follow_up_more_contacts": {
+    "third-joins-after-vertical-pan": {
+      "physical_input": "Sequential joins in Win32 touch frames",
+      "browser_scale": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "chromium": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          33
+        ],
+        [
+          0,
+          43
+        ],
+        [
+          0,
+          47
+        ]
+      ],
+      "native": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          17.0
+        ],
+        [
+          0.0,
+          30.0
+        ],
+        [
+          0.0,
+          41.0
+        ],
+        [
+          0.0,
+          44.0
+        ]
+      ],
+      "chromium_settled": [
+        0,
+        47
+      ],
+      "native_settled": [
+        0.0,
+        44.0
+      ],
+      "input_case": {
+        "id": "third-joins-after-vertical-pan",
+        "fixture": "far",
+        "outer": [
+          0,
+          0
+        ],
+        "origin": [
+          100,
+          113
+        ],
+        "frames": [
+          [
+            [
+              0,
+              -35,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              -35,
+              -24
+            ],
+            [
+              1,
+              0,
+              -24
+            ]
+          ],
+          [
+            [
+              0,
+              -35,
+              -40
+            ],
+            [
+              1,
+              0,
+              -40
+            ],
+            [
+              2,
+              35,
+              -24
+            ]
+          ],
+          [
+            [
+              0,
+              -35,
+              -56
+            ],
+            [
+              1,
+              0,
+              -56
+            ],
+            [
+              2,
+              35,
+              -24
+            ]
+          ],
+          [
+            [
+              0,
+              -35,
+              -56
+            ],
+            [
+              1,
+              0,
+              -56
+            ],
+            [
+              2,
+              35,
+              -35
+            ]
+          ]
+        ]
+      },
+      "chromium_join_notification_order": [
+        {
+          "event": "touchmove",
+          "active_ids": [
+            0,
+            1
+          ],
+          "changed_ids": [
+            0,
+            1
+          ]
+        },
+        {
+          "event": "touchstart",
+          "active_ids": [
+            0,
+            1,
+            2
+          ],
+          "changed_ids": [
+            2
+          ]
+        }
+      ]
+    },
+    "fourth-joins-after-vertical-pan": {
+      "physical_input": "Sequential joins in Win32 touch frames",
+      "browser_scale": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "chromium": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          33
+        ],
+        [
+          0,
+          43
+        ],
+        [
+          0,
+          49
+        ]
+      ],
+      "native": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          17.0
+        ],
+        [
+          0.0,
+          30.0
+        ],
+        [
+          0.0,
+          39.0
+        ],
+        [
+          0.0,
+          45.0
+        ]
+      ],
+      "chromium_settled": [
+        0,
+        49
+      ],
+      "native_settled": [
+        0.0,
+        45.0
+      ],
+      "input_case": {
+        "id": "fourth-joins-after-vertical-pan",
+        "fixture": "far",
+        "outer": [
+          0,
+          0
+        ],
+        "origin": [
+          105,
+          113
+        ],
+        "frames": [
+          [
+            [
+              0,
+              -51,
+              0
+            ],
+            [
+              1,
+              -17,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              -51,
+              -24
+            ],
+            [
+              1,
+              -17,
+              -24
+            ]
+          ],
+          [
+            [
+              0,
+              -51,
+              -40
+            ],
+            [
+              1,
+              -17,
+              -40
+            ],
+            [
+              2,
+              17,
+              -24
+            ]
+          ],
+          [
+            [
+              0,
+              -51,
+              -56
+            ],
+            [
+              1,
+              -17,
+              -56
+            ],
+            [
+              2,
+              17,
+              -24
+            ],
+            [
+              3,
+              51,
+              -24
+            ]
+          ],
+          [
+            [
+              0,
+              -51,
+              -67
+            ],
+            [
+              1,
+              -17,
+              -67
+            ],
+            [
+              2,
+              17,
+              -24
+            ],
+            [
+              3,
+              51,
+              -24
+            ]
+          ]
+        ]
+      }
+    }
+  }
+}
