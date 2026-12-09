@@ -29,6 +29,8 @@ use sha2::{Digest, Sha256};
 use std::time::Duration;
 #[path = "scroll_area_direction/capture.rs"]
 mod capture;
+#[path = "scroll_area_direction/fractional.rs"]
+mod fractional;
 fn choice() -> (String, String, String) {
     (
         std::env::var("SHADCN_STYLE").unwrap_or_else(|_| "nova".into()),
@@ -97,7 +99,14 @@ impl Scene {
         if let Some(c) = &self.report {
             let s = c.snapshot()?;
             let edges = c.overflow_state()?;
-            let text = json!({"cssDirection":if s.direction==Direction::Rtl{"rtl"}else{"ltr"},"rawScrollLeft":s.offset.0*if s.direction==Direction::Rtl{-1.}else{1.},"offset":s.offset.0,"edges":{"xStart":edges.x_start,"xEnd":edges.x_end}}).to_string();
+            let text = json!({
+                "cssDirection": if s.direction == Direction::Rtl { "rtl" } else { "ltr" },
+                "rawScrollLeft": s.offset.0 * if s.direction == Direction::Rtl { -1. } else { 1. },
+                "scrollTop": s.offset.1,
+                "offset": s.offset.0,
+                "edges": {"xStart":edges.x_start,"xEnd":edges.x_end},
+            })
+            .to_string();
             if *self.report_text.get_ref() != text {
                 self.report_text.set(text);
             }
@@ -109,6 +118,13 @@ impl WidgetInit for Scene {
     type Args<'a> = ();
     fn init(self: &mut Box<Self>, ctx: &mut BuildContext, _: ()) -> anyhow::Result<()> {
         let (style, mode, case) = choice();
+        let fractional = fractional::Case::read()?;
+        let left = fractional.as_ref().map_or(24., |case| case.left);
+        let [width, height] = fractional.as_ref().map_or([240., 160.], |case| case.area);
+        let [content_width, content_height] = fractional
+            .as_ref()
+            .map_or([360., 520.], |case| case.content);
+        let move_y = if fractional.is_some() { 137. } else { 0. };
         let parts: Vec<_> = case.split('-').collect();
         anyhow::ensure!(parts.len() == 3, "Expected CSS-context-bar directions");
         let css = StateCell::new(dir(parts[0]));
@@ -154,10 +170,10 @@ impl WidgetInit for Scene {
         panel
             .area
             .position(absolute())
-            .inset_left(px(24.))
+            .inset_left(px(left))
             .inset_top(px(24.))
-            .width(px(240.))
-            .height(px(160.));
+            .width(px(width))
+            .height(px(height));
         panel
             .area
             .inner
@@ -203,11 +219,14 @@ impl WidgetInit for Scene {
                 });
             }
         }
+        if let Some(case) = fractional {
+            case.style_rails(&mut panel.area, &mut panel.bar.root);
+        }
         let body = panel.area.content_mut();
         body.root
             .display(Display::Block)
-            .width(px(360.))
-            .height(px(520.))
+            .width(px(content_width))
+            .height(px(content_height))
             .pad(px(16.))
             .overflow_x(Overflow::Clip)
             .overflow_y(Overflow::Clip)
@@ -239,7 +258,7 @@ impl WidgetInit for Scene {
                 ..Default::default()
             },
             ButtonEvents::new(move |_| {
-                move_c.scroll_to(61., 0.)?;
+                move_c.scroll_to(61., move_y)?;
                 Ok(())
             }),
         )?;

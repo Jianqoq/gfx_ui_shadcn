@@ -152,6 +152,9 @@ fn build<C: Widget + StyleExt + 'static>(
             });
         // Place fitting and overflowing children at the same CSS inline start in layout.
         // The view transform then applies only the actual signed scroll coordinates.
+        // The root is the rails' containing block. CSS resolves overconstrained
+        // absolute inline insets using this direction.
+        inner.root.layout_direction(&layout_direction);
         inner.viewport.layout_direction(&layout_direction);
         inner.frame.layout_direction(&layout_direction);
         // The same CSS direction reaches content text. Scrollbar behavior still uses DirectionProvider.
@@ -189,7 +192,7 @@ fn build<C: Widget + StyleExt + 'static>(
         inner
             .corner
             .visible(&bindings.cell([snapshot.dependency()], move || {
-                let (x, y) = snapshot.get_val().has_overflow();
+                let (x, y) = snapshot.get_val().source_metrics().has_overflow();
                 x && y
             }));
         let handle = inner.viewport.interaction_handle();
@@ -205,7 +208,7 @@ fn build<C: Widget + StyleExt + 'static>(
                 tab_stop.dependency(),
             ],
             move || {
-                let (x, y) = s.get_val().has_overflow();
+                let (x, y) = s.get_val().source_metrics().has_overflow();
                 let enabled = focusable.get_val();
                 (enabled, enabled && tab_stop.get_val().unwrap_or(x || y))
             },

@@ -1,0 +1,711 @@
+{
+  "renderer": "e5b6ca2788f82e0ca15fbb4a60a18d78883c671f",
+  "browser": "158.0.8127.108",
+  "backend": "Windows DX12",
+  "dpi": 96,
+  "native_binary_sha256": "066776bda235afa8f8994703b3c8f68b68558a095f6ca40f499b91f0c2b3603d",
+  "source_hashes": {
+    "tests/fixtures/scroll-area-fractional-cases.json": "735a2b1170ec28e3154db3a023eeb1b9dbfa749fcee2c6c9beb464dd12785674",
+    "tests/scroll_area_composition.rs": "833aab607a1e7a00d375545f560afd8cae6e25e50f96c3bedcefc52c695652a1",
+    "examples/scroll_area_direction.rs": "d65e88509f60e3c3e44fe6c283c3dfd9ef756533cbc716a76eeb29ff1ee75547",
+    "examples/scroll_area_direction/capture.rs": "ffa4e4dfee916e29f13193ea3f97a6cd774a609debca561109d8243a3dd8b788",
+    "examples/scroll_area_direction/fractional.rs": "adaa381e506f69a69ebbf75921e9d19a55259dfc5196c3ebdc3b430326f70801",
+    "src/scroll_area/model.rs": "7c3b3c644123d434ed2181c63ae4e5f920f7503ea82478827ca694bd8d430992",
+    "src/scroll_area/area.rs": "456547093494f6617f549be869fb74ed14a67192b1784e8e463083463be2145f",
+    "src/scroll_area/bar/layout.rs": "b36c315cf9c20471d2c2693198282fb74f4c61b86d8607f553232ed25e721f5f",
+    "src/scroll_area/bar.rs": "125b4b10a0eea06678b1f129408538dd07d7241af384e91041e5b3aa4425208c",
+    "src/scroll_area/attributes.rs": "34086d37215bbf5c877bbac3c58001305f80aa936dc85de4b54f7b4bd5c27971",
+    "reference/capture-scroll-area-fractional.mjs": "8431ea73c78f429f55de6fd5e2f14dbc64460b61f382f8b07a1e6c461afa830c"
+  },
+  "browser_report_sha256": "698ede1ab8ca4c44040e7c2d289dcb05f03b06adbce5d85e40b0ad76caa55d31",
+  "native_reports_sha256": {
+    "nova-light-fractional-ltr-rails": "aa2c60e4ebf7af00c72ae49226ce7dbb404b1352a0bcf39cba3682ac2d4c806d",
+    "nova-light-fractional-ltr-viewport": "5c61b858edf992cdace42def829182994f3d781149962080a3f004a1656a7832",
+    "nova-light-fractional-ltr-authored-thumb": "2bc9d2d511398dbd2755e0c8faf3a4b0a70bfb7af31308eefee198c3339a815e",
+    "nova-light-fractional-rtl-rails": "945ffde96f067d119477463e9ed8c2125e09390bf2679a202fbb5b9f124125b2",
+    "nova-light-fractional-rtl-viewport": "d393294432cd1bf082b4293d0c6b0cbf6696d1e532716a86cf534cac6fa37ff5",
+    "nova-light-fractional-rtl-authored-thumb": "f0b0f3995041b2716a43e164425d36947edc9ba7f8802fc4e77504886a6c96a2",
+    "nova-dark-fractional-ltr-rails": "97d59d4eebaa3f31e116483ef2d15fa2328208429ad043c1d8732c56d5f11938",
+    "nova-dark-fractional-ltr-viewport": "f99ab566c36c725afa90617eff0d290e5d1f4a2537c975bf9be5dbab8f1f7580",
+    "nova-dark-fractional-ltr-authored-thumb": "d1149a6446e0c09c5f848d80d558d6bd94e66b5649e48f4974008851dc0fd815",
+    "nova-dark-fractional-rtl-rails": "096cd51814092d3c4bb32f68875f48840682c70fb1d15dfd54fad36e670d2b9c",
+    "nova-dark-fractional-rtl-viewport": "cba0e745522f73c1433b594f80c14656af0ee4c06b1f6322136da416ee40c404",
+    "nova-dark-fractional-rtl-authored-thumb": "cb527b501bac5ba8a587a70c60be149ab37d67e6ae409e8419dac1ed1585fb26",
+    "vega-light-fractional-ltr-rails": "942c22d73f00a6fe7f3e6fdece210d3d35a4002a122d6912cd768c9359ad5efa",
+    "vega-light-fractional-ltr-viewport": "379e19491992b36d1fd06cfca67e671dbf6513947049d03891899d00b10ad9e9",
+    "vega-light-fractional-ltr-authored-thumb": "215127ec1070eebe654689c72400c4a399ed4d199664d418e451ebdb59e8265a",
+    "vega-light-fractional-rtl-rails": "ca13b836c9e3359f57506916640d3d593e93ff10100f771410bcca7c54e75a8d",
+    "vega-light-fractional-rtl-viewport": "c788383fad671bd9d133c340107e7591b65a0ddb7bdcaf241bb75688ecb0afa8",
+    "vega-light-fractional-rtl-authored-thumb": "74396bce9eabc536bd31b36ec01090c913d93ec9c1f55ce779cd17f0cbbabea7",
+    "vega-dark-fractional-ltr-rails": "95fe5e0af12c575897768b5166ff8660a3518026b0f968101a873712de90f0d3",
+    "vega-dark-fractional-ltr-viewport": "bbedaaaba577b005435b3e0faad56d7db9b69df771c82a112c9e994e022420d7",
+    "vega-dark-fractional-ltr-authored-thumb": "1bfcba8b7f084affeeeaacf5adbc4e33e31063ee6fa39bbe71bd578d2bce66ee",
+    "vega-dark-fractional-rtl-rails": "fddc863e1a050d996697dc7371c3bbb982a793ce3786dd4fcb608e35665f53cf",
+    "vega-dark-fractional-rtl-viewport": "270bb6e6b503d3b0aace456efb555d2b96b007d07cd23945838773e89607d4f1",
+    "vega-dark-fractional-rtl-authored-thumb": "aedee59c5efeec22c8251a6e3c4936b46a56b6bd678a7c2bebf3ae0b398f764b"
+  },
+  "screenshots_sha256": {
+    "browser-nova-light-rtl-rails.png": "5acc2dcd0bcfb868e448226edbb50e5f365cee8895eb8c6cdd56bc29732de98d",
+    "native-nova-light-rtl-rails.png": "ae4cd3321b4baf406d069552f689aa4ae0e49739adfc97d770bcb0d9968be9c1"
+  },
+  "geometry": {
+    "windows": 24,
+    "states": 168,
+    "tolerance_css_px": 0.025,
+    "maximum_box_delta_css_px": 0.01314544677734375,
+    "maximum_scroll_offset_delta_css_px": 0.0
+  },
+  "prior_direction_matrices": [
+    {
+      "windows": 16,
+      "states": 112,
+      "differences": 0
+    },
+    {
+      "windows": 32,
+      "states": 352,
+      "differences": 0
+    }
+  ],
+  "chromium_near_fit_probe": {
+    "viewport_css_px": [
+      100.25,
+      100.25
+    ],
+    "content_css_px": [
+      100.375,
+      100.375
+    ],
+    "reported_client_and_scroll_extents": [
+      100,
+      100
+    ],
+    "scrollbars": 0,
+    "tab_index": -1
+  },
+  "nova_light_rtl_rails": [
+    {
+      "phase": "initial",
+      "dom": {
+        "client": [
+          238,
+          158
+        ],
+        "content": [
+          620,
+          520
+        ],
+        "rails": [
+          [
+            181,
+            11
+          ],
+          [
+            13,
+            111
+          ]
+        ],
+        "thumbs": [
+          [
+            69,
+            8
+          ],
+          [
+            10,
+            34
+          ]
+        ]
+      },
+      "chromium": {
+        "horizontal": {
+          "x": 82.625,
+          "y": 171.75,
+          "width": 180.625,
+          "height": 11.25
+        },
+        "corner": {
+          "x": 25.25,
+          "y": 172,
+          "width": 13,
+          "height": 11
+        },
+        "thumb": {
+          "x": 192.78125,
+          "y": 173.75,
+          "width": 69.46875,
+          "height": 8.25
+        },
+        "vertical-thumb": {
+          "x": 27.25,
+          "y": 26,
+          "width": 9.75,
+          "height": 33.71875
+        },
+        "rawScrollLeft": 0,
+        "scrollTop": 0
+      },
+      "windows": {
+        "horizontal": {
+          "height": 11.25,
+          "width": 180.625,
+          "x": 82.625,
+          "y": 171.75
+        },
+        "corner": {
+          "height": 11.0,
+          "width": 13.0,
+          "x": 25.25,
+          "y": 172.0
+        },
+        "thumb": {
+          "height": 8.25,
+          "width": 69.48064422607422,
+          "x": 192.76934814453125,
+          "y": 173.75
+        },
+        "vertical-thumb": {
+          "height": 33.726924896240234,
+          "width": 9.75,
+          "x": 27.25,
+          "y": 26.0
+        },
+        "rawScrollLeft": 0.0,
+        "scrollTop": 0.0
+      }
+    },
+    {
+      "phase": "move",
+      "dom": {
+        "client": [
+          238,
+          158
+        ],
+        "content": [
+          620,
+          520
+        ],
+        "rails": [
+          [
+            181,
+            11
+          ],
+          [
+            13,
+            111
+          ]
+        ],
+        "thumbs": [
+          [
+            69,
+            8
+          ],
+          [
+            10,
+            34
+          ]
+        ]
+      },
+      "chromium": {
+        "horizontal": {
+          "x": 82.625,
+          "y": 171.75,
+          "width": 180.625,
+          "height": 11.25
+        },
+        "corner": {
+          "x": 25.25,
+          "y": 172,
+          "width": 13,
+          "height": 11
+        },
+        "thumb": {
+          "x": 175.2925567626953,
+          "y": 173.75,
+          "width": 69.46875,
+          "height": 8.25
+        },
+        "vertical-thumb": {
+          "x": 27.25,
+          "y": 54.48732376098633,
+          "width": 9.75,
+          "height": 33.718746185302734
+        },
+        "rawScrollLeft": -61,
+        "scrollTop": 137
+      },
+      "windows": {
+        "horizontal": {
+          "height": 11.25,
+          "width": 180.625,
+          "x": 82.625,
+          "y": 171.75
+        },
+        "corner": {
+          "height": 11.0,
+          "width": 13.0,
+          "x": 25.25,
+          "y": 172.0
+        },
+        "thumb": {
+          "height": 8.25,
+          "width": 69.48064422607422,
+          "x": 175.28065490722656,
+          "y": 173.75
+        },
+        "vertical-thumb": {
+          "height": 33.726924896240234,
+          "width": 9.75,
+          "x": 27.25,
+          "y": 54.48732376098633
+        },
+        "rawScrollLeft": -61.0,
+        "scrollTop": 137.0
+      }
+    },
+    {
+      "phase": "rewind",
+      "dom": {
+        "client": [
+          238,
+          158
+        ],
+        "content": [
+          620,
+          520
+        ],
+        "rails": [
+          [
+            181,
+            11
+          ],
+          [
+            13,
+            111
+          ]
+        ],
+        "thumbs": [
+          [
+            69,
+            8
+          ],
+          [
+            10,
+            34
+          ]
+        ]
+      },
+      "chromium": {
+        "horizontal": {
+          "x": 82.625,
+          "y": 171.75,
+          "width": 180.625,
+          "height": 11.25
+        },
+        "corner": {
+          "x": 25.25,
+          "y": 172,
+          "width": 13,
+          "height": 11
+        },
+        "thumb": {
+          "x": 192.78125,
+          "y": 173.75,
+          "width": 69.46875,
+          "height": 8.25
+        },
+        "vertical-thumb": {
+          "x": 27.25,
+          "y": 26,
+          "width": 9.75,
+          "height": 33.71875
+        },
+        "rawScrollLeft": 0,
+        "scrollTop": 0
+      },
+      "windows": {
+        "horizontal": {
+          "height": 11.25,
+          "width": 180.625,
+          "x": 82.625,
+          "y": 171.75
+        },
+        "corner": {
+          "height": 11.0,
+          "width": 13.0,
+          "x": 25.25,
+          "y": 172.0
+        },
+        "thumb": {
+          "height": 8.25,
+          "width": 69.48064422607422,
+          "x": 192.76934814453125,
+          "y": 173.75
+        },
+        "vertical-thumb": {
+          "height": 33.726924896240234,
+          "width": 9.75,
+          "x": 27.25,
+          "y": 26.0
+        },
+        "rawScrollLeft": -0.0,
+        "scrollTop": 0.0
+      }
+    },
+    {
+      "phase": "h-track",
+      "dom": {
+        "client": [
+          238,
+          158
+        ],
+        "content": [
+          620,
+          520
+        ],
+        "rails": [
+          [
+            181,
+            11
+          ],
+          [
+            13,
+            111
+          ]
+        ],
+        "thumbs": [
+          [
+            69,
+            8
+          ],
+          [
+            10,
+            34
+          ]
+        ]
+      },
+      "chromium": {
+        "horizontal": {
+          "x": 82.625,
+          "y": 171.75,
+          "width": 180.625,
+          "height": 11.25
+        },
+        "corner": {
+          "x": 25.25,
+          "y": 172,
+          "width": 13,
+          "height": 11
+        },
+        "thumb": {
+          "x": 136.87477111816406,
+          "y": 173.75,
+          "width": 69.46875,
+          "height": 8.25
+        },
+        "vertical-thumb": {
+          "x": 27.25,
+          "y": 26,
+          "width": 9.75,
+          "height": 33.71875
+        },
+        "rawScrollLeft": -195,
+        "scrollTop": 0
+      },
+      "windows": {
+        "horizontal": {
+          "height": 11.25,
+          "width": 180.625,
+          "x": 82.625,
+          "y": 171.75
+        },
+        "corner": {
+          "height": 11.0,
+          "width": 13.0,
+          "x": 25.25,
+          "y": 172.0
+        },
+        "thumb": {
+          "height": 8.25,
+          "width": 69.48064422607422,
+          "x": 136.8628692626953,
+          "y": 173.75
+        },
+        "vertical-thumb": {
+          "height": 33.726924896240234,
+          "width": 9.75,
+          "x": 27.25,
+          "y": 26.0
+        },
+        "rawScrollLeft": -195.0,
+        "scrollTop": 0.0
+      }
+    },
+    {
+      "phase": "h-drag",
+      "dom": {
+        "client": [
+          238,
+          158
+        ],
+        "content": [
+          620,
+          520
+        ],
+        "rails": [
+          [
+            181,
+            11
+          ],
+          [
+            13,
+            111
+          ]
+        ],
+        "thumbs": [
+          [
+            69,
+            8
+          ],
+          [
+            10,
+            34
+          ]
+        ]
+      },
+      "chromium": {
+        "horizontal": {
+          "x": 82.625,
+          "y": 171.75,
+          "width": 180.625,
+          "height": 11.25
+        },
+        "corner": {
+          "x": 25.25,
+          "y": 172,
+          "width": 13,
+          "height": 11
+        },
+        "thumb": {
+          "x": 144.90237426757812,
+          "y": 173.75,
+          "width": 69.46875,
+          "height": 8.25
+        },
+        "vertical-thumb": {
+          "x": 27.25,
+          "y": 26,
+          "width": 9.75,
+          "height": 33.71875
+        },
+        "rawScrollLeft": -167,
+        "scrollTop": 0
+      },
+      "windows": {
+        "horizontal": {
+          "height": 11.25,
+          "width": 180.625,
+          "x": 82.625,
+          "y": 171.75
+        },
+        "corner": {
+          "height": 11.0,
+          "width": 13.0,
+          "x": 25.25,
+          "y": 172.0
+        },
+        "thumb": {
+          "height": 8.25,
+          "width": 69.48064422607422,
+          "x": 144.89047241210938,
+          "y": 173.75
+        },
+        "vertical-thumb": {
+          "height": 33.726924896240234,
+          "width": 9.75,
+          "x": 27.25,
+          "y": 26.0
+        },
+        "rawScrollLeft": -167.0,
+        "scrollTop": 0.0
+      }
+    },
+    {
+      "phase": "v-track",
+      "dom": {
+        "client": [
+          238,
+          158
+        ],
+        "content": [
+          620,
+          520
+        ],
+        "rails": [
+          [
+            181,
+            11
+          ],
+          [
+            13,
+            111
+          ]
+        ],
+        "thumbs": [
+          [
+            69,
+            8
+          ],
+          [
+            10,
+            34
+          ]
+        ]
+      },
+      "chromium": {
+        "horizontal": {
+          "x": 82.625,
+          "y": 171.75,
+          "width": 180.625,
+          "height": 11.25
+        },
+        "corner": {
+          "x": 25.25,
+          "y": 172,
+          "width": 13,
+          "height": 11
+        },
+        "thumb": {
+          "x": 144.90237426757812,
+          "y": 173.75,
+          "width": 69.46875,
+          "height": 8.25
+        },
+        "vertical-thumb": {
+          "x": 27.25,
+          "y": 63.220664978027344,
+          "width": 9.75,
+          "height": 33.71875
+        },
+        "rawScrollLeft": -167,
+        "scrollTop": 179
+      },
+      "windows": {
+        "horizontal": {
+          "height": 11.25,
+          "width": 180.625,
+          "x": 82.625,
+          "y": 171.75
+        },
+        "corner": {
+          "height": 11.0,
+          "width": 13.0,
+          "x": 25.25,
+          "y": 172.0
+        },
+        "thumb": {
+          "height": 8.25,
+          "width": 69.48064422607422,
+          "x": 144.89047241210938,
+          "y": 173.75
+        },
+        "vertical-thumb": {
+          "height": 33.726924896240234,
+          "width": 9.75,
+          "x": 27.25,
+          "y": 63.22066116333008
+        },
+        "rawScrollLeft": -167.0,
+        "scrollTop": 179.0
+      }
+    },
+    {
+      "phase": "v-drag",
+      "dom": {
+        "client": [
+          238,
+          158
+        ],
+        "content": [
+          620,
+          520
+        ],
+        "rails": [
+          [
+            181,
+            11
+          ],
+          [
+            13,
+            111
+          ]
+        ],
+        "thumbs": [
+          [
+            69,
+            8
+          ],
+          [
+            10,
+            34
+          ]
+        ]
+      },
+      "chromium": {
+        "horizontal": {
+          "x": 82.625,
+          "y": 171.75,
+          "width": 180.625,
+          "height": 11.25
+        },
+        "corner": {
+          "x": 25.25,
+          "y": 172,
+          "width": 13,
+          "height": 11
+        },
+        "thumb": {
+          "x": 144.90237426757812,
+          "y": 173.75,
+          "width": 69.46875,
+          "height": 8.25
+        },
+        "vertical-thumb": {
+          "x": 27.25,
+          "y": 71.3302001953125,
+          "width": 9.75,
+          "height": 33.71875
+        },
+        "rawScrollLeft": -167,
+        "scrollTop": 218
+      },
+      "windows": {
+        "horizontal": {
+          "height": 11.25,
+          "width": 180.625,
+          "x": 82.625,
+          "y": 171.75
+        },
+        "corner": {
+          "height": 11.0,
+          "width": 13.0,
+          "x": 25.25,
+          "y": 172.0
+        },
+        "thumb": {
+          "height": 8.25,
+          "width": 69.48064422607422,
+          "x": 144.89047241210938,
+          "y": 173.75
+        },
+        "vertical-thumb": {
+          "height": 33.726924896240234,
+          "width": 9.75,
+          "x": 27.25,
+          "y": 71.33019256591797
+        },
+        "rawScrollLeft": -167.0,
+        "scrollTop": 218.0
+      }
+    }
+  ]
+}

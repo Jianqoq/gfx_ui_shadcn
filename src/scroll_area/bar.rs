@@ -528,7 +528,7 @@ impl ScrollBar {
             ],
             move || {
                 let s = snapshot.get_val();
-                let (x, y) = s.has_overflow();
+                let (x, y) = s.source_metrics().has_overflow();
                 enabled.get_val()
                     && (keep.get_val()
                         || if orientation.get_val() == ScrollOrientation::Vertical {

@@ -17,13 +17,13 @@ pub(super) fn measure(value: &mut ScrollBar, ctx: &mut SceneCtx) -> gfx_ui::erro
     let Some(c) = value.data.context.borrow().clone() else {
         return Ok(false);
     };
-    let s = c.snapshot()?;
+    let snapshot = c.snapshot()?;
     let axis = value.data.orientation.get_val();
     let horizontal = axis == ScrollOrientation::Horizontal;
     let thin = value.data.thin.get();
     // CSS direction and the viewport's behavioral Direction context are independent.
     let behavior_direction = if thin {
-        s.direction
+        snapshot.direction
     } else {
         c.0.viewport_direction.get_val()
     };
@@ -37,11 +37,18 @@ pub(super) fn measure(value: &mut ScrollBar, ctx: &mut SceneCtx) -> gfx_ui::erro
     value.data.inline_direction.set_if_changed(direction);
     let root = root_node.layout();
     let thumb = thumb_node.layout();
-    let span = if horizontal {
-        root.size.width
+    // Standard Scroll Area reads CSSOM offsetWidth/Height before calculating the
+    // thumb or reserving the corner. Taffy still paints the authored fractional box.
+    let (s, width, height) = if thin {
+        (snapshot, root.size.width, root.size.height)
     } else {
-        root.size.height
+        (
+            snapshot.source_metrics(),
+            root.size.width.round(),
+            root.size.height.round(),
+        )
     };
+    let span = if horizontal { width } else { height };
     let padding = if horizontal {
         root.padding.left + root.padding.right
     } else {
@@ -69,7 +76,7 @@ pub(super) fn measure(value: &mut ScrollBar, ctx: &mut SceneCtx) -> gfx_ui::erro
         return Ok(false);
     };
     let rails = &c.0.rails;
-    reference.update(axis, mounted, (root.size.width, root.size.height))?;
+    reference.update(axis, mounted, (width, height))?;
     reference.stage_wheel((mounted && !thin).then(|| WheelRoute {
         axis,
         direction: value.data.direction.get_val(),

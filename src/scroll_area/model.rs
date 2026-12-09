@@ -81,6 +81,13 @@ impl ScrollAreaSnapshot {
             y_end: m.1 - self.offset.1,
         }
     }
+    /// The Base UI measurement path reads integer client and scroll extents.
+    /// Keep the layout snapshot and the native controller's offsets fractional.
+    pub(super) fn source_metrics(mut self) -> Self {
+        self.viewport = (self.viewport.0.round(), self.viewport.1.round());
+        self.content = (self.content.0.round(), self.content.1.round());
+        self
+    }
     /// Native equivalent of CSS scrollLeft; behavior context must not change this coordinate system.
     pub(super) fn scroll_left(self) -> f32 {
         self.offset.0
@@ -252,7 +259,7 @@ impl ScrollAreaContext {
         Ok((n.0 - s.offset.0, n.1 - s.offset.1))
     }
     pub fn overflow_state(&self) -> anyhow::Result<ScrollOverflowState> {
-        let s = self.snapshot()?;
+        let s = self.snapshot()?.source_metrics();
         let m = s.maximum();
         let threshold = self.0.threshold.get_val();
         threshold.validate()?;
@@ -334,7 +341,7 @@ impl ScrollAreaContext {
             self.0.activity.scroll_event(s.offset)?;
         }
         self.0.snapshot.set_if_changed(s);
-        let (x, y) = s.has_overflow();
+        let (x, y) = s.source_metrics().has_overflow();
         self.0.rails.overflow(x && y);
         Ok(changed)
     }

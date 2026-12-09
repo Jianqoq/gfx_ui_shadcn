@@ -46,11 +46,13 @@ and scrolling transform are computed from measured viewport/content metrics.
 The rail's authored CSS direction controls its logical insets, and the thumb's own
 direction determines its inline-start margin. [Direction semantics](scroll-area-direction.md)
 
-Paint keeps fractional dimensions. The pinned Base UI pointer algorithm separately uses rounded
-DOM offset dimensions, padding and thumb margins for track clicks and thumb dragging. Authored
-thumb-size overrides remain authoritative for pointer input, even when the source visual translation
-uses the calculated proportional length. Native pointer
-positions are fitted at the live device scale, while explicit controller motion remains exact.
+Track and thumb layout keep fractional dimensions. Base UI uses integer DOM client,
+scroll and offset extents for thumb geometry and shared corner size. Track clicks and
+thumb drags use the actual authored thumb size through the same integer measurement.
+Padding, margins and the resulting painted thumb length retain their fractional values.
+Native pointer positions are fitted at the live device scale, and explicit controller
+motion keeps its fractional precision.
+[Fractional metrics comparison](scroll-area-fractional.md)
 Clicks on the nonfocusable rail/thumb follow ordinary pointer focus behavior, not a focus-preserving
 policy. `overflow_state()` exposes the source's four overflow edge states, including one-pixel
 boundary tolerance, per-edge thresholds and negative thresholds normalized to zero.

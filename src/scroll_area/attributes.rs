@@ -56,7 +56,7 @@ impl Part {
             overflow: if matches!(self.kind, Kind::Thumb) {
                 None
             } else {
-                let (x, y) = s.has_overflow();
+                let (x, y) = s.source_metrics().has_overflow();
                 Some((x, y, area.overflow_state()?))
             },
             orientation: matches!(self.kind, Kind::Bar | Kind::Thumb).then_some(axis),

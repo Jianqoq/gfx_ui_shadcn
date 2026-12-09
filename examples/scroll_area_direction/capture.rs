@@ -1,6 +1,6 @@
 //! Real native pointer input and observed geometry, never substituted browser state.
 use super::*;
-async fn bounds(ui: &UiAutomation, id: &str) -> anyhow::Result<AutomationBounds> {
+pub(super) async fn bounds(ui: &UiAutomation, id: &str) -> anyhow::Result<AutomationBounds> {
     ui.semantics_snapshot()
         .await?
         .nodes
@@ -9,10 +9,10 @@ async fn bounds(ui: &UiAutomation, id: &str) -> anyhow::Result<AutomationBounds>
         .map(|n| n.bounds)
         .ok_or_else(|| anyhow::anyhow!("Missing {id}"))
 }
-fn rect(b: AutomationBounds) -> Value {
+pub(super) fn rect(b: AutomationBounds) -> Value {
     json!({"x":b.x,"y":b.y,"width":b.width,"height":b.height})
 }
-async fn read(ui: &UiAutomation) -> anyhow::Result<Value> {
+pub(super) async fn read(ui: &UiAutomation) -> anyhow::Result<Value> {
     let s = ui.semantics_snapshot().await?;
     let status = s
         .nodes
@@ -30,6 +30,9 @@ async fn read(ui: &UiAutomation) -> anyhow::Result<Value> {
 }
 pub async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     let (style, mode, case) = choice();
+    if let Some(fractional) = fractional::Case::read()? {
+        return fractional::capture(ui, &style, &mode, &case, &fractional.id).await;
+    }
     let rail_case = std::env::var("SHADCN_RAIL_CSS_CASE").ok();
     let scene = if let Some(rail_case) = &rail_case {
         format!("rail-css-{}-{rail_case}", case.split('-').next().unwrap())

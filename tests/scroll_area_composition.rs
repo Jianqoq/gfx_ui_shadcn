@@ -114,6 +114,132 @@ fn exported_rail_and_thumb_obey_independent_authored_inline_directions() {
     });
 }
 
+#[test]
+fn fractional_rails_use_integer_dom_measurements_without_rounding_the_painted_boxes() {
+    use gfx_ui_shadcn::gfx_ui::props::BorderWidths;
+
+    with_build_context(|ctx| {
+        let mut scene = Scene::build(ctx).unwrap();
+        let theme = Theme::default();
+        scene.root.width(px(240.25)).height(px(160.625));
+        scene.root.inner.root.border_widths(BorderWidths::all(1.));
+        scene
+            .root
+            .content_mut()
+            .width(px(360.75))
+            .height(px(520.25));
+        scene
+            .root
+            .configure(ctx, &theme, Default::default())
+            .unwrap();
+        let context = scene.root.context();
+        scene
+            .horizontal
+            .configure(
+                ctx,
+                &theme,
+                &context,
+                ScrollBarProps {
+                    orientation: ScrollOrientation::Horizontal,
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        scene.horizontal.height(px(11.25));
+        scene
+            .root
+            .inner
+            .vertical
+            .width(px(12.75))
+            .height(px(111.375));
+
+        frames::idle(scene.as_mut(), ctx, (250., 175.)).unwrap();
+
+        assert_eq!(context.corner_size().unwrap(), (13., 11.));
+        assert_eq!(scene.horizontal.get_base().get_size(), (225.25, 11.25));
+        assert_eq!(
+            scene.root.inner.vertical.get_base().get_size(),
+            (12.75, 111.375)
+        );
+        assert!(
+            (scene.horizontal.thumb().get_base().get_size().0 - 225. * 238. / 361.).abs() < 0.001
+        );
+        assert!(
+            (scene.root.inner.vertical.thumb().get_base().get_size().1 - 111. * 159. / 520.).abs()
+                < 0.001
+        );
+        assert_eq!(context.snapshot().unwrap().viewport, (238.25, 158.625));
+        assert_eq!(context.snapshot().unwrap().content, (360.75, 520.25));
+
+        context.scroll_to(61.125, 137.25).unwrap();
+        assert_eq!(context.snapshot().unwrap().offset, (61.125, 137.25));
+    });
+}
+
+#[test]
+fn rtl_containing_block_anchors_a_fixed_width_rail_at_inline_start() {
+    use gfx_ui_shadcn::{direction::Direction, gfx_ui::props::BorderWidths};
+
+    with_build_context(|ctx| {
+        let mut scene = Scene::build(ctx).unwrap();
+        let theme = Theme::default();
+        scene.root.width(px(240.)).height(px(160.));
+        scene.root.inner.root.border_widths(BorderWidths::all(1.));
+        scene.root.content_mut().width(px(620.)).height(px(520.));
+        scene
+            .root
+            .configure(
+                ctx,
+                &theme,
+                gfx_ui_shadcn::scroll_area::ScrollAreaProps {
+                    direction: Direction::Rtl,
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        scene
+            .horizontal
+            .configure(
+                ctx,
+                &theme,
+                &scene.root.context(),
+                ScrollBarProps {
+                    orientation: ScrollOrientation::Horizontal,
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        scene.horizontal.width(px(180.625));
+
+        frames::idle(scene.as_mut(), ctx, (240., 160.)).unwrap();
+
+        let track = scene.horizontal.get_base().world_bounds();
+        assert_eq!(track.x0, 58.375);
+        assert_eq!(track.x1, 239.);
+    });
+}
+
+#[test]
+fn scroll_area_hides_rails_when_subpixel_overflow_rounds_to_the_same_dom_extent() {
+    with_build_context(|ctx| {
+        let mut area = ScrollArea::<Rect>::build(ctx).unwrap();
+        area.width(px(100.25)).height(px(100.25));
+        area.content_mut().width(px(100.375)).height(px(100.375));
+        area.configure(ctx, &Theme::default(), Default::default())
+            .unwrap();
+        frames::idle(area.as_mut(), ctx, (120., 120.)).unwrap();
+        assert!(!area.inner.vertical.is_visible());
+        assert!(!area.inner.corner.is_visible());
+        assert!(!area.inner.viewport.interaction_handle().is_tab_stop());
+        assert_eq!(area.context().overflow_state().unwrap(), Default::default());
+
+        let context = area.context();
+        assert_eq!(context.snapshot().unwrap().maximum(), (0.125, 0.125));
+        context.scroll_to(0.0625, 0.0625).unwrap();
+        assert_eq!(context.snapshot().unwrap().offset, (0.0625, 0.0625));
+    });
+}
+
 #[component(hierarchy:root {slot})]
 struct DynamicScene {
     #[child]

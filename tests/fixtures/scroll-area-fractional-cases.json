@@ -1,0 +1,48 @@
+{
+  "rails": {
+    "left": 24.25,
+    "area": [
+      240,
+      160
+    ],
+    "content": [
+      620,
+      520
+    ],
+    "horizontal_width": 180.625,
+    "horizontal_height": 11.25,
+    "vertical_width": 12.75,
+    "vertical_height": 111.375
+  },
+  "viewport": {
+    "left": 24.625,
+    "area": [
+      240.25,
+      160.625
+    ],
+    "content": [
+      620.75,
+      520.25
+    ],
+    "horizontal_height": 11.25,
+    "vertical_width": 12.75,
+    "vertical_height": 111.375
+  },
+  "authored-thumb": {
+    "left": 24,
+    "area": [
+      240.625,
+      160.25
+    ],
+    "content": [
+      620.25,
+      520.625
+    ],
+    "horizontal_width": 180.375,
+    "horizontal_height": 11.75,
+    "vertical_width": 12.25,
+    "vertical_height": 111.625,
+    "thumb_width": 78.625,
+    "thumb_height": 31.375
+  }
+}
