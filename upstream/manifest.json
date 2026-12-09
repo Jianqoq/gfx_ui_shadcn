@@ -4905,9 +4905,12 @@
         "docs/screenshots/native-sonner-modal-dark-1.txt",
         "docs/screenshots/native-sonner-modal-before-fix.png",
         "docs/screenshots/native-sonner-modal-before-fix.txt",
-        "docs/screenshots/sonner-modal-native.json"
+        "docs/screenshots/sonner-modal-native.json",
+        "docs/screenshots/sonner-windows/evidence.json",
+        "docs/screenshots/sonner-windows/native-sonner-nova-light-820-updated.png",
+        "docs/screenshots/sonner-windows/browser-sonner-nova-light-820-updated.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

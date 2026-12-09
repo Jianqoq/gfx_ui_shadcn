@@ -568,7 +568,7 @@ component to verified parity.
 | sidebar | verified | src/sidebar.rs | 6 | 14 |
 | skeleton | verified | src/skeleton.rs | 5 | 6 |
 | slider | verified | src/slider.rs | 17 | 29 |
-| sonner | in_progress | src/sonner.rs | 12 | 56 |
+| sonner | verified | src/sonner.rs | 12 | 59 |
 | spinner | verified | src/spinner.rs | 6 | 6 |
 | switch | verified | src/switch.rs | 16 | 70 |
 | table | in_progress | src/table.rs | 92 | 72 |

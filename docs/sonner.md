@@ -72,12 +72,36 @@ coordinate difference of 0.02149 px.
 [Chromium screenshot](screenshots/browser-sonner-nova-light-820-updated.png) ·
 [Comparison data](screenshots/sonner-comparison.json)
 
-The remaining review covers custom icon and style overrides, intrinsic sizing of arbitrary
-unstyled content, touch, operating-system window visibility integration and assistive live
-announcements. RTL aligns the native blocks and controls. Terminal punctuation in Latin
-text still uses native paragraph direction, so its visual position can differ from Chromium.
-Final removal currently restores the last native control after pointer
-actions, while the browser fixture leaves focus on the document in that sequence.
+## Windows desktop acceptance
+
+The current DX12 build passed 27 native windows. The settled and placement
+matrix matched layout and visibility in 72 states and 480 part rectangles.
+The largest geometry difference is 0.021484 logical px. Six animated custom
+stack profiles passed 66 row-state and 132 exact sampled-pixel checks. The
+separate live Motion window verified swipe dismissal, hover pause, expiry and
+loader lifetime. Four native modal profiles and two Chromium profiles verified
+Copy, Close and background isolation throughout the modal lifetime.
+
+One focus difference remains explicit. When the first notification is closed
+from an unfocused Chromium document, the source retains the empty focus origin
+through the later removal sequence. The final Chromium focus lands on the
+document in all eight standard profiles. Native Sonner returns to the last
+external control it observed, so the user can resume keyboard navigation there.
+Closing a single notice after focusing the outside control and repeating
+Alt+T and Escape both restored that control in the corresponding Chromium
+diagnostics.
+
+[Current evidence](screenshots/sonner-windows/evidence.json) ·
+[Native stack](screenshots/sonner-windows/native-sonner-nova-light-820-updated.png) ·
+[Chromium stack](screenshots/sonner-windows/browser-sonner-nova-light-820-updated.png)
+
+## Further parity coverage
+
+Custom icon and style overrides, intrinsic sizing of arbitrary unstyled content,
+touch, operating-system visibility and assistive live announcements retain
+separate verification needs. RTL aligns the native blocks and controls. Terminal
+punctuation in Latin text follows the native paragraph direction and can appear
+in a different visual position.
 
 The isolated custom-stack regression, actual animated native acceptance and exact
 App-compatible dependency baseline are recorded in [sonner-custom-stack.md](sonner-custom-stack.md).

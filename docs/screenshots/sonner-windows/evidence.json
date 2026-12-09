@@ -1,0 +1,172 @@
+{
+  "scope": "Windows DX12 desktop, pinned shadcn Sonner 2.0.7, Nova and Vega in both color modes",
+  "pinned_shadcn_source": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "renderer": "6a02d9a69caabc735977262182554dea7464d21e",
+  "native_library_tree": "6b27a00ae478f127c5c39aae36c60f5ad1b06f39",
+  "chromium_version": "158.0.8127.108",
+  "sources_sha256": {
+    "upstream/base/sonner.tsx": "d5178ce4c7834d3f46d261698395b498b8f45fef29975585df7e26cb43aa3cc7",
+    "Cargo.lock": "2b14cb5cf2637ed3c210dd01b9a0577f7a6bddd62f77090719263c91d3c6d5af",
+    "examples/sonner.rs": "5f2d808f7b044bc15394417cd6a28fd864e0c023d0484644bd955945f0bfaa94",
+    "examples/sonner/verify.rs": "8d3446488ad1b2e10cb9560270b4d770a0a5e46b55f19d81f6058db1dc6d5042",
+    "examples/sonner_custom_stack.rs": "ed7d137ccff3c4e008579a723a5f75bfe972fffc81be7c1611f762f896fcbd7f",
+    "examples/sonner_modal.rs": "0c305769bed61837e1a7905d241c072fea0c957c936f497f6aa4e6924a83fc41",
+    "reference/capture-sonner.mjs": "eaa16a6500fc96ffb1fc13be2b651adb07c3be14b3c84ccb5a0509e89972eda6",
+    "reference/sonner-deps/package-lock.json": "1d69ee7c75795bbb06a5125a9960e359803ca31cdf927209a4f5cef73aaa6200",
+    "tools/compare_sonner.py": "fcc11717409688af46ab707ccf736dfbc66a9df084145e52aedd2ebac27aeb4f",
+    "tools/compare_sonner_custom_stack.py": "88704ebed861c44066c3d6f438deb5adc71a3baeae55d69070a20708085ac1ea",
+    "reference/sonner-deps/node_modules/sonner/dist/index.mjs": "52ab3b764c74a6e857e0be733326316046b29797ca67d0382e669e9a42c653f3"
+  },
+  "native_windows": 27,
+  "executable_sha256": {
+    "sonner-current.exe": "568a1eb95f83016074b765405adc7f22c42bfeab87a5ea650137ea10cf462dd4",
+    "sonner_custom_stack-current.exe": "a55bc8172fb48efe9efd73fa4c4c1172a29a84463255dd2b3bc4a0623c3cb457",
+    "sonner_modal-current.exe": "49f336b5cba442061492af2d327bba86d87d493dca19b3947bcf6643ee62c547"
+  },
+  "native_case_ledger_sha256": "9c29177e267bc440933b77260d42e8efb6638987a6abe860e435ba5744fd203c",
+  "settled_and_placement": {
+    "scenes": 8,
+    "states": 72,
+    "bounds": 480,
+    "max_geometry_error_logical_px": 0.021484375,
+    "profiles": {
+      "nova-light-360": {
+        "states": 9,
+        "bounds": 60,
+        "maximum_bounds_error": 0.021484375
+      },
+      "nova-light-820": {
+        "states": 9,
+        "bounds": 60,
+        "maximum_bounds_error": 0.021484375
+      },
+      "nova-dark-360": {
+        "states": 9,
+        "bounds": 60,
+        "maximum_bounds_error": 0.021484375
+      },
+      "nova-dark-820": {
+        "states": 9,
+        "bounds": 60,
+        "maximum_bounds_error": 0.021484375
+      },
+      "vega-light-360": {
+        "states": 9,
+        "bounds": 60,
+        "maximum_bounds_error": 0.021484375
+      },
+      "vega-light-820": {
+        "states": 9,
+        "bounds": 60,
+        "maximum_bounds_error": 0.021484375
+      },
+      "vega-dark-360": {
+        "states": 9,
+        "bounds": 60,
+        "maximum_bounds_error": 0.021484375
+      },
+      "vega-dark-820": {
+        "states": 9,
+        "bounds": 60,
+        "maximum_bounds_error": 0.021484375
+      }
+    }
+  },
+  "live_motion": {
+    "scenes": 1,
+    "state_report_sha256": "a023d0553d9d51a998cd8fed4f6fb8688955a4fa920f72d5720971af47db844f",
+    "includes_swipe_expiry_hover_pause_and_loader": true
+  },
+  "custom_stack": {
+    "profiles": 6,
+    "phases": 4,
+    "rows": 66,
+    "solid_samples": 132,
+    "scope": "Actual animated custom percent-width row, nested Rect/Text projection, owner retention and unclipped paint extent; not whole Sonner/browser parity."
+  },
+  "modal_isolation": {
+    "native_windows": 4,
+    "browser_profiles": 2,
+    "browser_fixture_unchanged": true,
+    "sha256": "a8feda577e7cba66c6cf9c3b8b6418ce3efdb8913f306973be4ad8d5f6e3b243"
+  },
+  "focus_after_last_notification_in_standard_sequence": {
+    "nova-light-360": {
+      "native_focus": "outside",
+      "chromium_focus": null,
+      "native_sha256": "a874c89507772bc35eb227f0ef5ac3816c51a2f2d5eeb7f7f0054e814fb18b57",
+      "chromium_sha256": "ac3646df0adc9a319903a8da41e31005332befbdb90594ebfd3b824f2de205a4"
+    },
+    "nova-light-820": {
+      "native_focus": "outside",
+      "chromium_focus": null,
+      "native_sha256": "a023d0553d9d51a998cd8fed4f6fb8688955a4fa920f72d5720971af47db844f",
+      "chromium_sha256": "ea1cb7e4b270eeb47f8e2be647540d13a8d16a1441a513b5d69b1aa5bd61a26b"
+    },
+    "nova-dark-360": {
+      "native_focus": "outside",
+      "chromium_focus": null,
+      "native_sha256": "a874c89507772bc35eb227f0ef5ac3816c51a2f2d5eeb7f7f0054e814fb18b57",
+      "chromium_sha256": "c73dd7215dadc9989a5b86104a0650f705868d00b491786aac6d9d333e2b5159"
+    },
+    "nova-dark-820": {
+      "native_focus": "outside",
+      "chromium_focus": null,
+      "native_sha256": "a023d0553d9d51a998cd8fed4f6fb8688955a4fa920f72d5720971af47db844f",
+      "chromium_sha256": "669b4e1f3e7d256999db90a62a1bdae016b17d159fd0f86de4d2b04c12db5c3c"
+    },
+    "vega-light-360": {
+      "native_focus": "outside",
+      "chromium_focus": null,
+      "native_sha256": "a874c89507772bc35eb227f0ef5ac3816c51a2f2d5eeb7f7f0054e814fb18b57",
+      "chromium_sha256": "ac3646df0adc9a319903a8da41e31005332befbdb90594ebfd3b824f2de205a4"
+    },
+    "vega-light-820": {
+      "native_focus": "outside",
+      "chromium_focus": null,
+      "native_sha256": "a023d0553d9d51a998cd8fed4f6fb8688955a4fa920f72d5720971af47db844f",
+      "chromium_sha256": "ea1cb7e4b270eeb47f8e2be647540d13a8d16a1441a513b5d69b1aa5bd61a26b"
+    },
+    "vega-dark-360": {
+      "native_focus": "outside",
+      "chromium_focus": null,
+      "native_sha256": "a874c89507772bc35eb227f0ef5ac3816c51a2f2d5eeb7f7f0054e814fb18b57",
+      "chromium_sha256": "c73dd7215dadc9989a5b86104a0650f705868d00b491786aac6d9d333e2b5159"
+    },
+    "vega-dark-820": {
+      "native_focus": "outside",
+      "chromium_focus": null,
+      "native_sha256": "a023d0553d9d51a998cd8fed4f6fb8688955a4fa920f72d5720971af47db844f",
+      "chromium_sha256": "669b4e1f3e7d256999db90a62a1bdae016b17d159fd0f86de4d2b04c12db5c3c"
+    }
+  },
+  "chromium_focus_diagnostic": {
+    "basic_final_focus": {
+      "pointer-from-viewport": "outside",
+      "pointer-from-outside": "outside",
+      "keyboard-from-row": "outside",
+      "programmatic-from-viewport": "outside",
+      "two-pointer-closures": "outside"
+    },
+    "sequence_final_focus": {
+      "previous-close-at-document": "BODY",
+      "previous-close-at-outside": "outside",
+      "repeat-hotkey-and-escape": "outside",
+      "exact-sequence": "BODY"
+    },
+    "focus_event_traces_sha256": [
+      "77cd778d2e7468936bddd5ceb7a0bfc4891a287fabfdfe0656031ed91cfa25c2",
+      "8e10a72b1eea5977e92fbc15045d71c1913e2b7a6d5366e4fcb6aabd5d8b3efe"
+    ]
+  },
+  "saved_images_sha256": {
+    "native-sonner-nova-light-820-updated.png": "c79b4fa30f795bb69c98f585e1694887d5e9c93a61b850769172e013e803520b",
+    "browser-sonner-nova-light-820-updated.png": "188bb04da080cd679697896e2198b656dd9f845bfd82eef7d291cf0c4cc7af60"
+  },
+  "release_tests": {
+    "passed": 1821,
+    "ignored": 8,
+    "failures": 0
+  },
+  "strict_release_all_target_clippy": "passed on identical Rust tree"
+}
