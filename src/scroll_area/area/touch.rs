@@ -62,13 +62,21 @@ impl TouchPan {
                     // Release the gesture borrow before scroll observers can change visibility.
                     let movement = {
                         let mut input = input.borrow_mut();
-                        if event.contacts_changed() {
-                            if input.as_mut().is_some_and(|pan| {
-                                !pan.change_contacts(position, time, event.points())
-                            }) {
+                        if let Some(pan) = input.as_mut()
+                            && event.contacts_changed()
+                        {
+                            let pending_lift = pan.pending_contact_lifted(event.points());
+                            let movement = pan.change_contacts(
+                                position,
+                                time,
+                                event.points(),
+                                event.reported_id(),
+                                pending_lift,
+                            );
+                            if pending_lift && movement.is_none() {
                                 input.take();
                             }
-                            None
+                            movement
                         } else {
                             input.as_mut().and_then(|pan| {
                                 pan.update(position, time, event.points(), event.reported_id())
@@ -188,7 +196,7 @@ struct Pan {
     target: Option<usize>,
     remainder: Vec2,
     samples: VelocitySamples,
-    pending_contacts: SmallVec<[u32; 2]>,
+    contacts: SmallVec<[TouchPoint; 2]>,
 }
 
 struct Movement {
@@ -214,8 +222,17 @@ impl Pan {
             target: None,
             remainder: Vec2::ZERO,
             samples,
-            pending_contacts: points.iter().map(|point| point.id).collect(),
+            contacts: SmallVec::from_slice(points),
         }
+    }
+
+    fn pending_contact_lifted(&self, points: &[TouchPoint]) -> bool {
+        !self.recognized
+            && self.contacts.iter().any(|contact| {
+                points
+                    .binary_search_by_key(&contact.id, |point| point.id)
+                    .is_err()
+            })
     }
 
     fn change_contacts(
@@ -223,23 +240,89 @@ impl Pan {
         position: Vec2,
         time: Option<Duration>,
         points: &[TouchPoint],
-    ) -> bool {
-        if !self.recognized {
-            // Windows Chromium ends a pending pan when a contact lifts. Surviving
-            // fingers continue only if the viewport was already scrolling.
-            if self
-                .pending_contacts
-                .iter()
-                .any(|id| points.binary_search_by_key(id, |point| point.id).is_err())
-            {
-                return false;
+        reported_id: Option<u32>,
+        pending_lift: bool,
+    ) -> Option<Movement> {
+        let mut before = Vec2::ZERO;
+        let mut after = Vec2::ZERO;
+        if (self.recognized || pending_lift) && !self.contacts.is_empty() && !points.is_empty() {
+            for point in points {
+                if self
+                    .contacts
+                    .binary_search_by_key(&point.id, |contact| contact.id)
+                    .is_ok()
+                {
+                    let delta = point_delta(point.previous_position, point.position);
+                    if Some(point.id) == reported_id {
+                        before += delta;
+                    } else {
+                        after += delta;
+                    }
+                }
             }
-            self.pending_contacts.clear();
-            self.pending_contacts
-                .extend(points.iter().map(|point| point.id));
+            // When the first notification is a surviving finger's move, its motion
+            // uses the preceding contact count. The other moves use the rebased count.
+            before /= self.contacts.len() as f64;
+            after /= points.len() as f64;
         }
+        let first_delta = if pending_lift {
+            if before == Vec2::ZERO {
+                return None;
+            }
+            // The browser retires an unrecognized pan at pointer-up. Check whether
+            // the preceding move already started it with the old contact set.
+            let moved = points.iter().find(|point| Some(point.id) == reported_id)?;
+            let corrected = if self.contacts.len() < 3 {
+                self.contacts
+                    .iter()
+                    .map(|point| {
+                        let position = if point.id == moved.id {
+                            moved.position
+                        } else {
+                            point.position
+                        };
+                        past_slop(point.origin, position)
+                    })
+                    .sum::<Vec2>()
+                    / self.contacts.len() as f64
+            } else {
+                before
+            };
+            if corrected == Vec2::ZERO {
+                return None;
+            }
+            corrected
+        } else {
+            before
+        };
+        self.set_contacts(points);
+        let mut frame_delta = Vec2::ZERO;
+        if first_delta != Vec2::ZERO {
+            frame_delta += self
+                .rail
+                .delta(self.origin - (self.previous - before), first_delta);
+        }
+        if pending_lift {
+            self.start_scrolling(frame_delta);
+        }
+
         self.rebase(position, time);
-        true
+        if after != Vec2::ZERO {
+            self.origin += after;
+            frame_delta += self.rail.delta(after, after);
+        }
+        if frame_delta == Vec2::ZERO && !pending_lift {
+            return None;
+        }
+        Some(Movement {
+            claim: pending_lift,
+            scroll: self.scroll_by(frame_delta),
+        })
+    }
+
+    fn set_contacts(&mut self, points: &[TouchPoint]) {
+        self.contacts.clear();
+        self.contacts.extend_from_slice(points);
     }
 
     fn rebase(&mut self, position: Vec2, time: Option<Duration>) {
@@ -262,10 +345,8 @@ impl Pan {
         let raw = std::mem::replace(&mut self.previous, position) - position;
         let claim = !self.recognized;
         let (delta, first_position) = if claim {
-            let start = initial_scroll(points, reported_id, position, raw)?;
-            self.recognized = true;
-            self.pending_contacts.clear();
-            start
+            self.set_contacts(points);
+            initial_scroll(points, reported_id, position, raw)?
         } else {
             (raw, position)
         };
@@ -281,27 +362,36 @@ impl Pan {
             delta
         };
         if claim {
-            // A nested viewport that is already at its boundary can yield to its parent.
-            // Once this gesture selects a viewport, reaching another boundary keeps that owner.
-            self.target = self.route.iter().position(|viewport| {
-                viewport
-                    .context()
-                    .and_then(|context| context.snapshot().ok())
-                    .is_some_and(|snapshot| {
-                        let (result, _) = position_after(snapshot, delta);
-                        let (x, y) = snapshot.offset;
-                        result.x != f64::from(x) || result.y != f64::from(y)
-                    })
-            });
+            self.start_scrolling(delta);
         }
-        let scroll = self.target.and_then(|target| {
-            let context = self.route[target].context()?;
-            let snapshot = context.snapshot().ok()?;
-            let (raw, rounded) = position_after(snapshot, frame_delta + self.remainder);
-            self.remainder = raw - rounded;
-            Some((context, (rounded.x as f32, rounded.y as f32)))
+        Some(Movement {
+            claim,
+            scroll: self.scroll_by(frame_delta),
+        })
+    }
+
+    fn start_scrolling(&mut self, delta: Vec2) {
+        self.recognized = true;
+        // A nested viewport that is already at its boundary can yield to its parent.
+        // Once this gesture selects a viewport, reaching another boundary keeps that owner.
+        self.target = self.route.iter().position(|viewport| {
+            viewport
+                .context()
+                .and_then(|context| context.snapshot().ok())
+                .is_some_and(|snapshot| {
+                    let (result, _) = position_after(snapshot, delta);
+                    let (x, y) = snapshot.offset;
+                    result.x != f64::from(x) || result.y != f64::from(y)
+                })
         });
-        Some(Movement { claim, scroll })
+    }
+
+    fn scroll_by(&mut self, delta: Vec2) -> Option<(ScrollAreaContext, (f32, f32))> {
+        let context = self.route[self.target?].context()?;
+        let snapshot = context.snapshot().ok()?;
+        let (raw, rounded) = position_after(snapshot, delta + self.remainder);
+        self.remainder = raw - rounded;
+        Some((context, (rounded.x as f32, rounded.y as f32)))
     }
 
     fn release(self, time: Option<Duration>) -> Option<(ScrollAreaContext, [f64; 2])> {

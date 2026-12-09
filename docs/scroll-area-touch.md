@@ -152,8 +152,32 @@ scrolling, the original contact moved up 16 px in the frame that added the secon
 Chromium applied that movement before rebasing and finished at 57 px. The native viewport
 finished at 41 px. On the frame that lifted the second contact and moved the original
 one up 16 px, Chromium moved 8 px before rebasing and finished at 65 px. The native
-viewport finished at 57 px. Those contact changes still need to preserve movement that
-precedes the centroid rebase.
+viewport finished at 57 px. It rebased directly to the full frame centroid and lost
+the displacement of the finger that stayed down.
+
+The pan now applies a surviving finger's movement with the contact count in effect at
+its notification. A move reported first uses the previous count, and a move after the
+join or lift uses the rebased count. The viewport keeps its scroll owner and publishes
+the movement as one offset for the frame. A stationary join or lift still leaves the
+offset in place.
+
+Before a pan begins, a lift ends the candidate unless a surviving finger's earlier
+notification in the same frame already exceeded slop. That earlier notification uses
+the previous set of contacts to calculate the first scroll delta. A later lift keeps a
+pan that has already started.
+
+Each Chromium sequence runs in a new browser context. Reusing the page after the
+original contact lifted before recognition left the next test at zero instead of its
+6 px result in isolation.
+
+All 24 new contact-change paths and their 108 held samples match Chromium at 96 DPI
+with both prediction settings. The full matrix matches 80 of 80 paths with default
+prediction and 79 of 80 with prediction disabled. The unmatched run starts at 10 px
+and reverses direction within one frame near the upper boundary. Chromium reached
+20 px in that run. The native viewport settled at 18 px, which Chromium also reached
+in the default comparison and in eight isolated repeats with prediction disabled.
+The comparison retains the 2 px difference from the controlled run.
+[Recorded contact-change comparisons](screenshots/scroll-area-fling/sequence-membership-evidence.json)
 
 ```powershell
 node reference/capture-scroll-area-fling.mjs --sequence --without-prediction

@@ -171,12 +171,129 @@ fn a_contact_lifting_before_scroll_retires_the_pending_gesture() {
         },
     ];
     for remaining in [&points[..1], &points[1..]] {
-        let mut pan = Pan::new(Vec2::new(14., -15.), Vec::new(), None, &points);
-        assert!(!pan.change_contacts(Vec2::new(14., -18.), None, remaining));
+        let pan = Pan::new(Vec2::new(14., -15.), Vec::new(), None, &points);
+        assert!(pan.pending_contact_lifted(remaining));
     }
     let mut pan = Pan::new(Vec2::ZERO, Vec::new(), None, &points[..1]);
-    assert!(pan.change_contacts(Vec2::new(14., -15.), None, &points));
-    assert!(!pan.change_contacts(Vec2::new(28., -22.), None, &points[1..]));
+    assert!(!pan.pending_contact_lifted(&points));
+    assert!(
+        pan.change_contacts(Vec2::new(14., -15.), None, &points, Some(2), false)
+            .is_none()
+    );
+    assert!(pan.pending_contact_lifted(&points[1..]));
+}
+
+#[test]
+fn moving_contact_uses_the_count_at_its_notification_when_contacts_change() {
+    with_build_context(|ctx| {
+        let area = ScrollArea::<Rect>::build(ctx).unwrap();
+        let viewport = area.inner.viewport.id();
+        let context = area.context();
+        context.measure((160., 160.), (360., 520.)).unwrap();
+        let registry = ScrollViewports::window(ctx).upgrade().unwrap();
+        let route = || {
+            registry
+                .touch_route(viewport, [viewport].into_iter())
+                .unwrap()
+        };
+        let primary = |before, after| TouchPoint {
+            id: 1,
+            origin: (0., 0.),
+            previous_position: (0., before),
+            position: (0., after),
+        };
+        let added = TouchPoint {
+            id: 2,
+            origin: (28., -40.),
+            previous_position: (28., -40.),
+            position: (28., -40.),
+        };
+        // The same physical movement contributes either 16 or 8 px, depending on
+        // whether its notification came before or after the second finger joined.
+        for (reported, expected_join) in [(1, 41.), (2, 33.)] {
+            context.scroll_to(0., 0.).unwrap();
+            let mut pan = Pan::new(Vec2::ZERO, route(), None, &[primary(0., 0.)]);
+            let first = move_single(&mut pan, Vec2::new(0., -40.), None).unwrap();
+            assert_eq!(first.scroll.unwrap().1, (0., 25.));
+            context.scroll_to(0., 25.).unwrap();
+            let join = pan
+                .change_contacts(
+                    Vec2::new(14., -48.),
+                    None,
+                    &[primary(-40., -56.), added],
+                    Some(reported),
+                    false,
+                )
+                .unwrap();
+            assert!(!join.claim);
+            assert_eq!(join.scroll.unwrap().1, (0., expected_join));
+            context.scroll_to(0., expected_join).unwrap();
+
+            let lift = pan
+                .change_contacts(
+                    Vec2::new(0., -72.),
+                    None,
+                    &[primary(-56., -72.)],
+                    Some(reported),
+                    false,
+                )
+                .unwrap();
+            assert!(!lift.claim);
+            assert_eq!(lift.scroll.unwrap().1, (0., 49.));
+        }
+    });
+}
+
+#[test]
+fn crossing_slop_before_the_other_contact_lifts_starts_the_pan() {
+    with_build_context(|ctx| {
+        let area = ScrollArea::<Rect>::build(ctx).unwrap();
+        let viewport = area.inner.viewport.id();
+        let context = area.context();
+        context.measure((160., 160.), (360., 520.)).unwrap();
+        let registry = ScrollViewports::window(ctx).upgrade().unwrap();
+        let route = || {
+            registry
+                .touch_route(viewport, [viewport].into_iter())
+                .unwrap()
+        };
+        let points = [
+            TouchPoint {
+                id: 1,
+                origin: (0., 0.),
+                previous_position: (0., 0.),
+                position: (0., 0.),
+            },
+            TouchPoint {
+                id: 2,
+                origin: (28., 0.),
+                previous_position: (28., 0.),
+                position: (28., 0.),
+            },
+        ];
+        let survivor = [TouchPoint {
+            position: (0., -40.),
+            ..points[0]
+        }];
+        let position = Vec2::new(0., -40.);
+        let mut pan = Pan::new(Vec2::new(14., 0.), route(), None, &points);
+        let move_first = pan
+            .change_contacts(position, None, &survivor, Some(1), true)
+            .unwrap();
+        assert!(move_first.claim);
+        assert_eq!(move_first.scroll.unwrap().1, (0., 13.));
+        context.scroll_to(0., 13.).unwrap();
+        let next = move_single(&mut pan, Vec2::new(0., -56.), None).unwrap();
+        assert!(!next.claim);
+        assert_eq!(next.scroll.unwrap().1, (0., 29.));
+
+        let mut pan = Pan::new(Vec2::new(14., 0.), route(), None, &points);
+        assert!(
+            pan.change_contacts(position, None, &survivor, Some(2), true)
+                .is_none()
+        );
+        assert!(!pan.recognized);
+    });
 }
 
 #[test]

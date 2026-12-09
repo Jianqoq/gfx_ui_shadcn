@@ -76,13 +76,21 @@ try {
   });
   const reports = [];
   for (const style of ['nova', 'vega']) for (const mode of ['light', 'dark']) {
-    const page = await browser.newPage({viewport: {width: 540, height: 320}, hasTouch: !sequence});
-    const cdp = sequence ? null : await page.context().newCDPSession(page);
+    let page;
+    let cdp;
     let navigations = 0;
-    page.on('framenavigated', frame => {
-      if (frame === page.mainFrame()) navigations++;
-    });
     for (const scenario of cases) {
+      // A native touch sequence can leave input state on the current browser widget
+      // after navigation. Give each scenario its own context, as the native fixture does.
+      if (sequence || !page) {
+        await page?.close();
+        page = await browser.newPage({viewport: {width: 540, height: 320}, hasTouch: !sequence});
+        cdp = sequence ? null : await page.context().newCDPSession(page);
+        navigations = 0;
+        page.on('framenavigated', frame => {
+          if (frame === page.mainFrame()) navigations++;
+        });
+      }
       const url = new URL(`scroll-area-focus.html?style=${style}&mode=${mode}&case=${scenario.fixture}`, server.resolvedUrls.local[0]);
       await page.goto(url.href);
       await page.getByTestId('outer').waitFor();
@@ -213,7 +221,7 @@ try {
       reports.push({style, mode, id: scenario.id, initial, settled, interruption, wheel, events, trail});
       console.log(style, mode, scenario.id, settled);
     }
-    await page.close();
+    await page?.close();
   }
   await fs.mkdir(path.join(repo, 'artifacts'), {recursive: true});
   const matrix = sequence ? 'sequence' : mixedWheel ? 'mixed-wheel' : interruptions ? 'fling-interruptions' : 'fling';
