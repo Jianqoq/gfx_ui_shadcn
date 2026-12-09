@@ -515,7 +515,7 @@ component to verified parity.
 
 | Component | Native status | Native module | Test references | Evidence files |
 | --- | --- | --- | --- | --- |
-| accordion | in_progress | src/accordion.rs | 13 | 41 |
+| accordion | verified | src/accordion.rs | 14 | 46 |
 | alert-dialog | in_progress | src/alert_dialog.rs | 4 | 64 |
 | alert | verified | src/alert.rs | 2 | 16 |
 | aspect-ratio | verified | src/aspect_ratio.rs | 5 | 2 |
@@ -1497,9 +1497,9 @@ acceptance added scroll routing and native touch focus. [Current Dialog evidence
 
 ## Accordion root checkpoint
 
-The native root and source-correct value controller are implemented with public semantic tests.
-Item, Trigger and Content, their animation/accessibility behavior and rendered comparisons remain
-pending. See [Accordion requirements](accordion.md); the manifest is not a four-part completion claim.
+The original checkpoint covered the Root value controller. The current renderer has desktop
+evidence for Root, Item, Trigger, and Content with 20 Release DX12 windows.
+See [current Accordion acceptance](accordion.md#current-windows-desktop-acceptance).
 
 
 ## Independent Card composition checkpoint

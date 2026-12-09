@@ -28,6 +28,7 @@
         "src/prose/tests.rs",
         "src/prose/link/tests.rs",
         "tests/accordion_direction.rs",
+        "examples/accordion_triggers.rs",
         "named_disclosure_buttons_offer_accessibility_expansion_while_closed",
         "reference/capture-disclosure-accessibility.mjs",
         "tools/disclosure_uia.ps1"
@@ -73,9 +74,14 @@
         "artifacts/browser-prose-links-vega.png",
         "artifacts/browser-prose-links-vega-hover.png",
         "artifacts/browser-prose-links-vega-placeholder-hover.png",
-        "artifacts/browser-prose-links-vega-focus.png"
+        "artifacts/browser-prose-links-vega-focus.png",
+        "docs/screenshots/accordion-windows/evidence.json",
+        "docs/screenshots/accordion-windows/native-accordions-vega-retained.png",
+        "docs/screenshots/accordion-windows/browser-accordions-vega-retained.png",
+        "docs/screenshots/accordion-windows/native-accordion-rich-nova-light-focus.png",
+        "docs/screenshots/accordion-windows/browser-accordion-rich-nova-light-focus.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

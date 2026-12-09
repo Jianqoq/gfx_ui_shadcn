@@ -3,6 +3,38 @@
 Source: pinned shadcn/ui Base commit `24a16429815cc4d691f38b49d0f4ffc11a9daef4`,
 `upstream/base/accordion.tsx`, with installed Base UI `1.6.0`.
 
+## Current Windows desktop acceptance
+
+All 20 Release DX12 windows pass in Nova and Vega with light and dark surfaces.
+The style, rich-body and direction scenes match 80 states and 1,048 part boxes
+within 0.0234375 logical px. The base scene separately matches 24 Trigger boxes,
+four open Panels, eight paragraph boxes and two paragraph/Input gaps. It verifies
+the focus-ring band. The other scenes match 120 interior paint samples, 5,172
+underline samples and 252 keyboard checks. The native checks also cover disabled
+focus, veto, focus reentry, mount and retention of editable body state.
+The locked Release suite passes 1,821 tests across 186 suites, with eight
+existing ignores. Rust formatting, strict all-target Release Clippy and the
+64-component, 387-export source audit pass.
+
+The late-mount check now measures its inside editor against normal Inter font
+extents. The old assertion compared that text box to the CSS line height of the
+outer Input. In both styles, Chromium computes a 16 px font at window width 640
+and 14 px at width 920. Native editors mounted after the window opens match an
+independent Text using those sizes. The outer Input still matches the browser
+control box. This updates the test to the current shared font policy.
+
+Remaining differences include DirectWrite glyph raster and optical sizing, and
+paragraph-base RTL shaping with official Cosmic Text, which can move the terminal
+punctuation of Latin sentences. Native typed factories cover the tested composed
+content and style overrides. Arbitrary HTML selectors and render tags, touch and
+additional platforms retain separate verification needs.
+
+[Current evidence](screenshots/accordion-windows/evidence.json) ·
+[Native retained Input](screenshots/accordion-windows/native-accordions-vega-retained.png) ·
+[Chromium retained Input](screenshots/accordion-windows/browser-accordions-vega-retained.png) ·
+[Native rich focus](screenshots/accordion-windows/native-accordion-rich-nova-light-focus.png) ·
+[Chromium rich focus](screenshots/accordion-windows/browser-accordion-rich-nova-light-focus.png)
+
 ## Current implementation
 
 - Implemented: `Accordion` native root and `AccordionItem` retained decorated body, stable generated
@@ -24,10 +56,11 @@ Source: pinned shadcn/ui Base commit `24a16429815cc4d691f38b49d0f4ffc11a9daef4`,
   navigation and placeholder state, with actual browser/native interaction and pixel evidence.
 - Implemented: automatic Panel descendant recipes and typed inline anchor-child composition,
   including passive custom Trigger captions. The rich-content checkpoint below records its scope.
-- Pending: complete four-part/polymorphic style/interaction and font-fidelity acceptance.
-- The manifest stays `in_progress`; this is not a completed four-part component.
+- The manifest records all four parts as verified within the Windows desktop scope above.
 
 ## Source requirements
+
+The checkpoint sections below retain the scope and totals from their original runs.
 
 The Root is one undecorated full-width vertical flex node, with direct caller children and no
 extra layout wrapper. It adds no focus target or group

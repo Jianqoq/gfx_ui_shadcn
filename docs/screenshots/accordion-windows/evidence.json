@@ -1,0 +1,254 @@
+{
+  "scope": "Windows DX12 desktop, pinned shadcn Base Accordion Nova/Vega light/dark",
+  "pinned_shadcn_source": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "renderer": "6a02d9a69caabc735977262182554dea7464d21e",
+  "native_library_tree": "6b27a00ae478f127c5c39aae36c60f5ad1b06f39",
+  "browser": "158.0.8127.108",
+  "responsive_editor_font": [
+    {
+      "style": "nova",
+      "width": 640,
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "fontFamily": "Inter, sans-serif",
+      "native_reference_text_box": {
+        "width": 83.9453125,
+        "height": 20.0
+      }
+    },
+    {
+      "style": "vega",
+      "width": 640,
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "fontFamily": "Inter, sans-serif",
+      "native_reference_text_box": {
+        "width": 83.9453125,
+        "height": 20.0
+      }
+    },
+    {
+      "style": "nova",
+      "width": 920,
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontFamily": "Inter, sans-serif",
+      "native_reference_text_box": {
+        "width": 74.1357421875,
+        "height": 17.0
+      }
+    },
+    {
+      "style": "vega",
+      "width": 920,
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontFamily": "Inter, sans-serif",
+      "native_reference_text_box": {
+        "width": 74.1357421875,
+        "height": 17.0
+      }
+    }
+  ],
+  "native": {
+    "windows": [
+      {
+        "kind": "triggers",
+        "case": "nova",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "content",
+        "case": "nova",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "content-640",
+        "case": "nova",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "triggers",
+        "case": "vega",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "content",
+        "case": "vega",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "content-640",
+        "case": "vega",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "style",
+        "case": "nova-light",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "style",
+        "case": "nova-dark",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "style",
+        "case": "vega-light",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "style",
+        "case": "vega-dark",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "rich",
+        "case": "nova-light",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "rich",
+        "case": "nova-dark",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "rich",
+        "case": "vega-light",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "rich",
+        "case": "vega-dark",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "direction",
+        "case": "nova-light",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "direction",
+        "case": "nova-dark",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "direction",
+        "case": "vega-light",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "direction",
+        "case": "vega-dark",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "focus-edge",
+        "case": "redirect",
+        "pass": true,
+        "exit": 0
+      },
+      {
+        "kind": "focus-edge",
+        "case": "disable",
+        "pass": true,
+        "exit": 0
+      }
+    ],
+    "binaries_sha256": {
+      "accordion_triggers": "6bda19c6fe04c272af4a21a15cd9867c181dcb460563fe211555854df948b5b6",
+      "accordion_style": "ae13af7410b5e749bf60eb5687423ebe30c48e18e5d8ef8e8f3486ea14e7b09e",
+      "accordion_rich": "b90f8dbaed234b6a0c7aa46d95ccfcc7897f0b624017a840bd321e7f694120c1",
+      "accordion_direction": "802480c936340ebe9b4539ffa9bd1883a2e4b50c298819fbec740015ec6cf32d"
+    }
+  },
+  "comparison_results": {
+    "accordions": [
+      "12 native/browser Triggers matched; maximum geometry delta 0.000000 logical px",
+      "Both native focus rings match the source's outer three-pixel band",
+      "12 complete-composition Triggers and 4 open Panels match browser geometry",
+      "8 native paragraph boxes and 2 paragraph/Input margins match the source"
+    ],
+    "accordion_style": [
+      "Accordion part styles: 28 states, 324 matching boxes; max delta 0.02343750px; 16 matching interaction outcomes",
+      "Authored inner background: 120 matching RGB samples"
+    ],
+    "accordion_rich": [
+      "Rich Accordion: 24 states, 304 matching boxes; max delta 0.02148438px; 16 matching interaction outcomes",
+      "Native descendant underline paint: 32 source bands, 5172 isolated matching RGB samples"
+    ],
+    "accordion_direction": [
+      "Accordion direction: 28 live states, 420 matching boxes; max delta 0.01855469px; 252 matching keyboard checks"
+    ]
+  },
+  "sample_captures": {
+    "native-accordions-vega-retained.png": "e96f5d99961e1b21c4ff513851c6e9c0d15efbd40b7af9add576465d13e90152",
+    "browser-accordions-vega-retained.png": "e9e038b4b5c050a49010ace7d3f35f9db54ac9b362659442cdd04b4a208c84c2",
+    "native-accordion-rich-nova-light-focus.png": "cc9006b9507f5fb12a6cd2c46721c008978fef87f82bf7ce25071136486d15d0",
+    "browser-accordion-rich-nova-light-focus.png": "7361a55a0a046381a0cbf6caa2477ee2659f6acd6de5deb0fc6d53ee3fbefc2f"
+  },
+  "browser_and_native_metrics": {
+    "accordion-current-browser-font.json": "8469f0b9c0bb4e2743eeedc218634afac7f6fd228af9cf65cdb1cf3acc06b0ec",
+    "accordion-current-native.json": "ac668a782f7506abf1a48ea2596180b280cee42bea6f88aab40f29d1ca97067f",
+    "browser-accordion-direction-nova-dark.json": "76f09298c22b49c907bc656cde0496df2a3854178153d7aa60a4a417bf280621",
+    "browser-accordion-direction-nova-light.json": "76f09298c22b49c907bc656cde0496df2a3854178153d7aa60a4a417bf280621",
+    "browser-accordion-direction-vega-dark.json": "23f1b19e619481150ea3dfb629483969c6f22cff60115275335ac2549a875be1",
+    "browser-accordion-direction-vega-light.json": "23f1b19e619481150ea3dfb629483969c6f22cff60115275335ac2549a875be1",
+    "browser-accordion-rich-nova-dark.json": "6d3b4b8e38ef33c87993cc0d159cdccbd33a0d80ddbb819241ce9e6d6677f370",
+    "browser-accordion-rich-nova-light.json": "d83aefa11d9e28a1e6ec2468503db7428bbe92c9e18c413f30aaae96e1caa3d6",
+    "browser-accordion-rich-vega-dark.json": "085cd500bcfd7332da30e381d756851d0915bf15eda228198d3f285767603cd4",
+    "browser-accordion-rich-vega-light.json": "fee9565278fe15ec476575e8335c4665e3d1ac4c99a1023284aeab3ca4d4921e",
+    "browser-accordion-style-nova-dark.json": "60f1b9ae5a6d43e6015cfd51e53d9a53db5ca74731330a23662297d09ed1c4d6",
+    "browser-accordion-style-nova-light.json": "8d53560b00fbc3619535ef6f3a2f3f743b5ed68f03d1a46fe29d87a3ca08dde9",
+    "browser-accordion-style-vega-dark.json": "791d18e54471a231309b56cc09edd6036b792974a305e2270ce129de8aacabcc",
+    "browser-accordion-style-vega-light.json": "89ee6101818bfbfd694ba14511842a43c6240cd71265b6ee3274b76fdad53978",
+    "browser-accordions.json": "c54aeade80f74a8d7f48d19e5298b681245cb4eede7f880e86ba983bd6e4d539",
+    "native-accordion-direction-nova-dark.json": "ee158f603e872986d8db0d57a0a2d74592f3520a3acffaa0b96aa8319dc69943",
+    "native-accordion-direction-nova-light.json": "ee158f603e872986d8db0d57a0a2d74592f3520a3acffaa0b96aa8319dc69943",
+    "native-accordion-direction-vega-dark.json": "e2041ddacfd4017fd9df179f357077a48e12d1a1d4c1ae0bd363d0a64e485f1f",
+    "native-accordion-direction-vega-light.json": "e2041ddacfd4017fd9df179f357077a48e12d1a1d4c1ae0bd363d0a64e485f1f",
+    "native-accordion-rich-nova-dark.json": "1e1edb3735d3507a97154cc6fb9a648a44ecfbc66f1586bdbb26c04e48c55332",
+    "native-accordion-rich-nova-light.json": "1e1edb3735d3507a97154cc6fb9a648a44ecfbc66f1586bdbb26c04e48c55332",
+    "native-accordion-rich-vega-dark.json": "116e26214347acae6527faeddd1e62383109e9af894021809fdefd46555f359b",
+    "native-accordion-rich-vega-light.json": "116e26214347acae6527faeddd1e62383109e9af894021809fdefd46555f359b",
+    "native-accordion-style-nova-dark.json": "6d72406f4cfcc63b9a5f262c85b83d48148c95980e726569c96a708cd15ca7ae",
+    "native-accordion-style-nova-light.json": "6d72406f4cfcc63b9a5f262c85b83d48148c95980e726569c96a708cd15ca7ae",
+    "native-accordion-style-vega-dark.json": "9b9bafa23114c7590b344e2a32c468231733d83bc9aaf4f917c63a2aec8557d1",
+    "native-accordion-style-vega-light.json": "9b9bafa23114c7590b344e2a32c468231733d83bc9aaf4f917c63a2aec8557d1",
+    "native-accordion-triggers-nova.json": "7e59adc982d5bb9d66f41b67ea9a5c65e5fffbeabaff850b33753b7bf68cf52e",
+    "native-accordion-triggers-vega.json": "2efec5ee6f6217866d806569dfc1996a46c24c48ee8bf4687a9a0844f9f370ee",
+    "native-accordions-640-nova-retained.json": "680b5f409959523558b108c5c29de224be1fd9dae20f195b4d571c1be678112e",
+    "native-accordions-640-nova.json": "7ffe6784d92c94c10ffde7115d2a29063f0ba56f687844c62b7400fcc937cf24",
+    "native-accordions-640-vega-retained.json": "5521fd7e3253c14361249d34e2fb9e0e046f1d5fa6a0534ab983da469fa8c685",
+    "native-accordions-640-vega.json": "e30a3ff603d9e846d0b66ca5e81bf8c3a3d78cb4867f7f7a38ca5749380bd305",
+    "native-accordions-nova-retained.json": "2ecbe984428ccecb82ade0c9b4f9e1f79bd7948e161bbc217a60e303dce38548",
+    "native-accordions-nova.json": "8bea3938b3f1c9b0ec706546f5b230d20434b5d11ae862eec13f3fcdfb06f785",
+    "native-accordions-vega-retained.json": "577f8c7645e0032808603183a8fbc0d5a09edfc4bcef0cc58ff834a820a86f95",
+    "native-accordions-vega.json": "9047034ea44d8646ae3b5c88426bf479609fa66241b4b5d107d8d2007d2a5585"
+  },
+  "fixture_sha256": "67c2986c206064b3cd3e7e20c95eac17cd8d084d14c16867b8d3a57a413b9ec9",
+  "scope_differences": [
+    "Chromium CSS line-height for the outer Input and the renderer's natural font extents for the editor are separate metrics.",
+    "DirectWrite and Chromium raster/optical sizing can differ. The sampled paints are not a text-raster identity test.",
+    "Official Cosmic Text paragraph-base shaping can place trailing Latin punctuation at the other end in RTL.",
+    "The native typed factory accepts native contents and style controls. Arbitrary HTML tags and selectors, touch and other platforms are outside this desktop capture."
+  ]
+}

@@ -13,10 +13,10 @@ use gfx_ui_shadcn::{
         elements::{DynChildren, Rect, Text},
         input::{Key, NamedKey},
         layout::StyleExt,
-        lib::taffy::{Display, FlexWrap},
+        lib::taffy::{Dimension, Display, FlexWrap},
         macros::{app, component},
         prelude::*,
-        text::TextWeight,
+        text::{TextWeight, TextWrap},
         var::{State, StateCell},
     },
     input::{Input, InputEvents, InputProps, InputState},
@@ -25,6 +25,9 @@ use gfx_ui_shadcn::{
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme, Tokens},
 };
 use std::{rc::Rc, time::Duration};
+
+const FRESH_BODY: &str = "Fresh body";
+
 fn append(log: &State<String>, value: String) {
     let old = log.get_ref().clone();
     log.set(if old == "Ready" {
@@ -177,7 +180,7 @@ impl Panel {
                             body.input.configure(
                                 ctx,
                                 &body_theme,
-                                &InputState::new("Fresh body"),
+                                &InputState::new(FRESH_BODY),
                                 InputProps {
                                     accessible_name: "Body state",
                                     ..Default::default()
@@ -276,7 +279,7 @@ impl Panel {
         Ok(())
     }
 }
-#[component(hierarchy:root {light dark})]
+#[component(hierarchy:root {light dark editor_reference})]
 struct Scene {
     #[child]
     root: Rect,
@@ -284,6 +287,8 @@ struct Scene {
     light: Panel,
     #[child]
     dark: Panel,
+    #[child]
+    editor_reference: Text,
 }
 impl WidgetInit for Scene {
     type Args<'a> = ();
@@ -298,7 +303,29 @@ impl WidgetInit for Scene {
             Style::Nova
         };
         self.light.configure(ctx, Mode::Light, "light", style)?;
-        self.dark.configure(ctx, Mode::Dark, "dark", style)
+        self.dark.configure(ctx, Mode::Dark, "dark", style)?;
+        self.editor_reference.display(Display::None);
+        if std::env::var_os("SHADCN_CAPTURE").is_some()
+            && std::env::var_os("SHADCN_CONTENT").is_some()
+        {
+            // Compare the inner editor to the source font size with normal font extents.
+            // The outer input's CSS line height is a different box.
+            self.editor_reference
+                .display(Display::Block)
+                .position(absolute())
+                .inset_left(px(0.0))
+                .inset_top(px(0.0))
+                .width(Dimension::max_content())
+                .text(FRESH_BODY.to_owned())
+                .family(FONT_FAMILY)
+                .font_size(if fixture_width()? < 768 { 16.0 } else { 14.0 })
+                .line_height_normal()
+                .weight(TextWeight::NORMAL)
+                .color(gfx_ui::Color::TRANSPARENT)
+                .automation_id("editor-reference");
+            self.editor_reference.wrap(TextWrap::None);
+        }
+        Ok(())
     }
 }
 #[app(hierarchy:window,args:())]
@@ -318,12 +345,16 @@ fn metrics(snapshot: &gfx_ui::semantics::AutomationSnapshot) -> Vec<serde_json::
         })
         .collect()
 }
-fn main() -> anyhow::Result<()> {
-    let width = std::env::var("SHADCN_TEST_WIDTH")
+fn fixture_width() -> anyhow::Result<u32> {
+    Ok(std::env::var("SHADCN_TEST_WIDTH")
         .ok()
         .map(|w| w.parse())
         .transpose()?
-        .unwrap_or(920);
+        .unwrap_or(920))
+}
+
+fn main() -> anyhow::Result<()> {
+    let width = fixture_width()?;
     let mut window = Window::new(WindowConfig {
         title: "shadcn/ui - Native Accordion".into(),
         width,
@@ -372,19 +403,20 @@ fn main() -> anyhow::Result<()> {
                 ui.find_by_id("light-trigger-second").await?.click().await?;
                 ui.wait_for_id("light-events").value("item:first:false | root: | item:second:true | root:second").await?;
                 if content {
-                    ui.wait_for_id("light-body-input").value("Fresh body").await?;
+                    ui.wait_for_id("light-body-input").value(FRESH_BODY).await?;
                     ui.wait_until_idle(Duration::from_secs(2)).await?;
                     let snapshot=ui.semantics_snapshot().await?;
                     let text=snapshot.unique_node_by_automation_id("light-body-input-text").expect("editable body text");
-                    assert!(if width<768 { text.bounds.height>20.0 } else { text.bounds.height==20.0 },
-                        "late-mounted Input has the wrong responsive line height at {width}: {:?}",text.bounds);
+                    let reference=snapshot.unique_node_by_automation_id("editor-reference").expect("reference editor text");
+                    assert_eq!((text.bounds.width,text.bounds.height),(reference.bounds.width,reference.bounds.height),
+                        "late-mounted Input has the wrong responsive font metrics at {width}");
 
                     ui.find_by_id("light-body-input").await?.set_value("Changed body").await?;
                     ui.find_by_id("light-trigger-second").await?.click().await?;
                     ui.wait_until_idle(Duration::from_secs(2)).await?;
                     assert!(ui.semantics_snapshot().await?.unique_node_by_automation_id("light-body-input").is_none());
                     ui.find_by_id("light-trigger-second").await?.click().await?;
-                    ui.wait_for_id("light-body-input").value("Fresh body").await?;
+                    ui.wait_for_id("light-body-input").value(FRESH_BODY).await?;
                     ui.find_by_id("light-keep").await?.click().await?;
                     ui.find_by_id("light-body-input").await?.set_value("Retained body").await?;
                     ui.find_by_id("light-trigger-second").await?.click().await?;
