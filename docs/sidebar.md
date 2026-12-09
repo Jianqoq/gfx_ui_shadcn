@@ -46,9 +46,31 @@ the largest difference was 0.011719 logical px.
 | Nova light, mobile Sheet | [Native](screenshots/native-sidebar-nova-light-icon-mobile.png) | [Chromium](screenshots/browser-sidebar-nova-light-icon-mobile.png) |
 | Vega dark, floating icon | [Native](screenshots/native-sidebar-vega-dark-floating-collapsed.png) | [Chromium](screenshots/browser-sidebar-vega-dark-floating-collapsed.png) |
 
-Browser-style `className` composition, the Rail's browser title tooltip, touch gestures,
-cross-platform capture, extremely narrow label truncation, and per-frame pixel comparison
-remain open.
+## Windows desktop acceptance
+
+The current DX12 build passed 44 real windows. Twenty used regular Motion, twenty
+used instant motion, and four exercised click-through from native Labels in both
+recipes and color modes. Regular and instant motion each match all 236 settled
+Chromium states and 3,256 layout rectangles. The maximum geometry difference in
+either mode is 0.011719 logical px. The current Chromium and native runs agree on
+all 40 Label clicks. All 112 sampled interior, panel and backdrop colors are
+within one RGB unit.
+
+The standard interaction matrix exercises menu actions and wheel scrolling,
+icon and offcanvas collapse, mobile modal accessibility, width caps, Escape
+focus return and independent desktop/mobile state through a live resize. Desktop
+keyboard shortcuts and restored mobile disclosure states use the same control
+paths as ordinary usage.
+
+[Current evidence](screenshots/sidebar-windows/evidence.json) ·
+[Native mobile-width Sidebar](screenshots/sidebar-windows/native-sidebar-mobile.png) ·
+[Chromium mobile-width Sidebar](screenshots/sidebar-windows/browser-sidebar-mobile.png)
+
+## Further parity coverage
+
+Browser-style `className` composition, the Rail's browser title tooltip, touch
+gestures, cross-platform capture, extremely narrow label truncation and
+per-frame pixel comparisons remain open.
 
 ## Standalone Label association
 

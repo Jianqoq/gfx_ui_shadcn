@@ -1,0 +1,101 @@
+{
+  "scope": "Windows DX12 desktop and narrow desktop windows, pinned Base Nova/Vega and light/dark",
+  "pinned_shadcn_source": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "chromium_version": "158.0.8127.108",
+  "renderer": "6a02d9a69caabc735977262182554dea7464d21e",
+  "native_library_tree": "6b27a00ae478f127c5c39aae36c60f5ad1b06f39",
+  "sources_sha256": {
+    "upstream/base/sidebar.tsx": "f0f4c21b8fa1b4750711711ac7a6833c713cf93a23f1d2143cf5ec26f1661d56",
+    "Cargo.lock": "2b14cb5cf2637ed3c210dd01b9a0577f7a6bddd62f77090719263c91d3c6d5af",
+    "examples/sidebar.rs": "33caf457f5599b4f07c37396503255ad417a3349550e015a19e63ba02e633556",
+    "examples/sidebar/capture.rs": "e5a1a8d7ca1cf82836920f92ae9f26f8502242bf4509a19ce9143cab77be5e44",
+    "examples/label_sidebar.rs": "ae17e4fbe9da76835ae639aa7847ebba6ba17e02ab264f6339c267090a31bcfb",
+    "reference/sidebar.tsx": "aa6a120f74f98fdcce179a5c3fc6212e2c14f49fbd0c28dc2df643716c7e664a",
+    "reference/capture-sidebar.mjs": "7888a049121829b2d7e966cc1c311b67e5597fb7fb4550131871848aa51e5348",
+    "reference/capture-label-sidebar.mjs": "da4264a9b76c353b8d42113b120aae1d478f37dd64212eabbee4d0062f766d86",
+    "tools/compare_sidebar.py": "97e7dc71cc573e08e718525854267af6437425257eea3d1076a3f122cd896e9d"
+  },
+  "browser_scenes_sha256": {
+    "browser-sidebar-nova-light-icon.json": "bb1cee9a65ae57e26469b32bd8f7fb35a835fbef129640e8d39d9046cca5f053",
+    "browser-sidebar-nova-light-floating.json": "4e58350cea42c93625482a0e3e68c06642435b877606c43c4a4e0e31acc99e7b",
+    "browser-sidebar-nova-light-inset.json": "ec9cfa9449f456ac7be73f4fc043f956c54e6ec9719898ee7f7895434eb100bf",
+    "browser-sidebar-nova-light-offcanvas.json": "ada58bb2b82bfc35425d0608bb562c19ed9689731b72c0f6d3729427ebfcc9ba",
+    "browser-sidebar-nova-light-inline.json": "d60d12f59b3022ef525a99f7590f3c4b40db766a884e2e13e62097752ec9c9b6",
+    "browser-sidebar-nova-dark-icon.json": "7e6616f06ea3f689849ac5394d7f14d52c7f1c4d371039b2d51da7fdc597d152",
+    "browser-sidebar-nova-dark-floating.json": "83214853fdb921e201dbf7ce7bc727ac982749f1e612464de8824ed1e647df89",
+    "browser-sidebar-nova-dark-inset.json": "753a16c2cc524283bf951a79f904682f06f01e7058733bc2448948cef91b0340",
+    "browser-sidebar-nova-dark-offcanvas.json": "35429e635e7b9ecf6096af16017cfa10d6cff7968613a161bc530371467c8a12",
+    "browser-sidebar-nova-dark-inline.json": "00aaa67f1084859a2d297c25e27536345d197235df7eed4c9241cb4d4e040cd9",
+    "browser-sidebar-vega-light-icon.json": "c64acb5ad8ecaad58b3b94eba69fc0acedf84c82b6b5b2dabc71d698656f9bfe",
+    "browser-sidebar-vega-light-floating.json": "735c04894cfae5d11a0fe8d26f74911e7f25a1849d7718d20ae0a7c6ac6e15b2",
+    "browser-sidebar-vega-light-inset.json": "04adc74776379a1f039c1ed93e42b5cba83fe6cae168f2d68503c0a3a21e5505",
+    "browser-sidebar-vega-light-offcanvas.json": "223cd973a15fbd17c2001a8eb40d09141267a0d5ca87d7d5b509a099c97703f0",
+    "browser-sidebar-vega-light-inline.json": "0d0e55c61634ee4e1e47f4644952833f5d07c85108c8ffe7bd088cb6ad7aa0bb",
+    "browser-sidebar-vega-dark-icon.json": "967b969b84740df3766d8596dd4a16af37cdea636f9c6d03b4156c69bbb2af52",
+    "browser-sidebar-vega-dark-floating.json": "399629ecdc2373f89c21512aed259d0bf46a99177bffc0fc275d82404370ffe2",
+    "browser-sidebar-vega-dark-inset.json": "55829ec0477ca8475e3594929e61219a2beaf824e1e2859bd4dc57f9b8bd0941",
+    "browser-sidebar-vega-dark-offcanvas.json": "c8cdf4fe9ae323b92e21eb149090c228d4c8adc1929042c5bd5ec262108ce7e3",
+    "browser-sidebar-vega-dark-inline.json": "4d7d96057c8beb411e0f079810e729bddc86d108dc49c5aa0366c7f56fec9137"
+  },
+  "native_binary_sha256": {
+    "sidebar-current.exe": "8d7cf4ba95ce13b4ef6cc713c53ed580f84c0e2635aef81b3b0514e6a01e566e",
+    "label_sidebar-current.exe": "9990a1711a780905f961e350d6d0969dfe197888bb0bd995e818fa96d8439ade"
+  },
+  "ledger_sha256": {
+    "sidebar-current-native.json": "6adc205b4dcff0a25eb98b22242f4f3bc2aec121350a20c0ccb31bd01d400e08",
+    "sidebar-current-instant.json": "37c57f2999b2834349039f960448508eb55fe96462c0220901dee11c1d4961e9"
+  },
+  "native_windows": 44,
+  "geometry_and_behavior": {
+    "instant": {
+      "scenes": 20,
+      "states": 236,
+      "bounds": 3256,
+      "largestDelta": {
+        "key": "nova-light-icon",
+        "states": 13,
+        "bounds": 170,
+        "maxDelta": 0.01171875,
+        "at": [
+          "scrolled",
+          "badge",
+          "x"
+        ]
+      }
+    },
+    "motion": {
+      "scenes": 20,
+      "states": 236,
+      "bounds": 3256,
+      "largestDelta": {
+        "key": "nova-light-icon",
+        "states": 13,
+        "bounds": 170,
+        "maxDelta": 0.01171875,
+        "at": [
+          "scrolled",
+          "badge",
+          "x"
+        ]
+      }
+    }
+  },
+  "label_clicks": 40,
+  "label_source_sha256": {
+    "locked": "c948a370057f0e7c82ade21bfe3116d01e9800ef67f1b0b115ff37bbc7e37431",
+    "current_chromium": "c948a370057f0e7c82ade21bfe3116d01e9800ef67f1b0b115ff37bbc7e37431"
+  },
+  "desktop_interior_color_samples": 80,
+  "mobile_panel_and_backdrop_samples": 32,
+  "color_samples_exceeding_one_rgb_unit": [],
+  "saved_images_sha256": {
+    "native-sidebar-mobile.png": "6da67ca246f922b4009dc8f351f67e6335eef59b034677f93145cc4e5e2bd0b5",
+    "browser-sidebar-mobile.png": "5706b655f03162d651fc1b09e5cbed8d7b75cee4ae55b3eacaa7b0f2b5043d1e"
+  },
+  "release_tests": {
+    "package_passed": 1821,
+    "package_ignored": 8,
+    "failures": 0
+  },
+  "strict_release_all_target_clippy": "passed on identical Rust tree"
+}

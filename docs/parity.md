@@ -565,7 +565,7 @@ component to verified parity.
 | select | verified | src/select.rs | 27 | 196 |
 | separator | verified | src/separator.rs | 7 | 4 |
 | sheet | verified | src/sheet.rs | 8 | 100 |
-| sidebar | in_progress | src/sidebar.rs | 6 | 11 |
+| sidebar | verified | src/sidebar.rs | 6 | 14 |
 | skeleton | verified | src/skeleton.rs | 5 | 6 |
 | slider | in_progress | src/slider.rs | 17 | 26 |
 | sonner | in_progress | src/sonner.rs | 12 | 56 |

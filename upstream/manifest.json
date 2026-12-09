@@ -4732,9 +4732,12 @@
         "docs/screenshots/browser-label-sidebar-nova-light.png",
         "docs/screenshots/native-label-sidebar-nova-light.png",
         "docs/screenshots/browser-label-sidebar-vega-dark.png",
-        "docs/screenshots/native-label-sidebar-vega-dark.png"
+        "docs/screenshots/native-label-sidebar-vega-dark.png",
+        "docs/screenshots/sidebar-windows/evidence.json",
+        "docs/screenshots/sidebar-windows/native-sidebar-mobile.png",
+        "docs/screenshots/sidebar-windows/browser-sidebar-mobile.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {
