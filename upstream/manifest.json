@@ -5302,9 +5302,12 @@
         "docs/screenshots/native-inputs-editing.png",
         "docs/screenshots/native-inputs-scroll.png",
         "docs/screenshots/browser-inputs.png",
-        "docs/screenshots/text-field-sizing-comparison.json"
+        "docs/screenshots/text-field-sizing-comparison.json",
+        "docs/screenshots/textarea-windows/evidence.json",
+        "docs/screenshots/textarea-windows/native-vega-dark-textarea.png",
+        "docs/screenshots/textarea-windows/browser-vega-dark-textarea.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

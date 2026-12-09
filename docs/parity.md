@@ -320,9 +320,9 @@ styles and native form plumbing. The typed forms add 188 source assignments and 
 states. Two URL validation differences are recorded separately.
 [Input desktop scope and browser differences](input.md)
 
-Textarea remains `in_progress`. Scrollbar presentation, constrained and wrapped layouts,
-broader editing and IME presentation, Vega shadows and transitions, inherited styles and system
-caret and motion policies still need verification.
+Textarea passed the Windows desktop editing, constrained sizing and selection
+paint matrices. Its caret scrolling positions and remaining platform cases
+are documented separately. [Textarea desktop scope](textarea.md)
 
 ![Native editable baseline](screenshots/native-inputs.png)
 
@@ -573,7 +573,7 @@ component to verified parity.
 | switch | verified | src/switch.rs | 16 | 70 |
 | table | verified | src/table.rs | 92 | 75 |
 | tabs | verified | src/tabs.rs | 6 | 24 |
-| textarea | in_progress | src/textarea.rs | 6 | 5 |
+| textarea | verified | src/textarea.rs | 6 | 8 |
 | toast | in_progress | src/toast.rs | 4 | 11 |
 | toggle-group | in_progress | src/toggle_group.rs | 11 | 46 |
 | toggle | verified | src/toggle.rs | 14 | 30 |

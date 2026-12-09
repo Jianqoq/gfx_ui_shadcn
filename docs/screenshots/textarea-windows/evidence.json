@@ -1,0 +1,635 @@
+{
+  "scope": "Windows DX12 desktop multiline editor, pinned shadcn Base Nova/Vega light/dark",
+  "pinned_shadcn_source": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "renderer": "6a02d9a69caabc735977262182554dea7464d21e",
+  "native_library_tree": "6b27a00ae478f127c5c39aae36c60f5ad1b06f39",
+  "native_executable_sha256": {
+    "inputs-current.exe": "7f1ce26a3af78080eaff20d96ef97a74274ecc53be4106542b56a82543399a90",
+    "selection_paint-current.exe": "a87dd8185a01131e52117a15a0296e1fde203c013c686eecf9d65313802d7a0d"
+  },
+  "sources_sha256": {
+    "Cargo.lock": "2b14cb5cf2637ed3c210dd01b9a0577f7a6bddd62f77090719263c91d3c6d5af",
+    "upstream/base/textarea.tsx": "8f527c89dec40a9b372376dc93d2ebb149bfd82f209856d110ead1aabec19c6a",
+    "examples/inputs.rs": "683204f6f98b68bf0aafbf7eee293c65b29545d4092e22d0c7e9cc838b9cdc35",
+    "examples/inputs/sizing.rs": "283943f3207ab69384094f39265af24149e64e8defec10780b95fe01a663541a",
+    "examples/selection_paint.rs": "a2b9ca44d8b700fec0b4267b2ec7070abb72c090acbb90c90c0d7c30f5f24297",
+    "examples/selection_paint/scene.rs": "db80f2739ec2fd2cd97bed94458c6ff585987c0244e388492abbd8ea99450127",
+    "examples/selection_paint/capture.rs": "17296a8fe4cde4ba377e5cfec4b57df7551db6d16d2a24e4c26820b7abb0cb7e",
+    "reference/capture-text-field-sizing.mjs": "cb485a1e3702bd7c9a181885836a25ed7e904f17b745b070496f36b9a18d52d6",
+    "reference/capture-selection-paint.mjs": "6e158f07f6579c2800b5f7ede8b400cb8f39e812cf41a1d1e4ff0f385683447d",
+    "tools/compare_text_field_sizing.py": "ac1d75a3f28807e32715aaaa3f5301c74f624c12b717c2f24dc67a0c4e38866c",
+    "tools/compare_selection_paint.py": "401233df41c8f2997fd319eee2e0e472c6f41f320dc88c8a8b5663dcb302a1a1"
+  },
+  "native_windows": 9,
+  "native_ledger_sha256": "23ce1c8d5b13bbe9146dedda0806c9bf58809bfb889a235e2b885e5e05710e9f",
+  "native_editing_assertions": [
+    "multiline newline insertion",
+    "real resize grip drag moves the boundary 40px",
+    "constrained caret stays visible",
+    "scrolling keeps keyboard focus",
+    "typing reveals the retained caret",
+    "shorter values clamp the scroll offset"
+  ],
+  "browser": "158.0.8127.108",
+  "sizing_profiles": 8,
+  "geometry_and_scroll_range_measurements": 56,
+  "maximum_geometry_and_scroll_range_error_px": 0,
+  "sizing_source_digest": "f97d695342129069b20757a3505304605449de8ff98a00eeef9e538eb68d9135",
+  "caret_reveal_offsets_px": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "width": 640,
+      "browser": [
+        10,
+        82
+      ],
+      "native": [
+        0.0,
+        92.0
+      ],
+      "wheel_max": 92.0
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "width": 640,
+      "browser": [
+        10,
+        82
+      ],
+      "native": [
+        0.0,
+        92.0
+      ],
+      "wheel_max": 92.0
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "width": 920,
+      "browser": [
+        9,
+        58
+      ],
+      "native": [
+        0.0,
+        68.0
+      ],
+      "wheel_max": 68.0
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "width": 920,
+      "browser": [
+        9,
+        58
+      ],
+      "native": [
+        0.0,
+        68.0
+      ],
+      "wheel_max": 68.0
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "width": 640,
+      "browser": [
+        10,
+        82
+      ],
+      "native": [
+        0.0,
+        92.0
+      ],
+      "wheel_max": 92.0
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "width": 640,
+      "browser": [
+        10,
+        82
+      ],
+      "native": [
+        0.0,
+        92.0
+      ],
+      "wheel_max": 92.0
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "width": 920,
+      "browser": [
+        9,
+        58
+      ],
+      "native": [
+        0.0,
+        68.0
+      ],
+      "wheel_max": 68.0
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "width": 920,
+      "browser": [
+        9,
+        58
+      ],
+      "native": [
+        0.0,
+        68.0
+      ],
+      "wheel_max": 68.0
+    }
+  ],
+  "selection_exact_profiles": [
+    {
+      "profile": "nova-light-textarea",
+      "equal": true,
+      "native": [
+        {
+          "y": 33,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              131
+            ]
+          ]
+        },
+        {
+          "y": 57,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              127
+            ]
+          ]
+        }
+      ],
+      "chromium": [
+        {
+          "y": 33,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              131
+            ]
+          ]
+        },
+        {
+          "y": 57,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              127
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "nova-dark-textarea",
+      "equal": true,
+      "native": [
+        {
+          "y": 33,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              131
+            ]
+          ]
+        },
+        {
+          "y": 57,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              127
+            ]
+          ]
+        }
+      ],
+      "chromium": [
+        {
+          "y": 33,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              131
+            ]
+          ]
+        },
+        {
+          "y": 57,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              127
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "vega-light-textarea",
+      "equal": true,
+      "native": [
+        {
+          "y": 33,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              131
+            ]
+          ]
+        },
+        {
+          "y": 57,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              127
+            ]
+          ]
+        }
+      ],
+      "chromium": [
+        {
+          "y": 33,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              131
+            ]
+          ]
+        },
+        {
+          "y": 57,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              127
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "vega-dark-textarea",
+      "equal": true,
+      "native": [
+        {
+          "y": 33,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              131
+            ]
+          ]
+        },
+        {
+          "y": 57,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              127
+            ]
+          ]
+        }
+      ],
+      "chromium": [
+        {
+          "y": 33,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              131
+            ]
+          ]
+        },
+        {
+          "y": 57,
+          "height": 24,
+          "spans": [
+            [
+              35,
+              127
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "saved_images_sha256": {
+    "native-vega-dark-textarea.png": "c23c2cb9825455cb07db057787cbd9fffa5cec16cc9e66b206bb4dae640fae7d",
+    "browser-vega-dark-textarea.png": "26905eaf297136b24cf64bfa7df10b6612ad4a89ed28d46b737e4d2676e293bd"
+  },
+  "release_tests": {
+    "passed": 1821,
+    "ignored": 8,
+    "failures": 0
+  },
+  "strict_release_all_target_clippy": "passed on identical Rust tree",
+  "settled_focus_ring": {
+    "browser_style_receipt_sha256": "35a996fed021c65594517ef44b8602add27283c555cd30d7c09392bab80f4c94",
+    "matched_selection_profiles": 4,
+    "max_rgb_channel_difference": 2,
+    "samples": [
+      {
+        "profile": "nova-light-textarea",
+        "point": [
+          144,
+          22
+        ],
+        "native": [
+          208,
+          208,
+          208
+        ],
+        "chromium": [
+          208,
+          208,
+          208
+        ]
+      },
+      {
+        "profile": "nova-light-textarea",
+        "point": [
+          144,
+          23
+        ],
+        "native": [
+          208,
+          208,
+          208
+        ],
+        "chromium": [
+          208,
+          208,
+          208
+        ]
+      },
+      {
+        "profile": "nova-light-textarea",
+        "point": [
+          144,
+          135
+        ],
+        "native": [
+          208,
+          208,
+          208
+        ],
+        "chromium": [
+          208,
+          208,
+          208
+        ]
+      },
+      {
+        "profile": "nova-light-textarea",
+        "point": [
+          144,
+          136
+        ],
+        "native": [
+          208,
+          208,
+          208
+        ],
+        "chromium": [
+          208,
+          208,
+          208
+        ]
+      },
+      {
+        "profile": "nova-dark-textarea",
+        "point": [
+          144,
+          22
+        ],
+        "native": [
+          63,
+          63,
+          63
+        ],
+        "chromium": [
+          63,
+          63,
+          63
+        ]
+      },
+      {
+        "profile": "nova-dark-textarea",
+        "point": [
+          144,
+          23
+        ],
+        "native": [
+          63,
+          63,
+          63
+        ],
+        "chromium": [
+          63,
+          63,
+          63
+        ]
+      },
+      {
+        "profile": "nova-dark-textarea",
+        "point": [
+          144,
+          135
+        ],
+        "native": [
+          63,
+          63,
+          63
+        ],
+        "chromium": [
+          63,
+          63,
+          63
+        ]
+      },
+      {
+        "profile": "nova-dark-textarea",
+        "point": [
+          144,
+          136
+        ],
+        "native": [
+          63,
+          63,
+          63
+        ],
+        "chromium": [
+          63,
+          63,
+          63
+        ]
+      },
+      {
+        "profile": "vega-light-textarea",
+        "point": [
+          144,
+          22
+        ],
+        "native": [
+          208,
+          208,
+          208
+        ],
+        "chromium": [
+          208,
+          208,
+          208
+        ]
+      },
+      {
+        "profile": "vega-light-textarea",
+        "point": [
+          144,
+          23
+        ],
+        "native": [
+          208,
+          208,
+          208
+        ],
+        "chromium": [
+          207,
+          207,
+          207
+        ]
+      },
+      {
+        "profile": "vega-light-textarea",
+        "point": [
+          144,
+          135
+        ],
+        "native": [
+          208,
+          208,
+          208
+        ],
+        "chromium": [
+          206,
+          206,
+          206
+        ]
+      },
+      {
+        "profile": "vega-light-textarea",
+        "point": [
+          144,
+          136
+        ],
+        "native": [
+          208,
+          208,
+          208
+        ],
+        "chromium": [
+          207,
+          207,
+          207
+        ]
+      },
+      {
+        "profile": "vega-dark-textarea",
+        "point": [
+          144,
+          22
+        ],
+        "native": [
+          63,
+          63,
+          63
+        ],
+        "chromium": [
+          63,
+          63,
+          63
+        ]
+      },
+      {
+        "profile": "vega-dark-textarea",
+        "point": [
+          144,
+          23
+        ],
+        "native": [
+          63,
+          63,
+          63
+        ],
+        "chromium": [
+          63,
+          63,
+          63
+        ]
+      },
+      {
+        "profile": "vega-dark-textarea",
+        "point": [
+          144,
+          135
+        ],
+        "native": [
+          63,
+          63,
+          63
+        ],
+        "chromium": [
+          63,
+          63,
+          63
+        ]
+      },
+      {
+        "profile": "vega-dark-textarea",
+        "point": [
+          144,
+          136
+        ],
+        "native": [
+          63,
+          63,
+          63
+        ],
+        "chromium": [
+          63,
+          63,
+          63
+        ]
+      }
+    ]
+  }
+}
