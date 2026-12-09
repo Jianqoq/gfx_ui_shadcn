@@ -4275,7 +4275,8 @@
         "src/scroll_area/rails/tests.rs",
         "src/data/tests.rs",
         "src/part_index/tests.rs",
-        "tests/scroll_area_direction.rs"
+        "tests/scroll_area_direction.rs",
+        "tests/scroll_area_text_direction.rs"
       ],
       "visual_captures": [
         "docs/screenshots/scroll-area-native-nova-light.png",
@@ -4301,7 +4302,12 @@
         "docs/screenshots/scroll-area-current-windows.json",
         "docs/screenshots/scroll-area-rtl-windows/evidence.json",
         "docs/screenshots/scroll-area-rtl-windows/native-scroll-area-nova-light-rtl-shrink.png",
-        "docs/screenshots/scroll-area-rtl-windows/browser-scroll-area-nova-light-rtl-shrink.png"
+        "docs/screenshots/scroll-area-rtl-windows/browser-scroll-area-nova-light-rtl-shrink.png",
+        "docs/screenshots/scroll-area-text-direction/evidence.json",
+        "docs/screenshots/scroll-area-text-direction/native-scroll-area-nova-light-text-direction-rtl-inherit-initial.png",
+        "docs/screenshots/scroll-area-text-direction/browser-scroll-area-nova-light-text-direction-rtl-inherit-initial.png",
+        "docs/screenshots/scroll-area-text-direction/native-scroll-area-vega-dark-text-direction-rtl-center-initial.png",
+        "docs/screenshots/scroll-area-text-direction/browser-scroll-area-vega-dark-text-direction-rtl-center-initial.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

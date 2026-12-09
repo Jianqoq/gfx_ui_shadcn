@@ -24,6 +24,7 @@ use gfx_ui::{
     macros::{WidgetTrace, component},
     prelude::*,
     scene::scene_ctx::SceneCtx,
+    text::{TextDirection, TextStyle},
     var::StateCell,
 };
 #[derive(Clone, Copy, Default)]
@@ -31,7 +32,7 @@ pub struct ScrollAreaProps<'a> {
     /// Opt in to the additional horizontal ScrollBar part; the official wrapper supplies vertical by default.
     pub horizontal_scrollbar: bool,
     pub horizontal_scrollbar_source: Option<&'a StateCell<bool>>,
-    /// Native equivalent of the scroll viewport's CSS direction.
+    /// CSS direction for viewport coordinates and inherited paragraph direction.
     pub direction: Direction,
     pub direction_source: Option<&'a StateCell<Direction>>,
     pub overflow_edge_threshold: OverflowEdges,
@@ -148,6 +149,18 @@ fn build<C: Widget + StyleExt + 'static>(
         // The view transform then applies only the actual signed scroll coordinates.
         inner.viewport.layout_direction(&layout_direction);
         inner.frame.layout_direction(&layout_direction);
+        // The same CSS direction reaches content text. Scrollbar behavior still uses DirectionProvider.
+        let css = css_direction.clone();
+        ctx.provide_text_style(
+            inner.viewport.id(),
+            bindings.value([css_direction.dependency()], move || TextStyle {
+                direction: Some(match css.get_val() {
+                    Direction::Ltr => TextDirection::Ltr,
+                    Direction::Rtl => TextDirection::Rtl,
+                }),
+                ..Default::default()
+            }),
+        )?;
         let redraw = inner.root.get_base().get_redraw_signal();
         bindings.watch(&css_direction, move |_| redraw.set(true));
         let focused = StateCell::new(false);

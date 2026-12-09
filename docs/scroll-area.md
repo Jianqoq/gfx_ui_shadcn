@@ -13,6 +13,8 @@ explicit area size with the ordinary layout API. `configure(ctx, theme, props)` 
 styling; the default is vertical, and `horizontal_scrollbar` opts in to the additional horizontal
 part. `border_radius(...)` supplies the root radius and the source viewport's inherited radius
 from the same value/binding. Native content typography belongs to the application's text context.
+The viewport supplies the paragraph direction from the same CSS direction that controls its
+coordinates. Nearer content styles and explicit Text declarations can override that direction.
 
 `context()` returns a window-owned `ScrollAreaContext`. `scroll_to` and `scroll_by` use positive
 distance from inline start/top, including RTL. Programmatic and semantic scrolling retain exact
@@ -169,6 +171,12 @@ when mounting or changing layout, native/platform smooth keyboard/touch behavior
 pointer matrices, and complete focus-outline/transition/raster review. Known upstream layout
 limitations must be recorded without component-local translations or a Taffy fork.
 
+Programmatic descendant focus has a confirmed desktop difference. A 48×24 button started at
+`(305, 345)` in both the official Chromium scene and a native DX12 scene with the same scrollport
+and content dimensions. Chromium focused it and scrolled to `(122, 253)`, bringing the button to
+`(183, 92)`. Native focus reached the button, and its bounds stayed at `(305, 345)`. This is an
+open interaction gate. [HTML focus behavior](https://html.spec.whatwg.org/multipage/interaction.html#dom-focus-dev)
+
 The source's first corner measurement can also differ from its subsequent measured thumb after a
 scroll. Capture the actual pinned source behavior; do not rewrite browser expectations to a native
 formula. App migration and old-library retirement remain separate, unfinished full-port work.
@@ -307,17 +315,18 @@ failed-first regressions are documented in [Scroll Area direction](scroll-area-d
 The existing native RTL fixtures now include the same actual DirectionProvider as their official
 counterparts, rather than incorrectly obtaining behavior direction from a CSS property. The final
 32-scene / 352-state direction comparison has zero differences in its recorded coordinates, edge
-flags and boxes. Earlier matrix differences remain byte-for-byte unchanged. Manual captures also
-show an unresolved RTL inline-text alignment difference; this keeps inherited-content typography
-an explicit gate, separate from the now-matching body box and scrolling behavior.
+flags and boxes. Earlier matrix differences remain byte-for-byte unchanged. The original inline
+text captures preceded the propagation of viewport direction to content. The current checks are in
+[Scroll Area paragraph direction](scroll-area-text-direction.md).
 
 
 ## Official text dependency decision
 
-Cosmic Text remains the official pinned dependency. The forced-direction RTL text issue is an
-upstream limitation, and does not justify maintaining a dependency fork. Its isolated experimental
-patch and the dependent native text-direction changes are not part of this implementation.
-Continue other components without claiming that Scroll Area typography has passed that gate.
+Cosmic Text remains the official pinned dependency. The isolated experimental patch documents
+the upstream bug. The pinned gfx_ui renderer now provides corrected no-wrap measurement and
+prepared text rows from official shaping data. Scroll Area uses that path through the viewport's
+ordinary inherited text-style scope. The standalone reproduction below still exercises the raw
+Cosmic Text buffer behavior.
 
 
 ## Upstream issue draft: RTL first-word width is zero

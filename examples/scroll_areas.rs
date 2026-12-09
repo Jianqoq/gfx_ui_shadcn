@@ -189,6 +189,7 @@ impl WidgetInit for Scene {
             )
             .line_height(24.)
             .font_size(14.)
+            .direction(gfx_ui::text::TextDirection::Ltr)
             .wrap(gfx_ui::text::TextWrap::None);
         let c = self.area.root.context();
         let viewport_handle = self.area.root.inner.viewport.interaction_handle();

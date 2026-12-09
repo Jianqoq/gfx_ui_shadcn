@@ -1,0 +1,54 @@
+{
+  "status": "text-direction comparison passed",
+  "scope": "Windows DX12 comparison of prepared, unwrapped Text against Chromium DOM Range",
+  "pinned_shadcn_source": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "renderer": "6a02d9a69caabc735977262182554dea7464d21e",
+  "official_cosmic_text": "5ea7aae78611652a6c88ba84d8ef3e3099fb32cf",
+  "browser": "158.0.8127.108",
+  "browser_fixture_sha256": "acc17bbda9a8a0308f0be37f36b73191aec61c362671b412e178d00c9ac176de",
+  "native_executable_sha256": "e9b6091d935b57bc8c76dfed334eec22b37425a47c84adc3e313b6e3b6edfe50",
+  "native_windows": 72,
+  "states": 504,
+  "differences": 0,
+  "maximum_absolute_deltas_css_px": {
+    "offset": 0,
+    "content": 0,
+    "fragments": 0.0146484375
+  },
+  "matrix": {
+    "nova-light": {
+      "windows": 18,
+      "states": 126
+    },
+    "nova-dark": {
+      "windows": 18,
+      "states": 126
+    },
+    "vega-light": {
+      "windows": 18,
+      "states": 126
+    },
+    "vega-dark": {
+      "windows": 18,
+      "states": 126
+    }
+  },
+  "captures": [
+    {
+      "file": "native-scroll-area-nova-light-text-direction-rtl-inherit-initial.png",
+      "sha256": "d405ff865967ae61fcdbcc7123e4ce104aa2881ad7aa54a500637e08fe0c4057"
+    },
+    {
+      "file": "browser-scroll-area-nova-light-text-direction-rtl-inherit-initial.png",
+      "sha256": "4150d9d391c897cb5241044b3fe2c8dcbae943519b821997343f50ccb0571aa2"
+    },
+    {
+      "file": "native-scroll-area-vega-dark-text-direction-rtl-center-initial.png",
+      "sha256": "2673270dceffa0b6496a92150358039e139e518dac0b867268b1764d5a70c90f"
+    },
+    {
+      "file": "browser-scroll-area-vega-dark-text-direction-rtl-center-initial.png",
+      "sha256": "9d74f1d93d8a1e5a34804c257f22665836e6dbe5b16bbe2efdca3141982099eb"
+    }
+  ]
+}

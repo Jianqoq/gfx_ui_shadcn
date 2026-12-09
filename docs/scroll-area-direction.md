@@ -87,11 +87,10 @@ Clippy passed. Repeating the previous native matrices retained their exact diffe
 default 52, styled 60, composition 60 and activity 0. No old oracle, comparator tolerance or
 acceptance exception was changed.
 
-Manual raster review is separate. In the CSS-RTL light capture below, the native typed Text body
-is left-aligned while the official body inherits RTL inline alignment. Its outer body box still
-matches. This concrete inherited-content typography difference remains unresolved and must not be
-hidden by the passing coordinate/state matrix. The dark CSS-LTR pair isolates the matching behavior
-case. Scroll Area remains in_progress, not source-installable or fully verified.
+The CSS-RTL light pair below predates the native viewport text-style binding. It illustrates
+how the body box could already agree while its text started on the wrong side. The dark CSS-LTR
+pair shows the original matching case. See [Scroll Area paragraph direction](scroll-area-text-direction.md)
+for the current text captures and [Scroll Area](scroll-area.md) for the full acceptance checklist.
 
 ![Native CSS RTL, viewport LTR, rail RTL](screenshots/scroll-area-direction-native-nova-light.png)
 ![Official CSS RTL, viewport LTR, rail RTL](screenshots/scroll-area-direction-browser-nova-light.png)
