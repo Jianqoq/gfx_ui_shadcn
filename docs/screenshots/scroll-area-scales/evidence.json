@@ -1,0 +1,104 @@
+{
+  "status": "Desktop pointer offsets and thumb geometry verified at configured backing scales",
+  "scope": "Windows DX12 surface scale and routed logical pointer input. Monitor DPI notifications remain a separate platform check.",
+  "native_monitor_dpi": 96,
+  "pinned_shadcn_source": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "renderer": "28ccae40cfda7543e06e0130640c4ed1f787d357",
+  "browser": "158.0.8127.108",
+  "browser_fixture_sha256": "4ee29d54555e09c94caf7b51f8c5341ba174f03eeb75abed0bd0ad3d1aa53c45",
+  "native_executable_sha256": "611dabf9fc21ddbffe210528b05ddab6485055fa0c923be960b4049df82c4ea2",
+  "native_windows": 32,
+  "states": 320,
+  "differences": 0,
+  "maximum_absolute_deltas": {
+    "scale": 0.0,
+    "physical": 0.0,
+    "offset": 0.0,
+    "lengths": 0.01514434814453125,
+    "starts": 0.0,
+    "wheelInput": 1.2715657540240954e-06
+  },
+  "matrix": {
+    "100": {
+      "windows": 8,
+      "states": 80
+    },
+    "125": {
+      "windows": 8,
+      "states": 80
+    },
+    "150": {
+      "windows": 8,
+      "states": 80
+    },
+    "200": {
+      "windows": 8,
+      "states": 80
+    }
+  },
+  "prior_regression_matrix": {
+    "wheel-bindings": {
+      "windows": 16,
+      "states": 152,
+      "raw_differences": 0
+    },
+    "duplicate": {
+      "windows": 8,
+      "states": 72,
+      "raw_differences": 0
+    },
+    "default": {
+      "windows": 16,
+      "states": 144,
+      "raw_differences": 48
+    },
+    "style": {
+      "windows": 16,
+      "states": 144,
+      "raw_differences": 56
+    },
+    "activity": {
+      "windows": 12,
+      "states": 180,
+      "raw_differences": 0
+    },
+    "composition": {
+      "windows": 8,
+      "states": 80,
+      "raw_differences": 60
+    },
+    "direction": {
+      "windows": 32,
+      "states": 352,
+      "raw_differences": 0
+    },
+    "focus": {
+      "windows": 76,
+      "states": 228,
+      "raw_differences": 0
+    },
+    "hover": {
+      "windows": 20,
+      "states": 84,
+      "raw_differences": 12
+    }
+  },
+  "captures": [
+    {
+      "file": "native-scroll-area-nova-light-dpi-125-vertical-extra-thumb.png",
+      "sha256": "e79f972a638e9aeaba01aa2c8105dba3d526ad39b9a9a134edf9f88dcfd2aa61"
+    },
+    {
+      "file": "browser-scroll-area-nova-light-dpi-125-vertical-extra-thumb.png",
+      "sha256": "880820fad9b6243587f0fb35573658084006590dc42afb6036fdb4fe6753d452"
+    },
+    {
+      "file": "native-scroll-area-vega-dark-dpi-150-horizontal-extra-wheel-fractional.png",
+      "sha256": "60c8d905a573baa85711e82cb8d0b2644a7512e35cf72ee919332960f5cb8eff"
+    },
+    {
+      "file": "browser-scroll-area-vega-dark-dpi-150-horizontal-extra-wheel-fractional.png",
+      "sha256": "8eac2d4517dbae56aa03b7d6526a5fb39f5bc356ffc380bfb9652f0fa5136735"
+    }
+  ]
+}

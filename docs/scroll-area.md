@@ -168,8 +168,8 @@ absence. A kept-mounted rail remains structurally present even when caller visib
 Remaining axes include arbitrary additional/custom ScrollBar placement and overrides,
 independently authored CSS directions on custom hosts, stationary pointer behavior when
 mounting and during CSS-only visibility and occlusion changes, native/platform smooth
-keyboard/touch behavior, high-DPI pointer matrices, and complete focus-outline/transition/raster
-review. Known upstream layout limitations must be recorded without component-local translations
+keyboard/touch behavior, Windows monitor DPI transitions, and complete focus-outline/transition/
+raster review. Known upstream layout limitations must be recorded without component-local translations
 or a Taffy fork.
 
 Windows descendant focus scrolling now matches the Chromium reference for 76 windows and
@@ -180,6 +180,10 @@ Committed geometry can change Scroll Area hover with the pointer held in place. 
 resizing, and moving a nested viewport now use the renderer's existing hit refresh.
 Pure CSS visibility and occlusion timing still has raw differences in Chromium.
 [Stationary pointer behavior, regressions and captures](scroll-area-hover.md)
+
+Track presses, captured thumb drags and wheel input match Chromium at configured DX12 backing
+scales of 100%, 125%, 150% and 200%.
+[Backing scale pointer comparison](scroll-area-scales.md)
 
 The source's first corner measurement can also differ from its subsequent measured thumb after a
 scroll. Capture the actual pinned source behavior; do not rewrite browser expectations to a native

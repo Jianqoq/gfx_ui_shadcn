@@ -1,4 +1,9 @@
 //! Source main-axis scroll math. Placement, cross-axis size, borders and padding belong to Taffy.
+/// Blink's signed scroll property assignment rounds in logical pixels, with ties toward +∞.
+pub(super) fn round_scroll_offset(offset: f64) -> f64 {
+    (offset + 0.5).floor()
+}
+
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub(super) struct BarGeometry {
     pub span: f32,
@@ -77,6 +82,13 @@ impl BarGeometry {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn scroll_offsets_round_to_logical_pixels_with_signed_half_ties() {
+        for (input, expected) in [(-6.51, -7.), (-6.5, -6.), (-0.5, 0.), (0.5, 1.), (6.5, 7.)] {
+            assert_eq!(round_scroll_offset(input), expected);
+        }
+    }
     #[test]
     fn horizontal_corner_uses_the_smaller_of_rail_span_and_padded_viewport() {
         let g = BarGeometry::calculate(238., 360., 228., 2., 0.).unwrap();

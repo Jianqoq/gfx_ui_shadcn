@@ -1,6 +1,7 @@
 use super::{
     ScrollAreaContext, ScrollOrientation,
     attributes::{Kind, Part},
+    geometry::round_scroll_offset,
     rails::{Track, WheelRoute},
 };
 use crate::{
@@ -67,7 +68,6 @@ struct Data {
     pressed: Cell<Option<ThumbDrag>>,
     thin: Cell<bool>,
     thin_hold: OnceCell<thin::Hold>,
-    scale: Cell<f32>,
     motion: StateCell<Affine>,
     thumb_bounds: Cell<Bounds>,
 }
@@ -128,9 +128,8 @@ impl Data {
             })
             .transpose()
     }
-    fn set_offset(&self, value: f32) -> anyhow::Result<()> {
-        let scale = f64::from(self.scale.get());
-        self.set_raw_offset(((f64::from(value) * scale).round() / scale) as f32)
+    fn set_offset(&self, value: f64) -> anyhow::Result<()> {
+        self.set_raw_offset(round_scroll_offset(value) as f32)
     }
     fn set_raw_offset(&self, value: f32) -> anyhow::Result<()> {
         if let Some(c) = self.context.borrow().as_ref() {
@@ -169,7 +168,7 @@ impl Data {
             if rtl && offset <= 0. {
                 value = -value;
             }
-            self.set_offset(value)?;
+            self.set_offset(f64::from(value))?;
             if let Some(c) = self.context.borrow().as_ref() {
                 c.0.activity.direct_scroll(c.snapshot()?.offset)?;
             }
@@ -199,9 +198,11 @@ impl Data {
                 axis: self.orientation.get_val(),
                 direction: s.direction,
             };
-            handled = route.apply(&mut s, x, y);
+            handled = route.apply(&mut s, x, y, std::convert::identity);
         } else if let Some(reference) = self.reference.borrow().as_ref() {
-            reference.visit_wheel_routes(|route| handled |= route.apply(&mut s, x, y));
+            reference.visit_wheel_routes(|route| {
+                handled |= route.apply(&mut s, x, y, round_scroll_offset);
+            });
         }
         if handled {
             c.scroll_to(s.offset.0, s.offset.1)?;
@@ -249,7 +250,7 @@ impl Data {
                 let delta = (f64::from(self.axis_position(position)) - f64::from(start))
                     / f64::from(travel)
                     * f64::from(g.maximum);
-                self.set_offset((f64::from(offset) + delta) as f32)
+                self.set_offset(f64::from(offset) + delta)
             }
             ThumbDrag::Thin(mut drag) => {
                 if let Some(hold) = self.thin_hold.get() {
@@ -312,7 +313,6 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
             pressed: Cell::new(None),
             thin: Cell::new(false),
             thin_hold: OnceCell::new(),
-            scale: Cell::new(ctx.scale_factor()),
             motion: StateCell::new(Affine::IDENTITY),
             thumb_bounds: Cell::default(),
         });
@@ -393,7 +393,6 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
 }
 fn before(value: &mut ScrollBar, ctx: &mut BuildContext, v: bool) -> gfx_ui::errors::Result<bool> {
     value.owner.validate(ctx)?;
-    value.data.scale.set(ctx.scale_factor());
     if let Some(c) = value.data.context.borrow().as_ref() {
         c.validate(ctx)?;
     }

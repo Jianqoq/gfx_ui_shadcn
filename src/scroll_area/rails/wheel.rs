@@ -21,7 +21,13 @@ pub(in crate::scroll_area) struct Route {
 
 impl Route {
     /// Apply one listener to the offset left by earlier listeners on the same target.
-    pub fn apply(self, snapshot: &mut ScrollAreaSnapshot, x: f32, y: f32) -> bool {
+    pub fn apply(
+        self,
+        snapshot: &mut ScrollAreaSnapshot,
+        x: f32,
+        y: f32,
+        round_offset: impl FnOnce(f64) -> f64,
+    ) -> bool {
         let horizontal = self.axis == ScrollOrientation::Horizontal;
         let amount = -if horizontal { x } else { y } * WHEEL_PIXELS;
         if amount == 0. {
@@ -41,12 +47,12 @@ impl Route {
         if (value <= min && amount < 0.) || (value >= max && amount > 0.) {
             return false;
         }
-        let next =
-            (f64::from(value) + f64::from(amount)).clamp(f64::from(min), f64::from(max)) as f32;
+        let next = (f64::from(value) + f64::from(amount)).clamp(f64::from(min), f64::from(max));
+        let next = round_offset(next) as f32;
         if horizontal {
             snapshot.offset.0 = snapshot.inline_offset(next);
         } else {
-            snapshot.offset.1 = next;
+            snapshot.offset.1 = next.clamp(0., limit);
         }
         // A valid listener prevents the default even if the viewport's CSS direction clamps it.
         true

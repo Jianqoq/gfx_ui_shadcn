@@ -1,0 +1,8001 @@
+{
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/scroll-area.tsx": "7e49845827447091a6493473779a05ba45cb8302e3703a6f9e4225dd6315cce2",
+    "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/scroll-area-duplicate.tsx": "900f3ce844150936af42501c346027a97e46faf137b87cffa418a3fe86680abf",
+    "reference/scroll-area-duplicate.html": "d9fe9a71f4670f66d0d10540cca26900d6af8cc587186a379ec9a7efa2019149",
+    "reference/capture-scroll-area-scales.mjs": "89c57388e6e3780399fae63f6ac4ac9a4b19f4716eca7c8ffc4d63bb093d7454",
+    "reference/generate-scroll-area.mjs": "477d93effe18b7f4f5f857605d78e3c9794d69f487657345750670e12ede8862",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/registry-base.mjs": "511aae725ef53697bb12659698490014fc0907c0eddb22a7e46370b5977e1965",
+    "upstream/build/base-registry.ts": "a88f29a51b466d8a71ff933e1de99d808805b83bdf98a102bf9b696037426476",
+    "reference/vite.config.mjs": "f2d9fc04bc385b3c153c74101ef18bcc71865b7c551c5bd2d92c5594ae2893f5",
+    "reference/cn.ts": "64fc84c1be627f0d586fb4ba64d824a1604f44282381f5bae68cdf86e10bb6ec",
+    "reference/package.json": "dae48f0d5517fae5a0434a8deb8e0582e29e56175c120ae9b4a43e05b1d83d1c",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "upstream/themes.ts": "60cb5ed25f7b39d9973e2280f476dd2119a4268317f45bd7ee3cac7883db8ea0",
+    "upstream/reference-globals.css": "c5e271374236f23bcfd559ce64aaf6b8641ee7276156c0f803dd9cb24277af12",
+    "upstream/build/shadcn-tailwind-4.23.0.css": "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae",
+    "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+    "reference/node_modules/@base-ui/react/scroll-area/root/ScrollAreaRoot.mjs": "26b76c49d2f54655097ff683dff22be9a78f0c900706020bdf6ab8636cd8da47",
+    "reference/node_modules/@base-ui/react/scroll-area/viewport/ScrollAreaViewport.mjs": "9f0415aa4e0f65ac67f700f56541345b7983869dd08d776004ed54a0ac84a4a2",
+    "reference/node_modules/@base-ui/react/scroll-area/scrollbar/ScrollAreaScrollbar.mjs": "2bf07b278a5f2005e6ddd21ff1960c406e4e706b41848cc73ac6f9ee7d2d1e6c",
+    "reference/node_modules/@base-ui/react/scroll-area/thumb/ScrollAreaThumb.mjs": "6419e4b25c82b275b24ebc574ad4a4ef4ad55938375f90a8572e96ad5d4e914b",
+    "reference/node_modules/@base-ui/react/scroll-area/corner/ScrollAreaCorner.mjs": "72b5222681131a442a2ad08ad86fe547fa2e01cef0b139e15c14236ad0fbd48a",
+    "reference/node_modules/@base-ui/react/scroll-area/constants.mjs": "caaa4e8bd517b73473784cfba28b97ef65ea1600a6b82f556d3fcbfce681e0d8",
+    "reference/node_modules/@base-ui/react/scroll-area/utils/getOffset.mjs": "c0cf13a4d1e3209d3d475225aa6188473e5befe6c167dd162c91e9687126ffa5"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "dpi-100-vertical",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-100-vertical-initial.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-100-vertical-base-wheel.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-100-vertical-base-track.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-100-vertical-base-track-drag.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-100-vertical-base-thumb.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-100-vertical-extra-wheel.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              80
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              58.788780212402344
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-100-vertical-extra-wheel-fractional.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              80
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              58.788780212402344
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-100-vertical-extra-track.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              291
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              103.06918334960938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-100-vertical-extra-track-drag.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-100-vertical-extra-thumb.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "dpi-125-vertical",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-125-vertical-initial.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-125-vertical-base-wheel.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-125-vertical-base-track.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-125-vertical-base-track-drag.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-125-vertical-base-thumb.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-125-vertical-extra-wheel.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              80
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              58.788780212402344
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-125-vertical-extra-wheel-fractional.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              64
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              55.43102264404297
+            ],
+            "wheelInput": [
+              0,
+              32
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-125-vertical-extra-track.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              291
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              103.06918334960938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-125-vertical-extra-track-drag.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-125-vertical-extra-thumb.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "dpi-150-vertical",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-150-vertical-initial.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-150-vertical-base-wheel.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-150-vertical-base-track.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-150-vertical-base-track-drag.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-150-vertical-base-thumb.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-150-vertical-extra-wheel.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              80
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              58.788780212402344
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-150-vertical-extra-wheel-fractional.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              54
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              53.332427978515625
+            ],
+            "wheelInput": [
+              0,
+              26.666666666666668
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-150-vertical-extra-track.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              291
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              103.06918334960938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-150-vertical-extra-track-drag.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-150-vertical-extra-thumb.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "dpi-200-vertical",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-200-vertical-initial.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-200-vertical-base-wheel.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-200-vertical-base-track.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-200-vertical-base-track-drag.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-200-vertical-base-thumb.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-200-vertical-extra-wheel.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              80
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              58.788780212402344
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-200-vertical-extra-wheel-fractional.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              40
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              50.39439010620117
+            ],
+            "wheelInput": [
+              0,
+              20
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-200-vertical-extra-track.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              291
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              103.06918334960938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-200-vertical-extra-track-drag.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-200-vertical-extra-thumb.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "dpi-100-horizontal",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-100-horizontal-initial.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-100-horizontal-base-wheel.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-100-horizontal-base-track.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-100-horizontal-base-track-drag.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-100-horizontal-base-thumb.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-100-horizontal-extra-wheel.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              80,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              70.60198974609375
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-100-horizontal-extra-wheel-fractional.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              80,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              70.60198974609375
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-100-horizontal-extra-track.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              337,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              123.93588256835938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-100-horizontal-extra-track-drag.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-100-horizontal-extra-thumb.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "dpi-125-horizontal",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-125-horizontal-initial.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-125-horizontal-base-wheel.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-125-horizontal-base-track.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-125-horizontal-base-track-drag.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-125-horizontal-base-thumb.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-125-horizontal-extra-wheel.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              80,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              70.60198974609375
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-125-horizontal-extra-wheel-fractional.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              64,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              67.2815933227539
+            ],
+            "wheelInput": [
+              32,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-125-horizontal-extra-track.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              337,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              123.93588256835938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-125-horizontal-extra-track-drag.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-125-horizontal-extra-thumb.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "dpi-150-horizontal",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-150-horizontal-initial.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-150-horizontal-base-wheel.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-150-horizontal-base-track.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-150-horizontal-base-track-drag.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-150-horizontal-base-thumb.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-150-horizontal-extra-wheel.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              80,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              70.60198974609375
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-150-horizontal-extra-wheel-fractional.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              54,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              65.20634460449219
+            ],
+            "wheelInput": [
+              26.666666666666668,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-150-horizontal-extra-track.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              337,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              123.93588256835938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-150-horizontal-extra-track-drag.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-150-horizontal-extra-thumb.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "dpi-200-horizontal",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-200-horizontal-initial.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-200-horizontal-base-wheel.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-200-horizontal-base-track.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-200-horizontal-base-track-drag.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-200-horizontal-base-thumb.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-200-horizontal-extra-wheel.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              80,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              70.60198974609375
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-200-horizontal-extra-wheel-fractional.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              40,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              62.300994873046875
+            ],
+            "wheelInput": [
+              20,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-200-horizontal-extra-track.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              337,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              123.93588256835938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-200-horizontal-extra-track-drag.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-light-dpi-200-horizontal-extra-thumb.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "dpi-100-vertical",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-100-vertical-initial.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-100-vertical-base-wheel.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-100-vertical-base-track.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-100-vertical-base-track-drag.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-100-vertical-base-thumb.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-100-vertical-extra-wheel.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              80
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              58.788780212402344
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-100-vertical-extra-wheel-fractional.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              80
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              58.788780212402344
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-100-vertical-extra-track.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              291
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              103.06918334960938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-100-vertical-extra-track-drag.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-100-vertical-extra-thumb.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "dpi-125-vertical",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-125-vertical-initial.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-125-vertical-base-wheel.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-125-vertical-base-track.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-125-vertical-base-track-drag.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-125-vertical-base-thumb.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-125-vertical-extra-wheel.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              80
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              58.788780212402344
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-125-vertical-extra-wheel-fractional.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              64
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              55.43102264404297
+            ],
+            "wheelInput": [
+              0,
+              32
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-125-vertical-extra-track.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              291
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              103.06918334960938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-125-vertical-extra-track-drag.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-125-vertical-extra-thumb.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "dpi-150-vertical",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-150-vertical-initial.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-150-vertical-base-wheel.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-150-vertical-base-track.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-150-vertical-base-track-drag.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-150-vertical-base-thumb.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-150-vertical-extra-wheel.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              80
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              58.788780212402344
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-150-vertical-extra-wheel-fractional.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              54
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              53.332427978515625
+            ],
+            "wheelInput": [
+              0,
+              26.666666666666668
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-150-vertical-extra-track.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              291
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              103.06918334960938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-150-vertical-extra-track-drag.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-150-vertical-extra-thumb.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "dpi-200-vertical",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-200-vertical-initial.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-200-vertical-base-wheel.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-200-vertical-base-track.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-200-vertical-base-track-drag.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-200-vertical-base-thumb.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-200-vertical-extra-wheel.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              80
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              58.788780212402344
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-200-vertical-extra-wheel-fractional.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              40
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              50.39439010620117
+            ],
+            "wheelInput": [
+              0,
+              20
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-200-vertical-extra-track.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              291
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              103.06918334960938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-200-vertical-extra-track-drag.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-200-vertical-extra-thumb.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "dpi-100-horizontal",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-100-horizontal-initial.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-100-horizontal-base-wheel.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-100-horizontal-base-track.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-100-horizontal-base-track-drag.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-100-horizontal-base-thumb.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-100-horizontal-extra-wheel.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              80,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              70.60198974609375
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-100-horizontal-extra-wheel-fractional.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              80,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              70.60198974609375
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-100-horizontal-extra-track.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              337,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              123.93588256835938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-100-horizontal-extra-track-drag.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-100-horizontal-extra-thumb.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "dpi-125-horizontal",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-125-horizontal-initial.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-125-horizontal-base-wheel.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-125-horizontal-base-track.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-125-horizontal-base-track-drag.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-125-horizontal-base-thumb.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-125-horizontal-extra-wheel.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              80,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              70.60198974609375
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-125-horizontal-extra-wheel-fractional.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              64,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              67.2815933227539
+            ],
+            "wheelInput": [
+              32,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-125-horizontal-extra-track.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              337,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              123.93588256835938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-125-horizontal-extra-track-drag.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-125-horizontal-extra-thumb.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "dpi-150-horizontal",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-150-horizontal-initial.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-150-horizontal-base-wheel.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-150-horizontal-base-track.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-150-horizontal-base-track-drag.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-150-horizontal-base-thumb.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-150-horizontal-extra-wheel.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              80,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              70.60198974609375
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-150-horizontal-extra-wheel-fractional.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              54,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              65.20634460449219
+            ],
+            "wheelInput": [
+              26.666666666666668,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-150-horizontal-extra-track.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              337,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              123.93588256835938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-150-horizontal-extra-track-drag.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-150-horizontal-extra-thumb.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "dpi-200-horizontal",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-200-horizontal-initial.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-200-horizontal-base-wheel.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-200-horizontal-base-track.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-200-horizontal-base-track-drag.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-200-horizontal-base-thumb.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-200-horizontal-extra-wheel.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              80,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              70.60198974609375
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-200-horizontal-extra-wheel-fractional.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              40,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              62.300994873046875
+            ],
+            "wheelInput": [
+              20,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-200-horizontal-extra-track.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              337,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              123.93588256835938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-200-horizontal-extra-track-drag.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-nova-dark-dpi-200-horizontal-extra-thumb.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "dpi-100-vertical",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-100-vertical-initial.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-100-vertical-base-wheel.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-100-vertical-base-track.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-100-vertical-base-track-drag.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-100-vertical-base-thumb.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-100-vertical-extra-wheel.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              80
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              58.788780212402344
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-100-vertical-extra-wheel-fractional.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              80
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              58.788780212402344
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-100-vertical-extra-track.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              291
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              103.06918334960938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-100-vertical-extra-track-drag.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-100-vertical-extra-thumb.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "dpi-125-vertical",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-125-vertical-initial.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-125-vertical-base-wheel.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-125-vertical-base-track.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-125-vertical-base-track-drag.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-125-vertical-base-thumb.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-125-vertical-extra-wheel.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              80
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              58.788780212402344
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-125-vertical-extra-wheel-fractional.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              64
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              55.43102264404297
+            ],
+            "wheelInput": [
+              0,
+              32
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-125-vertical-extra-track.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              291
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              103.06918334960938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-125-vertical-extra-track-drag.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-125-vertical-extra-thumb.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "dpi-150-vertical",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-150-vertical-initial.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-150-vertical-base-wheel.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-150-vertical-base-track.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-150-vertical-base-track-drag.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-150-vertical-base-thumb.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-150-vertical-extra-wheel.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              80
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              58.788780212402344
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-150-vertical-extra-wheel-fractional.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              54
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              53.332427978515625
+            ],
+            "wheelInput": [
+              0,
+              26.666666666666668
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-150-vertical-extra-track.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              291
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              103.06918334960938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-150-vertical-extra-track-drag.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-150-vertical-extra-thumb.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "dpi-200-vertical",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-200-vertical-initial.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-200-vertical-base-wheel.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-200-vertical-base-track.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-200-vertical-base-track-drag.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-200-vertical-base-thumb.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-200-vertical-extra-wheel.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              80
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              58.788780212402344
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-200-vertical-extra-wheel-fractional.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              40
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              50.39439010620117
+            ],
+            "wheelInput": [
+              0,
+              20
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-200-vertical-extra-track.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              291
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              103.06918334960938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-200-vertical-extra-track-drag.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-200-vertical-extra-thumb.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "dpi-100-horizontal",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-100-horizontal-initial.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-100-horizontal-base-wheel.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-100-horizontal-base-track.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-100-horizontal-base-track-drag.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-100-horizontal-base-thumb.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-100-horizontal-extra-wheel.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              80,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              70.60198974609375
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-100-horizontal-extra-wheel-fractional.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              80,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              70.60198974609375
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-100-horizontal-extra-track.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              337,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              123.93588256835938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-100-horizontal-extra-track-drag.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-100-horizontal-extra-thumb.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "dpi-125-horizontal",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-125-horizontal-initial.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-125-horizontal-base-wheel.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-125-horizontal-base-track.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-125-horizontal-base-track-drag.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-125-horizontal-base-thumb.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-125-horizontal-extra-wheel.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              80,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              70.60198974609375
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-125-horizontal-extra-wheel-fractional.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              64,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              67.2815933227539
+            ],
+            "wheelInput": [
+              32,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-125-horizontal-extra-track.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              337,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              123.93588256835938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-125-horizontal-extra-track-drag.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-125-horizontal-extra-thumb.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "dpi-150-horizontal",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-150-horizontal-initial.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-150-horizontal-base-wheel.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-150-horizontal-base-track.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-150-horizontal-base-track-drag.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-150-horizontal-base-thumb.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-150-horizontal-extra-wheel.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              80,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              70.60198974609375
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-150-horizontal-extra-wheel-fractional.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              54,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              65.20634460449219
+            ],
+            "wheelInput": [
+              26.666666666666668,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-150-horizontal-extra-track.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              337,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              123.93588256835938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-150-horizontal-extra-track-drag.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-150-horizontal-extra-thumb.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "dpi-200-horizontal",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-200-horizontal-initial.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-200-horizontal-base-wheel.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-200-horizontal-base-track.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-200-horizontal-base-track-drag.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-200-horizontal-base-thumb.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-200-horizontal-extra-wheel.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              80,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              70.60198974609375
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-200-horizontal-extra-wheel-fractional.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              40,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              62.300994873046875
+            ],
+            "wheelInput": [
+              20,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-200-horizontal-extra-track.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              337,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              123.93588256835938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-200-horizontal-extra-track-drag.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-light-dpi-200-horizontal-extra-thumb.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "dpi-100-vertical",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-100-vertical-initial.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-100-vertical-base-wheel.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-100-vertical-base-track.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-100-vertical-base-track-drag.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-100-vertical-base-thumb.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-100-vertical-extra-wheel.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              80
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              58.788780212402344
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-100-vertical-extra-wheel-fractional.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              80
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              58.788780212402344
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-100-vertical-extra-track.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              291
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              103.06918334960938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-100-vertical-extra-track-drag.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-100-vertical-extra-thumb.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "dpi-125-vertical",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-125-vertical-initial.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-125-vertical-base-wheel.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-125-vertical-base-track.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-125-vertical-base-track-drag.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-125-vertical-base-thumb.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-125-vertical-extra-wheel.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              80
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              58.788780212402344
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-125-vertical-extra-wheel-fractional.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              64
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              55.43102264404297
+            ],
+            "wheelInput": [
+              0,
+              32
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-125-vertical-extra-track.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              291
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              103.06918334960938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-125-vertical-extra-track-drag.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-125-vertical-extra-thumb.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "dpi-150-vertical",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-150-vertical-initial.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-150-vertical-base-wheel.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-150-vertical-base-track.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-150-vertical-base-track-drag.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-150-vertical-base-thumb.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-150-vertical-extra-wheel.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              80
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              58.788780212402344
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-150-vertical-extra-wheel-fractional.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              54
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              53.332427978515625
+            ],
+            "wheelInput": [
+              0,
+              26.666666666666668
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-150-vertical-extra-track.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              291
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              103.06918334960938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-150-vertical-extra-track-drag.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-150-vertical-extra-thumb.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "dpi-200-vertical",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-200-vertical-initial.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-200-vertical-base-wheel.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              42
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-200-vertical-base-track.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-200-vertical-base-track-drag.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-200-vertical-base-thumb.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-200-vertical-extra-wheel.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              80
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              58.788780212402344
+            ],
+            "wheelInput": [
+              0,
+              40
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-200-vertical-extra-wheel-fractional.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              40
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              50.39439010620117
+            ],
+            "wheelInput": [
+              0,
+              20
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-200-vertical-extra-track.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              291
+            ],
+            "lengths": [
+              34.015625,
+              34.015625
+            ],
+            "starts": [
+              26,
+              103.06918334960938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-200-vertical-extra-track-drag.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              362
+            ],
+            "lengths": [
+              34.015625,
+              34.01563262939453
+            ],
+            "starts": [
+              26,
+              117.96923065185547
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-200-vertical-extra-thumb.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              86
+            ],
+            "lengths": [
+              34.015625,
+              34.015628814697266
+            ],
+            "starts": [
+              26,
+              60.04793930053711
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "dpi-100-horizontal",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-100-horizontal-initial.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-100-horizontal-base-wheel.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-100-horizontal-base-track.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-100-horizontal-base-track-drag.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-100-horizontal-base-thumb.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-100-horizontal-extra-wheel.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              80,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              70.60198974609375
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-100-horizontal-extra-wheel-fractional.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              80,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              70.60198974609375
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-100-horizontal-extra-track.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              337,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              123.93588256835938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-100-horizontal-extra-track-drag.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-100-horizontal-extra-thumb.png",
+          "state": {
+            "scale": 1,
+            "physical": [
+              540,
+              320
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "dpi-125-horizontal",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-125-horizontal-initial.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-125-horizontal-base-wheel.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-125-horizontal-base-track.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-125-horizontal-base-track-drag.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-125-horizontal-base-thumb.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-125-horizontal-extra-wheel.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              80,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              70.60198974609375
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-125-horizontal-extra-wheel-fractional.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              64,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              67.2815933227539
+            ],
+            "wheelInput": [
+              32,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-125-horizontal-extra-track.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              337,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              123.93588256835938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-125-horizontal-extra-track-drag.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-125-horizontal-extra-thumb.png",
+          "state": {
+            "scale": 1.25,
+            "physical": [
+              675,
+              400
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "dpi-150-horizontal",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-150-horizontal-initial.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-150-horizontal-base-wheel.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-150-horizontal-base-track.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-150-horizontal-base-track-drag.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-150-horizontal-base-thumb.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-150-horizontal-extra-wheel.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              80,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              70.60198974609375
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-150-horizontal-extra-wheel-fractional.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              54,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              65.20634460449219
+            ],
+            "wheelInput": [
+              26.666666666666668,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-150-horizontal-extra-track.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              337,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              123.93588256835938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-150-horizontal-extra-track-drag.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-150-horizontal-extra-thumb.png",
+          "state": {
+            "scale": 1.5,
+            "physical": [
+              810,
+              480
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "dpi-200-horizontal",
+      "phases": [
+        {
+          "op": "initial",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-200-horizontal-initial.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ]
+          }
+        },
+        {
+          "op": "base-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-200-horizontal-base-wheel.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              54
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "base-track",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-200-horizontal-base-track.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-200-horizontal-base-track-drag.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "base-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-200-horizontal-base-thumb.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-200-horizontal-extra-wheel.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              80,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              70.60198974609375
+            ],
+            "wheelInput": [
+              40,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-wheel-fractional",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-200-horizontal-extra-wheel-fractional.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              40,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              62.300994873046875
+            ],
+            "wheelInput": [
+              20,
+              0
+            ]
+          }
+        },
+        {
+          "op": "extra-track",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-200-horizontal-extra-track.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              337,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              123.93588256835938
+            ]
+          }
+        },
+        {
+          "op": "extra-track-drag",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-200-horizontal-extra-track-drag.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              402,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              137.4250030517578
+            ]
+          }
+        },
+        {
+          "op": "extra-thumb",
+          "frame": "artifacts/browser-scroll-area-vega-dark-dpi-200-horizontal-extra-thumb.png",
+          "state": {
+            "scale": 2,
+            "physical": [
+              1080,
+              640
+            ],
+            "offset": [
+              87,
+              0
+            ],
+            "lengths": [
+              50.5625,
+              50.5625
+            ],
+            "starts": [
+              26,
+              72.0546646118164
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

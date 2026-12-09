@@ -14,6 +14,7 @@ use gfx_ui_shadcn::{
         macros::{app, component},
         prelude::*,
         semantics::{AutomationBounds, AutomationValue},
+        ui::SurfaceSizes,
         var::{State, StateCell, WatchHandle},
     },
     scroll_area::{
@@ -30,6 +31,28 @@ use std::time::Duration;
 const REFERENCE: &str = "tests/fixtures/scroll-area-duplicate-browser.json";
 const WHEEL_REFERENCE: &str = "tests/fixtures/scroll-area-wheel-bindings-browser.json";
 const WHEEL_CASES: &str = include_str!("../tests/fixtures/scroll-area-wheel-binding-cases.json");
+const SCALES_REFERENCE: &str = "tests/fixtures/scroll-area-scales-browser.json";
+const WIDTH: u32 = 540;
+const HEIGHT: u32 = 320;
+const SCALE_COMMAND: &str = "scroll-area-duplicate.backing-scale";
+
+struct ApplyBackingScale(u32);
+
+fn dpi_percent() -> anyhow::Result<Option<u32>> {
+    let Some(value) = std::env::var_os("SHADCN_DUPLICATE_DPI") else {
+        return Ok(None);
+    };
+    let percent = value.to_string_lossy().parse()?;
+    anyhow::ensure!(
+        [100, 125, 150, 200].contains(&percent),
+        "Unexpected test DPI {percent}"
+    );
+    Ok(Some(percent))
+}
+
+fn backing_extent(percent: u32) -> (u32, u32) {
+    (WIDTH * percent / 100, HEIGHT * percent / 100)
+}
 
 fn choice() -> (String, String, String) {
     (
@@ -71,6 +94,8 @@ struct Scene {
     status: Rect,
     #[default(None)]
     watch: Option<WatchHandle>,
+    #[default(StateCell::new(false))]
+    backing_ready: StateCell<bool>,
 }
 
 fn configure_extra(
@@ -153,6 +178,22 @@ impl WidgetInit for Scene {
             .width(pct(100.))
             .height(pct(100.))
             .color(theme.tokens.get_val().background);
+        if let Some(percent) = dpi_percent()? {
+            anyhow::ensure!(
+                mount == "both",
+                "Choose the dual-track fixture for backing scale capture"
+            );
+            self.root
+                .automation_id("scaled-surface")
+                .semantic_checked(&self.backing_ready);
+            ctx.register_command(
+                self.root.id(),
+                &gfx_ui::Command::new(SCALE_COMMAND, "Apply test backing scale", move |event| {
+                    event.sender().send(ApplyBackingScale(percent))?;
+                    Ok(())
+                }),
+            )?;
+        }
         let area = &mut self.panel.area;
         area.position(absolute())
             .inset_left(px(24.))
@@ -334,11 +375,39 @@ async fn record(
     horizontal: bool,
     prefix: &str,
     op: &str,
+    percent: Option<u32>,
+    wheel_input: Option<f32>,
 ) -> anyhow::Result<Value> {
     ui.wait_until_idle(Duration::from_secs(3)).await?;
-    let state = value(ui, horizontal).await?;
+    let mut state = value(ui, horizontal).await?;
     let frame = format!("{prefix}-{op}.png");
-    ui.screenshot_full().await?.save(&frame)?;
+    let image = ui.screenshot_full().await?;
+    if let Some(percent) = percent {
+        let physical = (image.width(), image.height());
+        let logical = ui
+            .find_by_id("scaled-surface")
+            .await?
+            .snapshot()
+            .await?
+            .bounds;
+        anyhow::ensure!(
+            physical == backing_extent(percent)
+                && (logical.width, logical.height) == (WIDTH as f32, HEIGHT as f32),
+            "Expected {percent}% viewport, got {physical:?} backing and {}x{} logical",
+            logical.width,
+            logical.height
+        );
+        state["physical"] = json!(physical);
+        state["scale"] = json!(physical.0 as f32 / logical.width);
+        if let Some(input) = wheel_input {
+            state["wheelInput"] = if horizontal {
+                json!([input, 0.])
+            } else {
+                json!([0., input])
+            };
+        }
+    }
+    image.save(&frame)?;
     Ok(json!({"op":op,"frame":frame,"state":state}))
 }
 
@@ -348,15 +417,29 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     if mount != "both" {
         return capture_mount(ui, &style, &mode, &axis, &mount).await;
     }
-    let scene = format!("duplicate-{axis}");
+    let percent = dpi_percent()?;
+    let scene = match percent {
+        Some(percent) => format!("dpi-{percent}-{axis}"),
+        None => format!("duplicate-{axis}"),
+    };
     let prefix = format!("artifacts/native-scroll-area-{style}-{mode}-{scene}");
     let horizontal = axis == "horizontal";
     ui.wait_for_id("base-thumb").visible().await?;
     ui.wait_for_id("extra-thumb").visible().await?;
+    if percent.is_some() {
+        ui.invoke_command(SCALE_COMMAND).await?;
+        ui.wait_for_id("scaled-surface").checked(true).await?;
+        ui.render_frame().await?;
+    }
     let reset = ui.find_by_id("reset").await?;
-    let mut phases = vec![record(&ui, horizontal, &prefix, "initial").await?];
+    let mut phases = vec![record(&ui, horizontal, &prefix, "initial", percent, None).await?];
     for id in ["base", "extra"] {
-        for action in ["wheel", "track", "track-drag", "thumb"] {
+        let actions: &[&str] = if percent.is_some() && id == "extra" {
+            &["wheel", "wheel-fractional", "track", "track-drag", "thumb"]
+        } else {
+            &["wheel", "track", "track-drag", "thumb"]
+        };
+        for &action in actions {
             reset.click().await?;
             ui.wait_until_idle(Duration::from_secs(3)).await?;
             let reset_offset = value(&ui, horizontal).await?;
@@ -374,9 +457,19 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
             let rect = ui.find_by_id(&target).await?.snapshot().await?.bounds;
             let point = position(rect, horizontal, if action == "thumb" { 0.5 } else { 0.72 });
             ui.move_mouse(point).await?;
-            if action == "wheel" {
-                let (x, y) = if horizontal { (-1., 0.) } else { (0., -1.) };
+            let wheel_input = if action.starts_with("wheel") {
+                let units = if action == "wheel-fractional" {
+                    100. / percent.unwrap() as f32
+                } else {
+                    1.
+                };
+                let (x, y) = if horizontal {
+                    (-units, 0.)
+                } else {
+                    (0., -units)
+                };
                 ui.scroll(x, y).await?;
+                Some(40. * units)
             } else {
                 ui.mouse_down(MouseButton::Left).await?;
                 if action == "thumb" || action == "track-drag" {
@@ -388,15 +481,28 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
                     ui.move_mouse(moved).await?;
                 }
                 ui.mouse_up(MouseButton::Left).await?;
-            }
-            phases.push(record(&ui, horizontal, &prefix, &format!("{id}-{action}")).await?);
+                None
+            };
+            phases.push(
+                record(
+                    &ui,
+                    horizontal,
+                    &prefix,
+                    &format!("{id}-{action}"),
+                    percent,
+                    wheel_input,
+                )
+                .await?,
+            );
         }
     }
     std::fs::write(
         format!("{prefix}.json"),
         serde_json::to_string_pretty(&json!({
             "style":style,"mode":mode,"scene":scene,"phases":phases,
-            "capture_completed":true,"reference_sha256":format!("{:x}",Sha256::digest(std::fs::read(REFERENCE)?))
+            "capture_completed":true,"reference_sha256":format!("{:x}",Sha256::digest(std::fs::read(
+                if percent.is_some() { SCALES_REFERENCE } else { REFERENCE }
+            )?))
         }))?,
     )?;
     Ok(())
@@ -485,10 +591,11 @@ struct DuplicateApp {
 }
 
 fn main() -> anyhow::Result<()> {
+    let (width, height) = backing_extent(dpi_percent()?.unwrap_or(100));
     let mut window = Window::new(WindowConfig {
         title: "Native Scroll Area with duplicate axis bars".into(),
-        width: 540,
-        height: 320,
+        width,
+        height,
         pixel_align: true,
         default_font: Some(FONT_FAMILY),
         flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,
@@ -503,5 +610,19 @@ fn main() -> anyhow::Result<()> {
                 .step("Shared axis pointer input", capture),
         );
     }
-    AppRunner::new(DuplicateApp { window }).run(())
+    AppRunner::new(DuplicateApp { window })
+        .on_message::<ApplyBackingScale>(|ApplyBackingScale(percent), app, _| {
+            let ui = app
+                .window
+                .get_ui_mut()
+                .ok_or_else(|| anyhow::anyhow!("Test window closed"))?;
+            ui.resize_viewport(SurfaceSizes::from_physical(
+                backing_extent(percent),
+                percent as f32 / 100.,
+            )?)?;
+            app.window.get_widget_mut().unwrap().backing_ready.set(true);
+            app.window.request_redraw();
+            Ok(())
+        })
+        .run(())
 }

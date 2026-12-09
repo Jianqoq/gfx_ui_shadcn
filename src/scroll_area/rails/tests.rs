@@ -1,5 +1,24 @@
 use super::*;
 use crate::direction::Direction;
+use crate::scroll_area::{ScrollAreaSnapshot, geometry::round_scroll_offset};
+
+#[test]
+fn each_wheel_listener_observes_the_previous_logical_scroll_assignment() {
+    let route = WheelRoute {
+        axis: ScrollOrientation::Vertical,
+        direction: Direction::Ltr,
+    };
+    let mut snapshot = ScrollAreaSnapshot {
+        viewport: (240., 160.),
+        content: (240., 520.),
+        ..Default::default()
+    };
+    let units = -1. / 1.5;
+    assert!(route.apply(&mut snapshot, 0., units, round_scroll_offset));
+    assert_eq!(snapshot.offset.1, 27.);
+    assert!(route.apply(&mut snapshot, 0., units, round_scroll_offset));
+    assert_eq!(snapshot.offset.1, 54.);
+}
 
 fn installed(part: &Reference) -> Vec<WheelRoute> {
     let mut routes = Vec::new();

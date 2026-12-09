@@ -1,5 +1,5 @@
 //! Reveal the committed focus target using real geometry from the scrollport's scene.
-use crate::scroll_area::ScrollAreaContext;
+use crate::scroll_area::{ScrollAreaContext, geometry::round_scroll_offset};
 use gfx_ui::{
     build::{BuildContext, SceneInfo},
     ids::ElementId,
@@ -141,8 +141,7 @@ fn focus_offset(position: f32, delta: f64) -> f64 {
     if delta == 0. {
         position
     } else {
-        // Blink rounds the requested signed CSS position, including RTL half-pixel ties.
-        (position + delta + 0.5).floor()
+        round_scroll_offset(position + delta)
     }
 }
 
