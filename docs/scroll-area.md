@@ -194,7 +194,8 @@ Pure CSS visibility and occlusion timing still has raw differences in Chromium.
 [Stationary pointer behavior, regressions and captures](scroll-area-hover.md)
 
 Track presses, captured thumb drags and wheel input match Chromium at configured DX12 backing
-scales of 100%, 125%, 150% and 200%.
+scales of 100%, 125%, 150% and 200%. Changing scales in the same mounted window also retains
+focus, the logical scroll offset and scrollbar geometry across 40 stages.
 [Backing scale pointer comparison](scroll-area-scales.md)
 
 Keyboard motion now follows the source's desktop curve and retargets through the existing

@@ -1,0 +1,114 @@
+{
+  "scope": "Live backing changes in an existing Windows DX12 window and the original Chromium page",
+  "renderer": "dd47f940780d9eba6aff5da2bbef44e2cad9aac6",
+  "chromium": "158.0.8127.108",
+  "native_executable_sha256": "f8c720d1c40deb5419721900e2878ee2b7596df08cceadab04b4b30e5afad9c4",
+  "browser_capture_sha256": "bdb2a3d1482491487dbc1d564093740c5f5fdb8b95665ee5618d406a69cda11a",
+  "native_monitor_count": 1,
+  "physical_monitor_dpi": 96,
+  "logical_size": [540, 320],
+  "tested_scales_percent": [
+    100,
+    125,
+    150,
+    200,
+    100
+  ],
+  "physical_buffers": [
+    [540, 320],
+    [675, 400],
+    [810, 480],
+    [1080, 640],
+    [540, 320]
+  ],
+  "matched_windows": 8,
+  "matched_live_stages": 40,
+  "retained_focus_at_each_stage": true,
+  "max_geometry_difference_css_px": {
+    "lengths": 0.01514434814453125,
+    "starts": 0.0
+  },
+  "thumb_drag_logical_px": 18,
+  "cases": {
+    "nova-light-dpi-transitions-vertical": {
+      "native_capture_sha256": "b454ac86987a45d83044035e705e1da73add3ead4d25e9a489e43c24d1550b16",
+      "stages": [
+        {"retained_offset": [0, 40], "dragged_offset": [0, 126]},
+        {"retained_offset": [0, 40], "dragged_offset": [0, 126]},
+        {"retained_offset": [0, 40], "dragged_offset": [0, 126]},
+        {"retained_offset": [0, 40], "dragged_offset": [0, 126]},
+        {"retained_offset": [0, 40], "dragged_offset": [0, 126]}
+      ]
+    },
+    "nova-light-dpi-transitions-horizontal": {
+      "native_capture_sha256": "ce5ca0d9f6ea49e8a7cd399730749903abdb0b502d3dd0964451de485662df6c",
+      "stages": [
+        {"retained_offset": [40, 0], "dragged_offset": [127, 0]},
+        {"retained_offset": [40, 0], "dragged_offset": [127, 0]},
+        {"retained_offset": [40, 0], "dragged_offset": [127, 0]},
+        {"retained_offset": [40, 0], "dragged_offset": [127, 0]},
+        {"retained_offset": [40, 0], "dragged_offset": [127, 0]}
+      ]
+    },
+    "nova-dark-dpi-transitions-vertical": {
+      "native_capture_sha256": "2919cf4ab1af3d9642ccbfad94cc004af3c025140dcf619d7fc4971f8ed97c92",
+      "stages": [
+        {"retained_offset": [0, 40], "dragged_offset": [0, 126]},
+        {"retained_offset": [0, 40], "dragged_offset": [0, 126]},
+        {"retained_offset": [0, 40], "dragged_offset": [0, 126]},
+        {"retained_offset": [0, 40], "dragged_offset": [0, 126]},
+        {"retained_offset": [0, 40], "dragged_offset": [0, 126]}
+      ]
+    },
+    "nova-dark-dpi-transitions-horizontal": {
+      "native_capture_sha256": "40f70744a5ed8e44695b9a301460c83fdbeb5b10a1f16289b2cac9f01b777364",
+      "stages": [
+        {"retained_offset": [40, 0], "dragged_offset": [127, 0]},
+        {"retained_offset": [40, 0], "dragged_offset": [127, 0]},
+        {"retained_offset": [40, 0], "dragged_offset": [127, 0]},
+        {"retained_offset": [40, 0], "dragged_offset": [127, 0]},
+        {"retained_offset": [40, 0], "dragged_offset": [127, 0]}
+      ]
+    },
+    "vega-light-dpi-transitions-vertical": {
+      "native_capture_sha256": "4aa8e147df41318ce1e93835acbb43271e78d4ea81683a4cd204a268d0187417",
+      "stages": [
+        {"retained_offset": [0, 40], "dragged_offset": [0, 126]},
+        {"retained_offset": [0, 40], "dragged_offset": [0, 126]},
+        {"retained_offset": [0, 40], "dragged_offset": [0, 126]},
+        {"retained_offset": [0, 40], "dragged_offset": [0, 126]},
+        {"retained_offset": [0, 40], "dragged_offset": [0, 126]}
+      ]
+    },
+    "vega-light-dpi-transitions-horizontal": {
+      "native_capture_sha256": "5b24880002ac06ca76e8ba5cc898b33eeb810d3fb1db44467384b176342b71fa",
+      "stages": [
+        {"retained_offset": [40, 0], "dragged_offset": [127, 0]},
+        {"retained_offset": [40, 0], "dragged_offset": [127, 0]},
+        {"retained_offset": [40, 0], "dragged_offset": [127, 0]},
+        {"retained_offset": [40, 0], "dragged_offset": [127, 0]},
+        {"retained_offset": [40, 0], "dragged_offset": [127, 0]}
+      ]
+    },
+    "vega-dark-dpi-transitions-vertical": {
+      "native_capture_sha256": "db29550c45d50ed6880384a73078a3541b87339bffc8c0b17e38ecb6f85cdb0f",
+      "stages": [
+        {"retained_offset": [0, 40], "dragged_offset": [0, 126]},
+        {"retained_offset": [0, 40], "dragged_offset": [0, 126]},
+        {"retained_offset": [0, 40], "dragged_offset": [0, 126]},
+        {"retained_offset": [0, 40], "dragged_offset": [0, 126]},
+        {"retained_offset": [0, 40], "dragged_offset": [0, 126]}
+      ]
+    },
+    "vega-dark-dpi-transitions-horizontal": {
+      "native_capture_sha256": "51fc0abb4f0c918c13ed1a0a920480301b04cfe966622cf1c545d898aa557b00",
+      "stages": [
+        {"retained_offset": [40, 0], "dragged_offset": [127, 0]},
+        {"retained_offset": [40, 0], "dragged_offset": [127, 0]},
+        {"retained_offset": [40, 0], "dragged_offset": [127, 0]},
+        {"retained_offset": [40, 0], "dragged_offset": [127, 0]},
+        {"retained_offset": [40, 0], "dragged_offset": [127, 0]}
+      ]
+    }
+  }
+}

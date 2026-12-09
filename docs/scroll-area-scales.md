@@ -40,3 +40,39 @@ cargo build --release --locked --features dx12 --example scroll_area_duplicate
 # SHADCN_DUPLICATE_AXIS=vertical|horizontal, SHADCN_DUPLICATE_DPI=100|125|150|200
 python tools/compare_scroll_areas.py tests/fixtures/scroll-area-scales-browser.json
 ```
+
+## Changing the backing scale in one mounted window
+
+The DX12 fixture applies 100%, 125%, 150%, 200%, and 100% in sequence.
+Chromium applies the same scales to the original page through DevTools.
+Before each change, the viewport has keyboard focus and a 40 logical px
+scroll offset. The capture checks that focus, scroll position, and both thumb
+bounds survive the change. It then drags the additional thumb by 18 logical px.
+Each scale has the same 540 × 320 logical viewport, with the actual framebuffer
+dimensions verified from the captured image.
+
+All 40 stages across eight windows matched Chromium in focus, exact scroll
+offsets, and backing dimensions. Vertical drags ended at 126 px and horizontal
+drags at 127 px at every scale. Thumb origins matched exactly. The largest
+thumb-length difference was 0.01515 logical px. This capture covers a live
+renderer surface change on one monitor. A Win32 window move between displays
+with different DPI remains a separate platform check.
+[Live scale measurements](screenshots/scroll-area-scales/live-transitions-evidence.json)
+
+```powershell
+cargo build --release --locked --features dx12 --example scroll_area_duplicate
+$env:SHADCN_CAPTURE = "1"
+$env:SHADCN_DUPLICATE_DPI = "transitions"
+foreach ($style in "nova", "vega") {
+    foreach ($mode in "light", "dark") {
+        foreach ($axis in "vertical", "horizontal") {
+            $env:SHADCN_STYLE = $style
+            $env:SHADCN_MODE = $mode
+            $env:SHADCN_DUPLICATE_AXIS = $axis
+            & ./target/release/examples/scroll_area_duplicate.exe
+            if ($LASTEXITCODE) { throw "Native scale transition failed" }
+        }
+    }
+}
+node reference/capture-scroll-area-scale-transitions.mjs --compare-native
+```

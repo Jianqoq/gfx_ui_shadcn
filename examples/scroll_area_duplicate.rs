@@ -28,6 +28,9 @@ use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::time::Duration;
 
+#[path = "support/scroll_area_scale_transitions.rs"]
+mod scale_transition;
+
 const REFERENCE: &str = "tests/fixtures/scroll-area-duplicate-browser.json";
 const WHEEL_REFERENCE: &str = "tests/fixtures/scroll-area-wheel-bindings-browser.json";
 const WHEEL_CASES: &str = include_str!("../tests/fixtures/scroll-area-wheel-binding-cases.json");
@@ -35,6 +38,7 @@ const SCALES_REFERENCE: &str = "tests/fixtures/scroll-area-scales-browser.json";
 const WIDTH: u32 = 540;
 const HEIGHT: u32 = 320;
 const SCALE_COMMAND: &str = "scroll-area-duplicate.backing-scale";
+const SCALES: [u32; 4] = [100, 125, 150, 200];
 
 struct ApplyBackingScale(u32);
 
@@ -42,12 +46,20 @@ fn dpi_percent() -> anyhow::Result<Option<u32>> {
     let Some(value) = std::env::var_os("SHADCN_DUPLICATE_DPI") else {
         return Ok(None);
     };
+    if value == "transitions" {
+        return Ok(Some(SCALES[0]));
+    }
     let percent = value.to_string_lossy().parse()?;
-    anyhow::ensure!(
-        [100, 125, 150, 200].contains(&percent),
-        "Unexpected test DPI {percent}"
-    );
+    anyhow::ensure!(SCALES.contains(&percent), "Unexpected test DPI {percent}");
     Ok(Some(percent))
+}
+
+fn scale_transitions() -> bool {
+    std::env::var_os("SHADCN_DUPLICATE_DPI").is_some_and(|value| value == "transitions")
+}
+
+fn scale_command(percent: u32) -> String {
+    format!("{SCALE_COMMAND}.{percent}")
 }
 
 fn backing_extent(percent: u32) -> (u32, u32) {
@@ -94,8 +106,8 @@ struct Scene {
     status: Rect,
     #[default(None)]
     watch: Option<WatchHandle>,
-    #[default(StateCell::new(false))]
-    backing_ready: StateCell<bool>,
+    #[default(State::new(String::new()))]
+    backing_scale: State<String>,
 }
 
 fn configure_extra(
@@ -185,14 +197,26 @@ impl WidgetInit for Scene {
             );
             self.root
                 .automation_id("scaled-surface")
-                .semantic_checked(&self.backing_ready);
-            ctx.register_command(
-                self.root.id(),
-                &gfx_ui::Command::new(SCALE_COMMAND, "Apply test backing scale", move |event| {
-                    event.sender().send(ApplyBackingScale(percent))?;
-                    Ok(())
-                }),
-            )?;
+                .semantic_value(&self.backing_scale);
+            let fixed_scale = [percent];
+            let scales: &[u32] = if scale_transitions() {
+                &SCALES
+            } else {
+                &fixed_scale
+            };
+            for &scale in scales {
+                ctx.register_command(
+                    self.root.id(),
+                    &gfx_ui::Command::new(
+                        scale_command(scale),
+                        "Apply test backing scale",
+                        move |event| {
+                            event.sender().send(ApplyBackingScale(scale))?;
+                            Ok(())
+                        },
+                    ),
+                )?;
+            }
         }
         let area = &mut self.panel.area;
         area.position(absolute())
@@ -217,6 +241,7 @@ impl WidgetInit for Scene {
         area.content_mut()
             .width(px(if horizontal { 640. } else { 220. }))
             .height(px(if horizontal { 146. } else { 520. }));
+        area.inner.viewport.automation_id("viewport");
         let base = if horizontal {
             &mut area.inner.horizontal
         } else {
@@ -417,6 +442,9 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     if mount != "both" {
         return capture_mount(ui, &style, &mode, &axis, &mount).await;
     }
+    if scale_transitions() {
+        return scale_transition::capture(&ui, &style, &mode, &axis).await;
+    }
     let percent = dpi_percent()?;
     let scene = match percent {
         Some(percent) => format!("dpi-{percent}-{axis}"),
@@ -426,10 +454,8 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     let horizontal = axis == "horizontal";
     ui.wait_for_id("base-thumb").visible().await?;
     ui.wait_for_id("extra-thumb").visible().await?;
-    if percent.is_some() {
-        ui.invoke_command(SCALE_COMMAND).await?;
-        ui.wait_for_id("scaled-surface").checked(true).await?;
-        ui.render_frame().await?;
+    if let Some(percent) = percent {
+        apply_backing_scale(&ui, percent).await?;
     }
     let reset = ui.find_by_id("reset").await?;
     let mut phases = vec![record(&ui, horizontal, &prefix, "initial", percent, None).await?];
@@ -505,6 +531,15 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
             )?))
         }))?,
     )?;
+    Ok(())
+}
+
+async fn apply_backing_scale(ui: &UiAutomation, scale: u32) -> anyhow::Result<()> {
+    ui.invoke_command(scale_command(scale)).await?;
+    ui.wait_for_id("scaled-surface")
+        .value(scale.to_string())
+        .await?;
+    ui.render_frame().await?;
     Ok(())
 }
 
@@ -620,7 +655,11 @@ fn main() -> anyhow::Result<()> {
                 backing_extent(percent),
                 percent as f32 / 100.,
             )?)?;
-            app.window.get_widget_mut().unwrap().backing_ready.set(true);
+            app.window
+                .get_widget_mut()
+                .unwrap()
+                .backing_scale
+                .set(percent.to_string());
             app.window.request_redraw();
             Ok(())
         })
