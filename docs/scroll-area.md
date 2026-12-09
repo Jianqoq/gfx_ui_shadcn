@@ -163,8 +163,8 @@ A passing geometry/interaction matrix would still not constitute full raster/man
 Source render-null presence now excludes a retained rail and all its descendants from attribute
 queries and structural membership. Caller visibility and caller data aliases cannot override that
 absence. A kept-mounted rail remains structurally present even when caller visibility hides it.
-Remaining axes include narrow RTL typed content placement, arbitrary additional/custom ScrollBar
-placement and overrides, independently authored CSS directions on custom hosts, stationary-pointer hover
+Remaining axes include arbitrary additional/custom ScrollBar placement and overrides,
+independently authored CSS directions on custom hosts, stationary-pointer hover
 when mounting or changing layout, native/platform smooth keyboard/touch behavior, descendant focus scrolling, high-DPI
 pointer matrices, and complete focus-outline/transition/raster review. Known upstream layout
 limitations must be recorded without component-local translations or a Taffy fork.
@@ -432,25 +432,58 @@ has settled. This remains a Scroll Area acceptance task, separate from the docum
 RTL glyph issue. Native scrolling is not changed to match the transient sample, and Scroll Area
 remains in_progress. Source hash integrity alone does not establish interaction determinism.
 
+## Inline-start placement
+
+The viewport and its scroll frame now share the explicit CSS layout direction.
+The official Taffy block layout places fitting content on the right in RTL and
+places wider content against the same inline edge. The frame transform applies
+only the signed scroll offset. Previously the layout stayed LTR and the RTL
+transform subtracted the overflow range. Fitting content stayed at the physical
+left once the overflow range fell to zero.
+
+The regression changes content width and direction on the same mounted child and
+checks geometry, range and scroll position. The nonvisual DirectionProvider still
+controls interaction behavior independently of the CSS coordinate system.
+
 ## Current Windows verification
 
 The current Release renderer repeated all 84 DX12 windows and 900 states.
 
-| Comparison | Windows | States | Differences |
+| Comparison | Windows | States | Raw differences |
 | --- | ---: | ---: | ---: |
-| Default | 16 | 144 | 52 |
-| Authored scrollbar style | 16 | 144 | 60 |
+| Default | 16 | 144 | 48 |
+| Authored scrollbar style | 16 | 144 | 56 |
 | Activity and offsets | 12 | 180 | 0 |
 | Exported rail composition | 8 | 80 | 60 |
 | Direction and coordinates | 32 | 352 | 0 |
 
-The three comparison counts with differences match the earlier records. They
-include source scrollbar and corner measurements that refresh on the next
-scroll event, plus the placement of content narrower than the viewport in RTL.
-One narrow RTL case places the same content at x=143 in Chromium and x=25 in
-the native window. These measured Windows differences keep the registry entry
-in progress. [Current DX12 reports](screenshots/scroll-area-current-windows.json)
+The RTL layout change clears all eight narrow-content placement differences across
+the default and styled windows. The example now measures x=143 in both engines,
+with the original native run at x=25.
 
-The official Cosmic Text main still points to the same commit used in the
-earlier upstream reproduction. The project continues using the official
-pinned text dependency. [Official main source at the checked revision](https://github.com/pop-os/cosmic-text/blob/b07cb90a872cb9fec7fea1c72d734f81907fe3ad/src/shape.rs#L1644-L1724)
+The remaining raw differences come from the pinned browser's measurement timing.
+Its ResizeObserver observes the viewport box. Growing raw children can change the
+overflow range while that box stays the same. The next scroll notification reruns
+measurement. When that notification creates both rails and the corner, a second
+notification can be needed to measure the final thumb with the new corner.
+
+A separate probe compared 96 initial, growth and resize snapshots without changing
+scroll offsets. All 96 matched after one or two notifications, including 16 growth
+cases that needed a second notification. The composition's measured phases also
+match after its existing scroll notifications. Native measures committed geometry
+as part of layout. The unmodified browser comparison above retains every timing
+difference.
+
+The locked Release suite passes 1,823 tests across 186 suites, with eight existing
+ignores. Rust formatting, strict all-target Release Clippy and the 64-component,
+387-export source audit pass.
+
+The project continues using official Cosmic Text. The standalone Release probe
+still reports a zero first-word width under forced RTL, and the official main
+remains at the revision inspected earlier. Text fidelity keeps this entry in
+progress. [Upstream investigation](cosmic-text-rtl-upstream-status.md)
+
+[Current DX12 evidence](screenshots/scroll-area-rtl-windows/evidence.json) ·
+[Native narrow RTL](screenshots/scroll-area-rtl-windows/native-scroll-area-nova-light-rtl-shrink.png) ·
+[Chromium narrow RTL](screenshots/scroll-area-rtl-windows/browser-scroll-area-nova-light-rtl-shrink.png) ·
+[Earlier DX12 record](screenshots/scroll-area-current-windows.json)

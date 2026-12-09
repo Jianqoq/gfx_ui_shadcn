@@ -96,12 +96,7 @@ impl ScrollAreaSnapshot {
         value.clamp(0., self.maximum().0)
     }
     pub(super) fn translation(self) -> (f64, f64) {
-        let x = if self.direction == Direction::Rtl {
-            self.maximum().0 - self.offset.0
-        } else {
-            self.offset.0
-        };
-        (-f64::from(x), -f64::from(self.offset.1))
+        (-f64::from(self.scroll_left()), -f64::from(self.offset.1))
     }
 }
 pub(super) struct Model {

@@ -10,6 +10,46 @@ use gfx_ui_shadcn::{
 };
 #[path = "support/frames.rs"]
 mod frames;
+
+#[test]
+fn css_inline_start_positions_fitting_and_overflowing_content_through_live_direction_changes() {
+    with_build_context(|ctx| {
+        let mut area = ScrollArea::<Rect>::build(ctx).unwrap();
+        let direction = StateCell::new(Direction::Rtl);
+        area.width(px(200.)).height(px(100.));
+        area.content_mut().width(px(120.)).height(px(80.));
+        area.configure(
+            ctx,
+            &Theme::default(),
+            ScrollAreaProps {
+                direction_source: Some(&direction),
+                horizontal_scrollbar: true,
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        let original = area.content().id();
+        for (dir, width, maximum, offset, left) in [
+            (Direction::Rtl, 120., 0., 0., 80.),
+            (Direction::Rtl, 360., 160., 0., -160.),
+            (Direction::Rtl, 360., 160., 70., -90.),
+            (Direction::Rtl, 120., 0., 70., 80.),
+            (Direction::Ltr, 120., 0., 0., 0.),
+            (Direction::Ltr, 360., 160., 70., -70.),
+        ] {
+            direction.set(dir);
+            area.content_mut().width(px(width));
+            frames::idle(area.as_mut(), ctx, (200., 100.)).unwrap();
+            assert_eq!(area.context().snapshot().unwrap().maximum().0, maximum);
+            area.context().scroll_to(offset, 0.).unwrap();
+            frames::idle(area.as_mut(), ctx, (200., 100.)).unwrap();
+            let origin = area.inner.viewport.get_base().get_global_pos().0;
+            assert_eq!(area.content().get_base().get_global_pos().0 - origin, left);
+            assert_eq!(area.content().id(), original);
+        }
+    });
+}
+
 #[test]
 fn css_rtl_does_not_substitute_for_the_default_ltr_direction_context() {
     with_build_context(|ctx| {

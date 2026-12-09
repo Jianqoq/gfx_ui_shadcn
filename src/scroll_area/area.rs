@@ -138,6 +138,16 @@ fn build<C: Widget + StyleExt + 'static>(
                 }
             }));
         let css_direction = StateCell::default();
+        let css = css_direction.clone();
+        let layout_direction =
+            bindings.cell([css_direction.dependency()], move || match css.get_val() {
+                Direction::Ltr => gfx_ui::lib::taffy::Direction::Ltr,
+                Direction::Rtl => gfx_ui::lib::taffy::Direction::Rtl,
+            });
+        // Place fitting and overflowing children at the same CSS inline start in layout.
+        // The view transform then applies only the actual signed scroll coordinates.
+        inner.viewport.layout_direction(&layout_direction);
+        inner.frame.layout_direction(&layout_direction);
         let redraw = inner.root.get_base().get_redraw_signal();
         bindings.watch(&css_direction, move |_| redraw.set(true));
         let focused = StateCell::new(false);

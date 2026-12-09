@@ -4298,7 +4298,10 @@
         "docs/screenshots/scroll-area-direction-native-nova-dark.png",
         "docs/screenshots/scroll-area-direction-browser-nova-light.png",
         "docs/screenshots/scroll-area-direction-browser-nova-dark.png",
-        "docs/screenshots/scroll-area-current-windows.json"
+        "docs/screenshots/scroll-area-current-windows.json",
+        "docs/screenshots/scroll-area-rtl-windows/evidence.json",
+        "docs/screenshots/scroll-area-rtl-windows/native-scroll-area-nova-light-rtl-shrink.png",
+        "docs/screenshots/scroll-area-rtl-windows/browser-scroll-area-nova-light-rtl-shrink.png"
       ],
       "status": "in_progress",
       "recipe_exports": []

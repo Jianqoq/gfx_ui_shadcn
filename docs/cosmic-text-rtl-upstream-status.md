@@ -5,6 +5,10 @@ read-only upstream investigation: no issue or PR was created, and no dependency 
 fork was adopted. The existing standalone reproduction remains in
 [scroll-area.md](scroll-area.md#upstream-issue-draft-rtl-first-word-width-is-zero).
 
+On 2026-12-08 the official remote still advertised the same `main` revision below.
+The Scroll Area RTL placement change uses the existing Taffy layout direction and
+keeps the official Cosmic Text pin.
+
 ## Conclusion
 
 The latest official `main` inspected is
