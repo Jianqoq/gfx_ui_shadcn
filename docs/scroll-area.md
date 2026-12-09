@@ -431,3 +431,26 @@ two animation frames plus a 100ms delay are not proof that all Base UI measureme
 has settled. This remains a Scroll Area acceptance task, separate from the documented Cosmic Text
 RTL glyph issue. Native scrolling is not changed to match the transient sample, and Scroll Area
 remains in_progress. Source hash integrity alone does not establish interaction determinism.
+
+## Current Windows verification
+
+The current Release renderer repeated all 84 DX12 windows and 900 states.
+
+| Comparison | Windows | States | Differences |
+| --- | ---: | ---: | ---: |
+| Default | 16 | 144 | 52 |
+| Authored scrollbar style | 16 | 144 | 60 |
+| Activity and offsets | 12 | 180 | 0 |
+| Exported rail composition | 8 | 80 | 60 |
+| Direction and coordinates | 32 | 352 | 0 |
+
+The three comparison counts with differences match the earlier records. They
+include source scrollbar and corner measurements that refresh on the next
+scroll event, plus the placement of content narrower than the viewport in RTL.
+One narrow RTL case places the same content at x=143 in Chromium and x=25 in
+the native window. These measured Windows differences keep the registry entry
+in progress. [Current DX12 reports](screenshots/scroll-area-current-windows.json)
+
+The official Cosmic Text main still points to the same commit used in the
+earlier upstream reproduction. The project continues using the official
+pinned text dependency. [Official main source at the checked revision](https://github.com/pop-os/cosmic-text/blob/b07cb90a872cb9fec7fea1c72d734f81907fe3ad/src/shape.rs#L1644-L1724)

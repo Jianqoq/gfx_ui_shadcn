@@ -4273,7 +4273,8 @@
         "docs/screenshots/scroll-area-direction-native-nova-light.png",
         "docs/screenshots/scroll-area-direction-native-nova-dark.png",
         "docs/screenshots/scroll-area-direction-browser-nova-light.png",
-        "docs/screenshots/scroll-area-direction-browser-nova-dark.png"
+        "docs/screenshots/scroll-area-direction-browser-nova-dark.png",
+        "docs/screenshots/scroll-area-current-windows.json"
       ],
       "status": "in_progress",
       "recipe_exports": []
