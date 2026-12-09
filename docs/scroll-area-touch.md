@@ -98,8 +98,7 @@ The previous primary-only subscription stopped a recognized pan when a second fi
 Moving both fingers another 48 px left Windows at its initial 25 px offset while Chromium
 reached 73 px. Scroll Area now observes the centroid of each complete Win32 touch frame, so
 simultaneous opposing movement has a zero delta. Joining or lifting a finger rebases the
-centroid and its velocity history. The original viewport stays in control until the last
-finger lifts.
+centroid. The original viewport stays in control until the last finger lifts.
 [Chromium touch focus](https://github.com/chromium/chromium/blob/main/ui/events/gesture_detection/gesture_detector.cc)
 [Win32 pointer frames](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getpointerframeinfo)
 
@@ -107,8 +106,8 @@ The held-contact matrix checks each offset after both fingers move together or i
 directions, and after either finger lifts while the other continues moving. It waits before
 the final release to isolate panning. Windows at 96 DPI matched Chromium in all 16 Nova
 and Vega paths across light and dark mode, including 104 held samples and all final offsets.
-The results matched with default prediction and with prediction disabled. Pinch behavior and
-multi-contact release velocity need their own comparisons.
+The results matched with default prediction and with prediction disabled. Pinch behavior
+needs a separate comparison.
 [Recorded touch offsets](screenshots/scroll-area-fling/sequence-evidence.json)
 
 Before scroll recognition, the centroid does not identify which contact crossed its own
@@ -219,6 +218,45 @@ cargo build --release --locked --features dx12 --example scroll_area_focus
 ./tools/capture_scroll_area_touch.ps1 -Executable target/release/examples/scroll_area_focus.exe -Interruptions
 python tools/compare_scroll_area_fling.py --interruptions
 python tools/compare_scroll_area_fling.py --interruptions --without-prediction
+```
+
+## Inertia after lifting multiple fingers
+
+The component previously fitted the motion of the centroid. The same centroid path
+produced the same 87 px endpoint whether the final finger was faster, slower, or moving
+at the same speed. Lifting the faster finger first also cleared the slower finger's
+history, and releasing opposing or stationary final contacts caused unintended flings.
+
+Each active finger now carries its own hardware-timed sample history. Membership changes
+rebase the centroid while preserving that history. If a lifting finger's velocity
+points against a remaining finger's, the gesture discards the estimates. The last
+released contact supplies the fling velocity. On a two-finger release in one Win32 frame,
+the renderer retains the first release notification's ID so the component can identify the
+remaining release. Up frames do not contribute motion samples. A stationary or stale
+last contact stays at the direct-pan offset.
+[Chromium's release handling](https://github.com/chromium/chromium/blob/main/ui/events/gesture_detection/gesture_detector.cc)
+[Win32 injection timestamps](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-injecttouchinput)
+
+Across Nova and Vega in both color modes, Windows settled at 125 px with the faster
+last contact, 87 px with equal speeds and 65 px with the slower last contact. Lifting
+the faster contact first now carries the remaining finger's history to 65 px.
+Opposing, stationary and stale releases stop at their direct-pan offsets of 27, 42
+and 57 px respectively. The old Windows build overshot those first two cases.
+
+All 28 paths pass the release behavior checks with Chromium prediction disabled.
+The full endpoint comparison recorded 16 exact matches and a 61 px maximum gap.
+With default prediction, five endpoints match exactly and the largest gap is 30 px.
+On the faster-last path, Chromium without prediction settled between 106 and 186 px
+under the same scripted input. The endpoint evidence keeps that variation visible.
+[Measured release offsets](screenshots/scroll-area-fling/sequence-fling-evidence.json)
+
+```powershell
+node reference/capture-scroll-area-fling.mjs --sequence-fling
+node reference/capture-scroll-area-fling.mjs --sequence-fling --without-prediction
+cargo build --release --locked --features dx12 --example scroll_area_focus
+./tools/capture_scroll_area_touch.ps1 -Executable target/release/examples/scroll_area_focus.exe -SequenceFling
+python tools/compare_scroll_area_fling.py --sequence-fling
+python tools/compare_scroll_area_fling.py --sequence-fling --without-prediction
 ```
 
 ## Wheel input during touchscreen scrolling

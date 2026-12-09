@@ -17,7 +17,7 @@ fn move_single(pan: &mut Pan, position: Vec2, time: Option<Duration>) -> Option<
 }
 
 #[test]
-fn changing_contacts_preserves_the_scroll_owner_and_clears_centroid_velocity() {
+fn rebasing_the_centroid_preserves_the_scroll_owner() {
     with_build_context(|ctx| {
         let area = ScrollArea::<Rect>::build(ctx).unwrap();
         let viewport = area.inner.viewport.id();
@@ -34,15 +34,13 @@ fn changing_contacts_preserves_the_scroll_owner_and_clears_centroid_velocity() {
         assert!(first.claim);
         assert_eq!(first.scroll.unwrap().1, (0., 25.));
         context.scroll_to(0., 25.).unwrap();
-        pan.rebase(Vec2::new(20., -60.), time(45));
+        pan.rebase(Vec2::new(20., -60.));
         assert_eq!(context.snapshot().unwrap().offset, (0., 25.));
         let next = move_single(&mut pan, Vec2::new(20., -108.), time(65)).unwrap();
         assert!(!next.claim);
         let (owner, offset) = next.scroll.unwrap();
         assert!(Rc::ptr_eq(&owner.0, &context.0));
         assert_eq!(offset, (0., 73.));
-        pan.rebase(Vec2::new(0., -108.), time(70));
-        assert!(pan.release(time(75)).is_none());
     });
 }
 
@@ -59,7 +57,7 @@ fn first_scroll_averages_individual_slop_corrections_and_keeps_the_fraction() {
             .unwrap();
         let mut pan = Pan::new(Vec2::ZERO, route, None, &[]);
         assert!(move_single(&mut pan, Vec2::new(0., -10.), None).is_none());
-        pan.rebase(Vec2::new(14., -10.), None);
+        pan.rebase(Vec2::new(14., -10.));
         let points = |first_y| {
             [
                 TouchPoint {
@@ -177,7 +175,7 @@ fn a_contact_lifting_before_scroll_retires_the_pending_gesture() {
     let mut pan = Pan::new(Vec2::ZERO, Vec::new(), None, &points[..1]);
     assert!(!pan.pending_contact_lifted(&points));
     assert!(
-        pan.change_contacts(Vec2::new(14., -15.), None, &points, Some(2), false)
+        pan.change_contacts(Vec2::new(14., -15.), None, &points, Some(2), &[], false)
             .is_none()
     );
     assert!(pan.pending_contact_lifted(&points[1..]));
@@ -222,6 +220,7 @@ fn moving_contact_uses_the_count_at_its_notification_when_contacts_change() {
                     None,
                     &[primary(-40., -56.), added],
                     Some(reported),
+                    &[],
                     false,
                 )
                 .unwrap();
@@ -235,6 +234,7 @@ fn moving_contact_uses_the_count_at_its_notification_when_contacts_change() {
                     None,
                     &[primary(-56., -72.)],
                     Some(reported),
+                    &[],
                     false,
                 )
                 .unwrap();
@@ -278,7 +278,7 @@ fn crossing_slop_before_the_other_contact_lifts_starts_the_pan() {
         let position = Vec2::new(0., -40.);
         let mut pan = Pan::new(Vec2::new(14., 0.), route(), None, &points);
         let move_first = pan
-            .change_contacts(position, None, &survivor, Some(1), true)
+            .change_contacts(position, None, &survivor, Some(1), &[], true)
             .unwrap();
         assert!(move_first.claim);
         assert_eq!(move_first.scroll.unwrap().1, (0., 13.));
@@ -289,7 +289,7 @@ fn crossing_slop_before_the_other_contact_lifts_starts_the_pan() {
 
         let mut pan = Pan::new(Vec2::new(14., 0.), route(), None, &points);
         assert!(
-            pan.change_contacts(position, None, &survivor, Some(2), true)
+            pan.change_contacts(position, None, &survivor, Some(2), &[], true)
                 .is_none()
         );
         assert!(!pan.recognized);
@@ -369,4 +369,71 @@ fn diagonal_slop_and_fractional_rtl_offsets_preserve_motion_on_the_intended_axes
     let (raw, rounded) = position_after(snapshot, Vec2::new(-9.5, 0.));
     assert_eq!(raw, Vec2::new(49.5, 50.25));
     assert_eq!(rounded, Vec2::new(49., 50.25));
+}
+
+#[test]
+fn release_uses_the_last_contact_velocity_in_the_reported_release_order() {
+    let (velocity, time, _) = release_trace(-8., -16.);
+    let forward = velocity.release(time, &[7, 3]).unwrap();
+    let reverse = velocity.release(time, &[3, 7]).unwrap();
+    assert!((forward.y + 800.).abs() < 1e-6);
+    assert!((reverse.y + 400.).abs() < 1e-6);
+
+    let (stationary, time, _) = release_trace(-10., 0.);
+    assert_eq!(stationary.release(time, &[7, 3]), Some(Vec2::ZERO));
+    let (opposed, time, _) = release_trace(-8., 4.);
+    assert!(opposed.release(time, &[7, 3]).is_none());
+    assert!(opposed.release(time, &[3, 7]).is_none());
+    assert!(
+        velocity
+            .release(Some(Duration::from_millis(250)), &[7, 3])
+            .is_none()
+    );
+}
+
+#[test]
+fn lifting_one_finger_preserves_the_survivor_unless_their_velocities_oppose() {
+    let (mut velocity, release, points) = release_trace(-8., -16.);
+    let survivor = TouchPoint {
+        previous_position: points[0].position,
+        ..points[0]
+    };
+    velocity.change_contacts(release, &points, &[survivor], Some(3), &[3]);
+    let time = release.map(|time| time + Duration::from_millis(20));
+    assert!((velocity.release(time, &[7]).unwrap().y + 400.).abs() < 1e-6);
+
+    let (mut opposed, release, points) = release_trace(-8., 4.);
+    opposed.change_contacts(release, &points, &[survivor], Some(3), &[3]);
+    assert!(opposed.release(time, &[7]).is_none());
+    for i in 1..=3 {
+        let point = TouchPoint {
+            position: (0., survivor.position.1 - i as f32 * 8.),
+            ..survivor
+        };
+        opposed.record(
+            release.map(|time| time + Duration::from_millis(i * 20)),
+            [point],
+        );
+    }
+    let time = release.map(|time| time + Duration::from_millis(80));
+    assert!((opposed.release(time, &[7]).unwrap().y + 400.).abs() < 1e-6);
+}
+
+fn release_trace(
+    first_step: f32,
+    last_step: f32,
+) -> (ContactVelocity, Option<Duration>, [TouchPoint; 2]) {
+    let mut velocity = ContactVelocity::default();
+    let points = |index: f32| {
+        [(7, 0., first_step), (3, 20., last_step)].map(|(id, x, step)| TouchPoint {
+            id,
+            origin: (x, 0.),
+            previous_position: (x, step * (index - 1.).max(0.)),
+            position: (x, step * index),
+        })
+    };
+    for i in 0..=5 {
+        velocity.record(Some(Duration::from_millis(i * 20)), points(i as f32));
+    }
+    (velocity, Some(Duration::from_millis(120)), points(5.))
 }

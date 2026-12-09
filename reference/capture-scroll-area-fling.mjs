@@ -11,14 +11,15 @@ const root = import.meta.dirname;
 const repo = path.resolve(root, '..');
 const interruptions = process.argv.includes('--interruptions');
 const mixedWheel = process.argv.includes('--mixed-wheel');
-const sequence = process.argv.includes('--sequence');
-const fixturePath = `scroll-area-${sequence ? 'sequence' : mixedWheel ? 'wheel' : 'fling'}-cases.json`;
+const sequenceFling = process.argv.includes('--sequence-fling');
+const sequence = sequenceFling || process.argv.includes('--sequence');
+const fixturePath = `scroll-area-${sequenceFling ? 'sequence-fling' : sequence ? 'sequence' : mixedWheel ? 'wheel' : 'fling'}-cases.json`;
 const fixtures = JSON.parse(await fs.readFile(path.join(repo, 'tests/fixtures', fixturePath), 'utf8'));
 const cases = fixtures.filter(scenario => Boolean(scenario.interrupt) === interruptions);
 const raw = process.argv.includes('--without-prediction');
 const executablePath = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 
-async function captureContactFrames(page, origin, frames) {
+async function captureContactFrames(page, origin, {frames, interval, release}) {
   const read = () => page.evaluate(() => window.flingCapture().state);
   // CDP touch emulation can split a complete frame and miss a second finger's slop.
   // Drive both native windows through the same injection helper for this matrix.
@@ -36,7 +37,7 @@ async function captureContactFrames(page, origin, frames) {
     child.once('close', resolve);
   });
   child.stdin.on('error', () => {});
-  child.stdin.write(JSON.stringify({origin, frames}) + '\n');
+  child.stdin.write(JSON.stringify({origin, frames, interval, release}) + '\n');
   const reports = [];
   try {
     for await (const line of createInterface({input: child.stdout})) {
@@ -50,9 +51,12 @@ async function captureContactFrames(page, origin, frames) {
   const result = await exited;
   if (result instanceof Error) throw result;
   if (result !== 0) throw new Error(errors || 'Browser touch injection did not complete');
-  if (reports.length !== frames.length) throw new Error('Incomplete browser touch samples');
-  await page.waitForTimeout(300);
-  return {frames: reports, settled: await read()};
+  if (reports.length !== (interval ? 0 : frames.length)) {
+    throw new Error('Incomplete browser touch samples');
+  }
+  await page.waitForTimeout(interval ? 2300 : 300);
+  const settled = await read();
+  return interval ? {settled} : {frames: reports, settled};
 }
 
 const server = await createServer({
@@ -163,7 +167,7 @@ try {
       }, scenario);
       const initial = await page.evaluate(() => window.flingCapture().state);
       if (sequence) {
-        const result = await captureContactFrames(page, points.origin, scenario.frames);
+        const result = await captureContactFrames(page, points.origin, scenario);
         if (navigations !== navigation) throw new Error(`Scroll Area reloaded during ${style} ${mode} ${scenario.id}`);
         reports.push({style, mode, id: scenario.id, initial, ...result});
         console.log(style, mode, scenario.id, result.settled);
@@ -224,7 +228,7 @@ try {
     await page?.close();
   }
   await fs.mkdir(path.join(repo, 'artifacts'), {recursive: true});
-  const matrix = sequence ? 'sequence' : mixedWheel ? 'mixed-wheel' : interruptions ? 'fling-interruptions' : 'fling';
+  const matrix = sequenceFling ? 'sequence-fling' : sequence ? 'sequence' : mixedWheel ? 'mixed-wheel' : interruptions ? 'fling-interruptions' : 'fling';
   const output = `artifacts/scroll-area-${matrix}-browser${raw ? '-raw' : ''}.json`;
   await fs.writeFile(path.join(repo, output), JSON.stringify({browser: await browser.version(), reports}, null, 2) + '\n');
 } finally {

@@ -55,6 +55,11 @@ foreach ($sample in $case.frames) {
     $frames.Add([int[]]@($scaled))
 }
 if ([WindowsTouch]::GetForegroundWindow() -ne $handle) { throw 'Browser fixture lost focus before touch' }
+if ($case.interval) {
+    [WindowsTouch]::TimedContactFrames($frames.ToArray(), $case.interval, $case.release)
+    if ([WindowsTouch]::GetForegroundWindow() -ne $handle) { throw 'Browser fixture lost focus during touch' }
+    return
+}
 [WindowsTouch]::ContactFrames($frames.ToArray(), [Action]{
     if ([WindowsTouch]::GetForegroundWindow() -ne $handle) { throw 'Browser fixture lost focus during touch' }
     [Console]::WriteLine('sample')

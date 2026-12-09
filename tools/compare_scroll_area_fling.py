@@ -55,6 +55,30 @@ def check_wheel(row, case, *, native, compare_offsets):
     return offsets
 
 
+def check_contact_release(rows, compare_chromium):
+    for style in ("nova", "vega"):
+        for mode in ("light", "dark"):
+            group = {row["id"]: row for row in rows if (row["style"], row["mode"]) == (style, mode)}
+            for source in ("windows", "chromium") if compare_chromium else ("windows",):
+                for row in group.values():
+                    if row[source]["activations"] or row[source]["inner"] is not None:
+                        raise SystemExit(f"Unexpected activation or nested scroll: {row}")
+                outcomes = {case: row[source]["outer"][1] for case, row in group.items()}
+                for case, direct_pan in (
+                    ("opposing-release", 27),
+                    ("stationary-final-contact", 42),
+                    ("stale-paired-release", 57),
+                ):
+                    if outcomes[case] != direct_pan:
+                        raise SystemExit(f"{source} moved after a quiet release: {group[case]}")
+                if not (
+                    outcomes["last-contact-faster"] > outcomes["paired-equal-speed"]
+                    > outcomes["last-contact-slower"] > 57
+                    and outcomes["early-second-lift"] > 57
+                ):
+                    raise SystemExit(f"{style} {mode} {source} release order differed: {outcomes}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--without-prediction", action="store_true")
@@ -62,8 +86,12 @@ def main():
     mode.add_argument("--interruptions", action="store_true")
     mode.add_argument("--mixed-wheel", action="store_true")
     mode.add_argument("--sequence", action="store_true")
+    mode.add_argument("--sequence-fling", action="store_true")
     args = parser.parse_args()
-    fixture_path = "sequence" if args.sequence else "wheel" if args.mixed_wheel else "fling"
+    fixture_path = (
+        "sequence-fling" if args.sequence_fling else "sequence" if args.sequence
+        else "wheel" if args.mixed_wheel else "fling"
+    )
     fixture = {
         case["id"]: case for case in read(f"tests/fixtures/scroll-area-{fixture_path}-cases.json")
         if ("interrupt" in case) == args.interruptions
@@ -76,7 +104,8 @@ def main():
     }
     profile = "-raw" if args.without_prediction else ""
     matrix = (
-        "sequence" if args.sequence else "mixed-wheel" if args.mixed_wheel
+        "sequence-fling" if args.sequence_fling else "sequence" if args.sequence
+        else "mixed-wheel" if args.mixed_wheel
         else "fling-interruptions" if args.interruptions else "fling"
     )
     browser = read(f"artifacts/scroll-area-{matrix}-browser{profile}.json")
@@ -134,7 +163,10 @@ def main():
     }
     output = ROOT / f"artifacts/scroll-area-{matrix}-comparison{profile}.json"
     output.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    if args.sequence:
+    if args.sequence_fling:
+        check_contact_release(rows, compare_chromium=args.without_prediction)
+        print(f"{len(rows)} release paths passed the contact checks; {different} different endpoints")
+    elif args.sequence:
         matched = sum(row["windows_frames"] == row["chromium_frames"] for row in rows)
         print(f"{matched}/{len(rows)} contact paths matched at every held sample; {different} settled differences")
         if args.without_prediction and (matched != len(rows) or different):
@@ -145,7 +177,7 @@ def main():
         print(f"{len(rows)} mixed wheel paths; {different} settled offset differences")
     else:
         print(f"{len(rows)} input paths, {different} settled differences")
-    if args.without_prediction and not args.interruptions and different:
+    if args.without_prediction and not (args.interruptions or args.sequence_fling) and different:
         raise SystemExit("Controlled Chromium and Windows fling endpoints differ")
 
 

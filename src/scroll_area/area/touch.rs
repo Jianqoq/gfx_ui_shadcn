@@ -3,7 +3,6 @@ use crate::{
     direction::Direction,
     scroll_area::{
         ScrollAreaContext, ScrollAreaSnapshot,
-        fling::VelocitySamples,
         geometry::round_scroll_offset,
         nesting::{ScrollViewports, TouchViewport},
     },
@@ -20,6 +19,9 @@ use std::{
     rc::{Rc, Weak},
     time::Duration,
 };
+
+mod velocity;
+use velocity::ContactVelocity;
 
 const TOUCH_SLOP: f64 = 15.;
 const RAIL_RATIO: f64 = 1.25;
@@ -71,6 +73,7 @@ impl TouchPan {
                                 time,
                                 event.points(),
                                 event.reported_id(),
+                                event.released_ids(),
                                 pending_lift,
                             );
                             if pending_lift && movement.is_none() {
@@ -101,7 +104,9 @@ impl TouchPan {
                     let pan = input.take();
                     if let Some(registry) = registry.upgrade() {
                         registry.end_touch_pan(owner);
-                        if let Some((context, velocity)) = pan.and_then(|pan| pan.release(time)) {
+                        if let Some((context, velocity)) =
+                            pan.and_then(|pan| pan.release(time, event.released_ids()))
+                        {
                             registry.start_touch_fling(&context, velocity, window_size.get())?;
                         }
                     }
@@ -195,7 +200,7 @@ struct Pan {
     route: Vec<TouchViewport>,
     target: Option<usize>,
     remainder: Vec2,
-    samples: VelocitySamples,
+    velocity: ContactVelocity,
     contacts: SmallVec<[TouchPoint; 2]>,
 }
 
@@ -211,8 +216,8 @@ impl Pan {
         time: Option<Duration>,
         points: &[TouchPoint],
     ) -> Self {
-        let mut samples = VelocitySamples::default();
-        samples.record(time, origin);
+        let mut velocity = ContactVelocity::default();
+        velocity.record(time, points.iter().copied());
         Self {
             origin,
             previous: origin,
@@ -221,7 +226,7 @@ impl Pan {
             route,
             target: None,
             remainder: Vec2::ZERO,
-            samples,
+            velocity,
             contacts: SmallVec::from_slice(points),
         }
     }
@@ -241,6 +246,7 @@ impl Pan {
         time: Option<Duration>,
         points: &[TouchPoint],
         reported_id: Option<u32>,
+        released: &[u32],
         pending_lift: bool,
     ) -> Option<Movement> {
         let mut before = Vec2::ZERO;
@@ -295,6 +301,8 @@ impl Pan {
         } else {
             before
         };
+        self.velocity
+            .change_contacts(time, &self.contacts, points, reported_id, released);
         self.set_contacts(points);
         let mut frame_delta = Vec2::ZERO;
         if first_delta != Vec2::ZERO {
@@ -306,7 +314,7 @@ impl Pan {
             self.start_scrolling(frame_delta);
         }
 
-        self.rebase(position, time);
+        self.rebase(position);
         if after != Vec2::ZERO {
             self.origin += after;
             frame_delta += self.rail.delta(after, after);
@@ -325,13 +333,9 @@ impl Pan {
         self.contacts.extend_from_slice(points);
     }
 
-    fn rebase(&mut self, position: Vec2, time: Option<Duration>) {
-        // Adding or lifting a finger changes the centroid without moving the content. Keep the
-        // chosen viewport, but measure the next movement and its velocity from the new centroid.
+    fn rebase(&mut self, position: Vec2) {
         self.origin = position;
         self.previous = position;
-        self.samples = VelocitySamples::default();
-        self.samples.record(time, position);
     }
 
     fn update(
@@ -341,11 +345,16 @@ impl Pan {
         points: &[TouchPoint],
         reported_id: Option<u32>,
     ) -> Option<Movement> {
-        self.samples.record(time, position);
+        if points
+            .iter()
+            .any(|point| point.position != point.previous_position)
+        {
+            self.velocity.record(time, points.iter().copied());
+        }
+        self.set_contacts(points);
         let raw = std::mem::replace(&mut self.previous, position) - position;
         let claim = !self.recognized;
         let (delta, first_position) = if claim {
-            self.set_contacts(points);
             initial_scroll(points, reported_id, position, raw)?
         } else {
             (raw, position)
@@ -394,9 +403,13 @@ impl Pan {
         Some((context, (rounded.x as f32, rounded.y as f32)))
     }
 
-    fn release(self, time: Option<Duration>) -> Option<(ScrollAreaContext, [f64; 2])> {
+    fn release(
+        self,
+        time: Option<Duration>,
+        released: &[u32],
+    ) -> Option<(ScrollAreaContext, [f64; 2])> {
         let context = self.route[self.target?].context()?;
-        let mut velocity = -self.samples.release(time)?;
+        let mut velocity = -self.velocity.release(time, released)?;
         match self.rail {
             Rail::Horizontal(_) => velocity.y = 0.,
             Rail::Vertical(_) => velocity.x = 0.,

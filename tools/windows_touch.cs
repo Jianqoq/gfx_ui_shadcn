@@ -167,9 +167,22 @@ public static class WindowsTouch
     // Each frame lists the contacts still down as consecutive id, x, y triples.
     public static void ContactFrames(int[][] frames, Action readState)
     {
+        InjectContactFrames(frames, 65, 150, readState);
+    }
+
+    public static void TimedContactFrames(int[][] frames, int interval, int release)
+    {
+        if (interval <= 0 || release <= 0) throw new ArgumentOutOfRangeException();
+        InjectContactFrames(frames, interval, release, null);
+    }
+
+    static void InjectContactFrames(int[][] frames, int interval, int release, Action readState)
+    {
         var active = new bool[2];
         var last = new TouchInfo[2];
         var frame = new TouchInfo[2];
+        var start = Stopwatch.GetTimestamp();
+        int sent = 0;
         try
         {
             foreach (var points in frames)
@@ -193,13 +206,22 @@ public static class WindowsTouch
                         frame[count++].pointer.flags = Up;
                     }
                 }
-                if (count > 0) Check(InjectTouchInput(count, frame), "Touch contacts");
+                if (count > 0)
+                {
+                    if (readState == null)
+                        frame[0].pointer.performanceCount = (ulong)WaitForSample(start, sent * interval);
+                    Check(InjectTouchInput(count, frame), "Touch contacts");
+                    sent++;
+                }
                 for (int i = 0; i < count; i++) last[frame[i].pointer.id] = frame[i];
                 active = present;
-                Thread.Sleep(65);
-                readState();
+                if (readState != null)
+                {
+                    Thread.Sleep(interval);
+                    readState();
+                }
             }
-            Thread.Sleep(150); // Isolate direct panning from fling.
+            if (readState != null) Thread.Sleep(release);
         }
         finally
         {
@@ -210,7 +232,12 @@ public static class WindowsTouch
                 frame[count] = last[id];
                 frame[count++].pointer.flags = Up;
             }
-            if (count > 0) Check(InjectTouchInput(count, frame), "Touch contacts up");
+            if (count > 0)
+            {
+                if (readState == null)
+                    frame[0].pointer.performanceCount = (ulong)WaitForSample(start, (sent - 1) * interval + release);
+                Check(InjectTouchInput(count, frame), "Touch contacts up");
+            }
         }
     }
 

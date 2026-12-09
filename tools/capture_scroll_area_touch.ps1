@@ -1,4 +1,4 @@
-param([Parameter(Mandatory = $true)][string]$Executable, [string]$CaseId, [switch]$Fling, [switch]$Interruptions, [switch]$MixedWheel, [switch]$Sequence)
+param([Parameter(Mandatory = $true)][string]$Executable, [string]$CaseId, [switch]$Fling, [switch]$Interruptions, [switch]$MixedWheel, [switch]$Sequence, [switch]$SequenceFling)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
@@ -11,7 +11,7 @@ $scope = [System.Windows.Automation.TreeScope]::Descendants
 $exe = (Resolve-Path -LiteralPath $Executable).Path
 $root = Split-Path -Parent $PSScriptRoot
 $timed = $Fling -or $Interruptions -or $MixedWheel
-$fixture = if ($Sequence) { 'sequence' } elseif ($MixedWheel) { 'wheel' } elseif ($timed) { 'fling' } else { 'touch' }
+$fixture = if ($SequenceFling) { 'sequence-fling' } elseif ($Sequence) { 'sequence' } elseif ($MixedWheel) { 'wheel' } elseif ($timed) { 'fling' } else { 'touch' }
 $matrix = if ($MixedWheel) { 'mixed-wheel' } elseif ($Interruptions) { 'fling-interruptions' } else { $fixture }
 $cases = Get-Content -LiteralPath (Join-Path $root "tests/fixtures/scroll-area-$fixture-cases.json") -Raw | ConvertFrom-Json
 $cases = @($cases | Where-Object { [bool]$_.interrupt -eq [bool]$Interruptions })
@@ -93,7 +93,7 @@ function Measure-Touch($Case, [string]$Style, [string]$Mode) {
         $bounds = if ($nested) { $inner.Current.BoundingRectangle } else { $outer.Current.BoundingRectangle }
         $x = $bounds.X + $Case.origin[0] * $scale
         $y = $bounds.Y + $Case.origin[1] * $scale
-        if ($Sequence) {
+        if ($Sequence -or $SequenceFling) {
             $startPoint = [Windows.Point]::new($x + $Case.frames[0][0][1] * $scale, $y + $Case.frames[0][0][2] * $scale)
         } else {
             $xs = [int[]]@($Case.path | ForEach-Object { [int]($x + $_[0] * $scale) })
@@ -123,7 +123,7 @@ function Measure-Touch($Case, [string]$Style, [string]$Mode) {
             $state.wheel = [ordered]@{before = $before; after = (Read-State) }
         }
         $interruption = $null
-        if ($Sequence) {
+        if ($Sequence -or $SequenceFling) {
             $frames = [Collections.Generic.List[int[]]]::new()
             foreach ($sample in $Case.frames) {
                 $scaled = foreach ($point in $sample) {
@@ -136,13 +136,18 @@ function Measure-Touch($Case, [string]$Style, [string]$Mode) {
                 }
                 $frames.Add([int[]]@($scaled))
             }
-            [WindowsTouch]::ContactFrames($frames.ToArray(), [Action]{
-                if ([WindowsTouch]::GetForegroundWindow() -ne $process.MainWindowHandle) {
-                    throw 'Fixture lost the foreground during its touch sequence'
-                }
-                $state.frames.Add((Read-State))
-            })
-            Start-Sleep -Milliseconds 300
+            if ($SequenceFling) {
+                [WindowsTouch]::TimedContactFrames($frames.ToArray(), $Case.interval, $Case.release)
+                Start-Sleep -Milliseconds 2300
+            } else {
+                [WindowsTouch]::ContactFrames($frames.ToArray(), [Action]{
+                    if ([WindowsTouch]::GetForegroundWindow() -ne $process.MainWindowHandle) {
+                        throw 'Fixture lost the foreground during its touch sequence'
+                    }
+                    $state.frames.Add((Read-State))
+                })
+                Start-Sleep -Milliseconds 300
+            }
         } elseif ($timed) {
             if ($Interruptions) {
                 $outerBounds = $outer.Current.BoundingRectangle
