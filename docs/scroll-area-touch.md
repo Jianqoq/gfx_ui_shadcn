@@ -221,12 +221,10 @@ one `touchmove`, then delivered the new contact in `touchstart`. Native previous
 divided the first movement by two and the second by three, losing 2⅔ px in that frame.
 The fourth contact exposed the same difference again.
 
-When the first notification belongs to an existing contact and the frame only adds
-contacts, the movement of the existing set uses its previous count. The new contact
-then contributes to the centroid for the next movement. The two portions of the
-delta retain their own direction checks, and the viewport applies them together.
-A frame that reports the join first uses the new count. The same tests cover both
-notification orders and confirm that the viewport stays claimed through the join.
+When the first notification is a surviving contact's move, the movement group uses
+the previous contact count. The contact change then rebases the centroid. A join
+reported first means the moves use the new count. Direction checks still run in
+notification order, and the viewport applies the combined delta once.
 
 The Windows DX12 replay at 96 DPI matches Chromium at all 540 held samples and
 116 settled positions with default prediction and with prediction disabled. The
@@ -237,10 +235,45 @@ trajectory settles at 49 px, previously 45 px. All 28 native timed release endpo
 match the previous run. Chromium's timed-inertia differences remain recorded separately.
 [Contact-join measurements](screenshots/scroll-area-fling/contact-join-evidence.json)
 
-When two contacts move in the frame that lifts a third or fourth contact, Chromium
-also delivers both movements before the lift. The native replay still advances 3 px
-too far when the third contact lifts and 2 px too far when the fourth lifts. Those
-traces are recorded in the same evidence file for the remaining lift work.
+## Lifting or replacing contacts during a pan
+
+The same ordering applies to lifts. In the third-contact example, two surviving
+fingers move 16 px each before the third finger lifts. Chromium divides both moves
+by three. Native previously divided the second move by two, advancing 3 px too far.
+Two equal and opposite movements should cancel, but mixed divisors moved the
+viewport backward 3 px. A lift reported before the moves uses the surviving count.
+
+The same ordering changes the velocity comparison. When moves precede a lift, the
+opposition check sees all surviving contacts at their latest positions and the
+released contact at its last known location. Opposing velocities clear the history
+for that group. When the lift comes first, the subsequent moves start or extend
+the survivors' histories after the opposition check. The pointer-up event does not
+itself contribute a movement sample.
+[Chromium velocity sampling](https://chromium.googlesource.com/chromium/src/+/9d52191cb6730215bebb9e7063f0072ee24e103f/ui/events/velocity_tracker/velocity_tracker.cc)
+
+At 96 DPI, all 140 Windows DX12 trajectories match Chromium at 668 held samples
+and at their quiet release offsets with either prediction setting. The added
+trajectories cover lifts reported first, opposing survivor movement, replacing a
+contact and two lifts in one frame. The timed opposition case stops at 122 px for
+both a 20 ms and a 160 ms release delay. Previously it reached 23 px for the short
+release and 118 px after the longer hold. The existing 28 native timed outcomes
+are preserved.
+[Lift and release measurements](screenshots/scroll-area-fling/contact-lift-evidence.json)
+
+In eight physical replays of the existing faster-finger case, Chromium stopped
+between 76 and 200 px with prediction and page magnification disabled. Three native
+replays stopped at 125 px. Chromium timestamps Win32 touch events while handling
+the pointer message, and the observed move times varied between replays. Native
+velocity sampling uses the hardware counter from the pointer frame.
+[Chromium Win32 touch timestamp](https://github.com/chromium/chromium/blob/158.0.8127.108/ui/views/win/hwnd_message_handler.cc#L3395)
+
+The browser also reached 144 px with explicit 20 ms input timestamps. A trace
+records a release velocity of −677.28 px/s. Fitting one final position per input
+frame gives −600 px/s. Fitting both intermediate positions, as each moving
+contact's notification reaches the tracker, gives −677.27 px/s. Starting from 57 px,
+the same deceleration formula predicts 125 and 144 px respectively. This identifies
+the input samples as the source of the fixed-time gap in the faster-finger case.
+[Chromium least squares sample history](https://chromium.googlesource.com/chromium/src/+/9d52191cb6730215bebb9e7063f0072ee24e103f/ui/events/velocity_tracker/velocity_tracker.cc#397)
 
 ## Interrupting touch inertia
 

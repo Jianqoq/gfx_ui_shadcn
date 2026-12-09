@@ -299,6 +299,68 @@ fn existing_fingers_keep_their_centroid_when_another_finger_joins() {
 }
 
 #[test]
+fn movement_before_a_lift_uses_the_previous_contact_count() {
+    with_build_context(|ctx| {
+        let area = ScrollArea::<Rect>::build(ctx).unwrap();
+        let viewport = area.inner.viewport.id();
+        let context = area.context();
+        context.measure((160., 160.), (360., 520.)).unwrap();
+        context.scroll_to(0., 100.).unwrap();
+        let registry = ScrollViewports::window(ctx).upgrade().unwrap();
+        let old = [1, 2, 3, 4].map(|id| TouchPoint {
+            id,
+            origin: (id as f32 * 30., 0.),
+            previous_position: (id as f32 * 30., -24.),
+            position: (id as f32 * 30., -40.),
+        });
+        for (count, reported, peer_delta, expected) in [
+            (3, 1, -16., 111.),
+            (4, 1, -16., 108.),
+            (3, 1, 16., 100.),
+            (3, 3, -16., 116.),
+        ] {
+            let route = registry
+                .touch_route(viewport, [viewport].into_iter())
+                .unwrap();
+            let centroid_x = |count| 15. * f64::from(count + 1);
+            let mut pan = Pan::new(
+                Vec2::new(centroid_x(count), -40.),
+                route,
+                None,
+                &old[..count as usize],
+                Some(1),
+            );
+            pan.start_scrolling(Vec2::new(0., 16.));
+            let mut points = old;
+            for (point, delta) in points.iter_mut().zip([-16., peer_delta, 0.]) {
+                point.previous_position = point.position;
+                point.position.1 += delta;
+            }
+            let position = Vec2::new(
+                centroid_x(count - 1),
+                -40. + f64::from(peer_delta - 16.) / f64::from(count - 1),
+            );
+            let result = pan.change_contacts(
+                position,
+                None,
+                &points[..count as usize - 1],
+                Some(reported),
+                &[count as u32],
+                false,
+            );
+            let offset = result
+                .and_then(|movement| movement.scroll.map(|(_, offset)| offset))
+                .unwrap_or((0., 100.));
+            assert_eq!(
+                offset,
+                (0., expected),
+                "{count} contacts, report {reported}"
+            );
+        }
+    });
+}
+
+#[test]
 fn moving_contact_uses_the_count_at_its_notification_when_contacts_change() {
     with_build_context(|ctx| {
         let area = ScrollArea::<Rect>::build(ctx).unwrap();
@@ -506,18 +568,65 @@ fn release_uses_the_last_contact_velocity_in_the_reported_release_order() {
 }
 
 #[test]
+fn release_opposition_uses_every_movement_delivered_before_the_lift() {
+    let sample = |index: f32| {
+        [
+            (1, 0., index, 0.),
+            (2, 30., 30., 0.),
+            (3, 60., 60., -8. * index),
+        ]
+        .map(|(id, x, new_x, y)| TouchPoint {
+            id,
+            origin: (x, 0.),
+            previous_position: (x, 0.),
+            position: (new_x, y),
+        })
+    };
+    for moves_before_change in [true, false] {
+        let mut velocity = ContactVelocity::default();
+        for index in 0..6 {
+            velocity.record(
+                Some(Duration::from_millis(20 * index)),
+                sample(index as f32),
+            );
+        }
+        let prior = sample(5.);
+        let moved = [(6., 0.), (30., 24.)];
+        let [left, right] = [prior[0], prior[1]].map(|point| TouchPoint {
+            previous_position: point.position,
+            position: moved[(point.id - 1) as usize],
+            ..point
+        });
+        velocity.change_contacts(
+            Some(Duration::from_millis(120)),
+            &prior,
+            &[left, right],
+            moves_before_change,
+            &[3],
+        );
+        assert_eq!(
+            velocity
+                .release(Some(Duration::from_millis(140)), &[1, 2])
+                .is_none(),
+            moves_before_change,
+            "movement before lift {moves_before_change}"
+        );
+    }
+}
+
+#[test]
 fn lifting_one_finger_preserves_the_survivor_unless_their_velocities_oppose() {
     let (mut velocity, release, points) = release_trace(-8., -16.);
     let survivor = TouchPoint {
         previous_position: points[0].position,
         ..points[0]
     };
-    velocity.change_contacts(release, &points, &[survivor], Some(3), &[3]);
+    velocity.change_contacts(release, &points, &[survivor], false, &[3]);
     let time = release.map(|time| time + Duration::from_millis(20));
     assert!((velocity.release(time, &[7]).unwrap().y + 400.).abs() < 1e-6);
 
     let (mut opposed, release, points) = release_trace(-8., 4.);
-    opposed.change_contacts(release, &points, &[survivor], Some(3), &[3]);
+    opposed.change_contacts(release, &points, &[survivor], false, &[3]);
     assert!(opposed.release(time, &[7]).is_none());
     for i in 1..=3 {
         let point = TouchPoint {

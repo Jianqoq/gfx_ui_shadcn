@@ -32,25 +32,21 @@ impl ContactVelocity {
         time: Option<Duration>,
         previous: &[TouchPoint],
         points: &[TouchPoint],
-        reported_id: Option<u32>,
+        moves_before_change: bool,
         released: &[u32],
     ) {
-        let first_move = points.iter().find(|point| {
-            Some(point.id) == reported_id && point.position != point.previous_position
-        });
-        if !released.is_empty()
-            && let Some(first_move) = first_move
-        {
-            // Its move was delivered ahead of the release. A surviving finger's later
-            // update must not participate in the released finger's opposition check.
+        let moved = points
+            .iter()
+            .any(|point| point.position != point.previous_position);
+        if !released.is_empty() && moves_before_change && moved {
+            // Include every preceding move in the opposition check. An up event
+            // itself has no movement sample for the contact that left.
             self.record(
                 time,
-                previous.iter().map(|point| {
-                    if point.id == first_move.id {
-                        *first_move
-                    } else {
-                        *point
-                    }
+                previous.iter().map(|old| {
+                    points
+                        .binary_search_by_key(&old.id, |point| point.id)
+                        .map_or(*old, |index| points[index])
                 }),
             );
         }
@@ -62,10 +58,7 @@ impl ContactVelocity {
         let joined = points
             .iter()
             .any(|point| previous.iter().all(|old| old.id != point.id));
-        let later_move = points.iter().any(|point| {
-            Some(point.id) != reported_id && point.position != point.previous_position
-        });
-        if joined || later_move {
+        if joined || (moved && !moves_before_change) {
             self.record(time, points.iter().copied());
         }
     }

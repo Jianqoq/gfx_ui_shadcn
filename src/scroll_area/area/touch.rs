@@ -267,37 +267,34 @@ impl Pan {
         released: &[u32],
         pending_lift: bool,
     ) -> Option<Movement> {
+        let was_down = |id| {
+            self.contacts
+                .binary_search_by_key(&id, |contact| contact.id)
+                .is_ok()
+        };
+        // The first native notification identifies whether the existing contacts moved
+        // before or after the membership change. Chromium keeps that group together.
+        let moves_before_change = reported_id.is_some_and(|id| {
+            was_down(id) && points.binary_search_by_key(&id, |point| point.id).is_ok()
+        });
         let mut before = Vec2::ZERO;
-        let mut after = Vec2::ZERO;
+        let mut remaining = Vec2::ZERO;
         if (self.recognized || pending_lift) && !self.contacts.is_empty() && !points.is_empty() {
-            let mut existing_contact_reported_first = false;
-            for point in points {
-                if self
-                    .contacts
-                    .binary_search_by_key(&point.id, |contact| contact.id)
-                    .is_ok()
-                {
-                    let delta = point_delta(point.previous_position, point.position);
-                    if Some(point.id) == reported_id {
-                        existing_contact_reported_first = true;
-                        before += delta;
-                    } else {
-                        after += delta;
-                    }
+            for point in points.iter().filter(|point| was_down(point.id)) {
+                let delta = point_delta(point.previous_position, point.position);
+                if Some(point.id) == reported_id {
+                    before += delta;
+                } else {
+                    remaining += delta;
                 }
             }
-            // When existing contacts move before a join, Chromium delivers their
-            // updates with the old membership before adding the new contact.
-            let preceding_join = existing_contact_reported_first
-                && released.is_empty()
-                && points.len() > self.contacts.len();
-            let remaining_count = if preceding_join {
+            let remaining_count = if moves_before_change {
                 self.contacts.len()
             } else {
                 points.len()
             };
             before /= self.contacts.len() as f64;
-            after /= remaining_count as f64;
+            remaining /= remaining_count as f64;
         }
         let first_delta = if pending_lift {
             if before == Vec2::ZERO {
@@ -330,22 +327,22 @@ impl Pan {
             before
         };
         self.velocity
-            .change_contacts(time, &self.contacts, points, reported_id, released);
+            .change_contacts(time, &self.contacts, points, moves_before_change, released);
         let mut frame_delta = Vec2::ZERO;
         if first_delta != Vec2::ZERO {
-            self.observe_direction(points, reported_id);
+            self.observe_direction(points, reported_id, true);
             frame_delta += self.rail.constrain(first_delta);
         }
         if pending_lift {
             self.start_scrolling(frame_delta);
         }
 
+        if remaining != Vec2::ZERO {
+            self.observe_direction(points, None, moves_before_change);
+            frame_delta += self.rail.constrain(remaining);
+        }
         self.set_contacts(points);
         self.previous = position;
-        if after != Vec2::ZERO {
-            self.observe_direction(points, None);
-            frame_delta += self.rail.constrain(after);
-        }
         if frame_delta == Vec2::ZERO && !pending_lift {
             return None;
         }
@@ -360,7 +357,12 @@ impl Pan {
         self.contacts.extend_from_slice(points);
     }
 
-    fn observe_direction(&mut self, points: &[TouchPoint], first_notification: Option<u32>) {
+    fn observe_direction(
+        &mut self,
+        points: &[TouchPoint],
+        first_notification: Option<u32>,
+        before_change: bool,
+    ) {
         if !matches!(self.rail, Rail::Pending) {
             return;
         }
@@ -376,7 +378,7 @@ impl Pan {
                 self.rail.observe(point_delta(contact.down, position));
                 return;
             }
-            if first_notification.is_some()
+            if before_change
                 && let Some(point) = self.contacts.iter().find(|point| point.id == contact.id)
             {
                 self.rail.observe(point_delta(contact.down, point.position));
@@ -410,7 +412,7 @@ impl Pan {
         let claim = !self.recognized;
         let (delta, first_position) = if claim {
             let Some(first) = initial_scroll(points, reported_id, position, raw) else {
-                self.observe_direction(points, None);
+                self.observe_direction(points, None, false);
                 return None;
             };
             first
@@ -418,12 +420,12 @@ impl Pan {
             (raw, position)
         };
         let split = first_position != position;
-        self.observe_direction(points, if split { reported_id } else { None });
+        self.observe_direction(points, if split { reported_id } else { None }, false);
         let delta = self.rail.constrain(delta);
         // Chromium applies the scroll updates sharing a frame together. Its first
         // update still decides which viewport owns the gesture.
         let frame_delta = if split {
-            self.observe_direction(points, None);
+            self.observe_direction(points, None, false);
             delta + self.rail.constrain(first_position - position)
         } else {
             delta
