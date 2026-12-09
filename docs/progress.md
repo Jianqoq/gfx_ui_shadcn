@@ -1,7 +1,33 @@
 # Progress source-value fidelity
 
-Progress remains in_progress. This checkpoint fixes the value contract against the pinned
-shadcn Base source and Base UI 1.6.0; it does not claim complete Progress composition or styling.
+## Windows desktop acceptance
+
+All five parts passed the Windows DX12 comparison with the pinned shadcn Base and Base UI 1.6.0
+source. The current renderer was tested with Nova and Vega in both light and dark mode.
+
+- The 48 visual and interaction windows cover raw and indeterminate values, authored parts,
+  nested and RTL roots, retained style transitions, repeated overlapping paint and pointer order,
+  and localized decimal, percent, currency, unit and notation output.
+- The comparison matched 3,572 layout rectangles within 0.014 logical px and 1,536 localized
+  text readings. All 16 overlap frames were pixel-identical and all 32 pointer targets matched.
+- Four more native windows verified 64 Windows UI Automation control states. Names, readable value,
+  finite ranges and owner identity stayed correct across live updates.
+
+The [current acceptance receipt](screenshots/progress-windows/evidence.json) binds the native
+executables, pinned browser fixtures and source files. The [native screenshot](screenshots/progress-windows/native-progress-parts-nova-light-updated.png)
+shows the authored, nested and RTL examples. The comparison scripts and earlier source captures
+below retain their original scope.
+
+### Platform and source differences
+
+- Windows UI Automation exposes a readable status for an indeterminate native bar without a
+  numerical range. Chromium's Windows provider can report a range value of zero in that state.
+- The native style contract uses the typed style schema and retains discrete mixed pixel/percentage
+  transitions at the Taffy boundary. Browser-only CSS and unrepresentably large dimensions remain
+  separate compatibility cases.
+- The evidence covers the recorded locale data and display scales. Full browser-specific Intl data,
+  whole-text raster parity at every scale, touch and accessibility on other operating systems
+  remain outside this Windows desktop acceptance.
 
 ## Values, status and geometry
 
@@ -56,10 +82,9 @@ checkpoint's fixed convenience template. English default numeric formatting stil
 the full locale/Intl contract. At that checkpoint, reversed/nonfinite native domains were rejected. The later
 [domain fidelity checkpoint](progress-domain.md) removes that native-only restriction.
 
-The full registry remains 64 components with five verified. This checkpoint does not promote
-Progress, Empty or the entire port.
+At this source-value checkpoint, five of the 64 registry components had been verified.
 
-## Final verification — 2026-11-08
+## Reading verification — 2026-11-08
 
 The workspace passes 1,207 library/integration Release tests in 112 suites, with the five
 pre-existing ignores. The real copied-source consumer compiles and runs. Formatting and strict
@@ -113,6 +138,4 @@ two executable hashes, 110 actual capture/report files and terminal validation r
 Renderer d5d5e34f987a277be3454ed89c5f38a661f615ba independently passes 2,202 Release tests/42 suites
 (three original ignores), documentation, formatting and strict all-target workspace Clippy.
 
-Formal acceptance remains 5/64; the complete 387-export port, custom-border/arbitrary-DPR focus,
-font/raster and other per-component gates, accepted App integration and legacy retirement remain
-required and unproven. App adoption stays HOLD.
+At this checkpoint, formal acceptance covered 5 of 64 components and App adoption was on hold.

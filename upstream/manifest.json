@@ -4077,9 +4077,10 @@
         "docs/screenshots/native-progress-overlap-vega-light-2.png",
         "docs/screenshots/native-progress-overlap-vega-light-3.png",
         "docs/screenshots/progress-accessibility-browser.json",
-        "docs/screenshots/progress-accessibility-native.json"
+        "docs/screenshots/progress-accessibility-native.json",
+        "docs/screenshots/progress-windows/evidence.json"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {

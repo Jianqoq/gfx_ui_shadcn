@@ -1,0 +1,363 @@
+{
+  "scope": "Windows desktop DX12 with Nova and Vega, light and dark",
+  "compiled_from_shadcn": "d320f1506356b0c2b81e15c4f8a3f00c82df1978",
+  "renderer": "6a02d9a69caabc735977262182554dea7464d21e",
+  "chromium": "158.0.8127.108",
+  "native_windows": 52,
+  "native_uia_control_states": 64,
+  "source_hashes": {
+    "Cargo.lock": "2b14cb5cf2637ed3c210dd01b9a0577f7a6bddd62f77090719263c91d3c6d5af",
+    "Cargo.toml": "89fba8c79530315eeb07e3546fa1efb8bfd8712f029cc247b1589be2136765a1",
+    "examples/progress_currency.rs": "25315820d69d068cecc6ca5ebaf474102b853e56ca56724cb7f93f8fd0d3ccc6",
+    "examples/progress_domain.rs": "079273afc25f17c23c3d4acb90eb97c724564850c74f83c7efe5d62f592e11f3",
+    "examples/progress_locale.rs": "436341acb199716baacd42726e5cbb6d02216fd98d2d80ba4ae09004c031b2d9",
+    "examples/progress_matching.rs": "0204a5984879443ad8ad198d14aedbc39120a00c6e4d69af019c93647393ad2c",
+    "examples/progress_notation.rs": "71cfcc361f3c4c69862a2af0cee09e609c4610e3e3e22b669c829a593d43626f",
+    "examples/progress_options.rs": "531f9e74a2b0b66cf620b16969741968f72956a5b3f292542761b54bb24fd954",
+    "examples/progress_overlap.rs": "23a921afa4452fb0a5096b0bcbb6d538043107b07b09ad0febe74f5de5e294b2",
+    "examples/progress_parts.rs": "634e96f9e3bcb607dc8d84f1ab603581eb5621a97a515637642767135f0da2ce",
+    "examples/progress_reading.rs": "007ed93449aceb66ce87a4a66c680535684bb345a441d05102e5317d98e19241",
+    "examples/progress_style.rs": "7f02ae8575895bab87f9a3fa9898bcf3280f203dd3200c5c7a1564032ea6372e",
+    "examples/progress_transition.rs": "c28c425c4fbc72b6effeeada2fbe4e9f536f34191304de028b2683d1382e1e3f",
+    "examples/progress_unit.rs": "30105c71e2f938d141913da1cac2f73b792d0f0e1f67fc0ee7be15f2897e1f14",
+    "examples/support/progress_readings.rs": "2d1877baae5c158712ca0bb1d4912352b66bf98a95dc72adf0c4247b28b826ea",
+    "reference/capture-progress-accessibility.mjs": "b775f4cb23b8fd22726b46343e780fb54d8402d1c1effeb234c5be3667c38a0f",
+    "src/progress/context.rs": "04415e5d3489e727609442885ec2a8a5459294ec29f60b6e78c40d153fb17cc7",
+    "src/progress/format.rs": "c0e5d27c95b0d7eec1dd4c4694b1f75d761e4732af9054ccab5f735cd9782acf",
+    "src/progress/part.rs": "cc7ed1df207e2da4aa1aaa93fb60e92d7eec5c2bf82881c720edc980ca494ce9",
+    "src/progress/part_tests.rs": "2f423d2d3c39a661fa0effb7f79b054918538b8f729b9d7ab5f349825f42e3bb",
+    "src/progress/reading.rs": "9e65b14a978a5877003a3f59e3adb0e3b534301344518c4010fc93ef88af6cea",
+    "src/progress/skin.rs": "1146df630d4625e30c2bfcaff869042cc6f7e8c35120740c2f294f39811ea78e",
+    "src/progress/value.rs": "d1d138a99744631aa12489e6c67e930559c64233d689eb8fec4328c8e4e01f80",
+    "src/progress.rs": "28c1f79c3ed2fbbaa1b702a5ec6e3616633373b11115575de16340da7099abc3",
+    "tests/fixtures/progress-currency-view-browser.json": "d62f9afc9421f3c900408e25cb7637cfb858e5de1d247b6f1612176b2ac60c07",
+    "tests/fixtures/progress-domain-browser.json": "af434e7f6d7a16162a512011897d23cc4afd88a1e45b5870ee1bf5d489aa9b0b",
+    "tests/fixtures/progress-locale-view-browser.json": "dd08dca626e8c6f3cb150678a0e8ba75c2eeeeb54667bb4487f02fdd4d937ff8",
+    "tests/fixtures/progress-matching-view-browser.json": "8c3742ba75ba250e50d9ce1a1acf9bb99ec1dba467b5d16f415dd7366876b0dd",
+    "tests/fixtures/progress-notation-view-browser.json": "43b19c65f5229dc83774b9a0d539fdc868cc03cb78d279de8abbaa4536a81644",
+    "tests/fixtures/progress-options-view-browser.json": "b2adf289efeb2cbc9fe37c72665cd6ffcc600f903f044b577996f960230a1801",
+    "tests/fixtures/progress-overlap-browser.json": "2ad29dbb0c1ad6ca12d32db36ef4eaa57d3c2acec55934acb3589d016aeb2048",
+    "tests/fixtures/progress-parts-browser.json": "a05c66c7f45430745b33dac22c051cc6d93fb561437287314b579a80a67448ce",
+    "tests/fixtures/progress-reading-browser.json": "2151a375a20c8f3a000d5a52d414cff80a8cbd343d138b2d260000440d33f080",
+    "tests/fixtures/progress-style-browser.json": "968ba2467ae45201ce469e13a642d90f3c8acdeef6ca9d12601da42326344fb4",
+    "tests/fixtures/progress-transition-browser.json": "d8bf9339d6f6f315bc7fee11662f65295038c7f8584d4ea5a6b1289f349f3001",
+    "tests/fixtures/progress-unit-view-browser.json": "6c85cab9b341434d58bc810098545fded3c91d177be2642fefcb6f241e2532c9",
+    "tools/capture_progress_uia.ps1": "81b5f4b920a2a9a462e47e716157bb0f1076bf91c8eb3e07a20f23a9762e5554",
+    "tools/compare_progress_currency_view.py": "4eb471d95d420d36d7ced75b0bfea77b200397c924abd3ea1cbd6e05ac48ca86",
+    "tools/compare_progress_domain.py": "aa591e406bc654c080e1a872e31507f46c7b6229db75dce6c6902723151218d7",
+    "tools/compare_progress_locale_view.py": "c5b513ec3391903e6a233112ffa722808bd86f34796ae250d4b424e99a7fc2e5",
+    "tools/compare_progress_matching_view.py": "dec5be9b8666f3d6b0a86bcd81994566a64678739e51b6bb37231be9f3938621",
+    "tools/compare_progress_notation_view.py": "d0a5835f0ceae47da3df712bb04ce57ee419921e3e2cd480ba6c64b4b492c63e",
+    "tools/compare_progress_options_view.py": "b9bb567c98f00fbe0347cb8ebf81dfb1faa0c742c243af428d2cc7284cf0f994",
+    "tools/compare_progress_overlap.py": "0ceab1877bb3d3ad41c98aa98898c342e569d801bc996ce76bbe1f2641555167",
+    "tools/compare_progress_parts.py": "456d6dd241aaf1acb1bdfa2d15091d02f24f0984bf527157b0e23d493c060e24",
+    "tools/compare_progress_reading.py": "6adc7c534942cef96f930f2a62a1d6e7082f29057b7cf796aa9c46f0baa31897",
+    "tools/compare_progress_style.py": "2be82bd9feaf313da5d87e205ae45af25dc073cbb6d8b4d705064e47f1f08c97",
+    "tools/compare_progress_transition.py": "87d7bf2f006330b70dfad67c9fc15f9bfffe0b093e3c96ddf3532788a2b755a3",
+    "tools/compare_progress_unit_view.py": "b475ad38d708bbe5fd443c92433e649e0708705e97b1fb32e264fc1e21d4f276"
+  },
+  "capture_hashes": {
+    "browser-progress-accessibility.json": "464c194c035eba8d16c20c0985b53c70f2aa7e2ac7e297a7516745abcb8433ab",
+    "native-progress-current-uia.json": "96cf4d24827d20533da33aa0f778e4699ea376514c681de6fe82cde30c4d7360",
+    "native-progress-parts-nova-light-updated.png": "b97ded9d7672d4243e40b92e2e82c00706a54e60a74fd3ebd05bc1ac8dd7958d"
+  },
+  "cases": {
+    "reading": {
+      "native_executable_sha256": "d1a200dc7fab5b3750e35207cf43aea33ce62632e29e2dac7eb1ab236acd1750",
+      "native_journals": {
+        "native-progress-reading-nova-light.json": "bdfa2e4dc47d34f3eb4af8b2846723860638ed56f6cf4765080c02b2c28a0494",
+        "native-progress-reading-nova-dark.json": "b3d8a4844afcaed8987ce098b84cf9ca7f336ece3456a2f238162ae243ad7934",
+        "native-progress-reading-vega-light.json": "048f278c8e48bc943d5391f2eeb1bd211644f8685cd5f0e65821e6677e412d6e",
+        "native-progress-reading-vega-dark.json": "b9ab044e7a30a4baf67f4c92bfb8e29f64cab0735bacc62285ad6cf9bab21c9a"
+      },
+      "browser_fixture_sha256": "2151a375a20c8f3a000d5a52d414cff80a8cbd343d138b2d260000440d33f080",
+      "comparison": {
+        "profiles": [
+          {
+            "style": "nova",
+            "mode": "light",
+            "readings": 14
+          },
+          {
+            "style": "nova",
+            "mode": "dark",
+            "readings": 14
+          },
+          {
+            "style": "vega",
+            "mode": "light",
+            "readings": 14
+          },
+          {
+            "style": "vega",
+            "mode": "dark",
+            "readings": 14
+          }
+        ],
+        "boxes": 168,
+        "track_samples": 280,
+        "max_box_delta": 0.009368896484375,
+        "max_rgb_delta": 0
+      }
+    },
+    "parts": {
+      "native_executable_sha256": "f7dcb6bf1ac90bf5fc81a909e1d68e1950f56e14cd82dbdac3f5f2d2c9974a0c",
+      "native_journals": {
+        "native-progress-parts-nova-light-indeterminate.json": "e559006c6acb3cebc0ead566e6f5492315a844de2433b3c2fa55f92e74ba7ce6",
+        "native-progress-parts-nova-light-initial.json": "9d7683d70d5614c29cfdc6877896d0f4fac4aeb3d3783a7011d5ff447c923225",
+        "native-progress-parts-nova-light-negative-zero.json": "1dbc8496fff19bc6f940e4fc4d886e2001e1d3efedf6e574d6897ccf3f80ab10",
+        "native-progress-parts-nova-light-updated.json": "9d570b824a1bea47ec685d781d3d97d78053e3d6b60738418bb95c72b7f2cb85",
+        "native-progress-parts-nova-dark-indeterminate.json": "9f53b1f95e2ad13d3d691b4e999add74bd93a79775666ddea9e60b5ebfd4998b",
+        "native-progress-parts-nova-dark-initial.json": "5e7c0e7267e4c4d2ad07924651738d52aa7532139db22338c2b44b253ac536d2",
+        "native-progress-parts-nova-dark-negative-zero.json": "e222fcd8ab1e5a39b38d29f6442ef69514addfe2ac20d497dbf7f32404166a44",
+        "native-progress-parts-nova-dark-updated.json": "b94aa45b790b084362ba621ac7d41ac41b3468f76d83171ad62e37d6c3550a25",
+        "native-progress-parts-vega-light-indeterminate.json": "2a977243cc1b394f66f914b3baf62d66054fff3c4a4cb51ea69beb2775c6fdbd",
+        "native-progress-parts-vega-light-initial.json": "0cd5e650ed57cc44583deef9f76a265de299099e7658c485476fff4dad5ec179",
+        "native-progress-parts-vega-light-negative-zero.json": "c87a25d22de80d4cf8070764f62cff60cce2d676b127ea19bf7ca185c1f3c4b7",
+        "native-progress-parts-vega-light-updated.json": "b953bcef448ffb03243930e7844920ccbe50af6dcba9eb281d55dc4e88fd004b",
+        "native-progress-parts-vega-dark-indeterminate.json": "90aa0a432247cac73bacb3ead867ebb242e96798fec3f71df3b7f91414573328",
+        "native-progress-parts-vega-dark-initial.json": "910236f33af60bd47dc788063eb2abf1cdd28cd221b5b4bf22dbd276f142d56b",
+        "native-progress-parts-vega-dark-negative-zero.json": "ae4b3c2a8834d20583376930ca55e3193e05d1a3510bb4b390e0d58c90b0ec68",
+        "native-progress-parts-vega-dark-updated.json": "ea4c206d3aebe3b55dcda91d232d5a28cf676747d05bb9070be76f6f55f741fd"
+      },
+      "browser_fixture_sha256": "a05c66c7f45430745b33dac22c051cc6d93fb561437287314b579a80a67448ce",
+      "comparison": {
+        "profiles": [
+          {
+            "style": "nova",
+            "mode": "light",
+            "states": 4,
+            "parts": 38
+          },
+          {
+            "style": "nova",
+            "mode": "dark",
+            "states": 4,
+            "parts": 38
+          },
+          {
+            "style": "vega",
+            "mode": "light",
+            "states": 4,
+            "parts": 38
+          },
+          {
+            "style": "vega",
+            "mode": "dark",
+            "states": 4,
+            "parts": 38
+          }
+        ],
+        "boxes": 608,
+        "track_samples": 640,
+        "max_box_delta": 0.013671875,
+        "max_rgb_delta": 0
+      }
+    },
+    "domain": {
+      "native_executable_sha256": "821291be8aaad5f9a43a0303c11261cf11f57d6c8922d76e8ef8af04e94494de",
+      "native_journals": {
+        "native-progress-domain-nova-light.json": "b629ef42c849c6ec54ef23fc2091dd946d215544642638a6b19fff176ee1653f",
+        "native-progress-domain-nova-dark.json": "0dfe671484fb5523928a557469edf90200187ea33cf124a776afe7ab5796e19a",
+        "native-progress-domain-vega-light.json": "e2cc5ce943dc5ed22ed7c1c1c233d4a41c325c9792cfa120e45b26d758a07512",
+        "native-progress-domain-vega-dark.json": "1a78e5b3ad5d3c8f3808cb3beccfe5c82c2063339454d1df023c448595fc5486"
+      },
+      "browser_fixture_sha256": "af434e7f6d7a16162a512011897d23cc4afd88a1e45b5870ee1bf5d489aa9b0b",
+      "comparison": {
+        "profiles": [
+          {
+            "style": "nova",
+            "mode": "light",
+            "readings": 16
+          },
+          {
+            "style": "nova",
+            "mode": "dark",
+            "readings": 16
+          },
+          {
+            "style": "vega",
+            "mode": "light",
+            "readings": 16
+          },
+          {
+            "style": "vega",
+            "mode": "dark",
+            "readings": 16
+          }
+        ],
+        "boxes": 192,
+        "track_samples": 320,
+        "max_box_delta": 0.01251220703125,
+        "max_rgb_delta": 0
+      }
+    },
+    "style": {
+      "native_executable_sha256": "5d1019ce250a3ac060dab82a348a1d826f3475d604dee3ae8f9181498c28b0b1",
+      "native_journals": {
+        "native-progress-style-nova-light.json": "cec960b1559cd2a0cb051cd3cdc014cff02dadfda3cfe397bf9cb953c498b757",
+        "native-progress-style-nova-dark.json": "b681fcb6591951131aa1e54ad08977a478aeef543f043ac967b74ad138e21f7e",
+        "native-progress-style-vega-light.json": "6e3f901e59ff7ad6c1ec8e6e2e5d23a4af26a2fb38965324c2cb7478071fa384",
+        "native-progress-style-vega-dark.json": "3709553b9641bbe3720ee541091567abb1349db0b1001bdc42f23faea2035b4c"
+      },
+      "browser_fixture_sha256": "968ba2467ae45201ce469e13a642d90f3c8acdeef6ca9d12601da42326344fb4",
+      "comparison": {
+        "profiles": 4,
+        "boxes": 120,
+        "border_samples": 120,
+        "max_box_delta": 0.0,
+        "max_rgb_delta": 0.0
+      }
+    },
+    "transition": {
+      "native_executable_sha256": "abb1c3762c6ca9c71bdc870ca0a4dbcf895cf18b3cf569645502bf362014c8c3",
+      "native_journals": {
+        "native-progress-transition-nova-light.json": "32a97c7a39d7d2a6d2594142bfadd7c6672e1554f16d8355aaf62702bccb8d35",
+        "native-progress-transition-nova-dark.json": "9e56d3c5f90c09ada37416772f82c335a4b73cd36c1e7d01d8c7e6b3d9e13f43",
+        "native-progress-transition-vega-light.json": "b3062e5108c0504c05c5fd9fcac2f873caeb242aa372a59894ad154f78215863",
+        "native-progress-transition-vega-dark.json": "42e361dc1a21ba519f872552dc10c46db3f60cbdb280612366a68e896893fd5e"
+      },
+      "browser_fixture_sha256": "d8bf9339d6f6f315bc7fee11662f65295038c7f8584d4ea5a6b1289f349f3001",
+      "comparison": {
+        "profiles": 4,
+        "frames_per_profile": 5,
+        "boxes": 180,
+        "solid_samples": 540,
+        "max_box_delta": 0.0106201171875,
+        "max_rgb_delta": 0
+      }
+    },
+    "overlap": {
+      "native_executable_sha256": "d3955ccd5513f53a53db5997d38c341a2a9c545f3d6df0945e946e0ded1e559d",
+      "native_journals": {
+        "native-progress-overlap-nova-light.json": "03ac458784253b1ebe53806c413cdc7fb4cacbdde6d4487713c15199a2d608cb",
+        "native-progress-overlap-nova-dark.json": "3fb9f6868c108f3a4656759fed674f6cf891cdfd3ea88947393a5411e1b88c10",
+        "native-progress-overlap-vega-light.json": "cecedffae86f2b2f44fff147dca8135946978d90a98c4f2b7194f31923803ecc",
+        "native-progress-overlap-vega-dark.json": "ebcf303f5a3607d8ea74ec2c6b22ddfee1e0fb121def47e9124327d68ef1ee08"
+      },
+      "browser_fixture_sha256": "2ad29dbb0c1ad6ca12d32db36ef4eaa57d3c2acec55934acb3589d016aeb2048",
+      "comparison": {
+        "profiles": 4,
+        "phases_per_profile": 4,
+        "pointer_targets": 32,
+        "exact_solid_samples": 32,
+        "full_frame_different_pixels": 0,
+        "full_frame_max_rgb_delta": 0
+      }
+    },
+    "locale": {
+      "native_executable_sha256": "0ee4037b53b6d08451c90efd3a3c2065c484d4edf4d5ed1abe7e8e800881a2ef",
+      "native_journals": {
+        "native-progress-locale-nova-light.json": "78ee7b67a9c484944a67a6429f0048f86a3dbae5fab18aaff381a115e228dcfd",
+        "native-progress-locale-nova-dark.json": "78ee7b67a9c484944a67a6429f0048f86a3dbae5fab18aaff381a115e228dcfd",
+        "native-progress-locale-vega-light.json": "c0655ff433e0ea2231dc7b77963a56827b2b8fc0e5ecdf997b079cf8dbd166c0",
+        "native-progress-locale-vega-dark.json": "c0655ff433e0ea2231dc7b77963a56827b2b8fc0e5ecdf997b079cf8dbd166c0"
+      },
+      "browser_fixture_sha256": "dd08dca626e8c6f3cb150678a0e8ba75c2eeeeb54667bb4487f02fdd4d937ff8",
+      "comparison": {
+        "profiles": 4,
+        "frames_per_profile": 4,
+        "locales": 8,
+        "boxes": 384,
+        "text_pairs": 256,
+        "solid_samples": 384,
+        "max_box_delta": 0
+      }
+    },
+    "matching": {
+      "native_executable_sha256": "fb7daf898e94d718268dd856247d0bcb159ce354864151bf164fef7697d66797",
+      "native_journals": {
+        "native-progress-matching-nova-light.json": "e8e29668c332c298ee8439286a37a231d92eac5fac9235e200ca770ff1d95b35",
+        "native-progress-matching-nova-dark.json": "e8e29668c332c298ee8439286a37a231d92eac5fac9235e200ca770ff1d95b35",
+        "native-progress-matching-vega-light.json": "44f7bd3ee22efc76f03add6a9984f9c4b30a7961254edb739dbcb003d375ffd7",
+        "native-progress-matching-vega-dark.json": "44f7bd3ee22efc76f03add6a9984f9c4b30a7961254edb739dbcb003d375ffd7"
+      },
+      "browser_fixture_sha256": "8c3742ba75ba250e50d9ce1a1acf9bb99ec1dba467b5d16f415dd7366876b0dd",
+      "comparison": {
+        "profiles": 4,
+        "frames_per_profile": 4,
+        "cases": 8,
+        "boxes": 384,
+        "text_pairs": 256,
+        "solid_samples": 384,
+        "max_box_delta": 0
+      }
+    },
+    "options": {
+      "native_executable_sha256": "32009cfe5b86f4e327d3e5653882a7d13214cb4d575e9c2200b8486f5ae6108f",
+      "native_journals": {
+        "native-progress-options-nova-light.json": "32b3bebd23a2f4339f776dcc1074437b079b9aa162495d2376ffcc0bd25d39ed",
+        "native-progress-options-nova-dark.json": "32b3bebd23a2f4339f776dcc1074437b079b9aa162495d2376ffcc0bd25d39ed",
+        "native-progress-options-vega-light.json": "0d7539a5c8facfa6592fa4387e970ad2bbdf529b0f3aca5bec06906304ad7550",
+        "native-progress-options-vega-dark.json": "0d7539a5c8facfa6592fa4387e970ad2bbdf529b0f3aca5bec06906304ad7550"
+      },
+      "browser_fixture_sha256": "b2adf289efeb2cbc9fe37c72665cd6ffcc600f903f044b577996f960230a1801",
+      "comparison": {
+        "profiles": 4,
+        "frames_per_profile": 4,
+        "cases": 8,
+        "boxes": 384,
+        "text_pairs": 256,
+        "solid_samples": 384,
+        "max_box_delta": 0
+      }
+    },
+    "currency": {
+      "native_executable_sha256": "19e1cdc79c956ddbf92402cf55dcabed1c451ee06a0e7648fca306aa4e73c904",
+      "native_journals": {
+        "native-progress-currency-nova-light.json": "5849e50c5084902eb0ea761474e26e1efbda16789fddcbb2ec7940527540fc0e",
+        "native-progress-currency-nova-dark.json": "5849e50c5084902eb0ea761474e26e1efbda16789fddcbb2ec7940527540fc0e",
+        "native-progress-currency-vega-light.json": "a494dbb082ab72f75b98df84042586cc7c49599ddccb4b64d04782ef5c1d6b30",
+        "native-progress-currency-vega-dark.json": "a494dbb082ab72f75b98df84042586cc7c49599ddccb4b64d04782ef5c1d6b30"
+      },
+      "browser_fixture_sha256": "d62f9afc9421f3c900408e25cb7637cfb858e5de1d247b6f1612176b2ac60c07",
+      "comparison": {
+        "profiles": 4,
+        "frames_per_profile": 4,
+        "cases": 8,
+        "boxes": 384,
+        "text_pairs": 256,
+        "solid_samples": 384,
+        "max_box_delta": 0
+      }
+    },
+    "unit": {
+      "native_executable_sha256": "9662418d617488147c84cda4a454069862b6bef84da5fbc90f40b7e17469bf64",
+      "native_journals": {
+        "native-progress-unit-nova-light.json": "1c17422c2f5744168a1e5ed51f103c1863f0cc34a9e8b8b6f6f2eddac9b2a6c7",
+        "native-progress-unit-nova-dark.json": "1c17422c2f5744168a1e5ed51f103c1863f0cc34a9e8b8b6f6f2eddac9b2a6c7",
+        "native-progress-unit-vega-light.json": "4adc327c78158eb31a2d10f0ea5df682ee5fbc249ea0568b5b54309818617f1f",
+        "native-progress-unit-vega-dark.json": "4adc327c78158eb31a2d10f0ea5df682ee5fbc249ea0568b5b54309818617f1f"
+      },
+      "browser_fixture_sha256": "6c85cab9b341434d58bc810098545fded3c91d177be2642fefcb6f241e2532c9",
+      "comparison": {
+        "profiles": 4,
+        "frames_per_profile": 4,
+        "cases": 8,
+        "boxes": 384,
+        "text_pairs": 256,
+        "solid_samples": 384,
+        "max_box_delta": 0
+      }
+    },
+    "notation": {
+      "native_executable_sha256": "13ad22e5b6b90bf992030060a517c88df9deb29baa9d3a513a4e59775e1e917e",
+      "native_journals": {
+        "native-progress-notation-nova-light.json": "af1266524612801a80bde70bd1ee2be96df81ec624c1c20ce4500729c88fbd40",
+        "native-progress-notation-nova-dark.json": "af1266524612801a80bde70bd1ee2be96df81ec624c1c20ce4500729c88fbd40",
+        "native-progress-notation-vega-light.json": "b494e35e605837b7fa44f2c7b7b78bb7a29c7f9ca7394f4880c00b86f35b43a3",
+        "native-progress-notation-vega-dark.json": "b494e35e605837b7fa44f2c7b7b78bb7a29c7f9ca7394f4880c00b86f35b43a3"
+      },
+      "browser_fixture_sha256": "43b19c65f5229dc83774b9a0d539fdc868cc03cb78d279de8abbaa4536a81644",
+      "comparison": {
+        "profiles": 4,
+        "frames_per_profile": 4,
+        "cases": 8,
+        "boxes": 384,
+        "text_pairs": 256,
+        "solid_samples": 384,
+        "max_box_delta": 0
+      }
+    }
+  }
+}

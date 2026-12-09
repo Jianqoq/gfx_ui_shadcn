@@ -1,0 +1,1070 @@
+{
+  "executable_sha256": "f7dcb6bf1ac90bf5fc81a909e1d68e1950f56e14cd82dbdac3f5f2d2c9974a0c",
+  "browser_reference_sha256": "464c194c035eba8d16c20c0985b53c70f2aa7e2ac7e297a7516745abcb8433ab",
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "readings": [
+        {
+          "phase": "initial",
+          "controls": [
+            {
+              "name": "Transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "40%",
+              "textReadOnly": true,
+              "value": 40.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,51382372,4,1,7,0,0",
+              "id": "basic"
+            },
+            {
+              "name": "Objects",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "40%",
+              "textReadOnly": true,
+              "value": 40.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,51382372,4,1,22,0,0",
+              "id": "custom"
+            },
+            {
+              "name": "Inner",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "25%",
+              "textReadOnly": true,
+              "value": 25.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,51382372,4,1,36,0,0",
+              "id": "inner"
+            },
+            {
+              "name": "RTL transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "40%",
+              "textReadOnly": true,
+              "value": 40.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,51382372,4,1,43,0,0",
+              "id": "rtl"
+            }
+          ]
+        },
+        {
+          "phase": "updated",
+          "controls": [
+            {
+              "name": "Transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "80%",
+              "textReadOnly": true,
+              "value": 80.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,51382372,4,1,7,0,0",
+              "id": "basic"
+            },
+            {
+              "name": "Objects",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "80%",
+              "textReadOnly": true,
+              "value": 80.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,51382372,4,1,22,0,0",
+              "id": "custom"
+            },
+            {
+              "name": "Inner",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "25%",
+              "textReadOnly": true,
+              "value": 25.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,51382372,4,1,36,0,0",
+              "id": "inner"
+            },
+            {
+              "name": "RTL transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "80%",
+              "textReadOnly": true,
+              "value": 80.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,51382372,4,1,43,0,0",
+              "id": "rtl"
+            }
+          ]
+        },
+        {
+          "phase": "indeterminate",
+          "controls": [
+            {
+              "name": "Transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "indeterminate progress",
+              "textReadOnly": true,
+              "value": null,
+              "min": null,
+              "max": null,
+              "rangeReadOnly": null,
+              "hasRange": false,
+              "runtimeId": "42,51382372,4,1,7,0,0",
+              "id": "basic"
+            },
+            {
+              "name": "Objects",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "indeterminate progress",
+              "textReadOnly": true,
+              "value": null,
+              "min": null,
+              "max": null,
+              "rangeReadOnly": null,
+              "hasRange": false,
+              "runtimeId": "42,51382372,4,1,22,0,0",
+              "id": "custom"
+            },
+            {
+              "name": "Inner",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "25%",
+              "textReadOnly": true,
+              "value": 25.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,51382372,4,1,36,0,0",
+              "id": "inner"
+            },
+            {
+              "name": "RTL transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "indeterminate progress",
+              "textReadOnly": true,
+              "value": null,
+              "min": null,
+              "max": null,
+              "rangeReadOnly": null,
+              "hasRange": false,
+              "runtimeId": "42,51382372,4,1,43,0,0",
+              "id": "rtl"
+            }
+          ]
+        },
+        {
+          "phase": "negative-zero",
+          "controls": [
+            {
+              "name": "Transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "-0%",
+              "textReadOnly": true,
+              "value": -0.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,51382372,4,1,7,0,0",
+              "id": "basic"
+            },
+            {
+              "name": "Objects",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "-0%",
+              "textReadOnly": true,
+              "value": -0.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,51382372,4,1,22,0,0",
+              "id": "custom"
+            },
+            {
+              "name": "Inner",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "25%",
+              "textReadOnly": true,
+              "value": 25.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,51382372,4,1,36,0,0",
+              "id": "inner"
+            },
+            {
+              "name": "RTL transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "-0%",
+              "textReadOnly": true,
+              "value": -0.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,51382372,4,1,43,0,0",
+              "id": "rtl"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "readings": [
+        {
+          "phase": "initial",
+          "controls": [
+            {
+              "name": "Transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "40%",
+              "textReadOnly": true,
+              "value": 40.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,11996202,4,1,7,0,0",
+              "id": "basic"
+            },
+            {
+              "name": "Objects",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "40%",
+              "textReadOnly": true,
+              "value": 40.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,11996202,4,1,22,0,0",
+              "id": "custom"
+            },
+            {
+              "name": "Inner",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "25%",
+              "textReadOnly": true,
+              "value": 25.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,11996202,4,1,36,0,0",
+              "id": "inner"
+            },
+            {
+              "name": "RTL transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "40%",
+              "textReadOnly": true,
+              "value": 40.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,11996202,4,1,43,0,0",
+              "id": "rtl"
+            }
+          ]
+        },
+        {
+          "phase": "updated",
+          "controls": [
+            {
+              "name": "Transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "80%",
+              "textReadOnly": true,
+              "value": 80.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,11996202,4,1,7,0,0",
+              "id": "basic"
+            },
+            {
+              "name": "Objects",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "80%",
+              "textReadOnly": true,
+              "value": 80.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,11996202,4,1,22,0,0",
+              "id": "custom"
+            },
+            {
+              "name": "Inner",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "25%",
+              "textReadOnly": true,
+              "value": 25.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,11996202,4,1,36,0,0",
+              "id": "inner"
+            },
+            {
+              "name": "RTL transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "80%",
+              "textReadOnly": true,
+              "value": 80.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,11996202,4,1,43,0,0",
+              "id": "rtl"
+            }
+          ]
+        },
+        {
+          "phase": "indeterminate",
+          "controls": [
+            {
+              "name": "Transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "indeterminate progress",
+              "textReadOnly": true,
+              "value": null,
+              "min": null,
+              "max": null,
+              "rangeReadOnly": null,
+              "hasRange": false,
+              "runtimeId": "42,11996202,4,1,7,0,0",
+              "id": "basic"
+            },
+            {
+              "name": "Objects",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "indeterminate progress",
+              "textReadOnly": true,
+              "value": null,
+              "min": null,
+              "max": null,
+              "rangeReadOnly": null,
+              "hasRange": false,
+              "runtimeId": "42,11996202,4,1,22,0,0",
+              "id": "custom"
+            },
+            {
+              "name": "Inner",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "25%",
+              "textReadOnly": true,
+              "value": 25.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,11996202,4,1,36,0,0",
+              "id": "inner"
+            },
+            {
+              "name": "RTL transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "indeterminate progress",
+              "textReadOnly": true,
+              "value": null,
+              "min": null,
+              "max": null,
+              "rangeReadOnly": null,
+              "hasRange": false,
+              "runtimeId": "42,11996202,4,1,43,0,0",
+              "id": "rtl"
+            }
+          ]
+        },
+        {
+          "phase": "negative-zero",
+          "controls": [
+            {
+              "name": "Transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "-0%",
+              "textReadOnly": true,
+              "value": -0.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,11996202,4,1,7,0,0",
+              "id": "basic"
+            },
+            {
+              "name": "Objects",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "-0%",
+              "textReadOnly": true,
+              "value": -0.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,11996202,4,1,22,0,0",
+              "id": "custom"
+            },
+            {
+              "name": "Inner",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "25%",
+              "textReadOnly": true,
+              "value": 25.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,11996202,4,1,36,0,0",
+              "id": "inner"
+            },
+            {
+              "name": "RTL transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "-0%",
+              "textReadOnly": true,
+              "value": -0.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,11996202,4,1,43,0,0",
+              "id": "rtl"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "readings": [
+        {
+          "phase": "initial",
+          "controls": [
+            {
+              "name": "Transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "40%",
+              "textReadOnly": true,
+              "value": 40.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,53742256,4,1,7,0,0",
+              "id": "basic"
+            },
+            {
+              "name": "Objects",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "40%",
+              "textReadOnly": true,
+              "value": 40.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,53742256,4,1,22,0,0",
+              "id": "custom"
+            },
+            {
+              "name": "Inner",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "25%",
+              "textReadOnly": true,
+              "value": 25.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,53742256,4,1,36,0,0",
+              "id": "inner"
+            },
+            {
+              "name": "RTL transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "40%",
+              "textReadOnly": true,
+              "value": 40.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,53742256,4,1,43,0,0",
+              "id": "rtl"
+            }
+          ]
+        },
+        {
+          "phase": "updated",
+          "controls": [
+            {
+              "name": "Transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "80%",
+              "textReadOnly": true,
+              "value": 80.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,53742256,4,1,7,0,0",
+              "id": "basic"
+            },
+            {
+              "name": "Objects",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "80%",
+              "textReadOnly": true,
+              "value": 80.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,53742256,4,1,22,0,0",
+              "id": "custom"
+            },
+            {
+              "name": "Inner",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "25%",
+              "textReadOnly": true,
+              "value": 25.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,53742256,4,1,36,0,0",
+              "id": "inner"
+            },
+            {
+              "name": "RTL transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "80%",
+              "textReadOnly": true,
+              "value": 80.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,53742256,4,1,43,0,0",
+              "id": "rtl"
+            }
+          ]
+        },
+        {
+          "phase": "indeterminate",
+          "controls": [
+            {
+              "name": "Transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "indeterminate progress",
+              "textReadOnly": true,
+              "value": null,
+              "min": null,
+              "max": null,
+              "rangeReadOnly": null,
+              "hasRange": false,
+              "runtimeId": "42,53742256,4,1,7,0,0",
+              "id": "basic"
+            },
+            {
+              "name": "Objects",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "indeterminate progress",
+              "textReadOnly": true,
+              "value": null,
+              "min": null,
+              "max": null,
+              "rangeReadOnly": null,
+              "hasRange": false,
+              "runtimeId": "42,53742256,4,1,22,0,0",
+              "id": "custom"
+            },
+            {
+              "name": "Inner",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "25%",
+              "textReadOnly": true,
+              "value": 25.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,53742256,4,1,36,0,0",
+              "id": "inner"
+            },
+            {
+              "name": "RTL transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "indeterminate progress",
+              "textReadOnly": true,
+              "value": null,
+              "min": null,
+              "max": null,
+              "rangeReadOnly": null,
+              "hasRange": false,
+              "runtimeId": "42,53742256,4,1,43,0,0",
+              "id": "rtl"
+            }
+          ]
+        },
+        {
+          "phase": "negative-zero",
+          "controls": [
+            {
+              "name": "Transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "-0%",
+              "textReadOnly": true,
+              "value": -0.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,53742256,4,1,7,0,0",
+              "id": "basic"
+            },
+            {
+              "name": "Objects",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "-0%",
+              "textReadOnly": true,
+              "value": -0.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,53742256,4,1,22,0,0",
+              "id": "custom"
+            },
+            {
+              "name": "Inner",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "25%",
+              "textReadOnly": true,
+              "value": 25.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,53742256,4,1,36,0,0",
+              "id": "inner"
+            },
+            {
+              "name": "RTL transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "-0%",
+              "textReadOnly": true,
+              "value": -0.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,53742256,4,1,43,0,0",
+              "id": "rtl"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "readings": [
+        {
+          "phase": "initial",
+          "controls": [
+            {
+              "name": "Transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "40%",
+              "textReadOnly": true,
+              "value": 40.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,7277300,4,1,7,0,0",
+              "id": "basic"
+            },
+            {
+              "name": "Objects",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "40%",
+              "textReadOnly": true,
+              "value": 40.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,7277300,4,1,22,0,0",
+              "id": "custom"
+            },
+            {
+              "name": "Inner",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "25%",
+              "textReadOnly": true,
+              "value": 25.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,7277300,4,1,36,0,0",
+              "id": "inner"
+            },
+            {
+              "name": "RTL transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "40%",
+              "textReadOnly": true,
+              "value": 40.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,7277300,4,1,43,0,0",
+              "id": "rtl"
+            }
+          ]
+        },
+        {
+          "phase": "updated",
+          "controls": [
+            {
+              "name": "Transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "80%",
+              "textReadOnly": true,
+              "value": 80.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,7277300,4,1,7,0,0",
+              "id": "basic"
+            },
+            {
+              "name": "Objects",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "80%",
+              "textReadOnly": true,
+              "value": 80.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,7277300,4,1,22,0,0",
+              "id": "custom"
+            },
+            {
+              "name": "Inner",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "25%",
+              "textReadOnly": true,
+              "value": 25.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,7277300,4,1,36,0,0",
+              "id": "inner"
+            },
+            {
+              "name": "RTL transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "80%",
+              "textReadOnly": true,
+              "value": 80.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,7277300,4,1,43,0,0",
+              "id": "rtl"
+            }
+          ]
+        },
+        {
+          "phase": "indeterminate",
+          "controls": [
+            {
+              "name": "Transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "indeterminate progress",
+              "textReadOnly": true,
+              "value": null,
+              "min": null,
+              "max": null,
+              "rangeReadOnly": null,
+              "hasRange": false,
+              "runtimeId": "42,7277300,4,1,7,0,0",
+              "id": "basic"
+            },
+            {
+              "name": "Objects",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "indeterminate progress",
+              "textReadOnly": true,
+              "value": null,
+              "min": null,
+              "max": null,
+              "rangeReadOnly": null,
+              "hasRange": false,
+              "runtimeId": "42,7277300,4,1,22,0,0",
+              "id": "custom"
+            },
+            {
+              "name": "Inner",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "25%",
+              "textReadOnly": true,
+              "value": 25.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,7277300,4,1,36,0,0",
+              "id": "inner"
+            },
+            {
+              "name": "RTL transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "indeterminate progress",
+              "textReadOnly": true,
+              "value": null,
+              "min": null,
+              "max": null,
+              "rangeReadOnly": null,
+              "hasRange": false,
+              "runtimeId": "42,7277300,4,1,43,0,0",
+              "id": "rtl"
+            }
+          ]
+        },
+        {
+          "phase": "negative-zero",
+          "controls": [
+            {
+              "name": "Transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "-0%",
+              "textReadOnly": true,
+              "value": -0.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,7277300,4,1,7,0,0",
+              "id": "basic"
+            },
+            {
+              "name": "Objects",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "-0%",
+              "textReadOnly": true,
+              "value": -0.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,7277300,4,1,22,0,0",
+              "id": "custom"
+            },
+            {
+              "name": "Inner",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "25%",
+              "textReadOnly": true,
+              "value": 25.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,7277300,4,1,36,0,0",
+              "id": "inner"
+            },
+            {
+              "name": "RTL transfer",
+              "role": "ControlType.ProgressBar",
+              "focusable": false,
+              "enabled": true,
+              "text": "-0%",
+              "textReadOnly": true,
+              "value": -0.0,
+              "min": 0.0,
+              "max": 100.0,
+              "rangeReadOnly": true,
+              "hasRange": true,
+              "runtimeId": "42,7277300,4,1,43,0,0",
+              "id": "rtl"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
