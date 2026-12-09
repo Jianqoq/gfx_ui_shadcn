@@ -122,7 +122,8 @@ The sequence oracle sends the same Win32 touch frames to the native component an
 dedicated Chromium test window. CDP emulation missed scroll recognition from the second
 finger alone even with Chromium prediction disabled. Windows reserves three-finger swipes
 for desktop gestures, and the three-finger injection lost fixture focus. Desktop verification
-for three or more contacts remains open.
+of a gesture that starts with three or more contacts remains open. The staggered joins
+below start with two contacts and keep the fixture focused.
 [Windows touch gestures](https://support.microsoft.com/en-us/windows/hardware/input-devices/touch-gestures-for-windows)
 
 The earlier expanded comparison matched all 36 paths and their 220 held samples at 96 DPI with
@@ -154,11 +155,11 @@ one up 16 px, Chromium moved 8 px before rebasing and finished at 65 px. The nat
 viewport finished at 57 px. It rebased directly to the full frame centroid and lost
 the displacement of the finger that stayed down.
 
-The pan now applies a surviving finger's movement with the contact count in effect at
-its notification. A move reported first uses the previous count, and a move after the
-join or lift uses the rebased count. The viewport keeps its scroll owner and publishes
-the movement as one offset for the frame. A stationary join or lift still leaves the
-offset in place.
+The pan applies a surviving finger's movement with the contact count in effect at its
+notification. A move reported first uses the previous count. Updates delivered after
+the membership change use the rebased count. The viewport keeps its scroll owner and
+publishes the movement as one offset for the frame. A stationary join or lift leaves
+the offset in place.
 
 Before a pan begins, a lift ends the candidate unless a surviving finger's earlier
 notification in the same frame already exceeded slop. That earlier notification uses
@@ -212,13 +213,34 @@ through release and matches Chromium with page magnification disabled. All 28
 native release endpoints match their prior capture.
 [Direction-lock comparisons](screenshots/scroll-area-fling/direction-lock-evidence.json)
 
-Starting with two contacts makes it possible to introduce a third and fourth contact
-while the Windows test window keeps focus. Those longer paths still expose a
-membership timing difference. When the third contact joins, the observed native
-offset is 30 px where Chromium has already reached 33 px. The browser records both
-existing contacts' movement before the third contact's down event. The native
-handler applies only the first reported contact's movement with the old count.
-The three- and four-contact paths settle 3 and 4 px short of Chromium, respectively.
+## Adding contacts during a recognized pan
+
+When a third contact joined a two-contact pan, the native offset reached 30 px and
+Chromium reached 33 px. The browser's event log delivered both existing contacts in
+one `touchmove`, then delivered the new contact in `touchstart`. Native previously
+divided the first movement by two and the second by three, losing 2⅔ px in that frame.
+The fourth contact exposed the same difference again.
+
+When the first notification belongs to an existing contact and the frame only adds
+contacts, the movement of the existing set uses its previous count. The new contact
+then contributes to the centroid for the next movement. The two portions of the
+delta retain their own direction checks, and the viewport applies them together.
+A frame that reports the join first uses the new count. The same tests cover both
+notification orders and confirm that the viewport stays claimed through the join.
+
+The Windows DX12 replay at 96 DPI matches Chromium at all 540 held samples and
+116 settled positions with default prediction and with prediction disabled. The
+five added trajectories cover vertical and horizontal movement, three injection
+array orders and a fourth contact joining after the third. The three-contact
+vertical trajectory now settles at 47 px, previously 44 px. The four-contact
+trajectory settles at 49 px, previously 45 px. All 28 native timed release endpoints
+match the previous run. Chromium's timed-inertia differences remain recorded separately.
+[Contact-join measurements](screenshots/scroll-area-fling/contact-join-evidence.json)
+
+When two contacts move in the frame that lifts a third or fourth contact, Chromium
+also delivers both movements before the lift. The native replay still advances 3 px
+too far when the third contact lifts and 2 px too far when the fourth lifts. Those
+traces are recorded in the same evidence file for the remaining lift work.
 
 ## Interrupting touch inertia
 

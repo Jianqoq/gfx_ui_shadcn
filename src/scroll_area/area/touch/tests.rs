@@ -227,6 +227,78 @@ fn a_contact_lifting_before_scroll_retires_the_pending_gesture() {
 }
 
 #[test]
+fn existing_fingers_keep_their_centroid_when_another_finger_joins() {
+    with_build_context(|ctx| {
+        let area = ScrollArea::<Rect>::build(ctx).unwrap();
+        let viewport = area.inner.viewport.id();
+        let context = area.context();
+        context.measure((160., 160.), (360., 520.)).unwrap();
+        let registry = ScrollViewports::window(ctx).upgrade().unwrap();
+        let centroid = |points: &[TouchPoint]| {
+            points
+                .iter()
+                .map(|point| Vec2::new(f64::from(point.position.0), f64::from(point.position.1)))
+                .sum::<Vec2>()
+                / points.len() as f64
+        };
+        let down = [1, 2, 3, 4].map(|id| {
+            let position = (id as f32 * 30., 0.);
+            TouchPoint {
+                id,
+                origin: position,
+                previous_position: position,
+                position,
+            }
+        });
+        let panning = down.map(|point| TouchPoint {
+            position: (point.position.0, -24.),
+            ..point
+        });
+        for (old_count, move_first, join_first) in [(2, 33., 27.), (3, 40., 36.)] {
+            for reported in 1..=old_count as u32 + 1 {
+                context.scroll_to(0., 0.).unwrap();
+                let original = &down[..old_count];
+                let route = registry
+                    .touch_route(viewport, [viewport].into_iter())
+                    .unwrap();
+                let mut pan = Pan::new(centroid(original), route, None, original, Some(1));
+                let before_join = &panning[..old_count];
+                let first = pan
+                    .update(centroid(before_join), None, before_join, Some(1))
+                    .unwrap();
+                assert!(first.claim);
+                let (_, (_, before)) = first.scroll.unwrap();
+                context.scroll_to(0., before).unwrap();
+
+                let mut joined = panning;
+                for point in &mut joined[..old_count] {
+                    point.previous_position = point.position;
+                    point.position.1 -= 16.;
+                }
+                let added = &mut joined[old_count];
+                added.origin = added.position;
+                added.previous_position = added.position;
+                let frame = &joined[..=old_count];
+                let movement = pan
+                    .change_contacts(centroid(frame), None, frame, Some(reported), &[], false)
+                    .unwrap();
+                assert!(!movement.claim);
+                let expected = if reported as usize <= old_count {
+                    move_first
+                } else {
+                    join_first
+                };
+                assert_eq!(
+                    movement.scroll.unwrap().1,
+                    (0., expected),
+                    "{old_count} existing fingers, first notification {reported}"
+                );
+            }
+        }
+    });
+}
+
+#[test]
 fn moving_contact_uses_the_count_at_its_notification_when_contacts_change() {
     with_build_context(|ctx| {
         let area = ScrollArea::<Rect>::build(ctx).unwrap();

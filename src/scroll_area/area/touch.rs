@@ -270,6 +270,7 @@ impl Pan {
         let mut before = Vec2::ZERO;
         let mut after = Vec2::ZERO;
         if (self.recognized || pending_lift) && !self.contacts.is_empty() && !points.is_empty() {
+            let mut existing_contact_reported_first = false;
             for point in points {
                 if self
                     .contacts
@@ -278,16 +279,25 @@ impl Pan {
                 {
                     let delta = point_delta(point.previous_position, point.position);
                     if Some(point.id) == reported_id {
+                        existing_contact_reported_first = true;
                         before += delta;
                     } else {
                         after += delta;
                     }
                 }
             }
-            // When the first notification is a surviving finger's move, its motion
-            // uses the preceding contact count. The other moves use the rebased count.
+            // When existing contacts move before a join, Chromium delivers their
+            // updates with the old membership before adding the new contact.
+            let preceding_join = existing_contact_reported_first
+                && released.is_empty()
+                && points.len() > self.contacts.len();
+            let remaining_count = if preceding_join {
+                self.contacts.len()
+            } else {
+                points.len()
+            };
             before /= self.contacts.len() as f64;
-            after /= points.len() as f64;
+            after /= remaining_count as f64;
         }
         let first_delta = if pending_lift {
             if before == Vec2::ZERO {

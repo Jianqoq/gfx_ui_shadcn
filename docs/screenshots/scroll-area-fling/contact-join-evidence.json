@@ -1,0 +1,416 @@
+{
+  "scope": "Windows DX12 at 96 DPI, identical Win32 touch frames in native and Chromium",
+  "previous_shadcn": "2d4d59ad2a1fb0b60b807bd2e700f77c03651b4d",
+  "renderer": "dd47f940780d9eba6aff5da2bbef44e2cad9aac6",
+  "chromium": "158.0.8127.108",
+  "fixture_sha256": "10325b5e1eb6421496406c5b411e3ba3648cee41551eae837be9d6ec94687c84",
+  "native_executable_sha256": "db89e8ccdb7cd9dff40ab16707618ba99a41efff28f7e476f4b7565243970b85",
+  "native_capture_sha256": "22db15076d2fc5c648d482e304c39f7cbb32e355738c2d7e9a336b5f775889f2",
+  "matrix": {
+    "default": {
+      "trajectories": 116,
+      "held_samples": 540,
+      "settled_differences": 0,
+      "chromium_capture_sha256": "4a1a73c8f03e6b5604b4dd336a2aba4ab6686e508e245eb462a5937e9a116e9a"
+    },
+    "without_prediction": {
+      "trajectories": 116,
+      "held_samples": 540,
+      "settled_differences": 0,
+      "chromium_capture_sha256": "4a1a73c8f03e6b5604b4dd336a2aba4ab6686e508e245eb462a5937e9a116e9a"
+    }
+  },
+  "third_join_chromium_events": [
+    {
+      "event": "touchmove",
+      "active_ids": [
+        0,
+        1
+      ],
+      "changed_ids": [
+        0,
+        1
+      ]
+    },
+    {
+      "event": "touchstart",
+      "active_ids": [
+        0,
+        1,
+        2
+      ],
+      "changed_ids": [
+        2
+      ]
+    }
+  ],
+  "new_case_offsets_in_all_four_styles_and_modes": {
+    "fourth-joins-after-vertical-pan": {
+      "windows_and_chromium_outer_offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          33
+        ],
+        [
+          0,
+          43
+        ],
+        [
+          0,
+          49
+        ]
+      ],
+      "previous_windows_outer_offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          30
+        ],
+        [
+          0,
+          39
+        ],
+        [
+          0,
+          45
+        ]
+      ]
+    },
+    "third-joins-after-horizontal-pan": {
+      "windows_and_chromium_outer_offsets": [
+        [
+          10,
+          100
+        ],
+        [
+          27,
+          100
+        ],
+        [
+          43,
+          100
+        ],
+        [
+          53,
+          100
+        ],
+        [
+          57,
+          100
+        ]
+      ]
+    },
+    "third-joins-after-vertical-pan": {
+      "windows_and_chromium_outer_offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          33
+        ],
+        [
+          0,
+          43
+        ],
+        [
+          0,
+          47
+        ]
+      ],
+      "previous_windows_outer_offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          30
+        ],
+        [
+          0,
+          41
+        ],
+        [
+          0,
+          44
+        ]
+      ]
+    },
+    "third-joins-between-moves": {
+      "windows_and_chromium_outer_offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          33
+        ],
+        [
+          0,
+          43
+        ],
+        [
+          0,
+          47
+        ]
+      ],
+      "previous_windows_outer_offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          30
+        ],
+        [
+          0,
+          41
+        ],
+        [
+          0,
+          44
+        ]
+      ]
+    },
+    "third-joins-first-in-injection-array": {
+      "windows_and_chromium_outer_offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          33
+        ],
+        [
+          0,
+          43
+        ],
+        [
+          0,
+          47
+        ]
+      ],
+      "previous_windows_outer_offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          30
+        ],
+        [
+          0,
+          41
+        ],
+        [
+          0,
+          44
+        ]
+      ]
+    }
+  },
+  "native_timed_release": {
+    "endpoints_unchanged": 28,
+    "chromium_different_endpoints": {
+      "default": 23,
+      "without_prediction": 12
+    }
+  },
+  "outstanding_lift_paths": {
+    "third-lifts-while-original-pair-moves": {
+      "windows_outer_offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          33
+        ],
+        [
+          0,
+          46
+        ],
+        [
+          0,
+          58
+        ]
+      ],
+      "chromium_outer_offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          33
+        ],
+        [
+          0,
+          43
+        ],
+        [
+          0,
+          55
+        ]
+      ],
+      "chromium_events_at_lift": [
+        {
+          "event": "touchmove",
+          "changed_ids": [
+            0,
+            1
+          ],
+          "active_ids": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "event": "touchend",
+          "changed_ids": [
+            2
+          ],
+          "active_ids": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "fourth-lifts-while-original-pair-moves": {
+      "windows_outer_offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          33
+        ],
+        [
+          0,
+          43
+        ],
+        [
+          0,
+          53
+        ],
+        [
+          0,
+          61
+        ]
+      ],
+      "chromium_outer_offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          17
+        ],
+        [
+          0,
+          33
+        ],
+        [
+          0,
+          43
+        ],
+        [
+          0,
+          51
+        ],
+        [
+          0,
+          59
+        ]
+      ],
+      "chromium_events_at_lift": [
+        {
+          "event": "touchmove",
+          "changed_ids": [
+            0,
+            1
+          ],
+          "active_ids": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "event": "touchend",
+          "changed_ids": [
+            3
+          ],
+          "active_ids": [
+            0,
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  }
+}

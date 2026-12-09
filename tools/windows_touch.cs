@@ -95,6 +95,7 @@ public static class WindowsTouch
     const uint Down = 0x10000;
     const uint Update = 0x20000;
     const uint Up = 0x40000;
+    const int MaxFrameContacts = 4;
 
     [DllImport("user32.dll", SetLastError = true)]
     static extern bool InitializeTouchInjection(uint maxCount, uint feedback);
@@ -130,7 +131,7 @@ public static class WindowsTouch
         throw new Win32Exception(error, operation + " failed with Win32 error " + error);
     }
 
-    public static void Initialize() { Check(InitializeTouchInjection(2, NoTouchFeedback), "Initialize"); }
+    public static void Initialize() { Check(InitializeTouchInjection(MaxFrameContacts, NoTouchFeedback), "Initialize"); }
 
     public static void Tap(int x, int y)
     {
@@ -178,16 +179,16 @@ public static class WindowsTouch
 
     static void InjectContactFrames(int[][] frames, int interval, int release, Action readState)
     {
-        var active = new bool[2];
-        var last = new TouchInfo[2];
-        var frame = new TouchInfo[2];
+        var active = new bool[MaxFrameContacts];
+        var last = new TouchInfo[MaxFrameContacts];
+        var frame = new TouchInfo[MaxFrameContacts];
         var start = Stopwatch.GetTimestamp();
         int sent = 0;
         try
         {
             foreach (var points in frames)
             {
-                var present = new bool[2];
+                var present = new bool[MaxFrameContacts];
                 uint count = 0;
                 for (int i = 0; i < points.Length; i += 3)
                 {
