@@ -75,7 +75,7 @@ pub struct ScrollArea<C: Widget + StyleExt + 'static = DynChildren> {
     user_scroll: StateCell<bool>,
     viewport_tab_stop: StateCell<Option<bool>>,
     attributes: [Part; 2],
-    pointer: gfx_ui::interaction::PointerObserver,
+    pointer: input::Pointer,
     reveal: focus::Reveal,
     post_measure: Option<Box<PostMeasure>>,
 }
@@ -255,19 +255,21 @@ fn build<C: Widget + StyleExt + 'static>(
 fn before<C: Widget + StyleExt + 'static>(
     v: &mut ScrollArea<C>,
     ctx: &mut BuildContext,
-    visible: bool,
+    parent_visible: bool,
 ) -> gfx_ui::errors::Result<bool> {
     v.context.validate(ctx)?;
     v.direction.prepare(ctx)?;
     v.context.set_css_direction(v.css_direction.get_val())?;
+    v.context.0.threshold.get_val().validate()?;
+    v.inner.horizontal.enabled(v.context.0.horizontal.get_val());
+    let visible = v.inner.before_compute_layout(ctx, parent_visible)?;
+    // A visible parent can contain a hidden area. Retire hover from effective visibility.
     v.pointer.set_enabled(visible);
-    if !visible {
+    if !visible && v.context.0.activity.state.get_val().hovering {
         v.context.0.activity.hover(false)?;
     }
-    v.context.0.threshold.get_val().validate()?;
     v.refresh_attributes()?;
-    v.inner.horizontal.enabled(v.context.0.horizontal.get_val());
-    v.inner.before_compute_layout(ctx, visible)
+    Ok(visible)
 }
 fn scene<C: Widget + StyleExt + 'static>(
     v: &mut ScrollArea<C>,
@@ -451,5 +453,30 @@ impl<C: Widget + StyleExt + 'static> ScrollArea<C> {
         );
         self.refresh_attributes()?;
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use gfx_ui::testing::with_build_context;
+
+    #[test]
+    fn hiding_the_area_root_clears_pointer_activity_with_a_visible_parent() {
+        with_build_context(|ctx| {
+            let mut area = ScrollArea::<Rect>::build(ctx).unwrap();
+            let visible = StateCell::new(true);
+            area.visible(&visible);
+            assert!(area.before_compute_layout(ctx, true).unwrap());
+            area.context.0.activity.hover(true).unwrap();
+
+            visible.set(false);
+            assert!(!area.before_compute_layout(ctx, true).unwrap());
+            assert!(!area.context().activity().unwrap().hovering);
+
+            visible.set(true);
+            assert!(area.before_compute_layout(ctx, true).unwrap());
+            assert!(!area.context().activity().unwrap().hovering);
+        });
     }
 }

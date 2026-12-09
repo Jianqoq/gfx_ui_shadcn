@@ -8,20 +8,43 @@ use gfx_ui::{
     interaction::PointerObserver,
     var::StateCell,
 };
+use std::{cell::Cell, rc::Rc};
+
+pub(super) struct Pointer {
+    observer: PointerObserver,
+    within_viewport: Rc<Cell<bool>>,
+}
+
+impl Pointer {
+    pub(super) fn set_enabled(&self, enabled: bool) {
+        if !enabled {
+            self.within_viewport.set(false);
+        }
+        self.observer.set_enabled(enabled);
+    }
+}
+
 pub(super) fn install(
     ctx: &mut BuildContext,
     root: &mut Rect,
     viewport: &mut Rect,
     context: &ScrollAreaContext,
     user_scroll: &StateCell<bool>,
-) -> gfx_ui::errors::Result<PointerObserver> {
+) -> gfx_ui::errors::Result<Pointer> {
     let activity = context.0.activity.clone();
     let (root_id, viewport_id) = (root.id(), viewport.id());
-    // Hover hooks notify the frontmost native owner. Observe the real hit ancestry to model
-    // the source root's descendant pointer-enter/move behavior without another hit surface.
-    let pointer = ctx.pointer_observer(root_id, move |event| {
-        activity.hover(event.is_within(root_id))?;
-        if event.is_within(viewport_id) {
+    let within_viewport = Rc::new(Cell::new(false));
+    let previous_viewport = within_viewport.clone();
+    // The source handles real moves and boundary changes from committed layout. Staying
+    // inside a viewport during a re-hit must not restart user-scroll modality.
+    let observer = ctx.pointer_hit_observer(root_id, move |event| {
+        let hovering = event.is_within(root_id);
+        let within_viewport = hovering && event.is_within(viewport_id);
+        let was_in_viewport = previous_viewport.replace(within_viewport);
+        if activity.state.get_val().hovering != hovering {
+            activity.hover(hovering)?;
+        }
+        if within_viewport && (!event.is_hover_refresh() || !was_in_viewport) {
             activity.input()?;
         }
         Ok(())
@@ -116,5 +139,8 @@ pub(super) fn install(
         c.scroll_to(next.0, next.1)?;
         Ok(())
     });
-    Ok(pointer)
+    Ok(Pointer {
+        observer,
+        within_viewport,
+    })
 }

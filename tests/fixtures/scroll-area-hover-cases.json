@@ -1,0 +1,7 @@
+[
+  {"name":"move","pointer":[310,100],"steps":[{},{"left":110},{},{"left":110}]},
+  {"name":"resize","pointer":[250,100],"steps":[{},{"width":170},{},{"width":170}]},
+  {"name":"occlusion","pointer":[250,100],"steps":[{},{"cover":"auto"},{"cover":"none"},{"cover":"auto"},{}]},
+  {"name":"visibility","pointer":[250,100],"steps":[{"hidden":true},{},{"hidden":true},{}]},
+  {"name":"nested","pointer":[210,100],"steps":[{"inner":12},{"inner":150},{"inner":12},{"inner":150}]}
+]

@@ -166,20 +166,20 @@ Source render-null presence now excludes a retained rail and all its descendants
 queries and structural membership. Caller visibility and caller data aliases cannot override that
 absence. A kept-mounted rail remains structurally present even when caller visibility hides it.
 Remaining axes include arbitrary additional/custom ScrollBar placement and overrides,
-independently authored CSS directions on custom hosts, stationary-pointer hover
-when mounting or changing layout, native/platform smooth keyboard/touch behavior, high-DPI
-pointer matrices, and complete focus-outline/transition/raster review. Known upstream layout
-limitations must be recorded without component-local translations or a Taffy fork.
+independently authored CSS directions on custom hosts, stationary pointer behavior when
+mounting and during CSS-only visibility and occlusion changes, native/platform smooth
+keyboard/touch behavior, high-DPI pointer matrices, and complete focus-outline/transition/raster
+review. Known upstream layout limitations must be recorded without component-local translations
+or a Taffy fork.
 
 Windows descendant focus scrolling now matches the Chromium reference for 76 windows and
 228 recorded states. The scenarios include a focus transfer during a nested viewport resize.
 [Focus behavior, regressions and captures](scroll-area-focus.md)
 
-Stationary-pointer hover has a confirmed desktop difference. With the pointer held at
-`(310, 100)`, moving the area from x=24 to x=110 brings its viewport under the pointer.
-Chromium emits pointer enter and the rails report hovering. Native activity stays false until
-the pointer moves. Chromium also emits pointer leave and enter when resizing the area's edge
-past a fixed pointer.
+Committed geometry can change Scroll Area hover with the pointer held in place. Moving,
+resizing, and moving a nested viewport now use the renderer's existing hit refresh.
+Pure CSS visibility and occlusion timing still has raw differences in Chromium.
+[Stationary pointer behavior, regressions and captures](scroll-area-hover.md)
 
 The source's first corner measurement can also differ from its subsequent measured thumb after a
 scroll. Capture the actual pinned source behavior; do not rewrite browser expectations to a native

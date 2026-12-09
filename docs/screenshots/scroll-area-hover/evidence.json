@@ -1,0 +1,95 @@
+{
+  "status": "desktop layout hover verified; raw CSS boundary timing differences recorded",
+  "scope": "Windows DX12 hover and actual pointer movement during layout changes",
+  "pinned_shadcn_source": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "renderer": "28ccae40cfda7543e06e0130640c4ed1f787d357",
+  "browser": "158.0.8127.108",
+  "browser_fixture_sha256": "969be7949b8ad32fae6f4720131fd021d80a8c8520cc2b8c27799a9229a71622",
+  "native_executable_sha256": "ffdd210c9bbbb1ea5fda533c87811f8b0affe906a6cc60e1f4aec0bc8c3a32a2",
+  "native_windows": 20,
+  "states": 84,
+  "matched_geometry_states": 48,
+  "raw_differences": [
+    "nova-light-hover-occlusion.step-1.outerHover: browser=True native=False",
+    "nova-light-hover-occlusion.step-3.outerHover: browser=True native=False",
+    "nova-light-hover-visibility.step-1.outerHover: browser=False native=True",
+    "nova-dark-hover-occlusion.step-1.outerHover: browser=True native=False",
+    "nova-dark-hover-occlusion.step-3.outerHover: browser=True native=False",
+    "nova-dark-hover-visibility.step-1.outerHover: browser=False native=True",
+    "vega-light-hover-occlusion.step-1.outerHover: browser=True native=False",
+    "vega-light-hover-occlusion.step-3.outerHover: browser=True native=False",
+    "vega-light-hover-visibility.step-1.outerHover: browser=False native=True",
+    "vega-dark-hover-occlusion.step-1.outerHover: browser=True native=False",
+    "vega-dark-hover-occlusion.step-3.outerHover: browser=True native=False",
+    "vega-dark-hover-visibility.step-1.outerHover: browser=False native=True"
+  ],
+  "raw_pointer_moves_after_setup": 0,
+  "matrix": {
+    "nova-light": {
+      "windows": 5,
+      "states": 21
+    },
+    "nova-dark": {
+      "windows": 5,
+      "states": 21
+    },
+    "vega-light": {
+      "windows": 5,
+      "states": 21
+    },
+    "vega-dark": {
+      "windows": 5,
+      "states": 21
+    }
+  },
+  "prior_regression_matrix": {
+    "default": {
+      "windows": 16,
+      "states": 144,
+      "raw_differences": 48
+    },
+    "style": {
+      "windows": 16,
+      "states": 144,
+      "raw_differences": 56
+    },
+    "activity": {
+      "windows": 12,
+      "states": 180,
+      "raw_differences": 0
+    },
+    "composition": {
+      "windows": 8,
+      "states": 80,
+      "raw_differences": 60
+    },
+    "direction": {
+      "windows": 32,
+      "states": 352,
+      "raw_differences": 0
+    },
+    "focus": {
+      "windows": 76,
+      "states": 228,
+      "raw_differences": 0
+    }
+  },
+  "captures": [
+    {
+      "file": "native-scroll-area-nova-light-hover-move-step-1.png",
+      "sha256": "b5cfc90ebe2e95a838a5e1185fe4613f19bac109c96fdacc475084890114cd2c"
+    },
+    {
+      "file": "browser-scroll-area-nova-light-hover-move-step-1.png",
+      "sha256": "151e5824b241d03f222ce84a4e3b11957e02c7a7819d4f1619cd84e2fb218616"
+    },
+    {
+      "file": "native-scroll-area-vega-dark-hover-occlusion-step-1.png",
+      "sha256": "b7726906eedacef248e7eea5becf2342a7f9e570a193261dcb7573156fcfe871"
+    },
+    {
+      "file": "browser-scroll-area-vega-dark-hover-occlusion-step-1.png",
+      "sha256": "26f1de582d77a64adb3a602aa2979c9448dd25352dcafe87892f935c615f8624"
+    }
+  ]
+}
