@@ -46,6 +46,74 @@ fn an_added_exported_bar_contributes_its_actual_thickness_to_the_shared_corner()
     });
 }
 
+#[test]
+fn exported_rail_and_thumb_obey_independent_authored_inline_directions() {
+    use gfx_ui_shadcn::gfx_ui::{lib::taffy::Direction, props::BorderWidths, var::StateCell};
+
+    with_build_context(|ctx| {
+        let mut scene = Scene::build(ctx).unwrap();
+        let theme = Theme::default();
+        let rail_direction = StateCell::new(Direction::Rtl);
+        scene.root.width(px(240.)).height(px(160.));
+        scene.root.inner.root.border_widths(BorderWidths::all(1.));
+        scene.root.content_mut().width(px(360.)).height(px(520.));
+        scene
+            .root
+            .configure(ctx, &theme, Default::default())
+            .unwrap();
+        let context = scene.root.context();
+        scene
+            .horizontal
+            .configure(
+                ctx,
+                &theme,
+                &context,
+                ScrollBarProps {
+                    orientation: ScrollOrientation::Horizontal,
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        scene.horizontal.layout_direction(&rail_direction);
+        scene
+            .horizontal
+            .thumb_mut()
+            .margin_left(px(5.))
+            .margin_right(px(16.));
+
+        let expect = |scene: &Scene, rail_left: f64, thumb_left: f64, thumb_width: f64| {
+            let rail = scene.horizontal.get_base().world_bounds();
+            let thumb = scene.horizontal.thumb().get_base().world_bounds();
+            assert_eq!(rail.x0, rail_left);
+            assert!((thumb.x0 - thumb_left).abs() < 0.025, "{thumb:?}");
+            assert!((thumb.width() - thumb_width).abs() < 0.025, "{thumb:?}");
+        };
+        frames::idle(scene.as_mut(), ctx, (240., 160.)).unwrap();
+        context.scroll_to(61., 0.).unwrap();
+        frames::idle(scene.as_mut(), ctx, (240., 160.)).unwrap();
+        expect(&scene, 11., 116.70729, 134.85936);
+
+        rail_direction.set(Direction::Ltr);
+        frames::idle(scene.as_mut(), ctx, (240., 160.)).unwrap();
+        expect(&scene, 1., 40.294449, 149.40625);
+
+        scene
+            .horizontal
+            .thumb_mut()
+            .layout_direction(Direction::Rtl);
+        frames::idle(scene.as_mut(), ctx, (240., 160.)).unwrap();
+        expect(&scene, 1., 36.566666, 134.859375);
+
+        let corner = scene.root.inner.corner.get_base().world_bounds();
+        scene.root.inner.vertical.layout_direction(Direction::Rtl);
+        frames::idle(scene.as_mut(), ctx, (240., 160.)).unwrap();
+        assert_eq!(scene.root.inner.vertical.get_base().world_bounds().x0, 1.);
+        assert_eq!(scene.root.inner.corner.get_base().world_bounds(), corner);
+        expect(&scene, 1., 36.566666, 134.859375);
+        assert_eq!(context.snapshot().unwrap().offset, (61., 0.));
+    });
+}
+
 #[component(hierarchy:root {slot})]
 struct DynamicScene {
     #[child]

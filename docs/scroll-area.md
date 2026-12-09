@@ -43,6 +43,8 @@ The measured rail thickness updates the other axis and the corner. Extra exporte
 parts configured with the same context participate through their actual native hierarchy; the
 convenience horizontal property is not a requirement. Only the source proportional thumb length
 and scrolling transform are computed from measured viewport/content metrics.
+The rail's authored CSS direction controls its logical insets, and the thumb's own
+direction determines its inline-start margin. [Direction semantics](scroll-area-direction.md)
 
 Paint keeps fractional dimensions. The pinned Base UI pointer algorithm separately uses rounded
 DOM offset dimensions, padding and thumb margins for track clicks and thumb dragging. Authored
@@ -166,7 +168,7 @@ Source render-null presence now excludes a retained rail and all its descendants
 queries and structural membership. Caller visibility and caller data aliases cannot override that
 absence. A kept-mounted rail remains structurally present even when caller visibility hides it.
 Remaining axes include arbitrary additional/custom ScrollBar placement and overrides,
-independently authored CSS directions on custom hosts, stationary pointer behavior when
+CSS direction inherited through arbitrary custom hosts, stationary pointer behavior when
 mounting and during CSS-only visibility and occlusion changes, remaining descendant keyboard
 modifiers and mixed input, touch prediction and near-boundary scroll batching, three or
 more simultaneous contacts, pinch behavior, multi-contact inertia, Windows monitor DPI

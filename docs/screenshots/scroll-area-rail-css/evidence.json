@@ -1,0 +1,579 @@
+{
+  "browser": "158.0.8127.108",
+  "backend": "Windows DX12",
+  "dpi": 96,
+  "renderer": "e5b6ca2788f82e0ca15fbb4a60a18d78883c671f",
+  "native_binary_sha256": "9acab0ebb5bd7b5604474532c735ad80f47f92b04703dde73deabeb58988099e",
+  "browser_report_sha256": "ee98e83c1374328bce9ff9586576a1fe90afe3464cf73160584590b294b832dd",
+  "earlier_direction_report_sha256": "981223f901611fe2ceb5db1137266faab1e33ee536d01507898f168ea214b51c",
+  "sources_sha256": {
+    "src/scroll_area/bar.rs": "0206a0163237885768bb096d6edfb3d47980ed61e24972bb0952eb0e1c2de5c5",
+    "src/scroll_area/bar/layout.rs": "56cf1d96928c3222d6da6280f7c8c5b12ea3f62da1a27a09f72a1faf2d3cf143",
+    "src/scroll_area/bar/skin.rs": "e853ccc69192de57c157c35ccc371c3c4182bdf280c56891497ff21c70e37d1d",
+    "tests/scroll_area_composition.rs": "6d7e5702f7973f487dd6f2fcf3311cb872d92a57eb17cb3f04aa1a997acbb763",
+    "examples/scroll_area_direction.rs": "5b3940fd2fe417a5d2e0071ad93a5a4503e863577a2b42d394e784752b84ed33",
+    "examples/scroll_area_direction/capture.rs": "feb8b7e03a2e27b2ce896a7fde32300e054b531b74c569cd4d55dbf2681d8a2b",
+    "reference/capture-scroll-area-rail-css.mjs": "76c35f61ce1fa0d32e021e437f0c5042bff426c17c25b9c90723bd7be62b1b75"
+  },
+  "comparison": {
+    "windows": 16,
+    "states": 112,
+    "geometry_tolerance_px": 0.025,
+    "largest_geometry_delta_px": 0.0073089599609375,
+    "largest_scroll_left_delta_px": 0.0,
+    "thumb_center_pixel_differences": 0
+  },
+  "earlier_direction_regression": {
+    "windows": 32,
+    "states": 352,
+    "differences": 0
+  },
+  "recorded_screenshots_sha256": {
+    "native-nova-light-rtl-rail.png": "33f05f08637737ab1cb88f18b73db00fe18953cf9599ea3a1d2a42b53470de6d",
+    "browser-nova-light-rtl-rail.png": "97edbed1d982522e88eb7ff0b361cba281fbdcff37fdff24dc2673dfcba46925"
+  },
+  "native_reports_sha256": {
+    "nova-light-rail-css-ltr-inherited": "86bdfd6d3d2b1f96454855a6d9d65ca4014cdf00f6b97be2a95c73483826a45f",
+    "nova-light-rail-css-ltr-authored": "3d2e4623d8d1b2052df68700a638ab6738cf21a11d500d5f74a74761a5e27888",
+    "nova-light-rail-css-rtl-inherited": "fd0aebef3ba32e71db5b5363b70891c0bfae9cabac17a8d243152e9ce774b05f",
+    "nova-light-rail-css-rtl-authored": "1f4a3a71aa4f7eaaf3c42e1e136d582c1c900dbdaa7e6ca6e41b197652458bb8",
+    "nova-dark-rail-css-ltr-inherited": "857709c3a5a918248d65a3ad9b4052103be1335bd0980c71c7e4e9ff0c256ca3",
+    "nova-dark-rail-css-ltr-authored": "fa80047287a16abe44199523aebc4882a20aecf8a8c610d31a21cb8cd3f3e61a",
+    "nova-dark-rail-css-rtl-inherited": "f43bb5cc868d5ebdc460c5592d6ac25e4ed4cac8f2bb69b4eab27f1c298d3359",
+    "nova-dark-rail-css-rtl-authored": "e5b4c949737a94ddf8227b06db8850b7976512ee884b54e1ebad6bcdf3cd6405",
+    "vega-light-rail-css-ltr-inherited": "9da1e564f1143327aa598c2c0d11c5c1d3fc441692568ff07904602e31b195c0",
+    "vega-light-rail-css-ltr-authored": "d3433315fb62c7fa8f6ccb5215cdd7998698eaf50ae5cec73216c37603d7827a",
+    "vega-light-rail-css-rtl-inherited": "946140e148071aef88a8b27f4f855826555a394a751b3416eef8ed8a05a6997d",
+    "vega-light-rail-css-rtl-authored": "3168375d33e03fa912bb358c88c3b1a5697ec6a4e1b2e87f93c1d269bb9d6d08",
+    "vega-dark-rail-css-ltr-inherited": "2a5c80e56d5cd7b9b82b06b7dfc8a8b0470d0ba1eeb573fc4fcc3dba2ba4163f",
+    "vega-dark-rail-css-ltr-authored": "2354197c9f9e7459e1e76afdcca6d2aa5a494cd974a429b887ba843d67cc551d",
+    "vega-dark-rail-css-rtl-inherited": "e895a651b7b029ec6959ab0853dc6e8d0feb9d070f12cc91b422860f0fa326fe",
+    "vega-dark-rail-css-rtl-authored": "823fbfe13183101d7a92bac0d17aef784e2df06a4860b1d3128bed34edffafc1"
+  },
+  "sampled_nova_light_states": [
+    {
+      "fixture": "nova-light-rail-css-ltr-inherited",
+      "states": [
+        {
+          "phase": "initial",
+          "css": {
+            "railDirection": "rtl",
+            "thumbDirection": "rtl",
+            "inlineStartMargin": "16px"
+          },
+          "scroll_left": 0,
+          "rail_x": [
+            35,
+            35.0
+          ],
+          "thumb_width": [
+            134.859375,
+            134.86666870117188
+          ],
+          "max_geometry_delta_px": 0.007293701171875
+        },
+        {
+          "phase": "move",
+          "css": {
+            "railDirection": "rtl",
+            "thumbDirection": "rtl",
+            "inlineStartMargin": "16px"
+          },
+          "scroll_left": 61,
+          "rail_x": [
+            35,
+            35.0
+          ],
+          "thumb_width": [
+            134.85935974121094,
+            134.86666870117188
+          ],
+          "max_geometry_delta_px": 0.0073089599609375
+        },
+        {
+          "phase": "rail-flip",
+          "css": {
+            "railDirection": "ltr",
+            "thumbDirection": "ltr",
+            "inlineStartMargin": "5px"
+          },
+          "scroll_left": 61,
+          "rail_x": [
+            25,
+            25.0
+          ],
+          "thumb_width": [
+            149.40625,
+            149.41111755371094
+          ],
+          "max_geometry_delta_px": 0.0048675537109375
+        },
+        {
+          "phase": "track",
+          "css": {
+            "railDirection": "ltr",
+            "thumbDirection": "ltr",
+            "inlineStartMargin": "5px"
+          },
+          "scroll_left": 0,
+          "rail_x": [
+            25,
+            25.0
+          ],
+          "thumb_width": [
+            149.40625,
+            149.41111755371094
+          ],
+          "max_geometry_delta_px": 0.0048675537109375
+        },
+        {
+          "phase": "drag",
+          "css": {
+            "railDirection": "ltr",
+            "thumbDirection": "ltr",
+            "inlineStartMargin": "5px"
+          },
+          "scroll_left": 15,
+          "rail_x": [
+            25,
+            25.0
+          ],
+          "thumb_width": [
+            149.40625,
+            149.41111755371094
+          ],
+          "max_geometry_delta_px": 0.0048675537109375
+        },
+        {
+          "phase": "rail-reset",
+          "css": {
+            "railDirection": "rtl",
+            "thumbDirection": "rtl",
+            "inlineStartMargin": "16px"
+          },
+          "scroll_left": 15,
+          "rail_x": [
+            35,
+            35.0
+          ],
+          "thumb_width": [
+            134.859375,
+            134.86666870117188
+          ],
+          "max_geometry_delta_px": 0.007293701171875
+        },
+        {
+          "phase": "move-reset",
+          "css": {
+            "railDirection": "rtl",
+            "thumbDirection": "rtl",
+            "inlineStartMargin": "16px"
+          },
+          "scroll_left": 61,
+          "rail_x": [
+            35,
+            35.0
+          ],
+          "thumb_width": [
+            134.85935974121094,
+            134.86666870117188
+          ],
+          "max_geometry_delta_px": 0.0073089599609375
+        }
+      ]
+    },
+    {
+      "fixture": "nova-light-rail-css-ltr-authored",
+      "states": [
+        {
+          "phase": "initial",
+          "css": {
+            "railDirection": "rtl",
+            "thumbDirection": "ltr",
+            "inlineStartMargin": "5px"
+          },
+          "scroll_left": 0,
+          "rail_x": [
+            35,
+            35.0
+          ],
+          "thumb_width": [
+            149.40625,
+            149.41111755371094
+          ],
+          "max_geometry_delta_px": 0.0048675537109375
+        },
+        {
+          "phase": "move",
+          "css": {
+            "railDirection": "rtl",
+            "thumbDirection": "ltr",
+            "inlineStartMargin": "5px"
+          },
+          "scroll_left": 61,
+          "rail_x": [
+            35,
+            35.0
+          ],
+          "thumb_width": [
+            149.40623474121094,
+            149.41111755371094
+          ],
+          "max_geometry_delta_px": 0.0048828125
+        },
+        {
+          "phase": "rail-flip",
+          "css": {
+            "railDirection": "ltr",
+            "thumbDirection": "ltr",
+            "inlineStartMargin": "5px"
+          },
+          "scroll_left": 61,
+          "rail_x": [
+            25,
+            25.0
+          ],
+          "thumb_width": [
+            149.40625,
+            149.41111755371094
+          ],
+          "max_geometry_delta_px": 0.0048675537109375
+        },
+        {
+          "phase": "track",
+          "css": {
+            "railDirection": "ltr",
+            "thumbDirection": "ltr",
+            "inlineStartMargin": "5px"
+          },
+          "scroll_left": 0,
+          "rail_x": [
+            25,
+            25.0
+          ],
+          "thumb_width": [
+            149.40625,
+            149.41111755371094
+          ],
+          "max_geometry_delta_px": 0.0048675537109375
+        },
+        {
+          "phase": "drag",
+          "css": {
+            "railDirection": "ltr",
+            "thumbDirection": "ltr",
+            "inlineStartMargin": "5px"
+          },
+          "scroll_left": 15,
+          "rail_x": [
+            25,
+            25.0
+          ],
+          "thumb_width": [
+            149.40625,
+            149.41111755371094
+          ],
+          "max_geometry_delta_px": 0.0048675537109375
+        },
+        {
+          "phase": "rail-reset",
+          "css": {
+            "railDirection": "rtl",
+            "thumbDirection": "ltr",
+            "inlineStartMargin": "5px"
+          },
+          "scroll_left": 15,
+          "rail_x": [
+            35,
+            35.0
+          ],
+          "thumb_width": [
+            149.40625,
+            149.41111755371094
+          ],
+          "max_geometry_delta_px": 0.0048675537109375
+        },
+        {
+          "phase": "move-reset",
+          "css": {
+            "railDirection": "rtl",
+            "thumbDirection": "ltr",
+            "inlineStartMargin": "5px"
+          },
+          "scroll_left": 61,
+          "rail_x": [
+            35,
+            35.0
+          ],
+          "thumb_width": [
+            149.40623474121094,
+            149.41111755371094
+          ],
+          "max_geometry_delta_px": 0.0048828125
+        }
+      ]
+    },
+    {
+      "fixture": "nova-light-rail-css-rtl-inherited",
+      "states": [
+        {
+          "phase": "initial",
+          "css": {
+            "railDirection": "ltr",
+            "thumbDirection": "ltr",
+            "inlineStartMargin": "5px"
+          },
+          "scroll_left": 0,
+          "rail_x": [
+            25,
+            25.0
+          ],
+          "thumb_width": [
+            149.40625,
+            149.41111755371094
+          ],
+          "max_geometry_delta_px": 0.0048675537109375
+        },
+        {
+          "phase": "move",
+          "css": {
+            "railDirection": "ltr",
+            "thumbDirection": "ltr",
+            "inlineStartMargin": "5px"
+          },
+          "scroll_left": -61,
+          "rail_x": [
+            25,
+            25.0
+          ],
+          "thumb_width": [
+            149.40625,
+            149.41111755371094
+          ],
+          "max_geometry_delta_px": 0.0048675537109375
+        },
+        {
+          "phase": "rail-flip",
+          "css": {
+            "railDirection": "rtl",
+            "thumbDirection": "rtl",
+            "inlineStartMargin": "16px"
+          },
+          "scroll_left": -61,
+          "rail_x": [
+            35,
+            35.0
+          ],
+          "thumb_width": [
+            134.859375,
+            134.86666870117188
+          ],
+          "max_geometry_delta_px": 0.007293701171875
+        },
+        {
+          "phase": "track",
+          "css": {
+            "railDirection": "rtl",
+            "thumbDirection": "rtl",
+            "inlineStartMargin": "16px"
+          },
+          "scroll_left": -122,
+          "rail_x": [
+            35,
+            35.0
+          ],
+          "thumb_width": [
+            134.859375,
+            134.86666870117188
+          ],
+          "max_geometry_delta_px": 0.007293701171875
+        },
+        {
+          "phase": "drag",
+          "css": {
+            "railDirection": "rtl",
+            "thumbDirection": "rtl",
+            "inlineStartMargin": "16px"
+          },
+          "scroll_left": -105,
+          "rail_x": [
+            35,
+            35.0
+          ],
+          "thumb_width": [
+            134.859375,
+            134.86666870117188
+          ],
+          "max_geometry_delta_px": 0.007293701171875
+        },
+        {
+          "phase": "rail-reset",
+          "css": {
+            "railDirection": "ltr",
+            "thumbDirection": "ltr",
+            "inlineStartMargin": "5px"
+          },
+          "scroll_left": -105,
+          "rail_x": [
+            25,
+            25.0
+          ],
+          "thumb_width": [
+            149.40625,
+            149.41111755371094
+          ],
+          "max_geometry_delta_px": 0.0048675537109375
+        },
+        {
+          "phase": "move-reset",
+          "css": {
+            "railDirection": "ltr",
+            "thumbDirection": "ltr",
+            "inlineStartMargin": "5px"
+          },
+          "scroll_left": -61,
+          "rail_x": [
+            25,
+            25.0
+          ],
+          "thumb_width": [
+            149.40625,
+            149.41111755371094
+          ],
+          "max_geometry_delta_px": 0.0048675537109375
+        }
+      ]
+    },
+    {
+      "fixture": "nova-light-rail-css-rtl-authored",
+      "states": [
+        {
+          "phase": "initial",
+          "css": {
+            "railDirection": "ltr",
+            "thumbDirection": "rtl",
+            "inlineStartMargin": "16px"
+          },
+          "scroll_left": 0,
+          "rail_x": [
+            25,
+            25.0
+          ],
+          "thumb_width": [
+            134.859375,
+            134.86666870117188
+          ],
+          "max_geometry_delta_px": 0.007293701171875
+        },
+        {
+          "phase": "move",
+          "css": {
+            "railDirection": "ltr",
+            "thumbDirection": "rtl",
+            "inlineStartMargin": "16px"
+          },
+          "scroll_left": -61,
+          "rail_x": [
+            25,
+            25.0
+          ],
+          "thumb_width": [
+            134.859375,
+            134.86666870117188
+          ],
+          "max_geometry_delta_px": 0.007293701171875
+        },
+        {
+          "phase": "rail-flip",
+          "css": {
+            "railDirection": "rtl",
+            "thumbDirection": "rtl",
+            "inlineStartMargin": "16px"
+          },
+          "scroll_left": -61,
+          "rail_x": [
+            35,
+            35.0
+          ],
+          "thumb_width": [
+            134.859375,
+            134.86666870117188
+          ],
+          "max_geometry_delta_px": 0.007293701171875
+        },
+        {
+          "phase": "track",
+          "css": {
+            "railDirection": "rtl",
+            "thumbDirection": "rtl",
+            "inlineStartMargin": "16px"
+          },
+          "scroll_left": -122,
+          "rail_x": [
+            35,
+            35.0
+          ],
+          "thumb_width": [
+            134.859375,
+            134.86666870117188
+          ],
+          "max_geometry_delta_px": 0.007293701171875
+        },
+        {
+          "phase": "drag",
+          "css": {
+            "railDirection": "rtl",
+            "thumbDirection": "rtl",
+            "inlineStartMargin": "16px"
+          },
+          "scroll_left": -105,
+          "rail_x": [
+            35,
+            35.0
+          ],
+          "thumb_width": [
+            134.859375,
+            134.86666870117188
+          ],
+          "max_geometry_delta_px": 0.007293701171875
+        },
+        {
+          "phase": "rail-reset",
+          "css": {
+            "railDirection": "ltr",
+            "thumbDirection": "rtl",
+            "inlineStartMargin": "16px"
+          },
+          "scroll_left": -105,
+          "rail_x": [
+            25,
+            25.0
+          ],
+          "thumb_width": [
+            134.859375,
+            134.86666870117188
+          ],
+          "max_geometry_delta_px": 0.007293701171875
+        },
+        {
+          "phase": "move-reset",
+          "css": {
+            "railDirection": "ltr",
+            "thumbDirection": "rtl",
+            "inlineStartMargin": "16px"
+          },
+          "scroll_left": -61,
+          "rail_x": [
+            25,
+            25.0
+          ],
+          "thumb_width": [
+            134.859375,
+            134.86666870117188
+          ],
+          "max_geometry_delta_px": 0.007293701171875
+        }
+      ]
+    }
+  ]
+}

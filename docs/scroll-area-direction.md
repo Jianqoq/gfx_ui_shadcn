@@ -21,8 +21,8 @@ physical scroll range. That is observed source behavior and is not normalized aw
 Each ScrollBar has its own owner-scoped direction reading. A nested provider around an exported
 bar changes track-click/wheel behavior independently of the viewport's provider. The root's thumb
 drag adds physical displacement to signed scrollLeft and does not invert displacement using either
-provider. Horizontal margin-inline-start is still resolved from CSS flow, matching source computed
-style rather than a nonvisual direction value.
+provider. Horizontal margin-inline-start resolves from the thumb's CSS direction, independently
+of the viewport and either nonvisual direction value.
 
 Track ratios remain unclamped until the viewport applies its actual CSS bounds. The source track
 handler conditionally chooses the RTL target sign from current scrollLeft; a context-mismatched
@@ -41,6 +41,62 @@ current logical hierarchy. Reparenting releases the old provider input. Reconfig
 not replace these construction-time scopes, and node retirement cancels them. Stable preparation
 uses the shared scope registry's revision cache; no per-frame full-tree scan, reshaping, child
 remount or alternate layout engine is added.
+
+## Authored scrollbar and thumb CSS direction
+
+An exported rail defaults to its viewport's CSS direction. A caller may override it
+with the native `layout_direction` property, including a live binding. The rail's own
+direction resolves the physical position of its inline insets. Its thumb follows that
+direction by default and can override it through `thumb_mut().layout_direction(...)`.
+The thumb's actual layout direction selects the physical edge that supplies the
+inline-start margin. The source doubles that margin for its horizontal sizing,
+translation, track click, and drag calculations.
+
+The native skin previously used the viewport's direction for the rail inset and
+the thumb's margin lookup. An authored RTL rail in an LTR viewport then left the
+10 px corner reservation on the wrong side. With 5 px left and 16 px right thumb
+margins, Chromium uses the 16 px edge for an RTL thumb and measures it at about
+134.86 px. An LTR thumb on the same RTL rail uses 5 px and measures about 149.41 px.
+The failed-first native regression placed the rail at relative x=1. Chromium places
+the rail at x=11.
+
+The skin now reads the track and thumb directions from their measured native
+layout nodes. The track's direction updates its inset bindings and the default
+thumb style. Taffy positions the flex child within the resulting track.
+Scroll direction, edge flags and the input provider keep the existing independent
+contracts.
+
+The Windows DX12 matrix records 16 new windows and 112 states across Nova and Vega
+in light and dark mode. Both viewport directions are exercised with inherited and
+explicit thumb directions. Rail changes keep the signed viewport offset, and actual
+track clicks and thumb drags use the current physical margins. All states match
+Chromium within the 0.025 CSS px geometry tolerance. The largest box difference
+is 0.00731 CSS px. Signed offsets and the sampled center pixel of each thumb match
+exactly. The 32 original direction windows also match in all 352 states.
+[Authored rail captures and measured states](screenshots/scroll-area-rail-css/evidence.json)
+
+![Native RTL rail on an LTR viewport](screenshots/scroll-area-rail-css/native-nova-light-rtl-rail.png)
+![Chromium RTL rail on an LTR viewport](screenshots/scroll-area-rail-css/browser-nova-light-rtl-rail.png)
+
+```powershell
+node reference/capture-scroll-area-rail-css.mjs
+cargo build --release --locked --features dx12 --example scroll_area_direction
+$env:SHADCN_CAPTURE = "1"
+foreach ($style in "nova", "vega") {
+    foreach ($mode in "light", "dark") {
+        foreach ($direction in "ltr", "rtl") {
+            foreach ($thumb in "inherited", "authored") {
+                $env:SHADCN_STYLE = $style
+                $env:SHADCN_MODE = $mode
+                $env:SHADCN_DIRECTION_CASE = "$direction-$direction-$direction"
+                $env:SHADCN_RAIL_CSS_CASE = $thumb
+                & ./target/release/examples/scroll_area_direction.exe
+            }
+        }
+    }
+}
+python tools/compare_scroll_areas.py artifacts/scroll-area-rail-css-browser.json
+```
 
 ## Evidence
 

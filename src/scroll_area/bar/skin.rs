@@ -9,7 +9,7 @@ use crate::{
 use gfx_ui::{
     Brush, Color,
     layout::StyleExt,
-    lib::taffy::{Dimension, FlexDirection, LengthPercentageAuto},
+    lib::taffy::{Dimension, Direction as InlineDirection, FlexDirection, LengthPercentageAuto},
     prelude::*,
     props::BorderWidths,
 };
@@ -64,19 +64,25 @@ pub(super) fn configure(
                 0.
             })
         }));
-    let (axis, corner, snapshot) = (
+    let area_snapshot = area.0.snapshot.clone();
+    inner
+        .root
+        .layout_direction(&b.cell([area_snapshot.dependency()], move || {
+            match area_snapshot.get_val().direction {
+                Direction::Ltr => InlineDirection::Ltr,
+                Direction::Rtl => InlineDirection::Rtl,
+            }
+        }));
+    inner.thumb.layout_direction(&data.inline_direction);
+    let (axis, corner, inline) = (
         data.orientation.clone(),
         area.0.corner.clone(),
-        area.0.snapshot.clone(),
+        data.inline_direction.clone(),
     );
     inner.root.inset_left(&b.cell(
-        [
-            axis.dependency(),
-            corner.dependency(),
-            snapshot.dependency(),
-        ],
+        [axis.dependency(), corner.dependency(), inline.dependency()],
         move || {
-            let rtl = snapshot.get_val().direction == Direction::Rtl;
+            let rtl = inline.get_val().is_rtl();
             if axis.get_val() == ScrollOrientation::Horizontal {
                 LengthPercentageAuto::length(if rtl { corner.get_val().0 } else { 0. })
             } else if rtl {
@@ -86,19 +92,15 @@ pub(super) fn configure(
             }
         },
     ));
-    let (axis, corner, snapshot) = (
+    let (axis, corner, inline) = (
         data.orientation.clone(),
         area.0.corner.clone(),
-        area.0.snapshot.clone(),
+        data.inline_direction.clone(),
     );
     inner.root.inset_right(&b.cell(
-        [
-            axis.dependency(),
-            corner.dependency(),
-            snapshot.dependency(),
-        ],
+        [axis.dependency(), corner.dependency(), inline.dependency()],
         move || {
-            let rtl = snapshot.get_val().direction == Direction::Rtl;
+            let rtl = inline.get_val().is_rtl();
             if axis.get_val() == ScrollOrientation::Horizontal {
                 LengthPercentageAuto::length(if rtl { 0. } else { corner.get_val().0 })
             } else if rtl {
@@ -126,18 +128,7 @@ pub(super) fn configure(
         }))
         .border_color(Color::TRANSPARENT)
         .pad(px(1.));
-    let (axis, snapshot) = (data.orientation.clone(), area.0.snapshot.clone());
-    inner.root.align_items(
-        &b.cell([axis.dependency(), snapshot.dependency()], move || {
-            if axis.get_val() == ScrollOrientation::Horizontal
-                && snapshot.get_val().direction == Direction::Rtl
-            {
-                align_end()
-            } else {
-                align_stretch()
-            }
-        }),
-    );
+    inner.root.align_items(align_stretch());
     inner.thumb.flex(1.);
     let (axis, size) = (data.orientation.clone(), area.0.rails.thumb_size.clone());
     inner

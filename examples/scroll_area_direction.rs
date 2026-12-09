@@ -112,6 +112,12 @@ impl WidgetInit for Scene {
         let parts: Vec<_> = case.split('-').collect();
         anyhow::ensure!(parts.len() == 3, "Expected CSS-context-bar directions");
         let css = StateCell::new(dir(parts[0]));
+        let rail_css_case = std::env::var("SHADCN_RAIL_CSS_CASE").ok();
+        use gfx_ui::lib::taffy::Direction as CssDirection;
+        let rail_css = StateCell::new(match css.get_val() {
+            Direction::Ltr => CssDirection::Rtl,
+            Direction::Rtl => CssDirection::Ltr,
+        });
         let context = StateCell::new(dir(parts[1]));
         let bar = StateCell::new(dir(parts[2]));
         let theme = Theme::new(
@@ -182,6 +188,21 @@ impl WidgetInit for Scene {
         )?;
         panel.bar.root.automation_id("horizontal");
         panel.bar.root.thumb_mut().automation_id("thumb");
+        if let Some(case) = rail_css_case.as_deref() {
+            anyhow::ensure!(
+                matches!(case, "inherited" | "authored"),
+                "Unknown rail CSS case"
+            );
+            panel.bar.root.layout_direction(&rail_css);
+            let thumb = panel.bar.root.thumb_mut();
+            thumb.margin_left(px(5.)).margin_right(px(16.));
+            if case == "authored" {
+                thumb.layout_direction(match css.get_val() {
+                    Direction::Ltr => CssDirection::Ltr,
+                    Direction::Rtl => CssDirection::Rtl,
+                });
+            }
+        }
         let body = panel.area.content_mut();
         body.root
             .display(Display::Block)
@@ -230,7 +251,14 @@ impl WidgetInit for Scene {
                 ..Default::default()
             },
             ButtonEvents::new(move |_| {
-                context.set(flip(context.get_val()));
+                if rail_css_case.is_some() {
+                    rail_css.set(match rail_css.get_val() {
+                        CssDirection::Ltr => CssDirection::Rtl,
+                        CssDirection::Rtl => CssDirection::Ltr,
+                    });
+                } else {
+                    context.set(flip(context.get_val()));
+                }
                 Ok(())
             }),
         )?;

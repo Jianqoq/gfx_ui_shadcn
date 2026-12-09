@@ -30,11 +30,16 @@ async fn read(ui: &UiAutomation) -> anyhow::Result<Value> {
 }
 pub async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     let (style, mode, case) = choice();
-    let scene = format!("direction-{case}");
+    let rail_case = std::env::var("SHADCN_RAIL_CSS_CASE").ok();
+    let scene = if let Some(rail_case) = &rail_case {
+        format!("rail-css-{}-{rail_case}", case.split('-').next().unwrap())
+    } else {
+        format!("direction-{case}")
+    };
     let prefix = format!("artifacts/native-scroll-area-{style}-{mode}-{scene}");
     ui.wait_for_id("area").visible().await?;
     let mut phases = Vec::new();
-    for op in [
+    let standard = [
         "initial",
         "move",
         "context-flip",
@@ -46,10 +51,27 @@ pub async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
         "css-flip",
         "move-flipped",
         "css-flip-scrolled",
-    ] {
+    ];
+    let rail = [
+        "initial",
+        "move",
+        "rail-flip",
+        "track",
+        "drag",
+        "rail-reset",
+        "move-reset",
+    ];
+    let ops: &[&str] = if rail_case.is_some() {
+        &rail
+    } else {
+        &standard
+    };
+    for &op in ops {
         match op {
-            "move" | "move-flipped" => ui.find_by_id("move").await?.click().await?,
-            "context-flip" | "context-reset" => ui.find_by_id("context").await?.click().await?,
+            "move" | "move-flipped" | "move-reset" => ui.find_by_id("move").await?.click().await?,
+            "context-flip" | "context-reset" | "rail-flip" | "rail-reset" => {
+                ui.find_by_id("context").await?.click().await?
+            }
             "rewind" => ui.find_by_id("rewind").await?.click().await?,
             "css-flip" | "css-flip-scrolled" => ui.find_by_id("css").await?.click().await?,
             "track" => {
@@ -84,10 +106,15 @@ pub async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
         ui.screenshot_full().await?.save(&frame)?;
         phases.push(json!({"op":op,"frame":frame,"state":read(&ui).await?}));
     }
+    let reference = if rail_case.is_some() {
+        "artifacts/scroll-area-rail-css-browser.json"
+    } else {
+        "tests/fixtures/scroll-area-direction-browser.json"
+    };
     std::fs::write(
         format!("{prefix}.json"),
         serde_json::to_string_pretty(
-            &json!({"style":style,"mode":mode,"scene":scene,"phases":phases,"capture_completed":true,"reference_sha256":format!("{:x}",Sha256::digest(std::fs::read("tests/fixtures/scroll-area-direction-browser.json")?)),"full_component_parity":false}),
+            &json!({"style":style,"mode":mode,"scene":scene,"phases":phases,"capture_completed":true,"reference_sha256":format!("{:x}",Sha256::digest(std::fs::read(reference)?)),"full_component_parity":false}),
         )?,
     )?;
     Ok(())

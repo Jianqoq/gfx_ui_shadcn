@@ -28,9 +28,15 @@ pub(super) fn measure(value: &mut ScrollBar, ctx: &mut SceneCtx) -> gfx_ui::erro
         c.0.viewport_direction.get_val()
     };
     let rtl = horizontal && behavior_direction == Direction::Rtl;
-    let css_rtl = s.direction == Direction::Rtl;
-    let root = ctx.tree.layout(value.inner.root.id())?;
-    let thumb = ctx.tree.layout(value.inner.thumb.id())?;
+    let root_node = ctx.tree.node(value.inner.root.id())?;
+    let thumb_node = ctx.tree.node(value.inner.thumb.id())?;
+    // The authored track direction sets logical insets and the default thumb direction.
+    // Taffy owns flex alignment, and an authored thumb direction takes precedence.
+    let direction = root_node.style().direction;
+    let mut changed = value.data.inline_direction.get_val() != direction;
+    value.data.inline_direction.set_if_changed(direction);
+    let root = root_node.layout();
+    let thumb = thumb_node.layout();
     let span = if horizontal {
         root.size.width
     } else {
@@ -43,7 +49,7 @@ pub(super) fn measure(value: &mut ScrollBar, ctx: &mut SceneCtx) -> gfx_ui::erro
     };
     // The source doubles margin-inline-start in horizontal orientation for Safari.
     let margin = if horizontal {
-        if css_rtl {
+        if thumb_node.style().direction.is_rtl() {
             thumb.margin.right * 2.
         } else {
             thumb.margin.left * 2.
@@ -69,7 +75,7 @@ pub(super) fn measure(value: &mut ScrollBar, ctx: &mut SceneCtx) -> gfx_ui::erro
         direction: value.data.direction.get_val(),
     }));
     let current = reference.is_current(rails, axis);
-    let mut changed = if current {
+    changed |= if current {
         rails.set_thumb_length(axis, geometry.length)
     } else if !rails.has_current(axis) {
         // The source computes the variable from the viewport when the object ref is empty.
