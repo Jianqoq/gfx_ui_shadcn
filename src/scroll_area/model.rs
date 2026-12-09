@@ -225,7 +225,7 @@ impl ScrollAreaContext {
         let m = s.maximum();
         s.offset = (x.clamp(0., m.0), y.clamp(0., m.1));
         let changed = previous != s.offset;
-        if adjust_motion && !self.viewport_motion().cancel_fling() && changed {
+        if adjust_motion && changed {
             self.viewport_motion().adjust(previous, s.offset);
         }
         if changed {

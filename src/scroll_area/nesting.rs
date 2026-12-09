@@ -48,12 +48,34 @@ pub(crate) struct ScrollViewport {
 pub(crate) struct ScrollViewports {
     sources: RefCell<HashMap<ElementId, Source>>,
     touch_barriers: RefCell<HashSet<ElementId>>,
-    touch_fling: Cell<Weak<Model>>,
+    touch_pan: Cell<Option<ElementId>>,
+    touch_fling: RefCell<Weak<Model>>,
 }
 
 impl ScrollViewports {
     pub fn window(ctx: &mut BuildContext) -> Weak<Self> {
         ctx.window_shared(Self::default)
+    }
+
+    pub(super) fn begin_touch_pan(&self, owner: ElementId) {
+        self.touch_pan.set(Some(owner));
+    }
+
+    pub(super) fn end_touch_pan(&self, owner: ElementId) {
+        if self.touch_pan.get() == Some(owner) {
+            self.touch_pan.set(None);
+        }
+    }
+
+    /// Like Chromium's default wheel gesture, viewport scrolling waits for the
+    /// window's touchscreen scroll to end. Explicit wheel handlers still get the input.
+    pub(super) fn touchscreen_scrolling(&self) -> bool {
+        self.touch_pan.get().is_some()
+            || self
+                .touch_fling
+                .borrow()
+                .upgrade()
+                .is_some_and(|model| ScrollAreaContext(model).viewport_motion().fling_active())
     }
 
     pub(super) fn start_touch_fling(
@@ -63,7 +85,7 @@ impl ScrollViewports {
         window: Option<(f32, f32)>,
     ) -> anyhow::Result<()> {
         if context.viewport_motion().fling(context, velocity, window)? {
-            self.touch_fling.set(Rc::downgrade(&context.0));
+            self.touch_fling.replace(Rc::downgrade(&context.0));
         }
         Ok(())
     }
@@ -89,7 +111,13 @@ impl ScrollViewports {
         let live = registry.upgrade().expect("window owns its viewport index");
         on_native_retire(ctx, viewport, move || {
             if let Some(registry) = registry.upgrade() {
-                registry.sources.borrow_mut().remove(&viewport_id);
+                let retired = registry.sources.borrow_mut().remove(&viewport_id);
+                registry.end_touch_pan(viewport_id);
+                if retired
+                    .is_some_and(|source| registry.touch_fling.borrow().ptr_eq(&source.context))
+                {
+                    registry.touch_fling.take();
+                }
             }
         })?;
         live.sources.borrow_mut().insert(
@@ -217,8 +245,43 @@ mod tests {
             registry
                 .start_touch_fling(&scroll, [0., 1000.], None)
                 .unwrap();
-            scroll.scroll_to(0., 20.).unwrap();
+            scroll.viewport_motion().cancel();
             assert!(!registry.interrupt_touch_fling());
+        });
+    }
+
+    #[test]
+    fn wheel_default_tracks_the_window_pan_and_live_fling_without_consuming_them() {
+        with_build_context(|ctx| {
+            let area = ScrollArea::<Rect>::build(ctx).unwrap();
+            let scroll = area.context();
+            let viewport = area.inner.viewport.id();
+            let root = area.inner.root.id();
+            let registry = ScrollViewports::window(ctx).upgrade().unwrap();
+            scroll.measure((200., 100.), (200., 500.)).unwrap();
+
+            assert!(!registry.touchscreen_scrolling());
+            registry.begin_touch_pan(viewport);
+            registry.end_touch_pan(root);
+            assert!(registry.touchscreen_scrolling());
+            registry.end_touch_pan(viewport);
+            assert!(!registry.touchscreen_scrolling());
+
+            registry
+                .start_touch_fling(&scroll, [0., 1000.], None)
+                .unwrap();
+            assert!(!ScrollViewports::default().touchscreen_scrolling());
+            assert!(registry.touchscreen_scrolling());
+            assert!(registry.touchscreen_scrolling());
+            assert!(registry.interrupt_touch_fling());
+            assert!(!registry.touchscreen_scrolling());
+
+            registry
+                .start_touch_fling(&scroll, [0., 1000.], None)
+                .unwrap();
+            assert!(registry.touchscreen_scrolling());
+            ctx.remove(viewport).unwrap();
+            assert!(!registry.touchscreen_scrolling());
         });
     }
 

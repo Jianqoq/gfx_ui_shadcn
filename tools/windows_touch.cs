@@ -73,6 +73,20 @@ public static class WindowsTouch
         Check(SendInput(1, new[] { input }, Marshal.SizeOf(typeof(MouseInputEvent))) == 1, "Mouse move");
     }
 
+    public static void Wheel(int horizontal, int vertical)
+    {
+        var input = new MouseInputEvent
+        {
+            type = 0,
+            mouse = new MouseInput
+            {
+                mouseData = unchecked((uint)(horizontal != 0 ? horizontal : vertical)),
+                flags = horizontal != 0 ? 0x1000u : 0x0800u,
+            },
+        };
+        Check(SendInput(1, new[] { input }, Marshal.SizeOf(typeof(MouseInputEvent))) == 1, "Mouse wheel");
+    }
+
     const uint Touch = 2;
     const uint NoTouchFeedback = 3;
     const uint ContactArea = 1;
@@ -147,6 +161,11 @@ public static class WindowsTouch
 
     public static void TimedTrace(int[] xs, int[] ys, int interval, int release)
     {
+        TimedTrace(xs, ys, interval, release, null);
+    }
+
+    public static void TimedTrace(int[] xs, int[] ys, int interval, int release, Action beforeRelease)
+    {
         if (xs.Length < 2 || xs.Length != ys.Length || interval <= 0 || release <= 0)
             throw new ArgumentException("A timed trace needs matching coordinates and valid timing");
 
@@ -162,6 +181,7 @@ public static class WindowsTouch
                 Check(InjectTouchInput(1, frame), "Timed touch sample");
                 sent++;
             }
+            if (beforeRelease != null) beforeRelease();
         }
         finally
         {

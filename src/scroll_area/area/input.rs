@@ -1,5 +1,5 @@
 //! Source viewport input and root pointer ancestry, independent of layout and attribute publication.
-use super::super::ScrollAreaContext;
+use super::super::{ScrollAreaContext, nesting::ScrollViewports};
 use crate::direction::Direction;
 use gfx_ui::{
     build::{BuildContext, Widget},
@@ -73,12 +73,17 @@ pub(super) fn install(
     // The viewport owns wheel scrolling. Sibling rails handle only their own axis;
     // putting this on the root incorrectly turns a horizontal-track Y wheel into content Y motion.
     let enabled = user_scroll.clone();
+    let scroll_viewports = ScrollViewports::window(ctx);
     viewport.on_wheel(ctx, move |e| {
         if !enabled.get_val() {
             return Ok(());
         }
         c.0.activity.input()?;
-        if e.event.modifiers.control_key() {
+        if e.event.modifiers.control_key()
+            || scroll_viewports
+                .upgrade()
+                .is_some_and(|viewports| viewports.touchscreen_scrolling())
+        {
             return Ok(());
         }
         let (x, y) = e.remaining_delta();

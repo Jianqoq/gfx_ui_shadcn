@@ -273,11 +273,14 @@ impl ViewportMotion {
         Ok(())
     }
 
-    pub fn cancel_fling(&self) -> bool {
-        let active = self
-            .segment
+    pub fn fling_active(&self) -> bool {
+        self.segment
             .get()
-            .is_some_and(|s| s.kind == SegmentKind::Fling);
+            .is_some_and(|s| s.kind == SegmentKind::Fling)
+    }
+
+    pub fn cancel_fling(&self) -> bool {
+        let active = self.fling_active();
         if active {
             self.cancel();
         }
@@ -444,6 +447,34 @@ mod tests {
                 .fling(&scroll, [0., 1000.], Some((540., 320.)))
                 .unwrap();
             assert!(motion.segment.get().is_none());
+        });
+    }
+
+    #[test]
+    fn explicit_scroll_during_a_fling_translates_its_remaining_path_on_both_axes() {
+        with_build_context(|ctx| {
+            let mut area = ScrollArea::<Rect>::build(ctx).unwrap();
+            area.width(px(238.)).height(px(158.));
+            area.content_mut().width(px(360.)).height(px(520.));
+            area.configure(ctx, &Theme::default(), Default::default())
+                .unwrap();
+            crate::test_frames::idle(area.as_mut(), ctx, (238., 158.)).unwrap();
+            let scroll = area.context();
+            let owner = area.inner.root.id();
+            let input = scroll.viewport_motion();
+            scroll.scroll_to(0., 85.).unwrap();
+            input
+                .fling(&scroll, [0., 1000.], Some((540., 320.)))
+                .unwrap();
+            seek(ctx, owner, 60);
+            let (_, y) = scroll.snapshot().unwrap().offset;
+            assert!(y > 85.);
+
+            scroll.scroll_to(40., y - 40.).unwrap();
+            assert!(input.fling_active());
+            seek(ctx, owner, 500);
+            assert_eq!(scroll.snapshot().unwrap().offset, (40., 234.));
+            assert!(!input.fling_active());
         });
     }
 

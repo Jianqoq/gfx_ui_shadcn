@@ -54,7 +54,7 @@ and the viewport's CSS direction determine the final velocity axes.
 Keyboard and touch inertia share the viewport's existing Motion binding. A fling samples
 the desktop curve before clamping each position against live scroll bounds. Reaching an
 edge keeps the original gesture owner. A new contact in the same window, keyboard
-navigation, direct scroll assignment and the instant motion policy can stop the fling.
+navigation and the instant motion policy can stop the fling.
 The instance retires the curve as soon as every moving axis hits its boundary.
 [Chromium velocity tracker](https://chromium.googlesource.com/chromium/src/+/main/ui/events/velocity_tracker/velocity_tracker.cc)
 [Chromium desktop deceleration curve](https://chromium.googlesource.com/chromium/src/+/main/ui/events/gestures/physics_based_fling_curve.cc)
@@ -79,6 +79,11 @@ for its 8 px discrepancy.
 
 Simultaneous gestures, prediction, mixed input sequences and real monitor DPI transitions
 require separate acceptance.
+
+A held two-contact probe starts with a 40 px single-finger move and adds a second contact.
+Moving the two fingers together another 48 px advances Chromium to 73 px. Windows stays
+at 25 px because the second contact cancels the renderer's primary-touch stream. With
+the two contacts moving in opposing directions, both runtimes stay at 25 px.
 
 [Chromium scroll prediction](https://chromium-review.googlesource.com/c/chromium/src/+/7676337)
 [Windows and Chromium offsets](screenshots/scroll-area-fling/evidence.json)
@@ -123,4 +128,46 @@ cargo build --release --locked --features dx12 --example scroll_area_focus
 ./tools/capture_scroll_area_touch.ps1 -Executable target/release/examples/scroll_area_focus.exe -Interruptions
 python tools/compare_scroll_area_fling.py --interruptions
 python tools/compare_scroll_area_fling.py --interruptions --without-prediction
+```
+
+## Wheel input during touchscreen scrolling
+
+When a recognized touch pan or its inertia owns scrolling, Chromium delivers wheel input
+to raw listeners and skips generating the default wheel gesture. That applies to other
+viewports in the same window as well. An unrecognized contact and a completed fling both
+allow ordinary wheel scrolling.
+[Chromium wheel-to-gesture routing](https://chromium.googlesource.com/chromium/src/+/main/components/input/mouse_wheel_event_queue.cc)
+
+Native Scroll Area previously sent the viewport's wheel delta into an immediate offset
+assignment. In the original vertical trace the wheel cut the fling short and moved the
+viewport to 129 px. Chromium continued to the uninterrupted 274 px. The window registry
+now records the recognized touch pan and tracks the live fling. Viewport wheel handlers
+skip their default scroll while either is active, leaving the delta available to raw
+handlers. Release, cancellation, hiding, and retirement retire the pan owner.
+
+Base UI's scrollbar listener directly sets an axis offset when it handles a wheel. Those
+assignments and other explicit position updates shift the active motion by the applied
+distance. The existing Motion curve carries on from the new offset. The horizontal rail can
+move its own axis while vertical inertia continues. The window registry can still interrupt
+that inertia on the next touch.
+[Base UI 1.6.0 scrollbar listener](https://github.com/mui/base-ui/blob/v1.6.0/packages/react/src/scroll-area/scrollbar/ScrollAreaScrollbar.tsx)
+
+Windows and Chromium matched all 32 settled paths with prediction disabled across
+Nova and Vega in light and dark mode. The original viewport finished at 274 px with
+a wheel during its fling. Applying that wheel to the vertical rail finished at
+234 px, while the horizontal rail moved to x=40 px and retained the vertical 274 px
+endpoint. A second viewport kept y=100 px during the first viewport's fling and moved
+to 60 px when the wheel arrived after completion. Chromium's default prediction
+produced a maximum 8 px offset difference in this matrix.
+The Windows recorder lets the mouse move publish its target before sending the wheel.
+Four additional vertical-rail runs reached the same 234 px endpoint.
+[Wheel delivery and settled offsets](screenshots/scroll-area-fling/mixed-wheel-evidence.json)
+
+```powershell
+node reference/capture-scroll-area-fling.mjs --mixed-wheel
+node reference/capture-scroll-area-fling.mjs --mixed-wheel --without-prediction
+cargo build --release --locked --features dx12 --example scroll_area_focus
+./tools/capture_scroll_area_touch.ps1 -Executable target/release/examples/scroll_area_focus.exe -MixedWheel
+python tools/compare_scroll_area_fling.py --mixed-wheel
+python tools/compare_scroll_area_fling.py --mixed-wheel --without-prediction
 ```

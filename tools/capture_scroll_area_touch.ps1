@@ -1,4 +1,4 @@
-param([Parameter(Mandatory = $true)][string]$Executable, [string]$CaseId, [switch]$Fling, [switch]$Interruptions)
+param([Parameter(Mandatory = $true)][string]$Executable, [string]$CaseId, [switch]$Fling, [switch]$Interruptions, [switch]$MixedWheel)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
@@ -10,9 +10,9 @@ $element = [System.Windows.Automation.AutomationElement]
 $scope = [System.Windows.Automation.TreeScope]::Descendants
 $exe = (Resolve-Path -LiteralPath $Executable).Path
 $root = Split-Path -Parent $PSScriptRoot
-$timed = $Fling -or $Interruptions
-$fixture = if ($timed) { 'fling' } else { 'touch' }
-$matrix = if ($Interruptions) { 'fling-interruptions' } else { $fixture }
+$timed = $Fling -or $Interruptions -or $MixedWheel
+$fixture = if ($MixedWheel) { 'wheel' } elseif ($timed) { 'fling' } else { 'touch' }
+$matrix = if ($MixedWheel) { 'mixed-wheel' } elseif ($Interruptions) { 'fling-interruptions' } else { $fixture }
 $cases = Get-Content -LiteralPath (Join-Path $root "tests/fixtures/scroll-area-$fixture-cases.json") -Raw | ConvertFrom-Json
 $cases = @($cases | Where-Object { [bool]$_.interrupt -eq [bool]$Interruptions })
 if ($CaseId) { $cases = @($cases | Where-Object id -eq $CaseId) }
@@ -74,10 +74,20 @@ function Measure-Touch($Case, [string]$Style, [string]$Mode) {
         $rtl = $Case.fixture.EndsWith('rtl')
         $inner = if ($nested) { Find-Part $window 'inner' } else { $null }
         $innerBody = if ($nested) { Find-Part $window 'inner-body' } else { $null }
+        $peer = if ($Case.peer) { Find-Part $window 'peer' } else { $null }
+        $peerBody = if ($peer) { Find-Part $window 'peer-body' } else { $null }
+        if ($Case.peer -and (!$peer -or !$peerBody)) { throw 'Scroll Area peer providers missing' }
         $value = $setup.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern)
         function Read-State {
             $innerOffset = if ($nested) { @(Read-Offset $inner $innerBody $rtl $scale) } else { $null }
-            [ordered]@{ outer = @(Read-Offset $outer $body $rtl $scale); inner = $innerOffset; activations = [int]$value.Current.Value }
+            $state = [ordered]@{ outer = @(Read-Offset $outer $body $rtl $scale); inner = $innerOffset }
+            if ($MixedWheel) {
+                $state.peer = if ($peer) { @(Read-Offset $peer $peerBody $false $scale) } else { $null }
+                $state.wheelEvents = [int]$value.Current.Value
+            } else {
+                $state.activations = [int]$value.Current.Value
+            }
+            $state
         }
         $initial = Read-State
         $bounds = if ($nested) { $inner.Current.BoundingRectangle } else { $outer.Current.BoundingRectangle }
@@ -89,7 +99,24 @@ function Measure-Touch($Case, [string]$Style, [string]$Mode) {
         if ($hit.Current.ProcessId -ne $process.Id -or [WindowsTouch]::GetForegroundWindow() -ne $process.MainWindowHandle) {
             throw "Fixture does not own the foreground touch point for $Style $Mode $($Case.id)"
         }
-        $state = @{ held = $null }
+        $state = @{ held = $null; wheel = $null }
+        function Invoke-MixedWheel {
+            Start-Sleep -Milliseconds $Case.wheel.after
+            $before = Read-State
+            $view = if ($Case.wheel.part -eq 'peer') { $peer } else { $outer }
+            $bounds = $view.Current.BoundingRectangle
+            $x = $bounds.X + $(if ($Case.wheel.part -eq 'vertical') { $bounds.Width - 5 * $scale } else { $bounds.Width / 2 })
+            $y = $bounds.Y + $(if ($Case.wheel.part -eq 'horizontal') { $bounds.Height - 5 * $scale } else { $bounds.Height / 2 })
+            if ($element::FromPoint([Windows.Point]::new($x, $y)).Current.ProcessId -ne $process.Id -or
+                [WindowsTouch]::GetForegroundWindow() -ne $process.MainWindowHandle) { throw 'Wheel point outside fixture' }
+            [WindowsTouch]::MoveMouse([int]$x, [int]$y)
+            # Let the move publish the position that native wheel dispatch reads.
+            Start-Sleep -Milliseconds 32
+            if ([WindowsTouch]::GetForegroundWindow() -ne $process.MainWindowHandle) { throw 'Fixture lost focus before wheel' }
+            [WindowsTouch]::Wheel(3 * $Case.wheel.delta[0], -3 * $Case.wheel.delta[1])
+            Start-Sleep -Milliseconds 50
+            $state.wheel = [ordered]@{before = $before; after = (Read-State) }
+        }
         $interruption = $null
         if ($timed) {
             if ($Interruptions) {
@@ -100,7 +127,8 @@ function Measure-Touch($Case, [string]$Style, [string]$Mode) {
                     throw "Fixture does not own interruption point for $($Case.id)"
                 }
             }
-            [WindowsTouch]::TimedTrace($xs, $ys, $Case.interval, $Case.release)
+            $duringContact = if ($MixedWheel -and $Case.wheel.duringContact) { [Action]{ Invoke-MixedWheel } } else { $null }
+            [WindowsTouch]::TimedTrace($xs, $ys, $Case.interval, $Case.release, $duringContact)
             if ($Interruptions) {
                 Start-Sleep -Milliseconds 75
                 $before = Read-State
@@ -108,7 +136,8 @@ function Measure-Touch($Case, [string]$Style, [string]$Mode) {
                 Start-Sleep -Milliseconds 50
                 $interruption = [ordered]@{ before = $before; after = (Read-State); followup = $null }
             }
-            Start-Sleep -Milliseconds $(if ($Interruptions) { 650 } else { 2300 })
+            if ($MixedWheel -and !$Case.wheel.duringContact) { Invoke-MixedWheel }
+            Start-Sleep -Milliseconds $(if ($Interruptions -or $MixedWheel) { 650 } else { 2300 })
         } else {
             $duration = if ($xs.Length -eq 1) { 45 } else { 55 }
             $hold = if ($xs.Length -eq 1) { 0 } else { 3 }
@@ -117,6 +146,7 @@ function Measure-Touch($Case, [string]$Style, [string]$Mode) {
         }
         if ([WindowsTouch]::GetForegroundWindow() -ne $process.MainWindowHandle) { throw 'Fixture lost the foreground during its touch trace' }
         $result = [ordered]@{ style = $Style; mode = $Mode; id = $Case.id; dpi = $dpi; initial = $initial; held = $state.held; settled = (Read-State) }
+        if ($MixedWheel) { $result.wheel = $state.wheel }
         if ($Interruptions) {
             if ($Case.interruptButton) {
                 [WindowsTouch]::Tap($tapX, $tapY)

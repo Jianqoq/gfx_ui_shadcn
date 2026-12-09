@@ -7,7 +7,9 @@ import './generate-scroll-area.mjs';
 const root = import.meta.dirname;
 const repo = path.resolve(root, '..');
 const interruptions = process.argv.includes('--interruptions');
-const fixtures = JSON.parse(await fs.readFile(path.join(repo, 'tests/fixtures/scroll-area-fling-cases.json'), 'utf8'));
+const mixedWheel = process.argv.includes('--mixed-wheel');
+const fixturePath = mixedWheel ? 'scroll-area-wheel-cases.json' : 'scroll-area-fling-cases.json';
+const fixtures = JSON.parse(await fs.readFile(path.join(repo, 'tests/fixtures', fixturePath), 'utf8'));
 const cases = fixtures.filter(scenario => Boolean(scenario.interrupt) === interruptions);
 const raw = process.argv.includes('--without-prediction');
 const server = await createServer({
@@ -43,6 +45,16 @@ try {
         const viewport = name => document.querySelector(`[data-testid=${name}] > [data-slot=scroll-area-viewport]`);
         const outer = viewport('outer');
         const inner = viewport('inner');
+        let peer;
+        if (scenario.peer) {
+          peer = document.createElement('div');
+          peer.style.cssText = 'position:absolute;left:310px;top:30px;width:150px;height:140px;overflow:auto';
+          const body = document.createElement('div');
+          body.style.cssText = 'width:230px;height:500px';
+          peer.append(body);
+          document.body.append(peer);
+          peer.scrollTo(...scenario.peer);
+        }
         const sign = scenario.fixture.endsWith('rtl') ? -1 : 1;
         outer.scrollTo(sign * scenario.outer[0], scenario.outer[1]);
         if (scenario.inner) inner.scrollTo(...scenario.inner);
@@ -67,7 +79,23 @@ try {
           document.body.append(button);
           if (document.elementFromPoint(...interrupt) !== button) throw new Error('Interruption target missed button');
         }
-        const state = () => ({outer: offset(outer), inner: offset(inner), activations});
+        let wheelEvents = 0;
+        if (scenario.wheel) {
+          document.addEventListener('wheel', () => wheelEvents++, {capture: true, passive: true});
+        }
+        const state = () => ({
+          outer: offset(outer), inner: offset(inner),
+          ...(scenario.wheel ? {peer: offset(peer), wheelEvents} : {activations}),
+        });
+        const wheelPoint = () => {
+          const {part} = scenario.wheel;
+          const target = part === 'peer' ? peer : part === 'viewport' ? outer
+            : outer.parentElement.querySelector(`[data-slot=scroll-area-scrollbar][data-orientation=${part}]`);
+          const r = target.getBoundingClientRect();
+          const point = [r.x + r.width / 2, r.y + r.height / 2];
+          if (!target.contains(document.elementFromPoint(...point))) throw new Error(`Wheel missed the ${part}`);
+          return point;
+        };
         const events = [];
         const trail = [];
         for (const type of ['touchstart', 'touchmove', 'touchend']) {
@@ -76,7 +104,7 @@ try {
         for (const node of [outer, inner].filter(Boolean)) {
           node.addEventListener('scroll', () => trail.push([performance.now(), state()]));
         }
-        window.flingCapture = () => ({state: state(), events, trail});
+        window.flingCapture = () => ({state: state(), events, trail, wheelPoint});
         return {origin: [bounds.x + scenario.origin[0], bounds.y + scenario.origin[1]], interrupt};
       }, scenario);
       const initial = await page.evaluate(() => window.flingCapture().state);
@@ -91,8 +119,22 @@ try {
         });
       }
       const end = start + (scenario.path.length - 1) * scenario.interval + scenario.release;
+      let wheel;
+      const injectWheel = async () => {
+        await page.waitForTimeout(scenario.wheel.after);
+        const {state: before, point: [x, y]} = await page.evaluate(() => {
+          const {state, wheelPoint} = window.flingCapture();
+          return {state, point: wheelPoint()};
+        });
+        const [deltaX, deltaY] = scenario.wheel.delta;
+        await cdp.send('Input.dispatchMouseEvent', {type: 'mouseWheel', x, y, deltaX, deltaY});
+        await page.waitForTimeout(50);
+        wheel = {before, after: await page.evaluate(() => window.flingCapture().state)};
+      };
+      if (scenario.wheel?.duringContact) await injectWheel();
       if (end > Date.now()) await page.waitForTimeout(end - Date.now());
       await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: [], timestamp: end / 1000});
+      if (scenario.wheel && !scenario.wheel.duringContact) await injectWheel();
       let interruption;
       const tap = async ([x, y]) => {
         await cdp.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{id: 8, x, y}]});
@@ -107,7 +149,7 @@ try {
         const after = await page.evaluate(() => window.flingCapture().state);
         interruption = {before, after, followup: null};
       }
-      await page.waitForTimeout(interruption ? 650 : 2300);
+      await page.waitForTimeout(interruption || mixedWheel ? 650 : 2300);
       const {state: settled, events, trail} = await page.evaluate(() => window.flingCapture());
       if (scenario.interruptButton) {
         await tap(points.interrupt);
@@ -115,13 +157,13 @@ try {
         interruption.followup = await page.evaluate(() => window.flingCapture().state);
       }
       if (navigations !== navigation) throw new Error(`Scroll Area reloaded during ${style} ${mode} ${scenario.id}`);
-      reports.push({style, mode, id: scenario.id, initial, settled, interruption, events, trail});
+      reports.push({style, mode, id: scenario.id, initial, settled, interruption, wheel, events, trail});
       console.log(style, mode, scenario.id, settled);
     }
     await page.close();
   }
   await fs.mkdir(path.join(repo, 'artifacts'), {recursive: true});
-  const matrix = interruptions ? 'fling-interruptions' : 'fling';
+  const matrix = mixedWheel ? 'mixed-wheel' : interruptions ? 'fling-interruptions' : 'fling';
   const output = `artifacts/scroll-area-${matrix}-browser${raw ? '-raw' : ''}.json`;
   await fs.writeFile(path.join(repo, output), JSON.stringify({browser: await browser.version(), reports}, null, 2) + '\n');
 } finally {

@@ -34,6 +34,7 @@ const FIXTURES: &str = include_str!("../tests/fixtures/scroll-area-focus-cases.j
 const REFERENCE: &str = "tests/fixtures/scroll-area-focus-browser.json";
 const TOUCH_CASES: &str = include_str!("../tests/fixtures/scroll-area-touch-cases.json");
 const FLING_CASES: &str = include_str!("../tests/fixtures/scroll-area-fling-cases.json");
+const WHEEL_CASES: &str = include_str!("../tests/fixtures/scroll-area-wheel-cases.json");
 
 fn choice() -> (String, String, String) {
     (
@@ -72,7 +73,7 @@ struct Body {
     inner: ScrollArea<InnerBody>,
 }
 
-#[component(hierarchy:root {scope setup interrupt})]
+#[component(hierarchy:root {scope setup interrupt peer})]
 struct Scene {
     #[child]
     root: Rect,
@@ -82,6 +83,8 @@ struct Scene {
     setup: Button,
     #[child]
     interrupt: Button,
+    #[child]
+    peer: ScrollArea<Rect>,
 }
 
 fn place(widget: &mut impl StyleExt, [x, y, width, height]: [f32; 4]) {
@@ -129,7 +132,7 @@ impl WidgetInit for Scene {
         let touch = std::env::var("SHADCN_SCROLL_TOUCH")
             .ok()
             .map(|id| {
-                for cases in [TOUCH_CASES, FLING_CASES] {
+                for cases in [TOUCH_CASES, FLING_CASES, WHEEL_CASES] {
                     if let Some(case) = serde_json::from_str::<Vec<Value>>(cases)?
                         .into_iter()
                         .find(|case| case["id"] == id)
@@ -247,6 +250,26 @@ impl WidgetInit for Scene {
         let start_inner = touch.as_ref().and_then(|touch| {
             (!touch["inner"].is_null()).then(|| dimensions::<2>(&touch["inner"]))
         });
+        let start_peer = touch
+            .as_ref()
+            .and_then(|touch| (!touch["peer"].is_null()).then(|| dimensions::<2>(&touch["peer"])));
+        let peer_scroll = self.peer.context();
+        self.peer.visible(start_peer.is_some());
+        if start_peer.is_some() {
+            configure_area(
+                &mut self.peer,
+                ctx,
+                &theme,
+                dir,
+                "peer",
+                [310., 30., 150., 140.],
+            )?;
+            self.peer
+                .content_mut()
+                .width(px(230.))
+                .height(px(500.))
+                .automation_id("peer-body");
+        }
         self.setup.configure(
             ctx,
             &theme,
@@ -266,6 +289,9 @@ impl WidgetInit for Scene {
                     if let Some([x, y]) = start_inner {
                         inner_scroll.scroll_to(x, y)?;
                     }
+                    if let Some([x, y]) = start_peer {
+                        peer_scroll.scroll_to(x, y)?;
+                    }
                 }
                 Ok(())
             }),
@@ -277,6 +303,23 @@ impl WidgetInit for Scene {
             .automation_id("setup");
         if touch.is_some() {
             self.setup.root.semantic_value(&activation);
+        }
+        if touch
+            .as_ref()
+            .is_some_and(|touch| !touch["wheel"].is_null())
+        {
+            let value = gfx_ui::var::State::new("0".to_owned());
+            let count = std::rc::Rc::new(std::cell::Cell::new(0));
+            for listener in [body.root.as_mut(), self.peer.content_mut()] {
+                let value = value.clone();
+                let count = count.clone();
+                listener.on_wheel(ctx, move |_| {
+                    count.set(count.get() + 1);
+                    value.set(count.get().to_string());
+                    Ok(())
+                });
+            }
+            self.setup.root.semantic_value(&value);
         }
         let interrupt_button = touch
             .as_ref()

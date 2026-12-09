@@ -16,7 +16,7 @@ use gfx_ui::{
 };
 use std::{
     cell::{Cell, RefCell},
-    rc::Rc,
+    rc::{Rc, Weak},
     time::Duration,
 };
 
@@ -26,13 +26,16 @@ const RAIL_CHANNEL: f64 = TOUCH_SLOP * 1.5 * 3.;
 
 pub(super) struct TouchPan {
     observer: TouchObserver,
+    registry: Weak<ScrollViewports>,
+    owner: ElementId,
     window: Rc<Cell<Option<(f32, f32)>>>,
     gesture: Rc<RefCell<Option<Pan>>>,
 }
 
 impl TouchPan {
     pub fn install(ctx: &mut BuildContext, owner: ElementId) -> gfx_ui::errors::Result<Self> {
-        let registry = ScrollViewports::window(ctx);
+        let scroll_viewports = ScrollViewports::window(ctx);
+        let registry = scroll_viewports.clone();
         let gesture = Rc::new(RefCell::<Option<Pan>>::new(None));
         let input = gesture.clone();
         let window: Rc<Cell<Option<(f32, f32)>>> = Rc::default();
@@ -61,6 +64,9 @@ impl TouchPan {
                     if let Some(movement) = movement {
                         if movement.claim {
                             event.contact().claim();
+                            if let Some(registry) = registry.upgrade() {
+                                registry.begin_touch_pan(owner);
+                            }
                         }
                         if let Some((context, offset)) = movement.scroll {
                             context.viewport_motion().cancel();
@@ -71,20 +77,26 @@ impl TouchPan {
                 }
                 TouchPhase::Ended => {
                     let pan = input.take();
-                    if let Some((context, velocity)) = pan.and_then(|pan| pan.release(time))
-                        && let Some(registry) = registry.upgrade()
-                    {
-                        registry.start_touch_fling(&context, velocity, window_size.get())?;
+                    if let Some(registry) = registry.upgrade() {
+                        registry.end_touch_pan(owner);
+                        if let Some((context, velocity)) = pan.and_then(|pan| pan.release(time)) {
+                            registry.start_touch_fling(&context, velocity, window_size.get())?;
+                        }
                     }
                 }
                 TouchPhase::Cancelled => {
                     input.replace(None);
+                    if let Some(registry) = registry.upgrade() {
+                        registry.end_touch_pan(owner);
+                    }
                 }
             }
             Ok(())
         })?;
         Ok(Self {
             observer,
+            registry: scroll_viewports,
+            owner,
             gesture,
             window,
         })
@@ -92,8 +104,11 @@ impl TouchPan {
 
     pub fn prepare(&self, enabled: bool, window: Option<(f32, f32)>) {
         self.window.set(window);
-        if !enabled {
-            self.gesture.replace(None);
+        if !enabled
+            && self.gesture.take().is_some()
+            && let Some(registry) = self.registry.upgrade()
+        {
+            registry.end_touch_pan(self.owner);
         }
         self.observer.set_enabled(enabled);
     }

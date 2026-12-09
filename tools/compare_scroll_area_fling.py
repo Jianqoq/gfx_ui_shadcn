@@ -37,13 +37,34 @@ def check_interruption(row, case):
         raise SystemExit(f"Nested interruption moved its outer viewport: {row}")
 
 
+def check_wheel(row, case, *, native, compare_offsets):
+    before = row["wheel"]["before"]
+    settled = row["settled"]
+    part = case["wheel"]["part"]
+    # The native observers sit on content. A rail directly handles the wheel over its own
+    # track. Chromium observes the raw event on the document regardless of its target.
+    deliveries = 0 if native and part in ("horizontal", "vertical") else 1
+    if before["wheelEvents"] != 0 or settled["wheelEvents"] != deliveries:
+        raise SystemExit(f"Unexpected raw wheel delivery: {row}")
+    offsets = {axis: settled[axis] for axis in ("outer", "peer")}
+    if compare_offsets and offsets != case["settled"]:
+        raise SystemExit(f"Incorrect wheel and touch offsets: {row}")
+    if not case["wheel"].get("duringContact") and case["wheel"]["after"] == 80:
+        if not 85 < before["outer"][1] < 274:
+            raise SystemExit(f"Wheel was sent outside the active fling: {row}")
+    return offsets
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--without-prediction", action="store_true")
-    parser.add_argument("--interruptions", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--interruptions", action="store_true")
+    mode.add_argument("--mixed-wheel", action="store_true")
     args = parser.parse_args()
+    fixture_path = "wheel" if args.mixed_wheel else "fling"
     fixture = {
-        case["id"]: case for case in read("tests/fixtures/scroll-area-fling-cases.json")
+        case["id"]: case for case in read(f"tests/fixtures/scroll-area-{fixture_path}-cases.json")
         if ("interrupt" in case) == args.interruptions
     }
     expected = {
@@ -53,7 +74,7 @@ def main():
         for case in fixture
     }
     profile = "-raw" if args.without_prediction else ""
-    matrix = "fling-interruptions" if args.interruptions else "fling"
+    matrix = "mixed-wheel" if args.mixed_wheel else "fling-interruptions" if args.interruptions else "fling"
     browser = read(f"artifacts/scroll-area-{matrix}-browser{profile}.json")
     native = by_case(read(f"artifacts/scroll-area-{matrix}-native.json")["reports"])
     reference = by_case(browser["reports"])
@@ -80,6 +101,14 @@ def main():
                 check_interruption(measurement, fixture[key[2]])
             row["windows_interruption"] = actual["interruption"]
             row["chromium_interruption"] = chromium["interruption"]
+        if args.mixed_wheel:
+            spec = fixture[key[2]]
+            row["windows"] = check_wheel(actual, spec, native=True, compare_offsets=True)
+            row["chromium"] = check_wheel(
+                chromium, spec, native=False, compare_offsets=args.without_prediction,
+            )
+            row["windows_wheel"] = actual["wheel"]
+            row["chromium_wheel"] = chromium["wheel"]
         rows.append(row)
     different = sum(row["windows"] != row["chromium"] for row in rows)
     summary = {
@@ -94,6 +123,8 @@ def main():
     output.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     if args.interruptions:
         print(f"{len(rows)} input paths stopped in both runtimes; {different} different stop positions")
+    elif args.mixed_wheel:
+        print(f"{len(rows)} mixed wheel paths; {different} settled offset differences")
     else:
         print(f"{len(rows)} input paths, {different} settled differences")
     if args.without_prediction and not args.interruptions and different:

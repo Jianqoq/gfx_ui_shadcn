@@ -1,0 +1,10 @@
+[
+  {"id":"wheel-during-fling","fixture":"far","outer":[0,0],"origin":[141,128],"path":[[0,0],[0,-20],[0,-40],[0,-60],[0,-80],[0,-100]],"interval":20,"release":9,"wheel":{"part":"viewport","after":80,"delta":[0,-40]},"settled":{"outer":[0,274],"peer":null}},
+  {"id":"wheel-during-pan","fixture":"far","outer":[0,0],"origin":[141,128],"path":[[0,0],[0,-20],[0,-40],[0,-60],[0,-80],[0,-100]],"interval":20,"release":250,"wheel":{"part":"viewport","duringContact":true,"after":75,"delta":[0,-40]},"settled":{"outer":[0,85],"peer":null}},
+  {"id":"wheel-before-slop","fixture":"far","outer":[0,85],"origin":[141,128],"path":[[0,0],[0,-4],[0,-8]],"interval":20,"release":250,"wheel":{"part":"viewport","duringContact":true,"after":75,"delta":[0,-40]},"settled":{"outer":[0,45],"peer":null}},
+  {"id":"wheel-after-fling","fixture":"far","outer":[0,0],"origin":[141,128],"path":[[0,0],[0,-20],[0,-40],[0,-60],[0,-80],[0,-100]],"interval":20,"release":9,"wheel":{"part":"viewport","after":650,"delta":[0,-40]},"settled":{"outer":[0,234],"peer":null}},
+  {"id":"wheel-peer-during-fling","fixture":"far","outer":[0,0],"peer":[0,100],"origin":[141,128],"path":[[0,0],[0,-20],[0,-40],[0,-60],[0,-80],[0,-100]],"interval":20,"release":9,"wheel":{"part":"peer","after":80,"delta":[0,-40]},"settled":{"outer":[0,274],"peer":[0,100]}},
+  {"id":"wheel-peer-after-fling","fixture":"far","outer":[0,0],"peer":[0,100],"origin":[141,128],"path":[[0,0],[0,-20],[0,-40],[0,-60],[0,-80],[0,-100]],"interval":20,"release":9,"wheel":{"part":"peer","after":650,"delta":[0,-40]},"settled":{"outer":[0,274],"peer":[0,60]}},
+  {"id":"wheel-vertical-rail","fixture":"far","outer":[0,0],"origin":[141,128],"path":[[0,0],[0,-20],[0,-40],[0,-60],[0,-80],[0,-100]],"interval":20,"release":9,"wheel":{"part":"vertical","after":80,"delta":[0,-40]},"settled":{"outer":[0,234],"peer":null}},
+  {"id":"wheel-horizontal-rail","fixture":"far","outer":[0,0],"origin":[141,128],"path":[[0,0],[0,-20],[0,-40],[0,-60],[0,-80],[0,-100]],"interval":20,"release":9,"wheel":{"part":"horizontal","after":80,"delta":[40,0]},"settled":{"outer":[40,274],"peer":null}}
+]
