@@ -1,4 +1,6 @@
 //! Real native layout acceptance, independent of the controller's browser-oracle replay.
+mod clips;
+
 use super::*;
 use crate::message_scroller::geometry::Scrollable;
 use crate::message_scroller::{MessageScrollerItem, MessageScrollerItemProps};

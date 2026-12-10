@@ -22,7 +22,7 @@ use body::{Body, ClientClip};
 use fade::BottomFade;
 use gfx_ui::{
     Color,
-    build::{BuildContext, Recording, RenderCtx, Widget},
+    build::{BuildContext, Recording, RenderCtx, SceneInfo, Widget},
     elements::{GeometryHandle, Rect, ScrollBarX, ScrollBarY},
     ids::ElementId,
     layout::StyleExt,
@@ -32,7 +32,7 @@ use gfx_ui::{
     },
     macros::{WidgetTrace, component},
     prelude::*,
-    scene::scene_ctx::SceneCtx,
+    scene::scene_ctx::{PresentationFrame, SceneCtx},
     semantics::SemanticRole,
     var::{State, StateCell, VarCellArg},
 };
@@ -69,6 +69,7 @@ pub struct MessageScrollerViewport<C: Widget + StyleExt + 'static = MessageScrol
     attributes: State<data::Attributes>,
     reading: data::Reading,
     geometry: GeometryHandle,
+    visibility_geometry: Option<PresentationFrame>,
     position: StateCell<f32>,
     inline_range: StateCell<InlineRange>,
     hovered: StateCell<bool>,
@@ -219,6 +220,7 @@ fn build<C: Widget + StyleExt + 'static>(
             attributes,
             reading,
             geometry,
+            visibility_geometry: None,
             position,
             inline_range,
             hovered,
@@ -282,6 +284,25 @@ fn after<C: Widget + StyleExt + 'static>(
 ) -> gfx_ui::errors::Result<bool> {
     measure::update(v, ctx)
 }
+fn scene<C: Widget + StyleExt + 'static>(
+    v: &mut MessageScrollerViewport<C>,
+    ctx: &mut SceneCtx,
+) -> gfx_ui::errors::Result<SceneInfo> {
+    if v.provider
+        .as_ref()
+        .is_some_and(|provider| provider.0.visibility_readers.get() > 0)
+    {
+        let frame = v
+            .visibility_geometry
+            .get_or_insert_with(PresentationFrame::default);
+        ctx.capture_presentation(v.inner.id(), frame, |child| {
+            v.inner.after_compute_layout(child)
+        })
+    } else {
+        v.visibility_geometry = None;
+        v.inner.after_compute_layout(ctx)
+    }
+}
 fn render<C: Widget + StyleExt + 'static>(
     viewport: &mut MessageScrollerViewport<C>,
     ctx: &mut RenderCtx,
@@ -310,7 +331,7 @@ fn portal_render<C: Widget + StyleExt + 'static>(
     }
     viewport.inner.render_portals(ctx)
 }
-native_alias!([<C:Widget+StyleExt+'static>] MessageScrollerViewport<C> => Surface<C>,build:build,before:before,hit:hit,after:after,portal_hit:portal_hit,render:render,portal_render:portal_render);
+native_alias!([<C:Widget+StyleExt+'static>] MessageScrollerViewport<C> => Surface<C>,build:build,before:before,hit:hit,scene:scene,after:after,portal_hit:portal_hit,render:render,portal_render:portal_render);
 impl<C: Widget + StyleExt + 'static> MessageScrollerViewport<C> {
     fn is_pending(&self) -> bool {
         self.provider

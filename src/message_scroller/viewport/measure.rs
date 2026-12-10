@@ -1,5 +1,6 @@
 //! Real native measurements. Natural transcript geometry excludes generated tail space;
 //! physical overflow is read only after that space has participated in ordinary layout.
+use super::visibility::{ClipProjection, Observed};
 use super::*;
 use crate::message_scroller::{
     Change,
@@ -177,17 +178,34 @@ pub(super) fn update<C: Widget + StyleExt + 'static>(
     let (rows, targets, observed) = {
         let build = ctx.build_context();
         let geometries = provider.0.geometries.borrow();
-        let children = build.tree.node(content)?.child_ids();
+        let content_node = build.tree.node(content)?;
+        let children = content_node.child_ids();
         let capacity = children.size_hint().0;
         let mut rows = Vec::with_capacity(capacity);
-        let mut observed = (provider.0.visibility_readers.get() > 0)
-            .then(|| super::visibility::Observed::new(capacity));
+        let projection = v
+            .visibility_geometry
+            .as_ref()
+            .filter(|_| provider.0.visibility_readers.get() > 0)
+            .map(|frame| ClipProjection {
+                frame,
+                viewport: v.id(),
+                to_window: viewport.transform,
+                to_viewport: inverse,
+            });
+        let mut observed = projection.as_ref().map(|_| Observed::new(capacity));
+        let direct_clips: Vec<_> = projection.as_ref().map_or_else(Vec::new, |projection| {
+            projection.clips(content_node.ancestors()).collect()
+        });
         for id in children {
             if Some(id) != provider.0.spacer.get() && v.reading.is_mounted(&build, id) {
                 let (item, bounds) = row(v, &build, id, geometries.get(&id), inverse, rendered.y)?;
                 rows.push(item);
-                if let Some(observed) = &mut observed {
-                    observed.direct.push(bounds.map(|bounds| bounds + rendered));
+                if let (Some(observed), Some(projection)) = (&mut observed, &projection) {
+                    observed.direct.push(
+                        projection
+                            .bounds(id, bounds, direct_clips.iter().copied())
+                            .map(|bounds| bounds + rendered),
+                    );
                 }
             }
         }
@@ -205,7 +223,10 @@ pub(super) fn update<C: Widget + StyleExt + 'static>(
             {
                 let (item, bounds) = row(v, &build, id, Some(source), inverse, rendered.y)?;
                 targets.insert(id, item);
-                if let (Some(observed), Some(bounds)) = (&mut observed, bounds) {
+                if let (Some(observed), Some(projection)) = (&mut observed, &projection)
+                    && let Some(bounds) =
+                        projection.bounds(id, bounds, projection.clips(node.ancestors().skip(1)))
+                {
                     observed.nested.push((id, bounds + rendered));
                 }
             }

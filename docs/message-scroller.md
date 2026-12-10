@@ -426,6 +426,27 @@ states across Nova and Vega in light and dark modes. The final four windows reta
 frames. The workspace passed 940 release tests, with five existing ignores. Source installation,
 format and strict all-target Clippy passed.
 
+### Intermediate container clipping
+
+Visibility used the registered target's border box and the scrollport, which kept an ID visible
+even when a container between them clipped the target. With a visibility subscriber, the viewport
+now reads committed presentation geometry from its ordinary scene traversal. It intersects each
+observed target with the intervening native padding-box clips before applying the scrollport and
+reading line. Direct children share the content's ancestor clip chain. Nested targets use their
+own chain. Scroll commands, anchor measurements and duplicate registration still use the original
+row geometry and winner. The presentation buffer is active only while visibility is observed.
+
+The six Chromium cases cover direct and nested clips independently and together. A one-pixel gap
+removes the ID, while edge contact stays visible. A nested registered duplicate determines the
+shared ID's visibility even when its older direct row remains on screen. The native regression
+also checks that clipping leaves the original row and target geometry intact. [Browser fixture](../tests/fixtures/message-scroller-clips-browser.json)
+
+The four current DX12 windows match all 40 existing browser visibility states. All 220 captured
+frames have the same bytes as the previous Windows evidence. With an active visibility subscriber
+and 2,000 simple rows, five alternating runs before and after the change measured a typical CPU
+viewport update of 1.252 ms and 1.442 ms respectively. The median of each run's p95 was 2.005 ms
+before and 2.169 ms after. The timing includes the new geometry capture and excludes GPU work.
+
 ### Long transcript timing
 
 The opt-in Release test runs 64 steady scroll commits per size. It uses the real native viewport,
@@ -448,8 +469,8 @@ cargo test --locked --release --features dx12,native-window-tests --lib message_
 
 ### Remaining differences
 
-The Windows measurements cover the measured client clip and the current registered message for
-each ID. Custom intermediate clipping and the callback ordering of React observers after repeated
-registration during an active subscription can produce different visibility histories. Platform
-scrollbar rasterization, descendant RTL text, rich streaming performance, touch and other native
-platforms remain outside the comparison.
+The Windows measurements cover rectangular native child clips and the current registered message
+for each ID. Positioning-only masks, nonrectangular clipping and the callback ordering of React
+observers after repeated registration during an active subscription can produce different
+visibility histories. Platform scrollbar rasterization, descendant RTL text, rich streaming
+performance, touch and other native platforms remain outside the comparison.

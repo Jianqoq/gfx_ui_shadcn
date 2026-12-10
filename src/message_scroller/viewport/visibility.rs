@@ -3,8 +3,63 @@ use crate::message_scroller::{
     controller::Controller,
     geometry::{Row, Visibility},
 };
-use gfx_ui::{ids::ElementId, lib::peniko::kurbo::Rect};
+use gfx_ui::{
+    elements::ElementGeometry,
+    ids::ElementId,
+    layout::LayoutNode,
+    lib::peniko::kurbo::{Affine, Rect},
+    scene::scene_ctx::PresentationFrame,
+};
 use std::collections::{HashMap, HashSet};
+
+pub(super) struct ClipProjection<'a> {
+    pub frame: &'a PresentationFrame,
+    pub viewport: ElementId,
+    pub to_window: Affine,
+    pub to_viewport: Affine,
+}
+
+impl ClipProjection<'_> {
+    pub fn clips<'a>(
+        &'a self,
+        ancestors: impl Iterator<Item = LayoutNode<'a>> + 'a,
+    ) -> impl Iterator<Item = ElementGeometry> + 'a {
+        ancestors
+            .take_while(|node| node.id() != self.viewport)
+            .filter_map(|node| self.frame.geometry(node.id()))
+            .filter(|geometry| geometry.clips_children)
+    }
+
+    pub fn bounds(
+        &self,
+        id: ElementId,
+        bounds: Option<Rect>,
+        clips: impl IntoIterator<Item = ElementGeometry>,
+    ) -> Option<Rect> {
+        // A separately presented subtree is outside the explicit observer root.
+        let mut bounds = bounds?;
+        self.frame.geometry(id)?;
+        let mut basis = None;
+        for clip in clips {
+            let mapped = (clip.transform.inverse() * basis.unwrap_or(self.to_window))
+                .transform_rect_bbox(bounds);
+            let padding = clip.padding_box;
+            let x0 = mapped.x0.max(padding.x0);
+            let y0 = mapped.y0.max(padding.y0);
+            let x1 = mapped.x1.min(padding.x1);
+            let y1 = mapped.y1.min(padding.y1);
+            // An edge contact is observable, a disjoint rectangle is not.
+            if x1 < x0 || y1 < y0 {
+                return None;
+            }
+            bounds = Rect::new(x0, y0, x1, y1);
+            basis = Some(clip.transform);
+        }
+        Some(basis.map_or(bounds, |basis| {
+            (self.to_viewport * basis).transform_rect_bbox(bounds)
+        }))
+    }
+}
 
 pub(super) struct Observed {
     pub direct: Vec<Option<Rect>>,

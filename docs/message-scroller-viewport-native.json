@@ -5,11 +5,11 @@
   "button_fixture_sha256": "2343055bc9197ec0f4992c60b3f6b1cb238afc91c20655515c5202d1048569cf",
   "horizontal_fixture_sha256": "417c0b2a4501bee23a738a8adb4128c2dad81c50f10233cff8a416902c7a140e",
   "native_sources": {
-    "Cargo.toml": "716554ea42fc0d1dc2b621fd1e4ad86a6bc4d61a2aa6392ce3706c647b211033",
-    "Cargo.lock": "9a9766926d4fe452e53ea441366283f65c292c95a829f40cb33615bd808e40d4",
+    "Cargo.toml": "8a23ede9ee00c16e4230507d7dc1a190734ba4fd97f1541be44ddef2f17a47ab",
+    "Cargo.lock": "3ba56e73ce4f71859474488065b3afff496b97e155374180b97209574b73fdb6",
     "src/theme.rs": "a002d3f1af7c906562f3f01f8639da799c7aed7785e46cc2dd7ce3c93685bce8",
     "src/message_scroller.rs": "415f97b865770d2938e691f7d5f52858f8ec8cf34a1e54c0f1026b87a17d1cfe",
-    "src/data.rs": "95e2cd744521ac61bf77c36b464ce90f7492fcc3ae4f0ae4c0108190a0ab093a",
+    "src/data.rs": "66fc5cba5932abcf321d75ff180954c11b2381a93c3bd1b0c826b2eab7051d86",
     "src/bindings.rs": "24bb974e8f35edf67b9ca6c24ed533aded6862619fd2771a848e1229092c3ea0",
     "src/native_alias.rs": "03c9b9bf329f460a1ba9a1fd49d4c49102d524e759c3c5caede7099d62ce277e",
     "src/button.rs": "b3c4d92bca23418490eda82734eb74573acf556a5994300eee633f5c3ce0e5db",
@@ -27,10 +27,11 @@
     "src/message_scroller/viewport/fade.rs": "2b09e8c8884b0f22ce47dd5769f1f9dd15c9d5f609564e71dd99a443035b671b",
     "src/message_scroller/viewport/gutter.rs": "5922f6d8191b495a5ee598ed8cc9474920b80a2a188259a95d3d78bb53d116c8",
     "src/message_scroller/viewport/input.rs": "5b76b5f81241a612df1a7973fa96a734a87ca92af15c0b96c68f8aae9f7879ef",
-    "src/message_scroller/viewport/measure.rs": "edcc933a2a7f9c12d51d652c2e12a164621f6403c58f9a2770cadbf489da09d7",
+    "src/message_scroller/viewport/measure.rs": "d4a2b3cc2295f2ac68b0899050c53c82a6aa2542c0eb2764b01756f594712fe3",
     "src/message_scroller/viewport/motion.rs": "8d61bc2039912541ac5b04b8b8a59219558e0e9ec971cf788a3a6bdc169bd272",
-    "src/message_scroller/viewport/visibility.rs": "d5adc3e11e4604c218aa1a827d5abb802bf4395e6a3b975cf6d84ea2752cb725",
-    "src/message_scroller/viewport.rs": "4662ef98d3fde7e8187750b0699758789a4002fc8607b593e4ec63b47e06b767",
+    "src/message_scroller/viewport/tests/clips.rs": "ff99073cd4de142bacc0a9dbaa087c7eb03e7e39484bfb45b3d6c556882d9db6",
+    "src/message_scroller/viewport/visibility.rs": "8702798d3ea36344de0705a0669342802ab2df5041a43c04581cd48e5f28a8c7",
+    "src/message_scroller/viewport.rs": "2c61d97aa75c5cbc1ae39dfa5825510d6e43668fc40328cac75408f03fd051f5",
     "examples/message_scroller.rs": "f9051d8352423edeebfba99b968a52e2049079198aa6cb126e2d2216f979665b",
     "examples/message_scroller/capture.rs": "8e68c83678ecd3ef71d3a3a341fefa7e11a14b9e4f0105979bad88a176553c38",
     "examples/support/message_scroller_fixture.rs": "5bcf5a8fec6e8473ab2e9335bf35254448d5eec1ac1ee2aeb10d922c54170320"
@@ -49,10 +50,10 @@
   },
   "reports": [
     {
-      "binary_sha256": "960e150891c0d424c3c0f8e297414b2c4cb4d3ccb23f954e96ffe8e5bc4e001f",
+      "binary_sha256": "eb9296fda0a6966ad6548399e2a28c7c865f1fe5615dabb2d57c503906dd86ed",
       "capture_completed": true,
       "full_component_parity": false,
-      "interrupted_at": 0.002112278714776039,
+      "interrupted_at": 12.252357482910156,
       "mode": "light",
       "phases": [
         {
@@ -7600,10 +7601,10 @@
       "style": "nova"
     },
     {
-      "binary_sha256": "960e150891c0d424c3c0f8e297414b2c4cb4d3ccb23f954e96ffe8e5bc4e001f",
+      "binary_sha256": "eb9296fda0a6966ad6548399e2a28c7c865f1fe5615dabb2d57c503906dd86ed",
       "capture_completed": true,
       "full_component_parity": false,
-      "interrupted_at": 5.820907115936279,
+      "interrupted_at": 1.8318192958831787,
       "mode": "dark",
       "phases": [
         {
@@ -15151,10 +15152,10 @@
       "style": "nova"
     },
     {
-      "binary_sha256": "960e150891c0d424c3c0f8e297414b2c4cb4d3ccb23f954e96ffe8e5bc4e001f",
+      "binary_sha256": "eb9296fda0a6966ad6548399e2a28c7c865f1fe5615dabb2d57c503906dd86ed",
       "capture_completed": true,
       "full_component_parity": false,
-      "interrupted_at": 5.784295558929443,
+      "interrupted_at": 0.8682873845100403,
       "mode": "light",
       "phases": [
         {
@@ -22702,10 +22703,10 @@
       "style": "vega"
     },
     {
-      "binary_sha256": "960e150891c0d424c3c0f8e297414b2c4cb4d3ccb23f954e96ffe8e5bc4e001f",
+      "binary_sha256": "eb9296fda0a6966ad6548399e2a28c7c865f1fe5615dabb2d57c503906dd86ed",
       "capture_completed": true,
       "full_component_parity": false,
-      "interrupted_at": 0.6298452615737915,
+      "interrupted_at": 0.9863964319229126,
       "mode": "dark",
       "phases": [
         {
