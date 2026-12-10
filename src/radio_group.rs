@@ -3,8 +3,9 @@ mod form;
 mod item;
 mod member;
 mod model;
+mod source;
 mod state;
-use crate::{bindings::Bindings, label::LabelLink, style::Style, theme::Theme};
+use crate::{bindings::Bindings, data::Provider, label::LabelLink, style::Style, theme::Theme};
 use gfx_ui::{
     Color,
     build::{BuildContext, Widget},
@@ -37,6 +38,10 @@ pub struct RadioGroup<T: Clone + PartialEq + 'static = String> {
     content: DynChildren,
     #[default(Model::default())]
     model: Model<T>,
+    #[default(None)]
+    source: Option<Provider>,
+    #[default(None)]
+    _content_source: Option<Provider>,
     #[default(Bindings::default())]
     bindings: Bindings,
     #[default(None)]
@@ -45,6 +50,8 @@ pub struct RadioGroup<T: Clone + PartialEq + 'static = String> {
 impl<T: Clone + PartialEq + 'static> RadioGroup<T> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())?;
+        self.source = Some(Provider::slot(ctx, self.root.as_ref(), "radio-group")?);
+        self._content_source = Some(Provider::children_host(ctx, self.content.as_ref())?);
         LabelLink::use_native_reference(ctx, self.root.as_mut(), false, false)?;
         self.direction = Some(crate::direction::use_direction(ctx, self.root.as_ref())?);
         self.model.mount(self.id(), ctx);
@@ -85,6 +92,28 @@ impl<T: Clone + PartialEq + 'static> RadioGroup<T> {
             .get_or_insert_with(|| self.direction.as_ref().unwrap().source());
         let state = &resolved;
         self.model.configure(state, props, events);
+        let disabled = state.disabled.clone();
+        let readonly = state.read_only.clone();
+        let required = state.required.clone();
+        let attributes = self.bindings.value(
+            [
+                disabled.dependency(),
+                readonly.dependency(),
+                required.dependency(),
+            ],
+            move || {
+                source::availability(
+                    "radio-group",
+                    disabled.get_val(),
+                    readonly.get_val(),
+                    required.get_val(),
+                )
+            },
+        );
+        self.source
+            .as_ref()
+            .unwrap()
+            .bind(ctx, attributes.as_state())?;
         self.root
             .color(Color::TRANSPARENT)
             .width(pct(100.0))

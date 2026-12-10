@@ -1,5 +1,5 @@
 //! The default source renders an ARIA-disabled span, not a disabled native button.
-use super::{RadioGroupContext, RadioGroupItemState, member::Member};
+use super::{RadioGroupContext, RadioGroupItemState, member::Member, source::ItemSource};
 use crate::{
     bindings::Bindings,
     checkable,
@@ -13,6 +13,7 @@ use gfx_ui::{
     elements::Rect,
     input::{ElementState, Key, ModifiersState, MouseButton, NamedKey},
     layout::StyleExt,
+    lib::taffy::Position,
     macros::component,
     prelude::*,
     props::{BorderRadius, BorderWidths},
@@ -40,13 +41,16 @@ impl<T: Clone + PartialEq + 'static> RadioGroupItemProps<'_, T> {
         }
     }
 }
-#[component(hierarchy:root {surface {dot} ring hit},initialize:initialize,prepare:prepare)]
+#[component(hierarchy:root {surface {indicator {dot}} ring hit},initialize:initialize,prepare:prepare)]
 pub struct RadioGroupItem<T: Clone + PartialEq + 'static = String> {
     #[child]
     pub root: Rect,
     #[child]
     #[opacity]
     surface: Rect,
+    /// The source indicator wrapper. Its inner dot centers on the owning radio.
+    #[child]
+    pub indicator: Rect,
     #[child]
     dot: Rect,
     #[child]
@@ -56,6 +60,8 @@ pub struct RadioGroupItem<T: Clone + PartialEq + 'static = String> {
     hit: Rect,
     #[default(Member::default())]
     member: Member<T>,
+    #[default(None)]
+    source: Option<ItemSource>,
     #[default(Bindings::default())]
     bindings: Bindings,
     #[default(StateCell::new(false))]
@@ -66,7 +72,34 @@ impl<T: Clone + PartialEq + 'static> RadioGroupItem<T> {
         self.ring
             .set_pointer_events(gfx_ui::interaction::PointerEvents::None);
         self.bindings.attach(ctx, self.id())?;
-        self.member.mount(self.root.as_ref(), ctx)
+        self.member.mount(self.root.as_ref(), ctx)?;
+        self.indicator
+            .position(Position::Static)
+            .display(flex())
+            .width(px(16.0))
+            .height(px(16.0))
+            .flex_shrink(1.0)
+            .visible(&self.member.0.checked)
+            .set_pointer_events(gfx_ui::interaction::PointerEvents::None);
+        // The installed icon positions against the bordered radio, even when the
+        // in-flow indicator shrinks or has a different size from the radio.
+        self.dot
+            .position(absolute())
+            .inset_left(pct(50.0))
+            .inset_top(pct(50.0))
+            .margin_left(px(-4.0))
+            .margin_top(px(-4.0))
+            .width(px(8.0))
+            .height(px(8.0))
+            .border_radius(BorderRadius::all(4.0));
+        self.source = Some(ItemSource::new(
+            ctx,
+            self.root.as_ref(),
+            self.indicator.as_ref(),
+            [self.surface.as_ref(), self.ring.as_ref(), self.hit.as_ref()],
+            &self.member.0.checked,
+        )?);
+        Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.member.prepare(ctx)
@@ -108,13 +141,7 @@ impl<T: Clone + PartialEq + 'static> RadioGroupItem<T> {
             .border_widths(BorderWidths::all(1.0))
             .border_radius(BorderRadius::all(8.0))
             .flex_direction(flex_row())
-            .align_items(align_center())
-            .justify_content(justify_center());
-        // Center within the bordered surface: an absolute 4px inset adds the border a second time.
-        self.dot
-            .width(px(8.0))
-            .height(px(8.0))
-            .border_radius(BorderRadius::all(4.0));
+            .align_items(align_start());
         self.member.configure(
             model,
             props.value,
@@ -137,6 +164,13 @@ impl<T: Clone + PartialEq + 'static> RadioGroupItem<T> {
             .watch(&self.member.inherited_disabled(), move |_| item.refresh());
         let flags = self.member.0.flags.clone();
         let native = props.native_button;
+        self.source.as_ref().unwrap().bind(
+            ctx,
+            &self.bindings,
+            &flags,
+            &self.member.0.checked,
+            native,
+        )?;
         let flag = |pick: fn(super::model::Flags) -> bool| {
             let flags = flags.clone();
             self.bindings
@@ -210,9 +244,7 @@ impl<T: Clone + PartialEq + 'static> RadioGroupItem<T> {
         self.surface
             .color(paint(|p| p.background))
             .border_color(paint(|p| p.border));
-        self.dot
-            .color(paint(|p| p.foreground))
-            .visible(&self.member.0.checked);
+        self.dot.color(paint(|p| p.foreground));
         let flags = self.member.0.flags.clone();
         self.surface
             .opacity(&self.bindings.cell([flags.dependency()], move || {
@@ -343,6 +375,144 @@ mod tests {
             assert_eq!(item.dot.get_size(), (8.0, 8.0));
             assert_eq!(item.hit.get_taffy_pos(), (-11.0, -7.0));
             assert_eq!(item.hit.get_size(), (38.0, 30.0));
+        });
+    }
+
+    #[test]
+    fn radio_source_parts_follow_live_selection_and_flatten_native_hosts() {
+        use crate::{
+            data::{Attributes, DataAttributes, Reading},
+            radio_group::{RadioGroup, RadioGroupEvents, RadioGroupProps, RadioGroupState},
+        };
+        use gfx_ui::{testing::settled_semantic_snapshot, var::State};
+        use std::rc::Rc;
+
+        with_build_context(|ctx| {
+            let theme = Theme::default();
+            let state = RadioGroupState::new(Some("b"));
+            let mut group = DataAttributes::<RadioGroup<&'static str>>::build(ctx).unwrap();
+            let authored = State::new(Attributes::default());
+            group.configure(ctx, &authored).unwrap();
+            group
+                .root
+                .configure(
+                    ctx,
+                    &theme,
+                    &state,
+                    RadioGroupProps::default(),
+                    RadioGroupEvents::default(),
+                )
+                .unwrap();
+            let context = group.root.context();
+            for value in ["a", "b"] {
+                let context = context.clone();
+                let theme = theme.clone();
+                group
+                    .root
+                    .handle()
+                    .push_with::<RadioGroupItem<&'static str>, _>(move |item, ctx| {
+                        item.configure(
+                            ctx,
+                            &theme,
+                            &RadioGroupItemState::default(),
+                            RadioGroupItemProps {
+                                group: Some(&context),
+                                ..RadioGroupItemProps::new(value)
+                            },
+                        )
+                    })
+                    .unwrap();
+            }
+            settled_semantic_snapshot(group.as_mut(), ctx, (240., 100.)).unwrap();
+
+            let reading = Reading::new(ctx, Rc::downgrade(&group.get_base().get_redraw_signal()));
+            let source_children = |parent| {
+                let mut children = Vec::new();
+                reading
+                    .visit_source_children(ctx, parent, |id| children.push(id))
+                    .unwrap();
+                children
+            };
+            assert!(reading.matches(ctx, group.id(), "slot", "radio-group"));
+            let [a, b] = source_children(group.id())[..] else {
+                panic!("expected only two authored source items");
+            };
+            assert!(reading.matches(ctx, a, "slot", "radio-group-item"));
+            assert!(reading.matches(ctx, b, "slot", "radio-group-item"));
+            assert!(source_children(a).is_empty());
+            let [old_indicator] = source_children(b)[..] else {
+                panic!("expected the selected indicator as the item's only source child");
+            };
+
+            state.value.set(Some("a"));
+            assert!(source_children(b).is_empty());
+            assert!(!reading.is_mounted(ctx, old_indicator));
+            assert!(reading.matches(ctx, b, "unchecked", ""));
+            assert!(!reading.contains(ctx, b, "checked"));
+            let [indicator] = source_children(a)[..] else {
+                panic!("expected one indicator after transferring selection");
+            };
+            assert_eq!(reading.source_parent(ctx, indicator).unwrap(), Some(a));
+            assert!(reading.matches(ctx, a, "checked", ""));
+            assert!(reading.matches(ctx, a, "composite-item-active", ""));
+            assert!(reading.matches(ctx, indicator, "slot", "radio-group-indicator"));
+            assert!(reading.matches(ctx, indicator, "checked", ""));
+            assert!(!reading.contains(ctx, indicator, "composite-item-active"));
+
+            state.disabled.set(true);
+            state.read_only.set(true);
+            state.required.set(true);
+            state.invalid.set(true);
+            for id in [group.id(), a, indicator] {
+                for key in ["disabled", "readonly", "required"] {
+                    assert!(reading.matches(ctx, id, key, ""), "missing {key}");
+                }
+                assert!(!reading.contains(ctx, id, "invalid"));
+            }
+            state.value.set(Some("b"));
+            assert_eq!(source_children(b), [old_indicator]);
+            assert!(source_children(a).is_empty());
+
+            authored.set(Attributes::default().with("slot", "authored-group"));
+            assert!(reading.matches(ctx, group.id(), "slot", "authored-group"));
+            authored.set(Attributes::default());
+            assert!(reading.matches(ctx, group.id(), "slot", "radio-group"));
+        });
+    }
+
+    #[test]
+    fn radio_source_indicator_shrinks_inside_the_border_and_the_dot_centers_in_the_item() {
+        use crate::data::Reading;
+        use std::rc::Rc;
+
+        with_build_context(|ctx| {
+            let mut item = RadioGroupItem::<String>::build(ctx).unwrap();
+            item.configure(
+                ctx,
+                &Theme::default(),
+                &RadioGroupItemState::default(),
+                RadioGroupItemProps::new(String::new()),
+            )
+            .unwrap();
+            let reading = Reading::new(ctx, Rc::downgrade(&item.get_base().get_redraw_signal()));
+            for (size, indicator_width, dot) in
+                [((16., 16.), 14., (4., 4.)), ((24., 18.), 16., (8., 5.))]
+            {
+                item.root.width(px(size.0)).height(px(size.1));
+                semantic_snapshot(item.as_mut(), ctx, (100., 100.)).unwrap();
+                let parts = reading.matching_values(ctx, "slot", &["radio-group-indicator"]);
+                let [(indicator, _)] = parts[..] else {
+                    panic!("expected one mounted source indicator");
+                };
+                let layout = ctx.tree.layout(indicator).unwrap();
+                assert_eq!((layout.location.x, layout.location.y), (1., 1.));
+                assert_eq!(
+                    (layout.size.width, layout.size.height),
+                    (indicator_width, 16.)
+                );
+                assert_eq!(item.dot.get_taffy_pos(), dot);
+                assert_eq!(item.dot.get_size(), (8., 8.));
+            }
         });
     }
 }

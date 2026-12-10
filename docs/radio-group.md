@@ -76,6 +76,28 @@ window allocations, the rejected configuration and continued original bindings.
 The shared scoped reader exposes its existing ownership validator; no duplicate
 window registry or component-specific ownership workaround was added.
 
+## Retained source parts
+
+Native selectors can now match `radio-group`, `radio-group-item` and
+`radio-group-indicator` at their corresponding source boundaries. The internal
+paint surface, focus ring, hit target and group content host are transparent to
+source-child traversal. The indicator is a distinct native surface, available as
+`RadioGroupItem::indicator`. The stock indicator takes up to 16 px of the
+radio's inner width. Its 8 px dot stays centered on the radio when the indicator
+and radio sizes differ.
+
+Checked and unchecked markers track live selection. Disabled, required and
+read-only markers follow the Base state on the matching parts. The native input's
+FieldSet availability and directly authored ARIA validity are distinct from
+these data markers. An unselected indicator is absent from source traversal and
+attribute matching. The renderer retains its local allocation and reuses it
+when selected again. Caller-authored data attributes still override slot defaults.
+
+The fixed-source Chromium check covered checked and unchecked items, live
+selection transfer, standalone ARIA validity, and resized indicators in Nova and
+Vega light and dark. Two native regressions first reproduced the missing slots
+and separately verify live lookup and geometry.
+
 ## Arrow-key modifiers
 
 Base marks the group as touched in the arrow-key capture handler. In the
