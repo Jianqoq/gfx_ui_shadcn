@@ -9,7 +9,26 @@ On publication, send exact revisions, material API/behavior changes, Release val
 remaining limitations. The App reports its accepted pair and integration results back. Preserve
 this agreement during handoff; messaging another destination needs the user's authorization.
 
-## Current App-accepted baseline — 2026-11-08
+## Windows desktop registry release
+
+Shadcn `a249195d09866142d9159a5bd0a772af92bd2a06` pins renderer
+`b2f768e1be0a7c7b6575c65596efbffcfbb9d3e3`. The registry review covers all 64 pinned components
+on Windows desktop. Its final Scroll Area check passed all 1,428 state comparisons across 160
+DX12 windows. See [the acceptance record](scroll-area.md#windows-desktop-acceptance).
+
+The Trade App launcher's, UI's and host's committed lockfiles still select shadcn
+`faa3efbac863c20487e077f56564f44ddd8f03c5` and renderer
+`e6d803390a64f7b0b2df900260e5d3541c2bb948`. None of the three resolves `gfx_components`.
+The App pair includes the Win32 custom-title-bar minimize fix on a separate renderer lineage.
+App adoption of a new pair remains on HOLD.
+
+Renderer `6d8f2f8e23f6fe1668070beb4ef4c3cb7a65d38e` brings the Win32 client rectangle
+correction onto the desktop registry lineage. The Windows regression fails against the previous
+renderer with a native size conversion error and passes through two minimize and restore cycles
+with the correction. Release renderer tests passed 2,292 cases with three existing ignores.
+Rust formatting and strict Release Clippy passed. App validation of this pairing is pending.
+
+## Earlier App-accepted baseline — 2026-11-08
 
 The authorized App chat reported main App 8916cf27e15d1c8c15fd8538b50a1b52c2c51f68 with
 shadcn 66205215a3e8aac3c22eef2a21e4ffd3382066be and renderer

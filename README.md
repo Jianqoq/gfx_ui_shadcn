@@ -9,9 +9,9 @@ Vega is a separate visual style, not a synonym for Base UI or the current offici
 
 ## Status
 
-Port in progress. All 64 upstream component files are inventoried. An entry is complete only after
-native implementation, semantic/edge tests and real rendered/interaction review. An upstream source
-copy is reference material, not a native implementation. See [parity](docs/parity.md).
+All 64 components in the pinned Base UI registry have native implementations and Windows desktop
+acceptance evidence. See [parity](docs/parity.md) for the review scope and documented platform
+differences.
 
 ## Install component source
 
@@ -27,9 +27,10 @@ are installable; their remaining parity status stays explicit.
 
 ## Local development
 
-gfx_ui is pinned to a Git commit, so no sibling checkout is required. Enable the platform backend (`--features dx12` on Windows,
-`--features metal` on macOS). Release tests are required. Run `python tools/audit.py` to inspect
-the upstream inventory; `--complete` additionally enforces the full-port completion gate.
+gfx_ui is pinned to a Git commit, so no sibling checkout is required. Enable the platform backend
+(`--features dx12` on Windows, `--features metal` on macOS). Run tests in Release mode.
+`python tools/audit.py --complete` checks the pinned inventory, public exports and recorded
+evidence.
 
 For Windows DX12 checks, set `TILEINK_NATIVE_DXC_PATH` to the absolute path of your installed
 DXC compiler (or install it in Tileink's standard user cache). The source-installer acceptance
@@ -39,9 +40,8 @@ consistent across builds, Clippy and tests to avoid unnecessary dependency recom
 
 
 
-The current [Dialog checkpoint](docs/dialog.md) includes real native Root/Trigger/Close factories
-and teardown; examples/dialogs.rs runs the actual interaction acceptance. Remaining component and
-parity gates are tracked explicitly, and the library is not yet a complete App replacement.
+The [Dialog acceptance record](docs/dialog.md) covers native Root/Trigger/Close factories and
+teardown. Run the `dialogs` example to exercise those interactions.
 
 ## Native body text
 

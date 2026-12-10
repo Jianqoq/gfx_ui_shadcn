@@ -1,9 +1,15 @@
 # Full registry parity
 
-The full completion target remains all 64 pinned Base UI components and all their exported parts,
-variants, behavior and accessible interaction. A reference-source copy is not a native component.
-`in_progress` means that native code exists but the whole upstream contract is not yet verified.
-The completion gate remains intentionally unsatisfied until the whole inventory has evidence.
+The pinned inventory has 64 native components and 387 public exports. Each entry in the inventory
+below has Windows desktop acceptance evidence. The registry audit checks these references against
+the pinned source, and the individual component notes describe their tested interactions and
+platform differences. The architecture, milestones and older counts below describe earlier
+checkpoints. Use the inventory table or `python tools/audit.py --complete` for current status.
+
+The last desktop acceptance covered Scroll Area. Its locked DX12 run compared 1,428 interaction
+states across 160 windows, including the stationary pointer cases. The acceptance used Nova and
+Vega in light and dark mode and backed-surface scales from 100% to 200%.
+[Scroll Area acceptance and platform scope](scroll-area.md#windows-desktop-acceptance)
 
 ## Current native foundation
 
