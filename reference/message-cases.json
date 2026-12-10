@@ -180,5 +180,61 @@
     "text": "A native message.",
     "name": "start-authored-stretch",
     "tag_align": "stretch"
+  },
+  {
+    "align": "start",
+    "variant": "default",
+    "width": 360,
+    "avatar": true,
+    "footer": true,
+    "footer_slot": "message-footer",
+    "tag_slot": "custom",
+    "align_override": null,
+    "text": "A native message.",
+    "name": "rtl-start",
+    "tag_align": "start",
+    "dir": "rtl"
+  },
+  {
+    "align": "end",
+    "variant": "default",
+    "width": 360,
+    "avatar": true,
+    "footer": true,
+    "footer_slot": "message-footer",
+    "tag_slot": "custom",
+    "align_override": null,
+    "text": "A native message.",
+    "name": "rtl-end",
+    "tag_align": "start",
+    "dir": "rtl"
+  },
+  {
+    "align": "end",
+    "variant": "ghost",
+    "width": 360,
+    "avatar": true,
+    "footer": true,
+    "footer_slot": "message-footer",
+    "tag_slot": "custom",
+    "align_override": null,
+    "text": "A native message.",
+    "name": "rtl-end-ghost",
+    "tag_align": "stretch",
+    "dir": "rtl"
+  },
+  {
+    "align": "end",
+    "variant": "ghost",
+    "width": 360,
+    "avatar": true,
+    "footer": true,
+    "footer_slot": "message-footer",
+    "tag_slot": "custom",
+    "align_override": null,
+    "text": "A native message.",
+    "name": "ltr-restored",
+    "tag_align": "stretch",
+    "dir": "ltr"
   }
 ]

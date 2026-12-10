@@ -88,7 +88,7 @@ impl MessageContent {
         let part = self.part.as_ref().unwrap();
         part.prepare(ctx)?;
         let data = self.selectors.as_ref().unwrap();
-        let end = part.facts().get_val().end;
+        let end = part.indexed.facts().get_val().end;
         let stamp = (
             ctx.tree.structure_generation(),
             data.revision(),
@@ -129,15 +129,15 @@ impl Message {
         props: MessageProps<'_>,
     ) -> gfx_ui::errors::Result<()> {
         let part = self.part.as_ref().unwrap();
-        part.validate(ctx)?;
-        part.bindings.clear();
+        part.indexed.validate(ctx)?;
+        part.indexed.bindings.clear();
         let align = props
             .align_source
             .cloned()
             .unwrap_or_else(|| StateCell::new(props.align));
         let attrs = State::new(data::Attributes::default());
         self.data.as_ref().unwrap().bind(ctx, &attrs)?;
-        part.bindings.watch(&align, move |align| {
+        part.indexed.bindings.watch(&align, move |align| {
             attrs.set_if_changed(
                 data::Attributes::default()
                     .with("slot", "message")
@@ -156,8 +156,8 @@ macro_rules! configure {
                 theme: &Theme,
             ) -> gfx_ui::errors::Result<()> {
                 let part = self.part.as_ref().unwrap();
-                part.validate(ctx)?;
-                part.bindings.clear();
+                part.indexed.validate(ctx)?;
+                part.indexed.bindings.clear();
                 self.data.as_ref().unwrap().bind(
                     ctx,
                     &State::new(data::Attributes::default().with("slot", $slot)),

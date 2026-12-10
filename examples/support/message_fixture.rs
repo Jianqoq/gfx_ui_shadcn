@@ -12,6 +12,7 @@ use gfx_ui_shadcn::{
         prelude::*,
         var::{State, StateCell},
     },
+    layout_direction::{LayoutDirection, LayoutDirectionProvider},
     message::*,
     theme::Theme,
 };
@@ -30,6 +31,8 @@ pub struct Fixture {
     pub avatar: StateCell<Display>,
     pub footer: StateCell<Display>,
     pub tag_align: StateCell<Option<AlignSelf>>,
+    direction: StateCell<LayoutDirection>,
+    metadata_markers: StateCell<Display>,
     pub text: State<String>,
     pub name: State<String>,
     message_attrs: State<Attributes>,
@@ -46,6 +49,8 @@ impl Default for Fixture {
             avatar: StateCell::new(flex()),
             footer: StateCell::new(flex()),
             tag_align: StateCell::new(Some(align_start())),
+            direction: StateCell::new(LayoutDirection::Ltr),
+            metadata_markers: StateCell::new(Display::None),
             text: State::new(String::new()),
             name: State::new(String::new()),
             message_attrs: State::new(Attributes::default()),
@@ -85,6 +90,16 @@ impl Fixture {
         } else {
             align_start()
         }));
+        self.direction.set(if input["dir"] == "rtl" {
+            LayoutDirection::Rtl
+        } else {
+            LayoutDirection::Ltr
+        });
+        self.metadata_markers.set(if input["dir"].is_string() {
+            Display::Block
+        } else {
+            Display::None
+        });
         self.text.set(input["text"].as_str().unwrap().to_owned());
         let attrs = input["align_override"]
             .as_str()
@@ -120,6 +135,8 @@ impl Fixture {
             if (matches!(name.as_str(), "avatar" | "face")
                 && self.avatar.get_val() == Display::None)
                 || (name == "footer" && self.footer.get_val() == Display::None)
+                || (matches!(name.as_str(), "author-marker" | "time-marker")
+                    && self.metadata_markers.get_val() == Display::None)
             {
                 continue;
             }
@@ -133,12 +150,12 @@ impl Fixture {
     }
 }
 
-#[component(hierarchy:root {group {message {avatar {face} content {header {author} bubble {bubble_content {body}} plain tagged footer {time}}}}})]
+#[component(hierarchy:root {group {message {avatar {face} content {header {author_marker author} bubble {bubble_content {body}} plain tagged footer {time_marker time}}}}})]
 pub struct Scene {
     #[child]
     pub root: DynChildren,
     #[child]
-    group: MessageGroup,
+    group: LayoutDirectionProvider<MessageGroup>,
     #[child]
     message: DataAttributes<Message>,
     #[child]
@@ -149,6 +166,8 @@ pub struct Scene {
     content: MessageContent,
     #[child]
     header: MessageHeader,
+    #[child]
+    author_marker: Rect,
     #[child]
     author: Text,
     #[child]
@@ -163,6 +182,8 @@ pub struct Scene {
     tagged: DataAttributes<Rect>,
     #[child]
     footer: DataAttributes<MessageFooter>,
+    #[child]
+    time_marker: Rect,
     #[child]
     time: Text,
     #[default(Fixture::default())]
@@ -185,8 +206,9 @@ impl Scene {
         self.root
             .automation_id("message-scene")
             .semantic_value(&self.readout);
-        self.group.configure(c, theme)?;
-        self.group.root.width(&self.fixture.width);
+        self.group.root.configure(c, theme)?;
+        self.group.configure(c, &self.fixture.direction)?;
+        self.group.width(&self.fixture.width);
         self.message.root.configure(
             c,
             theme,
@@ -226,6 +248,13 @@ impl Scene {
         self.footer.root.configure(c, theme)?;
         self.footer.root.root.display(&self.fixture.footer);
         self.time.text("12:30".to_owned());
+        for marker in [&mut self.author_marker, &mut self.time_marker] {
+            marker
+                .display(&self.fixture.metadata_markers)
+                .width(px(9.))
+                .height(px(8.))
+                .color(gfx_ui::Color::rgb(37, 99, 235));
+        }
         let f = &self.fixture;
         f.record(c, "group", self.group.as_mut())?;
         f.record(c, "message", self.message.as_mut())?;
@@ -233,11 +262,13 @@ impl Scene {
         f.record(c, "face", self.face.as_mut())?;
         f.record(c, "content", self.content.as_mut())?;
         f.record(c, "header", self.header.as_mut())?;
+        f.record(c, "author-marker", self.author_marker.as_mut())?;
         f.record(c, "bubble", self.bubble.as_mut())?;
         f.record(c, "bubble-content", self.bubble_content.as_mut())?;
         f.record(c, "plain", self.plain.as_mut())?;
         f.record(c, "tagged", self.tagged.as_mut())?;
         f.record(c, "footer", self.footer.as_mut())?;
+        f.record(c, "time-marker", self.time_marker.as_mut())?;
         let mut commands = Vec::new();
         for input in cases() {
             let fixture = self.fixture.clone();

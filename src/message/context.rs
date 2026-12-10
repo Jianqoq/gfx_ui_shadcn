@@ -1,9 +1,13 @@
 //! Named groups match every qualifying ancestor, including nested Message roots.
 use crate::{
     data,
+    layout_direction::{LayoutDirectionReading, use_layout_direction},
     part_index::{Entries, Family as PartFamily},
 };
-use gfx_ui::{build::BuildContext, ids::ElementId};
+use gfx_ui::{
+    build::{BuildContext, Widget},
+    ids::ElementId,
+};
 use std::collections::HashMap;
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) enum Kind {
@@ -21,7 +25,29 @@ pub(super) struct Facts {
     pub ghost: bool,
 }
 pub(super) struct Family;
-pub(super) type Part = crate::part_index::Part<Family>;
+pub(super) struct Part {
+    pub indexed: crate::part_index::Part<Family>,
+    pub direction: LayoutDirectionReading,
+}
+
+impl Part {
+    pub fn new(
+        ctx: &mut BuildContext,
+        root: &impl Widget,
+        kind: Kind,
+    ) -> gfx_ui::errors::Result<Self> {
+        Ok(Self {
+            indexed: crate::part_index::Part::new(ctx, root, kind)?,
+            direction: use_layout_direction(ctx, root)?,
+        })
+    }
+
+    pub fn prepare(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
+        self.indexed.prepare(ctx)?;
+        self.direction.prepare(ctx)
+    }
+}
+
 impl PartFamily for Family {
     const NAME: &'static str = "Message";
     const ATTRIBUTE_SELECTORS: bool = true;

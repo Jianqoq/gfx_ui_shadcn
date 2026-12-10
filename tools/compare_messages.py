@@ -78,7 +78,8 @@ def compare(paths, complete):
         raise ValueError("Incomplete native Message matrix")
     native_sources = ["Cargo.toml", "Cargo.lock", "src/message.rs", "src/message/context.rs",
                       "src/message/skin.rs", "src/bubble.rs", "src/bubble/context.rs", "src/bubble/skin.rs",
-                      "src/data.rs", "src/part_index.rs", "examples/message.rs", "examples/message/capture.rs",
+                      "src/data.rs", "src/part_index.rs", "src/layout_direction.rs", "src/scoped.rs",
+                      "examples/message.rs", "examples/message/capture.rs",
                       "examples/support/message_fixture.rs"]
     return {"windows": len(seen), "states": states, "boxes": count, "maximum_geometry_error_px": maximum,
             "differences": differences, "known_intrinsic_width_differences": intrinsic, "frames": frames,

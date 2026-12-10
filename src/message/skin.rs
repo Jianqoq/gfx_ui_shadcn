@@ -20,9 +20,11 @@ pub(super) fn apply(
     theme: &Theme,
     kind: Kind,
 ) -> gfx_ui::errors::Result<()> {
-    let bindings = &part.bindings;
-    let facts = part.facts();
-    root.display(flex());
+    let bindings = &part.indexed.bindings;
+    let facts = part.indexed.facts();
+    // Taffy resolves logical ordering per node, so each part needs its inherited CSS direction.
+    root.display(flex())
+        .layout_direction(&part.direction.flow(bindings));
     match kind {
         Kind::Group => {
             root.min_width(px(0.))

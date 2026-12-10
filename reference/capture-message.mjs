@@ -7,7 +7,13 @@ import {chromium} from 'playwright-core';
 const repo=path.resolve(import.meta.dirname,'..'),root=import.meta.dirname;
 const inputs=JSON.parse(await fs.readFile(path.join(root,'message-cases.json'),'utf8'));
 const hash=async file=>createHash('sha256').update(await fs.readFile(path.join(repo,file))).digest('hex');
-const server=await createServer({root,configFile:path.join(root,'vite.config.mjs'),server:{port:4199,strictPort:true}});let browser;
+const server=await createServer({
+ root,configFile:path.join(root,'vite.config.mjs'),
+ cacheDir:path.join(repo,'artifacts','.vite-message'),
+ optimizeDeps:{entries:['message.html'],include:['@base-ui/react/merge-props','@base-ui/react/use-render']},
+ server:{port:4199,strictPort:true}
+});
+let browser;
 try{
  await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
  await fs.mkdir(path.join(repo,'artifacts'),{recursive:true});let reports=[];
@@ -23,7 +29,7 @@ try{
   }
   if(errors.length)throw Error(errors.join('; '));reports.push({style,mode,phases});await page.close();console.log(`${style}/${mode}: ${phases.length} phases`);
  }
- const paths=['upstream/base/message.tsx','upstream/base/bubble.tsx','upstream/styles/nova.css','upstream/styles/vega.css','upstream/themes.ts','reference/generate.mjs','reference/message.html','reference/message.tsx','reference/message-cases.json','reference/capture-message.mjs','reference/document-theme.ts','reference/package-lock.json','reference/generated/reference.css','reference/generated/nova/message.tsx','reference/generated/vega/message.tsx','assets/Inter.ttf'];
+ const paths=['upstream/base/message.tsx','upstream/base/bubble.tsx','upstream/styles/nova.css','upstream/styles/vega.css','upstream/themes.ts','reference/generate.mjs','reference/message.html','reference/message.tsx','reference/message-cases.json','reference/capture-message.mjs','reference/document-theme.ts','reference/vite.config.mjs','reference/package-lock.json','reference/generated/reference.css','reference/generated/nova/message.tsx','reference/generated/vega/message.tsx','assets/Inter.ttf'];
  const sources=Object.fromEntries(await Promise.all(paths.map(async p=>[p,await hash(p)])));
  const result={browser:await browser.version(),sources,reports};
  const evidence=(value,depth=0)=>{

@@ -77,7 +77,8 @@ def compare(executable, freeze):
                        maximum_geometry_error_px=maximum,
                        screenshots={name: sha256(data).hexdigest() for name, data in captured.items()})
         sources = ("Cargo.lock", "examples/message_actions.rs", "src/message.rs", "src/message/skin.rs",
-                   "src/message/context.rs", "src/button.rs", "tools/compare_message_actions.py")
+                   "src/message/context.rs", "src/layout_direction.rs", "src/scoped.rs", "src/button.rs",
+                   "tools/compare_message_actions.py")
         browser["native_sources"] = {
             p: sha256((ROOT / p).read_bytes().replace(b"\r\n", b"\n")).hexdigest() for p in sources
         }

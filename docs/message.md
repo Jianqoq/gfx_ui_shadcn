@@ -7,8 +7,15 @@ slots; Message publishes live align and respects caller data-attribute override 
 
 ## Structural semantics
 
-Message reverses its row from effective data-align. Named Message ancestor selectors match any
-qualifying ancestor, including outside nested Start messages. An actual descendant message-footer
+Message reverses its row from effective data-align. All six parts bind the nearest authored
+LayoutDirectionProvider to their native layout node. Previously the Message styles left Taffy
+at its LTR default, so an inherited RTL Start message kept its avatar on the left and the
+Header and Footer still ordered their children left to right. Taffy now resolves the row,
+column cross-axis alignment and metadata ordering from the inherited direction. Live direction
+changes preserve the mounted message, its authored children and the existing slot selectors.
+
+Named Message ancestor selectors match any qualifying ancestor, including outside nested Start
+messages. An actual descendant message-footer
 slot translates the whole Avatar subtree upward 32px without reserving extra layout space.
 A hidden footer still matches the source attribute selector. A footer whose slot was overridden
 no longer matches it. Any ghost-variant descendant removes Header and Footer horizontal padding.
@@ -33,21 +40,27 @@ subscriptions without remounting caller children. All parts retain passive conta
 ## Windows desktop acceptance
 
 reference/message.tsx composes actual immutable generated official Message and Bubble parts.
-Four browser windows (Nova/Vega, light/dark) capture 14 states each: Start, End, Ghost,
-End/Ghost, omitted footer or avatar, untagged children, both align overrides, empty footer
-slot, long text, narrow width and live authored Stretch under the selector.
+Four browser windows (Nova/Vega, light/dark) capture 18 states each. The original matrix covers
+Start, End, Ghost, End/Ghost, omitted footer or avatar, untagged children, both align overrides,
+an empty footer slot, long text, narrow width and authored Stretch under the selector.
+The same mounted scene tests inherited RTL Start, RTL End and RTL End/Ghost, then switches back
+to LTR. Slot-tagged and untagged children, the Avatar and separate Header and Footer children
+exercise the logical alignment and internal order. These 16 direction states match Chromium
+with a maximum box error of 0.02344 CSS px.
 The same caller-authored cases drive a shared native scene in tests and actual DX12 windows.
 Source hashes, screenshot hashes and binary identity accompany the native comparison report.
 The source-copy CLI consumer builds and configures all six public exports independently.
-The archived native run contains 56 states, 604 actual part boxes and all 112 original PNGs.
-There are no unexpected geometry differences; the 20 recorded scalar differences are limited
-to the two intrinsic-width cases below. The report records both the native executable hash
-and exact native source hashes.
+The current run contains 72 states, 812 actual part boxes and all 144 original PNGs. All 56
+previous native frames have the same bytes. The 20 recorded geometry differences are limited
+to the two intrinsic-width cases below.
 
 [Native light](screenshots/native-message-nova-light-start.png) ·
 [Official light](screenshots/browser-message-nova-light-start.png) ·
 [Native dark](screenshots/native-message-nova-dark-end-ghost.png) ·
 [Official dark](screenshots/browser-message-nova-dark-end-ghost.png)
+
+[Native RTL Start](screenshots/native-message-vega-dark-rtl-start.png) ·
+[Official RTL Start](screenshots/browser-message-vega-dark-rtl-start.png)
 
 The authored-control scenario composes an avatar button and Copy and Retry actions inside Message,
 plus a button after the group. Both fixtures cover focus retention when alignment reverses,
@@ -59,9 +72,9 @@ All 52 native action states matched Chromium. The 484 measured bounds differed b
 [Native light](screenshots/native-message-actions-nova-light.png) ·
 [Official light](screenshots/browser-message-actions-nova-light.png)
 
-The library and Message integration tests pass 1,014 Release cases. One opt-in performance test
-and two known intrinsic-width checks are ignored in that run. Rust formatting and strict all-target
-Release Clippy pass. [Standard comparison](message-comparison.json)
+The workspace passes 1,928 Release tests with eight existing ignores, including the two
+intrinsic-width checks. Rust formatting and strict all-target Release Clippy pass.
+[Standard comparison](message-comparison.json)
 
 The original preview explicitly disabled WindowConfig.pixel_align. That opted stationary UI
 text out of the renderer's existing pixel-fitting policy, causing fractional glyph placements
