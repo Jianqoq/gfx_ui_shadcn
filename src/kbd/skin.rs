@@ -1,7 +1,8 @@
 //! Install the source recipe once; reconfiguration replaces only incoming theme ownership.
 use crate::{
     bindings::Bindings,
-    data::{self, Attributes, Provider},
+    data::{self, Attributes, Provider, source::SourceTag},
+    input_group_context::{self, Kind},
     layout_direction::{LayoutDirectionReading, use_layout_direction},
     part_index::{Entries, Family, Part},
     theme::{FONT_FAMILY, Mode, Theme, Tokens, alpha},
@@ -48,6 +49,7 @@ impl Family for Hints {
 
 pub(super) struct Skin {
     part: Part<Hints>,
+    addon: input_group_context::Part,
     _slot: Provider,
     incoming: Bindings,
     tokens: StateCell<Tokens>,
@@ -61,7 +63,9 @@ impl Skin {
         let owner = root.id();
         let part = Part::<Hints>::new(ctx, root, ())?;
         let slot = Provider::new(ctx, root)?;
+        slot.set_source_tag(Some(SourceTag::Kbd));
         slot.bind(ctx, &State::new(Attributes::default().with("slot", "kbd")))?;
+        let addon = input_group_context::Part::new(ctx, root, Kind::Kbd)?;
         let incoming = Bindings::default();
         let retire = incoming.clone();
         part.bindings.on_retire(move || retire.clear());
@@ -82,10 +86,18 @@ impl Skin {
             }))
             .set_pointer_events(PointerEvents::None);
         let source = tokens.clone();
-        root.surface_mut()
-            .border_radius(&part.bindings.cell([source.dependency()], move || {
-                BorderRadius::all(source.get_val().radius * 0.6)
-            }));
+        let corners = addon.facts();
+        root.surface_mut().border_radius(&part.bindings.cell(
+            [source.dependency(), corners.dependency()],
+            move || {
+                BorderRadius::all(
+                    corners
+                        .get_val()
+                        .key_radius
+                        .unwrap_or_else(|| source.get_val().radius * 0.6),
+                )
+            },
+        ));
         let source = tokens.clone();
         let tooltip = part.facts();
         let colors = part
@@ -130,6 +142,7 @@ impl Skin {
         )?;
         Ok(Self {
             part,
+            addon,
             _slot: slot,
             incoming,
             tokens,
@@ -138,6 +151,7 @@ impl Skin {
     }
     pub(super) fn prepare(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
         self.part.prepare(ctx)?;
+        self.addon.prepare(ctx)?;
         self.direction.prepare(ctx)
     }
     pub(super) fn configure(&self, theme: &Theme) -> gfx_ui::errors::Result<()> {

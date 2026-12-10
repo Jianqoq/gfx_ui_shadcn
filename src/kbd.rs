@@ -4,7 +4,8 @@ mod skin;
 mod tests;
 use crate::{
     bindings::Bindings,
-    data::{Attributes, Provider},
+    data::{Attributes, Provider, source::SourceTag},
+    input_group_context,
     layout_direction::{LayoutDirectionReading, use_layout_direction},
     theme::Theme,
 };
@@ -15,6 +16,7 @@ use gfx_ui::{
     layout::StyleExt,
     macros::component,
     prelude::*,
+    props::BorderRadius,
     semantics::SemanticRole,
     text::TextStyle,
     var::State,
@@ -76,6 +78,8 @@ pub struct KbdGroup {
     pub root: DynChildren,
     #[default(None)]
     _slot: Option<Provider>,
+    #[default(None)]
+    addon: Option<input_group_context::Part>,
     #[default(Bindings::default())]
     bindings: Bindings,
     #[default(None)]
@@ -84,12 +88,25 @@ pub struct KbdGroup {
 impl KbdGroup {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         let slot = Provider::new(ctx, self.root.as_ref())?;
+        slot.set_source_tag(Some(SourceTag::Kbd));
         slot.bind(
             ctx,
             &State::new(Attributes::default().with("slot", "kbd-group")),
         )?;
         self._slot = Some(slot);
         self.bindings.attach(ctx, self.id())?;
+        let addon = input_group_context::Part::new(
+            ctx,
+            self.root.as_ref(),
+            input_group_context::Kind::Kbd,
+        )?;
+        let corners = addon.facts();
+        self.root.surface_mut().border_radius(
+            &self.bindings.cell([corners.dependency()], move || {
+                BorderRadius::all(corners.get_val().key_radius.unwrap_or(0.0))
+            }),
+        );
+        self.addon = Some(addon);
         let direction = use_layout_direction(ctx, self.root.as_ref())?;
         let flow = direction.source();
         self.root
@@ -110,6 +127,7 @@ impl KbdGroup {
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.addon.as_ref().unwrap().prepare(ctx)?;
         self.direction.as_ref().unwrap().prepare(ctx)
     }
     pub fn configure(&mut self) {

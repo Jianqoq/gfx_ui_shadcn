@@ -521,6 +521,7 @@ impl TextControl {
                 invalid: invalid.get_val(),
                 focused: focused.get_val() && !disabled.get_val(),
                 multiline: mode == Mode::Multiline,
+                ..Default::default()
             },
         );
         part.bind_scope_source(scope.as_state());

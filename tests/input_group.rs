@@ -5,8 +5,14 @@ use font_context::with_fonts as with_build_context;
 use gfx_ui_shadcn::{
     form::{FieldProps, Form, FormEvents, FormProps},
     gfx_ui::{
-        build::Widget, elements::Text, layout::StyleExt, macros::component, motion::MotionPolicy,
-        prelude::*, testing::semantic_snapshot, var::StateCell,
+        build::Widget,
+        elements::Text,
+        layout::StyleExt,
+        macros::component,
+        motion::MotionPolicy,
+        prelude::*,
+        testing::{semantic_snapshot, settled_semantic_snapshot},
+        var::StateCell,
     },
     input::{Input, InputEvents, InputProps, InputState},
     input_group::{
@@ -320,7 +326,13 @@ fn reconfiguring_an_addon_preserves_its_callers_runtime_button_handlers() {
                 Ok(())
             })
             .unwrap();
-        let before = semantic_snapshot(addon.as_mut(), ctx, (400., 80.)).unwrap();
+        // A queued button changes the direct-child margin. Check the first accepted layout
+        // so the handler assertions also cover that the stale pre-mount style was never used.
+        let before = settled_semantic_snapshot(addon.as_mut(), ctx, (400., 80.)).unwrap();
+        assert_eq!(
+            ctx.tree.node(addon.id()).unwrap().style().margin.left,
+            gfx_ui_shadcn::gfx_ui::lib::taffy::LengthPercentageAuto::length(-4.8)
+        );
         let button = before
             .unique_node_by_automation_id("retained-action")
             .unwrap();

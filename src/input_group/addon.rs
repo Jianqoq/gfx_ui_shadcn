@@ -51,7 +51,9 @@ pub struct InputGroupAddon {
 }
 impl InputGroupAddon {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::Addon)?);
+        let mut part = Part::new(ctx, self.root.as_ref(), Kind::Addon)?;
+        part.verify_layout_inputs(ctx)?;
+        self.part = Some(part);
         self.data = Some(Provider::new(ctx, self.root.as_ref())?);
         self.direction = Some(use_layout_direction(ctx, self.root.as_ref())?);
         Ok(())
@@ -73,8 +75,13 @@ impl InputGroupAddon {
         // DynChildren::drop_events recursively clears those retained controls as well.
         ctx.remove_events(self.id())?;
         part.bindings.clear();
-        part.bind_scope_source(&StateCell::new(Scope::default()));
         let b = &part.bindings;
+        let tokens = theme.tokens.clone();
+        let scope = b.cell([tokens.dependency()], move || Scope {
+            addon_key_radius: Some((tokens.get_val().radius - 5.0).max(0.0)),
+            ..Default::default()
+        });
+        part.bind_scope_source(scope.as_state());
         let align = props
             .align_source
             .cloned()
@@ -161,14 +168,15 @@ impl InputGroupAddon {
                     let f = f.get_val();
                     taffy::LengthPercentageAuto::length(if !aligned {
                         0.0
+                    } else if f.direct_kbd {
+                        // The installed stylesheet emits the kbd selector after the button selector.
+                        -2.4
                     } else if f.direct_button {
                         if style.get_val() == Style::Nova {
                             -4.8
                         } else {
                             -4.0
                         }
-                    } else if f.direct_kbd {
-                        -2.4
                     } else {
                         0.0
                     })

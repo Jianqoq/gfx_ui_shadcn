@@ -159,7 +159,7 @@ struct Entry {
     children_host: Cell<bool>,
     boundary: Cell<source::Boundary>,
     named_group: Cell<Option<source::NamedGroup>>,
-    source_element: Cell<Option<SourceElement>>,
+    source_tag: Cell<Option<source::SourceTag>>,
     source_role: Cell<Option<SemanticRole>>,
     source_expanded: Cell<Option<bool>>,
     expanded_bindings: RefCell<Option<Bindings>>,
@@ -224,7 +224,7 @@ impl Entry {
             if self.source_role.get().is_some() || self.source_expanded.get().is_some() {
                 index.aria_changed();
             }
-            if self.source_element.get().is_some() {
+            if self.source_tag.get().is_some() {
                 index.element_changed();
             }
             if self.named_group.get() == Some(source::NamedGroup::Field) {
@@ -298,7 +298,7 @@ impl Provider {
             children_host: Cell::new(false),
             boundary: Cell::new(source::Boundary::None),
             named_group: Cell::new(None),
-            source_element: Cell::new(None),
+            source_tag: Cell::new(None),
             source_role: Cell::new(None),
             source_expanded: Cell::new(None),
             expanded_bindings: RefCell::default(),

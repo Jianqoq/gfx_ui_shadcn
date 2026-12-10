@@ -405,6 +405,9 @@ pending an upstream fix.
 - [Browser Vega vertical](screenshots/browser-button-group-input-group-vega-dark-vertical.png)
   and [native Vega vertical](screenshots/native-button-group-input-group-vega-dark-vertical.png).
 
+The [Kbd composition acceptance](kbd.md#shortcut-in-an-input-group-addon) covers source tag matching,
+theme-derived corners, placement with adjacent buttons, and focusing the editor from a shortcut.
+
 ## Remaining differences
 
 Native text selection uses the Windows palette and glyph rasterization differs from Chromium.

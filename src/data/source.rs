@@ -27,6 +27,23 @@ pub enum SourceElement {
     Image,
 }
 
+/// Exact tags used by recipe selectors. Public alias declarations expose the existing
+/// element categories; an internal keyboard hint is a generic, non-labelable element.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum SourceTag {
+    Element(SourceElement),
+    Kbd,
+}
+
+impl SourceTag {
+    fn element(self) -> SourceElement {
+        match self {
+            Self::Element(element) => element,
+            Self::Kbd => SourceElement::Other,
+        }
+    }
+}
+
 /// A source styling group keeps its identity when a caller changes data-slot.
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(crate) enum NamedGroup {
@@ -106,7 +123,11 @@ impl Provider {
     }
 
     pub(crate) fn set_source_element(&self, element: Option<SourceElement>) {
-        if self.0.source_element.replace(element) != element
+        self.set_source_tag(element.map(SourceTag::Element));
+    }
+
+    pub(crate) fn set_source_tag(&self, tag: Option<SourceTag>) {
+        if self.0.source_tag.replace(tag) != tag
             && let Some(index) = self.0.index.upgrade()
         {
             index.element_changed();
@@ -201,15 +222,15 @@ impl Reading {
             .collect()
     }
 }
-fn effective_element(
+fn effective_tag(
     owners: &std::collections::BTreeMap<u64, std::rc::Weak<super::Entry>>,
-) -> Option<SourceElement> {
+) -> Option<SourceTag> {
     owners
         .values()
         .rev()
         .filter_map(std::rc::Weak::upgrade)
         .filter(|entry| entry.alive.get())
-        .find_map(|entry| entry.source_element.get())
+        .find_map(|entry| entry.source_tag.get())
 }
 
 impl Reading {
@@ -219,11 +240,15 @@ impl Reading {
             .map_or(0, |index| index.element_revision.get())
     }
     pub(crate) fn element(&self, ctx: &BuildContext, id: ElementId) -> Option<SourceElement> {
+        self.source_tag(ctx, id).map(SourceTag::element)
+    }
+
+    pub(crate) fn source_tag(&self, ctx: &BuildContext, id: ElementId) -> Option<SourceTag> {
         let index = self.0.upgrade()?;
         if !index.mounted(ctx, id) {
             return None;
         }
-        index.entries.borrow().get(&id).and_then(effective_element)
+        index.entries.borrow().get(&id).and_then(effective_tag)
     }
 
     /// Enumerate mounted source tags from their actual providers. Native structural aliases
@@ -241,7 +266,9 @@ impl Reading {
             .borrow()
             .iter()
             .filter_map(|(&id, owners)| {
-                (effective_element(owners) == Some(element) && index.mounted(ctx, id)).then_some(id)
+                (effective_tag(owners).map(SourceTag::element) == Some(element)
+                    && index.mounted(ctx, id))
+                .then_some(id)
             })
             .collect()
     }

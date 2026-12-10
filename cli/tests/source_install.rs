@@ -152,6 +152,11 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
         root,
         &["init", "-p", "app", "--module", "widgets"],
     ));
+    success(installed(root, &["add", "-p", "app", "kbd"]));
+    assert!(app.join("src/widgets/kbd/skin.rs").is_file());
+    assert!(app.join("src/widgets/input_group_context.rs").is_file());
+    assert!(!app.join("src/widgets/input_group.rs").exists());
+    assert!(!app.join("src/widgets/kbd/tests.rs").exists());
     success(installed(root, &["add", "-p", "app", "switch"]));
     assert!(app.join("src/widgets/switch.rs").is_file());
     assert!(app.join("src/widgets/label/link/relations.rs").is_file());
@@ -209,10 +214,8 @@ fn cargo_command_installs_owned_sources_in_a_workspace_and_the_consumer_compiles
     assert!(app.join("src/widgets/dialog.rs").is_file());
     success(installed(
         root,
-        &["add", "-p", "app", "button", "card", "dialog", "kbd"],
+        &["add", "-p", "app", "button", "card", "dialog"],
     ));
-    assert!(app.join("src/widgets/kbd/skin.rs").is_file());
-    assert!(!app.join("src/widgets/kbd/tests.rs").exists());
     assert!(!app.join("src/widgets/drawer.rs").exists());
     success(installed(root, &["add", "-p", "app", "drawer"]));
     success(installed(root, &["add", "-p", "app", "sidebar"]));

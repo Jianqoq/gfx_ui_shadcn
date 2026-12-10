@@ -1,4 +1,4 @@
-//! Live group selectors shared by bare Input/Button and composed Input Group parts.
+//! Live group selectors shared by Input, Button, Kbd and composed Input Group parts.
 //! This support module must not import the public composition wrappers: installing Input alone
 //! must retain one editor without pulling in Input Group and the unrelated Textarea wrapper.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -21,7 +21,7 @@ impl InputGroupAlign {
 }
 
 use crate::{
-    data::SourceElement,
+    data::{SourceElement, source::SourceTag},
     part_index::{Entries, Family as PartFamily},
 };
 use gfx_ui::{build::BuildContext, ids::ElementId};
@@ -32,6 +32,7 @@ pub(crate) enum Kind {
     Addon,
     Control,
     Button,
+    Kbd,
 }
 #[derive(Clone, Copy, Default, PartialEq)]
 pub(crate) struct Scope {
@@ -39,6 +40,7 @@ pub(crate) struct Scope {
     pub invalid: bool,
     pub focused: bool,
     pub multiline: bool,
+    pub addon_key_radius: Option<f32>,
 }
 #[derive(Clone, Copy, Default, PartialEq)]
 pub(crate) struct Structure {
@@ -56,6 +58,7 @@ pub(crate) struct Structure {
     pub inline_end: bool,
     pub direct_button: bool,
     pub direct_kbd: bool,
+    pub key_radius: Option<f32>,
 }
 pub(crate) struct Family;
 pub(crate) type Part = crate::part_index::Part<Family>;
@@ -73,6 +76,16 @@ impl PartFamily for Family {
         let mut facts: HashMap<_, Structure> =
             live.keys().map(|&id| (id, Structure::default())).collect();
         for (&id, entry) in live {
+            if entry.kind == Kind::Kbd {
+                if data.source_tag(ctx, id) == Some(SourceTag::Kbd)
+                    && let Some(parent) = data.source_parent(ctx, id)?
+                    && let Some(addon) = live.get(&parent).filter(|part| part.kind == Kind::Addon)
+                {
+                    facts.get_mut(&id).unwrap().key_radius =
+                        addon.scope.get().and_then(|scope| scope.addon_key_radius);
+                }
+                continue;
+            }
             let scope = entry.scope.get().unwrap_or_default();
             for ancestor in ctx.tree.node(id)?.ancestors().skip(1) {
                 if live
@@ -121,11 +134,11 @@ impl PartFamily for Family {
                         f.group_disabled |= data.matches(ctx, ancestor.id(), "disabled", "true");
                     }
                 }
-                for child in ctx.tree.node(id)?.child_ids() {
-                    // the CSS >button selector follows the source tag, including authored roots.
-                    f.direct_button |= data.element(ctx, child) == Some(SourceElement::Button);
-                    f.direct_kbd |= data.matches(ctx, child, "slot", "kbd");
-                }
+                data.visit_source_children(ctx, id, |child| match data.source_tag(ctx, child) {
+                    Some(SourceTag::Element(SourceElement::Button)) => f.direct_button = true,
+                    Some(SourceTag::Kbd) => f.direct_kbd = true,
+                    _ => {}
+                })?;
             }
         }
         // The source's >input selectors affect only immediate children, including plain Input.

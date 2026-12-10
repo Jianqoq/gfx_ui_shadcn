@@ -111,6 +111,53 @@ fn authored_group_disabled_is_distinct_from_a_disabled_child_and_immediate_child
 }
 
 #[test]
+fn direct_key_uses_physical_source_tag_and_skips_native_only_assembly_hosts() {
+    with_build_context(|ctx| {
+        let addon = Rect::build(ctx).unwrap();
+        let host = Rect::build(ctx).unwrap();
+        let key = Rect::build(ctx).unwrap();
+        let addon_part = Part::new(ctx, addon.as_ref(), Kind::Addon).unwrap();
+        addon_part.bind_scope_source(&StateCell::new(Scope {
+            addon_key_radius: Some(5.0),
+            ..Default::default()
+        }));
+        let key_part = Part::new(ctx, key.as_ref(), Kind::Kbd).unwrap();
+        let _assembly = Provider::children_host(ctx, host.as_ref()).unwrap();
+        let source = Provider::new(ctx, key.as_ref()).unwrap();
+        source
+            .bind(ctx, &State::new(Attributes::default().with("slot", "kbd")))
+            .unwrap();
+        ctx.tree.set_children(addon.id(), &[host.id()]).unwrap();
+        ctx.tree.set_children(host.id(), &[key.id()]).unwrap();
+        addon_part.prepare(ctx).unwrap();
+        assert!(!addon_part.facts().get_val().direct_kbd);
+        assert_eq!(key_part.facts().get_val().key_radius, None);
+
+        source.set_source_tag(Some(SourceTag::Kbd));
+        addon_part.prepare(ctx).unwrap();
+        assert!(addon_part.facts().get_val().direct_kbd);
+        assert_eq!(key_part.facts().get_val().key_radius, Some(5.0));
+        let alias = Provider::new(ctx, key.as_ref()).unwrap();
+        alias.set_source_element(Some(SourceElement::Other));
+        addon_part.prepare(ctx).unwrap();
+        assert!(!addon_part.facts().get_val().direct_kbd);
+        assert_eq!(key_part.facts().get_val().key_radius, None);
+        drop(alias);
+
+        let wrapper = Provider::new(ctx, host.as_ref()).unwrap();
+        addon_part.prepare(ctx).unwrap();
+        assert!(!addon_part.facts().get_val().direct_kbd);
+        assert_eq!(key_part.facts().get_val().key_radius, None);
+
+        drop(wrapper);
+        let _portal = crate::data::source::Portal::new(ctx, host.as_ref(), key.as_ref()).unwrap();
+        addon_part.prepare(ctx).unwrap();
+        assert!(!addon_part.facts().get_val().direct_kbd);
+        assert_eq!(key_part.facts().get_val().key_radius, None);
+    });
+}
+
+#[test]
 fn button_focus_contributes_focus_within_but_does_not_acquire_the_grouped_input_ring() {
     with_build_context(|ctx| {
         let parent = Rect::build(ctx).unwrap();

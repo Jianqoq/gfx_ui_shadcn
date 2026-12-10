@@ -129,3 +129,30 @@ popup and key geometry, samples both backgrounds, and verifies the captured sour
 Across four Windows DX12 windows, the 48 popup-local boxes differed from Chromium by at most
 0.013672 logical pixels. The 24 flat paint samples differed by at most one RGB channel step.
 The comparison covers the Tooltip and its contents. The trigger and toggle are test controls.
+
+## Shortcut in an Input Group addon
+
+Both Kbd and KbdGroup publish the source `kbd` element tag. InputGroupAddon uses that tag on
+immediate source children for its corner and margin rules. Replacing or removing `data-slot`
+therefore keeps the shortcut's appearance. Native-only assembly hosts are transparent to this
+selector. Authored wrappers and portal boundaries keep their source meaning.
+
+A directly placed Kbd or KbdGroup uses the addon's live theme radius minus 5px, clamped to zero.
+Keys inside a directly placed KbdGroup keep their own corner recipe. A native surface radius explicitly
+authored by the caller takes precedence over these defaults.
+
+Inline addons move the matching physical margin inward by 2.4px for a direct keyboard hint,
+including a KbdGroup. When the addon also contains a direct button, the installed Nova/Vega recipe
+gives the keyboard hint's margin precedence. The old port read the `kbd` slot for margins,
+missed the `kbd-group` root, prioritized buttons, and had no contextual corner rule. The
+failed-first regression observed the default 6px key radius where Chromium used 5px.
+Queued child construction can change these selectors after the addon prepares its layout. The
+addon reconciles those facts before presentation so the first accepted layout uses the new margin.
+
+Run `node reference/capture-kbd-input-group.mjs` and build the Release DX12 example
+`kbd_input_group`. Run the example with `SHADCN_PROFILE` set to 0, 1, 2 and 3. It verifies the
+pinned browser inputs and replays direct, wrapped, grouped, slot-only and mixed-button cases.
+The native tests also verify live theme updates, corner precedence, and source boundaries.
+The four desktop profiles matched Chromium in 136 measured part boxes within 0.016205 logical
+pixels. Clicking a keyboard hint focused the corresponding input, and changing the radius or
+source attributes preserved each rendered part's identity.
