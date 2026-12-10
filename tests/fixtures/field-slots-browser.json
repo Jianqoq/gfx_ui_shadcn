@@ -186,5 +186,119 @@
       "gap": 6,
       "fieldsetGap": 6
     }
+  ],
+  "descriptionLinks": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "rest": {
+        "decoration": "underline",
+        "offset": "4px",
+        "color": "oklch(0.556 0 0)"
+      },
+      "nestedRest": {
+        "decoration": "none",
+        "offset": "auto",
+        "color": "oklch(0.556 0 0)"
+      },
+      "hover": {
+        "decoration": "underline",
+        "offset": "4px",
+        "color": "rgb(37, 99, 235)"
+      },
+      "recolor": {
+        "decoration": "underline",
+        "offset": "4px",
+        "color": "rgb(0, 142, 88)"
+      },
+      "pointer": true,
+      "enter": true,
+      "spaceIgnored": true,
+      "tabOrder": true
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "rest": {
+        "decoration": "underline",
+        "offset": "4px",
+        "color": "oklch(0.708 0 0)"
+      },
+      "nestedRest": {
+        "decoration": "none",
+        "offset": "auto",
+        "color": "oklch(0.708 0 0)"
+      },
+      "hover": {
+        "decoration": "underline",
+        "offset": "4px",
+        "color": "rgb(37, 99, 235)"
+      },
+      "recolor": {
+        "decoration": "underline",
+        "offset": "4px",
+        "color": "rgb(0, 142, 88)"
+      },
+      "pointer": true,
+      "enter": true,
+      "spaceIgnored": true,
+      "tabOrder": true
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "rest": {
+        "decoration": "underline",
+        "offset": "4px",
+        "color": "oklch(0.556 0 0)"
+      },
+      "nestedRest": {
+        "decoration": "none",
+        "offset": "auto",
+        "color": "oklch(0.556 0 0)"
+      },
+      "hover": {
+        "decoration": "underline",
+        "offset": "4px",
+        "color": "rgb(37, 99, 235)"
+      },
+      "recolor": {
+        "decoration": "underline",
+        "offset": "4px",
+        "color": "rgb(0, 142, 88)"
+      },
+      "pointer": true,
+      "enter": true,
+      "spaceIgnored": true,
+      "tabOrder": true
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "rest": {
+        "decoration": "underline",
+        "offset": "4px",
+        "color": "oklch(0.708 0 0)"
+      },
+      "nestedRest": {
+        "decoration": "none",
+        "offset": "auto",
+        "color": "oklch(0.708 0 0)"
+      },
+      "hover": {
+        "decoration": "underline",
+        "offset": "4px",
+        "color": "rgb(37, 99, 235)"
+      },
+      "recolor": {
+        "decoration": "underline",
+        "offset": "4px",
+        "color": "rgb(0, 142, 88)"
+      },
+      "pointer": true,
+      "enter": true,
+      "spaceIgnored": true,
+      "tabOrder": true
+    }
   ]
 }

@@ -66,6 +66,26 @@ The Nova and Vega Windows examples now use the automatic position. Both passed t
 label activation, disabled fieldset and responsive resize sequences. Their 88 captured
 layout coordinates match the earlier explicit-position baseline.
 
+## Description links
+
+FieldDescription applies the browser's direct-child anchor recipe to native TextLink
+children. A direct link uses a 4px underline offset and the primary color on hover. A link
+inside an authored element keeps its inherited foreground and any applicable outer prose rule.
+The native convenience content host is transparent to the source selector, so callers can
+insert links through its ordinary dynamic-children API.
+
+The description registers the rule on its native root for the lifetime of the part.
+Topology changes use the existing prose registry, and a theme color change repaints the
+existing link. The browser capture checks both recipes and color modes, live primary color,
+pointer activation, Enter, Space and Tab. [Browser results](../tests/fixtures/field-slots-browser.json)
+
+The Windows DX12 fixture first measured a zero-length underline on the direct link.
+After the fix, all four profiles show a continuous 77px underline on the direct link
+and no underline on the nested link. The hovered and recolored links each contain
+145 pixels matching the browser's exact primary color. The same runs verify stable
+link geometry, pointer and Enter activation, Space behavior and Tab order. The four
+EmptyDescription link profiles also pass with the shared harness.
+
 ## Evidence
 
 The independent reference/field-metadata.tsx scene uses unchanged, pinned official

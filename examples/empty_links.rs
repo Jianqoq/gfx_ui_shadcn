@@ -202,7 +202,7 @@ fn main() -> anyhow::Result<()> {
             1,
             AutomationScenario::new("empty-links").step(
                 "Direct selectors, paint, live primary and activation",
-                capture::run,
+                |ui| capture::run(ui, "empty"),
             ),
         );
     }

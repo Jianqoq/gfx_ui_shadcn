@@ -1,5 +1,6 @@
 mod accordion;
 mod empty_description;
+mod field_description;
 use super::*;
 use crate::prose::ProseScope;
 use gfx_ui::text::TextStyle;

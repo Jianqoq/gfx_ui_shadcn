@@ -43,20 +43,20 @@ fn bar(image: &Screenshot, bounds: AutomationBounds, background: u8) -> usize {
         .max()
         .unwrap_or(0)
 }
-async fn frame(ui: &UiAutomation, profile: &str, name: &str) -> anyhow::Result<Screenshot> {
+async fn frame(ui: &UiAutomation, artifact: &str, name: &str) -> anyhow::Result<Screenshot> {
     ui.wait_until_idle(Duration::from_secs(3)).await?;
     let image = ui.screenshot_full().await?;
-    image.save(format!("artifacts/native-empty-links-{profile}-{name}.png"))?;
+    image.save(format!("{artifact}-{name}.png"))?;
     Ok(image)
 }
-pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
+pub async fn run(ui: UiAutomation, component: &str) -> anyhow::Result<()> {
     let mode = std::env::var("SHADCN_MODE").unwrap_or_else(|_| "light".to_owned());
     let style = if super::style() == gfx_ui_shadcn::style::Style::Vega {
         "vega"
     } else {
         "nova"
     };
-    let profile = format!("{style}-{mode}");
+    let artifact = format!("artifacts/native-{component}-links-{style}-{mode}");
     ui.wait_for_id("direct").visible().await?;
     ui.move_mouse((520., 280.)).await?;
     let direct = ui.find_by_id("direct").await?;
@@ -82,7 +82,7 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
             && nested_label.height > 0.,
         "native text labels have no measurable area"
     );
-    let idle = frame(&ui, &profile, "idle").await?;
+    let idle = frame(&ui, &artifact, "idle").await?;
     let background = if mode == "dark" { 10 } else { 255 };
     let direct_bar = bar(&idle, label, background);
     let nested_bar = bar(&idle, nested_label, background);
@@ -96,13 +96,13 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         "nested anchor incorrectly underlined: {nested_bar}, {nested_label:?}"
     );
     direct.hover().await?;
-    let hovered = frame(&ui, &profile, "hover").await?;
+    let hovered = frame(&ui, &artifact, "hover").await?;
     let blue = pixels(&hovered, label)
         .filter(|[r, g, b]| *b > r.saturating_add(20) && *b > g.saturating_add(10))
         .count();
     anyhow::ensure!(blue >= 3, "direct hover did not paint primary: {blue}");
     nested.hover().await?;
-    let nested_hover = frame(&ui, &profile, "nested").await?;
+    let nested_hover = frame(&ui, &artifact, "nested").await?;
     let nested_blue = pixels(&nested_hover, nested_label)
         .filter(|[r, g, b]| *b > r.saturating_add(20) && *b > g.saturating_add(10))
         .count();
@@ -111,8 +111,9 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         "nested hover inherited the direct-only color"
     );
     direct.hover().await?;
-    ui.invoke_command("empty-links.recolor").await?;
-    let recolored = frame(&ui, &profile, "recolor").await?;
+    ui.invoke_command(format!("{component}-links.recolor"))
+        .await?;
+    let recolored = frame(&ui, &artifact, "recolor").await?;
     let green = pixels(&recolored, label)
         .filter(|[r, g, b]| *g > r.saturating_add(20) && *g > b.saturating_add(10))
         .count();
@@ -136,6 +137,8 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         status.snapshot().await?.name.as_deref() == Some("#direct · 2"),
         "Enter did not activate the link"
     );
+    ui.press_key(Key::Named(NamedKey::Tab)).await?;
+    ui.wait_for_id("nested").focused(true).await?;
     let final_direct = direct.snapshot().await?;
     let final_nested = nested.snapshot().await?;
     anyhow::ensure!(
@@ -146,11 +149,11 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         "paint-only changes replaced or moved links"
     );
     std::fs::write(
-        format!("artifacts/native-empty-links-{profile}.json"),
+        format!("{artifact}.json"),
         serde_json::to_string_pretty(&serde_json::json!({
             "style": style, "mode": mode, "direct_underline_run": direct_bar, "nested_underline_run": nested_bar,
             "blue_pixels": blue, "nested_blue_pixels": nested_blue, "green_pixels": green,
-            "stable_owner_and_geometry": true, "pointer_activation": true, "enter_activation": true, "space_ignored": true
+            "stable_owner_and_geometry": true, "pointer_activation": true, "enter_activation": true, "space_ignored": true, "tab_order": true
         }))?,
     )?;
     Ok(())

@@ -1,12 +1,14 @@
-import { useLayoutEffect, useState } from "react"
+import { type CSSProperties, useLayoutEffect, useState } from "react"
 import { createRoot } from "react-dom/client"
 import {
   Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel,
   FieldLegend, FieldSeparator, FieldSet, FieldTitle,
 } from "./generated/components/field"
+import { THEMES } from "../upstream/themes"
 import "./generated/reference.css"
 
-const style = new URLSearchParams(location.search).get("style") === "vega" ? "vega" : "nova"
+const query = new URLSearchParams(location.search)
+const style = query.get("style") === "vega" ? "vega" : "nova"
 
 function Scene() {
   const [phase, setPhase] = useState(0)
@@ -50,4 +52,35 @@ function Scene() {
   )
 }
 
-createRoot(document.getElementById("root")!).render(<Scene />)
+function LinkScene() {
+  const mode = query.get("mode") === "dark" ? "dark" : "light"
+  const palette = THEMES.find(theme => theme.name === "neutral")!.cssVars![mode]
+  const colors = Object.fromEntries(Object.entries(palette).map(([key, value]) => [`--${key}`, value]))
+  const [activations, setActivations] = useState({ href: "", count: 0 })
+  const link = (id: string) => (
+    <a
+      data-testid={`link-${id}`}
+      href={`#${id}`}
+      onClick={event => {
+        event.preventDefault()
+        setActivations(current => ({ href: `#${id}`, count: current.count + 1 }))
+      }}
+    >View details</a>
+  )
+  return (
+    <main
+      data-testid="description-links"
+      className={`style-${style}${mode === "dark" ? " dark" : ""}`}
+      style={{ ...colors, "--primary": "rgb(37, 99, 235)", position: "relative",
+        width: 560, height: 300, background: "var(--background)", color: "var(--foreground)" } as CSSProperties}
+    >
+      <FieldDescription style={{ position: "absolute", left: 24, top: 80 }}>{link("direct")}</FieldDescription>
+      <FieldDescription style={{ position: "absolute", left: 24, top: 164 }}><span>{link("nested")}</span></FieldDescription>
+      <output data-testid="link-status" style={{ position: "absolute", left: 24, top: 242 }}>
+        {activations.count ? `${activations.href} · ${activations.count}` : "Ready"}
+      </output>
+    </main>
+  )
+}
+
+createRoot(document.getElementById("root")!).render(query.get("scene") === "links" ? <LinkScene /> : <Scene />)

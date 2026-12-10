@@ -3,7 +3,7 @@ use super::{
     FieldContext, FieldTextProps,
     typography::{SMALL_LEADING, Typography},
 };
-use crate::{bindings::Bindings, data, style::Style, theme::Theme};
+use crate::{bindings::Bindings, data, prose::ProseScope, style::Style, theme::Theme};
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
@@ -279,16 +279,24 @@ pub struct FieldDescription {
     #[default(Typography::default())]
     typography: Typography,
     #[default(None)]
-    _slot: Option<data::Provider>,
+    _source: Option<[data::Provider; 3]>,
+    #[default(None)]
+    _links: Option<ProseScope>,
     #[default(None)]
     spacing: Option<Rc<DescriptionSpacing>>,
 }
 impl FieldDescription {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self._slot = Some(data::Provider::slot(
+        // The source renders a paragraph with authored children. Native text and the
+        // convenience content host must stay out of the direct-child anchor selector.
+        self._source = Some([
+            data::Provider::slot(ctx, self.root.as_ref(), "field-description")?,
+            data::Provider::children_host(ctx, self.text.as_ref())?,
+            data::Provider::children_host(ctx, self.content.as_ref())?,
+        ]);
+        self._links = Some(ProseScope::direct_link_descendants(
             ctx,
             self.root.as_ref(),
-            "field-description",
         )?);
         self.labelable = Some(super::labelable::Member::attach(
             ctx,
