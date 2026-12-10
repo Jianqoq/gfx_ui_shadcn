@@ -1,0 +1,1049 @@
+{
+  "browser": "158.0.8127.108",
+  "cases": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "open": {
+        "properties": [
+          {
+            "property": "filter",
+            "duration": 450,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+          },
+          {
+            "property": "height",
+            "duration": 450,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+          },
+          {
+            "property": "transform",
+            "duration": 450,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+          }
+        ],
+        "frames": [
+          {
+            "ms": 0,
+            "height": 227,
+            "y": 393,
+            "paintHeight": 227,
+            "scale": 1,
+            "translateY": 0,
+            "filter": "brightness(1)",
+            "paint": {
+              "rear": [
+                220,
+                140,
+                64
+              ],
+              "handle": [
+                60,
+                220,
+                120
+              ]
+            }
+          },
+          {
+            "ms": 45,
+            "height": 258.281,
+            "y": 354.3642578125,
+            "paintHeight": 253.1014404296875,
+            "scale": 0.979945,
+            "translateY": -12.5343,
+            "filter": "brightness(0.979945)",
+            "paint": {
+              "rear": [
+                216,
+                137,
+                63
+              ],
+              "handle": [
+                59,
+                216,
+                118
+              ]
+            }
+          },
+          {
+            "ms": 112.5,
+            "height": 286.656,
+            "y": 320.4043884277344,
+            "paintHeight": 275.6935729980469,
+            "scale": 0.961757,
+            "translateY": -23.902,
+            "filter": "brightness(0.961757)",
+            "paint": {
+              "rear": [
+                212,
+                135,
+                62
+              ],
+              "handle": [
+                58,
+                212,
+                115
+              ]
+            }
+          },
+          {
+            "ms": 225,
+            "height": 301.984,
+            "y": 302.488525390625,
+            "paintHeight": 287.46826171875,
+            "scale": 0.951931,
+            "translateY": -30.0432,
+            "filter": "brightness(0.951931)",
+            "paint": {
+              "rear": [
+                209,
+                133,
+                61
+              ],
+              "handle": [
+                57,
+                209,
+                114
+              ]
+            }
+          },
+          {
+            "ms": 450,
+            "height": 305,
+            "y": 299,
+            "paintHeight": 289.75,
+            "scale": 0.95,
+            "translateY": -31.25,
+            "filter": "brightness(0.95)",
+            "paint": {
+              "rear": [
+                209,
+                133,
+                61
+              ],
+              "handle": [
+                57,
+                209,
+                114
+              ]
+            }
+          }
+        ]
+      },
+      "close": {
+        "properties": [
+          {
+            "property": "filter",
+            "duration": 450,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+          },
+          {
+            "property": "height",
+            "duration": 450,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+          },
+          {
+            "property": "transform",
+            "duration": 450,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+          }
+        ],
+        "frames": [
+          {
+            "ms": 0,
+            "height": 305,
+            "y": 299,
+            "paintHeight": 289.75,
+            "scale": 0.95,
+            "translateY": -31.25,
+            "filter": "brightness(0.95)",
+            "paint": {
+              "rear": [
+                210,
+                134,
+                61
+              ],
+              "handle": [
+                57,
+                210,
+                114
+              ]
+            }
+          },
+          {
+            "ms": 45,
+            "height": 273.703,
+            "y": 335.7772216796875,
+            "paintHeight": 265.507080078125,
+            "scale": 0.970055,
+            "translateY": -18.7157,
+            "filter": "brightness(0.970055)",
+            "paint": {
+              "rear": [
+                213,
+                136,
+                62
+              ],
+              "handle": [
+                58,
+                213,
+                116
+              ]
+            }
+          },
+          {
+            "ms": 112.5,
+            "height": 245.328,
+            "y": 370.2081604003906,
+            "paintHeight": 242.44387817382812,
+            "scale": 0.988243,
+            "translateY": -7.34798,
+            "filter": "brightness(0.988243)",
+            "paint": {
+              "rear": [
+                217,
+                138,
+                63
+              ],
+              "handle": [
+                59,
+                217,
+                119
+              ]
+            }
+          },
+          {
+            "ms": 225,
+            "height": 230,
+            "y": 389.2373046875,
+            "paintHeight": 229.555908203125,
+            "scale": 0.998069,
+            "translateY": -1.2068,
+            "filter": "brightness(0.998069)",
+            "paint": {
+              "rear": [
+                220,
+                140,
+                64
+              ],
+              "handle": [
+                60,
+                220,
+                120
+              ]
+            }
+          },
+          {
+            "ms": 450,
+            "height": 227,
+            "y": 393,
+            "paintHeight": 227,
+            "scale": 1,
+            "translateY": 0,
+            "filter": "none",
+            "paint": {
+              "rear": [
+                220,
+                140,
+                64
+              ],
+              "handle": [
+                60,
+                220,
+                120
+              ]
+            }
+          }
+        ]
+      },
+      "frontPaint": [
+        70,
+        120,
+        245
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "open": {
+        "properties": [
+          {
+            "property": "filter",
+            "duration": 450,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+          },
+          {
+            "property": "height",
+            "duration": 450,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+          },
+          {
+            "property": "transform",
+            "duration": 450,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+          }
+        ],
+        "frames": [
+          {
+            "ms": 0,
+            "height": 227,
+            "y": 393,
+            "paintHeight": 227,
+            "scale": 1,
+            "translateY": 0,
+            "filter": "brightness(1)",
+            "paint": {
+              "rear": [
+                220,
+                140,
+                64
+              ],
+              "handle": [
+                60,
+                220,
+                120
+              ]
+            }
+          },
+          {
+            "ms": 45,
+            "height": 258.281,
+            "y": 354.3642578125,
+            "paintHeight": 253.1014404296875,
+            "scale": 0.979945,
+            "translateY": -12.5343,
+            "filter": "brightness(0.979945)",
+            "paint": {
+              "rear": [
+                216,
+                137,
+                63
+              ],
+              "handle": [
+                59,
+                216,
+                118
+              ]
+            }
+          },
+          {
+            "ms": 112.5,
+            "height": 286.656,
+            "y": 320.4043884277344,
+            "paintHeight": 275.6935729980469,
+            "scale": 0.961757,
+            "translateY": -23.902,
+            "filter": "brightness(0.961757)",
+            "paint": {
+              "rear": [
+                212,
+                135,
+                62
+              ],
+              "handle": [
+                58,
+                212,
+                115
+              ]
+            }
+          },
+          {
+            "ms": 225,
+            "height": 301.984,
+            "y": 302.488525390625,
+            "paintHeight": 287.46826171875,
+            "scale": 0.951931,
+            "translateY": -30.0432,
+            "filter": "brightness(0.951931)",
+            "paint": {
+              "rear": [
+                209,
+                133,
+                61
+              ],
+              "handle": [
+                57,
+                209,
+                114
+              ]
+            }
+          },
+          {
+            "ms": 450,
+            "height": 305,
+            "y": 299,
+            "paintHeight": 289.75,
+            "scale": 0.95,
+            "translateY": -31.25,
+            "filter": "brightness(0.95)",
+            "paint": {
+              "rear": [
+                209,
+                133,
+                61
+              ],
+              "handle": [
+                57,
+                209,
+                114
+              ]
+            }
+          }
+        ]
+      },
+      "close": {
+        "properties": [
+          {
+            "property": "filter",
+            "duration": 450,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+          },
+          {
+            "property": "height",
+            "duration": 450,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+          },
+          {
+            "property": "transform",
+            "duration": 450,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+          }
+        ],
+        "frames": [
+          {
+            "ms": 0,
+            "height": 305,
+            "y": 299,
+            "paintHeight": 289.75,
+            "scale": 0.95,
+            "translateY": -31.25,
+            "filter": "brightness(0.95)",
+            "paint": {
+              "rear": [
+                210,
+                134,
+                61
+              ],
+              "handle": [
+                57,
+                210,
+                114
+              ]
+            }
+          },
+          {
+            "ms": 45,
+            "height": 273.703,
+            "y": 335.7772216796875,
+            "paintHeight": 265.507080078125,
+            "scale": 0.970055,
+            "translateY": -18.7157,
+            "filter": "brightness(0.970055)",
+            "paint": {
+              "rear": [
+                213,
+                136,
+                62
+              ],
+              "handle": [
+                58,
+                213,
+                116
+              ]
+            }
+          },
+          {
+            "ms": 112.5,
+            "height": 245.328,
+            "y": 370.2081604003906,
+            "paintHeight": 242.44387817382812,
+            "scale": 0.988243,
+            "translateY": -7.34798,
+            "filter": "brightness(0.988243)",
+            "paint": {
+              "rear": [
+                217,
+                138,
+                63
+              ],
+              "handle": [
+                59,
+                217,
+                119
+              ]
+            }
+          },
+          {
+            "ms": 225,
+            "height": 230,
+            "y": 389.2373046875,
+            "paintHeight": 229.555908203125,
+            "scale": 0.998069,
+            "translateY": -1.2068,
+            "filter": "brightness(0.998069)",
+            "paint": {
+              "rear": [
+                220,
+                140,
+                64
+              ],
+              "handle": [
+                60,
+                220,
+                120
+              ]
+            }
+          },
+          {
+            "ms": 450,
+            "height": 227,
+            "y": 393,
+            "paintHeight": 227,
+            "scale": 1,
+            "translateY": 0,
+            "filter": "none",
+            "paint": {
+              "rear": [
+                220,
+                140,
+                64
+              ],
+              "handle": [
+                60,
+                220,
+                120
+              ]
+            }
+          }
+        ]
+      },
+      "frontPaint": [
+        70,
+        120,
+        245
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "open": {
+        "properties": [
+          {
+            "property": "filter",
+            "duration": 450,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+          },
+          {
+            "property": "height",
+            "duration": 450,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+          },
+          {
+            "property": "transform",
+            "duration": 450,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+          }
+        ],
+        "frames": [
+          {
+            "ms": 0,
+            "height": 231,
+            "y": 389,
+            "paintHeight": 231,
+            "scale": 1,
+            "translateY": 0,
+            "filter": "brightness(1)",
+            "paint": {
+              "rear": [
+                220,
+                140,
+                64
+              ],
+              "handle": [
+                60,
+                220,
+                120
+              ]
+            }
+          },
+          {
+            "ms": 45,
+            "height": 262.281,
+            "y": 350.3642578125,
+            "paintHeight": 257.021240234375,
+            "scale": 0.979945,
+            "translateY": -12.6145,
+            "filter": "brightness(0.979945)",
+            "paint": {
+              "rear": [
+                216,
+                137,
+                63
+              ],
+              "handle": [
+                59,
+                216,
+                118
+              ]
+            }
+          },
+          {
+            "ms": 112.5,
+            "height": 290.656,
+            "y": 316.4043884277344,
+            "paintHeight": 279.5406188964844,
+            "scale": 0.961757,
+            "translateY": -24.055,
+            "filter": "brightness(0.961757)",
+            "paint": {
+              "rear": [
+                212,
+                135,
+                62
+              ],
+              "handle": [
+                58,
+                212,
+                115
+              ]
+            }
+          },
+          {
+            "ms": 225,
+            "height": 305.984,
+            "y": 298.4885559082031,
+            "paintHeight": 291.2759704589844,
+            "scale": 0.951931,
+            "translateY": -30.2355,
+            "filter": "brightness(0.951931)",
+            "paint": {
+              "rear": [
+                209,
+                133,
+                61
+              ],
+              "handle": [
+                57,
+                209,
+                114
+              ]
+            }
+          },
+          {
+            "ms": 450,
+            "height": 309,
+            "y": 295,
+            "paintHeight": 293.54998779296875,
+            "scale": 0.95,
+            "translateY": -31.45,
+            "filter": "brightness(0.95)",
+            "paint": {
+              "rear": [
+                209,
+                133,
+                61
+              ],
+              "handle": [
+                57,
+                209,
+                114
+              ]
+            }
+          }
+        ]
+      },
+      "close": {
+        "properties": [
+          {
+            "property": "filter",
+            "duration": 450,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+          },
+          {
+            "property": "height",
+            "duration": 450,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+          },
+          {
+            "property": "transform",
+            "duration": 450,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+          }
+        ],
+        "frames": [
+          {
+            "ms": 0,
+            "height": 309,
+            "y": 295,
+            "paintHeight": 293.54998779296875,
+            "scale": 0.95,
+            "translateY": -31.45,
+            "filter": "brightness(0.95)",
+            "paint": {
+              "rear": [
+                209,
+                133,
+                61
+              ],
+              "handle": [
+                57,
+                209,
+                114
+              ]
+            }
+          },
+          {
+            "ms": 45,
+            "height": 277.703,
+            "y": 331.7772216796875,
+            "paintHeight": 269.38726806640625,
+            "scale": 0.970055,
+            "translateY": -18.8355,
+            "filter": "brightness(0.970055)",
+            "paint": {
+              "rear": [
+                213,
+                136,
+                62
+              ],
+              "handle": [
+                58,
+                213,
+                116
+              ]
+            }
+          },
+          {
+            "ms": 112.5,
+            "height": 249.328,
+            "y": 366.2081604003906,
+            "paintHeight": 246.39682006835938,
+            "scale": 0.988243,
+            "translateY": -7.395,
+            "filter": "brightness(0.988243)",
+            "paint": {
+              "rear": [
+                217,
+                138,
+                63
+              ],
+              "handle": [
+                59,
+                217,
+                119
+              ]
+            }
+          },
+          {
+            "ms": 225,
+            "height": 234,
+            "y": 385.2373046875,
+            "paintHeight": 233.54815673828125,
+            "scale": 0.998069,
+            "translateY": -1.21452,
+            "filter": "brightness(0.998069)",
+            "paint": {
+              "rear": [
+                220,
+                140,
+                64
+              ],
+              "handle": [
+                60,
+                220,
+                120
+              ]
+            }
+          },
+          {
+            "ms": 450,
+            "height": 231,
+            "y": 389,
+            "paintHeight": 231,
+            "scale": 1,
+            "translateY": 0,
+            "filter": "none",
+            "paint": {
+              "rear": [
+                220,
+                140,
+                64
+              ],
+              "handle": [
+                60,
+                220,
+                120
+              ]
+            }
+          }
+        ]
+      },
+      "frontPaint": [
+        70,
+        120,
+        245
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "open": {
+        "properties": [
+          {
+            "property": "filter",
+            "duration": 450,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+          },
+          {
+            "property": "height",
+            "duration": 450,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+          },
+          {
+            "property": "transform",
+            "duration": 450,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+          }
+        ],
+        "frames": [
+          {
+            "ms": 0,
+            "height": 231,
+            "y": 389,
+            "paintHeight": 231,
+            "scale": 1,
+            "translateY": 0,
+            "filter": "brightness(1)",
+            "paint": {
+              "rear": [
+                220,
+                140,
+                64
+              ],
+              "handle": [
+                60,
+                220,
+                120
+              ]
+            }
+          },
+          {
+            "ms": 45,
+            "height": 262.281,
+            "y": 350.3642578125,
+            "paintHeight": 257.021240234375,
+            "scale": 0.979945,
+            "translateY": -12.6145,
+            "filter": "brightness(0.979945)",
+            "paint": {
+              "rear": [
+                216,
+                137,
+                63
+              ],
+              "handle": [
+                59,
+                216,
+                118
+              ]
+            }
+          },
+          {
+            "ms": 112.5,
+            "height": 290.656,
+            "y": 316.4043884277344,
+            "paintHeight": 279.5406188964844,
+            "scale": 0.961757,
+            "translateY": -24.055,
+            "filter": "brightness(0.961757)",
+            "paint": {
+              "rear": [
+                212,
+                135,
+                62
+              ],
+              "handle": [
+                58,
+                212,
+                115
+              ]
+            }
+          },
+          {
+            "ms": 225,
+            "height": 305.984,
+            "y": 298.4885559082031,
+            "paintHeight": 291.2759704589844,
+            "scale": 0.951931,
+            "translateY": -30.2355,
+            "filter": "brightness(0.951931)",
+            "paint": {
+              "rear": [
+                209,
+                133,
+                61
+              ],
+              "handle": [
+                57,
+                209,
+                114
+              ]
+            }
+          },
+          {
+            "ms": 450,
+            "height": 309,
+            "y": 295,
+            "paintHeight": 293.54998779296875,
+            "scale": 0.95,
+            "translateY": -31.45,
+            "filter": "brightness(0.95)",
+            "paint": {
+              "rear": [
+                209,
+                133,
+                61
+              ],
+              "handle": [
+                57,
+                209,
+                114
+              ]
+            }
+          }
+        ]
+      },
+      "close": {
+        "properties": [
+          {
+            "property": "filter",
+            "duration": 450,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+          },
+          {
+            "property": "height",
+            "duration": 450,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+          },
+          {
+            "property": "transform",
+            "duration": 450,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+          }
+        ],
+        "frames": [
+          {
+            "ms": 0,
+            "height": 309,
+            "y": 295,
+            "paintHeight": 293.54998779296875,
+            "scale": 0.95,
+            "translateY": -31.45,
+            "filter": "brightness(0.95)",
+            "paint": {
+              "rear": [
+                210,
+                134,
+                61
+              ],
+              "handle": [
+                57,
+                210,
+                114
+              ]
+            }
+          },
+          {
+            "ms": 45,
+            "height": 277.703,
+            "y": 331.7772216796875,
+            "paintHeight": 269.38726806640625,
+            "scale": 0.970055,
+            "translateY": -18.8355,
+            "filter": "brightness(0.970055)",
+            "paint": {
+              "rear": [
+                213,
+                136,
+                62
+              ],
+              "handle": [
+                58,
+                213,
+                116
+              ]
+            }
+          },
+          {
+            "ms": 112.5,
+            "height": 249.328,
+            "y": 366.2081604003906,
+            "paintHeight": 246.39682006835938,
+            "scale": 0.988243,
+            "translateY": -7.395,
+            "filter": "brightness(0.988243)",
+            "paint": {
+              "rear": [
+                217,
+                138,
+                63
+              ],
+              "handle": [
+                59,
+                217,
+                119
+              ]
+            }
+          },
+          {
+            "ms": 225,
+            "height": 234,
+            "y": 385.2373046875,
+            "paintHeight": 233.54815673828125,
+            "scale": 0.998069,
+            "translateY": -1.21452,
+            "filter": "brightness(0.998069)",
+            "paint": {
+              "rear": [
+                220,
+                140,
+                64
+              ],
+              "handle": [
+                60,
+                220,
+                120
+              ]
+            }
+          },
+          {
+            "ms": 450,
+            "height": 231,
+            "y": 389,
+            "paintHeight": 231,
+            "scale": 1,
+            "translateY": 0,
+            "filter": "none",
+            "paint": {
+              "rear": [
+                220,
+                140,
+                64
+              ],
+              "handle": [
+                60,
+                220,
+                120
+              ]
+            }
+          }
+        ]
+      },
+      "frontPaint": [
+        70,
+        120,
+        245
+      ]
+    }
+  ]
+}

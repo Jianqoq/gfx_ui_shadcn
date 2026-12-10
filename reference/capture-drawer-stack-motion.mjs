@@ -7,37 +7,68 @@ import { createServer } from "vite"
 
 const root = import.meta.dirname
 const artifacts = path.resolve(root, "../artifacts")
+const paint = process.argv.includes("--paint")
 const server = await createServer({
   root, configLoader: "native", cacheDir: path.join(artifacts, "drawer-stack-vite-cache"),
   optimizeDeps: { entries: ["drawer.tsx"] },
   server: { host: "127.0.0.1", port: 4199, strictPort: true },
 })
 
-async function sample(popup) {
-  const evidence = await popup.evaluate((node) => {
+async function pixels(page, points) {
+  const screenshot = await page.screenshot()
+  return page.evaluate(async ({ png, points }) => {
+    const source = await createImageBitmap(await (await fetch(`data:image/png;base64,${png}`)).blob())
+    const canvas = new OffscreenCanvas(source.width, source.height)
+    const context = canvas.getContext("2d", { willReadFrequently: true })
+    context.drawImage(source, 0, 0)
+    source.close()
+    return Object.fromEntries(Object.entries(points).map(([name, [x, y]]) => [
+      name, Array.from(context.getImageData(Math.floor(x), Math.floor(y), 1, 1).data).slice(0, 3),
+    ]))
+  }, { png: screenshot.toString("base64"), points })
+}
+
+async function sample(page, popup) {
+  const properties = await popup.evaluate((node, paint) => {
     const animations = node.getAnimations().filter(animation => animation instanceof CSSTransition)
-    const properties = animations.map(animation => {
+    const front = paint ? document.querySelector('[data-testid="nested-popup"]')?.getAnimations() ?? [] : []
+    window.drawerStackTransitions = [...animations, ...front]
+    for (const animation of window.drawerStackTransitions) animation.pause()
+    return animations.map(animation => {
       const { duration, easing } = animation.effect.getTiming()
       return { property: animation.transitionProperty, duration, easing }
     }).sort((a, b) => a.property.localeCompare(b.property))
-    for (const animation of animations) animation.pause()
-    const frames = [0, 45, 112.5, 225, 450].map(ms => {
-      for (const animation of animations) animation.currentTime = ms
+  }, paint)
+  assert.deepEqual(properties.map(({ property }) => property), ["filter", "height", "transform"])
+  for (const property of properties) {
+    assert.equal(property.easing, "cubic-bezier(0.22, 1, 0.36, 1)")
+    assert.equal(property.duration, 450)
+  }
+  const frames = []
+  for (const ms of [0, 45, 112.5, 225, 450]) {
+    const frame = await popup.evaluate((node, ms) => {
+      for (const animation of window.drawerStackTransitions) animation.currentTime = ms
       const css = getComputedStyle(node)
       const box = node.getBoundingClientRect()
       const matrix = new DOMMatrixReadOnly(css.transform)
       return { ms, height: parseFloat(css.height), y: box.y, paintHeight: box.height,
         scale: matrix.a, translateY: matrix.f, filter: css.filter }
-    })
-    for (const animation of animations) animation.finish()
-    return { properties, frames }
-  })
-  assert.deepEqual(evidence.properties.map(({ property }) => property), ["filter", "height", "transform"])
-  for (const property of evidence.properties) {
-    assert.equal(property.easing, "cubic-bezier(0.22, 1, 0.36, 1)")
-    assert.equal(property.duration, 450)
+    }, ms)
+    if (paint) {
+      const handle = await popup.locator(':scope > [data-slot="drawer-swipe-handle"]').evaluate(node => {
+        const box = node.getBoundingClientRect()
+        const height = parseFloat(getComputedStyle(node, "::after").height)
+        return [box.x + box.width / 2, box.bottom - height * box.height / node.offsetHeight / 2]
+      })
+      frame.paint = await pixels(page, { rear: [120, frame.y + 6], handle })
+    }
+    frames.push(frame)
   }
-  return evidence
+  await page.evaluate(() => {
+    for (const animation of window.drawerStackTransitions) animation.finish()
+    delete window.drawerStackTransitions
+  })
+  return { properties, frames }
 }
 
 let browser
@@ -64,6 +95,15 @@ try {
       await document.fonts.ready
     })
     const popup = page.getByTestId("popup")
+    if (paint) await page.addStyleTag({ content: `
+      [data-testid="popup"] { background: #dc8c40 !important; }
+      [data-testid="popup"] > [data-slot="drawer-swipe-handle"] {
+        opacity: 1 !important;
+        transition-property: none !important;
+      }
+      [data-testid="popup"] > [data-slot="drawer-swipe-handle"]::after { background: #3cdc78 !important; }
+      [data-testid="nested-popup"] { background: #4678f5 !important; }
+    ` })
     const waitForHeight = nested => page.waitForFunction(nested => {
       const node = document.querySelector('[data-testid="popup"]')
       return node?.hasAttribute("data-nested-drawer-open") === nested &&
@@ -73,18 +113,19 @@ try {
     await popup.evaluate(async node => { await Promise.all(node.getAnimations().map(animation => animation.finished)) })
     await page.getByTestId("nested-trigger").click()
     await waitForHeight(true)
-    const open = await sample(popup)
+    const open = await sample(page, popup)
     await page.getByTestId("nested-popup").evaluate(async node => {
       await Promise.all(node.getAnimations().map(animation => animation.finished))
     })
+    const frontPaint = paint ? (await pixels(page, { front: [660, 500] })).front : undefined
     await page.keyboard.press("Escape")
     await waitForHeight(false)
-    const close = await sample(popup)
-    cases.push({ style, mode, open, close })
+    const close = await sample(page, popup)
+    cases.push({ style, mode, open, close, frontPaint })
     await page.close()
   }
   const report = { browser: browser.version(), cases }
-  const file = path.join(artifacts, "browser-drawer-stack-motion.json")
+  const file = path.join(artifacts, paint ? "browser-drawer-stack-paint.json" : "browser-drawer-stack-motion.json")
   await fs.writeFile(file, JSON.stringify(report, null, 2) + "\n")
   console.log(`Captured ${cases.length * 10} Drawer stack frames in Chromium ${report.browser}\n${file}`)
 } finally {

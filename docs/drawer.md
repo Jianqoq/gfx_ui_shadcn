@@ -76,6 +76,11 @@ pointer transaction. Drawer trigger and close hosts register that exclusion auto
   different height before the first frame. The rear keeps its own height measurement during
   the transition, then resumes normal sizing. A front Drawer leaves the stack on logical
   close while its portal finishes the exit. A live nested swipe applies its samples immediately.
+- The rear popup applies the source's `brightness(0.95)` as a foreground filter over its
+  paint and ordinary children. Previously only the theme's default fill was darkened. Brightness
+  uses its own 450 ms Motion track, so a change to the frontmost height cannot restart it.
+  The filter covers visible paint outside the rear popup's border box and preserves alpha.
+  Backdrops and front portals use their own layers. An identity brightness adds no filter layer.
 - DrawerDescription applies the source's `text-balance` using the shared prepared
   Text layout. Previously it inherited ordinary wrapping and could leave a short
   last line. The default recipe preserves authored wrap overrides, the source text,
@@ -113,6 +118,14 @@ All 40 states across four DX12 windows matched the browser geometry within 0.013
 [Chromium stack measurements](screenshots/drawer-stack-motion-browser.json) ·
 [Native stack measurements](screenshots/drawer-stack-motion-native.json)
 
+Use `node reference/capture-drawer-stack-motion.mjs --paint` for the browser color reference.
+Set `SHADCN_DRAWER_STACK_PAINT=1` alongside the native stack capture options to compare authored
+rear fills, a visible authored swipe handle and the independent front portal against those pixels.
+Synchronize both panels during the pixel capture so the exiting front panel cannot cover the
+rear probes. All 84 samples across four DX12 windows matched within one RGB channel value.
+[Chromium color measurements](screenshots/drawer-stack-paint-browser.json) ·
+[Native color measurements](screenshots/drawer-stack-paint-native.json)
+
 Run `node reference/capture-drawer-touch.mjs`, then
 `pwsh -File tools/capture_drawer_touch.ps1 -Executable <release-example>` and
 `python tools/compare_drawer.py --touch` for the raw-touch comparison. Each fixture
@@ -134,5 +147,3 @@ Touch scroll handoff, system pinch handling, virtual-keyboard insets, other plat
 and timing checks for additional animation paths remain open. Windows cancels the primary swipe
 when another finger arrives. Pinned Base yields overlapping touch scrolling and
 pinch to the browser. Inter glyph rasterization differs by platform.
-The nested rear surface still approximates brightness on its fill. The browser transitions
-the brightness of the entire rear surface, including authored content.

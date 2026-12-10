@@ -1,4 +1,5 @@
 //! Portal host, popup interaction boundary and physical measurement.
+mod popup;
 mod skin;
 
 use super::{
@@ -48,7 +49,8 @@ pub struct DrawerSurface<W: Widget + StyleExt + 'static> {
     pub overlay: DrawerOverlay,
     #[child]
     #[view_transform]
-    pub popup: Rect,
+    #[opacity]
+    popup: popup::Popup,
     #[child]
     pub bleed: Rect,
     #[child]
@@ -67,7 +69,7 @@ pub struct DrawerSurface<W: Widget + StyleExt + 'static> {
 }
 impl<W: Widget + StyleExt + 'static> DrawerSurface<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.popup_data = Some(Provider::new(ctx, self.popup.as_ref())?);
+        self.popup_data = Some(Provider::new(ctx, self.popup.inner.as_ref())?);
         self.viewport_data = Some(super::parts::tag(
             ctx,
             self.root.as_ref(),
@@ -81,16 +83,16 @@ impl<W: Widget + StyleExt + 'static> DrawerSurface<W> {
         self.root
             .color(Color::TRANSPARENT)
             .set_pointer_events(PointerEvents::None);
-        self.popup.set_pointer_events(PointerEvents::Auto);
-        self.popup.semantic_role(SemanticRole::Dialog);
-        self.popup.interaction_handle().set_focus_target(true);
-        self.popup.interaction_handle().set_tab_stop(false);
         let popup = self.popup.id();
-        self.popup
-            .on_mouse_down(ctx, MouseButton::Left, move |event| {
-                event.request_focus_with_visibility(popup, false);
-                Ok(())
-            });
+        let panel = &mut self.popup.inner;
+        panel.set_pointer_events(PointerEvents::Auto);
+        panel.semantic_role(SemanticRole::Dialog);
+        panel.interaction_handle().set_focus_target(true);
+        panel.interaction_handle().set_tab_stop(false);
+        panel.on_mouse_down(ctx, MouseButton::Left, move |event| {
+            event.request_focus_with_visibility(popup, false);
+            Ok(())
+        });
         self.bleed.set_pointer_events(PointerEvents::None);
         self.bleed.exclude_from_semantics();
         Ok(())
@@ -161,10 +163,10 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> DrawerContent<W> {
         self.popup().id()
     }
     pub fn popup(&self) -> &Rect {
-        &self.inner.root.content.popup
+        &self.inner.root.content.popup.inner
     }
     pub fn popup_mut(&mut self) -> &mut Rect {
-        &mut self.inner.root.content.popup
+        &mut self.inner.root.content.popup.inner
     }
     pub fn content_surface(&self) -> &Rect {
         &self.inner.root.content.body

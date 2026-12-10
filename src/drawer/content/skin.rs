@@ -94,8 +94,21 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
     let geometry = &controller.geometry;
     let viewport = &controller.viewport;
     let nested = &stack.stack;
-    let p = &mut surface.popup;
-    let owner = p.id();
+    let owner = surface.popup.id();
+    let (layers, policy) = (nested.clone(), theme.motion.clone());
+    let brightness = scope.cell([layers.dependency(), policy.dependency()], move || {
+        let layers = layers.get_val();
+        (
+            if layers.count == 0 { 1.0 } else { 0.95 },
+            transition(policy.get_val(), layers.swiping, 450),
+            Presentation::DRAWER_POPUP_EASE,
+        )
+    });
+    surface.popup.bind_brightness(
+        scope,
+        motion::bind_target(ctx, owner, scope, brightness.as_state()),
+    );
+    let p = &mut surface.popup.inner;
     let (layers, g, size, policy) = (
         nested.clone(),
         geometry.clone(),
@@ -230,21 +243,8 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
         DrawerDirection::Right => BorderWidths::left(1.0),
     });
     let tokens = theme.tokens.clone();
-    let stack_color = nested.clone();
-    let background = scope.value([tokens.dependency(), stack_color.dependency()], move || {
-        let color = tokens.get_val().popover;
-        Brush::Solid(if stack_color.get_val().count > 0 {
-            // The native surface has no general subtree brightness filter. Only its own
-            // opaque recipe fill is darkened; arbitrary children retain authored colors.
-            Color::rgba(
-                (f32::from(color.r) * 0.95).round() as u8,
-                (f32::from(color.g) * 0.95).round() as u8,
-                (f32::from(color.b) * 0.95).round() as u8,
-                f32::from(color.a) / 255.0,
-            )
-        } else {
-            color
-        })
+    let background = scope.value([tokens.dependency()], move || {
+        Brush::Solid(tokens.get_val().popover)
     });
     let tokens = theme.tokens.clone();
     p.position(absolute())

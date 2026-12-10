@@ -147,16 +147,18 @@ fn check_drawer_stack_motion(ctx: &mut BuildContext, case: &serde_json::Value) {
                 binding.is_running() && binding.duration == Duration::from_millis(450)
             })
             .collect();
-        let [track] = tracks.as_slice() else {
-            panic!("Expected one running Drawer stack transition, found {tracks:?}");
-        };
-        ctx.motion_manager.pause_animation(*track);
+        assert_eq!(tracks.len(), 2, "Expected geometry and brightness tracks");
+        for &track in &tracks {
+            ctx.motion_manager.pause_animation(track);
+        }
         for sample in samples {
             let ms = reference_number(sample, "ms");
-            ctx.motion_manager
-                .get_mut(*track)
-                .unwrap()
-                .seek(Duration::from_micros((ms * 1000.0) as u64));
+            for &track in &tracks {
+                ctx.motion_manager
+                    .get_mut(track)
+                    .unwrap()
+                    .seek(Duration::from_micros((ms * 1000.0) as u64));
+            }
             ctx.motion_manager.update_animations().unwrap();
             let snapshot = frame(rear, ctx, size);
             let bounds = snapshot

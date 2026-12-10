@@ -141,10 +141,16 @@ fn configure_panel(
     read.name(content.popup_mut(), name("popup"));
     read.note(name("content"), content.content_surface().id());
     read.note(name("swipe-handle"), content.swipe_handle().id());
+    if read.stack_motion.is_some() && super::stack_motion::capture_paint() {
+        super::stack_motion::set_panel_color(content.popup_mut(), nested);
+    }
     if !nested {
         read.note(name("overlay"), content.overlay().id());
         if let Some(sampler) = &read.stack_motion {
             sampler.observe(content.popup_mut(), ctx)?;
+            if super::stack_motion::capture_paint() {
+                sampler.observe_handle(&mut content.swipe_handle().pill, ctx)?;
+            }
         }
     }
     read.install(ctx, content.popup_id())?;
@@ -188,6 +194,9 @@ fn configure_panel(
         .flex_direction(flex_column());
     read.note(name("body"), panel.body.id());
     if spawn_nested {
+        if let Some(sampler) = &read.stack_motion {
+            sampler.observe_front(panel.body.drawer.id());
+        }
         let reading = read.clone();
         panel.body.drawer.configure(
             ctx,

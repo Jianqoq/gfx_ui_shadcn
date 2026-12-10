@@ -1,0 +1,874 @@
+{
+  "backend": "Windows DX12",
+  "chromium": "158.0.8127.108",
+  "cases": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "sampleCount": 21,
+      "maxChannelDifference": 1,
+      "samples": {
+        "close": [
+          {
+            "frontPresent": true,
+            "height": 305.0,
+            "ms": 0,
+            "paint": {
+              "handle": [
+                57,
+                209,
+                114
+              ],
+              "rear": [
+                209,
+                133,
+                61
+              ]
+            },
+            "paintHeight": 289.74999636411667,
+            "paintWidth": 835.9999895095825,
+            "y": 299.00000363588333
+          },
+          {
+            "frontPresent": true,
+            "height": 273.7144470214844,
+            "ms": 45,
+            "paint": {
+              "handle": [
+                58,
+                213,
+                116
+              ],
+              "rear": [
+                213,
+                136,
+                62
+              ]
+            },
+            "paintHeight": 265.5180309220668,
+            "paintWidth": 853.6482810974121,
+            "y": 335.76624031816755
+          },
+          {
+            "frontPresent": true,
+            "height": 245.34054565429688,
+            "ms": 112.5,
+            "paint": {
+              "handle": [
+                59,
+                217,
+                119
+              ],
+              "rear": [
+                217,
+                138,
+                63
+              ]
+            },
+            "paintHeight": 242.45613138269619,
+            "paintWidth": 869.6540355682373,
+            "y": 370.1958919327335
+          },
+          {
+            "frontPresent": true,
+            "height": 230.0121612548828,
+            "ms": 225,
+            "paint": {
+              "handle": [
+                60,
+                220,
+                120
+              ],
+              "rear": [
+                220,
+                140,
+                64
+              ]
+            },
+            "paintHeight": 229.56803250528264,
+            "paintWidth": 878.3008146286011,
+            "y": 389.22518038534236
+          },
+          {
+            "frontPresent": true,
+            "height": 227.0,
+            "ms": 450,
+            "paint": {
+              "handle": [
+                60,
+                220,
+                120
+              ],
+              "rear": [
+                220,
+                140,
+                64
+              ]
+            },
+            "paintHeight": 227.0,
+            "paintWidth": 880.0,
+            "y": 393.0
+          }
+        ],
+        "frontPaint": [
+          70,
+          120,
+          245
+        ],
+        "open": [
+          {
+            "frontPresent": true,
+            "height": 227.0,
+            "ms": 0,
+            "paint": {
+              "handle": [
+                60,
+                220,
+                120
+              ],
+              "rear": [
+                220,
+                140,
+                64
+              ]
+            },
+            "paintHeight": 227.0,
+            "paintWidth": 880.0,
+            "y": 393.0
+          },
+          {
+            "frontPresent": true,
+            "height": 258.2855529785156,
+            "ms": 45,
+            "paint": {
+              "handle": [
+                59,
+                216,
+                118
+              ],
+              "rear": [
+                216,
+                137,
+                63
+              ]
+            },
+            "paintHeight": 253.1056680331876,
+            "paintWidth": 862.3517084121704,
+            "y": 354.360060726578
+          },
+          {
+            "frontPresent": true,
+            "height": 286.6594543457031,
+            "ms": 112.5,
+            "paint": {
+              "handle": [
+                58,
+                212,
+                115
+              ],
+              "rear": [
+                212,
+                135,
+                62
+              ]
+            },
+            "paintHeight": 275.6966697096814,
+            "paintWidth": 846.3459539413452,
+            "y": 320.4012917160999
+          },
+          {
+            "frontPresent": true,
+            "height": 301.98785400390625,
+            "ms": 225,
+            "paint": {
+              "handle": [
+                57,
+                209,
+                114
+              ],
+              "rear": [
+                209,
+                133,
+                61
+              ]
+            },
+            "paintHeight": 287.47156377630745,
+            "paintWidth": 837.6991748809814,
+            "y": 302.48522333306755
+          },
+          {
+            "frontPresent": true,
+            "height": 305.0,
+            "ms": 450,
+            "paint": {
+              "handle": [
+                57,
+                209,
+                114
+              ],
+              "rear": [
+                209,
+                133,
+                61
+              ]
+            },
+            "paintHeight": 289.74999636411667,
+            "paintWidth": 835.9999895095825,
+            "y": 299.00000363588333
+          }
+        ]
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "sampleCount": 21,
+      "maxChannelDifference": 1,
+      "samples": {
+        "close": [
+          {
+            "frontPresent": true,
+            "height": 305.0,
+            "ms": 0,
+            "paint": {
+              "handle": [
+                57,
+                209,
+                114
+              ],
+              "rear": [
+                209,
+                133,
+                61
+              ]
+            },
+            "paintHeight": 289.74999636411667,
+            "paintWidth": 835.9999895095825,
+            "y": 299.00000363588333
+          },
+          {
+            "frontPresent": true,
+            "height": 273.7144470214844,
+            "ms": 45,
+            "paint": {
+              "handle": [
+                58,
+                213,
+                116
+              ],
+              "rear": [
+                213,
+                136,
+                62
+              ]
+            },
+            "paintHeight": 265.5180309220668,
+            "paintWidth": 853.6482810974121,
+            "y": 335.76624031816755
+          },
+          {
+            "frontPresent": true,
+            "height": 245.34054565429688,
+            "ms": 112.5,
+            "paint": {
+              "handle": [
+                59,
+                217,
+                119
+              ],
+              "rear": [
+                217,
+                138,
+                63
+              ]
+            },
+            "paintHeight": 242.45613138269619,
+            "paintWidth": 869.6540355682373,
+            "y": 370.1958919327335
+          },
+          {
+            "frontPresent": true,
+            "height": 230.0121612548828,
+            "ms": 225,
+            "paint": {
+              "handle": [
+                60,
+                220,
+                120
+              ],
+              "rear": [
+                220,
+                140,
+                64
+              ]
+            },
+            "paintHeight": 229.56803250528264,
+            "paintWidth": 878.3008146286011,
+            "y": 389.22518038534236
+          },
+          {
+            "frontPresent": true,
+            "height": 227.0,
+            "ms": 450,
+            "paint": {
+              "handle": [
+                60,
+                220,
+                120
+              ],
+              "rear": [
+                220,
+                140,
+                64
+              ]
+            },
+            "paintHeight": 227.0,
+            "paintWidth": 880.0,
+            "y": 393.0
+          }
+        ],
+        "frontPaint": [
+          70,
+          120,
+          245
+        ],
+        "open": [
+          {
+            "frontPresent": true,
+            "height": 227.0,
+            "ms": 0,
+            "paint": {
+              "handle": [
+                60,
+                220,
+                120
+              ],
+              "rear": [
+                220,
+                140,
+                64
+              ]
+            },
+            "paintHeight": 227.0,
+            "paintWidth": 880.0,
+            "y": 393.0
+          },
+          {
+            "frontPresent": true,
+            "height": 258.2855529785156,
+            "ms": 45,
+            "paint": {
+              "handle": [
+                59,
+                216,
+                118
+              ],
+              "rear": [
+                216,
+                137,
+                63
+              ]
+            },
+            "paintHeight": 253.1056680331876,
+            "paintWidth": 862.3517084121704,
+            "y": 354.360060726578
+          },
+          {
+            "frontPresent": true,
+            "height": 286.6594543457031,
+            "ms": 112.5,
+            "paint": {
+              "handle": [
+                58,
+                212,
+                115
+              ],
+              "rear": [
+                212,
+                135,
+                62
+              ]
+            },
+            "paintHeight": 275.6966697096814,
+            "paintWidth": 846.3459539413452,
+            "y": 320.4012917160999
+          },
+          {
+            "frontPresent": true,
+            "height": 301.98785400390625,
+            "ms": 225,
+            "paint": {
+              "handle": [
+                57,
+                209,
+                114
+              ],
+              "rear": [
+                209,
+                133,
+                61
+              ]
+            },
+            "paintHeight": 287.47156377630745,
+            "paintWidth": 837.6991748809814,
+            "y": 302.48522333306755
+          },
+          {
+            "frontPresent": true,
+            "height": 305.0,
+            "ms": 450,
+            "paint": {
+              "handle": [
+                57,
+                209,
+                114
+              ],
+              "rear": [
+                209,
+                133,
+                61
+              ]
+            },
+            "paintHeight": 289.74999636411667,
+            "paintWidth": 835.9999895095825,
+            "y": 299.00000363588333
+          }
+        ]
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "sampleCount": 21,
+      "maxChannelDifference": 0,
+      "samples": {
+        "close": [
+          {
+            "frontPresent": true,
+            "height": 309.0,
+            "ms": 0,
+            "paint": {
+              "handle": [
+                57,
+                209,
+                114
+              ],
+              "rear": [
+                209,
+                133,
+                61
+              ]
+            },
+            "paintHeight": 293.54999631643295,
+            "paintWidth": 835.9999895095825,
+            "y": 294.9999914765358
+          },
+          {
+            "frontPresent": true,
+            "height": 277.7144470214844,
+            "ms": 45,
+            "paint": {
+              "handle": [
+                58,
+                213,
+                116
+              ],
+              "rear": [
+                213,
+                136,
+                62
+              ]
+            },
+            "paintHeight": 269.3982503816005,
+            "paintWidth": 853.6482810974121,
+            "y": 331.76623936449323
+          },
+          {
+            "frontPresent": true,
+            "height": 249.34054565429688,
+            "ms": 112.5,
+            "paint": {
+              "handle": [
+                59,
+                217,
+                119
+              ],
+              "rear": [
+                217,
+                138,
+                63
+              ]
+            },
+            "paintHeight": 246.40910427164272,
+            "paintWidth": 869.6540355682373,
+            "y": 366.1958761971073
+          },
+          {
+            "frontPresent": true,
+            "height": 234.0121612548828,
+            "ms": 225,
+            "paint": {
+              "handle": [
+                60,
+                220,
+                120
+              ],
+              "rear": [
+                220,
+                140,
+                64
+              ]
+            },
+            "paintHeight": 233.56030893541265,
+            "paintWidth": 878.3008146286011,
+            "y": 385.2251830079467
+          },
+          {
+            "frontPresent": true,
+            "height": 231.0,
+            "ms": 450,
+            "paint": {
+              "handle": [
+                60,
+                220,
+                120
+              ],
+              "rear": [
+                220,
+                140,
+                64
+              ]
+            },
+            "paintHeight": 231.0,
+            "paintWidth": 880.0,
+            "y": 389.0
+          }
+        ],
+        "frontPaint": [
+          70,
+          120,
+          245
+        ],
+        "open": [
+          {
+            "frontPresent": true,
+            "height": 231.0,
+            "ms": 0,
+            "paint": {
+              "handle": [
+                60,
+                220,
+                120
+              ],
+              "rear": [
+                220,
+                140,
+                64
+              ]
+            },
+            "paintHeight": 231.0,
+            "paintWidth": 880.0,
+            "y": 389.0
+          },
+          {
+            "frontPresent": true,
+            "height": 262.2855529785156,
+            "ms": 45,
+            "paint": {
+              "handle": [
+                59,
+                216,
+                118
+              ],
+              "rear": [
+                216,
+                137,
+                63
+              ]
+            },
+            "paintHeight": 257.0254485259702,
+            "paintWidth": 862.3517084121704,
+            "y": 350.3600495209048
+          },
+          {
+            "frontPresent": true,
+            "height": 290.6594543457031,
+            "ms": 112.5,
+            "paint": {
+              "handle": [
+                58,
+                212,
+                115
+              ],
+              "rear": [
+                212,
+                135,
+                62
+              ]
+            },
+            "paintHeight": 279.5436967730511,
+            "paintWidth": 846.3459539413452,
+            "y": 316.4013105511676
+          },
+          {
+            "frontPresent": true,
+            "height": 305.98785400390625,
+            "ms": 225,
+            "paint": {
+              "handle": [
+                57,
+                209,
+                114
+              ],
+              "rear": [
+                209,
+                133,
+                61
+              ]
+            },
+            "paintHeight": 291.2792872984937,
+            "paintWidth": 837.6991748809814,
+            "y": 298.4852390686938
+          },
+          {
+            "frontPresent": true,
+            "height": 309.0,
+            "ms": 450,
+            "paint": {
+              "handle": [
+                57,
+                209,
+                114
+              ],
+              "rear": [
+                209,
+                133,
+                61
+              ]
+            },
+            "paintHeight": 293.54999631643295,
+            "paintWidth": 835.9999895095825,
+            "y": 294.9999914765358
+          }
+        ]
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "sampleCount": 21,
+      "maxChannelDifference": 1,
+      "samples": {
+        "close": [
+          {
+            "frontPresent": true,
+            "height": 309.0,
+            "ms": 0,
+            "paint": {
+              "handle": [
+                57,
+                209,
+                114
+              ],
+              "rear": [
+                209,
+                133,
+                61
+              ]
+            },
+            "paintHeight": 293.54999631643295,
+            "paintWidth": 835.9999895095825,
+            "y": 294.9999914765358
+          },
+          {
+            "frontPresent": true,
+            "height": 277.7144470214844,
+            "ms": 45,
+            "paint": {
+              "handle": [
+                58,
+                213,
+                116
+              ],
+              "rear": [
+                213,
+                136,
+                62
+              ]
+            },
+            "paintHeight": 269.3982503816005,
+            "paintWidth": 853.6482810974121,
+            "y": 331.76623936449323
+          },
+          {
+            "frontPresent": true,
+            "height": 249.34054565429688,
+            "ms": 112.5,
+            "paint": {
+              "handle": [
+                59,
+                217,
+                119
+              ],
+              "rear": [
+                217,
+                138,
+                63
+              ]
+            },
+            "paintHeight": 246.40910427164272,
+            "paintWidth": 869.6540355682373,
+            "y": 366.1958761971073
+          },
+          {
+            "frontPresent": true,
+            "height": 234.0121612548828,
+            "ms": 225,
+            "paint": {
+              "handle": [
+                60,
+                220,
+                120
+              ],
+              "rear": [
+                220,
+                140,
+                64
+              ]
+            },
+            "paintHeight": 233.56030893541265,
+            "paintWidth": 878.3008146286011,
+            "y": 385.2251830079467
+          },
+          {
+            "frontPresent": true,
+            "height": 231.0,
+            "ms": 450,
+            "paint": {
+              "handle": [
+                60,
+                220,
+                120
+              ],
+              "rear": [
+                220,
+                140,
+                64
+              ]
+            },
+            "paintHeight": 231.0,
+            "paintWidth": 880.0,
+            "y": 389.0
+          }
+        ],
+        "frontPaint": [
+          70,
+          120,
+          245
+        ],
+        "open": [
+          {
+            "frontPresent": true,
+            "height": 231.0,
+            "ms": 0,
+            "paint": {
+              "handle": [
+                60,
+                220,
+                120
+              ],
+              "rear": [
+                220,
+                140,
+                64
+              ]
+            },
+            "paintHeight": 231.0,
+            "paintWidth": 880.0,
+            "y": 389.0
+          },
+          {
+            "frontPresent": true,
+            "height": 262.2855529785156,
+            "ms": 45,
+            "paint": {
+              "handle": [
+                59,
+                216,
+                118
+              ],
+              "rear": [
+                216,
+                137,
+                63
+              ]
+            },
+            "paintHeight": 257.0254485259702,
+            "paintWidth": 862.3517084121704,
+            "y": 350.3600495209048
+          },
+          {
+            "frontPresent": true,
+            "height": 290.6594543457031,
+            "ms": 112.5,
+            "paint": {
+              "handle": [
+                58,
+                212,
+                115
+              ],
+              "rear": [
+                212,
+                135,
+                62
+              ]
+            },
+            "paintHeight": 279.5436967730511,
+            "paintWidth": 846.3459539413452,
+            "y": 316.4013105511676
+          },
+          {
+            "frontPresent": true,
+            "height": 305.98785400390625,
+            "ms": 225,
+            "paint": {
+              "handle": [
+                57,
+                209,
+                114
+              ],
+              "rear": [
+                209,
+                133,
+                61
+              ]
+            },
+            "paintHeight": 291.2792872984937,
+            "paintWidth": 837.6991748809814,
+            "y": 298.4852390686938
+          },
+          {
+            "frontPresent": true,
+            "height": 309.0,
+            "ms": 450,
+            "paint": {
+              "handle": [
+                57,
+                209,
+                114
+              ],
+              "rear": [
+                209,
+                133,
+                61
+              ]
+            },
+            "paintHeight": 293.54999631643295,
+            "paintWidth": 835.9999895095825,
+            "y": 294.9999914765358
+          }
+        ]
+      }
+    }
+  ]
+}
