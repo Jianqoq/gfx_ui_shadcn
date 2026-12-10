@@ -1,0 +1,437 @@
+{
+  "chromium": "158.0.8127.108",
+  "sources": {
+    "upstream/base/kbd.tsx": "f04fe8ce9c10023fa4d9907030ec5e26a4c714e5377e6b3864cb03548bd0a56f",
+    "upstream/base/tooltip.tsx": "dc5ec917d8276af9d66e7c951b0608d67c149bcb311072166bc8ce67ee2b7488",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/kbd-tooltip.tsx": "4b7dd6928d2172f3ccf522e07cf3643b3a90487229b780d8e9509930e9380441",
+    "reference/kbd-tooltip.html": "f94272f64238095ce37eade2e85b8023118835c12f08530672d3a553ffa4100d",
+    "reference/capture-kbd-tooltip.mjs": "a251e55b86f019299bef7c15ccd0274dd8bb88aee51620e46f31c3273d3b9946",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081"
+  },
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "states": [
+        {
+          "phase": "compact",
+          "boxes": {
+            "popup": [
+              136,
+              84,
+              71.78125,
+              32
+            ],
+            "lead": [
+              148,
+              92,
+              27.78125,
+              16
+            ],
+            "group": [
+              181.78125,
+              90,
+              20,
+              20
+            ],
+            "key": [
+              181.78125,
+              90,
+              20,
+              20
+            ]
+          },
+          "rightPadding": 6,
+          "keyBackground": "oklab(1 0 0 / 0.2)",
+          "foreground": "oklch(1 0 0)",
+          "popupText": "oklch(1 0 0)"
+        },
+        {
+          "phase": "ordinary",
+          "boxes": {
+            "popup": [
+              133,
+              84,
+              77.78125,
+              32
+            ],
+            "lead": [
+              145,
+              92,
+              27.78125,
+              16
+            ],
+            "group": [
+              178.78125,
+              90,
+              20,
+              20
+            ],
+            "key": [
+              178.78125,
+              90,
+              20,
+              20
+            ]
+          },
+          "rightPadding": 12,
+          "keyBackground": "oklab(1 0 0 / 0.2)",
+          "foreground": "oklch(1 0 0)",
+          "popupText": "oklch(1 0 0)"
+        },
+        {
+          "phase": "restored",
+          "boxes": {
+            "popup": [
+              136,
+              84,
+              71.78125,
+              32
+            ],
+            "lead": [
+              148,
+              92,
+              27.78125,
+              16
+            ],
+            "group": [
+              181.78125,
+              90,
+              20,
+              20
+            ],
+            "key": [
+              181.78125,
+              90,
+              20,
+              20
+            ]
+          },
+          "rightPadding": 6,
+          "keyBackground": "oklab(1 0 0 / 0.2)",
+          "foreground": "oklch(1 0 0)",
+          "popupText": "oklch(1 0 0)"
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "states": [
+        {
+          "phase": "compact",
+          "boxes": {
+            "popup": [
+              136,
+              84,
+              71.78125,
+              32
+            ],
+            "lead": [
+              148,
+              92,
+              27.78125,
+              16
+            ],
+            "group": [
+              181.78125,
+              90,
+              20,
+              20
+            ],
+            "key": [
+              181.78125,
+              90,
+              20,
+              20
+            ]
+          },
+          "rightPadding": 6,
+          "keyBackground": "oklab(0.145 0 0 / 0.1)",
+          "foreground": "oklch(0.145 0 0)",
+          "popupText": "oklch(0.145 0 0)"
+        },
+        {
+          "phase": "ordinary",
+          "boxes": {
+            "popup": [
+              133,
+              84,
+              77.78125,
+              32
+            ],
+            "lead": [
+              145,
+              92,
+              27.78125,
+              16
+            ],
+            "group": [
+              178.78125,
+              90,
+              20,
+              20
+            ],
+            "key": [
+              178.78125,
+              90,
+              20,
+              20
+            ]
+          },
+          "rightPadding": 12,
+          "keyBackground": "oklab(0.145 0 0 / 0.1)",
+          "foreground": "oklch(0.145 0 0)",
+          "popupText": "oklch(0.145 0 0)"
+        },
+        {
+          "phase": "restored",
+          "boxes": {
+            "popup": [
+              136,
+              84,
+              71.78125,
+              32
+            ],
+            "lead": [
+              148,
+              92,
+              27.78125,
+              16
+            ],
+            "group": [
+              181.78125,
+              90,
+              20,
+              20
+            ],
+            "key": [
+              181.78125,
+              90,
+              20,
+              20
+            ]
+          },
+          "rightPadding": 6,
+          "keyBackground": "oklab(0.145 0 0 / 0.1)",
+          "foreground": "oklch(0.145 0 0)",
+          "popupText": "oklch(0.145 0 0)"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "states": [
+        {
+          "phase": "compact",
+          "boxes": {
+            "popup": [
+              136,
+              84,
+              71.78125,
+              32
+            ],
+            "lead": [
+              148,
+              92,
+              27.78125,
+              16
+            ],
+            "group": [
+              181.78125,
+              90,
+              20,
+              20
+            ],
+            "key": [
+              181.78125,
+              90,
+              20,
+              20
+            ]
+          },
+          "rightPadding": 6,
+          "keyBackground": "oklab(1 0 0 / 0.2)",
+          "foreground": "oklch(1 0 0)",
+          "popupText": "oklch(1 0 0)"
+        },
+        {
+          "phase": "ordinary",
+          "boxes": {
+            "popup": [
+              133,
+              84,
+              77.78125,
+              32
+            ],
+            "lead": [
+              145,
+              92,
+              27.78125,
+              16
+            ],
+            "group": [
+              178.78125,
+              90,
+              20,
+              20
+            ],
+            "key": [
+              178.78125,
+              90,
+              20,
+              20
+            ]
+          },
+          "rightPadding": 12,
+          "keyBackground": "oklab(1 0 0 / 0.2)",
+          "foreground": "oklch(1 0 0)",
+          "popupText": "oklch(1 0 0)"
+        },
+        {
+          "phase": "restored",
+          "boxes": {
+            "popup": [
+              136,
+              84,
+              71.78125,
+              32
+            ],
+            "lead": [
+              148,
+              92,
+              27.78125,
+              16
+            ],
+            "group": [
+              181.78125,
+              90,
+              20,
+              20
+            ],
+            "key": [
+              181.78125,
+              90,
+              20,
+              20
+            ]
+          },
+          "rightPadding": 6,
+          "keyBackground": "oklab(1 0 0 / 0.2)",
+          "foreground": "oklch(1 0 0)",
+          "popupText": "oklch(1 0 0)"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "states": [
+        {
+          "phase": "compact",
+          "boxes": {
+            "popup": [
+              136,
+              84,
+              71.78125,
+              32
+            ],
+            "lead": [
+              148,
+              92,
+              27.78125,
+              16
+            ],
+            "group": [
+              181.78125,
+              90,
+              20,
+              20
+            ],
+            "key": [
+              181.78125,
+              90,
+              20,
+              20
+            ]
+          },
+          "rightPadding": 6,
+          "keyBackground": "oklab(0.145 0 0 / 0.1)",
+          "foreground": "oklch(0.145 0 0)",
+          "popupText": "oklch(0.145 0 0)"
+        },
+        {
+          "phase": "ordinary",
+          "boxes": {
+            "popup": [
+              133,
+              84,
+              77.78125,
+              32
+            ],
+            "lead": [
+              145,
+              92,
+              27.78125,
+              16
+            ],
+            "group": [
+              178.78125,
+              90,
+              20,
+              20
+            ],
+            "key": [
+              178.78125,
+              90,
+              20,
+              20
+            ]
+          },
+          "rightPadding": 12,
+          "keyBackground": "oklab(0.145 0 0 / 0.1)",
+          "foreground": "oklch(0.145 0 0)",
+          "popupText": "oklch(0.145 0 0)"
+        },
+        {
+          "phase": "restored",
+          "boxes": {
+            "popup": [
+              136,
+              84,
+              71.78125,
+              32
+            ],
+            "lead": [
+              148,
+              92,
+              27.78125,
+              16
+            ],
+            "group": [
+              181.78125,
+              90,
+              20,
+              20
+            ],
+            "key": [
+              181.78125,
+              90,
+              20,
+              20
+            ]
+          },
+          "rightPadding": 6,
+          "keyBackground": "oklab(0.145 0 0 / 0.1)",
+          "foreground": "oklch(0.145 0 0)",
+          "popupText": "oklch(0.145 0 0)"
+        }
+      ]
+    }
+  ]
+}

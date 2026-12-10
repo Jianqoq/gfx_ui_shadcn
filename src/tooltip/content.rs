@@ -1,7 +1,10 @@
 //! An actual native portal and measured arrow, with no dialog semantics or focus stealing.
+mod shortcuts;
+
 use super::{AnchorRect, Placement, Position, Side};
 use crate::{
     anchored_view::{AnchorAvailability, AnchoredContentProps, AnchoredLayout},
+    data::{Attributes, Provider},
     native_alias::native_alias,
     theme::Theme,
 };
@@ -70,6 +73,8 @@ pub struct TooltipContent<W: Widget + StyleExt + 'static = DynChildren> {
     pub inner: Box<TooltipSurface<W>>,
     layout: AnchoredLayout,
     boundary: crate::portal_boundary::Boundary,
+    _slot: Provider,
+    shortcuts: shortcuts::Part,
     arrow_origin: StateCell<(f32, f32)>,
     pointer_events: StateCell<bool>,
     cursor_bindings: crate::bindings::Bindings,
@@ -80,6 +85,13 @@ fn build<W: Widget + StyleExt + 'static>(
     let mut inner = TooltipSurface::build(ctx)?;
     let boundary =
         crate::portal_boundary::Boundary::new(ctx, inner.root.as_ref(), inner.popup.as_ref())?;
+    let slot = Provider::new(ctx, inner.popup.as_ref())?;
+    slot.bind(
+        ctx,
+        &State::new(Attributes::default().with("slot", "tooltip-content")),
+    )?;
+    let mut shortcuts = shortcuts::Part::new(ctx, inner.popup.as_ref(), ())?;
+    shortcuts.verify_layout_inputs(ctx)?;
     let layout = AnchoredLayout::new(ctx, inner.root.as_mut())?;
     inner
         .root
@@ -112,6 +124,8 @@ fn build<W: Widget + StyleExt + 'static>(
         inner,
         layout,
         boundary,
+        _slot: slot,
+        shortcuts,
         arrow_origin: StateCell::new((0.0, 0.0)),
         pointer_events: StateCell::new(true),
         cursor_bindings,
@@ -123,6 +137,7 @@ fn before<W: Widget + StyleExt + 'static>(
     visible: bool,
 ) -> gfx_ui::errors::Result<bool> {
     value.boundary.prepare(ctx)?;
+    value.shortcuts.prepare(ctx)?;
     value.layout.prepare(ctx)?;
     value.inner.before_compute_layout(ctx, visible)
 }
@@ -226,6 +241,7 @@ impl<W: Widget + StyleExt + 'static> TooltipContent<W> {
         )?;
         self.pointer_events.set_if_changed(true);
         let b = &self.layout.bindings;
+        let shortcut = self.shortcuts.facts();
         self.inner
             .popup
             .width(taffy::Dimension::fit_content())
@@ -233,7 +249,12 @@ impl<W: Widget + StyleExt + 'static> TooltipContent<W> {
             .flex_direction(flex_row())
             .align_items(align_center())
             .gap(px(6.0))
-            .pad_2sides(px(6.0), px(12.0));
+            .pad_top(px(6.0))
+            .pad_bottom(px(6.0))
+            .pad_left(px(12.0))
+            .pad_right(&b.cell([shortcut.dependency()], move || {
+                taffy::LengthPercentage::length(if shortcut.get_val() { 6.0 } else { 12.0 })
+            }));
         // W represents the caller's child fragment. Preserve Popup's inline-flex gap instead
         // of losing it inside the native composition root; authored W styles may override it.
         self.inner

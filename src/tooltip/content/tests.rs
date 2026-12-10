@@ -7,6 +7,78 @@ use gfx_ui::{
     props::BorderWidths,
     testing::{settled_semantic_snapshot, with_build_context},
 };
+
+#[gfx_ui::macros::component(hierarchy:root {lead key})]
+struct Shortcut {
+    #[child]
+    root: DynChildren,
+    #[child]
+    lead: gfx_ui::elements::Text,
+    #[child]
+    key: crate::data::DataAttributes<crate::kbd::Kbd>,
+}
+
+#[test]
+fn keyboard_hints_use_the_live_popup_slot_and_compact_physical_right_padding() {
+    use crate::{data::Attributes, kbd::KbdProps, theme::Mode};
+    use gfx_ui::text::TextColorScope;
+
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        let theme = Theme::new(Mode::Dark, crate::style::Style::Nova);
+        let anchor = StateCell::new(Some(AnchorRect {
+            x: 140.0,
+            y: 120.0,
+            width: 64.0,
+            height: 32.0,
+        }));
+        let mut content = TooltipContent::<Shortcut>::build(ctx).unwrap();
+        content
+            .configure(ctx, &theme, TooltipContentProps::new(&anchor))
+            .unwrap();
+        let body = content.body_mut();
+        body.lead.text("Save".to_owned());
+        body.key
+            .root
+            .configure(
+                &theme,
+                KbdProps {
+                    label: "K",
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        let key_id = body.key.id();
+        let attrs = State::new(Attributes::default());
+        body.key.configure(ctx, &attrs).unwrap();
+        let expected_color = theme.tokens.get_val().background;
+        let color = ctx
+            .text_color_reader(body.key.root.label.id(), TextColorScope::SelfAndAncestors)
+            .unwrap();
+        for (slot, expected_right) in [(true, 6.0), (false, 12.0), (true, 6.0)] {
+            attrs.set(if slot {
+                Attributes::default()
+            } else {
+                Attributes::default().without("slot")
+            });
+            settled_semantic_snapshot(content.as_mut(), ctx, (360.0, 240.0)).unwrap();
+            let popup = content.inner.popup.get_base().world_bounds();
+            let key = content.inner.body.key.get_base().world_bounds();
+            assert_eq!(
+                popup.x1 - key.x1,
+                expected_right,
+                "right padding should follow the descendant's effective data-slot"
+            );
+            color.prepare(ctx).unwrap();
+            assert_eq!(
+                color.source().get_ref().as_ref(),
+                Some(&Brush::Solid(expected_color))
+            );
+            assert_eq!(content.inner.body.key.id(), key_id);
+        }
+    });
+}
+
 #[test]
 fn arrow_projection_follows_source_positioner_coordinates_when_popup_has_borders() {
     let cases: Vec<serde_json::Value> = serde_json::from_str(include_str!(

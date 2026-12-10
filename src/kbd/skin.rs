@@ -36,10 +36,10 @@ impl Family for Hints {
     ) -> gfx_ui::errors::Result<HashMap<ElementId, bool>> {
         live.keys()
             .map(|&id| {
-                let tooltip =
-                    ctx.tree.node(id)?.ancestors().skip(1).any(|ancestor| {
-                        data.matches(ctx, ancestor.id(), "slot", "tooltip-content")
-                    });
+                let tooltip = data
+                    .source_ancestors(ctx, id)?
+                    .skip(1)
+                    .any(|ancestor| data.matches(ctx, ancestor, "slot", "tooltip-content"));
                 Ok((id, tooltip))
             })
             .collect()

@@ -20,7 +20,7 @@ properties keep priority. All nested SVGs receive a 12px fallback per automatic 
 inherit currentColor. Explicit SVG dimensions/colors retain their bindings. The SDK caches SVG
 ancestry resolution; stable paint does not traverse the subtree or rewrite its layout.
 
-The source's Tooltip selector reads any real ancestor with `data-slot=tooltip-content`. A
+The source's Tooltip selector reads physical ancestors with `data-slot=tooltip-content`. A
 DataAttributes host can publish, change or withdraw that marker while Kbd remains mounted. The
 root's own slot does not match an ancestor selector. Normal/Tooltip colors follow live theme tokens.
 There is no separate Tooltip-context enum to keep synchronized with the actual hierarchy.
@@ -99,3 +99,33 @@ The canonical source snapshots and ISC license are retained with the fixture. Fu
 examples should include assets/lucide/command.svg rather than retyping path data.
 
 Kbd is verified for the supported Nova/Vega profiles. Full registry status is recorded in [parity](parity.md).
+
+## Shortcut in a native Tooltip
+
+The actual Popup in the Tooltip portal publishes `data-slot=tooltip-content`. A mounted descendant
+with the effective `data-slot=kbd` reduces the popup's physical right padding from 12px to 6px,
+including when the key is nested in KbdGroup. Removing that attribute restores the padding
+while keeping the key's translucent Tooltip background and inverse text. Those colors depend
+on the popup ancestor, and the padding depends on the descendant marker.
+
+The earlier test used a rectangle with a manually supplied marker. The native popup itself
+never published it and always applied 12px padding. The new regression failed with 12px in the
+marked state before the fix. The implementation resolves the live selectors using the shared
+structural index, including keys added during deferred construction. Stable frames reuse the
+cached facts. Both selectors stop at portal boundaries.
+
+Run the real Windows desktop comparison using a replica of the official Save shortcut composition.
+The app under test toggles the live marker on the same key without remounting its popup.
+
+```text
+node reference/capture-kbd-tooltip.mjs
+cargo build --release --locked --features dx12 --example kbd_tooltip
+SHADCN_CAPTURE=1 SHADCN_STYLE=nova SHADCN_MODE=light <target>/release/examples/kbd_tooltip
+python tools/compare_kbd_tooltip.py
+```
+
+Run the native capture for Nova/Vega and light/dark. The comparator checks each state's measured
+popup and key geometry, samples both backgrounds, and verifies the captured source hashes.
+Across four Windows DX12 windows, the 48 popup-local boxes differed from Chromium by at most
+0.013672 logical pixels. The 24 flat paint samples differed by at most one RGB channel step.
+The comparison covers the Tooltip and its contents. The trigger and toggle are test controls.

@@ -170,6 +170,16 @@ fn tooltip_context_follows_live_ancestor_attributes_without_a_separate_prop() {
             color.source().get_ref().as_ref(),
             Some(&Brush::Solid(theme.tokens.get_val().muted_foreground))
         );
+        attrs.set(Attributes::default().with("slot", "tooltip-content"));
+        let _portal =
+            crate::data::source::Portal::new(ctx, scene.root.as_ref(), scene.key.as_ref()).unwrap();
+        settled_semantic_snapshot(scene.as_mut(), ctx, (320., 160.)).unwrap();
+        color.prepare(ctx).unwrap();
+        assert_eq!(
+            color.source().get_ref().as_ref(),
+            Some(&Brush::Solid(theme.tokens.get_val().muted_foreground)),
+            "a shortcut portaled outside the Tooltip must keep its ordinary colors"
+        );
     });
 }
 
