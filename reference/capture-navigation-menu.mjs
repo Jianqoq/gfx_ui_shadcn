@@ -9,7 +9,9 @@ const root = import.meta.dirname
 const artifacts = path.join(root, "../artifacts")
 const port = 4202
 const scopedDirection = process.argv.includes("--scoped-direction")
+const controlledFocus = process.argv.includes("--controlled-focus")
 const server = await createServer({
+  configLoader: "runner",
   root, configFile: path.join(root, "vite.config.mjs"),
   cacheDir: path.join(artifacts, ".vite-navigation-menu"),
   optimizeDeps: {
@@ -23,7 +25,9 @@ try {
   await server.listen()
   await fs.mkdir(artifacts, { recursive: true })
   browser = await chromium.launch({ channel: "chrome", headless: true })
-  if (scopedDirection) {
+  if (controlledFocus) {
+    await checkControlledFocus(browser)
+  } else if (scopedDirection) {
     await checkScopedDirection(browser)
   } else {
     await captureStandardScenes(browser)
@@ -31,6 +35,52 @@ try {
 } finally {
   await browser?.close()
   await server.close()
+}
+
+async function checkControlledFocus(browser) {
+  const cases = [
+    { direction: "ltr", orientation: "horizontal", arrow: "ArrowDown" },
+    { direction: "ltr", orientation: "vertical", arrow: "ArrowRight" },
+    { direction: "rtl", orientation: "vertical", arrow: "ArrowLeft" },
+  ]
+  for (const { arrow, ...input } of cases) {
+    const page = await browser.newPage({ viewport: { width: 640, height: 420 } })
+    try {
+      const query = new URLSearchParams({ ...input, "controlled-focus": "true" })
+      await page.goto("http://127.0.0.1:" + port + "/navigation-menu.html?" + query)
+      const trigger = page.getByTestId("explore")
+      const focus = id => page.waitForFunction(
+        target => document.activeElement?.getAttribute("data-testid") === target,
+        id, { timeout: 2_000 },
+      )
+      const commit = () => page.evaluate(() => window.commitNavigationValue())
+      for (const open of [arrow, "Enter", "Space"]) {
+        await trigger.focus()
+        await page.keyboard.press(open)
+        await page.evaluate(() => new Promise(resolve =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve))))
+        assert.equal(await trigger.getAttribute("aria-expanded"), "false", open)
+        await focus("explore")
+
+        await commit()
+        await focus("overview")
+
+        await page.keyboard.press("Escape")
+        assert.equal(await trigger.getAttribute("aria-expanded"), "true", open)
+        await commit()
+        await page.waitForFunction(() => document.querySelector('[data-testid="explore"]')
+          ?.getAttribute("aria-expanded") === "false")
+      }
+      await trigger.focus()
+      await page.keyboard.press(arrow)
+      await page.getByTestId("guides").focus()
+      await commit()
+      await focus("overview")
+      console.log(`${input.direction}/${input.orientation}: deferred Arrow, Enter, Space, and intervening focus passed`)
+    } finally {
+      await page.close()
+    }
+  }
 }
 
 async function captureStandardScenes(browser) {

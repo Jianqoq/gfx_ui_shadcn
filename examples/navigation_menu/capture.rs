@@ -225,8 +225,52 @@ async fn scoped_direction(ui: &UiAutomation, case: &Case) -> anyhow::Result<()> 
     Ok(())
 }
 
+async fn controlled_focus(ui: &UiAutomation, case: &Case) -> anyhow::Result<()> {
+    let arrow = match (case.orientation, case.direction) {
+        (Orientation::Horizontal, _) => NamedKey::ArrowDown,
+        (Orientation::Vertical, Direction::Ltr) => NamedKey::ArrowRight,
+        (Orientation::Vertical, Direction::Rtl) => NamedKey::ArrowLeft,
+    };
+    for open in [arrow, NamedKey::Enter, NamedKey::Space] {
+        let trigger = ui.find_by_id("explore").await?;
+        trigger.focus().await?;
+        key(ui, open).await?;
+        ui.wait_until_idle(Duration::from_secs(5)).await?;
+        assert_eq!(trigger.snapshot().await?.expanded, Some(false), "{open:?}");
+        assert!(trigger.is_focused().await?, "{open:?}");
+
+        ui.invoke_command("navigation.commit").await?;
+        ui.wait_for_id("overview").visible().await?;
+        ui.wait_until_idle(Duration::from_secs(5)).await?;
+        anyhow::ensure!(
+            ui.find_by_id("overview").await?.is_focused().await?,
+            "{open:?}: first link must receive focus when the controlled value commits"
+        );
+
+        key(ui, NamedKey::Escape).await?;
+        ui.wait_until_idle(Duration::from_secs(5)).await?;
+        assert_eq!(trigger.snapshot().await?.expanded, Some(true), "{open:?}");
+        ui.invoke_command("navigation.commit").await?;
+        ui.wait_for_id("explore").expanded(false).await?;
+    }
+    ui.find_by_id("explore").await?.focus().await?;
+    key(ui, arrow).await?;
+    ui.wait_until_idle(Duration::from_secs(5)).await?;
+    ui.find_by_id("guides").await?.focus().await?;
+    ui.invoke_command("navigation.commit").await?;
+    check_settled_focus(ui, "overview").await?;
+    println!(
+        "{}: deferred Arrow, Enter, Space, and intervening focus passed",
+        case.key()
+    );
+    Ok(())
+}
+
 pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     let case = Case::current();
+    if case.controlled_focus {
+        return controlled_focus(&ui, &case).await;
+    }
     if case.scoped_direction {
         return scoped_direction(&ui, &case).await;
     }

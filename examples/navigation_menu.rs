@@ -38,6 +38,7 @@ struct Case {
     orientation: Orientation,
     edge: bool,
     scoped_direction: bool,
+    controlled_focus: bool,
 }
 impl Case {
     fn current() -> Self {
@@ -56,6 +57,7 @@ impl Case {
             },
             edge: std::env::var("SHADCN_EDGE").as_deref() == Ok("true"),
             scoped_direction: std::env::var_os("SHADCN_NAVIGATION_DIRECTION_SCOPES").is_some(),
+            controlled_focus: std::env::var_os("SHADCN_NAVIGATION_CONTROLLED_FOCUS").is_some(),
         }
     }
 

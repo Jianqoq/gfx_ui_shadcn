@@ -14,6 +14,7 @@ installDocumentTheme(params.get("style") ?? "nova", params.get("mode") ?? "light
 const rtl = params.get("direction") === "rtl"
 const vertical = params.get("orientation") === "vertical"
 const edge = params.get("edge") === "true"
+const controlledFocus = params.has("controlled-focus")
 const events: string[] = []
 Object.assign(window, { navigationMenuEvents: events })
 function route(event: React.MouseEvent, path: string) {
@@ -23,6 +24,14 @@ function route(event: React.MouseEvent, path: string) {
 
 function Scene() {
   const [wide, setWide] = React.useState(false)
+  const [committed, setCommitted] = React.useState<string | null>(null)
+  const pending = React.useRef<string | null | undefined>(undefined)
+  React.useEffect(() => {
+    if (controlledFocus) Object.assign(window, { commitNavigationValue: () => {
+      if (pending.current !== undefined) setCommitted(pending.current)
+      pending.current = undefined
+    } })
+  }, [])
   React.useEffect(() => { Object.assign(window, { growNavigationMenu: () => setWide(true) }) }, [])
   return (
     <DirectionProvider direction={rtl ? "rtl" : "ltr"}>
@@ -31,7 +40,11 @@ function Scene() {
           onClick={() => events.push("before")}>Before</Button>
         <NavigationMenu aria-label="Workspace" data-testid="nav" orientation={vertical ? "vertical" : "horizontal"}
           style={{ position: "absolute", left: edge ? 260 : 24, top: 68 }}
-          onValueChange={(next, details) => events.push((next ?? "-") + ":" + details.reason)}>
+          {...(controlledFocus ? { value: committed } : {})}
+          onValueChange={(next: string | null, details) => {
+            if (controlledFocus) pending.current = next
+            events.push((next ?? "-") + ":" + details.reason)
+          }}>
           <NavigationMenuList data-testid="list" style={vertical ? { flexDirection: "column", alignItems: "stretch" } : {}}>
             <NavigationMenuItem value="explore" data-testid="explore-item">
               <NavigationMenuTrigger data-testid="explore">Explore</NavigationMenuTrigger>

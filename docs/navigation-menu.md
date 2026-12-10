@@ -166,6 +166,22 @@ interaction records out of the source diff. Extract it relative to the evidence
 directory to restore the original capture paths. Every member retains its original
 SHA-256; screenshots and summary JSON stay directly readable.
 
+## Controlled keyboard entry
+
+Directional opening keys, Enter and Space preserve their keyboard focus request when
+a controlled owner commits later. The request resolves after the matching value and
+popup become usable. A different committed value or a newer proposal retires the
+deferred request. This fixes focus being left on the trigger because the opening
+event previously queued entry only when the value changed synchronously.
+
+Run `node reference/capture-navigation-menu.mjs --controlled-focus` for the pinned
+Chromium comparison. Build the Release DX12 example and set `SHADCN_CAPTURE=1` and
+`SHADCN_NAVIGATION_CONTROLLED_FOCUS=1` to run the native regression. It checks that
+the popup stays closed until the host commits, that the first link then receives
+keyboard focus, and that focus still enters the selected panel if it rested on
+another trigger while the host was waiting. Both engines cover horizontal LTR,
+vertical LTR and vertical RTL.
+
 ## Source elements
 
 NavigationMenuTrigger publishes its source button and NavigationMenuLink publishes its

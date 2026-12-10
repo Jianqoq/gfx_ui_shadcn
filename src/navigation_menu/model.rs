@@ -134,6 +134,7 @@ pub(super) struct Model<T: Clone + PartialEq + 'static> {
     pub placement: StateCell<Option<Placement>>,
     pub presentation: Rc<super::surface::Presentation>,
     focus: focus::Focus,
+    deferred_entry: RefCell<Option<focus::DeferredEntry<T>>>,
     hover: hover::Hover,
 }
 
@@ -186,6 +187,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             placement,
             presentation: Rc::default(),
             focus: focus::Focus::default(),
+            deferred_entry: RefCell::default(),
             hover: hover::Hover::default(),
         });
         hierarchy
@@ -271,6 +273,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     }
 
     fn advance(&self) -> u64 {
+        self.deferred_entry.borrow_mut().take();
         let epoch = self.epoch.get().wrapping_add(1);
         self.epoch.set(epoch);
         epoch

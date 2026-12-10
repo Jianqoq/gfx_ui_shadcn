@@ -11,12 +11,12 @@ use gfx_ui_shadcn::{
         lib::taffy::Dimension,
         macros::component,
         prelude::*,
-        var::StateCell,
+        var::{State, StateCell},
     },
     navigation_menu::*,
     theme::Theme,
 };
-use std::sync::Mutex;
+use std::{cell::Cell, rc::Rc, sync::Mutex};
 
 pub static EVENTS: Mutex<Vec<String>> = Mutex::new(Vec::new());
 fn note(value: impl Into<String>) {
@@ -120,7 +120,25 @@ impl Scene {
                 .inset_top(px(y))
                 .automation_id(id);
         }
-        let state = NavigationMenuState::<Section>::default();
+        let committed = State::new(None);
+        let pending = Rc::new(Cell::new(None));
+        let state = if case.controlled_focus {
+            let pending = pending.clone();
+            let commit_value = committed.clone();
+            page.root.register_command(
+                ctx,
+                &Command::new("navigation.commit", "Commit navigation value", move |_| {
+                    if let Some(value) = pending.take() {
+                        commit_value.set(value);
+                    }
+                    Ok(())
+                }),
+            )?;
+            NavigationMenuState::controlled(committed)
+        } else {
+            NavigationMenuState::<Section>::default()
+        };
+        let controlled = case.controlled_focus;
         state.orientation.set(case.orientation);
         let nav = &mut page.navigation;
         nav.configure(
@@ -131,7 +149,10 @@ impl Scene {
                 accessible_name: Some("Workspace"),
                 ..Default::default()
             },
-            NavigationMenuEvents::new(|selected, event| {
+            NavigationMenuEvents::new(move |selected, event| {
+                if controlled {
+                    pending.set(Some(selected.copied()));
+                }
                 let reason = match event.reason {
                     NavigationMenuChangeReason::Programmatic => "programmatic",
                     NavigationMenuChangeReason::TriggerHover => "trigger-hover",

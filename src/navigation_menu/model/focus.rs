@@ -1,5 +1,7 @@
 //! Native sequential order follows the active trigger and shares one nonmodal dismiss scope.
-use super::{MemberKind, Model, NavigationMenuChangeEvent, Orientation, Reason, Request};
+use super::{
+    ActivationSource, MemberKind, Model, NavigationMenuChangeEvent, Orientation, Reason, Request,
+};
 use crate::direction::Direction;
 use crate::navigation_menu::hierarchy::Root;
 use gfx_ui::{
@@ -25,6 +27,12 @@ pub(super) enum Intent {
 pub(super) struct Focus {
     pub intent: Cell<Option<Intent>>,
     scope: Cell<Option<ElementId>>,
+}
+
+pub(super) struct DeferredEntry<T> {
+    trigger: ElementId,
+    before: Option<T>,
+    value: T,
 }
 
 fn contains(ctx: &BuildContext, root: ElementId, target: ElementId) -> bool {
@@ -71,7 +79,66 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         }
     }
 
+    fn request_keyboard_entry(
+        &self,
+        trigger: ElementId,
+        value: &T,
+        reason: Reason,
+        source: Option<ActivationSource>,
+    ) -> anyhow::Result<()> {
+        let state = self.config()?.state;
+        let before = state.controlled.then(|| state.value.get_ref().clone());
+        let mut event = NavigationMenuChangeEvent::new(reason, Some(trigger), source);
+        match self.request_change(Some(value.clone()), &mut event)? {
+            Request::Committed => {
+                self.focus.intent.set(Some(Intent::Enter(trigger, true)));
+                self.invalidate();
+            }
+            Request::Pending => {
+                // An accepted controlled proposal can commit in a later transaction.
+                // The trigger that issued it owns the corresponding popup entry.
+                if let Some(before) = before
+                    && *state.value.get_ref() == before
+                {
+                    self.deferred_entry.replace(Some(DeferredEntry {
+                        trigger,
+                        before,
+                        value: value.clone(),
+                    }));
+                }
+            }
+            Request::Rejected => {}
+        }
+        Ok(())
+    }
+
+    fn resolve_deferred_entry(&self) -> anyhow::Result<()> {
+        let mut slot = self.deferred_entry.borrow_mut();
+        let Some(entry) = slot.as_ref() else {
+            return Ok(());
+        };
+        let trigger_matches = self.member(entry.trigger).is_some_and(
+            |member| matches!(&member.kind, MemberKind::Trigger(value) if *value == entry.value),
+        );
+        if !trigger_matches {
+            slot.take();
+            return Ok(());
+        }
+        let state = self.config()?.state;
+        let current = state.value.get_ref();
+        if current.as_ref() == Some(&entry.value) {
+            self.focus
+                .intent
+                .set(Some(Intent::Enter(entry.trigger, true)));
+            slot.take();
+        } else if *current != entry.before {
+            slot.take();
+        }
+        Ok(())
+    }
+
     pub fn flush_focus(&self, ctx: &mut SceneCtx) -> anyhow::Result<()> {
+        self.resolve_deferred_entry()?;
         match self.focus.intent.get() {
             Some(Intent::Enter(trigger, visible)) => {
                 if self.active_trigger.get_val() != Some(trigger) {
@@ -146,13 +213,16 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         if active && self.protect_hover_click(event.event.source) {
             return Ok(());
         }
-        let next = (!active).then(|| key.clone());
-        let source = event.event.source;
-        if self.request(next, Reason::TriggerPress, Some(id), Some(source))?
-            && !active
-            && matches!(source, super::ActivationSource::Keyboard)
-        {
-            self.focus.intent.set(Some(Intent::Enter(id, true)));
+        let source = Some(event.event.source);
+        if !active && source == Some(ActivationSource::Keyboard) {
+            self.request_keyboard_entry(id, key, Reason::TriggerPress, source)?;
+        } else {
+            self.request(
+                (!active).then(|| key.clone()),
+                Reason::TriggerPress,
+                Some(id),
+                source,
+            )?;
         }
         Ok(())
     }
@@ -187,10 +257,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             && let MemberKind::Trigger(value) = &member.kind
             && !member.disabled.get_val()
         {
-            if self.request(Some(value.clone()), Reason::ListNavigation, Some(id), None)? {
-                self.focus.intent.set(Some(Intent::Enter(id, true)));
-                self.invalidate();
-            }
+            self.request_keyboard_entry(id, value, Reason::ListNavigation, None)?;
             return Ok(None);
         }
         let panel = member.content();
