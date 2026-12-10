@@ -1,0 +1,796 @@
+{
+  "chromium": "158.0.8127.108",
+  "sources": {
+    "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
+    "upstream/base/checkbox.tsx": "67d7935d6fd74b026cd464acd0c4f60dd8519667364b4ca2c584c0c486c72f3a",
+    "upstream/base/field.tsx": "e7305c507a3f777b0193045fdd5ebfb1c58020d3d8e0821cb9e8d19b203576b9",
+    "upstream/base/label.tsx": "d11f6ddea1304473d829329f36238c164dbee9fe04c038fd169d70d352b75704",
+    "upstream/base/switch.tsx": "87aaf20b3209fabbcf0a9520c8b34733ddf2c91524c80ec72ed3dd3684f1bca3",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/capture-label-checkable-fieldset.mjs": "027678361b8a97cff8c12b9d74e88c1c4946dd2212936dd0042e344cab0889d6",
+    "reference/label-checkable-fieldset.tsx": "ff993363da90ffa4e8c04304c0231bf14dd0d764829e9c9fbfd8bc9ddc7d6823",
+    "reference/label-checkable-fieldset.html": "b4e2e4139485d80ac8c6d6fcf582b6827ecd1df8102eac941e281070be0567ce",
+    "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081"
+  },
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "states": [
+        {
+          "phase": "enabled",
+          "observations": [
+            {
+              "id": "legend-checkbox",
+              "checked": true,
+              "focus": "legend-checkbox",
+              "changes": 1,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "legend-switch",
+              "checked": true,
+              "focus": "legend-switch",
+              "changes": 1,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "checkbox",
+              "checked": true,
+              "focus": "checkbox",
+              "changes": 1,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "switch",
+              "checked": true,
+              "focus": "switch",
+              "changes": 1,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "native-checkbox",
+              "checked": true,
+              "focus": "native-checkbox",
+              "changes": 1,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "native-switch",
+              "checked": true,
+              "focus": "native-switch",
+              "changes": 1,
+              "labelTargetDisabled": false
+            }
+          ]
+        },
+        {
+          "phase": "disabled",
+          "observations": [
+            {
+              "id": "legend-checkbox",
+              "checked": false,
+              "focus": "legend-checkbox",
+              "changes": 2,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "legend-switch",
+              "checked": false,
+              "focus": "legend-switch",
+              "changes": 2,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "checkbox",
+              "checked": true,
+              "focus": "",
+              "changes": 1,
+              "labelTargetDisabled": true
+            },
+            {
+              "id": "switch",
+              "checked": true,
+              "focus": "",
+              "changes": 1,
+              "labelTargetDisabled": true
+            },
+            {
+              "id": "native-checkbox",
+              "checked": true,
+              "focus": "",
+              "changes": 1,
+              "labelTargetDisabled": true
+            },
+            {
+              "id": "native-switch",
+              "checked": true,
+              "focus": "",
+              "changes": 1,
+              "labelTargetDisabled": true
+            }
+          ]
+        },
+        {
+          "phase": "direct",
+          "observations": [
+            {
+              "id": "legend-checkbox",
+              "checked": true,
+              "focus": "legend-checkbox",
+              "changes": 3,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "legend-switch",
+              "checked": true,
+              "focus": "legend-switch",
+              "changes": 3,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "checkbox",
+              "checked": false,
+              "focus": "checkbox",
+              "changes": 2,
+              "labelTargetDisabled": true
+            },
+            {
+              "id": "switch",
+              "checked": false,
+              "focus": "switch",
+              "changes": 2,
+              "labelTargetDisabled": true
+            },
+            {
+              "id": "native-checkbox",
+              "checked": true,
+              "focus": "",
+              "changes": 1,
+              "labelTargetDisabled": true
+            },
+            {
+              "id": "native-switch",
+              "checked": true,
+              "focus": "",
+              "changes": 1,
+              "labelTargetDisabled": true
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "observations": [
+            {
+              "id": "legend-checkbox",
+              "checked": false,
+              "focus": "legend-checkbox",
+              "changes": 4,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "legend-switch",
+              "checked": false,
+              "focus": "legend-switch",
+              "changes": 4,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "checkbox",
+              "checked": true,
+              "focus": "checkbox",
+              "changes": 3,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "switch",
+              "checked": true,
+              "focus": "switch",
+              "changes": 3,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "native-checkbox",
+              "checked": false,
+              "focus": "native-checkbox",
+              "changes": 2,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "native-switch",
+              "checked": false,
+              "focus": "native-switch",
+              "changes": 2,
+              "labelTargetDisabled": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "states": [
+        {
+          "phase": "enabled",
+          "observations": [
+            {
+              "id": "legend-checkbox",
+              "checked": true,
+              "focus": "legend-checkbox",
+              "changes": 1,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "legend-switch",
+              "checked": true,
+              "focus": "legend-switch",
+              "changes": 1,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "checkbox",
+              "checked": true,
+              "focus": "checkbox",
+              "changes": 1,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "switch",
+              "checked": true,
+              "focus": "switch",
+              "changes": 1,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "native-checkbox",
+              "checked": true,
+              "focus": "native-checkbox",
+              "changes": 1,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "native-switch",
+              "checked": true,
+              "focus": "native-switch",
+              "changes": 1,
+              "labelTargetDisabled": false
+            }
+          ]
+        },
+        {
+          "phase": "disabled",
+          "observations": [
+            {
+              "id": "legend-checkbox",
+              "checked": false,
+              "focus": "legend-checkbox",
+              "changes": 2,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "legend-switch",
+              "checked": false,
+              "focus": "legend-switch",
+              "changes": 2,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "checkbox",
+              "checked": true,
+              "focus": "",
+              "changes": 1,
+              "labelTargetDisabled": true
+            },
+            {
+              "id": "switch",
+              "checked": true,
+              "focus": "",
+              "changes": 1,
+              "labelTargetDisabled": true
+            },
+            {
+              "id": "native-checkbox",
+              "checked": true,
+              "focus": "",
+              "changes": 1,
+              "labelTargetDisabled": true
+            },
+            {
+              "id": "native-switch",
+              "checked": true,
+              "focus": "",
+              "changes": 1,
+              "labelTargetDisabled": true
+            }
+          ]
+        },
+        {
+          "phase": "direct",
+          "observations": [
+            {
+              "id": "legend-checkbox",
+              "checked": true,
+              "focus": "legend-checkbox",
+              "changes": 3,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "legend-switch",
+              "checked": true,
+              "focus": "legend-switch",
+              "changes": 3,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "checkbox",
+              "checked": false,
+              "focus": "checkbox",
+              "changes": 2,
+              "labelTargetDisabled": true
+            },
+            {
+              "id": "switch",
+              "checked": false,
+              "focus": "switch",
+              "changes": 2,
+              "labelTargetDisabled": true
+            },
+            {
+              "id": "native-checkbox",
+              "checked": true,
+              "focus": "",
+              "changes": 1,
+              "labelTargetDisabled": true
+            },
+            {
+              "id": "native-switch",
+              "checked": true,
+              "focus": "",
+              "changes": 1,
+              "labelTargetDisabled": true
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "observations": [
+            {
+              "id": "legend-checkbox",
+              "checked": false,
+              "focus": "legend-checkbox",
+              "changes": 4,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "legend-switch",
+              "checked": false,
+              "focus": "legend-switch",
+              "changes": 4,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "checkbox",
+              "checked": true,
+              "focus": "checkbox",
+              "changes": 3,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "switch",
+              "checked": true,
+              "focus": "switch",
+              "changes": 3,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "native-checkbox",
+              "checked": false,
+              "focus": "native-checkbox",
+              "changes": 2,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "native-switch",
+              "checked": false,
+              "focus": "native-switch",
+              "changes": 2,
+              "labelTargetDisabled": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "states": [
+        {
+          "phase": "enabled",
+          "observations": [
+            {
+              "id": "legend-checkbox",
+              "checked": true,
+              "focus": "legend-checkbox",
+              "changes": 1,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "legend-switch",
+              "checked": true,
+              "focus": "legend-switch",
+              "changes": 1,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "checkbox",
+              "checked": true,
+              "focus": "checkbox",
+              "changes": 1,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "switch",
+              "checked": true,
+              "focus": "switch",
+              "changes": 1,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "native-checkbox",
+              "checked": true,
+              "focus": "native-checkbox",
+              "changes": 1,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "native-switch",
+              "checked": true,
+              "focus": "native-switch",
+              "changes": 1,
+              "labelTargetDisabled": false
+            }
+          ]
+        },
+        {
+          "phase": "disabled",
+          "observations": [
+            {
+              "id": "legend-checkbox",
+              "checked": false,
+              "focus": "legend-checkbox",
+              "changes": 2,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "legend-switch",
+              "checked": false,
+              "focus": "legend-switch",
+              "changes": 2,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "checkbox",
+              "checked": true,
+              "focus": "",
+              "changes": 1,
+              "labelTargetDisabled": true
+            },
+            {
+              "id": "switch",
+              "checked": true,
+              "focus": "",
+              "changes": 1,
+              "labelTargetDisabled": true
+            },
+            {
+              "id": "native-checkbox",
+              "checked": true,
+              "focus": "",
+              "changes": 1,
+              "labelTargetDisabled": true
+            },
+            {
+              "id": "native-switch",
+              "checked": true,
+              "focus": "",
+              "changes": 1,
+              "labelTargetDisabled": true
+            }
+          ]
+        },
+        {
+          "phase": "direct",
+          "observations": [
+            {
+              "id": "legend-checkbox",
+              "checked": true,
+              "focus": "legend-checkbox",
+              "changes": 3,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "legend-switch",
+              "checked": true,
+              "focus": "legend-switch",
+              "changes": 3,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "checkbox",
+              "checked": false,
+              "focus": "checkbox",
+              "changes": 2,
+              "labelTargetDisabled": true
+            },
+            {
+              "id": "switch",
+              "checked": false,
+              "focus": "switch",
+              "changes": 2,
+              "labelTargetDisabled": true
+            },
+            {
+              "id": "native-checkbox",
+              "checked": true,
+              "focus": "",
+              "changes": 1,
+              "labelTargetDisabled": true
+            },
+            {
+              "id": "native-switch",
+              "checked": true,
+              "focus": "",
+              "changes": 1,
+              "labelTargetDisabled": true
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "observations": [
+            {
+              "id": "legend-checkbox",
+              "checked": false,
+              "focus": "legend-checkbox",
+              "changes": 4,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "legend-switch",
+              "checked": false,
+              "focus": "legend-switch",
+              "changes": 4,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "checkbox",
+              "checked": true,
+              "focus": "checkbox",
+              "changes": 3,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "switch",
+              "checked": true,
+              "focus": "switch",
+              "changes": 3,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "native-checkbox",
+              "checked": false,
+              "focus": "native-checkbox",
+              "changes": 2,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "native-switch",
+              "checked": false,
+              "focus": "native-switch",
+              "changes": 2,
+              "labelTargetDisabled": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "states": [
+        {
+          "phase": "enabled",
+          "observations": [
+            {
+              "id": "legend-checkbox",
+              "checked": true,
+              "focus": "legend-checkbox",
+              "changes": 1,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "legend-switch",
+              "checked": true,
+              "focus": "legend-switch",
+              "changes": 1,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "checkbox",
+              "checked": true,
+              "focus": "checkbox",
+              "changes": 1,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "switch",
+              "checked": true,
+              "focus": "switch",
+              "changes": 1,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "native-checkbox",
+              "checked": true,
+              "focus": "native-checkbox",
+              "changes": 1,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "native-switch",
+              "checked": true,
+              "focus": "native-switch",
+              "changes": 1,
+              "labelTargetDisabled": false
+            }
+          ]
+        },
+        {
+          "phase": "disabled",
+          "observations": [
+            {
+              "id": "legend-checkbox",
+              "checked": false,
+              "focus": "legend-checkbox",
+              "changes": 2,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "legend-switch",
+              "checked": false,
+              "focus": "legend-switch",
+              "changes": 2,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "checkbox",
+              "checked": true,
+              "focus": "",
+              "changes": 1,
+              "labelTargetDisabled": true
+            },
+            {
+              "id": "switch",
+              "checked": true,
+              "focus": "",
+              "changes": 1,
+              "labelTargetDisabled": true
+            },
+            {
+              "id": "native-checkbox",
+              "checked": true,
+              "focus": "",
+              "changes": 1,
+              "labelTargetDisabled": true
+            },
+            {
+              "id": "native-switch",
+              "checked": true,
+              "focus": "",
+              "changes": 1,
+              "labelTargetDisabled": true
+            }
+          ]
+        },
+        {
+          "phase": "direct",
+          "observations": [
+            {
+              "id": "legend-checkbox",
+              "checked": true,
+              "focus": "legend-checkbox",
+              "changes": 3,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "legend-switch",
+              "checked": true,
+              "focus": "legend-switch",
+              "changes": 3,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "checkbox",
+              "checked": false,
+              "focus": "checkbox",
+              "changes": 2,
+              "labelTargetDisabled": true
+            },
+            {
+              "id": "switch",
+              "checked": false,
+              "focus": "switch",
+              "changes": 2,
+              "labelTargetDisabled": true
+            },
+            {
+              "id": "native-checkbox",
+              "checked": true,
+              "focus": "",
+              "changes": 1,
+              "labelTargetDisabled": true
+            },
+            {
+              "id": "native-switch",
+              "checked": true,
+              "focus": "",
+              "changes": 1,
+              "labelTargetDisabled": true
+            }
+          ]
+        },
+        {
+          "phase": "restored",
+          "observations": [
+            {
+              "id": "legend-checkbox",
+              "checked": false,
+              "focus": "legend-checkbox",
+              "changes": 4,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "legend-switch",
+              "checked": false,
+              "focus": "legend-switch",
+              "changes": 4,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "checkbox",
+              "checked": true,
+              "focus": "checkbox",
+              "changes": 3,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "switch",
+              "checked": true,
+              "focus": "switch",
+              "changes": 3,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "native-checkbox",
+              "checked": false,
+              "focus": "native-checkbox",
+              "changes": 2,
+              "labelTargetDisabled": false
+            },
+            {
+              "id": "native-switch",
+              "checked": false,
+              "focus": "native-switch",
+              "changes": 2,
+              "labelTargetDisabled": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

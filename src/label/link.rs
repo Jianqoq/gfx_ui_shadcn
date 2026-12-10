@@ -85,7 +85,7 @@ impl LabelLink {
         ctx: &mut BuildContext,
         owner: &mut impl Widget,
         generated: bool,
-        disabled: Option<StateCell<bool>>,
+        input_disabled: StateCell<bool>,
     ) -> gfx_ui::errors::Result<()> {
         Ok(relations::use_reference(
             ctx,
@@ -97,7 +97,7 @@ impl LabelLink {
             },
             None,
             false,
-            disabled,
+            Some(input_disabled),
         )?)
     }
 
@@ -106,6 +106,7 @@ impl LabelLink {
         owner: &mut impl Widget,
         generated: bool,
         label: StateCell<Option<ElementId>>,
+        input_disabled: StateCell<bool>,
     ) -> gfx_ui::errors::Result<()> {
         Ok(relations::use_reference(
             ctx,
@@ -117,7 +118,7 @@ impl LabelLink {
             },
             Some(label),
             false,
-            None,
+            Some(input_disabled),
         )?)
     }
 

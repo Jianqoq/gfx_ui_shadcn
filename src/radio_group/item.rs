@@ -151,7 +151,7 @@ impl<T: Clone + PartialEq + 'static> RadioGroupItem<T> {
             ctx,
             self.root.as_mut(),
             !native,
-            Some(input_disabled.as_state().clone()),
+            input_disabled.as_state().clone(),
         )?;
         self.root
             .semantics_handle()

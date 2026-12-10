@@ -1,3 +1,4 @@
+mod checkable_fieldset;
 mod switch_selection;
 
 use super::*;

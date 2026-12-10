@@ -223,7 +223,16 @@ impl<W: Widget + StyleExt + 'static> SwitchRender<W> {
             } else {
                 AssociatedLabelPolicy::GeneratedReference
             });
-        LabelLink::use_generated_reference(ctx, root, !native_button, None)?;
+        // The caption activates the form input, whose FieldSet availability can differ
+        // from the visible nonnative root's direct pointer and keyboard routes.
+        let input_disabled = if native_button {
+            availability.disabled.clone()
+        } else {
+            model
+                .fieldset()
+                .bind_disabled(&self.bindings, &state.disabled)
+        };
+        LabelLink::use_generated_reference(ctx, root, !native_button, input_disabled)?;
         if let Some(link) = props.link {
             root.semantic_url(link.href);
             let semantics = root.semantics_handle();

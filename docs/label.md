@@ -600,6 +600,31 @@ Release `label_specialized_controls` example built with `dx12`. Run the example
 with `SHADCN_CAPTURE=1` for each profile, then run
 `tools/capture_label_pressables_uia.ps1 -Scenario specialized-controls`.
 
+### Checkbox and Switch in disabled FieldSets
+
+Standalone Label activates the generated input for a default Checkbox or Switch. Its
+availability follows the live FieldSet scope, including the first legend exception. A
+disabled input retains the Label relationship and rejects caption focus and activation.
+Direct pointer input on the visible nonnative control retains its own source activation
+policy. The native-button variants follow the inherited native button rules.
+
+The missing input availability on the shared Label reference let a caption route through
+the visible root's action. The Label registry now consumes the same effective disabled
+state as the input, and the visible control keeps its existing pointer and keyboard path.
+The failed-first DX12 replay showed a caption focus its disabled Checkbox and fire a second
+change callback. The Chromium control stayed checked and unfocused. The regression switches
+the same FieldSet off and on with both references still mounted.
+
+The [Chromium capture](../reference/capture-label-checkable-fieldset.mjs) and
+[native replay](../examples/label_checkable_fieldset.rs) exercise wrapped and explicit
+labels, the first legend, native-button controls and direct pointer input in four
+Nova/Vega light/dark profiles. The native replay compares checked state, focus and
+change-callback count after each click, and checks Label relationships and retained IDs.
+All 96 Windows DX12 interactions matched Chromium.
+
+Run the capture, then build `label_checkable_fieldset` in Release with `dx12`. Run
+the native example for `SHADCN_PROFILE=0`, `1`, `2` and `3`.
+
 ## Sidebar buttons
 
 Group and menu actions register their native button roots with standalone Label.

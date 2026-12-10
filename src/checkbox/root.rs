@@ -274,7 +274,13 @@ impl<W: Widget + StyleExt + 'static> CheckboxRender<W> {
                 AssociatedLabelPolicy::GeneratedReference
             });
         });
-        LabelLink::use_field_reference(ctx, root, !native_button, labelable.label().clone())?;
+        LabelLink::use_field_reference(
+            ctx,
+            root,
+            !native_button,
+            labelable.label().clone(),
+            input_disabled,
+        )?;
         let native = self.native_disabled.clone();
         let field = self.field_opacity.as_ref().unwrap().opacity().clone();
         let opacity = self
