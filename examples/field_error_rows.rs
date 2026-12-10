@@ -11,8 +11,9 @@ use gfx_ui_shadcn::{
         macros::{app, component},
         prelude::*,
         semantics::SemanticRole,
-        var::batch,
+        var::{StateCell, batch},
     },
+    layout_direction::{LayoutDirection, LayoutDirectionProvider},
     style::Style,
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme},
 };
@@ -25,7 +26,7 @@ const STEPS: &str = include_str!("../tests/fixtures/field-error-rows.json");
 #[component(hierarchy:root {feedback})]
 struct Scene {
     #[child]
-    root: Rect,
+    root: LayoutDirectionProvider<Rect>,
     #[child]
     feedback: FieldError,
 }
@@ -46,7 +47,10 @@ impl WidgetInit for Scene {
         };
         let theme = Theme::new(mode, style);
         let colors = theme.tokens.get_val();
+        let direction = StateCell::new(LayoutDirection::Ltr);
+        self.root.configure(ctx, &direction)?;
         self.root
+            .root
             .width(pct(100.))
             .height(pct(100.))
             .color(colors.background);
@@ -77,6 +81,11 @@ impl WidgetInit for Scene {
             let messages = serde_json::from_value::<Vec<Option<String>>>(step["errors"].clone())?;
             let children = step["children"].as_str().map(str::to_owned);
             let custom = step["custom"].as_bool().unwrap_or(false);
+            let flow = match step["direction"].as_str() {
+                Some("rtl") => LayoutDirection::Rtl,
+                _ => LayoutDirection::Ltr,
+            };
+            let direction = direction.clone();
             let state = state.clone();
             ctx.register_command(
                 self.id(),
@@ -88,6 +97,7 @@ impl WidgetInit for Scene {
                             state.errors.set_if_changed(messages.clone());
                             state.children.set_if_changed(children.clone());
                             state.has_custom_content.set_if_changed(custom);
+                            direction.set_if_changed(flow);
                         });
                         Ok(())
                     },

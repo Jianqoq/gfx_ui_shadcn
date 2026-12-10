@@ -67,6 +67,65 @@ function sameFeedback(browser, native) {
     })
 }
 
+async function directionPaint(page, file, state, direction) {
+  const png = await fs.readFile(file, "base64")
+  return page.evaluate(async ({ png, rows, direction, viewport }) => {
+    const bytes = Uint8Array.from(atob(png), char => char.charCodeAt(0))
+    const image = await createImageBitmap(new Blob([bytes], { type: "image/png" }))
+    const canvas = new OffscreenCanvas(image.width, image.height)
+    const ctx = canvas.getContext("2d")
+    ctx.drawImage(image, 0, 0)
+    const data = ctx.getImageData(0, 0, image.width, image.height).data
+    const sx = image.width / viewport.width
+    const sy = image.height / viewport.height
+    const ink = (x0, y0, x1, y1) => {
+      let count = 0
+      let left = Infinity
+      let right = -Infinity
+      let top = Infinity
+      let bottom = -Infinity
+      for (let y = Math.max(0, Math.ceil(y0 * sy)); y < Math.min(image.height, Math.floor(y1 * sy)); y++) {
+        for (let x = Math.max(0, Math.ceil(x0 * sx)); x < Math.min(image.width, Math.floor(x1 * sx)); x++) {
+          const i = (y * image.width + x) * 4
+          if (data[i] - data[i + 1] > 16 && data[i] - data[i + 2] > 8) {
+            count++
+            left = Math.min(left, x)
+            right = Math.max(right, x)
+            top = Math.min(top, y)
+            bottom = Math.max(bottom, y)
+          }
+        }
+      }
+      return { count, left, right, top, bottom }
+    }
+    return rows.map(({ bounds: [x, y, width, height] }) => {
+      const end = x + width
+      const sides = [
+        ink(x - 20, y, x - 4, y + 20),
+        ink(end + 4, y, end + 20, y + 20),
+      ]
+      const marker = sides[direction === "rtl" ? 1 : 0]
+      const markerBounds = marker.count > 0
+        ? [marker.left / sx, marker.top / sy, (marker.right + 1) / sx, (marker.bottom + 1) / sy]
+        : null
+      const lineGaps = []
+      for (let start = y; start < y + height; start += 20) {
+        const line = ink(x, start, end, Math.min(start + 20, y + height))
+        lineGaps.push(line.count === 0 ? null
+          : direction === "rtl" ? end - (line.right + 1) / sx : line.left / sx - x)
+      }
+      return { marker: sides.map(side => side.count), markerBounds, lineGaps }
+    })
+  }, { png, rows: state.rows, direction, viewport })
+}
+
+function validDirectionPaint(rows, direction) {
+  const start = direction === "rtl" ? 1 : 0
+  return rows.length > 0 && rows.every(({ marker, lineGaps }) =>
+    marker[start] >= 4 && marker[1 - start] === 0 &&
+    lineGaps.every(gap => gap !== null && Math.abs(gap) <= 4))
+}
+
 await fs.mkdir(output, { recursive: true })
 const server = await createServer({
   root: reference, configFile: path.join(reference, "vite.config.mjs"),
@@ -79,6 +138,7 @@ try {
   await server.listen()
   browser = await chromium.launch({
     executablePath: process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    headless: false,
   })
   const profiles = [], mismatches = []
   for (const style of ["nova", "vega"]) for (const mode of ["light", "dark"]) {
@@ -87,8 +147,14 @@ try {
     await fs.mkdir(directory, { recursive: true })
     const page = await browser.newPage({ viewport, deviceScaleFactor: 1 })
     const states = await browserStates(page, profile, directory)
-    await page.close()
-    const result = { ...profile, states }
+    const directionStates = steps.filter(step => step.direction)
+    const result = { ...profile, states, directionPaint: [] }
+    for (const { phase, direction } of directionStates) {
+      const state = states.find(state => state.phase === phase)
+      const paint = await directionPaint(page, path.join(directory, "browser-" + phase + ".png"), state, direction)
+      assert.ok(validDirectionPaint(paint, direction), JSON.stringify({ profile, phase, paint }))
+      result.directionPaint.push({ phase, direction, browser: paint })
+    }
     if (executable) {
       const { stdout, stderr } = await run(executable, [], {
         cwd: repo, timeout: 30000, windowsHide: true,
@@ -103,10 +169,22 @@ try {
           mismatches.push({ ...profile, expected, actual: native[index] })
         }
       }
+      for (const probe of result.directionPaint) {
+        const { phase, direction } = probe
+        const state = native.find(state => state.phase === phase)
+        probe.native = await directionPaint(page, path.join(directory, "native-" + phase + ".png"), state, direction)
+        const boundsMatch = probe.native.length === probe.browser.length &&
+          probe.native.every((row, index) => row.markerBounds?.every((edge, axis) =>
+            Math.abs(edge - probe.browser[index].markerBounds[axis]) <= 1))
+        if (!validDirectionPaint(probe.native, direction) || !boundsMatch) {
+          mismatches.push({ ...profile, phase, direction, browserPaint: probe.browser, nativePaint: probe.native })
+        }
+      }
       result.nativeStateHash = digest(raw)
       result.frames = await hashes(directory, steps.filter(step => step.frame).flatMap(step =>
         ["browser-" + step.phase + ".png", "native-" + step.phase + ".png"]))
     }
+    await page.close()
     profiles.push(result)
   }
   const { commit: upstream } = JSON.parse(await fs.readFile(path.join(repo, "upstream/manifest.json"), "utf8"))

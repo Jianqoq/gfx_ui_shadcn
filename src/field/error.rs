@@ -1,11 +1,18 @@
 //! Reactive validation feedback with the upstream children/deduplication/list semantics.
 use super::typography::{SMALL_LEADING, Typography};
-use crate::{bindings::Bindings, data, retained_collection::RetainedCollection, theme::Theme};
+use crate::{
+    bindings::Bindings,
+    data,
+    layout_direction::{LayoutDirection, LayoutDirectionReading, use_layout_direction},
+    retained_collection::RetainedCollection,
+    theme::Theme,
+};
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
     elements::{DynChildren, DynSlot, Rect, Text},
     layout::StyleExt,
+    lib::taffy::LengthPercentageAuto,
     macros::component,
     prelude::*,
     props::BorderRadius,
@@ -113,6 +120,7 @@ impl ErrorLine {
         item: State<ErrorItem>,
         marker: &StateCell<bool>,
         color: &State<Option<Brush>>,
+        direction: &StateCell<Option<LayoutDirection>>,
     ) {
         let text = self
             .bindings
@@ -123,6 +131,16 @@ impl ErrorLine {
                 .clone()
                 .unwrap_or(Brush::Solid(Color::TRANSPARENT))
         });
+        let gutter = |side| {
+            let direction = direction.clone();
+            self.bindings.cell([direction.dependency()], move || {
+                if direction.get_val().unwrap_or_default() == side {
+                    LengthPercentageAuto::length(-16.0)
+                } else {
+                    LengthPercentageAuto::auto()
+                }
+            })
+        };
         self.root
             .color(Color::TRANSPARENT)
             .width(pct(100.0))
@@ -132,13 +150,14 @@ impl ErrorLine {
         self.bullet
             .visible(marker)
             .color(&color)
-            .width(px(4.0))
-            .height(px(4.0))
+            .width(px(5.0))
+            .height(px(5.0))
             .position(absolute())
-            // CSS list-style-position:outside places the marker before the list's 16px indent.
-            .inset_left(px(-16.0))
+            // The outside disc follows inline start. The list's ml-4 remains physical.
+            .inset_left(&gutter(LayoutDirection::Ltr))
+            .inset_right(&gutter(LayoutDirection::Rtl))
             .inset_top(px(8.0))
-            .border_radius(BorderRadius::all(2.0));
+            .border_radius(BorderRadius::all(2.5));
         self.bullet.exclude_from_semantics();
         self.message
             .text(&text)
@@ -164,6 +183,8 @@ pub struct FieldError {
     typography: Typography,
     #[default(None)]
     marker_ink: Option<TextColorReading>,
+    #[default(None)]
+    direction: Option<LayoutDirectionReading>,
     #[default(StateCell::default())]
     has_markers: StateCell<bool>,
     #[default(None)]
@@ -195,6 +216,9 @@ impl FieldError {
         let read_ink = ctx.text_color_reader(self.id(), TextColorScope::SelfAndAncestors)?;
         let ink = read_ink.source();
         self.marker_ink = Some(read_ink);
+        let reading = use_layout_direction(ctx, self.root.as_ref())?;
+        let direction = reading.source();
+        self.direction = Some(reading);
         let markers = self.has_markers.clone();
         self.collection = Some(RetainedCollection::mount::<ErrorLine>(
             ctx,
@@ -202,7 +226,7 @@ impl FieldError {
             self.messages.as_state().clone(),
             Rc::new(|left, right| left.index == right.index),
             move |line, _, item| {
-                line.configure(item.value, &markers, &ink);
+                line.configure(item.value, &markers, &ink, &direction);
                 Ok(())
             },
         )?);
@@ -211,6 +235,7 @@ impl FieldError {
 
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.marker_ink.as_ref().unwrap().prepare(ctx)?;
+        self.direction.as_ref().unwrap().prepare(ctx)?;
         Ok(())
     }
 
@@ -478,18 +503,29 @@ mod tests {
     fn list_markers_use_the_browser_outside_marker_gutter() {
         gfx_ui::testing::with_build_context(|ctx| {
             let mut line = ErrorLine::build(ctx).unwrap();
+            let direction = StateCell::new(None);
             line.configure(
                 State::new(row(0, "An error")),
                 &StateCell::new(true),
                 &State::new(Some(Brush::Solid(Color::BLACK))),
+                &direction,
             );
-            gfx_ui::testing::semantic_snapshot(&mut *line, ctx, (240.0, 100.0)).unwrap();
-            let row = line.root.get_base().world_bounds();
-            let marker = line.bullet.get_base().world_bounds();
-            assert_eq!(marker.x0, row.x0 - 16.0);
-            assert_eq!(marker.y0, row.y0 + 8.0);
-            assert_eq!(marker.width(), 4.0);
-            assert_eq!(marker.height(), 4.0);
+            let id = line.bullet.id();
+            for flow in [None, Some(LayoutDirection::Rtl), Some(LayoutDirection::Ltr)] {
+                direction.set(flow);
+                gfx_ui::testing::semantic_snapshot(&mut *line, ctx, (240.0, 100.0)).unwrap();
+                let row = line.root.get_base().world_bounds();
+                let marker = line.bullet.get_base().world_bounds();
+                if flow == Some(LayoutDirection::Rtl) {
+                    assert_eq!(marker.x1, row.x1 + 16.0);
+                } else {
+                    assert_eq!(marker.x0, row.x0 - 16.0);
+                }
+                assert_eq!(marker.y0, row.y0 + 8.0);
+                assert_eq!(marker.width(), 5.0);
+                assert_eq!(marker.height(), 5.0);
+                assert_eq!(line.bullet.id(), id);
+            }
         });
     }
 }

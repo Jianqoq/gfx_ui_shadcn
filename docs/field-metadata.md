@@ -86,6 +86,21 @@ and no underline on the nested link. The hovered and recolored links each contai
 link geometry, pointer and Enter activation, Space behavior and Tab order. The four
 EmptyDescription link profiles also pass with the shared harness.
 
+## Error list direction
+
+The source list keeps a physical 16px left margin and draws each outside disc at its
+inline start. FieldError previously anchored its marker at the physical left, so changing
+the paragraph to RTL moved the text but left the marker on the opposite side. Each retained
+row now binds its marker position to the nearest layout direction. The default disc spans
+the 5px extent measured in the installed browser recipe.
+
+The browser and Windows fixture changes direction with the same rows mounted. It compares
+list bounds and row identity, a wrapped English message and a Hebrew message, and the
+painted marker's side and bounds. Nova and Vega in both color modes agree on 64 feedback
+states and 92 row states. The 12 direction phases have identical painted marker bounds
+and a maximum 1px difference at the measured line edges.
+[Capture script](../reference/capture-field-error-rows.mjs)
+
 ## Evidence
 
 The independent reference/field-metadata.tsx scene uses unchanged, pinned official

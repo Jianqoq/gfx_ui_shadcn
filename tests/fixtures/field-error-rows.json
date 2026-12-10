@@ -11,5 +11,8 @@
   {"phase":"return-from-custom","errors":["First error","Second error"],"ids":[8,9]},
   {"phase":"dedup-to-scalar","errors":["Only one error","Only one error"],"ids":[]},
   {"phase":"hidden","errors":[null,null],"ids":[]},
-  {"phase":"return-from-hidden","errors":["Another error","Last error"],"ids":[10,11]}
+  {"phase":"return-from-hidden","errors":["Another error","Last error"],"ids":[10,11]},
+  {"phase":"direction-ltr","direction":"ltr","frame":true,"errors":["Choose a valid email address before saving these account and notification settings.","נדרש אימות חשבון"],"ids":[10,11]},
+  {"phase":"direction-rtl","direction":"rtl","frame":true,"errors":["Choose a valid email address before saving these account and notification settings.","נדרש אימות חשבון"],"ids":[10,11]},
+  {"phase":"direction-restored","direction":"ltr","frame":true,"errors":["Choose a valid email address before saving these account and notification settings.","נדרש אימות חשבון"],"ids":[10,11]}
 ]
