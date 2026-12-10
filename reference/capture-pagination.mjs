@@ -1,6 +1,30 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import path from "node:path";
+async function checkBlankDirectionalLabels(page, style) {
+  await page.goto(`http://127.0.0.1:4185/?scene=pagination&style=${style}&blank-labels`);
+  await page.evaluate(() => document.fonts.ready);
+  const compactWidth = style === "nova" ? 34 : 36;
+  for (const mode of ["light", "dark"]) {
+    const previous = page.getByTestId(`${mode}-custom-previous`);
+    const next = page.getByTestId(`${mode}-custom-next`);
+    const originals = [await previous.elementHandle(), await next.elementHandle()];
+    await previous.focus();
+    for (const width of [720, 639, 640, 639]) {
+      await page.setViewportSize({ width, height: 440 });
+      for (const [index, link, name] of [
+        [0, previous, "Go to previous page"], [1, next, "Go to next page"],
+      ]) {
+        assert.equal(await link.getAttribute("aria-label"), name);
+        assert.equal((await link.boundingBox()).width, compactWidth + (width < 640 ? 0 : 6));
+        assert.equal(await link.evaluate((node, original) => node === original, originals[index]), true);
+      }
+      assert.equal(await previous.evaluate(node => node === document.activeElement), true);
+    }
+    await Promise.all(originals.map(element => element.dispose()));
+  }
+}
+
 export async function capturePagination(page,artifacts) {
   for(const style of ["nova","vega"]) {
     const suffix=style==="nova"?"":"-vega";
@@ -52,12 +76,13 @@ export async function capturePagination(page,artifacts) {
     assert.equal(new URL(page.url()).hash,"");
     await page.keyboard.press("Enter");
     assert.equal(new URL(page.url()).hash,"#custom");
+    await checkBlankDirectionalLabels(page, style);
   }
 }
 if(process.argv[1]===import.meta.filename) {
   await import("./generate.mjs");const {createServer}=await import("vite"),{chromium}=await import("playwright-core");
   const artifacts=path.resolve(import.meta.dirname,"../artifacts");await fs.mkdir(artifacts,{recursive:true});
-  const server=await createServer({root:import.meta.dirname,configFile:path.join(import.meta.dirname,"vite.config.mjs")});let browser;
+  const server=await createServer({configLoader:"runner",root:import.meta.dirname,configFile:path.join(import.meta.dirname,"vite.config.mjs"),cacheDir:path.join(artifacts,".vite-pagination")});let browser;
   try {await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"C:/Program Files/Google/Chrome/Application/chrome.exe",headless:true});const page=await browser.newPage({deviceScaleFactor:1});const errors=[];page.on("pageerror",e=>errors.push(e.message));await capturePagination(page,artifacts);assert.deepEqual(errors,[]);console.log("Pagination reference passed");}
   finally {await browser?.close();await server.close();}
 }

@@ -87,6 +87,21 @@ icons, label bounds and asymmetric padding. For real-window captures run the
 to verify both painted arrows in each inherited RTL screenshot. The 16 browser and
 16 native captures matched the expected direction for all 64 painted chevrons.
 
+## Blank directional labels
+
+Previous and Next collapse custom text with the shared inline whitespace rules.
+At 640 logical pixels and wider, the label remains a flex item even when it
+contains no visible text. It preserves the source's 6px icon gap. Below 640px the
+label is hidden and the gap disappears. An explicit `compact` source overrides
+the viewport rule. Previously the native convenience path removed the empty
+label at all widths, leaving Nova 34px wide where the browser measured 40px.
+
+The browser capture checks empty Previous and whitespace-only Next at 639px,
+640px and 720px, retaining both identities, their accessible names and keyboard
+focus across resize. The native DX12 example runs the same scene with
+`SHADCN_CAPTURE=1` and `SHADCN_PAGINATION_BLANK_LABELS=1`, in both styles and
+palettes. The Release regression also checks a live explicit compact override.
+
 ## Ellipsis foreground
 
 The Lucide dots use `currentColor`. The native SVG now observes the same retained foreground

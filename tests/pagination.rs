@@ -469,6 +469,75 @@ struct DirectionalLinks {
 }
 
 #[test]
+fn blank_directional_labels_keep_the_official_gap_only_when_shown() {
+    use gfx_ui_shadcn::gfx_ui::testing::settled_semantic_snapshot;
+
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut links = DirectionalLinks::build(ctx).unwrap();
+        let compact = StateCell::new(false);
+        links
+            .previous
+            .configure(
+                ctx,
+                &theme,
+                PaginationDirectionProps {
+                    text: Some(""),
+                    ..Default::default()
+                },
+                ButtonEvents::default(),
+            )
+            .unwrap();
+        links
+            .next
+            .configure_with_logical_sides(
+                ctx,
+                &theme,
+                PaginationDirectionProps {
+                    text: Some(" \t\n "),
+                    compact: Some(&compact),
+                    ..Default::default()
+                },
+                ButtonEvents::default(),
+            )
+            .unwrap();
+        links.previous.automation_id("previous");
+        links.next.automation_id("next");
+        let ids = (links.previous.id(), links.next.id());
+        for (style, height, compact_width) in [(Style::Nova, 32.0, 34.0), (Style::Vega, 36.0, 36.0)]
+        {
+            theme.style.set(style);
+            for (window_width, force_compact) in [
+                (720.0, false),
+                (639.0, false),
+                (640.0, true),
+                (720.0, false),
+            ] {
+                compact.set(force_compact);
+                let snapshot =
+                    settled_semantic_snapshot(links.as_mut(), ctx, (window_width, 120.0)).unwrap();
+                let previous = snapshot.unique_node_by_automation_id("previous").unwrap();
+                let next = snapshot.unique_node_by_automation_id("next").unwrap();
+                for (node, expected_compact, name) in [
+                    (previous, window_width < 640.0, "Go to previous page"),
+                    (next, force_compact, "Go to next page"),
+                ] {
+                    let expected_width = compact_width + if expected_compact { 0.0 } else { 6.0 };
+                    assert_eq!(
+                        (node.bounds.width, node.bounds.height),
+                        (expected_width, height),
+                        "{style:?} at {window_width}px for {name}",
+                    );
+                    assert_eq!(node.name.as_deref(), Some(name));
+                    assert!(node.focusable);
+                }
+                assert_eq!((links.previous.id(), links.next.id()), ids);
+            }
+        }
+    });
+}
+
+#[test]
 fn layout_direction_reverses_real_link_contents_without_reordering_native_owners() {
     with_build_context(|ctx| {
         ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());

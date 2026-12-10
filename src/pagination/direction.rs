@@ -4,6 +4,7 @@ use crate::{
     bindings::Bindings,
     button::{ButtonEvents, ButtonLayout, ButtonSize, ButtonStyle},
     layout_direction::{LayoutDirection, LayoutDirectionReading, use_rtl_variant},
+    source_whitespace::collapse_inline_literal,
     style::Style,
     theme::Theme,
 };
@@ -169,7 +170,8 @@ macro_rules! direction_part {
                 events: ButtonEvents,
                 logical: bool,
             ) -> gfx_ui::errors::Result<()> {
-                let text = props.text.unwrap_or($text);
+                let custom_text = props.text.map(collapse_inline_literal);
+                let text = custom_text.as_deref().unwrap_or($text);
                 let chevron = if logical {
                     Some(Chevron::new(
                         ctx,
@@ -215,12 +217,13 @@ macro_rules! direction_part {
                     .compact
                     .cloned()
                     .unwrap_or_else(|| self.viewport_compact.clone());
-                let nonempty = !text.is_empty();
+                // The source's span takes part in flex layout above the breakpoint,
+                // even when its text collapses entirely. Keep its icon gap in that case.
                 let visible = compact.clone();
                 self.root.root.label.visible(
-                    &self.bindings.cell([visible.dependency()], move || {
-                        !visible.get_val() && nonempty
-                    }),
+                    &self
+                        .bindings
+                        .cell([visible.dependency()], move || !visible.get_val()),
                 );
                 if props.compact.is_none() {
                     self.root

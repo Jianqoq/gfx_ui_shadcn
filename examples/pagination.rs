@@ -256,6 +256,7 @@ impl Panel {
                 Ok(())
             })?;
         self.custom.configure(Some("Custom labels"));
+        let blank_labels = std::env::var_os("SHADCN_PAGINATION_BLANK_LABELS").is_some();
         let t = theme.clone();
         self.custom
             .root
@@ -274,7 +275,7 @@ impl Panel {
                         ctx,
                         &theme,
                         PaginationDirectionProps {
-                            text: Some("Back"),
+                            text: Some(if blank_labels { "" } else { "Back" }),
                             destination: PaginationDestination::Link(&target),
                             ..Default::default()
                         },
@@ -293,7 +294,7 @@ impl Panel {
                         ctx,
                         &t,
                         PaginationDirectionProps {
-                            text: Some("Forward"),
+                            text: Some(if blank_labels { " \t\n " } else { "Forward" }),
                             destination: PaginationDestination::Link(&target),
                             ..Default::default()
                         },
@@ -343,6 +344,38 @@ impl WidgetInit for Page {
 struct PaginationApp {
     window: Window<Page>,
 }
+async fn check_blank_directional_labels(
+    ui: &gfx_ui::automation::UiAutomation,
+    compact_width: f32,
+) -> anyhow::Result<()> {
+    for mode in ["light", "dark"] {
+        let previous_id = format!("{mode}-custom-previous");
+        let next_id = format!("{mode}-custom-next");
+        let previous = ui.wait_for_id(previous_id.as_str()).visible().await?;
+        let next = ui.wait_for_id(next_id.as_str()).visible().await?;
+        let ids = (previous.snapshot().await?.id, next.snapshot().await?.id);
+        previous.focus().await?;
+        for width in [720, 639, 640, 639] {
+            ui.resize_logical(width, 440).await?;
+            ui.wait_until_idle(Duration::from_secs(5)).await?;
+            let expected = compact_width + if width < 640 { 0.0 } else { 6.0 };
+            let left = previous.snapshot().await?;
+            let right = next.snapshot().await?;
+            assert_eq!((left.id, right.id), ids);
+            assert!(left.focused);
+            for (node, name) in [(left, "Go to previous page"), (right, "Go to next page")] {
+                assert_eq!(node.name.as_deref(), Some(name));
+                assert_eq!(
+                    node.bounds.width, expected,
+                    "{mode} at {width}px for {name}"
+                );
+            }
+        }
+    }
+    println!("Pagination blank labels preserve layout, names and focus");
+    Ok(())
+}
+
 fn main() -> anyhow::Result<()> {
     let mut window = Window::new(WindowConfig {
         title: "shadcn/ui Native Pagination".into(),
@@ -367,6 +400,10 @@ fn main() -> anyhow::Result<()> {
                     } else {
                         ""
                     };
+                    if std::env::var_os("SHADCN_PAGINATION_BLANK_LABELS").is_some() {
+                        let compact_width = if suffix.is_empty() { 34.0 } else { 36.0 };
+                        return check_blank_directional_labels(&ui, compact_width).await;
+                    }
                     let link = ui.wait_for_id("light-pages-2").visible().await?;
                     assert_eq!(link.snapshot().await?.current_page, Some(true));
                     let mut metrics=Vec::new();
