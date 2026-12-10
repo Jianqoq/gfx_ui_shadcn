@@ -1,14 +1,14 @@
 {
   "browser": "158.0.8127.108",
   "sources": {
-    "tests/fixtures/scroll-area-hover-cases.json": "f295daf0baf533af52584aef297f04ac80378441df5b3142a7909d41e3517a3f",
+    "tests/fixtures/scroll-area-hover-cases.json": "077c03177fc85f3e85c7ee96b63d7542776615640bf6769b6c28c37b4c2f9035",
     "upstream/base/scroll-area.tsx": "7e49845827447091a6493473779a05ba45cb8302e3703a6f9e4225dd6315cce2",
     "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
-    "reference/scroll-area-hover.tsx": "5add52c0c8412c2ab088db11a80ccad470eff8bbe0f1c68752e7c5fe9af31951",
+    "reference/scroll-area-hover.tsx": "8bbe7cfeb9754783ebf01b5bcdb933a371aaac3182620d345731a7c4914c0cb7",
     "reference/scroll-area-hover.html": "28140edaffb1c2034b67177d78c2a7b4becfce98ff6f4525b05f207a840893d8",
-    "reference/capture-scroll-area-hover.mjs": "6ffe958d99ea2ea81d06f662cf1c38e46e8bb7021f0d54dda4c05f54d8e4bffa",
+    "reference/capture-scroll-area-hover.mjs": "3b3a344514b0244f4e77d78c31f20d92dcdf3038794eb608d0c198ee569def99",
     "reference/generate-scroll-area.mjs": "477d93effe18b7f4f5f857605d78e3c9794d69f487657345750670e12ede8862",
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/registry-base.mjs": "511aae725ef53697bb12659698490014fc0907c0eddb22a7e46370b5977e1965",
@@ -203,6 +203,151 @@
         {
           "op": "step-3",
           "frame": "artifacts/browser-scroll-area-nova-light-hover-visibility-step-3.png",
+          "state": {
+            "outerHover": false,
+            "innerHover": null,
+            "moves": 0
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "hover-layout-after-occlusion",
+      "phases": [
+        {
+          "op": "step-0",
+          "frame": "artifacts/browser-scroll-area-nova-light-hover-layout-after-occlusion-step-0.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-1",
+          "frame": "artifacts/browser-scroll-area-nova-light-hover-layout-after-occlusion-step-1.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-2",
+          "frame": "artifacts/browser-scroll-area-nova-light-hover-layout-after-occlusion-step-2.png",
+          "state": {
+            "outerHover": false,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-3",
+          "frame": "artifacts/browser-scroll-area-nova-light-hover-layout-after-occlusion-step-3.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "hover-hide-hovered",
+      "phases": [
+        {
+          "op": "step-0",
+          "frame": "artifacts/browser-scroll-area-nova-light-hover-hide-hovered-step-0.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-1",
+          "frame": "artifacts/browser-scroll-area-nova-light-hover-hide-hovered-step-1.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-2",
+          "frame": "artifacts/browser-scroll-area-nova-light-hover-hide-hovered-step-2.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "hover-collapse-hovered",
+      "phases": [
+        {
+          "op": "step-0",
+          "frame": "artifacts/browser-scroll-area-nova-light-hover-collapse-hovered-step-0.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-1",
+          "frame": "artifacts/browser-scroll-area-nova-light-hover-collapse-hovered-step-1.png",
+          "state": {
+            "outerHover": false,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-2",
+          "frame": "artifacts/browser-scroll-area-nova-light-hover-collapse-hovered-step-2.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "scene": "hover-press-after-occlusion",
+      "phases": [
+        {
+          "op": "step-0",
+          "frame": "artifacts/browser-scroll-area-nova-light-hover-press-after-occlusion-step-0.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-1",
+          "frame": "artifacts/browser-scroll-area-nova-light-hover-press-after-occlusion-step-1.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-2",
+          "frame": "artifacts/browser-scroll-area-nova-light-hover-press-after-occlusion-step-2.png",
           "state": {
             "outerHover": false,
             "innerHover": null,
@@ -438,6 +583,151 @@
     {
       "style": "nova",
       "mode": "dark",
+      "scene": "hover-layout-after-occlusion",
+      "phases": [
+        {
+          "op": "step-0",
+          "frame": "artifacts/browser-scroll-area-nova-dark-hover-layout-after-occlusion-step-0.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-1",
+          "frame": "artifacts/browser-scroll-area-nova-dark-hover-layout-after-occlusion-step-1.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-2",
+          "frame": "artifacts/browser-scroll-area-nova-dark-hover-layout-after-occlusion-step-2.png",
+          "state": {
+            "outerHover": false,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-3",
+          "frame": "artifacts/browser-scroll-area-nova-dark-hover-layout-after-occlusion-step-3.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "hover-hide-hovered",
+      "phases": [
+        {
+          "op": "step-0",
+          "frame": "artifacts/browser-scroll-area-nova-dark-hover-hide-hovered-step-0.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-1",
+          "frame": "artifacts/browser-scroll-area-nova-dark-hover-hide-hovered-step-1.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-2",
+          "frame": "artifacts/browser-scroll-area-nova-dark-hover-hide-hovered-step-2.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "hover-collapse-hovered",
+      "phases": [
+        {
+          "op": "step-0",
+          "frame": "artifacts/browser-scroll-area-nova-dark-hover-collapse-hovered-step-0.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-1",
+          "frame": "artifacts/browser-scroll-area-nova-dark-hover-collapse-hovered-step-1.png",
+          "state": {
+            "outerHover": false,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-2",
+          "frame": "artifacts/browser-scroll-area-nova-dark-hover-collapse-hovered-step-2.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "scene": "hover-press-after-occlusion",
+      "phases": [
+        {
+          "op": "step-0",
+          "frame": "artifacts/browser-scroll-area-nova-dark-hover-press-after-occlusion-step-0.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-1",
+          "frame": "artifacts/browser-scroll-area-nova-dark-hover-press-after-occlusion-step-1.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-2",
+          "frame": "artifacts/browser-scroll-area-nova-dark-hover-press-after-occlusion-step-2.png",
+          "state": {
+            "outerHover": false,
+            "innerHover": null,
+            "moves": 0
+          }
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
       "scene": "hover-nested",
       "phases": [
         {
@@ -662,6 +952,151 @@
     {
       "style": "vega",
       "mode": "light",
+      "scene": "hover-layout-after-occlusion",
+      "phases": [
+        {
+          "op": "step-0",
+          "frame": "artifacts/browser-scroll-area-vega-light-hover-layout-after-occlusion-step-0.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-1",
+          "frame": "artifacts/browser-scroll-area-vega-light-hover-layout-after-occlusion-step-1.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-2",
+          "frame": "artifacts/browser-scroll-area-vega-light-hover-layout-after-occlusion-step-2.png",
+          "state": {
+            "outerHover": false,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-3",
+          "frame": "artifacts/browser-scroll-area-vega-light-hover-layout-after-occlusion-step-3.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "hover-hide-hovered",
+      "phases": [
+        {
+          "op": "step-0",
+          "frame": "artifacts/browser-scroll-area-vega-light-hover-hide-hovered-step-0.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-1",
+          "frame": "artifacts/browser-scroll-area-vega-light-hover-hide-hovered-step-1.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-2",
+          "frame": "artifacts/browser-scroll-area-vega-light-hover-hide-hovered-step-2.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "hover-collapse-hovered",
+      "phases": [
+        {
+          "op": "step-0",
+          "frame": "artifacts/browser-scroll-area-vega-light-hover-collapse-hovered-step-0.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-1",
+          "frame": "artifacts/browser-scroll-area-vega-light-hover-collapse-hovered-step-1.png",
+          "state": {
+            "outerHover": false,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-2",
+          "frame": "artifacts/browser-scroll-area-vega-light-hover-collapse-hovered-step-2.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "scene": "hover-press-after-occlusion",
+      "phases": [
+        {
+          "op": "step-0",
+          "frame": "artifacts/browser-scroll-area-vega-light-hover-press-after-occlusion-step-0.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-1",
+          "frame": "artifacts/browser-scroll-area-vega-light-hover-press-after-occlusion-step-1.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-2",
+          "frame": "artifacts/browser-scroll-area-vega-light-hover-press-after-occlusion-step-2.png",
+          "state": {
+            "outerHover": false,
+            "innerHover": null,
+            "moves": 0
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
       "scene": "hover-nested",
       "phases": [
         {
@@ -875,6 +1310,151 @@
         {
           "op": "step-3",
           "frame": "artifacts/browser-scroll-area-vega-dark-hover-visibility-step-3.png",
+          "state": {
+            "outerHover": false,
+            "innerHover": null,
+            "moves": 0
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "hover-layout-after-occlusion",
+      "phases": [
+        {
+          "op": "step-0",
+          "frame": "artifacts/browser-scroll-area-vega-dark-hover-layout-after-occlusion-step-0.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-1",
+          "frame": "artifacts/browser-scroll-area-vega-dark-hover-layout-after-occlusion-step-1.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-2",
+          "frame": "artifacts/browser-scroll-area-vega-dark-hover-layout-after-occlusion-step-2.png",
+          "state": {
+            "outerHover": false,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-3",
+          "frame": "artifacts/browser-scroll-area-vega-dark-hover-layout-after-occlusion-step-3.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "hover-hide-hovered",
+      "phases": [
+        {
+          "op": "step-0",
+          "frame": "artifacts/browser-scroll-area-vega-dark-hover-hide-hovered-step-0.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-1",
+          "frame": "artifacts/browser-scroll-area-vega-dark-hover-hide-hovered-step-1.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-2",
+          "frame": "artifacts/browser-scroll-area-vega-dark-hover-hide-hovered-step-2.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "hover-collapse-hovered",
+      "phases": [
+        {
+          "op": "step-0",
+          "frame": "artifacts/browser-scroll-area-vega-dark-hover-collapse-hovered-step-0.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-1",
+          "frame": "artifacts/browser-scroll-area-vega-dark-hover-collapse-hovered-step-1.png",
+          "state": {
+            "outerHover": false,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-2",
+          "frame": "artifacts/browser-scroll-area-vega-dark-hover-collapse-hovered-step-2.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "scene": "hover-press-after-occlusion",
+      "phases": [
+        {
+          "op": "step-0",
+          "frame": "artifacts/browser-scroll-area-vega-dark-hover-press-after-occlusion-step-0.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-1",
+          "frame": "artifacts/browser-scroll-area-vega-dark-hover-press-after-occlusion-step-1.png",
+          "state": {
+            "outerHover": true,
+            "innerHover": null,
+            "moves": 0
+          }
+        },
+        {
+          "op": "step-2",
+          "frame": "artifacts/browser-scroll-area-vega-dark-hover-press-after-occlusion-step-2.png",
           "state": {
             "outerHover": false,
             "innerHover": null,

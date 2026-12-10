@@ -5,24 +5,10 @@ use gfx_ui::{
     build::{BuildContext, Widget},
     elements::Rect,
     input::{ElementState, Key, ModifiersState, NamedKey},
-    interaction::{PointerDevice, PointerObserver, component_event::ScrollNavigation},
+    interaction::{PointerDevice, component_event::ScrollNavigation},
     var::StateCell,
 };
-use std::{cell::Cell, rc::Rc};
-
-pub(super) struct Pointer {
-    observer: PointerObserver,
-    within_viewport: Rc<Cell<bool>>,
-}
-
-impl Pointer {
-    pub(super) fn set_enabled(&self, enabled: bool) {
-        if !enabled {
-            self.within_viewport.set(false);
-        }
-        self.observer.set_enabled(enabled);
-    }
-}
+use std::cell::Cell;
 
 pub(super) fn install(
     ctx: &mut BuildContext,
@@ -30,14 +16,16 @@ pub(super) fn install(
     viewport: &mut Rect,
     context: &ScrollAreaContext,
     user_scroll: &StateCell<bool>,
-) -> gfx_ui::errors::Result<Pointer> {
+) -> gfx_ui::errors::Result<()> {
     let activity = context.0.activity.clone();
     let (root_id, viewport_id) = (root.id(), viewport.id());
-    let within_viewport = Rc::new(Cell::new(false));
-    let previous_viewport = within_viewport.clone();
-    // The source handles real moves and boundary changes from committed layout. Staying
-    // inside a viewport during a re-hit must not restart user-scroll modality.
+    let previous_viewport = Cell::new(false);
+    // The source hover flag follows pointer boundaries. Pure hit eligibility changes are kept
+    // pending until the next boundary update or move, even while the area is hidden.
     let observer = ctx.pointer_hit_observer(root_id, move |event| {
+        if event.is_hover_refresh() && !event.is_boundary_refresh() {
+            return Ok(());
+        }
         let hovering = event.is_within(root_id);
         let within_viewport = hovering && event.is_within(viewport_id);
         let was_in_viewport = previous_viewport.replace(within_viewport);
@@ -51,6 +39,7 @@ pub(super) fn install(
         }
         Ok(())
     })?;
+    observer.set_enabled(true);
     let c = context.clone();
     let enabled = user_scroll.clone();
     root.on_scroll_by(ctx, move |e| {
@@ -146,8 +135,5 @@ pub(super) fn install(
         }
         Ok(false)
     })?;
-    Ok(Pointer {
-        observer,
-        within_viewport,
-    })
+    Ok(())
 }

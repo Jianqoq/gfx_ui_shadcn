@@ -7,7 +7,7 @@ use gfx_ui_shadcn::{
         automation::{AutomationScenario, UiAutomation},
         build::{BuildContext, Widget, WidgetInit},
         elements::Rect,
-        input::{Key, NamedKey},
+        input::{Key, MouseButton, NamedKey},
         interaction::{PointerEvents, PointerObserver},
         layout::StyleExt,
         lib::taffy::{Dimension, Display, LengthPercentageAuto},
@@ -54,13 +54,17 @@ struct Body {
     inner: ScrollArea<Rect>,
 }
 
-#[component(hierarchy:root {outer cover driver outer_status inner_status moves_status})]
+#[component(hierarchy:root {surface {outer} cover driver outer_status inner_status moves_status})]
 struct Scene {
     #[child]
     root: Rect,
     #[child]
+    #[opacity]
+    surface: Rect,
+    #[child]
     outer: ScrollArea<Body>,
     #[child]
+    #[opacity]
     cover: Rect,
     #[child]
     driver: Button,
@@ -149,10 +153,13 @@ impl WidgetInit for Scene {
         )?);
         let left = StateCell::new(LengthPercentageAuto::length(24.));
         let width = StateCell::new(Dimension::length(240.));
-        let visible = StateCell::new(true);
+        let visible_in_layout = StateCell::new(true);
+        let opacity = StateCell::new(1.);
+        place(self.surface.as_mut(), [0., 0., 540., 320.]);
+        self.surface.opacity(&opacity).visible(&visible_in_layout);
+        let surface = self.surface.interaction_handle();
         let inner_left = StateCell::new(LengthPercentageAuto::length(12.));
         self.outer.inset_left(&left).width(&width);
-        self.outer.visible(&visible);
         let body = self.outer.content_mut();
         body.root
             .display(Display::Block)
@@ -173,17 +180,37 @@ impl WidgetInit for Scene {
             body.inner.content_mut().width(px(145.)).height(px(180.));
         }
         place(self.cover.as_mut(), [168., 44., 168., 108.]);
-        let show_cover = StateCell::new(false);
+        let cover_opacity = StateCell::new(0.);
+        let cover_left = StateCell::new(LengthPercentageAuto::length(168.));
         self.cover
             .color(theme.tokens.get_val().muted)
-            .visible(&show_cover);
+            .inset_left(&cover_left)
+            .opacity(&cover_opacity);
         let cover = self.cover.interaction_handle();
+        let driver_top = StateCell::new(LengthPercentageAuto::length(224.));
+        let top = driver_top.clone();
         let apply = move |step: &Value| {
             left.set(LengthPercentageAuto::length(number(&step["left"], 24.)));
             width.set(Dimension::length(number(&step["width"], 240.)));
-            visible.set(step["hidden"] != true);
+            visible_in_layout.set_if_changed(step["collapsed"] != true);
+            // CSS visibility keeps its layout box. Use native paint and hit policy for it.
+            let hidden = step["hidden"] == true;
+            opacity.set_if_changed(if hidden { 0. } else { 1. });
+            surface.set_pointer_events(if hidden {
+                PointerEvents::None
+            } else {
+                PointerEvents::Inherit
+            });
             inner_left.set(LengthPercentageAuto::length(number(&step["inner"], 12.)));
-            show_cover.set(!step["cover"].is_null());
+            cover_opacity.set_if_changed(if step["cover"].is_null() { 0. } else { 1. });
+            cover_left.set(LengthPercentageAuto::length(number(
+                &step["cover_left"],
+                168.,
+            )));
+            top.set(LengthPercentageAuto::length(number(
+                &step["driver_top"],
+                224.,
+            )));
             cover.set_pointer_events(if step["cover"] == "auto" {
                 PointerEvents::Auto
             } else {
@@ -209,7 +236,7 @@ impl WidgetInit for Scene {
         self.driver
             .position(absolute())
             .inset_left(px(24.))
-            .inset_top(px(224.))
+            .inset_top(&driver_top)
             .automation_id("driver");
 
         let count = Rc::new(Cell::new(0));
@@ -256,11 +283,16 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     ))
     .await?;
     let mut phases = Vec::new();
-    for (index, _) in fixture["steps"].as_array().unwrap().iter().enumerate() {
+    for (index, step) in fixture["steps"].as_array().unwrap().iter().enumerate() {
         if index != 0 {
             ui.press_key(Key::Named(NamedKey::Enter)).await?;
         }
         ui.wait_until_idle(Duration::from_secs(3)).await?;
+        if step["press"] == true {
+            ui.mouse_down(MouseButton::Left).await?;
+            ui.mouse_up(MouseButton::Left).await?;
+            ui.wait_until_idle(Duration::from_secs(3)).await?;
+        }
         let report = ui.semantics_snapshot().await?;
         let outer = status(&report, "outer-status")?.parse::<bool>()?;
         let inner = (case == "nested")

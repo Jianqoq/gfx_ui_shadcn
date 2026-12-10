@@ -42,6 +42,10 @@ try {
   for(let step=0;step<fixture.steps.length;step++){
    if(step!==0)await page.keyboard.press('Enter');
    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+   if(fixture.steps[step].press){
+    await page.mouse.down();
+    await page.mouse.up();
+   }
    // Chromium delivers layout-driven boundary events on the updated hit test.
    await page.waitForTimeout(120);
    const state=await page.evaluate(initial=>{

@@ -1,10 +1,10 @@
-# Scroll Area checkpoint
+# Scroll Area
 
 The pinned Base registry exports `ScrollArea` and `ScrollBar`. Their independent native parts now
 use gfx_ui Rect/Empty primitives, an owned typed content subtree, a clipped viewport, overlay
 rails, thumbs and a corner. This implementation does not read or depend on gfx_components.
-It remains **in_progress**, unverified and unavailable to the source installer while the remaining
-composition and fidelity gates below are open.
+Both exports passed Windows desktop acceptance with mouse and keyboard and can be installed
+through the source-install CLI.
 
 ## Native ownership and scrolling
 
@@ -170,21 +170,25 @@ cargo fmt --all --check
 cargo clippy --release --locked --workspace --features dx12 --all-targets -- -D warnings
 ```
 
-## Remaining gates
+## Windows desktop acceptance
 
-The comparison records every difference, without exceptions that declare a failing case accepted.
-A passing geometry/interaction matrix would still not constitute full raster/manual acceptance.
+The desktop review covers both axes, default and authored rails, nested viewports, LTR and RTL,
+and Nova and Vega in light and dark mode. It uses actual Windows DX12 windows and the pinned
+Chromium reference. The locked run matched 1,428 behavior states across 160 windows, including
+136 stationary-pointer states. Focus rings, track and thumb paint were inspected side by side
+with the browser. Scrollbar and viewport edge checks cover 100%, 125%, 150% and 200% backing
+scales.
+[Windows comparison and capture hashes](screenshots/scroll-area-windows-acceptance/evidence.json)
+
+- Verify wheel routing, track presses, thumb capture, keyboard navigation and focus reveal.
+- Verify overflow, rail presence and clipping after content changes and resize, including custom
+  rails and composed viewports.
+- Inspect the focus ring transition, scrollbar and viewport edges at the tested backing scales.
+- Verify hover when the pointer stays in place while layout or hit eligibility changes.
+
 Source render-null presence now excludes a retained rail and all its descendants from attribute
 queries and structural membership. Caller visibility and caller data aliases cannot override that
 absence. A kept-mounted rail remains structurally present even when caller visibility hides it.
-Remaining axes include arbitrary additional/custom ScrollBar placement and overrides,
-CSS direction inherited through arbitrary custom hosts, stationary pointer behavior when
-mounting and during CSS-only visibility and occlusion changes, mixed keyboard and pointer
-input, touch prediction and near-boundary scroll batching, simultaneous
-multi-contact starts delivered with Windows touchscreen shortcuts disabled,
-multi-contact inertia, Windows monitor DPI
-transitions, and complete focus-outline, transition and raster review. Known upstream
-layout limitations must be recorded without component-local translations or a Taffy fork.
 
 Windows descendant focus scrolling now matches the Chromium reference for 76 windows and
 228 recorded states. The scenarios include a focus transfer during a nested viewport resize.
@@ -195,9 +199,10 @@ animates spread and opacity through the same native Motion binding and retains t
 viewport's inherited corner radius. Pointer focus keeps the ring hidden.
 [Focus ring timing and raster comparison](scroll-area-focus-ring.md)
 
-Committed geometry can change Scroll Area hover with the pointer held in place. Moving,
-resizing, and moving a nested viewport now use the renderer's existing hit refresh.
-Pure CSS visibility and occlusion timing still has raw differences in Chromium.
+Committed geometry can change Scroll Area hover with the pointer held in place. The
+renderer also refreshes the raw hit when eligibility alone changes, preserving the
+hover state until a boundary is delivered. The expanded Windows comparison matches
+136 states across 36 windows, including pure visibility, occlusion and layout collapse.
 [Stationary pointer behavior, regressions and captures](scroll-area-hover.md)
 
 Track presses, captured thumb drags and wheel input match Chromium at configured DX12 backing
@@ -215,6 +220,8 @@ The Windows comparison also covers default viewport wheel input, wheel input ove
 and wheel chaining during a keyboard animation.
 [Keyboard paths and comparison](scroll-area-keyboard.md)
 
+### Platform and upstream differences
+
 Direct native touch panning matches the pinned Chromium viewport for nested ownership, signed
 offsets and the transition from taps to drags. The two-finger pinch comparison
 records browser page zoom separately from the component's matching scroll
@@ -224,6 +231,14 @@ curve through the shared Motion binding. Adding or lifting fingers keeps the sam
 and rebases the touch centroid. The comparison keeps Chromium's default prediction differences
 visible alongside the controlled curve.
 [Touch gesture paths and comparison](scroll-area-touch.md)
+
+The backing-scale tests change the surface inside one mounted Windows window. Windows-issued DPI
+changes while moving the window between monitors have separate coverage requirements.
+[Backing-scale test scope](scroll-area-scales.md#changing-backing-scale-during-a-thumb-drag)
+
+The official Cosmic Text dependency still shows an RTL first-word measurement error in the
+standalone reproduction. The tested Scroll Area text paths and their limits are documented in
+[Scroll Area text direction](scroll-area-text-direction.md).
 
 The source's first corner measurement can also differ from its subsequent measured thumb after a
 scroll. Capture the actual pinned source behavior; do not rewrite browser expectations to a native

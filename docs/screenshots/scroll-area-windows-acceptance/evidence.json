@@ -1,0 +1,149 @@
+{
+  "platform": "Windows desktop DX12",
+  "renderer": "b2f768e1be0a7c7b6575c65596efbffcfbb9d3e3",
+  "comparison": {
+    "scroll-area-hover": {
+      "windows": 36,
+      "states": 136,
+      "state_differences": 0,
+      "browser_fixture_sha256": "f816d52e4f52b6b42be0145e6d543a27d3f0e11fe39117b55febe8f73f23c29c",
+      "executable_sha256": "980b20cf54060037db7cf492ddb85f5abc74a0039e757bd2aa74c717595220b8"
+    },
+    "scroll-area": {
+      "windows": 16,
+      "states": 144,
+      "state_differences": 0,
+      "browser_fixture_sha256": "039dccadada7917a41ebd0559038d8f693814cfbfb8d22bffc5de637bf078bad",
+      "executable_sha256": "c8e4fd6931f4e70de42920a34a535fb09f17ce0c7174ecc50c6046bd0d956ed9"
+    },
+    "scroll-area-style": {
+      "windows": 16,
+      "states": 144,
+      "state_differences": 0,
+      "browser_fixture_sha256": "d15cba987e6c4a2f48ec5c8efca19cc04afb40b713c0e66194aabcb5aa39cb41",
+      "executable_sha256": "c8e4fd6931f4e70de42920a34a535fb09f17ce0c7174ecc50c6046bd0d956ed9"
+    },
+    "scroll-area-activity": {
+      "windows": 12,
+      "states": 180,
+      "state_differences": 0,
+      "browser_fixture_sha256": "cff6e210e7bff1b16fc34d0a117a5876af59e1befa8e6c84a1bc2dd59f282399",
+      "executable_sha256": "c8e4fd6931f4e70de42920a34a535fb09f17ce0c7174ecc50c6046bd0d956ed9"
+    },
+    "scroll-area-composition": {
+      "windows": 8,
+      "states": 80,
+      "state_differences": 0,
+      "browser_fixture_sha256": "4f948da106ff43e4686458e0f678ebc156ded20aa1bf46e73d30301e03b5aa04",
+      "executable_sha256": "a5cfe9aa4bd9ce133522bc865b250116046b9cf2b40482934a9c7e7dfc88af2c"
+    },
+    "scroll-area-direction": {
+      "windows": 32,
+      "states": 352,
+      "state_differences": 0,
+      "browser_fixture_sha256": "981223f901611fe2ceb5db1137266faab1e33ee536d01507898f168ea214b51c",
+      "executable_sha256": "f75c99437d211b38c62429d674fa760acc0572471f05b4d9d4d2431756bbee4a"
+    },
+    "scroll-area-duplicate": {
+      "windows": 8,
+      "states": 72,
+      "state_differences": 0,
+      "browser_fixture_sha256": "1836d230683e77f25444187146fccce7f93409293fefa8e869bef67834d7a94e",
+      "executable_sha256": "3aac7dbd5b59c45510070eb57a8fb926a39e4312336e0923b82c62613835754e"
+    },
+    "scroll-area-scales": {
+      "windows": 32,
+      "states": 320,
+      "state_differences": 0,
+      "browser_fixture_sha256": "4ee29d54555e09c94caf7b51f8c5341ba174f03eeb75abed0bd0ad3d1aa53c45",
+      "executable_sha256": "3aac7dbd5b59c45510070eb57a8fb926a39e4312336e0923b82c62613835754e"
+    }
+  },
+  "pixel_reports": {
+    "scroll-area-border-pixels": {
+      "browser": "158.0.8127.108",
+      "reference_sha256": "4ee29d54555e09c94caf7b51f8c5341ba174f03eeb75abed0bd0ad3d1aa53c45",
+      "frames": 32,
+      "pixels": 321304,
+      "max_channel_delta": 1,
+      "pixels_over_tolerance": 0,
+      "counts": {
+        "0": 320488,
+        "1": 816
+      },
+      "counts_by_scale": {
+        "1": {
+          "0": 36500,
+          "1": 180
+        },
+        "1.25": {
+          "0": 58604,
+          "1": 276
+        },
+        "1.5": {
+          "0": 78772,
+          "1": 252
+        },
+        "2": {
+          "0": 146612,
+          "1": 108
+        }
+      }
+    },
+    "scroll-area-scaled-tracks-pixels": {
+      "browser": "158.0.8127.108",
+      "reference_sha256": "4ee29d54555e09c94caf7b51f8c5341ba174f03eeb75abed0bd0ad3d1aa53c45",
+      "frames": 320,
+      "pixels": 3133920,
+      "max_channel_delta": 2,
+      "pixels_over_tolerance": 0,
+      "counts": {
+        "0": 3113494,
+        "1": 20270,
+        "2": 156
+      },
+      "counts_by_scale": {
+        "1": {
+          "0": 353874,
+          "1": 2926
+        },
+        "1.25": {
+          "0": 540962,
+          "1": 6058,
+          "2": 100
+        },
+        "1.5": {
+          "0": 795408,
+          "1": 7336,
+          "2": 56
+        },
+        "2": {
+          "0": 1423250,
+          "1": 3950
+        }
+      }
+    },
+    "scroll-area-thumb-pixels": {
+      "browser": "158.0.8127.108",
+      "reference_sha256": "1836d230683e77f25444187146fccce7f93409293fefa8e869bef67834d7a94e",
+      "frames": 72,
+      "pixels": 321120,
+      "max_channel_delta": 1,
+      "pixels_over_tolerance": 0,
+      "counts": {
+        "0": 318440,
+        "1": 2680
+      },
+      "counts_by_scale": {
+        "1": {
+          "0": 318440,
+          "1": 2680
+        }
+      }
+    }
+  },
+  "representative_frames": {
+    "browser-stationary-hover.png": "bfd3075f0e1069c8de75849984c311b3b2c49721aa8ff05214a2e04b8e1bda49",
+    "native-stationary-hover.png": "41ded67d2598e18f2fc7bc50313765e2fd8807bb4604c3e561493c6eb11ac7de"
+  }
+}

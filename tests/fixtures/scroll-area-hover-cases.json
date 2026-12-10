@@ -3,5 +3,9 @@
   {"name":"resize","pointer":[250,100],"steps":[{},{"width":170},{},{"width":170}]},
   {"name":"occlusion","pointer":[250,100],"steps":[{},{"cover":"auto"},{"cover":"none"},{"cover":"auto"},{}]},
   {"name":"visibility","pointer":[250,100],"steps":[{"hidden":true},{},{"hidden":true},{}]},
+  {"name":"layout-after-occlusion","pointer":[250,100],"steps":[{},{"cover":"auto"},{"cover":"auto","driver_top":228},{"cover":"auto","cover_left":340,"driver_top":228}]},
+  {"name":"hide-hovered","pointer":[250,100],"steps":[{},{"hidden":true},{}]},
+  {"name":"collapse-hovered","pointer":[250,100],"steps":[{},{"collapsed":true},{}]},
+  {"name":"press-after-occlusion","pointer":[250,100],"steps":[{},{"cover":"auto"},{"cover":"auto","press":true}]},
   {"name":"nested","pointer":[210,100],"steps":[{"inner":12},{"inner":150},{"inner":12},{"inner":150}]}
 ]

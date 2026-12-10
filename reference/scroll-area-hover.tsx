@@ -17,7 +17,7 @@ function Scene(){
  const [index,setIndex]=React.useState(0);
  const step=fixture.steps[index];
  return <main className={`style-${style}${mode==='dark'?' dark':''}`} style={{...theme,width:540,height:320,position:'relative',background:'var(--background)',color:'var(--foreground)'}}>
-  <ScrollArea data-testid="outer" style={{...area,left:step.left??24,top:24,width:step.width??240,height:160,visibility:step.hidden?'hidden':undefined}}>
+  <ScrollArea data-testid="outer" style={{...area,left:step.left??24,top:24,width:step.width??240,height:160,visibility:step.hidden?'hidden':undefined,display:step.collapsed?'none':undefined}}>
    <div data-testid="content" style={{position:'relative',width:360,height:520}}>
     {step.inner!==undefined&&<ScrollArea data-testid="inner" style={{...area,left:step.inner,top:26,width:80,height:100}}>
      <div style={{width:145,height:180}}/>
@@ -26,8 +26,8 @@ function Scene(){
    </div>
    <ScrollBar orientation="horizontal"/>
   </ScrollArea>
-  <div data-testid="cover" style={{position:'absolute',left:168,top:44,width:168,height:108,background:'var(--muted)',visibility:step.cover?'visible':'hidden',pointerEvents:step.cover??'none'}}/>
-  <Button data-testid="driver" style={{position:'absolute',left:24,top:224}} onClick={()=>setIndex(i=>(i+1)%fixture.steps.length)}>Advance</Button>
+  <div data-testid="cover" style={{position:'absolute',left:step.cover_left??168,top:44,width:168,height:108,background:'var(--muted)',visibility:step.cover?'visible':'hidden',pointerEvents:step.cover??'none'}}/>
+  <Button data-testid="driver" style={{position:'absolute',left:24,top:step.driver_top??224}} onClick={()=>setIndex(i=>(i+1)%fixture.steps.length)}>Advance</Button>
  </main>;
 }
 

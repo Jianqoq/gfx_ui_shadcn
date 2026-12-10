@@ -79,7 +79,6 @@ pub struct ScrollArea<C: Widget + StyleExt + 'static = DynChildren> {
     measure_native_rails: bool,
     prepared_overflow: (bool, bool),
     attributes: [Part; 2],
-    pointer: input::Pointer,
     touch: touch::TouchPan,
     reveal: focus::Reveal,
     post_measure: Option<Box<PostMeasure>>,
@@ -233,7 +232,7 @@ fn build<C: Widget + StyleExt + 'static>(
             &context,
             &user_scroll,
         )?;
-        let pointer = input::install(
+        input::install(
             ctx,
             inner.root.as_mut(),
             inner.viewport.as_mut(),
@@ -263,7 +262,6 @@ fn build<C: Widget + StyleExt + 'static>(
             measure_native_rails: false,
             prepared_overflow: (false, false),
             attributes,
-            pointer,
             touch,
             reveal,
             post_measure: None,
@@ -286,15 +284,10 @@ fn before<C: Widget + StyleExt + 'static>(
         .has_overflow();
     v.inner.horizontal.enabled(v.context.0.horizontal.get_val());
     let visible = v.inner.before_compute_layout(ctx, parent_visible)?;
-    // A visible parent can contain a hidden area. Retire hover from effective visibility.
-    v.pointer.set_enabled(visible);
     v.touch
         .prepare(visible && v.user_scroll.get_val(), ctx.viewport_size());
     if !visible {
         v.context.viewport_motion().cancel();
-        if v.context.0.activity.state.get_val().hovering {
-            v.context.0.activity.hover(false)?;
-        }
     }
     v.refresh_attributes()?;
     Ok(visible)
@@ -647,7 +640,7 @@ mod tests {
     }
 
     #[test]
-    fn hiding_the_area_root_clears_pointer_activity_with_a_visible_parent() {
+    fn visibility_preserves_hover_until_a_pointer_boundary() {
         with_build_context(|ctx| {
             let mut area = ScrollArea::<Rect>::build(ctx).unwrap();
             let visible = StateCell::new(true);
@@ -657,11 +650,11 @@ mod tests {
 
             visible.set(false);
             assert!(!area.before_compute_layout(ctx, true).unwrap());
-            assert!(!area.context().activity().unwrap().hovering);
+            assert!(area.context().activity().unwrap().hovering);
 
             visible.set(true);
             assert!(area.before_compute_layout(ctx, true).unwrap());
-            assert!(!area.context().activity().unwrap().hovering);
+            assert!(area.context().activity().unwrap().hovering);
         });
     }
 }

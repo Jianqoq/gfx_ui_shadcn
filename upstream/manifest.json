@@ -4277,8 +4277,10 @@
         "src/part_index/tests.rs",
         "tests/scroll_area_direction.rs",
         "tests/scroll_area_text_direction.rs",
+        "src/scroll_area/area.rs",
         "src/scroll_area/area/focus.rs",
-        "examples/scroll_area_focus.rs"
+        "examples/scroll_area_focus.rs",
+        "examples/scroll_area_hover.rs"
       ],
       "visual_captures": [
         "docs/screenshots/scroll-area-native-nova-light.png",
@@ -4314,9 +4316,12 @@
         "docs/screenshots/scroll-area-focus/native-scroll-area-nova-light-focus-far-focused.png",
         "docs/screenshots/scroll-area-focus/browser-scroll-area-nova-light-focus-far-focused.png",
         "docs/screenshots/scroll-area-focus/native-scroll-area-vega-dark-focus-nested-resize-focused.png",
-        "docs/screenshots/scroll-area-focus/browser-scroll-area-vega-dark-focus-nested-resize-focused.png"
+        "docs/screenshots/scroll-area-focus/browser-scroll-area-vega-dark-focus-nested-resize-focused.png",
+        "docs/screenshots/scroll-area-windows-acceptance/evidence.json",
+        "docs/screenshots/scroll-area-windows-acceptance/native-stationary-hover.png",
+        "docs/screenshots/scroll-area-windows-acceptance/browser-stationary-hover.png"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "recipe_exports": []
     },
     {
