@@ -11,7 +11,7 @@ use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
     elements::Rect,
-    input::{ElementState, Key, MouseButton, NamedKey},
+    input::{ElementState, Key, ModifiersState, MouseButton, NamedKey},
     layout::StyleExt,
     macros::component,
     prelude::*,
@@ -286,8 +286,10 @@ impl<T: Clone + PartialEq + 'static> RadioGroupItem<T> {
                 && let Some(model) = item.model()
             {
                 model.mark_touched();
-                if !modifiers.shift_key()
-                    && let Some(id) = model.target(item.id(), key)
+                // Base's composite ignores Shift when checking for shortcut modifiers.
+                if !modifiers.intersects(
+                    ModifiersState::CONTROL | ModifiersState::ALT | ModifiersState::SUPER,
+                ) && let Some(id) = model.target(item.id(), key)
                 {
                     e.request_focus(id);
                 }

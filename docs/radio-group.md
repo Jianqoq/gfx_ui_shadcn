@@ -76,6 +76,20 @@ window allocations, the rejected configuration and continued original bindings.
 The shared scoped reader exposes its existing ownership validator; no duplicate
 window registry or component-specific ownership workaround was added.
 
+## Arrow-key modifiers
+
+Base marks the group as touched in the arrow-key capture handler. In the
+composite navigation handler, Shift is explicitly ignored when the other
+shortcut modifiers are checked. The native implementation previously rejected
+Shift and moved selection on Ctrl, Alt and Meta arrows. Its keyboard handler now
+uses the same modifier rule at the navigation boundary.
+
+The pinned Chromium component confirms focus, checked state and callback count
+for these combinations in Nova and Vega. The actual Windows Radio Group scenario
+exercises Shift+Down, the reserved modifiers (including Ctrl+Shift), and
+Shift+Right in RTL. With the old handler, Shift+Down left focus on the original
+radio and the new regression failed.
+
 ## Label association
 
 Default items associate with their generated input and use its disabled scope.

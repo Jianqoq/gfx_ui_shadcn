@@ -4,9 +4,10 @@ use gfx_ui_shadcn::{
     gfx_ui::{
         self,
         app::{AppRunner, Window, WindowConfig, WindowFlags},
+        automation::UiAutomation,
         build::{BuildContext, Widget, WidgetInit},
         elements::{Rect, Text},
-        input::{Key, MouseButton, NamedKey},
+        input::{Key, ModifiersState, MouseButton, NamedKey},
         layout::StyleExt,
         macros::{app, component},
         prelude::*,
@@ -298,6 +299,37 @@ impl WidgetInit for Groups {
 struct GroupsApp {
     window: Window<Groups>,
 }
+async fn arrow_modifiers_follow_base(ui: UiAutomation) -> anyhow::Result<()> {
+    ui.find_by_id("dark-normal-b").await?.focus().await?;
+    ui.set_modifiers(ModifiersState::SHIFT).await?;
+    ui.press_key(Key::Named(NamedKey::ArrowDown)).await?;
+    ui.wait_for_id("dark-normal-c").focused(true).await?;
+    ui.wait_for_id("dark-normal-c").checked(true).await?;
+    ui.wait_for_id("dark-normal-log").value("1:c").await?;
+
+    for modifiers in [
+        ModifiersState::CONTROL,
+        ModifiersState::ALT,
+        ModifiersState::SUPER,
+        ModifiersState::CONTROL | ModifiersState::SHIFT,
+    ] {
+        ui.set_modifiers(modifiers).await?;
+        ui.press_key(Key::Named(NamedKey::ArrowUp)).await?;
+        ui.wait_for_id("dark-normal-c").focused(true).await?;
+        ui.wait_for_id("dark-normal-c").checked(true).await?;
+        ui.wait_for_id("dark-normal-log").value("1:c").await?;
+    }
+
+    ui.find_by_id("dark-rtl-b").await?.focus().await?;
+    ui.set_modifiers(ModifiersState::SHIFT).await?;
+    ui.press_key(Key::Named(NamedKey::ArrowRight)).await?;
+    ui.wait_for_id("dark-rtl-a").focused(true).await?;
+    ui.wait_for_id("dark-rtl-a").checked(true).await?;
+    ui.wait_for_id("dark-rtl-log").value("1:a").await?;
+    ui.set_modifiers(ModifiersState::empty()).await?;
+    Ok(())
+}
+
 fn main() -> anyhow::Result<()> {
     let mut window = Window::new(WindowConfig {
         title: "shadcn/ui - Native RadioGroup".into(),
@@ -354,7 +386,8 @@ fn main() -> anyhow::Result<()> {
                 ui.press_key(Key::Named(NamedKey::ArrowRight)).await?;ui.wait_for_id("light-rtl-a").focused(true).await?;
                 ui.wait_for_id("light-rtl-a").checked(true).await?;
                 Ok(())
-            }));
+            })
+            .step("arrow modifiers follow Base", arrow_modifiers_follow_base));
     }
     AppRunner::new(GroupsApp { window }).run(())
 }
