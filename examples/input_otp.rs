@@ -39,7 +39,9 @@ impl WidgetInit for scene::Scene {
                 Style::Nova
             },
         );
-        if std::env::var_os("SHADCN_CAPTURE").is_some() {
+        if std::env::var_os("SHADCN_CAPTURE").is_some()
+            || std::env::var_os("SHADCN_OTP_IME").is_some()
+        {
             theme.motion.set(MotionPolicy::Instant);
         }
         self.configure(ctx, &theme)
@@ -53,6 +55,7 @@ struct Demo {
 
 fn main() -> anyhow::Result<()> {
     let capture = std::env::var_os("SHADCN_CAPTURE").is_some();
+    let ime = std::env::var_os("SHADCN_OTP_IME").is_some();
     #[cfg(not(feature = "native-window-tests"))]
     anyhow::ensure!(
         !capture,
@@ -72,7 +75,16 @@ fn main() -> anyhow::Result<()> {
         ..Default::default()
     })
     .load_fonts(&[FONT_INTER]);
-    if capture {
+    if ime {
+        std::fs::create_dir_all("artifacts/input-otp-ime")?;
+        window = window.spawn_automation_test(
+            1,
+            AutomationScenario::new("native-input-otp-ime").step(
+                "Input OTP native composition and projected slots",
+                capture::run_ime,
+            ),
+        );
+    } else if capture {
         std::fs::create_dir_all("artifacts")?;
         window = window.spawn_automation_test(
             1,

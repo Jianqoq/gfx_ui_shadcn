@@ -78,10 +78,29 @@ Windows UI Automation records cover transitions between empty and entered values
 includes each paired screenshot and the exact fixture and source hashes.
 [Native and browser evidence](input-otp-native.json)
 
+### IME composition
+
+The hidden editor originally inserted IME preedit directly into the projected buffer. That
+could expose disallowed characters or an overlength value through slots, accessibility and
+form data before commit validation ran. Preedit now builds a candidate against the original
+selection and uses the same pattern and UTF-16 length rules as an IME commit. An invalid
+update keeps the last accepted projection. Cancel restores the buffer and selection from
+before composition. An application value update during validation takes precedence.
+
+Browser composition updates can publish `onChange` and `onComplete` before conversion is
+confirmed. Native callbacks publish on commit. A committed composition creates one Undo
+step back to the original value. These callback and history semantics are checked separately
+from the browser's visible slot, selection and form-value states.
+
+Run `node reference/capture-input-otp-ime.mjs`, then run the release `input_otp` example with
+`SHADCN_OTP_IME=1` for the Nova/Vega light and dark profiles. The fixture captures invalid
+Japanese candidates in a digit-only field, partial and cancelled composition, accepted commits
+and a candidate that exceeds six digits. [Browser IME fixture](../tests/fixtures/input-otp-ime-browser.json)
+
 ## Remaining differences
 
 The browser can represent lone UTF-16 surrogates and formatted values containing line breaks.
 Native text retains valid UTF-8 and a single-line buffer. Desktop font and raster differences,
-IME and bidirectional edge cases, non-default hidden text alignment and other platforms remain
-outside the measured scope. SMS autofill, password-manager overlays and script-disabled fallbacks
-belong to the browser integration.
+additional IME and bidirectional edge cases, non-default hidden text alignment and other
+platforms remain outside the measured scope. SMS autofill, password-manager overlays and
+script-disabled fallbacks belong to the browser integration.

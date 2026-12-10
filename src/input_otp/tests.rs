@@ -38,6 +38,92 @@ fn selected(otp: &InputOTP, start: usize, end: usize, backward: bool) {
 }
 
 #[test]
+fn ime_preview_respects_the_pattern_and_length_and_commits_one_undo_step() {
+    with_build_context(|ctx| {
+        let state = InputOTPState::new("12");
+        let mut otp = InputOTP::build(ctx).unwrap();
+        let changes = Rc::new(RefCell::new(Vec::new()));
+        let log = changes.clone();
+        otp.configure(
+            ctx,
+            &Theme::default(),
+            &state,
+            opts(),
+            InputOTPEvents {
+                edit: TextFieldEvents::new(move |change| {
+                    log.borrow_mut()
+                        .push((change.reason, change.value.to_owned()));
+                    Ok(())
+                }),
+                ..Default::default()
+            },
+        )
+        .unwrap();
+        let editor = otp.editor.editor_ref().upgrade().unwrap();
+        editor.focus(FocusOrigin::Programmatic);
+
+        editor.preedit("日本");
+        assert!(editor.composing());
+        assert_eq!(&*editor.display.get_ref(), "12");
+        assert!(otp.context().slot(2).unwrap().fake_caret);
+
+        editor.preedit("3456789");
+        assert_eq!(&*editor.display.get_ref(), "123456");
+        selected(&otp, 5, 6, true);
+        editor.preedit("3字");
+        assert_eq!(&*editor.display.get_ref(), "123456");
+        assert_eq!(&*state.value.get_ref(), "12");
+        assert!(changes.borrow().is_empty());
+        editor.preedit("");
+        assert_eq!(&*editor.display.get_ref(), "12");
+        selected(&otp, 2, 2, false);
+        assert!(!editor.undo(false).unwrap());
+
+        editor.preedit("3456");
+        assert!(editor.commit_ime("3456").unwrap());
+        assert_eq!(&*state.value.get_ref(), "123456");
+        assert_eq!(
+            *changes.borrow(),
+            [(TextChangeReason::Ime, "123456".to_owned())]
+        );
+        assert!(editor.undo(false).unwrap());
+        assert_eq!(&*state.value.get_ref(), "12");
+    });
+}
+
+#[test]
+fn a_newer_external_value_wins_over_preview_validation() {
+    with_build_context(|ctx| {
+        let state = InputOTPState::new("12");
+        let source = state.value.clone();
+        let mut otp = InputOTP::build(ctx).unwrap();
+        let props = InputOTPProps {
+            pattern: Some(Rc::new(move |text| {
+                if text == "123" {
+                    source.set("908".to_owned());
+                }
+                true
+            })),
+            ..opts()
+        };
+        otp.configure(
+            ctx,
+            &Theme::default(),
+            &state,
+            props,
+            InputOTPEvents::default(),
+        )
+        .unwrap();
+        let editor = otp.editor.editor_ref().upgrade().unwrap();
+        editor.focus(FocusOrigin::Programmatic);
+        editor.preedit("3");
+        assert_eq!(&*state.value.get_ref(), "908");
+        assert_eq!(&*editor.display.get_ref(), "908");
+        assert!(!editor.composing());
+    });
+}
+
+#[test]
 fn one_editor_keeps_the_otp_selection_on_fill_arrows_deletion_and_value_updates() {
     with_build_context(|ctx| {
         let state = InputOTPState::default();
@@ -170,6 +256,12 @@ fn native_otp_accepts_arbitrary_text_by_default_and_keeps_whole_unicode_scalars(
         assert!(!editor.insert("z", TextChangeReason::Input).unwrap());
         selected(&otp, 1, 3, true);
         assert_eq!(&*state.value.get_ref(), "β🙂");
+        editor.preedit("x🙂");
+        assert_eq!(&*editor.display.get_ref(), "βx");
+        assert_eq!(&*state.value.get_ref(), "β🙂");
+        editor.cancel_composition();
+        assert_eq!(&*editor.display.get_ref(), "β🙂");
+        selected(&otp, 1, 3, true);
 
         otp.configure(
             ctx,

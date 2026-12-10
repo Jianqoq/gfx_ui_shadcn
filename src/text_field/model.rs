@@ -65,6 +65,12 @@ pub(crate) trait EditPolicy {
         value: &str,
         reason: TextChangeReason,
     ) -> Insertion;
+    fn composition_preview(
+        &self,
+        text: &str,
+        selection: TextSelection,
+        value: &str,
+    ) -> Option<(String, TextSelection)>;
     fn accepts(&self, value: &str) -> bool;
     fn focus_selection(&self, text: &str) -> TextSelection;
     fn selection_after(
@@ -635,6 +641,24 @@ impl Editor {
             .borrow()
             .as_ref()
             .map_or_else(|| self.snapshot(), |c| c.base.clone());
+        if let Some(policy) = &self.policy {
+            // A projected editor must enforce the same constraints before its slots, form
+            // value and accessibility see a candidate. Keep the accepted edit until commit.
+            let revision = self.state.value.revision();
+            let preview = policy.composition_preview(&base.text, base.selection, value);
+            if !self.editable() || self.state.value.revision() != revision {
+                return;
+            }
+            self.composition.borrow_mut().replace(Composition { base });
+            if let Some((text, selection)) = preview {
+                let previous = self.snapshot();
+                self.handle.replace(&text);
+                self.handle.selection().set(selection);
+                self.adjust_selection(previous.selection, Some(&previous.text));
+                self.refresh();
+            }
+            return;
+        }
         self.restore(&base);
         self.handle.insert(&self.mode.inserted(value));
         self.composition.borrow_mut().replace(Composition { base });

@@ -1,0 +1,1232 @@
+{
+  "chromium": "158.0.8127.108",
+  "sources": {
+    "reference/input-otp-deps/node_modules/input-otp/dist/index.mjs": "cd2d4e9ba045f1901eb6d12cac31500589e63352ee3b006e28f9c47b2da5b208",
+    "reference/input-otp-deps/package-lock.json": "66ae88f69c7a5a6633b5d5f7fa70ae6b161a003e1663bb952d1163a43c30887e",
+    "upstream/base/input-otp.tsx": "8f540b9de861859602b3fbfffa5af76045877498aad5401aa4d1e8d94e1f8922",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/input-otp.html": "c7f1614e080a51f0e353686323a486b35884e237921c797d53a0844f5296d679",
+    "reference/input-otp.tsx": "515f6824f7609d3a9af213b66bbf3df2c54b9ea3be5cea34e81837961426b3cd",
+    "reference/capture-input-otp-ime.mjs": "62e7a77026dc76bbab9e7e1f127f2054dfe9e55a1b1f8d41b2c79c34741f3f23"
+  },
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "states": [
+        {
+          "phase": "focus",
+          "op": "focus",
+          "value": "",
+          "focused": true,
+          "selection": [
+            0,
+            0,
+            "forward"
+          ],
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            0
+          ],
+          "caret": 0,
+          "submitted": "",
+          "changes": [],
+          "completions": []
+        },
+        {
+          "phase": "invalid-preedit",
+          "op": "preedit",
+          "text": "に",
+          "value": "",
+          "focused": true,
+          "selection": [
+            0,
+            0,
+            "forward"
+          ],
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            0
+          ],
+          "caret": 0,
+          "submitted": "",
+          "changes": [],
+          "completions": []
+        },
+        {
+          "phase": "invalid-update",
+          "op": "preedit",
+          "text": "日本",
+          "value": "",
+          "focused": true,
+          "selection": [
+            0,
+            0,
+            "forward"
+          ],
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            0
+          ],
+          "caret": 0,
+          "submitted": "",
+          "changes": [],
+          "completions": []
+        },
+        {
+          "phase": "invalid-commit",
+          "op": "commit",
+          "text": "日本",
+          "value": "",
+          "focused": true,
+          "selection": [
+            0,
+            0,
+            "forward"
+          ],
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            0
+          ],
+          "caret": 0,
+          "submitted": "",
+          "changes": [],
+          "completions": []
+        },
+        {
+          "phase": "digit-preedit",
+          "op": "preedit",
+          "text": "1",
+          "value": "1",
+          "focused": true,
+          "selection": [
+            1,
+            1,
+            "forward"
+          ],
+          "slots": [
+            "1",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            1
+          ],
+          "caret": 1,
+          "submitted": "1",
+          "changes": [
+            "1"
+          ],
+          "completions": []
+        },
+        {
+          "phase": "digit-update",
+          "op": "preedit",
+          "text": "12",
+          "value": "12",
+          "focused": true,
+          "selection": [
+            2,
+            2,
+            "forward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            2
+          ],
+          "caret": 2,
+          "submitted": "12",
+          "changes": [
+            "1",
+            "12"
+          ],
+          "completions": []
+        },
+        {
+          "phase": "cancel",
+          "op": "preedit",
+          "text": "",
+          "value": "",
+          "focused": true,
+          "selection": [
+            0,
+            0,
+            "forward"
+          ],
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            0
+          ],
+          "caret": 0,
+          "submitted": "",
+          "changes": [
+            "1",
+            "12",
+            ""
+          ],
+          "completions": []
+        },
+        {
+          "phase": "digit-reentry",
+          "op": "preedit",
+          "text": "34",
+          "value": "34",
+          "focused": true,
+          "selection": [
+            2,
+            2,
+            "forward"
+          ],
+          "slots": [
+            "3",
+            "4",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            2
+          ],
+          "caret": 2,
+          "submitted": "34",
+          "changes": [
+            "1",
+            "12",
+            "",
+            "34"
+          ],
+          "completions": []
+        },
+        {
+          "phase": "digit-commit",
+          "op": "commit",
+          "text": "345",
+          "value": "345",
+          "focused": true,
+          "selection": [
+            3,
+            3,
+            "forward"
+          ],
+          "slots": [
+            "3",
+            "4",
+            "5",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            3
+          ],
+          "caret": 3,
+          "submitted": "345",
+          "changes": [
+            "1",
+            "12",
+            "",
+            "34",
+            "345"
+          ],
+          "completions": []
+        },
+        {
+          "phase": "length-bound",
+          "op": "preedit",
+          "text": "67890",
+          "value": "345678",
+          "focused": true,
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "submitted": "345678",
+          "changes": [
+            "1",
+            "12",
+            "",
+            "34",
+            "345",
+            "345678"
+          ],
+          "completions": [
+            "345678"
+          ]
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "states": [
+        {
+          "phase": "focus",
+          "op": "focus",
+          "value": "",
+          "focused": true,
+          "selection": [
+            0,
+            0,
+            "forward"
+          ],
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            0
+          ],
+          "caret": 0,
+          "submitted": "",
+          "changes": [],
+          "completions": []
+        },
+        {
+          "phase": "invalid-preedit",
+          "op": "preedit",
+          "text": "に",
+          "value": "",
+          "focused": true,
+          "selection": [
+            0,
+            0,
+            "forward"
+          ],
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            0
+          ],
+          "caret": 0,
+          "submitted": "",
+          "changes": [],
+          "completions": []
+        },
+        {
+          "phase": "invalid-update",
+          "op": "preedit",
+          "text": "日本",
+          "value": "",
+          "focused": true,
+          "selection": [
+            0,
+            0,
+            "forward"
+          ],
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            0
+          ],
+          "caret": 0,
+          "submitted": "",
+          "changes": [],
+          "completions": []
+        },
+        {
+          "phase": "invalid-commit",
+          "op": "commit",
+          "text": "日本",
+          "value": "",
+          "focused": true,
+          "selection": [
+            0,
+            0,
+            "forward"
+          ],
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            0
+          ],
+          "caret": 0,
+          "submitted": "",
+          "changes": [],
+          "completions": []
+        },
+        {
+          "phase": "digit-preedit",
+          "op": "preedit",
+          "text": "1",
+          "value": "1",
+          "focused": true,
+          "selection": [
+            1,
+            1,
+            "forward"
+          ],
+          "slots": [
+            "1",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            1
+          ],
+          "caret": 1,
+          "submitted": "1",
+          "changes": [
+            "1"
+          ],
+          "completions": []
+        },
+        {
+          "phase": "digit-update",
+          "op": "preedit",
+          "text": "12",
+          "value": "12",
+          "focused": true,
+          "selection": [
+            2,
+            2,
+            "forward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            2
+          ],
+          "caret": 2,
+          "submitted": "12",
+          "changes": [
+            "1",
+            "12"
+          ],
+          "completions": []
+        },
+        {
+          "phase": "cancel",
+          "op": "preedit",
+          "text": "",
+          "value": "",
+          "focused": true,
+          "selection": [
+            0,
+            0,
+            "forward"
+          ],
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            0
+          ],
+          "caret": 0,
+          "submitted": "",
+          "changes": [
+            "1",
+            "12",
+            ""
+          ],
+          "completions": []
+        },
+        {
+          "phase": "digit-reentry",
+          "op": "preedit",
+          "text": "34",
+          "value": "34",
+          "focused": true,
+          "selection": [
+            2,
+            2,
+            "forward"
+          ],
+          "slots": [
+            "3",
+            "4",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            2
+          ],
+          "caret": 2,
+          "submitted": "34",
+          "changes": [
+            "1",
+            "12",
+            "",
+            "34"
+          ],
+          "completions": []
+        },
+        {
+          "phase": "digit-commit",
+          "op": "commit",
+          "text": "345",
+          "value": "345",
+          "focused": true,
+          "selection": [
+            3,
+            3,
+            "forward"
+          ],
+          "slots": [
+            "3",
+            "4",
+            "5",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            3
+          ],
+          "caret": 3,
+          "submitted": "345",
+          "changes": [
+            "1",
+            "12",
+            "",
+            "34",
+            "345"
+          ],
+          "completions": []
+        },
+        {
+          "phase": "length-bound",
+          "op": "preedit",
+          "text": "67890",
+          "value": "345678",
+          "focused": true,
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "submitted": "345678",
+          "changes": [
+            "1",
+            "12",
+            "",
+            "34",
+            "345",
+            "345678"
+          ],
+          "completions": [
+            "345678"
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "states": [
+        {
+          "phase": "focus",
+          "op": "focus",
+          "value": "",
+          "focused": true,
+          "selection": [
+            0,
+            0,
+            "forward"
+          ],
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            0
+          ],
+          "caret": 0,
+          "submitted": "",
+          "changes": [],
+          "completions": []
+        },
+        {
+          "phase": "invalid-preedit",
+          "op": "preedit",
+          "text": "に",
+          "value": "",
+          "focused": true,
+          "selection": [
+            0,
+            0,
+            "forward"
+          ],
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            0
+          ],
+          "caret": 0,
+          "submitted": "",
+          "changes": [],
+          "completions": []
+        },
+        {
+          "phase": "invalid-update",
+          "op": "preedit",
+          "text": "日本",
+          "value": "",
+          "focused": true,
+          "selection": [
+            0,
+            0,
+            "forward"
+          ],
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            0
+          ],
+          "caret": 0,
+          "submitted": "",
+          "changes": [],
+          "completions": []
+        },
+        {
+          "phase": "invalid-commit",
+          "op": "commit",
+          "text": "日本",
+          "value": "",
+          "focused": true,
+          "selection": [
+            0,
+            0,
+            "forward"
+          ],
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            0
+          ],
+          "caret": 0,
+          "submitted": "",
+          "changes": [],
+          "completions": []
+        },
+        {
+          "phase": "digit-preedit",
+          "op": "preedit",
+          "text": "1",
+          "value": "1",
+          "focused": true,
+          "selection": [
+            1,
+            1,
+            "forward"
+          ],
+          "slots": [
+            "1",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            1
+          ],
+          "caret": 1,
+          "submitted": "1",
+          "changes": [
+            "1"
+          ],
+          "completions": []
+        },
+        {
+          "phase": "digit-update",
+          "op": "preedit",
+          "text": "12",
+          "value": "12",
+          "focused": true,
+          "selection": [
+            2,
+            2,
+            "forward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            2
+          ],
+          "caret": 2,
+          "submitted": "12",
+          "changes": [
+            "1",
+            "12"
+          ],
+          "completions": []
+        },
+        {
+          "phase": "cancel",
+          "op": "preedit",
+          "text": "",
+          "value": "",
+          "focused": true,
+          "selection": [
+            0,
+            0,
+            "forward"
+          ],
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            0
+          ],
+          "caret": 0,
+          "submitted": "",
+          "changes": [
+            "1",
+            "12",
+            ""
+          ],
+          "completions": []
+        },
+        {
+          "phase": "digit-reentry",
+          "op": "preedit",
+          "text": "34",
+          "value": "34",
+          "focused": true,
+          "selection": [
+            2,
+            2,
+            "forward"
+          ],
+          "slots": [
+            "3",
+            "4",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            2
+          ],
+          "caret": 2,
+          "submitted": "34",
+          "changes": [
+            "1",
+            "12",
+            "",
+            "34"
+          ],
+          "completions": []
+        },
+        {
+          "phase": "digit-commit",
+          "op": "commit",
+          "text": "345",
+          "value": "345",
+          "focused": true,
+          "selection": [
+            3,
+            3,
+            "forward"
+          ],
+          "slots": [
+            "3",
+            "4",
+            "5",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            3
+          ],
+          "caret": 3,
+          "submitted": "345",
+          "changes": [
+            "1",
+            "12",
+            "",
+            "34",
+            "345"
+          ],
+          "completions": []
+        },
+        {
+          "phase": "length-bound",
+          "op": "preedit",
+          "text": "67890",
+          "value": "345678",
+          "focused": true,
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "submitted": "345678",
+          "changes": [
+            "1",
+            "12",
+            "",
+            "34",
+            "345",
+            "345678"
+          ],
+          "completions": [
+            "345678"
+          ]
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "states": [
+        {
+          "phase": "focus",
+          "op": "focus",
+          "value": "",
+          "focused": true,
+          "selection": [
+            0,
+            0,
+            "forward"
+          ],
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            0
+          ],
+          "caret": 0,
+          "submitted": "",
+          "changes": [],
+          "completions": []
+        },
+        {
+          "phase": "invalid-preedit",
+          "op": "preedit",
+          "text": "に",
+          "value": "",
+          "focused": true,
+          "selection": [
+            0,
+            0,
+            "forward"
+          ],
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            0
+          ],
+          "caret": 0,
+          "submitted": "",
+          "changes": [],
+          "completions": []
+        },
+        {
+          "phase": "invalid-update",
+          "op": "preedit",
+          "text": "日本",
+          "value": "",
+          "focused": true,
+          "selection": [
+            0,
+            0,
+            "forward"
+          ],
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            0
+          ],
+          "caret": 0,
+          "submitted": "",
+          "changes": [],
+          "completions": []
+        },
+        {
+          "phase": "invalid-commit",
+          "op": "commit",
+          "text": "日本",
+          "value": "",
+          "focused": true,
+          "selection": [
+            0,
+            0,
+            "forward"
+          ],
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            0
+          ],
+          "caret": 0,
+          "submitted": "",
+          "changes": [],
+          "completions": []
+        },
+        {
+          "phase": "digit-preedit",
+          "op": "preedit",
+          "text": "1",
+          "value": "1",
+          "focused": true,
+          "selection": [
+            1,
+            1,
+            "forward"
+          ],
+          "slots": [
+            "1",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            1
+          ],
+          "caret": 1,
+          "submitted": "1",
+          "changes": [
+            "1"
+          ],
+          "completions": []
+        },
+        {
+          "phase": "digit-update",
+          "op": "preedit",
+          "text": "12",
+          "value": "12",
+          "focused": true,
+          "selection": [
+            2,
+            2,
+            "forward"
+          ],
+          "slots": [
+            "1",
+            "2",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            2
+          ],
+          "caret": 2,
+          "submitted": "12",
+          "changes": [
+            "1",
+            "12"
+          ],
+          "completions": []
+        },
+        {
+          "phase": "cancel",
+          "op": "preedit",
+          "text": "",
+          "value": "",
+          "focused": true,
+          "selection": [
+            0,
+            0,
+            "forward"
+          ],
+          "slots": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            0
+          ],
+          "caret": 0,
+          "submitted": "",
+          "changes": [
+            "1",
+            "12",
+            ""
+          ],
+          "completions": []
+        },
+        {
+          "phase": "digit-reentry",
+          "op": "preedit",
+          "text": "34",
+          "value": "34",
+          "focused": true,
+          "selection": [
+            2,
+            2,
+            "forward"
+          ],
+          "slots": [
+            "3",
+            "4",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            2
+          ],
+          "caret": 2,
+          "submitted": "34",
+          "changes": [
+            "1",
+            "12",
+            "",
+            "34"
+          ],
+          "completions": []
+        },
+        {
+          "phase": "digit-commit",
+          "op": "commit",
+          "text": "345",
+          "value": "345",
+          "focused": true,
+          "selection": [
+            3,
+            3,
+            "forward"
+          ],
+          "slots": [
+            "3",
+            "4",
+            "5",
+            "",
+            "",
+            ""
+          ],
+          "active": [
+            3
+          ],
+          "caret": 3,
+          "submitted": "345",
+          "changes": [
+            "1",
+            "12",
+            "",
+            "34",
+            "345"
+          ],
+          "completions": []
+        },
+        {
+          "phase": "length-bound",
+          "op": "preedit",
+          "text": "67890",
+          "value": "345678",
+          "focused": true,
+          "selection": [
+            5,
+            6,
+            "backward"
+          ],
+          "slots": [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "active": [
+            5
+          ],
+          "caret": null,
+          "submitted": "345678",
+          "changes": [
+            "1",
+            "12",
+            "",
+            "34",
+            "345",
+            "345678"
+          ],
+          "completions": [
+            "345678"
+          ]
+        }
+      ]
+    }
+  ]
+}

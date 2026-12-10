@@ -1,7 +1,7 @@
 use gfx_ui_shadcn::gfx_ui::{
     automation::UiAutomation,
     clipboard,
-    input::{Key, ModifiersState, MouseButton, NamedKey},
+    input::{Ime, Key, ModifiersState, MouseButton, NamedKey},
     semantics::{AutomationValue, SemanticRole},
 };
 use serde_json::{Value, json};
@@ -150,5 +150,87 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         serde_json::to_string_pretty(&json!({ "style": style, "mode": mode, "phases": phases }))?
             + "\n",
     )?;
+    Ok(())
+}
+
+pub async fn run_ime(ui: UiAutomation) -> anyhow::Result<()> {
+    let reference: Value = serde_json::from_str(include_str!(
+        "../../tests/fixtures/input-otp-ime-browser.json"
+    ))?;
+    let (style, mode) = super::choice();
+    let profile = reference["profiles"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|profile| profile["style"] == style && profile["mode"] == mode)
+        .ok_or_else(|| anyhow::anyhow!("Missing Input OTP composition profile"))?;
+    ui.wait_for_id("otp").visible().await?;
+    let mut phases = Vec::new();
+    for expected in profile["states"].as_array().unwrap() {
+        let phase = expected["phase"].as_str().unwrap();
+        let candidate = expected["text"].as_str().unwrap_or_default();
+        match expected["op"].as_str().unwrap() {
+            "focus" => key(&ui, NamedKey::Tab).await?,
+            "preedit" => {
+                ui.ime(Ime::Preedit(
+                    candidate.to_owned(),
+                    Some((candidate.len(), candidate.len())),
+                ))
+                .await?
+            }
+            "commit" => ui.ime(Ime::Commit(candidate.to_owned())).await?,
+            op => anyhow::bail!("Unknown Input OTP composition operation {op}"),
+        }
+        record(
+            &ui,
+            &format!("ime-{phase}"),
+            matches!(phase, "invalid-preedit" | "digit-update" | "length-bound"),
+            &mut phases,
+        )
+        .await?;
+        let actual = phases.last().unwrap();
+        for field in ["selection", "slots", "active", "caret", "submitted"] {
+            anyhow::ensure!(
+                actual[field] == expected[field],
+                "{style} {mode} {phase} {field}: expected {}, got {}",
+                expected[field],
+                actual[field]
+            );
+        }
+        anyhow::ensure!(
+            actual["semanticFocused"] == expected["focused"],
+            "{phase} lost native focus"
+        );
+        let input = ui.find_by_id("otp").await?.snapshot().await?;
+        anyhow::ensure!(
+            matches!(input.value, Some(AutomationValue::Text(ref text)) if expected["value"] == text.as_str()),
+            "{phase} accessibility value differs from the projected browser value"
+        );
+    }
+    let preview = phases.last().unwrap();
+    anyhow::ensure!(
+        preview["changes"] == json!(["345"]) && preview["completions"] == json!([]),
+        "Native change and completion must wait for commit"
+    );
+    ui.ime(Ime::Commit("67890".to_owned())).await?;
+    record(&ui, "ime-full-commit", false, &mut phases).await?;
+    let commit = phases.last().unwrap();
+    anyhow::ensure!(
+        commit["value"] == "345678"
+            && commit["changes"] == json!(["345", "345678"])
+            && commit["completions"] == json!(["345678"]),
+        "Invalid bounded commit: {commit}"
+    );
+    shortcut(&ui, Key::Character("z".into()), ModifiersState::CONTROL).await?;
+    record(&ui, "ime-undo", false, &mut phases).await?;
+    anyhow::ensure!(
+        phases.last().unwrap()["value"] == "345",
+        "Undo must restore the pre-composition value"
+    );
+    std::fs::write(
+        format!("artifacts/input-otp-ime/native-{style}-{mode}.json"),
+        serde_json::to_vec_pretty(&phases)?,
+    )?;
+    println!("Input OTP matched 10 browser composition states for {style} {mode}");
     Ok(())
 }

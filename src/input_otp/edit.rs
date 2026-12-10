@@ -130,6 +130,26 @@ impl EditPolicy for Policy {
         }
     }
 
+    fn composition_preview(
+        &self,
+        text: &str,
+        selection: TextSelection,
+        value: &str,
+    ) -> Option<(String, TextSelection)> {
+        let Insertion::ReplaceSelection(inserted) =
+            self.insertion(text, selection, value, TextChangeReason::Ime)
+        else {
+            return None;
+        };
+        let (start, end, _) = byte_range(text, selection);
+        let mut candidate = text.to_owned();
+        candidate.replace_range(start..end, &inserted);
+        self.accepts(&candidate).then(|| {
+            let caret = TextSelection::collapsed(Cursor::new(0, start + inserted.len()));
+            (candidate, caret)
+        })
+    }
+
     fn accepts(&self, value: &str) -> bool {
         value.is_empty() || self.pattern.as_ref().is_none_or(|pattern| pattern(value))
     }
