@@ -76,3 +76,29 @@ foreach ($style in "nova", "vega") {
 }
 node reference/capture-scroll-area-scale-transitions.mjs --compare-native
 ```
+
+## Changing backing scale during a thumb drag
+
+The mounted fixture moves the additional thumb by 9 CSS px, changes the
+backing scale with the button still pressed, then moves the thumb another
+9 CSS px and releases it. Windows and Chromium keep the same offset
+through the scale change and agree on the final position. Starting at
+40 px, vertical drag reaches 83 px before the scale change and 126 px at
+release. Horizontal drag reaches 84 px and then 127 px. The scale change
+preserves the focus state established by pressing the thumb.
+
+The 40 stages include 32 changes across eight Windows DX12 windows. Both
+thumbs keep matching origins. The largest length difference is 0.01515
+CSS px. The focus-first run also passed again on all 40 stages.
+[Held-thumb comparison and capture hashes](screenshots/scroll-area-scales/live-transitions-evidence.json)
+
+For the native loop above, set `SHADCN_DUPLICATE_HELD_DRAG=1` in addition to
+`SHADCN_DUPLICATE_DPI=transitions`. Compare the captures with:
+
+```powershell
+node reference/capture-scroll-area-scale-transitions.mjs --held-drag --compare-native
+```
+
+This run verifies capture retention through changes to the renderer's
+backing surface on one display. Windows-issued DPI changes and window
+moves between displays remain separate platform checks.

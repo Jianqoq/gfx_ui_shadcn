@@ -155,5 +155,79 @@
       "finger_vertical_delta_at_sample": -27,
       "new_foreground_process": "explorer"
     }
+  },
+  "modern_synthetic_pointer_control": {
+    "base_shadcn": "3bbe485958b27629e7dca6068d764ce4d176f18e",
+    "renderer": "557af5957f09c5a5e4b24924c0d680bb9f19d51b",
+    "native_executable_sha256": "2c53a515efa48f3901a1acdeae0be89f2aba5c112646aed121fd8e03ac0317f7",
+    "native_capture_sha256": "c3c57aead9ebb532e7aad3cdd2c7f9cbd91fd9b3e0d222dcacfa6e4f7baa629f",
+    "chromium_capture_sha256": "9922ed783f02db2b39d6786a3e4c0997b7826e24eb3501605abd9809462ce1a9",
+    "native_digitizer_flags": 0,
+    "native_maximum_hardware_touches": 0,
+    "monitor_count": 1,
+    "monitor_dpi": 96,
+    "touch_gesture_setting_registry_value": null,
+    "api": "CreateSyntheticPointerDevice(PT_TOUCH) and InjectSyntheticPointerInput",
+    "cases": {
+      "two-start-together": {
+        "native_sequence_event_count": 5,
+        "chromium_document_event_count": 7,
+        "matched_held_samples": 5,
+        "matched_release_offset": [
+          50.0,
+          130.0
+        ]
+      },
+      "three-vertical-early": {
+        "native_sequence_event_count": 0,
+        "chromium_document_event_count": 0,
+        "matched_held_samples": 4,
+        "matched_release_offset": [
+          50.0,
+          100.0
+        ]
+      },
+      "four-vertical-early": {
+        "native_sequence_event_count": 0,
+        "chromium_document_event_count": 0,
+        "matched_held_samples": 4,
+        "matched_release_offset": [
+          50.0,
+          100.0
+        ]
+      },
+      "four-horizontal-early": {
+        "native_sequence_event_count": 0,
+        "chromium_document_event_count": 0,
+        "matched_held_samples": 4,
+        "matched_release_offset": [
+          50.0,
+          100.0
+        ]
+      },
+      "three-asymmetric-early": {
+        "native_sequence_event_count": 0,
+        "chromium_document_event_count": 0,
+        "matched_held_samples": 4,
+        "matched_release_offset": [
+          50.0,
+          100.0
+        ]
+      }
+    },
+    "devtools_two_contact_control": {
+      "attempts": 20,
+      "matched": 0,
+      "settled_offset": [
+        50,
+        100
+      ],
+      "physical_native_input_control_offset": [
+        50,
+        130
+      ],
+      "pinch_disabled_capture_sha256": "8ca83e68b51009ce51466da3e1a5c14733d9038baf7b3f636e8809ac1b0bb90f",
+      "pinch_enabled_capture_sha256": "f233e02a99922310441c4f7fb0b6ca1144361cefb536df68d685bf47110cfcac"
+    }
   }
 }

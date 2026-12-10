@@ -110,5 +110,44 @@
         {"retained_offset": [40, 0], "dragged_offset": [127, 0]}
       ]
     }
+  },
+  "held_thumb_retest": {
+    "scope": "Backing-size changes on one 96-DPI monitor during an active thumb press",
+    "base_shadcn": "3bbe485958b27629e7dca6068d764ce4d176f18e",
+    "renderer": "557af5957f09c5a5e4b24924c0d680bb9f19d51b",
+    "chromium": "158.0.8127.108",
+    "native_executable_sha256": "1434b73b993339bc3e3f6fcd9b83eb21f351028586ee19a10111e85c2516e742",
+    "browser_capture_sha256": "d0be2b2d32c241c3a6f353cd00c55a48358a545fbaa01ef6a2afde4e06785e13",
+    "browser_recorder_sha256": "be94255d4b503f0d032ae6f963293ee47a4a48d4f164de4e02a4aa6f248aaf17",
+    "native_recorder_sha256": "1e9f57957c0582c803162ab3c8fef101d9a8c97e272050983007d8e248931850",
+    "matched_windows": 8,
+    "matched_stages": 40,
+    "actual_scale_changes_under_capture": 32,
+    "max_geometry_difference_css_px": {
+      "lengths": 0.01514434814453125,
+      "starts": 0.0
+    },
+    "logical_pointer_delta_before_scale": 9,
+    "logical_pointer_delta_after_scale": 9,
+    "settled_offsets_after_release": {
+      "vertical": [
+        0,
+        126
+      ],
+      "horizontal": [
+        127,
+        0
+      ]
+    },
+    "native_capture_sha256": {
+      "nova-light-dpi-transitions-held-vertical": "663ac8c1781d973ce38d642c6106041219c633bc29231e433d654a7aa0d00c6b",
+      "nova-light-dpi-transitions-held-horizontal": "24ff6b7f8fb9e08c3532560f0f9756b768af75cfc92ce0dd1863e7e8cf5775c3",
+      "nova-dark-dpi-transitions-held-vertical": "9064c98d0e12f1bf743a3da553f6f716b7e0aefea9d180434b3f5c8f96d285d8",
+      "nova-dark-dpi-transitions-held-horizontal": "f18fb533aa75fbd9dbd7145d884d1249e9f4dc380428d3d9b4009b41f050f21c",
+      "vega-light-dpi-transitions-held-vertical": "faf7d822a9875feeb5e1a481f63fa021801a4cc83648272da392cb454b0128d6",
+      "vega-light-dpi-transitions-held-horizontal": "5c1fd3777c0414aaf3e0fe839944963ce1fd862cbbbb0a211cca8c27af73742f",
+      "vega-dark-dpi-transitions-held-vertical": "1a93596e64ab6642fce8eaa524040298c4b762e7c350c01f22a79112f74952be",
+      "vega-dark-dpi-transitions-held-horizontal": "5a2b28c8bd10b0b14e4f0240ae95df66240c867681ca76f497beb3667df09317"
+    }
   }
 }

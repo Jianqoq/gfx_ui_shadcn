@@ -405,6 +405,20 @@ paired native and browser capture.
 [Windows touch gestures](https://support.microsoft.com/en-us/windows/hardware/input-devices/touch-gestures-for-windows)
 [Input, scroll states and foreground evidence](screenshots/scroll-area-fling/windows-gesture-ownership-evidence.json)
 
+The newer Windows synthetic-pointer API produced the same input routing on
+this desktop. In the matching two-finger control, Windows DX12 and Chromium
+advanced from y=100 to y=130 at the same held samples. A native observer
+recorded five sequence events, and Chromium recorded seven DOM touch
+events. Both observers recorded zero events in the four short simultaneous
+three- or four-contact cases, with all 16 held samples remaining at y=100.
+
+Twenty DevTools variations of the same two-finger control all settled at
+y=100. They include grouped and split packets, with and without touch
+emulation, and both pinch settings. This control calibrates the input path:
+the measured Win32 sequence remains the reference for multi-contact
+delivery on Windows.
+[Modern injection and DevTools control results](screenshots/scroll-area-fling/windows-gesture-ownership-evidence.json)
+
 ## Interrupting touch inertia
 
 In the first mixed-input trace, a touch elsewhere in the window stopped Chromium at

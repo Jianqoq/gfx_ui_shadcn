@@ -14,6 +14,8 @@ const server = await createServer({
 });
 const dimensions = { width: 540, height: 320 };
 const scales = [1, 1.25, 1.5, 2, 1];
+const heldDrag = process.argv.includes('--held-drag');
+const kind = heldDrag ? 'dpi-transitions-held' : 'dpi-transitions';
 async function settle(page) {
   await page.evaluate(() => new Promise(resolve =>
     requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -53,6 +55,16 @@ async function capture(browser, style, mode, axis) {
       }, horizontal)));
       return { ...state, lengths: measures.map(pair => pair[0]), starts: measures.map(pair => pair[1]) };
     };
+    const pressThumb = async () => {
+      const box = await extra.boundingBox();
+      if (!box) throw new Error('Missing additional scrollbar thumb');
+      const point = [Math.floor(box.x + box.width / 2), Math.floor(box.y + box.height / 2)];
+      await page.mouse.move(...point);
+      await page.mouse.down();
+      return point;
+    };
+    const moveAlong = ([x, y], distance) =>
+      page.mouse.move(x + (horizontal ? distance : 0), y + (horizontal ? 0 : distance));
     const phases = [];
     for (const scale of scales) {
       await page.getByTestId('reset').click();
@@ -63,27 +75,31 @@ async function capture(browser, style, mode, axis) {
         viewport[horizontal ? 'scrollLeft' : 'scrollTop'] === 40, [handle, horizontal]);
       await handle.dispose();
       const before = await read();
+      if (!before.focused) throw new Error('Keyboard scroll did not retain viewport focus');
+      let point;
+      let held;
+      if (heldDrag) {
+        point = await pressThumb();
+        await moveAlong(point, 9);
+        held = await read();
+        if (held.offset[along] <= before.offset[along]) throw new Error('Additional thumb did not start dragging');
+      }
+      const prior = held ?? before;
       await session.send('Emulation.setDeviceMetricsOverride', { ...dimensions, deviceScaleFactor: scale, mobile: false });
       const retained = await read();
       const {data} = await session.send('Page.captureScreenshot', {format:'png', fromSurface:true});
       const png = Buffer.from(data, 'base64');
       retained.physical = [png.readUInt32BE(16), png.readUInt32BE(20)];
-      if (!retained.retained || !retained.focused || retained.scale !== scale ||
-          retained.offset[along] !== 40 || retained.physical[0] !== dimensions.width * scale ||
+      if (!retained.retained || retained.focused !== prior.focused || retained.scale !== scale ||
+          retained.offset[along] !== prior.offset[along] || retained.physical[0] !== dimensions.width * scale ||
           retained.physical[1] !== dimensions.height * scale) {
         throw new Error(JSON.stringify({ style, mode, axis, before, retained }));
       }
-      const box = await extra.boundingBox();
-      if (!box) throw new Error('Missing additional scrollbar thumb');
-      const x = Math.floor(box.x + box.width / 2);
-      const y = Math.floor(box.y + box.height / 2);
-      await page.mouse.move(x, y);
-      await page.mouse.down();
-      await page.mouse.move(x + (horizontal ? 18 : 0), y + (horizontal ? 0 : 18));
+      await moveAlong(point ?? await pressThumb(), 18);
       await page.mouse.up();
       const dragged = await read();
       if (navigations !== firstNavigation) throw new Error('Fixture navigated during capture');
-      phases.push({ scale, before, retained, dragged });
+      phases.push({ scale, before, ...(held ? { held } : {}), retained, dragged });
     }
     return { style, mode, axis, phases };
   } finally {
@@ -95,10 +111,10 @@ async function compareNative(reports) {
   const samePair = (a, b) => a.length === 2 && b.length === 2 && a.every((n, i) => n === b[i]);
   let maximumGeometryDifference = 0;
   for (const {style, mode, axis, phases} of reports) {
-    const scene = [style, mode, 'dpi-transitions', axis].join('-');
+    const scene = [style, mode, kind, axis].join('-');
     const filename = path.join(repo, 'artifacts', 'native-scroll-area-' + scene + '.json');
     const actual = JSON.parse(await fs.readFile(filename, 'utf8'));
-    if (actual.style !== style || actual.mode !== mode || actual.scene !== 'dpi-transitions-' + axis ||
+    if (actual.style !== style || actual.mode !== mode || actual.scene !== kind + '-' + axis ||
         actual.phases.length !== 2 * phases.length) {
       throw new Error(scene + ' has an incomplete native sequence');
     }
@@ -106,12 +122,13 @@ async function compareNative(reports) {
       const retained = actual.phases[index * 2];
       const dragged = actual.phases[index * 2 + 1];
       if (retained.op !== index + '-retained' || dragged.op !== index + '-dragged' ||
-          !retained.focused || !samePair(retained.state.physical, expected.retained.physical) ||
+          retained.focused !== expected.retained.focused || !samePair(retained.state.physical, expected.retained.physical) ||
           retained.state.scale !== expected.scale || dragged.state.scale !== expected.scale) {
         throw new Error(scene + ' has different focus or backing metrics at stage ' + index);
       }
       for (const [nativeState, browserState] of [
         [retained.before, expected.before],
+        ...(heldDrag ? [[retained.held, expected.held]] : []),
         [retained.state, expected.retained],
         [dragged.state, expected.dragged],
       ]) {
@@ -154,7 +171,7 @@ try {
     }
   if (process.argv.includes('--compare-native')) await compareNative(reports);
   await fs.mkdir(path.join(repo, 'artifacts'), { recursive: true });
-  await fs.writeFile(path.join(repo, 'artifacts/scroll-area-scale-transitions-browser.json'),
+  await fs.writeFile(path.join(repo, (heldDrag ? 'artifacts/scroll-area-scale-transitions-held-browser.json' : 'artifacts/scroll-area-scale-transitions-browser.json')),
     JSON.stringify({ browser: browser.version(), reports }, null, 2) + '\n');
 } finally {
   await browser?.close();
