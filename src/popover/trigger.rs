@@ -1,6 +1,7 @@
 //! Base's trigger activation plus an owned, transformed world-bounds observation.
 use super::{AnchorRect, PopoverContext, PopoverHoverOptions};
 use crate::{
+    anchored::AnchorClipping,
     bindings::Bindings,
     button::{Button, ButtonProps, ButtonStyle},
     button_group::{ButtonGroupItem, ButtonGroupMember},
@@ -21,7 +22,7 @@ pub struct PopoverTrigger<W: DialogAction = DialogButton, P: Clone + 'static = (
     pub inner: Box<DialogTrigger<W, P>>,
     bindings: Bindings,
     geometry: StateCell<Option<AnchorRect>>,
-    anchor_clipped: StateCell<bool>,
+    anchor_clipped: StateCell<AnchorClipping>,
     visible: bool,
     link: Rc<RefCell<Option<crate::dialog::HoverLink<P>>>>,
     enter_scope: HandlerScope,
@@ -38,7 +39,7 @@ fn build<W: DialogAction, P: Clone + 'static>(
         inner,
         bindings,
         geometry: StateCell::new(None),
-        anchor_clipped: StateCell::new(false),
+        anchor_clipped: StateCell::default(),
         visible: true,
         link,
         enter_scope: HandlerScope::default(),
@@ -56,7 +57,9 @@ fn before<W: DialogAction, P: Clone + 'static>(
     if !visible {
         batch(|| {
             value.geometry.set_if_changed(None);
-            value.anchor_clipped.set_if_changed(false);
+            value
+                .anchor_clipped
+                .set_if_changed(AnchorClipping::default());
         });
     }
     Ok(visible)
@@ -78,7 +81,9 @@ fn after<W: DialogAction, P: Clone + 'static>(
                 width: bounds.width(),
                 height: bounds.height(),
             }));
-            value.anchor_clipped.set_if_changed(clipped);
+            value
+                .anchor_clipped
+                .set_if_changed(AnchorClipping::uniform(clipped));
         });
     }
     Ok(false)

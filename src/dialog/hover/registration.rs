@@ -1,7 +1,7 @@
 //! Owner-scoped trigger/popup subscriptions; no pointer geometry or scheduling policy here.
 use super::PopoverHoverOptions;
 use crate::{
-    anchored::{AnchorRect, Placement},
+    anchored::{AnchorRect, InlinePoint, Placement},
     bindings::Bindings,
     dialog::DialogContext,
 };
@@ -13,6 +13,21 @@ pub(crate) struct HoverLink<P: Clone + 'static> {
     lease: u64,
 }
 impl<P: Clone + 'static> HoverLink<P> {
+    /// The active reference may have a pointer sample. An inactive link has no reference.
+    pub(crate) fn active_reference_point(&self) -> Option<Option<InlinePoint>> {
+        let model = self.context.model().ok()?;
+        if model.0.state.borrow().trigger.get_val() != Some(self.id) {
+            return None;
+        }
+        Some(
+            model
+                .0
+                .inline_point
+                .get()
+                .and_then(|(id, point)| (id == self.id).then_some(point)),
+        )
+    }
+
     pub(crate) fn enter(&self, pointer: WindowPointer<'_>) -> anyhow::Result<()> {
         if let Ok(model) = self.context.model()
             && model

@@ -39,6 +39,7 @@ impl PanelRecipe for HoverCardRecipe {
     }
     const WIDTH: f32 = 256.0;
     const ROLE: SemanticRole = SemanticRole::Generic;
+    const ROOT_KEEPS_OPEN_WITHOUT_ANCHOR: bool = true;
     fn gap(_: Style) -> f32 {
         0.0
     }

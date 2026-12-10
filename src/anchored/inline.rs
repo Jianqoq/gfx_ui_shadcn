@@ -1,5 +1,5 @@
 //! Source-equivalent inline references for Preview Card's placement middleware.
-use super::{AnchorRect, Side};
+use super::{AnchorClipping, AnchorRect, Side};
 use std::rc::Rc;
 
 #[derive(Clone, Debug, PartialEq)]
@@ -89,20 +89,34 @@ impl InlineLines {
 
 impl InlineAnchor {
     pub fn rect(&self, side: Side) -> AnchorRect {
-        let lines = &self.lines;
-        if let Some(point) = self.point
-            && let Some(line) = point
-                .line
-                .and_then(|index| lines.0.get(index))
-                .or_else(|| lines.line_at(point.position).map(|index| &lines.0[index]))
-        {
-            return *line;
+        self.fixed_rect().unwrap_or_else(|| self.side_rect(side))
+    }
+
+    pub fn clipping(&self, mut hidden: impl FnMut(AnchorRect) -> bool) -> AnchorClipping {
+        if let Some(rect) = self.fixed_rect() {
+            AnchorClipping::uniform(hidden(rect))
+        } else {
+            AnchorClipping::by_side(|side| hidden(self.side_rect(side)))
         }
+    }
+
+    fn fixed_rect(&self) -> Option<AnchorRect> {
+        let lines = &self.lines;
+        let point = self.point?;
+        if let Some(line) = point
+            .line
+            .and_then(|index| lines.0.get(index))
+            .or_else(|| lines.line_at(point.position).map(|index| &lines.0[index]))
+        {
+            return Some(*line);
+        }
+        (lines.0.len() == 2 && lines.0[0].x > right(lines.0[1])).then(|| lines.bounds())
+    }
+
+    fn side_rect(&self, side: Side) -> AnchorRect {
+        let lines = &self.lines;
         let first = lines.0[0];
         let last = *lines.0.last().unwrap();
-        if self.point.is_some() && lines.0.len() == 2 && first.x > right(last) {
-            return lines.bounds();
-        }
         match side {
             Side::Top | Side::Bottom => {
                 let target = if side == Side::Top { first } else { last };

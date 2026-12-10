@@ -71,6 +71,31 @@ impl Side {
         }
     }
 }
+
+/// Clipping is independent of collision geometry. A fragmented reference can be hidden on
+/// one candidate side while another side's reference still intersects its ancestor clips.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(crate) struct AnchorClipping([bool; 4]);
+
+impl AnchorClipping {
+    pub fn uniform(hidden: bool) -> Self {
+        Self([hidden; 4])
+    }
+
+    fn by_side(test: impl FnMut(Side) -> bool) -> Self {
+        Self([Side::Top, Side::Right, Side::Bottom, Side::Left].map(test))
+    }
+
+    pub fn hidden(self, side: Side) -> bool {
+        self.0[match side {
+            Side::Top => 0,
+            Side::Right => 1,
+            Side::Bottom => 2,
+            Side::Left => 3,
+            _ => unreachable!("placement clipping uses a physical side"),
+        }]
+    }
+}
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Align {
     Start,

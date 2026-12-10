@@ -34,7 +34,11 @@ pub struct Body {
     count: State<String>,
 }
 impl Body {
-    fn configure(&mut self, ctx: &mut BuildContext, theme: &Theme) -> gfx_ui::errors::Result<()> {
+    pub(super) fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+    ) -> gfx_ui::errors::Result<()> {
         self.root
             .width(pct(100.0))
             .flex_direction(flex_column())

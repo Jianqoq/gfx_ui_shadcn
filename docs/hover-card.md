@@ -145,10 +145,38 @@ cargo build --release --locked --features dx12 --example hover_cards
 # SHADCN_INLINE_CASE=hover-first|hover-last|hover-move|hover-focus|focus-bottom|focus-flip
 ```
 
+## Ancestor clipping
+
+The open hosted card retains its placement, paint, semantic subtree and pointer actions when
+an ancestor clips its trigger. Clipping updates `Placement::anchor_hidden`, the native equivalent
+of the source Positioner's `data-anchor-hidden`. A partially visible reference stays available.
+Standalone HoverCardContent keeps its existing availability policy.
+
+The previous trigger reported only its placement geometry, so the host could miss an
+ancestor clip. The trigger now reads the renderer's committed clip chain. Each side uses
+the same inline rectangle for clipping and placement. A visible first line can therefore
+keep a Top reference visible while the shorter last line of a Bottom reference is clipped.
+The clipping update leaves the rectangle and offset callbacks untouched. It does not
+recreate the content or run on an inactive trigger.
+
+The browser fixture moves the clipping edge while holding the reference in place. It covers
+partial and complete clipping, restoring the reference, and a wrapped reference that flips
+above the available viewport space. All 60 states from 12 actual Windows DX12 windows
+match Chromium 158.0.8127.108 for clipping status, placement side and popup bounds, across Nova
+and Vega in both modes. All 60 native clicks activate the retained popup button.
+[Browser fixture](../tests/fixtures/hover-card-clipping-browser.json)
+
+```powershell
+node reference/capture-hover-card-clipping.mjs
+cargo build --release --locked --features dx12 --example hover_cards
+# SHADCN_CAPTURE=1; SHADCN_KIND=clipping; SHADCN_STYLE=nova|vega; SHADCN_MODE=light|dark
+# SHADCN_CLIP_CASE=rect|inline-bottom|inline-top
+```
+
 ## Remaining differences
 
-Further coverage includes nested floating trees, extra clipping ancestors, advanced render
-and handle compositions, real pen hardware, reduced motion, transient frames, high DPI and
+Further coverage includes nested floating trees, advanced render and handle compositions,
+real pen hardware, reduced motion, transient frames, high DPI and
 other desktop platforms. Glyph rasterization differs between the Windows renderer and Chromium
 even when their measured boxes agree.
 

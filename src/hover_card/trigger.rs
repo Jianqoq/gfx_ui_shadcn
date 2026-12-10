@@ -1,7 +1,7 @@
 //! A source-native anchor (or authored render action) with entry and focus opening delays.
 use super::HoverCardContext;
 use crate::{
-    anchored::{AnchorRect, InlineLines},
+    anchored::{AnchorClipping, AnchorRect, InlineAnchor, InlineLines},
     dialog::{DialogAction, DialogActionState, PassiveTriggerOptions},
     native_alias::native_alias,
     passive_trigger::TriggerState,
@@ -11,7 +11,7 @@ use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{TextRangeGeometry, TextSelection},
     ids::ElementId,
-    lib::peniko::kurbo::Affine,
+    lib::peniko::kurbo::{Affine, Rect},
     macros::WidgetTrace,
     scene::scene_ctx::SceneCtx,
     var::{State, StateCell, batch},
@@ -62,6 +62,7 @@ pub struct HoverCardTrigger<W: DialogAction = crate::prose::TextLink, P: Clone +
     pub inner: Box<W>,
     native: TriggerState<P>,
     inline: InlineGeometry,
+    anchor_clipped: StateCell<AnchorClipping>,
 }
 
 #[derive(Default)]
@@ -129,6 +130,7 @@ fn build<W: DialogAction, P: Clone + 'static>(
         inner,
         native,
         inline: InlineGeometry::default(),
+        anchor_clipped: StateCell::default(),
     }))
 }
 fn before<W: DialogAction, P: Clone + 'static>(
@@ -140,6 +142,9 @@ fn before<W: DialogAction, P: Clone + 'static>(
         let visible = value.native.before(ctx, &mut value.inner, visible)?;
         if !visible {
             value.inline.clear();
+            value
+                .anchor_clipped
+                .set_if_changed(AnchorClipping::default());
         }
         Ok(visible)
     })
@@ -151,6 +156,28 @@ fn after<W: DialogAction, P: Clone + 'static>(
     batch(|| {
         let bounds = value.inline.update(value.inner.as_ref(), ctx);
         value.native.after(value.inner.as_ref(), bounds);
+        let point = value
+            .native
+            .link
+            .borrow()
+            .as_ref()
+            .and_then(|(_, hover)| hover.active_reference_point());
+        let mut clipping = AnchorClipping::default();
+        if let Some((reference, point)) = value.native.geometry.get_val().zip(point) {
+            let hidden = |rect: AnchorRect| {
+                let bounds = Rect::new(rect.x, rect.y, rect.x + rect.width, rect.y + rect.height);
+                bounds.area() > 0.0
+                    && ctx
+                        .clipped_window_bounds(bounds)
+                        .is_none_or(|part| part.area() <= 0.0)
+            };
+            clipping = if let Some(lines) = value.inline.lines.get_ref().clone() {
+                InlineAnchor { lines, point }.clipping(hidden)
+            } else {
+                AnchorClipping::uniform(hidden(reference))
+            };
+        }
+        value.anchor_clipped.set_if_changed(clipping);
     });
     Ok(false)
 }
@@ -221,9 +248,13 @@ impl<W: DialogAction, P: Clone + 'static> HoverCardTrigger<W, P> {
             },
             b,
         )?;
-        context
-            .base
-            .register_anchor(ctx, self.id(), &self.native.geometry, None, b)?;
+        context.base.register_anchor(
+            ctx,
+            self.id(),
+            &self.native.geometry,
+            Some(&self.anchor_clipped),
+            b,
+        )?;
         context
             .base
             .register_inline_lines(ctx, self.id(), &self.inline.lines, b)?;

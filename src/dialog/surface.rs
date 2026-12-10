@@ -1,6 +1,6 @@
 //! Shared mount/focus lifecycle with separate centered and anchored surface adapters.
 use super::{DialogContext, DialogLayout, DialogProps, Presentation, movement::Movement};
-use crate::anchored::AnchorRect;
+use crate::anchored::{AnchorClipping, AnchorRect};
 use gfx_ui::{
     build::{BuildContext, Widget, WidgetTraceNode},
     elements::Rect,
@@ -55,7 +55,7 @@ pub(crate) struct SurfaceSources<'a> {
     pub show_close: &'a StateCell<bool>,
     pub presentation: &'a StateCell<Presentation>,
     pub anchor: &'a StateCell<Option<AnchorRect>>,
-    pub anchor_clipped: &'a StateCell<bool>,
+    pub anchor_clipped: &'a StateCell<AnchorClipping>,
 }
 pub(crate) trait PopupSurface<P: Clone + 'static>:
     Widget + StyleExt + WidgetTraceNode

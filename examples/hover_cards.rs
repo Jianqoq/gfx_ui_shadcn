@@ -1,6 +1,8 @@
 //! Real native source-parity scenarios: timed entry, focus, links, retained body and controlled state.
 #[path = "support/capture.rs"]
 mod capture;
+#[path = "support/hover_card_clipping.rs"]
+mod clipping;
 #[path = "support/hover_card_fixture.rs"]
 mod fixture;
 #[path = "support/hover_card_inline.rs"]
@@ -30,6 +32,7 @@ fn kind() -> &'static str {
         "timed-close" => "timed-close",
         "focus-switch" => "focus-switch",
         "inline" => "inline",
+        "clipping" => "clipping",
         _ => "default",
     }
 }
@@ -218,6 +221,9 @@ fn scenario() -> AutomationScenario {
     })
 }
 fn main() -> anyhow::Result<()> {
+    if kind() == "clipping" {
+        return clipping::run();
+    }
     let mut window = Window::new(WindowConfig {
         title: "Native shadcn HoverCard".into(),
         width: 960,

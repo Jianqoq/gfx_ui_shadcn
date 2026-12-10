@@ -6,7 +6,7 @@ use super::{
     state,
 };
 use crate::{
-    anchored::{InlineAnchor, InlineLines, InlinePoint},
+    anchored::{AnchorClipping, InlineAnchor, InlineLines, InlinePoint},
     bindings::Bindings,
     button::ButtonEvents,
     theme::Theme,
@@ -32,7 +32,7 @@ pub(super) struct Trigger<P: Clone + 'static> {
     pub expanded: StateCell<bool>,
     pub geometry: Option<StateCell<Option<crate::anchored::AnchorRect>>>,
     pub inline_lines: Option<State<Option<InlineLines>>>,
-    pub anchor_clipped: Option<StateCell<bool>>,
+    pub anchor_clipped: Option<StateCell<AnchorClipping>>,
     pub hover: Option<StateCell<super::hover::PopoverHoverOptions>>,
 }
 pub(super) struct Inner<P: Clone + 'static> {
@@ -44,7 +44,7 @@ pub(super) struct Inner<P: Clone + 'static> {
     pub anchor: StateCell<Option<crate::anchored::AnchorRect>>,
     pub inline_anchor: State<Option<InlineAnchor>>,
     pub inline_point: Cell<Option<(ElementId, InlinePoint)>>,
-    pub anchor_clipped: StateCell<bool>,
+    pub anchor_clipped: StateCell<AnchorClipping>,
     pub close_parts: RefCell<HashMap<ElementId, u64>>,
     pub generation: Cell<u64>,
     pub command: Cell<u64>,
@@ -80,7 +80,7 @@ impl<P: Clone + 'static> Default for Model<P> {
             anchor: StateCell::new(None),
             inline_anchor: State::new(None),
             inline_point: Cell::new(None),
-            anchor_clipped: StateCell::new(false),
+            anchor_clipped: StateCell::default(),
             close_parts: RefCell::default(),
             generation: Cell::new(0),
             command: Cell::new(0),
@@ -235,7 +235,7 @@ impl<P: Clone + 'static> DialogContext<P> {
         ctx: &BuildContext,
         id: ElementId,
         source: &StateCell<Option<crate::anchored::AnchorRect>>,
-        clipped: Option<&StateCell<bool>>,
+        clipped: Option<&StateCell<AnchorClipping>>,
         bindings: &Bindings,
     ) -> anyhow::Result<()> {
         let model = self.validate(ctx)?;
@@ -375,7 +375,9 @@ impl<P: Clone + 'static> Model<P> {
                     .anchor
                     .set(Some(crate::anchored::AnchorRect::default()));
             }
-            self.0.anchor_clipped.set_if_changed(false);
+            self.0
+                .anchor_clipped
+                .set_if_changed(AnchorClipping::default());
             return;
         }
         let id = self.state().trigger.get_val();
@@ -388,7 +390,7 @@ impl<P: Clone + 'static> Model<P> {
                         trigger
                             .anchor_clipped
                             .as_ref()
-                            .is_some_and(StateCell::get_val),
+                            .map_or_else(AnchorClipping::default, StateCell::get_val),
                         trigger.inline_lines.as_ref().and_then(|lines| {
                             let lines = lines.get_ref().clone()?;
                             let point =

@@ -18,7 +18,11 @@ use gfx_ui_shadcn::{
     hover_card::*,
     theme::{FONT_INTER, Theme},
 };
-use std::{cell::Cell, rc::Rc, time::Duration};
+use std::{
+    cell::{Cell, RefCell},
+    rc::Rc,
+    time::Duration,
+};
 #[component(hierarchy:root {trigger card})]
 struct Scene {
     #[child]
@@ -266,6 +270,138 @@ fn a_wrapped_native_link_uses_the_line_at_the_actual_placement_side() {
             );
             assert!((size.height - f64::from(last.1 + last.3 - first.1)).abs() < 0.01);
         }
+    });
+}
+
+#[component(hierarchy:root {clip {trigger} card})]
+struct ClippedScene {
+    #[child]
+    root: Rect,
+    #[child]
+    clip: Rect,
+    #[child]
+    trigger: HoverCardTrigger,
+    #[child]
+    card: HoverCard,
+}
+
+#[test]
+fn a_portaled_hover_card_reports_only_its_placement_reference_clipped() {
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        let mut scene = ClippedScene::build(ctx).unwrap();
+        let theme = Theme::default();
+        theme.motion.set(MotionPolicy::Instant);
+        scene.root.width(pct(100.0)).height(pct(100.0));
+        scene
+            .clip
+            .position(absolute())
+            .inset_top(px(140.0))
+            .width(px(340.0))
+            .height(px(210.0));
+        scene.clip.clip_children(true);
+        let state = HoverCardState::new(true);
+        let position = StateCell::new(HoverCardProps::default().position);
+        let placement = Rc::new(RefCell::new(None));
+        let published = placement.clone();
+        let calls = Rc::new(Cell::new(0));
+        let counted = calls.clone();
+        let offsets = State::new(PositionOffsets::default().with_side(move |_| {
+            counted.set(counted.get() + 1);
+            4.0
+        }));
+        scene
+            .card
+            .configure::<Text, _>(
+                ctx,
+                &theme,
+                &state,
+                HoverCardProps {
+                    position_source: Some(&position),
+                    offsets: Some(&offsets),
+                    ..Default::default()
+                },
+                HoverCardEvents::default(),
+                move |content, _, _| {
+                    published.replace(Some(content.placement()));
+                    content.inner.popup.automation_id("clipped-preview");
+                    content.body_mut().text("Preview".to_owned());
+                    Ok(())
+                },
+            )
+            .unwrap();
+        scene
+            .trigger
+            .configure(
+                ctx,
+                &theme,
+                &scene.card.context(),
+                HoverCardTriggerProps::new(HoverCardLinkProps {
+                    label: "the strategy library for historical backtest configurations",
+                    href: Some("#details"),
+                    ..Default::default()
+                }),
+                HoverCardActionEvents::default(),
+            )
+            .unwrap();
+        scene
+            .trigger
+            .position(absolute())
+            .inset_top(px(20.0))
+            .width(px(188.0));
+        scene
+            .trigger
+            .inner
+            .label
+            .width(px(188.0))
+            .font_size(14.0)
+            .line_height(20.0);
+        scene.clip.inset_left(px(260.0));
+        scene.trigger.inset_left(px(20.0));
+        let snapshot = frames::idle(scene.as_mut(), ctx, (960.0, 720.0)).unwrap();
+        let popup = snapshot
+            .unique_node_by_automation_id("clipped-preview")
+            .unwrap();
+        let placement = placement.borrow().clone().unwrap();
+        let placed = placement.get_val().unwrap();
+        let initial_calls = calls.get();
+        assert!(initial_calls > 0);
+        assert!(!placed.anchor_hidden);
+
+        // Move only the clip in window space. At x=400 the first line remains visible
+        // but the shorter last line, used by the Bottom placement, is outside the clip.
+        for (edge, hidden) in [(350.0, false), (400.0, true), (440.0, true), (260.0, false)] {
+            scene.clip.inset_left(px(edge));
+            scene.trigger.inset_left(px(280.0 - edge));
+            let snapshot = frames::idle(scene.as_mut(), ctx, (960.0, 720.0)).unwrap();
+            let same_popup = snapshot
+                .unique_node_by_automation_id("clipped-preview")
+                .unwrap();
+            assert_eq!(same_popup.id, popup.id);
+            assert_eq!(same_popup.bounds, popup.bounds);
+            assert_eq!(
+                placement.get_val(),
+                Some(Placement {
+                    anchor_hidden: hidden,
+                    ..placed
+                })
+            );
+            assert_eq!(
+                calls.get(),
+                initial_calls,
+                "clip-only changes must not run offsets"
+            );
+        }
+        scene.clip.inset_left(px(400.0));
+        scene.trigger.inset_left(px(-120.0));
+        position.set(Position {
+            side: Side::Top,
+            ..position.get_val()
+        });
+        frames::idle(scene.as_mut(), ctx, (960.0, 720.0)).unwrap();
+        let top = placement.get_val().unwrap();
+        assert_eq!(top.side, Side::Top);
+        assert!(!top.anchor_hidden);
     });
 }
 #[test]

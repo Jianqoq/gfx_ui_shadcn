@@ -4,8 +4,8 @@ pub(crate) use inputs::AnchoredInputs;
 
 use crate::{
     anchored::{
-        AnchorRect, ArrowGeometry, Collision, FlipTrace, InlineAnchor, Placement, Position,
-        PositionOffsets, ResolveInput, Side,
+        AnchorClipping, AnchorRect, ArrowGeometry, Collision, FlipTrace, InlineAnchor, Placement,
+        Position, PositionOffsets, ResolveInput, Side,
     },
     bindings::Bindings,
     direction::{Direction, DirectionReading, use_direction},
@@ -82,7 +82,7 @@ pub(crate) struct AnchoredLayout {
     lazy_side: Option<Rc<LazySide>>,
     entry_slide_open: Option<StateCell<bool>>,
     keep_open_without_anchor: StateCell<bool>,
-    anchor_clipped: StateCell<bool>,
+    anchor_clipped: StateCell<AnchorClipping>,
     pub inline_anchor: Option<State<Option<InlineAnchor>>>,
     pub bounds: StateCell<Option<AnchorRect>>,
 }
@@ -114,7 +114,7 @@ impl AnchoredLayout {
             lazy_side: None,
             entry_slide_open: None,
             keep_open_without_anchor: StateCell::new(false),
-            anchor_clipped: StateCell::new(false),
+            anchor_clipped: StateCell::default(),
             inline_anchor: None,
             bounds: StateCell::new(None),
         })
@@ -131,7 +131,7 @@ impl AnchoredLayout {
         self.keep_open_without_anchor.set_if_changed(keep_open);
     }
 
-    pub fn bind_anchor_clipping(&self, source: &StateCell<bool>) {
+    pub fn bind_anchor_clipping(&self, source: &StateCell<AnchorClipping>) {
         let clipped = self.anchor_clipped.clone();
         self.bindings.watch(source, move |value| {
             clipped.set_if_changed(value);
@@ -245,7 +245,8 @@ impl AnchoredLayout {
         position.get_val().validate()?;
         self.owner.validate(ctx)?;
         self.bindings.clear();
-        self.anchor_clipped.set_if_changed(false);
+        self.anchor_clipped
+            .set_if_changed(AnchorClipping::default());
         let b = &self.bindings;
         let viewport = props
             .viewport
@@ -372,7 +373,8 @@ impl AnchoredLayout {
         let positioned = b.cell([geometry.dependency(), clipped.dependency()], move || {
             geometry.get_val().map(|mut measurement| {
                 if let Some(result) = &mut measurement {
-                    result.placement.anchor_hidden |= clipped.get_val();
+                    result.placement.anchor_hidden |=
+                        clipped.get_val().hidden(result.placement.side);
                 }
                 measurement
             })
@@ -398,8 +400,8 @@ impl AnchoredLayout {
             }
             Err(error) => reporter.report(anyhow::Error::from(error)),
         });
-        // The stock Popover keeps its focus scope on a late or clipped anchor. Other anchored
-        // surfaces can gate the internal positioner without changing authored popup semantics.
+        // Some hosted positioners remain interactive if the reference is clipped. Standalone
+        // positioners can still gate internal input without changing the authored popup.
         let interaction = root.interaction_handle();
         let semantics = root.semantics_handle();
         let (accepted, keep_open) = (self.accepted.clone(), self.keep_open_without_anchor.clone());
