@@ -49,6 +49,11 @@ impl ResizablePanelGroup {
     pub fn group_ref(&self) -> ResizableGroupRef {
         ResizableGroupRef(Rc::downgrade(&self.model))
     }
+
+    #[cfg(test)]
+    pub(super) fn model_for_test(&self) -> &Model {
+        &self.model
+    }
 }
 
 /// Weak imperative reference. A retired group's layout reads empty and writes return an error.

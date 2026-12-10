@@ -48,6 +48,21 @@ expansion. Imperative writes validate their input before publication.
   Release sends a layout commit only when the final weights differ from the last
   published commit.
 
+## Collapse after a host resize
+
+Shrinking the host can raise a panel's pixel minimum enough that the constraint
+solver collapses it. The layout commit records the previous expanded weight in
+this case, using the same rule as pointer, keyboard and imperative updates.
+Initial registration uses provisional weights until measurement, so those
+weights cannot supply a previous expanded size.
+
+The pinned Chromium fixture starts at 30%, shrinks the pane span from 500 px to
+160 px with a 100 px minimum, then grows back to 500 px. The panel stays
+collapsed until Enter restores 30%. The prior native measurement path skipped
+the expansion history and reopened at 20%, the new minimum. The
+failed-first regression covers both axes, the retained splitter reading, and
+one change/commit pair per actual layout change.
+
 ## Verification
 
 The oracle uses `react-resizable-panels 4.5.8` from the

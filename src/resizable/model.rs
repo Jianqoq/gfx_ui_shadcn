@@ -362,9 +362,9 @@ impl Model {
             state.constraints = constraints;
             state.available = available;
             state.viewport = viewport;
+            Self::apply_weights(&mut state, next);
             state.needs_initial_layout = false;
             state.measured = true;
-            Self::apply_weights(&mut state, next);
         }
         if state.measured
             && (needs_layout
@@ -401,8 +401,19 @@ impl Model {
         math::defaults(constraints)
     }
 
-    fn apply_weights(state: &mut Runtime, next: Vec<f64>) {
+    fn apply_weights(state: &mut Runtime, next: Vec<f64>) -> Vec<f64> {
         if state.layout != next {
+            // Constraint remeasurement can collapse a panel in an existing layout.
+            // Provisional weights from initial registration have no prior size to restore.
+            if state.measured && !state.needs_initial_layout {
+                for (index, (&previous, &value)) in state.layout.iter().zip(&next).enumerate() {
+                    if previous != value && state.constraints[index].collapsed == Some(value) {
+                        state
+                            .expanded
+                            .insert(state.panel_keys[index].clone(), previous);
+                    }
+                }
+            }
             state.layout_changed();
         }
         // Huge absolute minimums can produce overconstrained weights above 100.
@@ -411,7 +422,7 @@ impl Model {
         for (part, &weight) in state.panels.iter().zip(&next) {
             part.weight.set_if_changed((weight / scale) as f32);
         }
-        state.layout = next;
+        std::mem::replace(&mut state.layout, next)
     }
 
     pub fn contains(&self, panel: ElementId) -> bool {

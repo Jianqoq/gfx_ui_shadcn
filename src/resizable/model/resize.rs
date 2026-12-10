@@ -52,7 +52,6 @@ impl Model {
         })?;
         math::validate(&mut next, &state.constraints);
         self.abort_drag(&mut state);
-        self.remember_expanded(&mut state, &next);
         Self::apply_weights(&mut state, next);
         self.update_readings(&mut state);
         let result = state.layout_map();
@@ -444,10 +443,7 @@ impl Model {
             math::validate(&mut state.scratch, &state.constraints);
         }
         let next = std::mem::take(&mut state.scratch);
-        self.remember_expanded(state, &next);
-        let old = std::mem::take(&mut state.layout);
-        Self::apply_weights(state, next);
-        state.scratch = old;
+        state.scratch = Self::apply_weights(state, next);
         if source == Source::Pointer {
             if let Some(saved) = state.saved_layouts.get_mut(&state.panel_keys) {
                 saved.clone_from(&state.layout);
@@ -459,14 +455,6 @@ impl Model {
         }
         self.update_readings(state);
         true
-    }
-
-    fn remember_expanded(&self, state: &mut Runtime, next: &[f64]) {
-        for (i, (&previous, &value)) in state.layout.iter().zip(next).enumerate() {
-            if previous != value && state.constraints[i].collapsed == Some(value) {
-                state.expanded.insert(state.panel_keys[i].clone(), previous);
-            }
-        }
     }
 
     fn clear_hover(state: &mut Runtime) {

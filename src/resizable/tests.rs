@@ -483,6 +483,106 @@ fn imperative_panel_resize_and_collapse_restore_remain_native_and_preserve_conte
 }
 
 #[test]
+fn enter_restores_the_size_before_a_host_constraint_collapse() {
+    use gfx_ui::input::NamedKey;
+
+    for orientation in [
+        ResizableOrientation::Horizontal,
+        ResizableOrientation::Vertical,
+    ] {
+        with_build_context(|ctx| {
+            let mut pair = pair(ctx);
+            let calls = Rc::new(RefCell::new(Vec::new()));
+            let changing = calls.clone();
+            let committed = calls.clone();
+            pair.group
+                .configure(
+                    ctx,
+                    ResizablePanelGroupProps {
+                        orientation,
+                        ..Default::default()
+                    },
+                    ResizableGroupEvents {
+                        on_layout_change: Some(Rc::new(move |value| {
+                            changing.borrow_mut().push(("change", value["left"]));
+                            Ok(())
+                        })),
+                        on_layout_changed: Some(Rc::new(move |value| {
+                            committed.borrow_mut().push(("commit", value["left"]));
+                            Ok(())
+                        })),
+                    },
+                )
+                .unwrap();
+            pair.left
+                .configure(
+                    ctx,
+                    ResizablePanelProps {
+                        id: Some("left".into()),
+                        default_size: Some(PanelLength::Percent(30.)),
+                        min_size: PanelLength::Px(100.),
+                        collapsible: true,
+                        ..Default::default()
+                    },
+                    ResizablePanelEvents::default(),
+                )
+                .unwrap();
+            let resize_host = |pair: &mut Pair, axis| match orientation {
+                ResizableOrientation::Horizontal => {
+                    pair.group.width(px(axis)).height(px(160.));
+                }
+                ResizableOrientation::Vertical => {
+                    pair.group.width(px(160.)).height(px(axis));
+                }
+            };
+            let group = pair.group.group_ref();
+            resize_host(pair.as_mut(), 501.);
+            let initial = idle(&mut pair, ctx);
+            assert_eq!(group.get_layout(), layout(30., 70.));
+            let divider = pair.divider.id();
+            let semantics = initial.unique_node_by_automation_id("divider").unwrap().id;
+            assert_eq!(
+                initial.node(semantics).unwrap().value,
+                Some(AutomationValue::Number(30.))
+            );
+
+            resize_host(pair.as_mut(), 161.);
+            idle(&mut pair, ctx);
+            assert_eq!(group.get_layout(), layout(0., 100.));
+            resize_host(pair.as_mut(), 501.);
+            let grown = idle(&mut pair, ctx);
+            assert_eq!(group.get_layout(), layout(0., 100.));
+            assert_eq!(
+                grown.node(semantics).unwrap().value,
+                Some(AutomationValue::Number(0.))
+            );
+
+            pair.group
+                .model_for_test()
+                .key(divider, &NamedKey::Enter, false)
+                .unwrap();
+            let restored = idle(&mut pair, ctx);
+            assert_eq!(group.get_layout(), layout(30., 70.));
+            assert_eq!(
+                restored.node(semantics).unwrap().value,
+                Some(AutomationValue::Number(30.))
+            );
+            assert_eq!(
+                &*calls.borrow(),
+                &[
+                    ("change", 30.),
+                    ("commit", 30.),
+                    ("change", 0.),
+                    ("commit", 0.),
+                    ("change", 30.),
+                    ("commit", 30.),
+                ]
+            );
+        });
+    }
+}
+
+#[test]
 fn removing_dynamic_panel_retires_the_ref_even_when_the_group_is_retained() {
     with_build_context(|ctx| {
         let mut group = ResizablePanelGroup::build(ctx).unwrap();
