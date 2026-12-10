@@ -20,6 +20,7 @@ use std::{cell::RefCell, rc::Rc};
 pub struct PopoverTrigger<W: DialogAction = DialogButton, P: Clone + 'static = ()> {
     #[widget_trace]
     pub inner: Box<DialogTrigger<W, P>>,
+    _source_slot: crate::data::Provider,
     bindings: Bindings,
     geometry: StateCell<Option<AnchorRect>>,
     anchor_clipped: StateCell<AnchorClipping>,
@@ -32,11 +33,13 @@ fn build<W: DialogAction, P: Clone + 'static>(
     ctx: &mut BuildContext,
 ) -> gfx_ui::errors::Result<Box<PopoverTrigger<W, P>>> {
     let inner = DialogTrigger::<W, P>::build(ctx)?;
+    let source_slot = crate::data::Provider::slot(ctx, inner.root.as_ref(), "popover-trigger")?;
     let link = Rc::new(RefCell::new(None::<crate::dialog::HoverLink<P>>));
     let bindings = Bindings::default();
     bindings.attach(ctx, inner.id())?;
     Ok(Box::new(PopoverTrigger {
         inner,
+        _source_slot: source_slot,
         bindings,
         geometry: StateCell::new(None),
         anchor_clipped: StateCell::default(),

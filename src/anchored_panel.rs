@@ -9,6 +9,7 @@ pub trait PanelRecipe: 'static {
     fn anchored<'a>(props: Self::Props<'a>) -> AnchoredContentProps<'a>;
     const WIDTH: f32;
     const ROLE: SemanticRole;
+    const SOURCE_SLOT: Option<&'static str> = None;
     const ROOT_KEEPS_OPEN_WITHOUT_ANCHOR: bool = false;
     fn gap(style: Style) -> f32;
     fn radius(style: Style) -> f32;
@@ -22,6 +23,7 @@ impl PanelRecipe for PopoverRecipe {
     }
     const WIDTH: f32 = 288.0;
     const ROLE: SemanticRole = SemanticRole::Dialog;
+    const SOURCE_SLOT: Option<&'static str> = Some("popover-content");
     const ROOT_KEEPS_OPEN_WITHOUT_ANCHOR: bool = true;
     fn gap(style: Style) -> f32 {
         if style == Style::Nova { 10.0 } else { 16.0 }
@@ -88,6 +90,7 @@ pub struct AnchoredPanel<W: Widget + StyleExt + 'static, R: PanelRecipe> {
     pub inner: Box<AnchoredSurface<W>>,
     layout: crate::anchored_view::AnchoredLayout,
     boundary: crate::portal_boundary::Boundary,
+    _source_slot: Option<crate::data::Provider>,
     recipe: PhantomData<R>,
 }
 fn build<W: Widget + StyleExt + 'static, R: PanelRecipe>(
@@ -97,10 +100,14 @@ fn build<W: Widget + StyleExt + 'static, R: PanelRecipe>(
     let boundary =
         crate::portal_boundary::Boundary::new(ctx, inner.root.as_ref(), inner.popup.as_ref())?;
     let layout = crate::anchored_view::AnchoredLayout::new(ctx, inner.root.as_mut())?;
+    let source_slot = R::SOURCE_SLOT
+        .map(|slot| crate::data::Provider::slot(ctx, inner.popup.as_ref(), slot))
+        .transpose()?;
     let mut result = Box::new(AnchoredPanel {
         inner,
         layout,
         boundary,
+        _source_slot: source_slot,
         recipe: PhantomData,
     });
     result

@@ -144,6 +144,23 @@ Trigger popup kind, expanded state and the mounted popup relationship share the 
 Dialog controller. The [trigger accessibility comparison](dialog.md#trigger-accessibility)
 records the Chromium and DX12 checks for this component.
 
+## Source slots and embedded calendars
+
+The trigger's existing native action carries `popover-trigger`, and the painted
+portal surface carries `popover-content`. Header, Title and Description publish
+their slots on their real roots. Popover Root supplies the context for those parts.
+
+The missing content slot kept Calendar's ordinary background when it was
+embedded in a Popover. Calendar now resolves the source ancestry through the
+physical portal boundary. An embedded calendar becomes transparent. A calendar
+in a separately portaled HoverCard keeps its normal background, even when the
+HoverCard is logically nested inside the Popover.
+
+Run `node reference/check-popover-composition.mjs` with the pinned Calendar
+reference dependencies for the four Chromium style and palette profiles. The
+native Release regressions check slot ownership, a live trigger slot override,
+and the background policy across both portal paths and an authored slot change.
+
 ## Windows desktop scope
 
 Verified on Windows DX12 for the stock parts, mouse and keyboard interaction, and the native

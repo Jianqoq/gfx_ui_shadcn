@@ -2,6 +2,8 @@
 mod content;
 mod parts;
 mod root;
+#[cfg(test)]
+mod tests;
 mod trigger;
 pub use crate::anchored::{
     Align, AnchorRect, OffsetContext, OffsetSize, Placement, Position, PositionOffsets, Side,

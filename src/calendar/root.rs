@@ -122,11 +122,13 @@ impl<W: CalendarSurface> CalendarRender<W> {
             self.wide.set_if_changed(width >= 768.);
         }
         let reading = &self.data.as_ref().unwrap().1;
-        self.embedded
-            .set_if_changed(ctx.tree.node(self.id())?.ancestors().skip(1).any(|node| {
-                reading.matches(ctx, node.id(), "slot", "card-content")
-                    || reading.matches(ctx, node.id(), "slot", "popover-content")
-            }));
+        // Source ancestor selectors stop at the physical portal, even when its
+        // content retains the original native parent for events and lifetime.
+        let embedded = reading.source_ancestors(ctx, self.id())?.skip(1).any(|id| {
+            reading.matches(ctx, id, "slot", "card-content")
+                || reading.matches(ctx, id, "slot", "popover-content")
+        });
+        self.embedded.set_if_changed(embedded);
         let model = self.model.as_ref().unwrap();
         model.refresh()?;
         if model.queue_focus_layout() {
@@ -474,5 +476,93 @@ pub(super) fn row(direction: Direction) -> FlexDirection {
         FlexDirection::RowReverse
     } else {
         FlexDirection::Row
+    }
+}
+
+#[cfg(test)]
+mod popover_background_tests {
+    use super::*;
+    use crate::{
+        calendar::{CalendarDate, CalendarState},
+        hover_card::{HoverCardContent, HoverCardContentProps},
+        popover::{AnchorRect, PopoverContent, PopoverContentProps},
+        test_frames::idle,
+    };
+    use gfx_ui::{elements::Rect, testing::with_build_context};
+
+    #[component(hierarchy:root {direct nested})]
+    struct Calendars {
+        #[child]
+        root: Rect,
+        #[child]
+        direct: Calendar,
+        #[child]
+        nested: HoverCardContent<Calendar>,
+    }
+
+    #[test]
+    fn popover_calendar_background_follows_only_its_physical_source_ancestors() {
+        with_build_context(|ctx| {
+            let theme = Theme::default();
+            let state = CalendarState::new("2025-10-15".parse::<CalendarDate>().unwrap());
+            let anchor = StateCell::new(Some(AnchorRect {
+                x: 100.,
+                y: 60.,
+                width: 40.,
+                height: 30.,
+            }));
+            let outside = StateCell::new(Some(AnchorRect {
+                x: 520.,
+                y: 160.,
+                width: 40.,
+                height: 30.,
+            }));
+            let mut popup = PopoverContent::<Calendars>::build(ctx).unwrap();
+            popup
+                .configure(ctx, &theme, PopoverContentProps::new(&anchor))
+                .unwrap();
+            let body = popup.body_mut();
+            body.direct
+                .configure(
+                    ctx,
+                    &theme,
+                    &state,
+                    CalendarProps::default(),
+                    CalendarEvents::default(),
+                )
+                .unwrap();
+            body.nested
+                .configure(ctx, &theme, HoverCardContentProps::new(&outside))
+                .unwrap();
+            body.nested
+                .body_mut()
+                .configure(
+                    ctx,
+                    &theme,
+                    &state,
+                    CalendarProps::default(),
+                    CalendarEvents::default(),
+                )
+                .unwrap();
+
+            let alias = Provider::new(ctx, popup.inner.popup.as_ref()).unwrap();
+            let attributes = State::new(Attributes::default());
+            alias.bind(ctx, &attributes).unwrap();
+            let mut embedded = Vec::new();
+            for value in [
+                Attributes::default(),
+                Attributes::default().with("slot", "popover-content"),
+                Attributes::default().with("slot", "custom"),
+            ] {
+                attributes.set(value);
+                idle(popup.as_mut(), ctx, (880., 640.)).unwrap();
+                let body = popup.body_mut();
+                embedded.push((
+                    body.direct.embedded.get_val(),
+                    body.nested.body_mut().embedded.get_val(),
+                ));
+            }
+            assert_eq!(embedded, [(true, false), (true, false), (false, false)]);
+        });
     }
 }

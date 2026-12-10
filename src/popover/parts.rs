@@ -1,5 +1,6 @@
 use crate::{
     bindings::Bindings,
+    data::Provider,
     dialog::DialogContext,
     style::Style,
     theme::{FONT_FAMILY, Theme},
@@ -18,11 +19,14 @@ use gfx_ui::{
 pub struct PopoverHeader<W: Widget + StyleExt + 'static = DynChildren> {
     #[child]
     pub root: W,
+    #[default(None)]
+    _source_slot: Option<Provider>,
     #[default(Bindings::default())]
     bindings: Bindings,
 }
 impl<W: Widget + StyleExt + 'static> PopoverHeader<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self._source_slot = Some(Provider::slot(ctx, self.root.as_ref(), "popover-header")?);
         self.bindings.attach(ctx, self.id())
     }
     pub fn configure(
@@ -54,16 +58,19 @@ impl<W: Widget + StyleExt + 'static> PopoverHeader<W> {
     }
 }
 macro_rules! text_part {
-    ($name:ident,$title:literal) => {
+    ($name:ident, $title:literal, $slot:literal) => {
         #[component(hierarchy:root,initialize:initialize)]
         pub struct $name<W: Widget + StyleExt + 'static = Text> {
             #[child]
             pub root: W,
+            #[default(None)]
+            _source_slot: Option<Provider>,
             #[default(Bindings::default())]
             bindings: Bindings,
         }
         impl<W: Widget + StyleExt + 'static> $name<W> {
             fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+                self._source_slot = Some(Provider::slot(ctx, self.root.as_ref(), $slot)?);
                 self.bindings.attach(ctx, self.id())
             }
             pub fn configure(
@@ -113,5 +120,5 @@ macro_rules! text_part {
         }
     };
 }
-text_part!(PopoverTitle, true);
-text_part!(PopoverDescription, false);
+text_part!(PopoverTitle, true, "popover-title");
+text_part!(PopoverDescription, false, "popover-description");
