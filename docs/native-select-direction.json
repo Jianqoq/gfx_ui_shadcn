@@ -1,0 +1,1472 @@
+{
+  "chromium": "158.0.8127.108",
+  "viewport": {
+    "width": 520,
+    "height": 320
+  },
+  "sources": {
+    "reference/capture-native-select-direction.mjs": "09120f063c490ab80901de186496ee95dd0f3fe076f9f4d16fa6ca4690c550d1",
+    "reference/native-select-placement.html": "fb9799fc3bfe61aa0f6408bc595b5508a33db0c84a12fe6167ca767809dbb72a",
+    "reference/native-select-placement.tsx": "e923bca9e689a91408c4d331e2db4c12ce4c573ac260441993ab7f8d7d63f9b4",
+    "reference/native-selects.tsx": "3f31f66fde14d75bcacb09aff43c3b837d07dff347549ce30cedea2181038164",
+    "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
+    "reference/generated/reference.css": "a88e07677b34416e98b84f85ae45bd8e88521b37c7518534eba1b59c378b4191",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+    "upstream/base/native-select.tsx": "a96068a0bf403eac169f8b1e605f314dd268dde7ee2841ed72ff2b41cd944875",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "tests/fixtures/native-select-cases.json": "14a9f80b2155a62c2dda89e5a417d9ad876a0a983b7681d8925213e465d3e4cb"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "direction": "ltr",
+      "phases": [
+        {
+          "phase": "closed",
+          "owner": {
+            "x": 24,
+            "y": 24,
+            "width": 204,
+            "height": 32
+          },
+          "icon": {
+            "x": 202,
+            "y": 32,
+            "width": 16,
+            "height": 16
+          },
+          "value": "b",
+          "open": false,
+          "events": [],
+          "frame": "docs/screenshots/browser-native-select-direction-nova-light-ltr-closed.png",
+          "sha256": "18be3b436bc83e560f371b2a3bdd1e724d019c837e368c8cf7ccd4204d1b026a",
+          "browser_ink": {
+            "caption": [
+              36,
+              83
+            ],
+            "icon": [
+              206,
+              214
+            ]
+          },
+          "native_ink": {
+            "caption": [
+              36,
+              82
+            ],
+            "icon": [
+              206,
+              213
+            ]
+          },
+          "native_frame": "docs/screenshots/native-select-direction-nova-light-ltr-closed.png",
+          "native_sha256": "cd328abb321217797b3ee534bfb7cd24eab73149112ba960e4a3f44f1df73ca9"
+        },
+        {
+          "phase": "popup",
+          "owner": {
+            "x": 24,
+            "y": 24,
+            "width": 204,
+            "height": 32
+          },
+          "icon": {
+            "x": 202,
+            "y": 32,
+            "width": 16,
+            "height": 16
+          },
+          "value": "b",
+          "open": true,
+          "events": [],
+          "frame": "docs/screenshots/browser-native-select-direction-nova-light-ltr-popup.png",
+          "sha256": "18b226d28f459f7e4546cf668020f741eab5d9de05282a3a6dd33535c55ab56d",
+          "browser_ink": {
+            "caption": [
+              36,
+              83
+            ],
+            "icon": [
+              206,
+              214
+            ],
+            "rows": [
+              [
+                35,
+                72
+              ],
+              [
+                36,
+                83
+              ],
+              [
+                35,
+                79
+              ]
+            ]
+          },
+          "native_ink": {
+            "caption": [
+              36,
+              82
+            ],
+            "icon": [
+              206,
+              213
+            ],
+            "rows": [
+              [
+                35,
+                72
+              ],
+              [
+                36,
+                83
+              ],
+              [
+                36,
+                79
+              ]
+            ]
+          },
+          "native_frame": "docs/screenshots/native-select-direction-nova-light-ltr-popup.png",
+          "native_sha256": "d079441537c79757822b52b93a2f1d3db0eac0283201a8ff57c6e47c22351548"
+        },
+        {
+          "phase": "accepted",
+          "owner": {
+            "x": 24,
+            "y": 24,
+            "width": 204,
+            "height": 32
+          },
+          "icon": {
+            "x": 202,
+            "y": 32,
+            "width": 16,
+            "height": 16
+          },
+          "value": "c",
+          "open": false,
+          "events": [
+            {
+              "kind": "input",
+              "value": "c",
+              "index": 2,
+              "values": [
+                "c"
+              ]
+            },
+            {
+              "kind": "change",
+              "value": "c",
+              "index": 2,
+              "values": [
+                "c"
+              ]
+            }
+          ],
+          "frame": "docs/screenshots/browser-native-select-direction-nova-light-ltr-accepted.png",
+          "sha256": "e79fa4eaf876f01d7863ea1b1aea5e2df5d2c52c8ef9d8ffc4ff2230fc673b5d",
+          "browser_ink": {
+            "caption": [
+              35,
+              79
+            ],
+            "icon": [
+              206,
+              214
+            ]
+          },
+          "native_ink": {
+            "caption": [
+              36,
+              79
+            ],
+            "icon": [
+              206,
+              213
+            ]
+          },
+          "native_frame": "docs/screenshots/native-select-direction-nova-light-ltr-accepted.png",
+          "native_sha256": "ba3d2496781900ba7abb43a7c5da83e82ba35281cf49e63a5ba8e7e7c2771100"
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "direction": "rtl",
+      "phases": [
+        {
+          "phase": "closed",
+          "owner": {
+            "x": 24,
+            "y": 24,
+            "width": 204,
+            "height": 32
+          },
+          "icon": {
+            "x": 202,
+            "y": 32,
+            "width": 16,
+            "height": 16
+          },
+          "value": "b",
+          "open": false,
+          "events": [],
+          "frame": "docs/screenshots/browser-native-select-direction-nova-light-rtl-closed.png",
+          "sha256": "8a41dbe63b9fd5cf50d80e588e14c6ab2f88bfa02741df1a2daa032023954543",
+          "browser_ink": {
+            "caption": [
+              147,
+              194
+            ],
+            "icon": [
+              206,
+              214
+            ]
+          },
+          "native_ink": {
+            "caption": [
+              147,
+              193
+            ],
+            "icon": [
+              206,
+              213
+            ]
+          },
+          "native_frame": "docs/screenshots/native-select-direction-nova-light-rtl-closed.png",
+          "native_sha256": "b355b237184613df3b7820c8e839de9000a062761e6938aa10a4dd39e0502bb2"
+        },
+        {
+          "phase": "popup",
+          "owner": {
+            "x": 24,
+            "y": 24,
+            "width": 204,
+            "height": 32
+          },
+          "icon": {
+            "x": 202,
+            "y": 32,
+            "width": 16,
+            "height": 16
+          },
+          "value": "b",
+          "open": true,
+          "events": [],
+          "frame": "docs/screenshots/browser-native-select-direction-nova-light-rtl-popup.png",
+          "sha256": "cdbfc0bfceecf20ef06c5daf0e38bd5170b4923dc6e6a76d3030b5e6186da6fe",
+          "browser_ink": {
+            "caption": [
+              147,
+              194
+            ],
+            "icon": [
+              206,
+              214
+            ],
+            "rows": [
+              [
+                157,
+                194
+              ],
+              [
+                147,
+                194
+              ],
+              [
+                150,
+                194
+              ]
+            ]
+          },
+          "native_ink": {
+            "caption": [
+              147,
+              193
+            ],
+            "icon": [
+              206,
+              213
+            ],
+            "rows": [
+              [
+                157,
+                194
+              ],
+              [
+                147,
+                193
+              ],
+              [
+                150,
+                194
+              ]
+            ]
+          },
+          "native_frame": "docs/screenshots/native-select-direction-nova-light-rtl-popup.png",
+          "native_sha256": "e847f26805b7e747e5180c4c004febc5a3fba3ad54da581779697f9a2b04c559"
+        },
+        {
+          "phase": "accepted",
+          "owner": {
+            "x": 24,
+            "y": 24,
+            "width": 204,
+            "height": 32
+          },
+          "icon": {
+            "x": 202,
+            "y": 32,
+            "width": 16,
+            "height": 16
+          },
+          "value": "c",
+          "open": false,
+          "events": [
+            {
+              "kind": "input",
+              "value": "c",
+              "index": 2,
+              "values": [
+                "c"
+              ]
+            },
+            {
+              "kind": "change",
+              "value": "c",
+              "index": 2,
+              "values": [
+                "c"
+              ]
+            }
+          ],
+          "frame": "docs/screenshots/browser-native-select-direction-nova-light-rtl-accepted.png",
+          "sha256": "7920aa5f05c65058608b9fef5c0fe70220ec92ef3ce1d7186c606fdb9eaad8eb",
+          "browser_ink": {
+            "caption": [
+              150,
+              194
+            ],
+            "icon": [
+              206,
+              214
+            ]
+          },
+          "native_ink": {
+            "caption": [
+              150,
+              194
+            ],
+            "icon": [
+              206,
+              213
+            ]
+          },
+          "native_frame": "docs/screenshots/native-select-direction-nova-light-rtl-accepted.png",
+          "native_sha256": "42e10e36ab3041299edd499c48ef8b42c759d920a06505056d1ff87acceeaa84"
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "direction": "ltr",
+      "phases": [
+        {
+          "phase": "closed",
+          "owner": {
+            "x": 24,
+            "y": 24,
+            "width": 204,
+            "height": 32
+          },
+          "icon": {
+            "x": 202,
+            "y": 32,
+            "width": 16,
+            "height": 16
+          },
+          "value": "b",
+          "open": false,
+          "events": [],
+          "frame": "docs/screenshots/browser-native-select-direction-nova-dark-ltr-closed.png",
+          "sha256": "6636317af44b875003834e9562353a6ecae645f80a4969faaf6a16a010c3624e",
+          "browser_ink": {
+            "caption": [
+              35,
+              83
+            ],
+            "icon": [
+              206,
+              214
+            ]
+          },
+          "native_ink": {
+            "caption": [
+              36,
+              83
+            ],
+            "icon": [
+              206,
+              213
+            ]
+          },
+          "native_frame": "docs/screenshots/native-select-direction-nova-dark-ltr-closed.png",
+          "native_sha256": "ef18f84125e6152a056d13d65459bcfe2fddb4a9c273b72ed970641a8def55f3"
+        },
+        {
+          "phase": "popup",
+          "owner": {
+            "x": 24,
+            "y": 24,
+            "width": 204,
+            "height": 32
+          },
+          "icon": {
+            "x": 202,
+            "y": 32,
+            "width": 16,
+            "height": 16
+          },
+          "value": "b",
+          "open": true,
+          "events": [],
+          "frame": "docs/screenshots/browser-native-select-direction-nova-dark-ltr-popup.png",
+          "sha256": "8abd3229c28b49647f27090181fc879de892316110de10097600b73b282c9d27",
+          "browser_ink": {
+            "caption": [
+              35,
+              83
+            ],
+            "icon": [
+              206,
+              214
+            ],
+            "rows": [
+              [
+                35,
+                72
+              ],
+              [
+                36,
+                83
+              ],
+              [
+                35,
+                79
+              ]
+            ]
+          },
+          "native_ink": {
+            "caption": [
+              36,
+              83
+            ],
+            "icon": [
+              206,
+              213
+            ],
+            "rows": [
+              [
+                35,
+                72
+              ],
+              [
+                36,
+                83
+              ],
+              [
+                36,
+                79
+              ]
+            ]
+          },
+          "native_frame": "docs/screenshots/native-select-direction-nova-dark-ltr-popup.png",
+          "native_sha256": "6487798cc74f43e5985a660c310fed1a411708955ad3669873c660d8c678a80c"
+        },
+        {
+          "phase": "accepted",
+          "owner": {
+            "x": 24,
+            "y": 24,
+            "width": 204,
+            "height": 32
+          },
+          "icon": {
+            "x": 202,
+            "y": 32,
+            "width": 16,
+            "height": 16
+          },
+          "value": "c",
+          "open": false,
+          "events": [
+            {
+              "kind": "input",
+              "value": "c",
+              "index": 2,
+              "values": [
+                "c"
+              ]
+            },
+            {
+              "kind": "change",
+              "value": "c",
+              "index": 2,
+              "values": [
+                "c"
+              ]
+            }
+          ],
+          "frame": "docs/screenshots/browser-native-select-direction-nova-dark-ltr-accepted.png",
+          "sha256": "b25561496e2884e2642256bb04448735041f55f878739ab0403873bcde5da6a7",
+          "browser_ink": {
+            "caption": [
+              35,
+              80
+            ],
+            "icon": [
+              206,
+              214
+            ]
+          },
+          "native_ink": {
+            "caption": [
+              35,
+              79
+            ],
+            "icon": [
+              206,
+              213
+            ]
+          },
+          "native_frame": "docs/screenshots/native-select-direction-nova-dark-ltr-accepted.png",
+          "native_sha256": "4fa98638a352a49e680e7db82985c44f5ec4dec8ae01fc4af1c28c31d50d9f09"
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "direction": "rtl",
+      "phases": [
+        {
+          "phase": "closed",
+          "owner": {
+            "x": 24,
+            "y": 24,
+            "width": 204,
+            "height": 32
+          },
+          "icon": {
+            "x": 202,
+            "y": 32,
+            "width": 16,
+            "height": 16
+          },
+          "value": "b",
+          "open": false,
+          "events": [],
+          "frame": "docs/screenshots/browser-native-select-direction-nova-dark-rtl-closed.png",
+          "sha256": "91952c9e066db62dd8d758947feb4ac3a94bdbe9a250a4d2bb92b71999b62a52",
+          "browser_ink": {
+            "caption": [
+              146,
+              194
+            ],
+            "icon": [
+              206,
+              214
+            ]
+          },
+          "native_ink": {
+            "caption": [
+              147,
+              193
+            ],
+            "icon": [
+              206,
+              213
+            ]
+          },
+          "native_frame": "docs/screenshots/native-select-direction-nova-dark-rtl-closed.png",
+          "native_sha256": "b63479e03214e59b89b1114a4bbe7475240f2bf0f6b60e495454a1dbc80f0ffd"
+        },
+        {
+          "phase": "popup",
+          "owner": {
+            "x": 24,
+            "y": 24,
+            "width": 204,
+            "height": 32
+          },
+          "icon": {
+            "x": 202,
+            "y": 32,
+            "width": 16,
+            "height": 16
+          },
+          "value": "b",
+          "open": true,
+          "events": [],
+          "frame": "docs/screenshots/browser-native-select-direction-nova-dark-rtl-popup.png",
+          "sha256": "6982be62fb31a0a11d28d8ec229a5b3a45a5d95ac53bed5c6b861749fc9c13c8",
+          "browser_ink": {
+            "caption": [
+              146,
+              194
+            ],
+            "icon": [
+              206,
+              214
+            ],
+            "rows": [
+              [
+                157,
+                194
+              ],
+              [
+                147,
+                194
+              ],
+              [
+                150,
+                194
+              ]
+            ]
+          },
+          "native_ink": {
+            "caption": [
+              147,
+              193
+            ],
+            "icon": [
+              206,
+              213
+            ],
+            "rows": [
+              [
+                157,
+                194
+              ],
+              [
+                147,
+                193
+              ],
+              [
+                150,
+                194
+              ]
+            ]
+          },
+          "native_frame": "docs/screenshots/native-select-direction-nova-dark-rtl-popup.png",
+          "native_sha256": "c1fff4edad81619e465045e90e65b93b96c79d8a6c026a121d664df166e63bc6"
+        },
+        {
+          "phase": "accepted",
+          "owner": {
+            "x": 24,
+            "y": 24,
+            "width": 204,
+            "height": 32
+          },
+          "icon": {
+            "x": 202,
+            "y": 32,
+            "width": 16,
+            "height": 16
+          },
+          "value": "c",
+          "open": false,
+          "events": [
+            {
+              "kind": "input",
+              "value": "c",
+              "index": 2,
+              "values": [
+                "c"
+              ]
+            },
+            {
+              "kind": "change",
+              "value": "c",
+              "index": 2,
+              "values": [
+                "c"
+              ]
+            }
+          ],
+          "frame": "docs/screenshots/browser-native-select-direction-nova-dark-rtl-accepted.png",
+          "sha256": "556d239dfe3c19d2f418ee9eb7e29f1dc578943936a152c64b41b16420e8cd88",
+          "browser_ink": {
+            "caption": [
+              150,
+              194
+            ],
+            "icon": [
+              206,
+              214
+            ]
+          },
+          "native_ink": {
+            "caption": [
+              150,
+              194
+            ],
+            "icon": [
+              206,
+              213
+            ]
+          },
+          "native_frame": "docs/screenshots/native-select-direction-nova-dark-rtl-accepted.png",
+          "native_sha256": "a28936383b87fce5d7763720ccb6d44d5fe9c3918c7b175ac82a008535c534d7"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "direction": "ltr",
+      "phases": [
+        {
+          "phase": "closed",
+          "owner": {
+            "x": 24,
+            "y": 24,
+            "width": 204,
+            "height": 36
+          },
+          "icon": {
+            "x": 202,
+            "y": 34,
+            "width": 16,
+            "height": 16
+          },
+          "value": "b",
+          "open": false,
+          "events": [],
+          "frame": "docs/screenshots/browser-native-select-direction-vega-light-ltr-closed.png",
+          "sha256": "452cacf0bd94322a6e866256c6f1179e3da6396dfe74207dc0b264de0b170a05",
+          "browser_ink": {
+            "caption": [
+              36,
+              83
+            ],
+            "icon": [
+              206,
+              214
+            ]
+          },
+          "native_ink": {
+            "caption": [
+              36,
+              82
+            ],
+            "icon": [
+              206,
+              213
+            ]
+          },
+          "native_frame": "docs/screenshots/native-select-direction-vega-light-ltr-closed.png",
+          "native_sha256": "3ff60c2fdf072c7c5038123a7f14046f54a567c11c91b2b6a2d5a18784ccc8ea"
+        },
+        {
+          "phase": "popup",
+          "owner": {
+            "x": 24,
+            "y": 24,
+            "width": 204,
+            "height": 36
+          },
+          "icon": {
+            "x": 202,
+            "y": 34,
+            "width": 16,
+            "height": 16
+          },
+          "value": "b",
+          "open": true,
+          "events": [],
+          "frame": "docs/screenshots/browser-native-select-direction-vega-light-ltr-popup.png",
+          "sha256": "6b12690b7e480ef0d3aa926553f4fc7c407a2edf22a865d28d7df722ed51cb59",
+          "browser_ink": {
+            "caption": [
+              36,
+              83
+            ],
+            "icon": [
+              206,
+              214
+            ],
+            "rows": [
+              [
+                35,
+                72
+              ],
+              [
+                36,
+                83
+              ],
+              [
+                35,
+                79
+              ]
+            ]
+          },
+          "native_ink": {
+            "caption": [
+              36,
+              82
+            ],
+            "icon": [
+              206,
+              213
+            ],
+            "rows": [
+              [
+                35,
+                72
+              ],
+              [
+                36,
+                83
+              ],
+              [
+                36,
+                79
+              ]
+            ]
+          },
+          "native_frame": "docs/screenshots/native-select-direction-vega-light-ltr-popup.png",
+          "native_sha256": "c90ddf321e68d04d6997a89e3c3d58364967d4c14ec6e6c0fff3149b245c868e"
+        },
+        {
+          "phase": "accepted",
+          "owner": {
+            "x": 24,
+            "y": 24,
+            "width": 204,
+            "height": 36
+          },
+          "icon": {
+            "x": 202,
+            "y": 34,
+            "width": 16,
+            "height": 16
+          },
+          "value": "c",
+          "open": false,
+          "events": [
+            {
+              "kind": "input",
+              "value": "c",
+              "index": 2,
+              "values": [
+                "c"
+              ]
+            },
+            {
+              "kind": "change",
+              "value": "c",
+              "index": 2,
+              "values": [
+                "c"
+              ]
+            }
+          ],
+          "frame": "docs/screenshots/browser-native-select-direction-vega-light-ltr-accepted.png",
+          "sha256": "62866c204d44a07d3405c0287bb1e3895beb291a76d069af85898e021d59849c",
+          "browser_ink": {
+            "caption": [
+              35,
+              79
+            ],
+            "icon": [
+              206,
+              214
+            ]
+          },
+          "native_ink": {
+            "caption": [
+              36,
+              79
+            ],
+            "icon": [
+              206,
+              213
+            ]
+          },
+          "native_frame": "docs/screenshots/native-select-direction-vega-light-ltr-accepted.png",
+          "native_sha256": "e354e948a29d70b7c39d8371fc2a7270a3eeb98b315606f518de4d83e24b554b"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "direction": "rtl",
+      "phases": [
+        {
+          "phase": "closed",
+          "owner": {
+            "x": 24,
+            "y": 24,
+            "width": 204,
+            "height": 36
+          },
+          "icon": {
+            "x": 202,
+            "y": 34,
+            "width": 16,
+            "height": 16
+          },
+          "value": "b",
+          "open": false,
+          "events": [],
+          "frame": "docs/screenshots/browser-native-select-direction-vega-light-rtl-closed.png",
+          "sha256": "d3dbffe2d45ffaf604796e761af6d326bc0fec5e94aea6f9e43514295375e472",
+          "browser_ink": {
+            "caption": [
+              147,
+              194
+            ],
+            "icon": [
+              206,
+              214
+            ]
+          },
+          "native_ink": {
+            "caption": [
+              147,
+              193
+            ],
+            "icon": [
+              206,
+              213
+            ]
+          },
+          "native_frame": "docs/screenshots/native-select-direction-vega-light-rtl-closed.png",
+          "native_sha256": "bac16f356e4794b83ac69d6b7e25d1be0d124d930311ad8e9fd4d897e1067edb"
+        },
+        {
+          "phase": "popup",
+          "owner": {
+            "x": 24,
+            "y": 24,
+            "width": 204,
+            "height": 36
+          },
+          "icon": {
+            "x": 202,
+            "y": 34,
+            "width": 16,
+            "height": 16
+          },
+          "value": "b",
+          "open": true,
+          "events": [],
+          "frame": "docs/screenshots/browser-native-select-direction-vega-light-rtl-popup.png",
+          "sha256": "d8d8fdd4175d27822b2791073d3e28b37b28ebc094c7b56501d964fa9bc880be",
+          "browser_ink": {
+            "caption": [
+              147,
+              194
+            ],
+            "icon": [
+              206,
+              214
+            ],
+            "rows": [
+              [
+                157,
+                194
+              ],
+              [
+                147,
+                194
+              ],
+              [
+                150,
+                194
+              ]
+            ]
+          },
+          "native_ink": {
+            "caption": [
+              147,
+              193
+            ],
+            "icon": [
+              206,
+              213
+            ],
+            "rows": [
+              [
+                157,
+                194
+              ],
+              [
+                147,
+                193
+              ],
+              [
+                150,
+                194
+              ]
+            ]
+          },
+          "native_frame": "docs/screenshots/native-select-direction-vega-light-rtl-popup.png",
+          "native_sha256": "cd9b082fb0a89f852e934167731498da822e797d194184ba374276dfb79369af"
+        },
+        {
+          "phase": "accepted",
+          "owner": {
+            "x": 24,
+            "y": 24,
+            "width": 204,
+            "height": 36
+          },
+          "icon": {
+            "x": 202,
+            "y": 34,
+            "width": 16,
+            "height": 16
+          },
+          "value": "c",
+          "open": false,
+          "events": [
+            {
+              "kind": "input",
+              "value": "c",
+              "index": 2,
+              "values": [
+                "c"
+              ]
+            },
+            {
+              "kind": "change",
+              "value": "c",
+              "index": 2,
+              "values": [
+                "c"
+              ]
+            }
+          ],
+          "frame": "docs/screenshots/browser-native-select-direction-vega-light-rtl-accepted.png",
+          "sha256": "ed488eff8a9d97b255564daa18c1b14d7431c33b70c9788a824e07e8bb0dfe7d",
+          "browser_ink": {
+            "caption": [
+              150,
+              194
+            ],
+            "icon": [
+              206,
+              214
+            ]
+          },
+          "native_ink": {
+            "caption": [
+              150,
+              194
+            ],
+            "icon": [
+              206,
+              213
+            ]
+          },
+          "native_frame": "docs/screenshots/native-select-direction-vega-light-rtl-accepted.png",
+          "native_sha256": "5168808cba81a807928f56f1baf628785a95d5d380bd72a24eca82ef94c05e04"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "direction": "ltr",
+      "phases": [
+        {
+          "phase": "closed",
+          "owner": {
+            "x": 24,
+            "y": 24,
+            "width": 204,
+            "height": 36
+          },
+          "icon": {
+            "x": 202,
+            "y": 34,
+            "width": 16,
+            "height": 16
+          },
+          "value": "b",
+          "open": false,
+          "events": [],
+          "frame": "docs/screenshots/browser-native-select-direction-vega-dark-ltr-closed.png",
+          "sha256": "48fd7b2d5de1855e6ae845122d4719c0f14382221489bc18bc8109af5ae21893",
+          "browser_ink": {
+            "caption": [
+              35,
+              83
+            ],
+            "icon": [
+              206,
+              214
+            ]
+          },
+          "native_ink": {
+            "caption": [
+              36,
+              83
+            ],
+            "icon": [
+              206,
+              213
+            ]
+          },
+          "native_frame": "docs/screenshots/native-select-direction-vega-dark-ltr-closed.png",
+          "native_sha256": "ad0af225db889084041ce259ce47b6dc531e0aaa5e231d3019684f691f3ff611"
+        },
+        {
+          "phase": "popup",
+          "owner": {
+            "x": 24,
+            "y": 24,
+            "width": 204,
+            "height": 36
+          },
+          "icon": {
+            "x": 202,
+            "y": 34,
+            "width": 16,
+            "height": 16
+          },
+          "value": "b",
+          "open": true,
+          "events": [],
+          "frame": "docs/screenshots/browser-native-select-direction-vega-dark-ltr-popup.png",
+          "sha256": "254a88ba497e77f4ca6f1a9e06ebe5cd3930e98019585607cbaca9f0bc426f15",
+          "browser_ink": {
+            "caption": [
+              35,
+              83
+            ],
+            "icon": [
+              206,
+              214
+            ],
+            "rows": [
+              [
+                35,
+                72
+              ],
+              [
+                36,
+                83
+              ],
+              [
+                35,
+                79
+              ]
+            ]
+          },
+          "native_ink": {
+            "caption": [
+              36,
+              83
+            ],
+            "icon": [
+              206,
+              213
+            ],
+            "rows": [
+              [
+                35,
+                72
+              ],
+              [
+                36,
+                83
+              ],
+              [
+                36,
+                79
+              ]
+            ]
+          },
+          "native_frame": "docs/screenshots/native-select-direction-vega-dark-ltr-popup.png",
+          "native_sha256": "c0ea74c092d3668ede52e119f6a3adaf4fb9be1760c305343952cd173fd02937"
+        },
+        {
+          "phase": "accepted",
+          "owner": {
+            "x": 24,
+            "y": 24,
+            "width": 204,
+            "height": 36
+          },
+          "icon": {
+            "x": 202,
+            "y": 34,
+            "width": 16,
+            "height": 16
+          },
+          "value": "c",
+          "open": false,
+          "events": [
+            {
+              "kind": "input",
+              "value": "c",
+              "index": 2,
+              "values": [
+                "c"
+              ]
+            },
+            {
+              "kind": "change",
+              "value": "c",
+              "index": 2,
+              "values": [
+                "c"
+              ]
+            }
+          ],
+          "frame": "docs/screenshots/browser-native-select-direction-vega-dark-ltr-accepted.png",
+          "sha256": "4facfa614b06afe709ac0c22fb138bbec72d109eaa087a146bcd5ee36dbaf82e",
+          "browser_ink": {
+            "caption": [
+              35,
+              80
+            ],
+            "icon": [
+              206,
+              214
+            ]
+          },
+          "native_ink": {
+            "caption": [
+              35,
+              79
+            ],
+            "icon": [
+              206,
+              213
+            ]
+          },
+          "native_frame": "docs/screenshots/native-select-direction-vega-dark-ltr-accepted.png",
+          "native_sha256": "df6c34225f58b3c7e97bbff2b1aa8ab38e2ad7fcdf2a0fb53cf98e7776d8574e"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "direction": "rtl",
+      "phases": [
+        {
+          "phase": "closed",
+          "owner": {
+            "x": 24,
+            "y": 24,
+            "width": 204,
+            "height": 36
+          },
+          "icon": {
+            "x": 202,
+            "y": 34,
+            "width": 16,
+            "height": 16
+          },
+          "value": "b",
+          "open": false,
+          "events": [],
+          "frame": "docs/screenshots/browser-native-select-direction-vega-dark-rtl-closed.png",
+          "sha256": "38e9d984708924cfd8ebf1f9da817ddbe7013860c9e948d7f0ae26c0463dffb0",
+          "browser_ink": {
+            "caption": [
+              146,
+              194
+            ],
+            "icon": [
+              206,
+              214
+            ]
+          },
+          "native_ink": {
+            "caption": [
+              147,
+              193
+            ],
+            "icon": [
+              206,
+              213
+            ]
+          },
+          "native_frame": "docs/screenshots/native-select-direction-vega-dark-rtl-closed.png",
+          "native_sha256": "6cbfb45b2374f65a902c30e7769517fe9409f788eb85f80eb919aecb7c29870e"
+        },
+        {
+          "phase": "popup",
+          "owner": {
+            "x": 24,
+            "y": 24,
+            "width": 204,
+            "height": 36
+          },
+          "icon": {
+            "x": 202,
+            "y": 34,
+            "width": 16,
+            "height": 16
+          },
+          "value": "b",
+          "open": true,
+          "events": [],
+          "frame": "docs/screenshots/browser-native-select-direction-vega-dark-rtl-popup.png",
+          "sha256": "5fd4d1d36fee72374b9ac2d498e7c2394687ecbcd7d2cd274a88611234772503",
+          "browser_ink": {
+            "caption": [
+              146,
+              194
+            ],
+            "icon": [
+              206,
+              214
+            ],
+            "rows": [
+              [
+                157,
+                194
+              ],
+              [
+                147,
+                194
+              ],
+              [
+                150,
+                194
+              ]
+            ]
+          },
+          "native_ink": {
+            "caption": [
+              147,
+              193
+            ],
+            "icon": [
+              206,
+              213
+            ],
+            "rows": [
+              [
+                157,
+                194
+              ],
+              [
+                147,
+                193
+              ],
+              [
+                150,
+                194
+              ]
+            ]
+          },
+          "native_frame": "docs/screenshots/native-select-direction-vega-dark-rtl-popup.png",
+          "native_sha256": "595a7aa15ea27c99bd5a89b9117535bd2a8a453a8e2a38edc3c2b617bef1b7b9"
+        },
+        {
+          "phase": "accepted",
+          "owner": {
+            "x": 24,
+            "y": 24,
+            "width": 204,
+            "height": 36
+          },
+          "icon": {
+            "x": 202,
+            "y": 34,
+            "width": 16,
+            "height": 16
+          },
+          "value": "c",
+          "open": false,
+          "events": [
+            {
+              "kind": "input",
+              "value": "c",
+              "index": 2,
+              "values": [
+                "c"
+              ]
+            },
+            {
+              "kind": "change",
+              "value": "c",
+              "index": 2,
+              "values": [
+                "c"
+              ]
+            }
+          ],
+          "frame": "docs/screenshots/browser-native-select-direction-vega-dark-rtl-accepted.png",
+          "sha256": "e72744ba419d1def8d65bedd072bab5bcdd66099572e35544e00a9083d245a45",
+          "browser_ink": {
+            "caption": [
+              150,
+              194
+            ],
+            "icon": [
+              206,
+              214
+            ]
+          },
+          "native_ink": {
+            "caption": [
+              150,
+              194
+            ],
+            "icon": [
+              206,
+              213
+            ]
+          },
+          "native_frame": "docs/screenshots/native-select-direction-vega-dark-rtl-accepted.png",
+          "native_sha256": "c1847bc17b7aca772f7aed957b5f0c2ca09c69cd7e5de6bd5b7aba6cf5f49cd7"
+        }
+      ]
+    }
+  ],
+  "executable": "58a11e7819d90c39e709334f948a2c5b610131a1bac4be05151047824a25ce3f",
+  "states": 24,
+  "maximum_horizontal_ink_error_px": 1,
+  "native_sources": {
+    "Cargo.lock": "3ba56e73ce4f71859474488065b3afff496b97e155374180b97209574b73fdb6",
+    "src/layout_direction.rs": "e481a4f89c03756df2cef575a9e5488846e21f19599ec303ff89dbe0731d68a5",
+    "src/native_select.rs": "b79567541f8446d9cd746711d8c29f8a02bb81eea6ac112e76a8c0f0ac5aa224",
+    "src/native_select/root.rs": "1fd984145811b5faf295fd18852653b759273a5f402dfe2dee9694a9e4438dd6",
+    "src/native_select/root/skin.rs": "3afaa83441180bdf0566d1f86fdac19d8a242e900712a1b206cf564870e30a2f",
+    "src/native_select/root/layout.rs": "e9b5a9bad83408cd8e7c95e5927a39109b84d16ea76a327b0b874d0fde96eaab",
+    "src/native_select/model.rs": "232cefcfb9e5281094925bb23c2ba3f8c95c47ebf175a31428b8c4706ecdd5f5",
+    "src/native_select/parts.rs": "2dba152c731dfe804369a1ba354d0b52f6f04819d4a521661580ec9d0d888bdf",
+    "examples/native_selects.rs": "a7a36df2bae1f2e7304055fd08c8c011557a14155cfac1335c09cc857f24825f",
+    "examples/support/native_select_direction.rs": "a62f42ffb70eb9da87104c27fc3a8245a6691ada723a366a865590c99fbb88d2",
+    "tools/compare_native_select_direction.py": "dfdbd55cc144a7b86f604b616a14e8ba67ced3f192705b736007bd514e8c910b"
+  },
+  "validation": {
+    "renderer_revision": "8f60bce6c96ef033a9e00900331490e73ef15891",
+    "release_passed": 1929,
+    "release_failed": 0,
+    "release_ignored": 8,
+    "release_suites": 194,
+    "format_check": true,
+    "strict_release_all_targets_clippy": true
+  }
+}

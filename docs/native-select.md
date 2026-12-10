@@ -26,6 +26,31 @@ The library and affected integrations passed 1,051 Release tests, with one opt-i
 The independent source consumer built and ran the copied components. A direct `add native-select`
 installation also resolved the shared Windows scrollbar source.
 
+## Inherited layout direction
+
+The closed control uses the pinned recipe's physical horizontal padding and chevron placement.
+Its text inherits the authored paragraph direction. The popup takes its inline-start inset from
+the physical start padding of the owner: 10px in LTR and 32px in RTL, with a 2px inline-end inset.
+This follows the [Chromium picker configuration](https://raw.githubusercontent.com/chromium/chromium/fb096c0011f9d50f0a264a9376420cdea9c421e3/third_party/blink/renderer/core/html/forms/internal_popup_menu.cc)
+and [option layout](https://raw.githubusercontent.com/chromium/chromium/fb096c0011f9d50f0a264a9376420cdea9c421e3/third_party/blink/renderer/core/html/forms/resources/list_picker.js).
+
+The retained options and group label use the live direction of the control. Previously the
+option layout and group indent were bound to the left, so the closed caption could follow an RTL
+scope while popup and inline rows still started on the left. The inline listbox retains its 2px
+option padding. Its group indent follows inline start. The regression flips a mounted control
+from LTR to RTL and back through closed, popup and inline modes, checking actual text positions,
+selected value and option identity.
+
+Eight Windows DX12 profiles cover both directions in Nova and Vega light and dark. Across 24
+closed, open and accepted states, the caption, chevron and popup row ink bounds differ from
+Chromium by at most 1px horizontally. Owner geometry, selected values and input/change
+notifications agree in every state. [Direction comparison](native-select-direction.json) ·
+[Native RTL popup](screenshots/native-select-direction-vega-dark-rtl-popup.png) ·
+[Chromium RTL popup](screenshots/browser-native-select-direction-vega-dark-rtl-popup.png)
+
+The direction follow-up passes 1,929 workspace Release tests with eight existing ignores.
+Formatting and strict all-target Release Clippy pass.
+
 ## State and actual selectedness
 
 NativeSelectState::default() supplies ordinary native automatic selection. `single(value)` and
@@ -453,6 +478,11 @@ place its own popup window outside the browser content area and use different pl
 small work areas. The Windows adapter exposes SelectionItem for options, while Chromium also
 exposes Invoke.
 
+In a separate Vega dark RTL probe with 40 options at 14px, Chromium places the popup rail on
+the left and extends the popup 7px left of the owner. The native long popup currently starts at
+the owner's left edge and places its rail on the right. The direction matrix covers
+three-option popups.
+
 Custom system colors, other display scales, touch, other operating systems, unrestricted font
 and group raster comparisons, and intermediate native wheel easing remain outside these captures.
 
@@ -465,6 +495,7 @@ node reference/capture-native-select-scroll.mjs
 node reference/capture-native-select-popup.mjs
 node reference/capture-native-select-placement.mjs
 node reference/capture-native-select-placement.mjs --long
+node reference/capture-native-select-direction.mjs
 node reference/capture-native-select-accessibility.mjs
 node reference/capture-native-select-uia.mjs
 cargo test --release --locked --features dx12 --test native_select --test native_select_dynamic --test native_select_metrics --test native_select_accessibility
@@ -478,6 +509,7 @@ python tools/check_native_select_captures.py
 python tools/check_native_select_popup_captures.py
 python tools/compare_native_select_placement.py --capture --executable <release-native_selects.exe>
 python tools/compare_native_select_long.py --capture --executable <release-native_selects.exe>
+python tools/compare_native_select_direction.py --capture --executable <release-native_selects.exe>
 # Real Windows UIA selection regression; the unfiltered gate additionally audits pending Invoke aliases.
 node tools/check_native_select_uia.mjs --scene '^(?!invoke-)'
 # --geometry additionally rejects the recorded remaining wrapper baseline difference.

@@ -1,10 +1,159 @@
 //! Intrinsic sizing survives the zero-height measurement host and retained option changes.
 use super::*;
-use crate::{native_select::NativeSelectOptionProps, test_frames as frames};
+use crate::{
+    layout_direction::{LayoutDirection, LayoutDirectionProvider},
+    native_select::{
+        NativeSelectOptGroup, NativeSelectOptGroupProps, NativeSelectOption,
+        NativeSelectOptionProps,
+    },
+    test_frames as frames,
+};
 use gfx_ui::{
+    elements::TextSelection,
     input::{Key, ModifiersState, NamedKey},
+    lib::cosmic_text::Cursor,
     testing::with_build_context,
 };
+
+#[component(hierarchy:root {select})]
+struct DirectionScene {
+    #[child]
+    root: LayoutDirectionProvider<Rect>,
+    #[child]
+    select: NativeSelect<DirectionRows>,
+}
+
+#[component(hierarchy:root {a b c group})]
+struct DirectionRows {
+    #[child]
+    root: Rect,
+    #[child]
+    a: NativeSelectOption,
+    #[child]
+    b: NativeSelectOption,
+    #[child]
+    c: NativeSelectOption,
+    #[child]
+    group: NativeSelectOptGroup<GroupRows>,
+}
+
+#[component(hierarchy:root {option})]
+struct GroupRows {
+    #[child]
+    root: Rect,
+    #[child]
+    option: NativeSelectOption,
+}
+
+fn line_extent(text: &Text, len: usize) -> (f32, f32) {
+    let line = text
+        .range_rects(TextSelection::new(
+            Some(Cursor::new(0, 0)),
+            Some(Cursor::new(0, len)),
+        ))
+        .unwrap()[0];
+    (line.0, line.0 + line.2)
+}
+
+#[test]
+fn native_select_text_follows_live_inline_direction_in_each_display_mode() {
+    with_build_context(|ctx| {
+        ctx.font_system
+            .db_mut()
+            .load_font_data(crate::theme::FONT_INTER.to_vec());
+        let mut scene = DirectionScene::build(ctx).unwrap();
+        let theme = Theme::default();
+        let direction = StateCell::new(LayoutDirection::Ltr);
+        scene.root.configure(ctx, &direction).unwrap();
+        scene.root.width(pct(100.)).height(pct(100.));
+        theme.provide_text_style(ctx, scene.id()).unwrap();
+        let state = NativeSelectState::single("b");
+        scene
+            .select
+            .configure(
+                ctx,
+                &theme,
+                &state,
+                NativeSelectProps::default(),
+                NativeSelectEvents::default(),
+            )
+            .unwrap();
+        scene
+            .select
+            .position(absolute())
+            .inset_left(px(24.))
+            .inset_top(px(24.))
+            .width(px(204.));
+        let owner = scene.select.context();
+        let rows = scene.select.body_mut();
+        for (row, label, value) in [
+            (&mut rows.a, "Apple", "a"),
+            (&mut rows.b, "Banana", "b"),
+            (&mut rows.c, "Cherry", "c"),
+        ] {
+            row.configure(ctx, &owner, NativeSelectOptionProps::new(value, label))
+                .unwrap();
+        }
+        rows.group
+            .configure(
+                ctx,
+                &owner,
+                NativeSelectOptGroupProps {
+                    label: "Citrus",
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        rows.group
+            .body_mut()
+            .option
+            .configure(ctx, &owner, NativeSelectOptionProps::new("lemon", "Lemon"))
+            .unwrap();
+        let option_id = rows.a.id();
+        let size = (520., 320.);
+        frames::idle(scene.as_mut(), ctx, size).unwrap();
+        let caption_clip = scene.select.inner.value_clip.get_base().world_bounds();
+        let icon = scene.select.inner.arrow.get_base().world_bounds();
+        let caption = &scene.select.inner.value;
+        assert!((line_extent(caption, 6).0 - caption_clip.x0 as f32).abs() < 0.03);
+
+        direction.set(LayoutDirection::Rtl);
+        frames::idle(scene.as_mut(), ctx, size).unwrap();
+        let caption = &scene.select.inner.value;
+        let right = line_extent(caption, 6).1;
+        assert!(
+            (right - caption_clip.x1 as f32).abs() < 0.03,
+            "RTL caption should finish at {}, found {right}",
+            caption_clip.x1
+        );
+        assert_eq!(scene.select.inner.arrow.get_base().world_bounds(), icon);
+        assert_eq!(owner.snapshot().unwrap().value, "b");
+
+        scene.select.model.toggle_open().unwrap();
+        frames::idle(scene.as_mut(), ctx, size).unwrap();
+        let rows = scene.select.body_mut();
+        assert!((line_extent(&rows.a.text, 5).1 - caption_clip.x1 as f32).abs() < 0.03);
+        assert_eq!(rows.a.id(), option_id);
+        owner.close().unwrap();
+
+        state.multiple.set(true);
+        frames::idle(scene.as_mut(), ctx, size).unwrap();
+        let rows = scene.select.body_mut();
+        let bounds = rows.a.root.get_base().world_bounds();
+        assert!((line_extent(&rows.a.text, 5).1 - (bounds.x1 - 2.) as f32).abs() < 0.03);
+        let group_right = rows.group.root.get_base().world_bounds().x1 as f32;
+        assert!((line_extent(&rows.group.heading, 6).1 - (group_right - 2.)).abs() < 0.03);
+        let grouped = &rows.group.body_mut().option.text;
+        assert!((line_extent(grouped, 5).1 - (group_right - 18.)).abs() < 0.03);
+        assert_eq!(owner.snapshot().unwrap().value, "b");
+
+        direction.set(LayoutDirection::Ltr);
+        frames::idle(scene.as_mut(), ctx, size).unwrap();
+        let rows = scene.select.body_mut();
+        assert!((line_extent(&rows.a.text, 5).0 - (bounds.x0 + 2.) as f32).abs() < 0.03);
+        assert_eq!(rows.a.id(), option_id);
+    });
+}
 
 #[test]
 fn an_open_popup_follows_its_anchor_to_the_side_with_room() {

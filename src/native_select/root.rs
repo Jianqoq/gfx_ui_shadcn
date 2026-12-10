@@ -5,7 +5,13 @@ mod scroll_events;
 mod semantics;
 mod skin;
 use super::{NativeSelectContext, NativeSelectEvents, NativeSelectState, model::Model};
-use crate::{bindings::Bindings, interaction::Control, native_alias::native_alias, theme::Theme};
+use crate::{
+    bindings::Bindings,
+    interaction::Control,
+    layout_direction::{LayoutDirectionReading, use_layout_direction},
+    native_alias::native_alias,
+    theme::Theme,
+};
 use gfx_ui::{
     Brush, Color,
     build::{
@@ -86,6 +92,7 @@ pub struct NativeSelect<W: Widget + StyleExt + 'static = DynChildren> {
     #[widget_trace]
     inner: Box<Surface<W>>,
     model: Model,
+    direction: LayoutDirectionReading,
     bindings: Bindings,
     interaction: Control,
     intrinsic: StateCell<Dimension>,
@@ -100,6 +107,7 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
     fn construct(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
         let mut inner = Surface::<W>::build(ctx)?;
         let model = Model::new(ctx, inner.root.as_ref())?;
+        let direction = use_layout_direction(ctx, inner.root.as_ref())?;
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
         let rail = rail::PopupRail::default();
@@ -108,6 +116,7 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
         Ok(Box::new(Self {
             inner,
             model,
+            direction,
             bindings,
             interaction: Control::default(),
             intrinsic: StateCell::new(Dimension::length(0.)),
@@ -139,6 +148,10 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
         self.inner.surface.drop_events(ctx)?;
         self.inner.list.root.drop_events(ctx)?;
         let view = self.model.view();
+        let direction = view.direction.clone();
+        self.bindings.watch(&self.direction.source(), move |value| {
+            direction.set_if_changed(value.unwrap_or_default());
+        });
         self.inner
             .root
             .width(Dimension::fit_content())
@@ -230,6 +243,7 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
         self.interaction.state.clone()
     }
     fn prepare(&mut self, ctx: &mut BuildContext, visible: bool) -> gfx_ui::errors::Result<bool> {
+        self.direction.prepare(ctx)?;
         // DynChildren commits nested optgroup options while preparing descendants. Applying a
         // default before that commit falsely selected an outside fallback and lost the default.
         let visible = self.inner.before_compute_layout(ctx, visible)?;

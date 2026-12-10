@@ -1,6 +1,6 @@
 //! The option and optgroup are real retained native parts, with native system Canvas colors.
 use super::{
-    NativeSelectContext,
+    CONTROL_PADDING_LEFT, CONTROL_PADDING_RIGHT, NativeSelectContext,
     model::{Group, Node},
 };
 use crate::{bindings::Bindings, owner::Owner};
@@ -9,7 +9,7 @@ use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{DynChildren, Rect, Text},
     layout::StyleExt,
-    lib::taffy::LengthPercentageAuto,
+    lib::taffy::{LengthPercentage, LengthPercentageAuto},
     macros::component,
     prelude::*,
     semantics::SemanticRole,
@@ -108,12 +108,12 @@ impl NativeSelectOption {
                 .filter(|s| !super::selection::normalize(s).is_empty())
                 .unwrap_or(props.text),
         );
+        let direction = model.view().direction;
         self.root
             .width(pct(100.))
             .min_width(px(0.))
             .flex_shrink(0.)
-            .pad_left(px(2.))
-            .pad_right(px(2.))
+            .layout_direction(&direction)
             .accessible_name(text.clone())
             .activation_keys(gfx_ui::interaction::ActivationKeys::None);
         // The browser popup is a separate native list with accessible target padding, not
@@ -139,14 +139,28 @@ impl NativeSelectOption {
             }
         });
         self.root.pad_top(&block).pad_bottom(&block);
-        self.root
-            .pad_left(&self.bindings.cell([multiple.dependency()], move || {
-                gfx_ui::lib::taffy::LengthPercentage::length(if multiple.get_val() {
+        // The browser picker takes its inline-start padding from the owner's physical
+        // start side. The inline multiple listbox uses symmetric 2px option padding.
+        let input = [multiple.dependency(), direction.dependency()];
+        let left = self.bindings.cell(input.clone(), {
+            let multiple = multiple.clone();
+            let direction = direction.clone();
+            move || {
+                LengthPercentage::length(if multiple.get_val() || direction.get_val().is_rtl() {
                     2.
                 } else {
-                    10.
+                    CONTROL_PADDING_LEFT
                 })
-            }));
+            }
+        });
+        let right = self.bindings.cell(input, move || {
+            LengthPercentage::length(if !multiple.get_val() && direction.get_val().is_rtl() {
+                CONTROL_PADDING_RIGHT
+            } else {
+                2.
+            })
+        });
+        self.root.pad_left(&left).pad_right(&right);
         self.text.visible(!text.is_empty());
         self.text
             .text(text)
@@ -340,6 +354,7 @@ impl<W: Widget + StyleExt + 'static> NativeSelectOptGroup<W> {
         }
         let group = Group::new(ctx, self.root.as_mut(), &model, props)?;
         let label = super::selection::normalize(props.label);
+        let direction = model.view().direction;
         self.root
             .width(pct(100.))
             .flex_shrink(0.)
@@ -360,14 +375,32 @@ impl<W: Widget + StyleExt + 'static> NativeSelectOptGroup<W> {
         self.label
             .width(pct(100.))
             .flex_shrink(0.)
+            .layout_direction(&direction)
             .pad_left(px(2.))
             .pad_right(px(2.))
             .pad_bottom(px(1.));
         self.body
             .width(pct(100.))
             .flex_direction(flex_column())
-            .gap(px(0.))
-            .pad_left(px(16.));
+            .gap(px(0.));
+        let left = self.bindings.cell([direction.dependency()], {
+            let direction = direction.clone();
+            move || {
+                LengthPercentage::length(if direction.get_val().is_rtl() {
+                    0.
+                } else {
+                    16.
+                })
+            }
+        });
+        let right = self.bindings.cell([direction.dependency()], move || {
+            LengthPercentage::length(if direction.get_val().is_rtl() {
+                16.
+            } else {
+                0.
+            })
+        });
+        self.body.pad_left(&left).pad_right(&right);
         ctx.provide_default_text_style(
             self.id(),
             self.bindings.value([group.disabled().dependency()], {

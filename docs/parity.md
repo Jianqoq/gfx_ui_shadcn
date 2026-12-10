@@ -559,7 +559,7 @@ component to verified parity.
 | menubar | verified | src/menubar.rs | 8 | 50 |
 | message-scroller | verified | src/message_scroller.rs | 9 | 10 |
 | message | verified | src/message.rs | 7 | 13 |
-| native-select | verified | src/native_select.rs | 23 | 47 |
+| native-select | verified | src/native_select.rs | 26 | 50 |
 | navigation-menu | verified | src/navigation_menu.rs | 11 | 19 |
 | pagination | verified | src/pagination.rs | 5 | 12 |
 | popover | verified | src/popover.rs | 15 | 11 |

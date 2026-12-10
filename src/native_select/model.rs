@@ -19,7 +19,7 @@ use super::{
     NativeSelectEvent, NativeSelectEvents, NativeSelectFormSnapshot, NativeSelectState,
     NativeSelectValue, selection::Selection,
 };
-use crate::bindings::Bindings;
+use crate::{bindings::Bindings, layout_direction::LayoutDirection};
 use gfx_ui::{
     build::{BuildContext, Widget},
     ids::ElementId,
@@ -48,6 +48,7 @@ pub(super) struct View {
     pub required: StateCell<bool>,
     pub invalid: StateCell<bool>,
     pub focused: StateCell<bool>,
+    pub direction: StateCell<LayoutDirection>,
 }
 #[derive(Clone)]
 struct Configuration {

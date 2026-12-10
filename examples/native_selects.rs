@@ -1,4 +1,6 @@
 //! Actual native HTML-select recipe paint and keyboard actions, driven by official-source cases.
+#[path = "support/native_select_direction.rs"]
+mod direction;
 #[path = "support/native_select_fixture.rs"]
 mod fixture;
 #[path = "support/native_select_long.rs"]
@@ -17,6 +19,7 @@ use gfx_ui_shadcn::{
         macros::{app, component},
         semantics::AutomationValue,
     },
+    layout_direction::{LayoutDirection, LayoutDirectionProvider},
     style::Style,
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme},
 };
@@ -33,7 +36,7 @@ fn selection() -> (String, String, String) {
 #[component(hierarchy:root)]
 struct Scene {
     #[child]
-    root: fixture::Case,
+    root: LayoutDirectionProvider<fixture::Case>,
 }
 impl WidgetInit for Scene {
     type Args<'a> = ();
@@ -62,21 +65,32 @@ impl WidgetInit for Scene {
                 Style::Nova
             },
         );
-        self.root
-            .root
+        let capture_direction = direction::profile()?;
+        let authored_direction =
+            capture_direction.or_else(|| (spec["dir"] == "rtl").then_some(LayoutDirection::Rtl));
+        if let Some(direction) = authored_direction {
+            self.root.configure(ctx, direction)?;
+        }
+        let case = &mut self.root.root;
+        case.root
             .surface_mut()
             .color(theme.tokens.get_val().background);
-        self.root.configure(ctx, &theme, spec)?;
+        case.configure(ctx, &theme, spec)?;
         if let Some(font) = long_font {
-            long::set_font(ctx, &self.root.select, font)?;
+            long::set_font(ctx, &case.select, font)?;
         }
         if let Some((_, top)) = placement::edge()? {
-            placement::place(&mut self.root.select, top);
+            placement::place(&mut case.select, top);
+        } else if authored_direction.is_some() {
+            placement::place(&mut case.select, 24.);
+        }
+        if capture_direction.is_some() {
+            use gfx_ui::{layout::StyleExt, prelude::px};
+            case.select.width(px(204.));
         }
         if popup.is_some() {
-            let changes = self.root.popup_mutations.clone();
-            self.root
-                .root
+            let changes = case.popup_mutations.clone();
+            case.root
                 .surface_mut()
                 .on_set_value_requested(ctx, move |event| {
                     let AutomationValue::Text(op) = &event.event.value else {
@@ -92,8 +106,7 @@ impl WidgetInit for Scene {
             use gfx_ui::build::Widget;
             use gfx_ui::layout::StyleExt;
             use gfx_ui::prelude::*;
-            self.root
-                .root
+            case.root
                 .handle()
                 .push_with::<gfx_ui::elements::Rect, _>(|sink, _| {
                     // Programmatic focus transfer exercises real Blurred delivery without adding ink.
@@ -161,6 +174,9 @@ fn parse_key(chord: &str) -> (Key, ModifiersState) {
     )
 }
 async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
+    if let Some(direction) = direction::profile()? {
+        return direction::capture(&ui, direction).await;
+    }
     if let Some(font) = long::font()? {
         return long::capture(&ui, font).await;
     }
@@ -352,7 +368,7 @@ async fn capture_scroll(ui: &UiAutomation) -> anyhow::Result<Vec<Value>> {
 fn main() -> anyhow::Result<()> {
     let (width, height) = if long::font()?.is_some() {
         long::VIEWPORT
-    } else if placement::edge()?.is_some() {
+    } else if placement::edge()?.is_some() || direction::profile()?.is_some() {
         placement::VIEWPORT
     } else {
         (760, 540)

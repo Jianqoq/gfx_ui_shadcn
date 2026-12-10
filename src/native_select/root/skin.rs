@@ -1,5 +1,6 @@
 //! Official recipe paint is independent of native selection and popup lifecycle.
 use super::*;
+use crate::native_select::{CONTROL_PADDING_LEFT, CONTROL_PADDING_RIGHT};
 pub(super) fn apply<W: Widget + StyleExt + WidgetTraceNode + 'static>(
     s: &mut NativeSelect<W>,
     ctx: &mut BuildContext,
@@ -34,8 +35,8 @@ pub(super) fn apply<W: Widget + StyleExt + WidgetTraceNode + 'static>(
             })
         }))
         .border_widths(BorderWidths::all(1.))
-        .pad_left(px(10.))
-        .pad_right(px(32.))
+        .pad_left(px(CONTROL_PADDING_LEFT))
+        .pad_right(px(CONTROL_PADDING_RIGHT))
         .pad_top(&padding)
         .pad_bottom(&padding);
     s.inner
@@ -84,8 +85,8 @@ pub(super) fn apply<W: Widget + StyleExt + WidgetTraceNode + 'static>(
     s.inner
         .value_clip
         .position(absolute())
-        .inset_left(px(10.))
-        .inset_right(px(32.))
+        .inset_left(px(CONTROL_PADDING_LEFT))
+        .inset_right(px(CONTROL_PADDING_RIGHT))
         .inset_top(pct(50.))
         .height(px(20.))
         .translate(Affine::translate((0., -10.)))

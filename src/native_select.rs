@@ -2,6 +2,8 @@
 const POPUP_ROWS: i64 = 20;
 const POPUP_OPTION_MIN_HEIGHT: f32 = 24.;
 const POPUP_OPTION_BLOCK_PADDING: f32 = 4.;
+const CONTROL_PADDING_LEFT: f32 = 10.;
+const CONTROL_PADDING_RIGHT: f32 = 32.;
 
 mod selection;
 mod state;
