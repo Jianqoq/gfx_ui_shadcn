@@ -5,14 +5,15 @@ use gfx_ui_shadcn::{
     gfx_ui::{
         self,
         build::{BuildContext, Widget},
-        elements::{Rect, Text},
+        elements::{Rect, Text, TextSelection},
         layout::StyleExt,
+        lib::cosmic_text::Cursor,
         macros::component,
         motion::MotionPolicy,
         prelude::*,
         semantics::SemanticRole,
         testing::with_build_context,
-        var::StateCell,
+        var::{State, StateCell},
     },
     hover_card::*,
     theme::{FONT_INTER, Theme},
@@ -193,6 +194,78 @@ fn only_a_real_open_cycle_mounts_and_remounts_the_lazy_content_factory() {
         state.open.set(true);
         frames::idle(scene.as_mut(), ctx, (960.0, 720.0)).unwrap();
         assert_eq!(calls.get(), 2);
+    });
+}
+#[test]
+fn a_wrapped_native_link_uses_the_line_at_the_actual_placement_side() {
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        let mut scene = Scene::build(ctx).unwrap();
+        let state = HoverCardState::new(true);
+        let calls = Rc::new(Cell::new(0));
+        configure(scene.as_mut(), ctx, &state, calls.clone()).unwrap();
+        let label = "Review the documentation for updates and fixes.";
+        scene.trigger.width(px(145.0));
+        scene
+            .trigger
+            .inner
+            .label
+            .width(px(145.0))
+            .font_size(14.0)
+            .text(label.to_owned());
+        let seen = Rc::new(Cell::new(None));
+        let measured = seen.clone();
+        let offsets = State::new(PositionOffsets::default().with_side(move |placement| {
+            measured.set(Some((placement.side, placement.anchor)));
+            4.0
+        }));
+        let theme = Theme::default();
+        theme.motion.set(MotionPolicy::Instant);
+        scene
+            .card
+            .configure::<Text, _>(
+                ctx,
+                &theme,
+                &state,
+                HoverCardProps {
+                    offsets: Some(&offsets),
+                    ..Default::default()
+                },
+                HoverCardEvents::default(),
+                move |content, _, _| {
+                    calls.set(calls.get() + 1);
+                    content.inner.popup.automation_id("popup");
+                    content.body_mut().text("Preview".to_owned());
+                    Ok(())
+                },
+            )
+            .unwrap();
+        for (top, side) in [(80.0, Side::Bottom), (665.0, Side::Top)] {
+            scene.trigger.inset_top(px(top));
+            let snapshot = frames::idle(scene.as_mut(), ctx, (960.0, 720.0)).unwrap();
+            assert!(snapshot.unique_node_by_automation_id("popup").is_some());
+            let lines = scene
+                .trigger
+                .inner
+                .label
+                .inline_range_geometry(
+                    TextSelection::new(Some(Cursor::new(0, 0)), Some(Cursor::new(0, label.len()))),
+                    ctx.font_system,
+                )
+                .unwrap()
+                .into_window_rects();
+            assert!(lines.len() > 1, "fixture needs a wrapped link: {lines:?}");
+            assert_ne!(lines.first().unwrap().2, lines.last().unwrap().2);
+            let (placement_side, size) = seen.get().unwrap();
+            assert_eq!(placement_side, side);
+            let (first, last) = (lines.first().unwrap(), lines.last().unwrap());
+            let expected = if side == Side::Top { first } else { last };
+            assert!(
+                (size.width - f64::from(expected.2)).abs() < 0.01,
+                "{size:?}"
+            );
+            assert!((size.height - f64::from(last.1 + last.3 - first.1)).abs() < 0.01);
+        }
     });
 }
 #[test]

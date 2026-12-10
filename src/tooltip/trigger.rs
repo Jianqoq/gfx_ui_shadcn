@@ -86,7 +86,7 @@ fn after<W: DialogAction, P: Clone + 'static>(
     value: &mut TooltipTrigger<W, P>,
     _: &mut SceneCtx,
 ) -> gfx_ui::errors::Result<bool> {
-    value.native.after(value.inner.as_ref());
+    value.native.after(value.inner.as_ref(), None);
     Ok(false)
 }
 fn hit<W: DialogAction, P: Clone + 'static>(

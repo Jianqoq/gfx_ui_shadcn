@@ -15,6 +15,7 @@ fn model() -> (Model<()>, ElementId) {
             disabled: StateCell::new(false),
             expanded: StateCell::new(false),
             anchor_clipped: None,
+            inline_lines: None,
             geometry: Some(StateCell::new(Some(AnchorRect {
                 x: 100.0,
                 y: 80.0,

@@ -59,15 +59,18 @@ impl<P: Clone + 'static> TriggerState<P> {
         }
         Ok(visible)
     }
-    pub fn after(&self, inner: &impl Widget) {
+    pub fn after(&self, inner: &impl Widget, inline_bounds: Option<AnchorRect>) {
         if self.visible {
-            let b = inner.get_base().world_bounds();
-            self.geometry.set_if_changed(Some(AnchorRect {
-                x: b.x0,
-                y: b.y0,
-                width: b.width(),
-                height: b.height(),
-            }));
+            let bounds = inline_bounds.unwrap_or_else(|| {
+                let b = inner.get_base().world_bounds();
+                AnchorRect {
+                    x: b.x0,
+                    y: b.y0,
+                    width: b.width(),
+                    height: b.height(),
+                }
+            });
+            self.geometry.set_if_changed(Some(bounds));
         }
     }
     pub fn events(&self, events: DialogActionEvents) -> ButtonEvents {

@@ -53,6 +53,7 @@ pub(super) struct Hover {
     over_trigger: Option<ElementId>,
     over_touch_trigger: Option<ElementId>,
     over_popup: bool,
+    entry_point: Option<(f32, f32)>,
     last_point: Option<(f64, f64)>,
     corridor: Option<crate::hover_corridor::Corridor>,
     popup: Option<AnchorRect>,

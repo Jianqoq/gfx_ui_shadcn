@@ -5,14 +5,19 @@ use super::{
     lifecycle::{Factory, Lifecycle},
     state,
 };
-use crate::{bindings::Bindings, button::ButtonEvents, theme::Theme};
+use crate::{
+    anchored::{InlineAnchor, InlineLines, InlinePoint},
+    bindings::Bindings,
+    button::ButtonEvents,
+    theme::Theme,
+};
 use gfx_ui::{
     build::BuildContext,
     ids::ElementId,
     interaction::{PointerDevice, component_event::ActivationSource},
     layout::LayoutTreeScope,
     semantics::SemanticsHandle,
-    var::{StateCell, batch},
+    var::{State, StateCell, batch},
 };
 use std::{
     cell::{Cell, RefCell},
@@ -26,6 +31,7 @@ pub(super) struct Trigger<P: Clone + 'static> {
     pub disabled: StateCell<bool>,
     pub expanded: StateCell<bool>,
     pub geometry: Option<StateCell<Option<crate::anchored::AnchorRect>>>,
+    pub inline_lines: Option<State<Option<InlineLines>>>,
     pub anchor_clipped: Option<StateCell<bool>>,
     pub hover: Option<StateCell<super::hover::PopoverHoverOptions>>,
 }
@@ -36,6 +42,8 @@ pub(super) struct Inner<P: Clone + 'static> {
     pub hover: RefCell<super::hover::Hover>,
     pub passive: super::passive::Passive,
     pub anchor: StateCell<Option<crate::anchored::AnchorRect>>,
+    pub inline_anchor: State<Option<InlineAnchor>>,
+    pub inline_point: Cell<Option<(ElementId, InlinePoint)>>,
     pub anchor_clipped: StateCell<bool>,
     pub close_parts: RefCell<HashMap<ElementId, u64>>,
     pub generation: Cell<u64>,
@@ -70,6 +78,8 @@ impl<P: Clone + 'static> Default for Model<P> {
             hover: RefCell::default(),
             passive: super::passive::Passive::default(),
             anchor: StateCell::new(None),
+            inline_anchor: State::new(None),
+            inline_point: Cell::new(None),
             anchor_clipped: StateCell::new(false),
             close_parts: RefCell::default(),
             generation: Cell::new(0),
@@ -238,8 +248,44 @@ impl<P: Clone + 'static> DialogContext<P> {
             entry.anchor_clipped = clipped.cloned();
             entry.lease
         };
+        let update = self.anchor_update(id, lease);
+        let geometry_changed = update.clone();
+        bindings.watch(source, move |_| geometry_changed());
+        if let Some(clipped) = clipped {
+            bindings.watch(clipped, move |_| update());
+        }
+        model.publish_anchor();
+        Ok(())
+    }
+    pub(crate) fn register_inline_lines(
+        &self,
+        ctx: &BuildContext,
+        id: ElementId,
+        source: &State<Option<InlineLines>>,
+        bindings: &Bindings,
+    ) -> anyhow::Result<()> {
+        let model = self.validate(ctx)?;
+        let lease = {
+            let mut entries = model.0.triggers.borrow_mut();
+            let entry = entries.get_mut(&id).ok_or_else(|| {
+                anyhow::anyhow!("Hover Card inline anchor is not a registered trigger")
+            })?;
+            entry.inline_lines = Some(source.clone());
+            entry.lease
+        };
+        let update = self.anchor_update(id, lease);
+        let watch = source.watch(update);
+        bindings.on_retire(move || drop(watch));
+        model.publish_anchor();
+        Ok(())
+    }
+    pub(crate) fn inline_anchor(&self) -> Option<State<Option<InlineAnchor>>> {
+        let model = self.model().ok()?;
+        (model.0.kind.get() == super::PopupKind::HoverCard).then(|| model.0.inline_anchor.clone())
+    }
+    fn anchor_update(&self, id: ElementId, lease: u64) -> impl Fn() + Clone + 'static {
         let context = self.clone();
-        let update = move || {
+        move || {
             if let Ok(model) = context.model()
                 && model
                     .0
@@ -251,14 +297,7 @@ impl<P: Clone + 'static> DialogContext<P> {
             {
                 model.publish_anchor();
             }
-        };
-        let geometry_changed = update.clone();
-        bindings.watch(source, move |_| geometry_changed());
-        if let Some(clipped) = clipped {
-            bindings.watch(clipped, move |_| update());
         }
-        model.publish_anchor();
-        Ok(())
     }
     pub fn close_events(&self) -> ButtonEvents {
         let context = self.clone();
@@ -340,7 +379,7 @@ impl<P: Clone + 'static> Model<P> {
             return;
         }
         let id = self.state().trigger.get_val();
-        let (bounds, clipped) = {
+        let (bounds, clipped, inline) = {
             let triggers = self.0.triggers.borrow();
             id.and_then(|id| triggers.get(&id))
                 .map(|trigger| {
@@ -350,6 +389,14 @@ impl<P: Clone + 'static> Model<P> {
                             .anchor_clipped
                             .as_ref()
                             .is_some_and(StateCell::get_val),
+                        trigger.inline_lines.as_ref().and_then(|lines| {
+                            let lines = lines.get_ref().clone()?;
+                            let point =
+                                self.0.inline_point.get().and_then(|(owner, point)| {
+                                    (Some(owner) == id).then_some(point)
+                                });
+                            Some(InlineAnchor { lines, point })
+                        }),
                     )
                 })
                 .unwrap_or_default()
@@ -357,6 +404,7 @@ impl<P: Clone + 'static> Model<P> {
         batch(|| {
             self.0.anchor.set_if_changed(bounds);
             self.0.anchor_clipped.set_if_changed(clipped);
+            self.0.inline_anchor.set_if_changed(inline);
         });
     }
     pub fn dismiss_reason(
@@ -668,6 +716,7 @@ impl<P: Clone + 'static> Model<P> {
                 disabled,
                 expanded: expanded.clone(),
                 geometry: None,
+                inline_lines: None,
                 anchor_clipped: None,
                 hover: None,
             },
@@ -800,6 +849,7 @@ mod tests {
                     disabled: StateCell::new(false),
                     expanded: StateCell::new(false),
                     geometry: None,
+                    inline_lines: None,
                     anchor_clipped: None,
                     hover: None,
                 },

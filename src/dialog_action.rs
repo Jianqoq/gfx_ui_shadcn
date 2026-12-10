@@ -2,6 +2,7 @@
 use crate::{button::ButtonEvents, theme::Theme};
 use gfx_ui::{
     build::{BuildContext, Widget},
+    elements::{Text, TextSelection},
     layout::StyleExt,
     var::StateCell,
 };
@@ -16,6 +17,11 @@ pub struct DialogActionState<'a> {
 pub trait DialogAction: Widget + StyleExt + 'static {
     type Props<'a>;
     fn disabled(props: &Self::Props<'_>) -> StateCell<bool>;
+    /// Opt an inline Hover Card action into placement and pointer hits on its prepared
+    /// text fragments. Supply the source range of the actual link, independent of selection.
+    fn inline_anchor_source(&self) -> Option<(&Text, TextSelection)> {
+        None
+    }
     fn configure_action(
         self: &mut Box<Self>,
         ctx: &mut BuildContext,

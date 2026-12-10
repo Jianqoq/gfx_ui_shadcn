@@ -164,6 +164,7 @@ impl Scene {
             (&mut self.trigger, "trigger", "Preview A", 100.0, 80.0),
             (&mut self.second, "second", "Preview B", 700.0, 520.0),
         ] {
+            let inline = kind == "inline" && id == "trigger";
             let count = navigation.clone();
             let log = self.navigations.clone();
             trigger.configure(
@@ -172,7 +173,7 @@ impl Scene {
                 &self.card.context(),
                 HoverCardTriggerProps {
                     action: HoverCardLinkProps {
-                        label,
+                        label: if inline { super::inline::LABEL } else { label },
                         href: if kind == "placeholder" {
                             None
                         } else {
@@ -187,6 +188,8 @@ impl Scene {
                     options: HoverCardTriggerOptions {
                         delay: if kind == "timed-close" {
                             std::time::Duration::ZERO
+                        } else if inline {
+                            std::time::Duration::from_millis(220)
                         } else {
                             std::time::Duration::from_millis(600)
                         },
@@ -201,6 +204,21 @@ impl Scene {
                     Ok(ChangeDecision::Accept)
                 }),
             )?;
+            if inline {
+                trigger
+                    .position(absolute())
+                    .inset_left(px(280.0))
+                    .inset_top(px(super::inline::top()))
+                    .width(px(188.0))
+                    .automation_id(id);
+                trigger
+                    .inner
+                    .label
+                    .width(px(188.0))
+                    .font_size(14.0)
+                    .line_height(20.0);
+                continue;
+            }
             trigger
                 .position(absolute())
                 .inset_left(px(x))

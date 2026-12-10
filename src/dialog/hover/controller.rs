@@ -186,15 +186,10 @@ impl<P: Clone + 'static> Model<P> {
                     && h.over_trigger == Some(task.id)
                     && (!self.state().open.get_val()
                         || self.state().trigger.get_val() != Some(task.id));
+                let entry_point = h.entry_point;
                 drop(h);
                 if allowed {
-                    self.request(
-                        true,
-                        DialogChangeReason::TriggerHover,
-                        Some(task.id),
-                        None,
-                        None,
-                    )?;
+                    self.request_hover_open(task.id, entry_point)?;
                 }
             }
             TaskKind::Close => {
@@ -242,6 +237,50 @@ impl<P: Clone + 'static> Model<P> {
         self.0.kind.get() == PopupKind::HoverCard && pointer.device() == PointerDevice::Touch
     }
 
+    fn sample_inline_point(&self, id: ElementId, point: (f32, f32)) {
+        let triggers = self.0.triggers.borrow();
+        let sample = triggers
+            .get(&id)
+            .and_then(|trigger| trigger.inline_lines.as_ref())
+            .and_then(|source| {
+                source
+                    .get_ref()
+                    .as_ref()
+                    .map(|lines| (id, lines.sample(point)))
+            });
+        // The root consumes this sample only when opening. Movement over another line of
+        // an already-open trigger must not reposition it or restart the opening timer.
+        self.0.inline_point.set(sample);
+    }
+    fn record_inline_point(&self, id: ElementId, point: (f32, f32)) {
+        if self.0.kind.get() == PopupKind::HoverCard {
+            let state = self.0.state.borrow();
+            if !state.open.get_val() || state.trigger.get_val() != Some(id) {
+                self.sample_inline_point(id, point);
+            }
+        }
+    }
+    fn request_hover_open(
+        &self,
+        id: ElementId,
+        entry_point: Option<(f32, f32)>,
+    ) -> anyhow::Result<()> {
+        if self.0.kind.get() == PopupKind::HoverCard
+            && self
+                .0
+                .inline_point
+                .get()
+                .is_none_or(|(owner, _)| owner != id)
+            && let Some(point) = entry_point
+        {
+            // A focus event can clear the sample while the hover opening is still pending.
+            // Preview Card's delayed hover proposal falls back to the original entry event.
+            self.sample_inline_point(id, point);
+        }
+        self.request(true, DialogChangeReason::TriggerHover, Some(id), None, None)?;
+        Ok(())
+    }
+
     fn track_touch_hover(&self, trigger: Option<ElementId>) {
         // Base PreviewCard accepts mouse-like motion (including pen). Windows can send the
         // touch-promoted hover through the same hit path. Remember that target so the
@@ -268,6 +307,7 @@ impl<P: Clone + 'static> Model<P> {
             self.track_touch_hover(Some(id));
             return Ok(());
         }
+        self.record_inline_point(id, pointer.position);
         {
             let mut h = self.0.hover.borrow_mut();
             h.cancel_timer();
@@ -275,6 +315,7 @@ impl<P: Clone + 'static> Model<P> {
             h.over_touch_trigger = None;
             h.over_trigger = Some(id);
             h.over_popup = false;
+            h.entry_point = Some(pointer.position);
             h.last_point = Some((pointer.position.0.into(), pointer.position.1.into()));
             h.blocked = false;
         }
@@ -283,7 +324,7 @@ impl<P: Clone + 'static> Model<P> {
         let reenter = matches!(self.0.lifecycle.phase.get(), DialogStatus::Exiting)
             && self.0.lifecycle.reason.get() == DialogChangeReason::TriggerHover;
         if (open && other) || (!open && (reenter || options.delay.is_zero())) {
-            self.request(true, DialogChangeReason::TriggerHover, Some(id), None, None)?;
+            self.request_hover_open(id, Some(pointer.position))?;
         }
         if self.0.kind.get() == PopupKind::HoverCard
             && !open
@@ -373,6 +414,8 @@ impl<P: Clone + 'static> Model<P> {
             }
             if self.0.hover.borrow().over_trigger != Some(id) {
                 self.hover_enter(id, pointer)?;
+            } else {
+                self.record_inline_point(id, pointer.position);
             }
             let Some((_, options)) = self.hover_entry(id) else {
                 return Ok(());

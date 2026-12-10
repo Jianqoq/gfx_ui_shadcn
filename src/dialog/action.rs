@@ -293,6 +293,20 @@ impl DialogAction for crate::prose::TextLink {
     fn disabled(_: &Self::Props<'_>) -> StateCell<bool> {
         StateCell::new(false)
     }
+    fn inline_anchor_source(
+        &self,
+    ) -> Option<(&gfx_ui::elements::Text, gfx_ui::elements::TextSelection)> {
+        use gfx_ui::{elements::TextSelection, lib::cosmic_text::Cursor};
+        let buffer = self.label.get_buffer();
+        let last = buffer.lines.len().checked_sub(1)?;
+        Some((
+            &self.label,
+            TextSelection::new(
+                Some(Cursor::new(0, 0)),
+                Some(Cursor::new(last, buffer.lines[last].text().len())),
+            ),
+        ))
+    }
     fn configure_action(
         self: &mut Box<Self>,
         ctx: &mut BuildContext,

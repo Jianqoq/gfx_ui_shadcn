@@ -1,8 +1,10 @@
 //! Native geometry from the pinned Base/Floating UI positioning pipeline, without a DOM runtime.
+mod inline;
 mod placement;
 #[cfg(test)]
 mod tests;
 use crate::direction::Direction;
+pub(crate) use inline::{InlineAnchor, InlineLines, InlinePoint};
 #[cfg(test)]
 pub(crate) use placement::resolve_arrow;
 pub(crate) use placement::{Collision, FlipTrace, ResolveInput, resolve_dropdown};

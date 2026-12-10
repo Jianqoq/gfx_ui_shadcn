@@ -416,6 +416,7 @@ impl<P: Clone + 'static> Model<P> {
         l.dismiss_options.set(None);
         l.scope_options.set(None);
         self.0.popup_semantics.borrow_mut().take();
+        self.0.inline_point.take();
         l.phase.set(DialogStatus::Closed);
         l.animation_done.set(None);
         if l.opened.replace(false) {

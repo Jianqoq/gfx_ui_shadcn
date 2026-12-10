@@ -294,12 +294,15 @@ impl<P: Clone + 'static> PassiveLink<P> {
         })
     }
     pub fn focus(&self, visible: bool, from_trigger: bool) -> anyhow::Result<()> {
-        if !visible {
-            return Ok(());
-        }
         let Some(model) = self.model() else {
             return Ok(());
         };
+        if model.0.inline_point.take().is_some() {
+            model.publish_anchor();
+        }
+        if !visible {
+            return Ok(());
+        }
         if model.0.passive.blocked.get() == Some(self.id) {
             return Ok(());
         }
@@ -423,6 +426,7 @@ mod tests {
                 disabled: StateCell::new(false),
                 expanded: StateCell::new(false),
                 geometry: None,
+                inline_lines: None,
                 anchor_clipped: None,
                 hover: None,
             },
@@ -472,6 +476,7 @@ mod tests {
                 disabled: StateCell::new(false),
                 expanded: StateCell::new(false),
                 geometry: None,
+                inline_lines: None,
                 anchor_clipped: None,
                 hover: None,
             },

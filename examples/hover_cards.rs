@@ -3,6 +3,8 @@
 mod capture;
 #[path = "support/hover_card_fixture.rs"]
 mod fixture;
+#[path = "support/hover_card_inline.rs"]
+mod inline;
 use gfx_ui_shadcn::{
     gfx_ui::{
         app::{AppRunner, Window, WindowConfig, WindowFlags},
@@ -27,6 +29,7 @@ fn kind() -> &'static str {
         "placeholder" => "placeholder",
         "timed-close" => "timed-close",
         "focus-switch" => "focus-switch",
+        "inline" => "inline",
         _ => "default",
     }
 }
@@ -226,7 +229,14 @@ fn main() -> anyhow::Result<()> {
     .load_fonts(&[FONT_INTER]);
     if std::env::var_os("SHADCN_CAPTURE").is_some() {
         std::fs::create_dir_all("artifacts")?;
-        window = window.spawn_automation_test(1, scenario());
+        window = window.spawn_automation_test(
+            1,
+            if kind() == "inline" {
+                inline::scenario()
+            } else {
+                scenario()
+            },
+        );
     }
     AppRunner::new(Demo { window }).run(())
 }

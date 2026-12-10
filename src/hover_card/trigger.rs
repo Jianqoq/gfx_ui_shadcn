@@ -1,6 +1,7 @@
 //! A source-native anchor (or authored render action) with entry and focus opening delays.
 use super::HoverCardContext;
 use crate::{
+    anchored::{AnchorRect, InlineLines},
     dialog::{DialogAction, DialogActionState, PassiveTriggerOptions},
     native_alias::native_alias,
     passive_trigger::TriggerState,
@@ -8,9 +9,12 @@ use crate::{
 };
 use gfx_ui::{
     build::{BuildContext, Widget},
+    elements::{TextRangeGeometry, TextSelection},
+    ids::ElementId,
+    lib::peniko::kurbo::Affine,
     macros::WidgetTrace,
     scene::scene_ctx::SceneCtx,
-    var::StateCell,
+    var::{State, StateCell, batch},
 };
 use std::time::{Duration, Instant};
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -57,26 +61,97 @@ pub struct HoverCardTrigger<W: DialogAction = crate::prose::TextLink, P: Clone +
     #[widget_trace]
     pub inner: Box<W>,
     native: TriggerState<P>,
+    inline: InlineGeometry,
+}
+
+#[derive(Default)]
+struct InlineGeometry {
+    key: Option<(ElementId, u64, Affine, TextSelection)>,
+    hits: Option<TextRangeGeometry>,
+    bounds: Option<AnchorRect>,
+    lines: State<Option<InlineLines>>,
+}
+
+impl InlineGeometry {
+    fn clear(&mut self) {
+        self.key = None;
+        self.hits = None;
+        self.bounds = None;
+        self.lines.set_if_changed(None);
+    }
+
+    fn update(&mut self, action: &impl DialogAction, ctx: &mut SceneCtx) -> Option<AnchorRect> {
+        let source = action.inline_anchor_source().and_then(|(text, range)| {
+            let key = text.with_prepared_layout(|prepared| {
+                (
+                    text.id(),
+                    prepared.revision(),
+                    prepared.content_to_window(),
+                    range,
+                )
+            })?;
+            Some((text, key))
+        });
+        let key = source.as_ref().map(|(_, key)| *key);
+        if self.key != key {
+            self.key = key;
+            let geometry = source.and_then(|(text, (_, _, _, range))| {
+                text.inline_range_geometry(range, ctx.build_context().font_system)
+            });
+            let lines = geometry.as_ref().and_then(|geometry| {
+                InlineLines::new(
+                    geometry
+                        .clone()
+                        .into_window_rects()
+                        .into_iter()
+                        .map(|(x, y, width, height)| AnchorRect {
+                            x: x.into(),
+                            y: y.into(),
+                            width: width.into(),
+                            height: height.into(),
+                        })
+                        .collect(),
+                )
+            });
+            self.hits = geometry.filter(|_| lines.is_some());
+            self.bounds = lines.as_ref().map(InlineLines::bounds);
+            self.lines.set_if_changed(lines);
+        }
+        self.bounds
+    }
 }
 fn build<W: DialogAction, P: Clone + 'static>(
     ctx: &mut BuildContext,
 ) -> gfx_ui::errors::Result<Box<HoverCardTrigger<W, P>>> {
     let inner = W::build(ctx)?;
     let native = TriggerState::new(ctx, inner.as_ref())?;
-    Ok(Box::new(HoverCardTrigger { inner, native }))
+    Ok(Box::new(HoverCardTrigger {
+        inner,
+        native,
+        inline: InlineGeometry::default(),
+    }))
 }
 fn before<W: DialogAction, P: Clone + 'static>(
     value: &mut HoverCardTrigger<W, P>,
     ctx: &mut BuildContext,
     visible: bool,
 ) -> gfx_ui::errors::Result<bool> {
-    value.native.before(ctx, &mut value.inner, visible)
+    batch(|| {
+        let visible = value.native.before(ctx, &mut value.inner, visible)?;
+        if !visible {
+            value.inline.clear();
+        }
+        Ok(visible)
+    })
 }
 fn after<W: DialogAction, P: Clone + 'static>(
     value: &mut HoverCardTrigger<W, P>,
-    _: &mut SceneCtx,
+    ctx: &mut SceneCtx,
 ) -> gfx_ui::errors::Result<bool> {
-    value.native.after(value.inner.as_ref());
+    batch(|| {
+        let bounds = value.inline.update(value.inner.as_ref(), ctx);
+        value.native.after(value.inner.as_ref(), bounds);
+    });
     Ok(false)
 }
 fn hit<W: DialogAction, P: Clone + 'static>(
@@ -85,6 +160,14 @@ fn hit<W: DialogAction, P: Clone + 'static>(
     point: (f32, f32),
     clip: Option<&gfx_ui::interaction::spatial_index::ClipRegion>,
 ) -> gfx_ui::errors::Result<bool> {
+    if value
+        .inline
+        .hits
+        .as_ref()
+        .is_some_and(|geometry| !geometry.contains_point(point))
+    {
+        return Ok(false);
+    }
     value.inner.hit_test(out, point, clip)
 }
 native_alias!([<W:DialogAction,P:Clone+'static>] HoverCardTrigger<W,P> => W,build:build,before:before,hit:hit,after:after);
@@ -141,6 +224,9 @@ impl<W: DialogAction, P: Clone + 'static> HoverCardTrigger<W, P> {
         context
             .base
             .register_anchor(ctx, self.id(), &self.native.geometry, None, b)?;
+        context
+            .base
+            .register_inline_lines(ctx, self.id(), &self.inline.lines, b)?;
         let source = accepted.clone();
         let hover = b.cell([source.dependency()], move || {
             let value = source.get_val();

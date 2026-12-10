@@ -169,6 +169,7 @@ impl<W: Widget + StyleExt + 'static, R: PanelRecipe> AnchoredPanel<W, R> {
         theme: &Theme,
         props: R::Props<'_>,
     ) -> gfx_ui::errors::Result<()> {
+        self.layout.inline_anchor = None;
         self.configure_viewport(ctx, theme, R::anchored(props), None)?;
         self.layout.set_keep_open_without_anchor(false);
         Ok(())
@@ -288,6 +289,7 @@ impl<
         sources: crate::dialog::SurfaceSources<'_>,
         config: &Self::Config,
     ) -> gfx_ui::errors::Result<()> {
+        self.layout.inline_anchor = context.inline_anchor();
         self.configure_viewport(
             ctx,
             theme,

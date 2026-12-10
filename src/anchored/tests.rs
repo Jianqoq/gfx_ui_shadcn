@@ -40,6 +40,67 @@ fn align(s: &str) -> Align {
         _ => panic!("invalid fixture align"),
     }
 }
+
+#[test]
+fn preview_card_flips_using_the_first_line_of_an_indented_browser_reference() {
+    // Measured with pinned Chromium/Base UI, with "Visit " before the link on its first row.
+    for (top, point, expected) in [
+        (161.0, Some((375.0, 169.0)), (262.0, 182.0, Side::Bottom)),
+        (161.0, Some((300.0, 209.0)), (204.0, 222.0, Side::Bottom)),
+        (161.0, None, (204.0, 222.0, Side::Bottom)),
+        (641.0, None, (262.0, 525.0, Side::Top)),
+    ] {
+        let lines = InlineLines::new(vec![
+            AnchorRect {
+                x: 312.359375,
+                y: top,
+                width: 147.28125,
+                height: 17.0,
+            },
+            AnchorRect {
+                x: 280.0,
+                y: top + 20.0,
+                width: 120.859375,
+                height: 17.0,
+            },
+            AnchorRect {
+                x: 280.0,
+                y: top + 40.0,
+                width: 95.265625,
+                height: 17.0,
+            },
+        ])
+        .unwrap();
+        let anchor = lines.bounds();
+        let inline = InlineAnchor {
+            point: point.map(|point| lines.sample(point)),
+            lines,
+        };
+        let result = ResolveInput {
+            anchor,
+            inline: Some(&inline),
+            size: (256.0, 112.0),
+            viewport: (960.0, 720.0),
+            position: Position {
+                align_offset: 4.0,
+                ..Default::default()
+            },
+            direction: Direction::Ltr,
+            flow: Direction::Ltr,
+            arrow: ArrowGeometry {
+                size: (0.0, 0.0),
+                client: (256.0, 112.0),
+            },
+            collision: Collision::Popup,
+            offsets: None,
+            preferred_side: None,
+        }
+        .resolve()
+        .unwrap()
+        .placement;
+        assert_eq!((result.x.round(), result.y.round(), result.side), expected);
+    }
+}
 #[test]
 fn native_positioning_matches_the_pinned_floating_ui_pipeline_including_edges_rtl_and_degenerate_anchors()
  {
@@ -337,6 +398,7 @@ fn computed_offsets_follow_the_official_positioner_through_flips_and_resize() {
                 });
             let result = ResolveInput {
                 anchor,
+                inline: None,
                 size,
                 viewport: (328.0, 234.0),
                 position: requested,
@@ -406,6 +468,7 @@ fn optional_offsets_override_only_their_axis_and_reject_nonfinite_values() {
     let solve = |offsets| {
         ResolveInput {
             anchor,
+            inline: None,
             size: (80.0, 42.0),
             viewport: (328.0, 234.0),
             position,
@@ -484,6 +547,7 @@ fn measured_menu_offsets_match_browser_flips_and_available_height() {
                 .find_map(|_| {
                     let result = ResolveInput {
                         anchor,
+                        inline: None,
                         size: (width, height),
                         viewport: (328.0, 234.0),
                         position: Position {

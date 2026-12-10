@@ -4,8 +4,8 @@ pub(crate) use inputs::AnchoredInputs;
 
 use crate::{
     anchored::{
-        AnchorRect, ArrowGeometry, Collision, FlipTrace, Placement, Position, PositionOffsets,
-        ResolveInput, Side,
+        AnchorRect, ArrowGeometry, Collision, FlipTrace, InlineAnchor, Placement, Position,
+        PositionOffsets, ResolveInput, Side,
     },
     bindings::Bindings,
     direction::{Direction, DirectionReading, use_direction},
@@ -62,6 +62,7 @@ struct SizingInputs {
     direction: Direction,
     flow: Direction,
     offset_revision: Option<u64>,
+    inline_revision: Option<u64>,
     preferred_side: Option<Side>,
 }
 
@@ -82,6 +83,7 @@ pub(crate) struct AnchoredLayout {
     entry_slide_open: Option<StateCell<bool>>,
     keep_open_without_anchor: StateCell<bool>,
     anchor_clipped: StateCell<bool>,
+    pub inline_anchor: Option<State<Option<InlineAnchor>>>,
     pub bounds: StateCell<Option<AnchorRect>>,
 }
 impl AnchoredLayout {
@@ -113,6 +115,7 @@ impl AnchoredLayout {
             entry_slide_open: None,
             keep_open_without_anchor: StateCell::new(false),
             anchor_clipped: StateCell::new(false),
+            inline_anchor: None,
             bounds: StateCell::new(None),
         })
     }
@@ -276,6 +279,8 @@ impl AnchoredLayout {
         let collision = self.collision;
         let offsets = props.offsets.cloned();
         let offset_dependency = offsets.as_ref().map(State::dependency);
+        let inline = self.inline_anchor.clone();
+        let inline_dependency = inline.as_ref().map(State::dependency);
         let sizing = self.sizing.clone();
         let lazy_side = self.lazy_side.clone();
         let open_dependency = lazy_side.as_ref().map(|lazy| lazy.open.dependency());
@@ -291,6 +296,7 @@ impl AnchoredLayout {
             ]
             .into_iter()
             .chain(offset_dependency)
+            .chain(inline_dependency)
             .chain(open_dependency),
             move || {
                 let open = lazy_side.as_ref().is_none_or(|lazy| lazy.open.get_val());
@@ -310,6 +316,7 @@ impl AnchoredLayout {
                     let value = source.get_ref();
                     (!value.is_empty()).then(|| (source.revision(), value.clone()))
                 });
+                let inline_value = inline.as_ref().and_then(|source| source.get_ref().clone());
                 // Numeric positioning is already observable before layout. Callbacks need
                 // measured dimensions; a legitimate measured zero is still delivered.
                 let (width, height) = match s.get_val() {
@@ -319,6 +326,7 @@ impl AnchoredLayout {
                 };
                 let input = ResolveInput {
                     anchor,
+                    inline: inline_value.as_ref(),
                     size: (width.into(), height.into()),
                     viewport: (viewport_width.into(), viewport_height.into()),
                     position: p.get_val(),
@@ -340,6 +348,7 @@ impl AnchoredLayout {
                         direction: input.direction,
                         flow: input.flow,
                         offset_revision: callbacks.as_ref().map(|(revision, _)| *revision),
+                        inline_revision: inline.as_ref().map(State::revision),
                         preferred_side: input.preferred_side,
                     };
                     let resume = sizing.resume.replace(false);

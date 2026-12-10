@@ -113,13 +113,44 @@ arms hover opening. Keyboard focus and genuine mouse re-entry open with their re
 reasons. The final executable and source hashes are in the touch report. The renderer pin is
 2d754c6cfee47a941af27a28e0cc21226139992e. [Touch acceptance evidence](hover-card-touch.json)
 
+## Wrapped trigger placement
+
+A single root rectangle used to include the unpainted area beside short lines and supply the
+same width to every position. A wrapped `HoverCardLink` now uses the prepared font-content
+fragments for pointer hits and positioning. The existing hover transaction remembers the last
+line sampled before opening and retains that line through pointer movement. Focus clears the
+sample. A hover already scheduled before focus can still use its original entry point.
+Without a pointer sample, Top aligns to the first line and Bottom aligns to the last, even
+after a collision flip. Both use the full vertical span. Left and Right use the rows sharing
+the outward edge.
+This also supplies the selected reference dimensions to custom offset callbacks.
+
+Custom `HoverCardAction` implementations can return a prepared `Text` and its link's source range
+through `inline_anchor_source`. Rectangular actions preserve their existing layout and hits.
+Reflow refreshes the fragment cache through the renderer's prepared revision and transform.
+Sampling a pointer uses cached fragments and the existing hover observer.
+
+The Chromium 158.0.8127.108 fixture covers pointer entry and movement, pending hover followed
+by focus, keyboard focus and flipping above the last viewport rows. All 96 popup rectangle
+fields from the 24 actual Windows DX12 scenarios match Chromium exactly across Nova and Vega
+in both modes. The native run also checks an exposed first-line hit after opening from the last
+line and verifies that hovering the gap beside the short line stays closed. A solver regression
+uses an indented first line to check candidate-specific reference selection.
+[Browser fixture](../tests/fixtures/hover-card-inline-browser.json)
+
+```powershell
+node reference/capture-hover-card-inline.mjs
+cargo build --release --locked --features dx12 --example hover_cards
+# SHADCN_CAPTURE=1; SHADCN_KIND=inline; SHADCN_STYLE=nova|vega; SHADCN_MODE=light|dark
+# SHADCN_INLINE_CASE=hover-first|hover-last|hover-move|hover-focus|focus-bottom|focus-flip
+```
+
 ## Remaining differences
 
-The native trigger positions from a single layout rectangle. Inline anchors split across multiple
-line boxes still need source-equivalent positioning. Further coverage includes nested floating
-trees, extra clipping ancestors, advanced render and handle compositions, real pen hardware,
-reduced motion, transient frames, high DPI and other desktop platforms. Glyph rasterization
-differs between the Windows renderer and Chromium even when their measured boxes agree.
+Further coverage includes nested floating trees, extra clipping ancestors, advanced render
+and handle compositions, real pen hardware, reduced motion, transient frames, high DPI and
+other desktop platforms. Glyph rasterization differs between the Windows renderer and Chromium
+even when their measured boxes agree.
 
 
 ## Current measured checkpoint

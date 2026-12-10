@@ -189,6 +189,7 @@ pub(crate) enum Collision {
 }
 pub(crate) struct ResolveInput<'a> {
     pub anchor: AnchorRect,
+    pub inline: Option<&'a super::InlineAnchor>,
     pub size: (f64, f64),
     pub viewport: (f64, f64),
     pub position: Position,
@@ -212,6 +213,7 @@ pub(crate) fn resolve_arrow(
 ) -> Result<ArrowPlacement, GeometryError> {
     ResolveInput {
         anchor: a,
+        inline: None,
         size: s,
         viewport: v,
         position: p,
@@ -247,6 +249,7 @@ impl Collision {
     ) -> Result<ArrowPlacement, GeometryError> {
         ResolveInput {
             anchor: a,
+            inline: None,
             size: s,
             viewport: v,
             position: p,
@@ -275,7 +278,8 @@ impl ResolveInput<'_> {
 
 fn resolve(input: ResolveInput<'_>, flip: &mut FlipTrace) -> Result<ArrowPlacement, GeometryError> {
     let ResolveInput {
-        anchor: a,
+        anchor: bounds,
+        inline,
         size: s,
         viewport: v,
         position: p,
@@ -286,6 +290,7 @@ fn resolve(input: ResolveInput<'_>, flip: &mut FlipTrace) -> Result<ArrowPlaceme
         offsets,
         preferred_side,
     } = input;
+    let a = bounds;
     let inputs = [
         a.x,
         a.y,
@@ -395,7 +400,7 @@ fn resolve(input: ResolveInput<'_>, flip: &mut FlipTrace) -> Result<ArrowPlaceme
         Side::Right => pad[3] += 1.0,
         _ => {}
     }
-    let fit = |candidate, offsets, (x, y)| {
+    let fit = |a, candidate, offsets, (x, y)| {
         if context_menu {
             (
                 clamp(pad[3], x, v.0 - pad[1] - s.0),
@@ -409,7 +414,9 @@ fn resolve(input: ResolveInput<'_>, flip: &mut FlipTrace) -> Result<ArrowPlaceme
     let before = p.align == Align::Center;
     let mut candidate = flip.candidate.unwrap_or(initial);
     let mut resets = 0;
-    let (selected, p, raw) = loop {
+    let (selected, p, raw, a) = loop {
+        // The source inline middleware chooses a new reference after each placement flip.
+        let a = inline.map_or(bounds, |reference| reference.rect(candidate.side));
         let position = if let Some(offsets) = offsets {
             offsets.resolve(
                 p,
@@ -425,7 +432,7 @@ fn resolve(input: ResolveInput<'_>, flip: &mut FlipTrace) -> Result<ArrowPlaceme
         };
         let raw = coordinates(a, s, candidate, position, rtl);
         let point = if before {
-            fit(candidate, position, raw)
+            fit(a, candidate, position, raw)
         } else {
             raw
         };
@@ -438,7 +445,7 @@ fn resolve(input: ResolveInput<'_>, flip: &mut FlipTrace) -> Result<ArrowPlaceme
             return Err(GeometryError::Overflow);
         }
         if over.iter().all(|n| *n <= 0.0) || resets == 50 {
-            break (candidate, position, raw);
+            break (candidate, position, raw, a);
         }
         let considered = || flip.with_current(candidate, over);
         if let Some(&next) = candidates.get(flip.index + 1)
@@ -468,13 +475,13 @@ fn resolve(input: ResolveInput<'_>, flip: &mut FlipTrace) -> Result<ArrowPlaceme
             })
             .map_or(initial, |(candidate, _)| candidate);
         if winner == candidate {
-            break (candidate, position, raw);
+            break (candidate, position, raw, a);
         }
         candidate = winner;
         resets += 1;
     };
     flip.candidate = Some(selected);
-    let (mut x, mut y) = fit(selected, p, raw);
+    let (mut x, mut y) = fit(a, selected, p, raw);
     // Client boxes can be integer CSS pixels while the measured floating rect stays fractional.
     let vertical = selected.side.vertical();
     let actual_length = if vertical { s.0 } else { s.1 };
@@ -517,7 +524,7 @@ fn resolve(input: ResolveInput<'_>, flip: &mut FlipTrace) -> Result<ArrowPlaceme
         } else {
             y += delta;
         }
-        (x, y) = fit(selected, p, (x, y));
+        (x, y) = fit(a, selected, p, (x, y));
         arrow = clamp(min_padding, center_at(x, y), max);
     }
     let arrow_center = arrow + arrow_length / 2.0;
