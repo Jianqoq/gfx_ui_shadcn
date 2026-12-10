@@ -58,7 +58,7 @@ struct List<W: Widget + StyleExt + 'static> {
     #[child]
     pub rail: ScrollBarY,
 }
-#[component(hierarchy:root {surface {measure_host {measurement group_measurement grouped_measurement} value_clip {value}} list ring arrow})]
+#[component(hierarchy:root {surface {measure_host {measurement popup_measurement group_measurement grouped_measurement} value_clip {value}} list ring arrow})]
 struct Surface<W: Widget + StyleExt + 'static> {
     #[child]
     pub root: Rect,
@@ -69,6 +69,8 @@ struct Surface<W: Widget + StyleExt + 'static> {
     pub measure_host: Rect,
     #[child]
     pub measurement: Text,
+    #[child]
+    pub popup_measurement: Text,
     #[child]
     pub group_measurement: Text,
     #[child]

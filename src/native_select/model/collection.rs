@@ -36,6 +36,7 @@ impl Model {
         let mut logical_order: HashMap<Option<ElementId>, Vec<ElementId>> = HashMap::new();
         let mut stack = vec![(self.0.owner, None)];
         let mut measurement = Vec::new();
+        let mut popup_measurement = None;
         let mut group_measurement = Vec::new();
         let mut grouped_measurement = Vec::new();
         while let Some((id, parent_group)) = stack.pop() {
@@ -48,9 +49,7 @@ impl Model {
                 list_order.push(id);
             }
             let group = groups.get(&id).cloned().or(parent_group);
-            if self.0.view.multiple.get_val()
-                && let Some(g) = groups.get(&id)
-            {
+            if let Some(g) = groups.get(&id) {
                 group_measurement.push(g.label.borrow().clone());
             }
             if let Some(node) = live.get(&id) {
@@ -98,15 +97,30 @@ impl Model {
                 }
                 self.0.initialized.set(true);
             }
+            if !selection.multiple
+                && selection
+                    .options
+                    .iter()
+                    .any(|option| option.hidden || option.grouped)
+            {
+                popup_measurement = Some(Vec::new());
+            }
             for option in &selection.options {
-                if option.grouped && selection.multiple {
+                if option.grouped && (selection.multiple || !option.hidden) {
                     grouped_measurement.push(option.display());
-                } else {
+                }
+                if !option.grouped || !selection.multiple {
                     measurement.push(format!(
                         "{}{}",
                         if option.grouped { "    " } else { "" },
                         option.display()
                     ));
+                }
+                if !option.hidden
+                    && !option.grouped
+                    && let Some(popup) = &mut popup_measurement
+                {
+                    popup.push(option.display());
                 }
             }
         }
@@ -123,6 +137,10 @@ impl Model {
             .has_grouped
             .set_if_changed(!grouped_measurement.is_empty());
         self.0.view.measure.set_if_changed(measurement.join("\n"));
+        self.0
+            .view
+            .popup_measure
+            .set_if_changed(popup_measurement.map(|options| options.join("\n")));
         self.0
             .view
             .group_measure

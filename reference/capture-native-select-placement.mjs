@@ -16,7 +16,7 @@ const server = await createServer({ root, configFile: path.join(root, "vite.conf
   cacheDir: path.join(output, ".vite-native-select-placement"),
   optimizeDeps: { entries: ["native-select-placement.html"] }, server: { port, strictPort: true } })
 
-async function observe(browser, style, mode, sample) {
+async function observe(browser, style, mode, sample, direction = "ltr", horizontal = "natural") {
   const page = await browser.newPage({ viewport })
   try {
     // Set the actual Headless work area and window origin. Page-level screen emulation
@@ -28,20 +28,28 @@ async function observe(browser, style, mode, sample) {
     const select = page.locator("select")
     await select.waitFor()
     const top = sample === "bottom" ? 260 : 24
-    const anchor = await select.evaluate(async (control, { sample, top, viewport }) => {
+    const anchor = await select.evaluate(async (control, { sample, top, viewport, direction, horizontal }) => {
       await document.fonts.ready
       Object.assign(control.closest("main").style, { width: `${viewport.width}px`, height: `${viewport.height}px` })
-      Object.assign(control.parentElement.style, { position: "absolute", left: "24px", top: `${top}px` })
+      Object.assign(control.parentElement.style, {
+        position: "absolute", left: horizontal === "left" ? "8px" : "24px", top: `${top}px`,
+        width: horizontal === "wide" ? "204px" : "",
+      })
       if (typeof sample === "number") {
+        control.dir = direction
         control.style.fontSize = `${sample}px`
         for (let index = 3; index < 40; index++) {
-          const text = `Option ${String(index + 1).padStart(2, "0")}`
-          control.add(new Option(text, String(index)))
+          const option = control.options[0].cloneNode(false)
+          option.removeAttribute("data-testid")
+          option.removeAttribute("selected")
+          option.textContent = `Option ${String(index + 1).padStart(2, "0")}`
+          option.value = String(index)
+          control.add(option)
         }
       }
       const { x, y, width, height } = control.getBoundingClientRect()
       return { x, y, width, height, workArea: [screenX, screenY, screen.availWidth, screen.availHeight] }
-    }, { sample, top, viewport })
+    }, { sample, top, viewport, direction, horizontal })
     assert.deepEqual(anchor.workArea, [0, 0, viewport.width, viewport.height])
     assert.equal(anchor.y, top)
     await select.focus()
@@ -62,11 +70,15 @@ async function observe(browser, style, mode, sample) {
       assert.deepEqual(state.events.map(event => event.kind), phase === "accepted" ? ["input", "change"] : [])
       phases.push({ phase, ...state })
       if (phase === "open" || phase === "end") {
-        const name = long ? `long-${style}-${mode}-${sample}-${phase}` : `placement-${style}-${mode}-${sample}`
+        const flow = direction === "rtl" ? "-rtl" : ""
+        const position = horizontal !== "natural" ? `-${horizontal}` : ""
+        const name = long
+          ? `long-${style}-${mode}-${sample}${flow}${position}-${phase}`
+          : `placement-${style}-${mode}-${sample}`
         await page.screenshot({ path: path.join(output, `browser-native-select-${name}.png`) })
       }
     }
-    return { style, mode, ...(long ? { font: sample } : { edge: sample }), anchor, phases }
+    return { style, mode, ...(long ? { font: sample, direction, horizontal } : { edge: sample }), anchor, phases }
   } finally {
     await page.close()
   }
@@ -82,12 +94,25 @@ try {
   const reports = []
   for (const style of ["nova", "vega"]) {
     for (const mode of ["light", "dark"]) {
-      for (const sample of long ? [14] : ["top", "bottom"]) {
-        reports.push(await observe(browser, style, mode, sample))
+      if (long) {
+        for (const direction of ["ltr", "rtl"]) {
+          reports.push(await observe(browser, style, mode, 14, direction))
+        }
+      } else {
+        for (const edge of ["top", "bottom"]) {
+          reports.push(await observe(browser, style, mode, edge))
+        }
       }
     }
   }
-  if (long) reports.push(await observe(browser, "nova", "light", 20))
+  if (long) {
+    for (const direction of ["ltr", "rtl"]) {
+      reports.push(await observe(browser, "nova", "light", 20, direction))
+    }
+    for (const horizontal of ["left", "wide"]) {
+      reports.push(await observe(browser, "vega", "dark", 14, "rtl", horizontal))
+    }
+  }
   const sources = Object.fromEntries(await Promise.all([
     "reference/capture-native-select-placement.mjs", "reference/native-selects.tsx",
     "reference/native-select-placement.html", "reference/native-select-placement.tsx", "reference/document-theme.ts",

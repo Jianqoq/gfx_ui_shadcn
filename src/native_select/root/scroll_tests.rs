@@ -168,7 +168,11 @@ fn long_popup_fits_twenty_font_sized_options_in_its_viewport() {
             let metrics = context.scroll_snapshot().unwrap();
             assert_eq!(metrics.viewport_extent, row_height * 20., "{font}px font");
             assert_eq!(metrics.content_extent, row_height * 40., "{font}px font");
-            assert!(scene.select.rail.visible.get_val());
+            assert!(
+                ctx.tree
+                    .get_visible(scene.select.inner.list.rail_track.id())
+                    .unwrap()
+            );
             context.set_scroll_top(metrics.content_extent).unwrap();
             frames::idle(scene.as_mut(), ctx, (760., 900.)).unwrap();
             let scroll = context.scroll_snapshot().unwrap();

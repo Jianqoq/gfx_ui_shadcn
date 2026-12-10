@@ -1,12 +1,17 @@
 //! The retained popup rail delegates scrolling to the existing list model.
 use super::*;
-use crate::{native_select::NativeSelectScrollSnapshot, scrollbar_chrome};
-use gfx_ui::elements::ScrollBarY;
+use crate::{
+    layout_direction::LayoutDirection, native_select::NativeSelectScrollSnapshot, scrollbar_chrome,
+};
+use gfx_ui::{
+    elements::ScrollBarY,
+    lib::taffy::{LengthPercentage, LengthPercentageAuto},
+};
 use std::{cell::Cell, rc::Rc};
 
 #[derive(Default)]
 pub(super) struct PopupRail {
-    pub visible: StateCell<bool>,
+    visible: StateCell<bool>,
     syncing: Rc<Cell<bool>>,
 }
 
@@ -21,7 +26,6 @@ impl PopupRail {
         let width = scrollbar_chrome::GUTTER;
         track
             .position(absolute())
-            .inset_right(px(0.))
             .inset_top(px(0.))
             .width(px(width))
             .height(pct(100.))
@@ -51,6 +55,50 @@ impl PopupRail {
             Ok(())
         })?;
         Ok(())
+    }
+
+    pub fn bind_side(
+        &self,
+        bindings: &Bindings,
+        track: &mut Rect,
+        content: &mut Rect,
+        direction: StateCell<LayoutDirection>,
+    ) {
+        let left = bindings.cell([direction.dependency()], {
+            let direction = direction.clone();
+            move || {
+                if direction.get_val().is_rtl() {
+                    LengthPercentageAuto::length(0.)
+                } else {
+                    LengthPercentageAuto::auto()
+                }
+            }
+        });
+        let right = bindings.cell([direction.dependency()], {
+            let direction = direction.clone();
+            move || {
+                if direction.get_val().is_rtl() {
+                    LengthPercentageAuto::auto()
+                } else {
+                    LengthPercentageAuto::length(0.)
+                }
+            }
+        });
+        track.inset_left(&left).inset_right(&right);
+        let padding = |rtl| {
+            let direction = direction.clone();
+            let visible = self.visible.clone();
+            bindings.cell([visible.dependency(), direction.dependency()], move || {
+                LengthPercentage::length(
+                    if visible.get_val() && direction.get_val().is_rtl() == rtl {
+                        scrollbar_chrome::GUTTER
+                    } else {
+                        0.
+                    },
+                )
+            })
+        };
+        content.pad_left(&padding(true)).pad_right(&padding(false));
     }
 
     pub fn update(

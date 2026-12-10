@@ -1,6 +1,7 @@
 //! The option and optgroup are real retained native parts, with native system Canvas colors.
 use super::{
-    CONTROL_PADDING_LEFT, CONTROL_PADDING_RIGHT, NativeSelectContext,
+    CONTROL_PADDING_LEFT, CONTROL_PADDING_RIGHT, GROUP_LABEL_PADDING, NativeSelectContext,
+    OPTION_INLINE_PADDING,
     model::{Group, Node},
 };
 use crate::{bindings::Bindings, owner::Owner};
@@ -147,7 +148,7 @@ impl NativeSelectOption {
             let direction = direction.clone();
             move || {
                 LengthPercentage::length(if multiple.get_val() || direction.get_val().is_rtl() {
-                    2.
+                    OPTION_INLINE_PADDING
                 } else {
                     CONTROL_PADDING_LEFT
                 })
@@ -157,7 +158,7 @@ impl NativeSelectOption {
             LengthPercentage::length(if !multiple.get_val() && direction.get_val().is_rtl() {
                 CONTROL_PADDING_RIGHT
             } else {
-                2.
+                OPTION_INLINE_PADDING
             })
         });
         self.root.pad_left(&left).pad_right(&right);
@@ -376,8 +377,8 @@ impl<W: Widget + StyleExt + 'static> NativeSelectOptGroup<W> {
             .width(pct(100.))
             .flex_shrink(0.)
             .layout_direction(&direction)
-            .pad_left(px(2.))
-            .pad_right(px(2.))
+            .pad_left(px(GROUP_LABEL_PADDING))
+            .pad_right(px(GROUP_LABEL_PADDING))
             .pad_bottom(px(1.));
         self.body
             .width(pct(100.))

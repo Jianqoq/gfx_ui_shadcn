@@ -78,8 +78,8 @@ impl WidgetInit for Scene {
         case.configure(ctx, &theme, spec)?;
         if let Some(font) = long_font {
             long::set_font(ctx, &case.select, font)?;
-        }
-        if let Some((_, top)) = placement::edge()? {
+            long::place(&mut case.select)?;
+        } else if let Some((_, top)) = placement::edge()? {
             placement::place(&mut case.select, top);
         } else if authored_direction.is_some() {
             placement::place(&mut case.select, 24.);

@@ -1,6 +1,8 @@
 //! Official recipe paint is independent of native selection and popup lifecycle.
 use super::*;
-use crate::native_select::{CONTROL_PADDING_LEFT, CONTROL_PADDING_RIGHT};
+use crate::native_select::{
+    CONTROL_PADDING_LEFT, CONTROL_PADDING_RIGHT, GROUP_LABEL_PADDING, PICKER_BORDER,
+};
 pub(super) fn apply<W: Widget + StyleExt + WidgetTraceNode + 'static>(
     s: &mut NativeSelect<W>,
     ctx: &mut BuildContext,
@@ -57,6 +59,20 @@ pub(super) fn apply<W: Widget + StyleExt + WidgetTraceNode + 'static>(
         .flex_shrink(0.);
     s.inner.measure_host.interaction_handle().set_enabled(false);
     s.inner.measurement.exclude_from_semantics();
+    let popup_measure = view.popup_measure.clone();
+    // Plain visible options already share the owner's intrinsic text measurement.
+    s.inner
+        .popup_measurement
+        .text(b.value([popup_measure.dependency()], move || {
+            popup_measure.get_ref().clone().unwrap_or_default()
+        }))
+        .line_height_normal()
+        .wrap(TextWrap::None);
+    s.inner
+        .popup_measurement
+        .width(Dimension::max_content())
+        .flex_shrink(0.)
+        .exclude_from_semantics();
     // The anonymous optgroup label has its own native 2px inline padding and bold font.
     // A separate retained text node lets ordinary layout account for that box, not a width shim.
     s.inner
@@ -68,8 +84,8 @@ pub(super) fn apply<W: Widget + StyleExt + WidgetTraceNode + 'static>(
         .group_measurement
         .width(Dimension::max_content())
         .flex_shrink(0.)
-        .pad_left(px(2.))
-        .pad_right(px(2.));
+        .pad_left(px(GROUP_LABEL_PADDING))
+        .pad_right(px(GROUP_LABEL_PADDING));
     s.inner.group_measurement.exclude_from_semantics();
     s.inner
         .grouped_measurement
@@ -219,7 +235,13 @@ pub(super) fn apply<W: Widget + StyleExt + WidgetTraceNode + 'static>(
         .border_color(Color::rgb(118, 118, 118))
         .border_widths(&b.cell([view.multiple.dependency()], {
             let multiple = view.multiple.clone();
-            move || BorderWidths::all(if multiple.get_val() { 0. } else { 1. })
+            move || {
+                BorderWidths::all(if multiple.get_val() {
+                    0.
+                } else {
+                    PICKER_BORDER
+                })
+            }
         }))
         .clip_children(true)
         .flex_direction(flex_column());
@@ -240,14 +262,6 @@ pub(super) fn apply<W: Widget + StyleExt + WidgetTraceNode + 'static>(
             4.
         })
     });
-    let rail_visible = s.rail.visible.clone();
-    let rail_padding = b.cell([rail_visible.dependency()], move || {
-        gfx_ui::lib::taffy::LengthPercentage::length(if rail_visible.get_val() {
-            crate::scrollbar_chrome::GUTTER
-        } else {
-            0.
-        })
-    });
     s.inner
         .list
         .content
@@ -256,8 +270,13 @@ pub(super) fn apply<W: Widget + StyleExt + WidgetTraceNode + 'static>(
         .flex_direction(flex_column())
         .pad_top(&padding)
         .pad_bottom(&padding)
-        .pad_right(&rail_padding)
         .translate(&s.model.scroll().matrix);
+    s.rail.bind_side(
+        b,
+        &mut s.inner.list.rail_track,
+        &mut s.inner.list.content,
+        view.direction.clone(),
+    );
     s.inner
         .list
         .body

@@ -3427,6 +3427,8 @@
         "docs/native-select-popup-final.json",
         "docs/native-select-uia-windows.json",
         "docs/native-select-long.json",
+        "docs/screenshots/browser-native-select-long-vega-dark-14-rtl-open.png",
+        "docs/screenshots/native-select-long-vega-dark-14-rtl-open.png",
         "docs/screenshots/browser-native-select-long-nova-dark-14-end.png",
         "docs/screenshots/browser-native-select-long-nova-dark-14-open.png",
         "docs/screenshots/browser-native-select-long-nova-light-14-end.png",

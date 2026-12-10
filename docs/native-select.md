@@ -8,11 +8,14 @@ All three parts passed Windows desktop acceptance and are available through the 
 ## Windows desktop acceptance
 
 The Windows captures use the default system palette at logical scale 1. They cover both native
-recipes, both theme modes, pointer and keyboard selection, and actual popup geometry. Thirteen
-browser/native window profiles check the rendered borders for top, bottom and long menus. In the
-five long profiles, 14px and 20px font sizes match the browser's 502px and 642px twenty-row caps.
-The measured thumb boundaries match in both the initial and End-revealed states. Native drags
-move the list while preserving the selected value and owner focus. [Long menu evidence](native-select-long.json)
+recipes, both theme modes, pointer and keyboard selection, and actual popup geometry. Twenty
+browser/native window profiles check the rendered borders for top, bottom and long menus. The
+twelve long profiles cover LTR and RTL, 502px and 642px caps at 14px and 20px, and fixed-wide and
+near-edge RTL anchors. The measured popup rectangles and thumb boundaries match in the initial
+and End-revealed states. Twelve native rail drags move the list while preserving selected value
+and owner focus. [Long menu evidence](native-select-long.json) ·
+[Native RTL long popup](screenshots/native-select-long-vega-dark-14-rtl-open.png) ·
+[Chromium RTL long popup](screenshots/browser-native-select-long-vega-dark-14-rtl-open.png)
 
 Sixty actual native popup scenarios match 541 browser input states across selection, preview,
 commits, controlled restoration, disabled and hidden options, and live mutations.
@@ -22,7 +25,7 @@ The final native binary passed all 83 standard UI Automation states across 18 sc
 These cover selection, removal, owner and option focus, disabled rows, and actual popup expansion
 and collapse. [Windows UI Automation evidence](native-select-uia-windows.json)
 
-The library and affected integrations passed 1,051 Release tests, with one opt-in test ignored.
+The current workspace passes 1,930 Release tests with eight existing ignores.
 The independent source consumer built and ran the copied components. A direct `add native-select`
 installation also resolved the shared Windows scrollbar source.
 
@@ -48,8 +51,8 @@ notifications agree in every state. [Direction comparison](native-select-directi
 [Native RTL popup](screenshots/native-select-direction-vega-dark-rtl-popup.png) ·
 [Chromium RTL popup](screenshots/browser-native-select-direction-vega-dark-rtl-popup.png)
 
-The direction follow-up passes 1,929 workspace Release tests with eight existing ignores.
-Formatting and strict all-target Release Clippy pass.
+The earlier short-popup direction change passed 1,929 workspace Release tests with eight existing
+ignores. Formatting and strict all-target Release Clippy passed.
 
 ## State and actual selectedness
 
@@ -189,6 +192,15 @@ The window work area can reduce the preferred size. When rows overflow, the reta
 thumb share the Table scrollbar presentation. A thumb move goes through the list's existing scroll
 transaction. Model-driven reveals synchronize the rail to the committed offset and preserve the
 current thumb drag when both positions represent the same logical pixel.
+
+Picker width starts from the visible list's natural width and the owner's width. The overflow
+gutter is included before comparing against the owner when the row cap requires scrolling. If
+work-area height introduces an unexpected scrollbar, the gutter is added to that initial width.
+This follows [Chromium's picker sizing](https://raw.githubusercontent.com/chromium/chromium/fb096c0011f9d50f0a264a9376420cdea9c421e3/third_party/blink/renderer/core/html/forms/resources/list_picker.js#L256).
+Closed-control measurements are reused for ordinary options, with separate retained text when
+hidden options or group indentation make the popup's intrinsic width different. The rail and
+gutter follow inline end. The wider RTL popup aligns to the owner's right edge where it fits, and
+the native placement keeps the entire popup usable inside the application's drawable area.
 
 Keyboard cursor reveal remains independent of selectedness, including Ctrl navigation. Property
 value/index setters request the actual selected option. Hidden typeahead targets have empty scroll
@@ -478,10 +490,10 @@ place its own popup window outside the browser content area and use different pl
 small work areas. The Windows adapter exposes SelectionItem for options, while Chromium also
 exposes Invoke.
 
-In a separate Vega dark RTL probe with 40 options at 14px, Chromium places the popup rail on
-the left and extends the popup 7px left of the owner. The native long popup currently starts at
-the owner's left edge and places its rail on the right. The direction matrix covers
-three-option popups.
+At a very tight viewport edge, the native placement favors an entirely usable popup inside the
+client area. For an RTL owner only 2px from the left edge, Chromium's captured popup can extend
+beyond the page and clip part of the rail. The near-edge comparison at 8px has room to fit the
+right-aligned popup completely.
 
 Custom system colors, other display scales, touch, other operating systems, unrestricted font
 and group raster comparisons, and intermediate native wheel easing remain outside these captures.

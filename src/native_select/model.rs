@@ -38,6 +38,7 @@ pub(super) struct View {
     pub selection: State<NativeSelectEvent>,
     pub text: State<String>,
     pub measure: State<String>,
+    pub popup_measure: State<Option<String>>,
     pub group_measure: State<String>,
     pub grouped_measure: State<String>,
     pub has_groups: StateCell<bool>,

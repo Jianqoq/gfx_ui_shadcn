@@ -5,7 +5,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
-from PIL import Image
+from png_pixels import read_png
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,22 +35,31 @@ def capture_windows(executable):
 
 
 def popup_pixels(path, anchor, edge, viewport=VIEWPORT):
-    with Image.open(path) as raw:
-        image = raw.convert("RGB")
-    assert image.size == viewport, path
-    x = int(anchor["x"])
+    size, pixels = read_png(path)
+    assert size == viewport, path
+    return popup_bounds(pixels, anchor, edge, viewport)
+
+
+def popup_bounds(pixels, anchor, edge, viewport):
+    width, height = viewport
     y = int(anchor["y"])
     owner_height = int(anchor["height"])
-    search = range(y + owner_height, image.height) if edge == "top" else range(y)
-    pixels = image.load()
-    left_edge = [row for row in search if pixels[x, row] == BORDER]
-    assert left_edge, path
+    boundary = y + owner_height if edge == "top" else y - 1
+    center = int(anchor["x"] + anchor["width"] / 2)
+    assert pixels(center, boundary) == BORDER, (anchor, edge)
+    x = center
+    while x > 0 and pixels(x - 1, boundary) == BORDER:
+        x -= 1
+    right = center + 1
+    while right < width and pixels(right, boundary) == BORDER:
+        right += 1
+    search = range(y + owner_height, height) if edge == "top" else range(y)
+    left_edge = [row for row in search if pixels(x, row) == BORDER]
+    assert left_edge, (anchor, edge)
     top, last = left_edge[0], left_edge[-1]
-    assert left_edge == list(range(top, last + 1)), path
-    assert (top == y + owner_height if edge == "top" else last + 1 == y), path
-    right = next((column for column in range(x, image.width) if pixels[column, top] != BORDER),
-                 image.width)
-    assert all(pixels[right - 1, row] == BORDER for row in left_edge), path
+    assert left_edge == list(range(top, last + 1)), (anchor, edge)
+    assert (top == y + owner_height if edge == "top" else last + 1 == y), (anchor, edge)
+    assert all(pixels(right - 1, row) == BORDER for row in left_edge), (anchor, edge)
     return dict(x=x, y=top, width=right - x, height=last + 1 - top)
 
 

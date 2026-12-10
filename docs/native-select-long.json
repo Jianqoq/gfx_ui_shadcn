@@ -5,7 +5,7 @@
     "height": 900
   },
   "sources": {
-    "reference/capture-native-select-placement.mjs": "0933ed08cb22151c6d81d12c610542d196576fdfd82a19c9804072b137e29f3e",
+    "reference/capture-native-select-placement.mjs": "5f9426f0bc3a690776a4c757c536713bab4eb79965f80ca528371c2dca2e43fa",
     "reference/native-selects.tsx": "3f31f66fde14d75bcacb09aff43c3b837d07dff347549ce30cedea2181038164",
     "reference/native-select-placement.html": "fb9799fc3bfe61aa0f6408bc595b5508a33db0c84a12fe6167ca767809dbb72a",
     "reference/native-select-placement.tsx": "e923bca9e689a91408c4d331e2db4c12ce4c573ac260441993ab7f8d7d63f9b4",
@@ -23,6 +23,8 @@
       "style": "nova",
       "mode": "light",
       "font": 14,
+      "direction": "ltr",
+      "horizontal": "natural",
       "anchor": {
         "x": 24,
         "y": 24,
@@ -85,9 +87,11 @@
           "x": 24.0,
           "y": 24.0
         },
+        "direction": "ltr",
         "drag_displacement": 162.0,
-        "executable": "9a30db11749ecfefaea88e0aab9be3ac0b0ddb48af92685ab84105253798407c",
+        "executable": "c5ef4ffa5caf527e59b81fee3a88fee6abbe08bae5ef6b51477dbe9e66107b5b",
         "font": 14.0,
+        "horizontal": "natural",
         "mode": "light",
         "phases": [
           {
@@ -143,20 +147,176 @@
       "painted_thumb": {
         "open": {
           "browser": [
+            125,
             75,
             307
           ],
           "native": [
+            125,
             75,
             307
           ]
         },
         "end": {
           "browser": [
+            125,
             307,
             539
           ],
           "native": [
+            125,
+            307,
+            539
+          ]
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "font": 14,
+      "direction": "rtl",
+      "horizontal": "natural",
+      "anchor": {
+        "x": 24,
+        "y": 24,
+        "width": 110,
+        "height": 32,
+        "workArea": [
+          0,
+          0,
+          760,
+          900
+        ]
+      },
+      "phases": [
+        {
+          "phase": "open",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Apple"
+        },
+        {
+          "phase": "end",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Option 40"
+        },
+        {
+          "phase": "accepted",
+          "value": "39",
+          "open": false,
+          "focused": true,
+          "events": [
+            {
+              "kind": "input",
+              "value": "39",
+              "index": 39,
+              "values": [
+                "39"
+              ]
+            },
+            {
+              "kind": "change",
+              "value": "39",
+              "index": 39,
+              "values": [
+                "39"
+              ]
+            }
+          ],
+          "caption": "Option 40"
+        }
+      ],
+      "native": {
+        "anchor": {
+          "height": 32.0,
+          "width": 110.0,
+          "x": 24.0,
+          "y": 24.0
+        },
+        "direction": "rtl",
+        "drag_displacement": 162.0,
+        "executable": "c5ef4ffa5caf527e59b81fee3a88fee6abbe08bae5ef6b51477dbe9e66107b5b",
+        "font": 14.0,
+        "horizontal": "natural",
+        "mode": "light",
+        "phases": [
+          {
+            "caption": "Apple",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "open",
+            "value": "a"
+          },
+          {
+            "caption": "Option 40",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "end",
+            "value": "a"
+          },
+          {
+            "caption": "Option 40",
+            "events": [
+              {
+                "index": 39,
+                "kind": "input",
+                "value": "39",
+                "values": [
+                  "39"
+                ]
+              },
+              {
+                "index": 39,
+                "kind": "change",
+                "value": "39",
+                "values": [
+                  "39"
+                ]
+              }
+            ],
+            "focused": true,
+            "open": false,
+            "phase": "accepted",
+            "value": "39"
+          }
+        ],
+        "popup": {
+          "height": 502.0,
+          "width": 117.0,
+          "x": 17.0,
+          "y": 56.0
+        },
+        "style": "nova"
+      },
+      "painted_thumb": {
+        "open": {
+          "browser": [
+            25,
+            75,
+            307
+          ],
+          "native": [
+            25,
+            75,
+            307
+          ]
+        },
+        "end": {
+          "browser": [
+            25,
+            307,
+            539
+          ],
+          "native": [
+            25,
             307,
             539
           ]
@@ -167,6 +327,8 @@
       "style": "nova",
       "mode": "dark",
       "font": 14,
+      "direction": "ltr",
+      "horizontal": "natural",
       "anchor": {
         "x": 24,
         "y": 24,
@@ -229,9 +391,11 @@
           "x": 24.0,
           "y": 24.0
         },
+        "direction": "ltr",
         "drag_displacement": 162.0,
-        "executable": "9a30db11749ecfefaea88e0aab9be3ac0b0ddb48af92685ab84105253798407c",
+        "executable": "c5ef4ffa5caf527e59b81fee3a88fee6abbe08bae5ef6b51477dbe9e66107b5b",
         "font": 14.0,
+        "horizontal": "natural",
         "mode": "dark",
         "phases": [
           {
@@ -287,20 +451,176 @@
       "painted_thumb": {
         "open": {
           "browser": [
+            125,
             75,
             307
           ],
           "native": [
+            125,
             75,
             307
           ]
         },
         "end": {
           "browser": [
+            125,
             307,
             539
           ],
           "native": [
+            125,
+            307,
+            539
+          ]
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "font": 14,
+      "direction": "rtl",
+      "horizontal": "natural",
+      "anchor": {
+        "x": 24,
+        "y": 24,
+        "width": 110,
+        "height": 32,
+        "workArea": [
+          0,
+          0,
+          760,
+          900
+        ]
+      },
+      "phases": [
+        {
+          "phase": "open",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Apple"
+        },
+        {
+          "phase": "end",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Option 40"
+        },
+        {
+          "phase": "accepted",
+          "value": "39",
+          "open": false,
+          "focused": true,
+          "events": [
+            {
+              "kind": "input",
+              "value": "39",
+              "index": 39,
+              "values": [
+                "39"
+              ]
+            },
+            {
+              "kind": "change",
+              "value": "39",
+              "index": 39,
+              "values": [
+                "39"
+              ]
+            }
+          ],
+          "caption": "Option 40"
+        }
+      ],
+      "native": {
+        "anchor": {
+          "height": 32.0,
+          "width": 110.0,
+          "x": 24.0,
+          "y": 24.0
+        },
+        "direction": "rtl",
+        "drag_displacement": 162.0,
+        "executable": "c5ef4ffa5caf527e59b81fee3a88fee6abbe08bae5ef6b51477dbe9e66107b5b",
+        "font": 14.0,
+        "horizontal": "natural",
+        "mode": "dark",
+        "phases": [
+          {
+            "caption": "Apple",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "open",
+            "value": "a"
+          },
+          {
+            "caption": "Option 40",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "end",
+            "value": "a"
+          },
+          {
+            "caption": "Option 40",
+            "events": [
+              {
+                "index": 39,
+                "kind": "input",
+                "value": "39",
+                "values": [
+                  "39"
+                ]
+              },
+              {
+                "index": 39,
+                "kind": "change",
+                "value": "39",
+                "values": [
+                  "39"
+                ]
+              }
+            ],
+            "focused": true,
+            "open": false,
+            "phase": "accepted",
+            "value": "39"
+          }
+        ],
+        "popup": {
+          "height": 502.0,
+          "width": 117.0,
+          "x": 17.0,
+          "y": 56.0
+        },
+        "style": "nova"
+      },
+      "painted_thumb": {
+        "open": {
+          "browser": [
+            25,
+            75,
+            307
+          ],
+          "native": [
+            25,
+            75,
+            307
+          ]
+        },
+        "end": {
+          "browser": [
+            25,
+            307,
+            539
+          ],
+          "native": [
+            25,
             307,
             539
           ]
@@ -311,6 +631,8 @@
       "style": "vega",
       "mode": "light",
       "font": 14,
+      "direction": "ltr",
+      "horizontal": "natural",
       "anchor": {
         "x": 24,
         "y": 24,
@@ -373,9 +695,11 @@
           "x": 24.0,
           "y": 24.0
         },
+        "direction": "ltr",
         "drag_displacement": 162.0,
-        "executable": "9a30db11749ecfefaea88e0aab9be3ac0b0ddb48af92685ab84105253798407c",
+        "executable": "c5ef4ffa5caf527e59b81fee3a88fee6abbe08bae5ef6b51477dbe9e66107b5b",
         "font": 14.0,
+        "horizontal": "natural",
         "mode": "light",
         "phases": [
           {
@@ -431,20 +755,24 @@
       "painted_thumb": {
         "open": {
           "browser": [
+            125,
             79,
             311
           ],
           "native": [
+            125,
             79,
             311
           ]
         },
         "end": {
           "browser": [
+            125,
             311,
             543
           ],
           "native": [
+            125,
             311,
             543
           ]
@@ -453,8 +781,10 @@
     },
     {
       "style": "vega",
-      "mode": "dark",
+      "mode": "light",
       "font": 14,
+      "direction": "rtl",
+      "horizontal": "natural",
       "anchor": {
         "x": 24,
         "y": 24,
@@ -517,9 +847,163 @@
           "x": 24.0,
           "y": 24.0
         },
+        "direction": "rtl",
         "drag_displacement": 162.0,
-        "executable": "9a30db11749ecfefaea88e0aab9be3ac0b0ddb48af92685ab84105253798407c",
+        "executable": "c5ef4ffa5caf527e59b81fee3a88fee6abbe08bae5ef6b51477dbe9e66107b5b",
         "font": 14.0,
+        "horizontal": "natural",
+        "mode": "light",
+        "phases": [
+          {
+            "caption": "Apple",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "open",
+            "value": "a"
+          },
+          {
+            "caption": "Option 40",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "end",
+            "value": "a"
+          },
+          {
+            "caption": "Option 40",
+            "events": [
+              {
+                "index": 39,
+                "kind": "input",
+                "value": "39",
+                "values": [
+                  "39"
+                ]
+              },
+              {
+                "index": 39,
+                "kind": "change",
+                "value": "39",
+                "values": [
+                  "39"
+                ]
+              }
+            ],
+            "focused": true,
+            "open": false,
+            "phase": "accepted",
+            "value": "39"
+          }
+        ],
+        "popup": {
+          "height": 502.0,
+          "width": 117.0,
+          "x": 17.0,
+          "y": 60.0
+        },
+        "style": "vega"
+      },
+      "painted_thumb": {
+        "open": {
+          "browser": [
+            25,
+            79,
+            311
+          ],
+          "native": [
+            25,
+            79,
+            311
+          ]
+        },
+        "end": {
+          "browser": [
+            25,
+            311,
+            543
+          ],
+          "native": [
+            25,
+            311,
+            543
+          ]
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "font": 14,
+      "direction": "ltr",
+      "horizontal": "natural",
+      "anchor": {
+        "x": 24,
+        "y": 24,
+        "width": 110,
+        "height": 36,
+        "workArea": [
+          0,
+          0,
+          760,
+          900
+        ]
+      },
+      "phases": [
+        {
+          "phase": "open",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Apple"
+        },
+        {
+          "phase": "end",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Option 40"
+        },
+        {
+          "phase": "accepted",
+          "value": "39",
+          "open": false,
+          "focused": true,
+          "events": [
+            {
+              "kind": "input",
+              "value": "39",
+              "index": 39,
+              "values": [
+                "39"
+              ]
+            },
+            {
+              "kind": "change",
+              "value": "39",
+              "index": 39,
+              "values": [
+                "39"
+              ]
+            }
+          ],
+          "caption": "Option 40"
+        }
+      ],
+      "native": {
+        "anchor": {
+          "height": 36.0,
+          "width": 110.0,
+          "x": 24.0,
+          "y": 24.0
+        },
+        "direction": "ltr",
+        "drag_displacement": 162.0,
+        "executable": "c5ef4ffa5caf527e59b81fee3a88fee6abbe08bae5ef6b51477dbe9e66107b5b",
+        "font": 14.0,
+        "horizontal": "natural",
         "mode": "dark",
         "phases": [
           {
@@ -575,20 +1059,176 @@
       "painted_thumb": {
         "open": {
           "browser": [
+            125,
             79,
             311
           ],
           "native": [
+            125,
             79,
             311
           ]
         },
         "end": {
           "browser": [
+            125,
             311,
             543
           ],
           "native": [
+            125,
+            311,
+            543
+          ]
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "font": 14,
+      "direction": "rtl",
+      "horizontal": "natural",
+      "anchor": {
+        "x": 24,
+        "y": 24,
+        "width": 110,
+        "height": 36,
+        "workArea": [
+          0,
+          0,
+          760,
+          900
+        ]
+      },
+      "phases": [
+        {
+          "phase": "open",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Apple"
+        },
+        {
+          "phase": "end",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Option 40"
+        },
+        {
+          "phase": "accepted",
+          "value": "39",
+          "open": false,
+          "focused": true,
+          "events": [
+            {
+              "kind": "input",
+              "value": "39",
+              "index": 39,
+              "values": [
+                "39"
+              ]
+            },
+            {
+              "kind": "change",
+              "value": "39",
+              "index": 39,
+              "values": [
+                "39"
+              ]
+            }
+          ],
+          "caption": "Option 40"
+        }
+      ],
+      "native": {
+        "anchor": {
+          "height": 36.0,
+          "width": 110.0,
+          "x": 24.0,
+          "y": 24.0
+        },
+        "direction": "rtl",
+        "drag_displacement": 162.0,
+        "executable": "c5ef4ffa5caf527e59b81fee3a88fee6abbe08bae5ef6b51477dbe9e66107b5b",
+        "font": 14.0,
+        "horizontal": "natural",
+        "mode": "dark",
+        "phases": [
+          {
+            "caption": "Apple",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "open",
+            "value": "a"
+          },
+          {
+            "caption": "Option 40",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "end",
+            "value": "a"
+          },
+          {
+            "caption": "Option 40",
+            "events": [
+              {
+                "index": 39,
+                "kind": "input",
+                "value": "39",
+                "values": [
+                  "39"
+                ]
+              },
+              {
+                "index": 39,
+                "kind": "change",
+                "value": "39",
+                "values": [
+                  "39"
+                ]
+              }
+            ],
+            "focused": true,
+            "open": false,
+            "phase": "accepted",
+            "value": "39"
+          }
+        ],
+        "popup": {
+          "height": 502.0,
+          "width": 117.0,
+          "x": 17.0,
+          "y": 60.0
+        },
+        "style": "vega"
+      },
+      "painted_thumb": {
+        "open": {
+          "browser": [
+            25,
+            79,
+            311
+          ],
+          "native": [
+            25,
+            79,
+            311
+          ]
+        },
+        "end": {
+          "browser": [
+            25,
+            311,
+            543
+          ],
+          "native": [
+            25,
             311,
             543
           ]
@@ -599,6 +1239,8 @@
       "style": "nova",
       "mode": "light",
       "font": 20,
+      "direction": "ltr",
+      "horizontal": "natural",
       "anchor": {
         "x": 24,
         "y": 24,
@@ -661,9 +1303,11 @@
           "x": 24.0,
           "y": 24.0
         },
+        "direction": "ltr",
         "drag_displacement": 159.0,
-        "executable": "9a30db11749ecfefaea88e0aab9be3ac0b0ddb48af92685ab84105253798407c",
+        "executable": "c5ef4ffa5caf527e59b81fee3a88fee6abbe08bae5ef6b51477dbe9e66107b5b",
         "font": 20.0,
+        "horizontal": "natural",
         "mode": "light",
         "phases": [
           {
@@ -719,58 +1363,562 @@
       "painted_thumb": {
         "open": {
           "browser": [
+            151,
             75,
             377
           ],
           "native": [
+            151,
             75,
             377
           ]
         },
         "end": {
           "browser": [
+            151,
             377,
             679
           ],
           "native": [
+            151,
             377,
             679
+          ]
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "font": 20,
+      "direction": "rtl",
+      "horizontal": "natural",
+      "anchor": {
+        "x": 24,
+        "y": 24,
+        "width": 136,
+        "height": 32,
+        "workArea": [
+          0,
+          0,
+          760,
+          900
+        ]
+      },
+      "phases": [
+        {
+          "phase": "open",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Apple"
+        },
+        {
+          "phase": "end",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Option 40"
+        },
+        {
+          "phase": "accepted",
+          "value": "39",
+          "open": false,
+          "focused": true,
+          "events": [
+            {
+              "kind": "input",
+              "value": "39",
+              "index": 39,
+              "values": [
+                "39"
+              ]
+            },
+            {
+              "kind": "change",
+              "value": "39",
+              "index": 39,
+              "values": [
+                "39"
+              ]
+            }
+          ],
+          "caption": "Option 40"
+        }
+      ],
+      "native": {
+        "anchor": {
+          "height": 32.0,
+          "width": 136.0,
+          "x": 24.0,
+          "y": 24.0
+        },
+        "direction": "rtl",
+        "drag_displacement": 159.0,
+        "executable": "c5ef4ffa5caf527e59b81fee3a88fee6abbe08bae5ef6b51477dbe9e66107b5b",
+        "font": 20.0,
+        "horizontal": "natural",
+        "mode": "light",
+        "phases": [
+          {
+            "caption": "Apple",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "open",
+            "value": "a"
+          },
+          {
+            "caption": "Option 40",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "end",
+            "value": "a"
+          },
+          {
+            "caption": "Option 40",
+            "events": [
+              {
+                "index": 39,
+                "kind": "input",
+                "value": "39",
+                "values": [
+                  "39"
+                ]
+              },
+              {
+                "index": 39,
+                "kind": "change",
+                "value": "39",
+                "values": [
+                  "39"
+                ]
+              }
+            ],
+            "focused": true,
+            "open": false,
+            "phase": "accepted",
+            "value": "39"
+          }
+        ],
+        "popup": {
+          "height": 642.0,
+          "width": 143.0,
+          "x": 17.0,
+          "y": 56.0
+        },
+        "style": "nova"
+      },
+      "painted_thumb": {
+        "open": {
+          "browser": [
+            25,
+            75,
+            377
+          ],
+          "native": [
+            25,
+            75,
+            377
+          ]
+        },
+        "end": {
+          "browser": [
+            25,
+            377,
+            679
+          ],
+          "native": [
+            25,
+            377,
+            679
+          ]
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "font": 14,
+      "direction": "rtl",
+      "horizontal": "left",
+      "anchor": {
+        "x": 8,
+        "y": 24,
+        "width": 110,
+        "height": 36,
+        "workArea": [
+          0,
+          0,
+          760,
+          900
+        ]
+      },
+      "phases": [
+        {
+          "phase": "open",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Apple"
+        },
+        {
+          "phase": "end",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Option 40"
+        },
+        {
+          "phase": "accepted",
+          "value": "39",
+          "open": false,
+          "focused": true,
+          "events": [
+            {
+              "kind": "input",
+              "value": "39",
+              "index": 39,
+              "values": [
+                "39"
+              ]
+            },
+            {
+              "kind": "change",
+              "value": "39",
+              "index": 39,
+              "values": [
+                "39"
+              ]
+            }
+          ],
+          "caption": "Option 40"
+        }
+      ],
+      "native": {
+        "anchor": {
+          "height": 36.0,
+          "width": 110.0,
+          "x": 8.0,
+          "y": 24.0
+        },
+        "direction": "rtl",
+        "drag_displacement": 162.0,
+        "executable": "c5ef4ffa5caf527e59b81fee3a88fee6abbe08bae5ef6b51477dbe9e66107b5b",
+        "font": 14.0,
+        "horizontal": "left",
+        "mode": "dark",
+        "phases": [
+          {
+            "caption": "Apple",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "open",
+            "value": "a"
+          },
+          {
+            "caption": "Option 40",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "end",
+            "value": "a"
+          },
+          {
+            "caption": "Option 40",
+            "events": [
+              {
+                "index": 39,
+                "kind": "input",
+                "value": "39",
+                "values": [
+                  "39"
+                ]
+              },
+              {
+                "index": 39,
+                "kind": "change",
+                "value": "39",
+                "values": [
+                  "39"
+                ]
+              }
+            ],
+            "focused": true,
+            "open": false,
+            "phase": "accepted",
+            "value": "39"
+          }
+        ],
+        "popup": {
+          "height": 502.0,
+          "width": 117.0,
+          "x": 1.0,
+          "y": 60.0
+        },
+        "style": "vega"
+      },
+      "painted_thumb": {
+        "open": {
+          "browser": [
+            9,
+            79,
+            311
+          ],
+          "native": [
+            9,
+            79,
+            311
+          ]
+        },
+        "end": {
+          "browser": [
+            9,
+            311,
+            543
+          ],
+          "native": [
+            9,
+            311,
+            543
+          ]
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "font": 14,
+      "direction": "rtl",
+      "horizontal": "wide",
+      "anchor": {
+        "x": 24,
+        "y": 24,
+        "width": 204,
+        "height": 36,
+        "workArea": [
+          0,
+          0,
+          760,
+          900
+        ]
+      },
+      "phases": [
+        {
+          "phase": "open",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Apple"
+        },
+        {
+          "phase": "end",
+          "value": "a",
+          "open": true,
+          "focused": true,
+          "events": [],
+          "caption": "Option 40"
+        },
+        {
+          "phase": "accepted",
+          "value": "39",
+          "open": false,
+          "focused": true,
+          "events": [
+            {
+              "kind": "input",
+              "value": "39",
+              "index": 39,
+              "values": [
+                "39"
+              ]
+            },
+            {
+              "kind": "change",
+              "value": "39",
+              "index": 39,
+              "values": [
+                "39"
+              ]
+            }
+          ],
+          "caption": "Option 40"
+        }
+      ],
+      "native": {
+        "anchor": {
+          "height": 36.0,
+          "width": 204.0,
+          "x": 24.0,
+          "y": 24.0
+        },
+        "direction": "rtl",
+        "drag_displacement": 162.0,
+        "executable": "c5ef4ffa5caf527e59b81fee3a88fee6abbe08bae5ef6b51477dbe9e66107b5b",
+        "font": 14.0,
+        "horizontal": "wide",
+        "mode": "dark",
+        "phases": [
+          {
+            "caption": "Apple",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "open",
+            "value": "a"
+          },
+          {
+            "caption": "Option 40",
+            "events": [],
+            "focused": true,
+            "open": true,
+            "phase": "end",
+            "value": "a"
+          },
+          {
+            "caption": "Option 40",
+            "events": [
+              {
+                "index": 39,
+                "kind": "input",
+                "value": "39",
+                "values": [
+                  "39"
+                ]
+              },
+              {
+                "index": 39,
+                "kind": "change",
+                "value": "39",
+                "values": [
+                  "39"
+                ]
+              }
+            ],
+            "focused": true,
+            "open": false,
+            "phase": "accepted",
+            "value": "39"
+          }
+        ],
+        "popup": {
+          "height": 502.0,
+          "width": 204.0,
+          "x": 24.0,
+          "y": 60.0
+        },
+        "style": "vega"
+      },
+      "painted_thumb": {
+        "open": {
+          "browser": [
+            32,
+            79,
+            311
+          ],
+          "native": [
+            32,
+            79,
+            311
+          ]
+        },
+        "end": {
+          "browser": [
+            32,
+            311,
+            543
+          ],
+          "native": [
+            32,
+            311,
+            543
           ]
         }
       }
     }
   ],
   "frames": {
-    "browser-native-select-long-nova-light-14-open.png": "f344e899439afe6b9a8f03586023e354ba2c06cf9ed1b0a16715e55f90451029",
+    "browser-native-select-long-nova-light-14-open.png": "b67d8ef9e00be02044160f311fe0b2ceeb983b803c8266cf8f34b0c09640f885",
     "native-select-long-nova-light-14-open.png": "70368ceb9a7254a3db5824e20ad85a16b6bc01a19bfb9eaada126d4138ff5663",
-    "browser-native-select-long-nova-light-14-end.png": "5b4f4dc6437ab282d13f66ea25ca98eefab375210039bc685ca7be24b4b25a23",
+    "browser-native-select-long-nova-light-14-end.png": "283b5ac683c6f367185accc0c82cb2319306640620581de103c254935ef9f7f1",
     "native-select-long-nova-light-14-end.png": "d22b134ce8e80b772d8deab342a0fd5351608ce89257bfd054f7f0f4b2693add",
-    "browser-native-select-long-nova-dark-14-open.png": "03a1930b13648e7067e408d7c782cae258a7c3a2afb2ed2cfc9690df13c2c652",
+    "browser-native-select-long-nova-light-14-rtl-open.png": "fe0f09f76ae07ceeae55c03052094c732b08d8499125d29c2b0210b01e30cc37",
+    "native-select-long-nova-light-14-rtl-open.png": "2255ca75c343922820403fd159d4e5da30e5dcada75015ae98513c698308da57",
+    "browser-native-select-long-nova-light-14-rtl-end.png": "a81b1adec1f23a748f236729aaf8c34af7b8d753a018c0b36c063af10011f4ae",
+    "native-select-long-nova-light-14-rtl-end.png": "d5ee07c6770be8c631a2e0a8a43ff5737b93491d34ef0735d6b81dfd7eaff686",
+    "browser-native-select-long-nova-dark-14-open.png": "9cb4a3579466b19a744f7bb5db74914f730576b50d4572128520139a2fd477a6",
     "native-select-long-nova-dark-14-open.png": "f1bf3a284f475eb4ca82be9ead6c17183942546005dcf5e745f6c464a48ffc16",
-    "browser-native-select-long-nova-dark-14-end.png": "91fff5d70524c0bfabcffbbefaae4736e34fb4145ecad639ca545446d4c2a849",
+    "browser-native-select-long-nova-dark-14-end.png": "c9f25702e7bb9d558aa413069a20d35eca807e2283a7317745fdd79a871aebdc",
     "native-select-long-nova-dark-14-end.png": "e1fc79952c23fe0a4b4c65990cf489282154360921bd3079281e8775d862b1aa",
-    "browser-native-select-long-vega-light-14-open.png": "af5da73689be09c69d2e09372099777d046a47ef1387363434a82b3908743219",
+    "browser-native-select-long-nova-dark-14-rtl-open.png": "b236ea4238ea5e66714ae75d48f9ad8b872cc82bdb23479ed9fda03e430f5739",
+    "native-select-long-nova-dark-14-rtl-open.png": "9e9cfa7d41ce22adb70839a66b39a4ffd1b2051800ae28c1fc457c67073becb8",
+    "browser-native-select-long-nova-dark-14-rtl-end.png": "54cec4317258a369b7525937dbf89dee18cf033b426a056f0f3dcf02b2b838ab",
+    "native-select-long-nova-dark-14-rtl-end.png": "ad3a257eb5261dbbf566134dc9fccaeb8fb62400c0bad10a2960bcc920cb1d47",
+    "browser-native-select-long-vega-light-14-open.png": "280fcb46f8a96085e9c59cc18cac43c23cc49d5298254732a8fbac1d1aae3a58",
     "native-select-long-vega-light-14-open.png": "f0790715159e0b2b8a81712da36815fedc14ac4db079712fb09b50d1991f96ce",
-    "browser-native-select-long-vega-light-14-end.png": "bf53ac6715cb5cd610e7806913d450cc77c006be4221c529ba7b1c0bdb965be5",
+    "browser-native-select-long-vega-light-14-end.png": "73cfcdfd566aef42bca4e68f10ad02616b51c22ca281bff7024a35ecff7716c2",
     "native-select-long-vega-light-14-end.png": "cd46d817694c519d5a9b10fbc6a697e844ec20236a5855035ca5c4d52af75d21",
-    "browser-native-select-long-vega-dark-14-open.png": "6d97cb9ae7bcc0a4bbd0df2525335692af4bb9d62f163be1aba721232efc6f5b",
+    "browser-native-select-long-vega-light-14-rtl-open.png": "df68ebfa6d9bf16ce0720501d143b2c113b2760c1d2deda73a0e7e3f9ba79ba3",
+    "native-select-long-vega-light-14-rtl-open.png": "6492cba70c7063d246af6708fb129df6c05d260d1c0e778ad27d41fb20a68fcf",
+    "browser-native-select-long-vega-light-14-rtl-end.png": "f6aa3913a21f26801d720ef58ff764a047bb7e0276035d9c83358ae3b492eb74",
+    "native-select-long-vega-light-14-rtl-end.png": "ec78f50b11bf72016353a6b08c3299cf875ed794ae361a2daea967d9af4f7284",
+    "browser-native-select-long-vega-dark-14-open.png": "38b30754590612846ba88da71ccc6c290ee400dc8394f0118694ba432c483f76",
     "native-select-long-vega-dark-14-open.png": "61834c060d1d9137572e23cd5d4fee5d7a48545aa80e219a425eb8c7c15d9b4b",
-    "browser-native-select-long-vega-dark-14-end.png": "b1506ab5c5d0f366af64acb69634d3abdc32bab7be971025f0e1c5c0903211ef",
+    "browser-native-select-long-vega-dark-14-end.png": "3cd7985c0bdb49d1bccd81a0a47659faff52a9a34656f3d1d671203612c6ed12",
     "native-select-long-vega-dark-14-end.png": "4dcfaf81e0b368d14ce917ea8d06c3ba6399d95b96c15c4045ff0e0c21a09094",
-    "browser-native-select-long-nova-light-20-open.png": "4bde7b757fab4b13fe870121d490c13c54b5cee2da5d2e060b3b65badd63c2a4",
+    "browser-native-select-long-vega-dark-14-rtl-open.png": "41a5755786fea34b23b13b579363d3068065d2b81813b489ccafa8296b58b70d",
+    "native-select-long-vega-dark-14-rtl-open.png": "4102b2cc4876417071a907a3f47639e78a65a226875f5945b814ce0c578d282d",
+    "browser-native-select-long-vega-dark-14-rtl-end.png": "f25d3dbb69bf0a109427e7b3ec6756bb2aece0c4ab87006a2fa7a5b528934a55",
+    "native-select-long-vega-dark-14-rtl-end.png": "8b3320761ca1d0546b540e3b0b956941440f2d80bd564946f5950e19ac3605bd",
+    "browser-native-select-long-nova-light-20-open.png": "3c0d11aee0ed9f09b2c7a1d127d093ba9f4a11915f71aa0d6dfe0371204261e6",
     "native-select-long-nova-light-20-open.png": "769edb378075105bbef5a1f2764b078a1ee34d1a97092a6b3af44ad0affedb5d",
-    "browser-native-select-long-nova-light-20-end.png": "3260d891ef113bd7e80bef7e38a53b30278e99e5e737c84f28fbabf8440b6732",
-    "native-select-long-nova-light-20-end.png": "6229e952084ae61e22735da0ab22d91da85ddbe92de0a17df8d4eb98fd8fbd26"
+    "browser-native-select-long-nova-light-20-end.png": "7f5043546fd35aade1eb8add45647c24fed266d1fceefa1f893086e687f12872",
+    "native-select-long-nova-light-20-end.png": "6229e952084ae61e22735da0ab22d91da85ddbe92de0a17df8d4eb98fd8fbd26",
+    "browser-native-select-long-nova-light-20-rtl-open.png": "1c9dc6ea2598b472c83f76aa3f46c1aec47e1402e36d1172e4e3421b8d27361d",
+    "native-select-long-nova-light-20-rtl-open.png": "a5d69ba72d6aebdbaabc5fe32c170f9ead92452d1d30abc94defeac70a6182e0",
+    "browser-native-select-long-nova-light-20-rtl-end.png": "7f65c84e530c8d68cb92918bc669bead42baea0d9bcd71d7d56ff23f03c1c788",
+    "native-select-long-nova-light-20-rtl-end.png": "932ceb215f4473fc9d49c325cafcc026736ede54ef52d9282c5c0615d13fc395",
+    "browser-native-select-long-vega-dark-14-rtl-left-open.png": "b454253bd279eecb5d0f77c9f3921c3211e4a3966fd13ee61b82d900958acfcd",
+    "native-select-long-vega-dark-14-rtl-left-open.png": "a1ffdde07cdeb2e7a0407bf62226be661ec6266b1787ab71e29bca32d87b36ed",
+    "browser-native-select-long-vega-dark-14-rtl-left-end.png": "281f66767d5731c2ce4684c752b2be1233f4a75acf7aaea571e2447a0e80b80e",
+    "native-select-long-vega-dark-14-rtl-left-end.png": "547451a5bc354f5d747332842b1d034903abbfcb37f1d8e9a2cfd055ebf9cd4a",
+    "browser-native-select-long-vega-dark-14-rtl-wide-open.png": "db944bd4a69202a53a410e8e6dcfbf7a0b9746b5b641608151e23e6c4fd8b616",
+    "native-select-long-vega-dark-14-rtl-wide-open.png": "19440b4c9939862f470fbd49823e968a20e16d392ef165c1d0ebdd3fe9d3c201",
+    "browser-native-select-long-vega-dark-14-rtl-wide-end.png": "f0f017aad76fa267089d4e0ac56edaead5c6c16b55e017aeece45c74aeeae357",
+    "native-select-long-vega-dark-14-rtl-wide-end.png": "8b9cc4b9ee68bd64af2db5bbee9b23d497956c7f41d6a59d9e00e85990d932d2"
   },
   "max_thumb_error_px": 0,
   "native_sources": {
-    "Cargo.lock": "9a9766926d4fe452e53ea441366283f65c292c95a829f40cb33615bd808e40d4",
-    "src/native_select/root/rail.rs": "81ee8e2f30103d692c137a7f89962f8885e084057d2c5e7b2d78487c2822ab59",
-    "src/native_select/root/layout.rs": "e9b5a9bad83408cd8e7c95e5927a39109b84d16ea76a327b0b874d0fde96eaab",
-    "src/native_select/root/skin.rs": "15b4a9ab537eb4cd22a07869f55dbc18c271c7fdd4835424780af514d6e2177b",
+    "Cargo.lock": "3ba56e73ce4f71859474488065b3afff496b97e155374180b97209574b73fdb6",
+    "src/native_select/root/rail.rs": "ff94e6a8535e09f78fad448b8b07940ada9a93f004fe88f3bc672a07268a6dd4",
+    "src/native_select/root/layout.rs": "e9610fbf85318337618d28e92e7440d9ecf186b6c46b307bec825a35a8d007c2",
+    "src/native_select/root/skin.rs": "89233ef97a096d5e7d6b07500ba2497edb29e2d63578ae2761e41ba89c157a8f",
     "src/scrollbar_chrome.rs": "79896c528a1121dec23d32ad3ff75a92c155cd4bf416972dd30ddd71f5c2b00b",
-    "examples/native_selects.rs": "a465f0932f607b24e05d83425e8086a99e3ff112b0baebd1f51b805f9c1b3feb",
-    "examples/support/native_select_long.rs": "bf043ce1e25c0e8ac4e312fcb2fc4e65ea94738069b5d4a4d2d2b7f7da68563e",
-    "tools/compare_native_select_long.py": "6756e9ae73faed813e62e0ef2fae3ad8e485c34952abf1b67fc95c56d0471300"
+    "examples/native_selects.rs": "27267e471808a3b7ad9cefcd438cf763c5e6ab30ae04f31a8beeb56479466ae7",
+    "examples/support/native_select_long.rs": "9754221de24f976371b2934cf22f667c5e9061bf342a003a9bbb2309267be4fd",
+    "tools/compare_native_select_long.py": "75e66f85e6746eb88457ef1054aa77b693ac5019724eb8445bb29ef1fa78273a",
+    "tools/compare_native_select_placement.py": "9c854d14988aec640bae323728d491c096a3a12e01cee50b4eb04129f073c11f",
+    "tools/png_pixels.py": "810cfdd812c96ec4d3f162aadb62612057a6d80cc2c6e63953b66332c7edbc4f"
+  },
+  "validation": {
+    "renderer_revision": "8f60bce6c96ef033a9e00900331490e73ef15891",
+    "release_passed": 1930,
+    "release_failed": 0,
+    "release_ignored": 8,
+    "release_suites": 194,
+    "format_check": true,
+    "strict_release_all_targets_clippy": true,
+    "short_direction_recheck": {
+      "profiles": 8,
+      "states": 24,
+      "maximum_horizontal_ink_error_px": 1
+    }
   }
 }

@@ -1,7 +1,13 @@
 //! Exercise long popup layout and native scroll-rail input in an actual window.
 use super::*;
 use anyhow::Context;
-use gfx_ui::{build::Widget, semantics::SemanticRole, text::TextStyle};
+use gfx_ui::{
+    build::Widget,
+    layout::StyleExt,
+    prelude::{absolute, px},
+    semantics::SemanticRole,
+    text::TextStyle,
+};
 use gfx_ui_shadcn::native_select::NativeSelect;
 
 pub const VIEWPORT: (u32, u32) = (760, 900);
@@ -20,6 +26,7 @@ pub fn font() -> anyhow::Result<Option<f32>> {
 
 pub fn case(original: &Value) -> Value {
     let mut spec = original.clone();
+    spec["defaultValue"] = json!("a");
     let options = spec["nodes"].as_array_mut().expect("default options");
     for index in 3..40 {
         options.push(
@@ -28,6 +35,27 @@ pub fn case(original: &Value) -> Value {
         );
     }
     spec
+}
+
+fn horizontal() -> anyhow::Result<&'static str> {
+    match std::env::var("SHADCN_NATIVE_LONG_ANCHOR").as_deref() {
+        Err(std::env::VarError::NotPresent) | Ok("natural") => Ok("natural"),
+        Ok("left") => Ok("left"),
+        Ok("wide") => Ok("wide"),
+        other => anyhow::bail!("Unknown long-picker anchor {other:?}"),
+    }
+}
+
+pub fn place(select: &mut NativeSelect) -> anyhow::Result<()> {
+    let position = horizontal()?;
+    select
+        .position(absolute())
+        .inset_left(px(if position == "left" { 8. } else { 24. }))
+        .inset_top(px(24.));
+    if position == "wide" {
+        select.width(px(204.));
+    }
+    Ok(())
 }
 
 pub fn set_font(ctx: &mut BuildContext, select: &NativeSelect, font: f32) -> anyhow::Result<()> {
@@ -42,8 +70,17 @@ pub fn set_font(ctx: &mut BuildContext, select: &NativeSelect, font: f32) -> any
 }
 
 pub async fn capture(ui: &UiAutomation, font: f32) -> anyhow::Result<()> {
-    let (style, mode, _) = selection();
-    let prefix = format!("artifacts/native-select-long-{style}-{mode}-{font}");
+    let (style, mode, case) = selection();
+    let rtl = case == "rtl";
+    let direction = if rtl { "rtl" } else { "ltr" };
+    let horizontal = horizontal()?;
+    let flow = if rtl { "-rtl" } else { "" };
+    let position = if horizontal == "natural" {
+        String::new()
+    } else {
+        format!("-{horizontal}")
+    };
+    let prefix = format!("artifacts/native-select-long-{style}-{mode}-{font}{flow}{position}");
     ui.wait_for_id("select").visible().await?;
     let control = ui.find_by_id("select").await?;
     control.focus().await?;
@@ -92,10 +129,12 @@ pub async fn capture(ui: &UiAutomation, font: f32) -> anyhow::Result<()> {
     let middle = ui.find_by_id("row-25").await?;
     let initial = middle.snapshot().await?.bounds.y;
     // The selected final option puts the thumb at the lower end of the rail.
-    let start = (
-        bounds.x + bounds.width - 8.5,
-        bounds.y + bounds.height * 0.75,
-    );
+    let rail_x = if rtl {
+        bounds.x + 8.5
+    } else {
+        bounds.x + bounds.width - 8.5
+    };
+    let start = (rail_x, bounds.y + bounds.height * 0.75);
     ui.drag(start, (start.0, start.1 - 75.), 12).await?;
     ui.wait_until_idle(Duration::from_secs(3)).await?;
     let moved = middle.snapshot().await?.bounds.y;
@@ -112,10 +151,12 @@ pub async fn capture(ui: &UiAutomation, font: f32) -> anyhow::Result<()> {
     let executable = std::fs::read(std::env::current_exe()?)?;
     std::fs::write(
         format!("{prefix}.json"),
-        serde_json::to_vec_pretty(&json!({"style":style,"mode":mode,"font":font,
+        serde_json::to_vec_pretty(
+            &json!({"style":style,"mode":mode,"font":font,"direction":direction,"horizontal":horizontal,
             "anchor":anchor, "popup":{"x":bounds.x,"y":bounds.y,"width":bounds.width,"height":bounds.height},
             "phases":phases,"drag_displacement":moved-initial,
-            "executable":format!("{:x}",Sha256::digest(executable))}))?,
+            "executable":format!("{:x}",Sha256::digest(executable))}),
+        )?,
     )?;
     Ok(())
 }

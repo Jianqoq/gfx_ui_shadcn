@@ -55,6 +55,136 @@ fn line_extent(text: &Text, len: usize) -> (f32, f32) {
     (line.0, line.0 + line.2)
 }
 
+#[component(hierarchy:root {select})]
+struct LongPopupScene {
+    #[child]
+    root: LayoutDirectionProvider<Rect>,
+    #[child]
+    select: NativeSelect,
+}
+
+#[test]
+fn a_scrollable_popup_aligns_its_inline_start_and_reserves_the_rail() {
+    with_build_context(|ctx| {
+        ctx.font_system
+            .db_mut()
+            .load_font_data(crate::theme::FONT_INTER.to_vec());
+        let mut scene = LongPopupScene::build(ctx).unwrap();
+        let direction = StateCell::new(LayoutDirection::Rtl);
+        scene.root.configure(ctx, &direction).unwrap();
+        scene.root.width(pct(100.)).height(pct(100.));
+        let theme = Theme::default();
+        theme.provide_text_style(ctx, scene.id()).unwrap();
+        let state = NativeSelectState::default();
+        scene
+            .select
+            .configure(
+                ctx,
+                &theme,
+                &state,
+                NativeSelectProps::default(),
+                NativeSelectEvents::default(),
+            )
+            .unwrap();
+        scene
+            .select
+            .position(absolute())
+            .inset_left(px(24.))
+            .inset_top(px(24.));
+        let context = scene.select.context();
+        for index in 1..=40 {
+            let owner = context.clone();
+            scene
+                .select
+                .body_mut()
+                .handle()
+                .push_with::<NativeSelectOption, _>(move |option, ctx| {
+                    option.configure(
+                        ctx,
+                        &owner,
+                        NativeSelectOptionProps::new(
+                            &index.to_string(),
+                            &format!("Option {index:02}"),
+                        ),
+                    )
+                })
+                .unwrap();
+        }
+        let size = (760., 900.);
+        frames::idle(scene.as_mut(), ctx, size).unwrap();
+        scene.select.model.toggle_open().unwrap();
+        frames::idle(scene.as_mut(), ctx, size).unwrap();
+        let anchor = scene.select.inner.surface.get_base().world_bounds();
+        let popup = scene.select.inner.list.root.get_base().world_bounds();
+        let rail = scene.select.inner.list.rail_track.get_base().world_bounds();
+        assert_eq!(popup.x1, anchor.x1);
+        assert_eq!(popup.x0, anchor.x0 - 7.);
+        assert_eq!(rail.x0, popup.x0 + 1.);
+
+        scene.select.inset_left(px(2.));
+        frames::idle(scene.as_mut(), ctx, size).unwrap();
+        let popup = scene.select.inner.list.root.get_base().world_bounds();
+        assert_eq!(
+            popup.x0, 2.,
+            "the wider popup must fit beside the window edge"
+        );
+        assert_eq!(popup.width(), anchor.width() + 7.);
+
+        scene.select.width(px(204.));
+        context.set_scroll_top(180.).unwrap();
+        frames::idle(scene.as_mut(), ctx, size).unwrap();
+        let popup = scene.select.inner.list.root.get_base().world_bounds();
+        assert_eq!((popup.x0, popup.width()), (2., 204.));
+        let scroll = context.scroll_snapshot().unwrap();
+        direction.set(LayoutDirection::Ltr);
+        frames::idle(scene.as_mut(), ctx, size).unwrap();
+        let rail = scene.select.inner.list.rail_track.get_base().world_bounds();
+        assert_eq!(rail.x1, popup.x1 - 1.);
+        assert_eq!(context.scroll_snapshot().unwrap(), scroll);
+        assert_eq!(context.snapshot().unwrap().value, "1");
+
+        scene
+            .select
+            .inset_left(px(24.))
+            .width(Dimension::fit_content());
+        direction.set(LayoutDirection::Rtl);
+        let hidden = StateCell::new(true);
+        let hidden_source = hidden.clone();
+        let owner = context.clone();
+        scene
+            .select
+            .body_mut()
+            .handle()
+            .push_with::<NativeSelectOption, _>(move |option, ctx| {
+                option.configure(
+                    ctx,
+                    &owner,
+                    NativeSelectOptionProps {
+                        hidden: Some(&hidden_source),
+                        ..NativeSelectOptionProps::new(
+                            "other",
+                            "A much wider option in the same menu",
+                        )
+                    },
+                )
+            })
+            .unwrap();
+        frames::idle(scene.as_mut(), ctx, size).unwrap();
+        let anchor = scene.select.inner.surface.get_base().world_bounds();
+        let popup = scene.select.inner.list.root.get_base().world_bounds();
+        assert_eq!(
+            popup,
+            gfx_ui::lib::peniko::kurbo::Rect::new(anchor.x0, popup.y0, anchor.x1, popup.y1)
+        );
+
+        hidden.set(false);
+        frames::idle(scene.as_mut(), ctx, size).unwrap();
+        let popup = scene.select.inner.list.root.get_base().world_bounds();
+        assert_eq!((popup.x0, popup.x1), (anchor.x0 - 7., anchor.x1));
+        assert_eq!(context.snapshot().unwrap().value, "1");
+    });
+}
+
 #[test]
 fn native_select_text_follows_live_inline_direction_in_each_display_mode() {
     with_build_context(|ctx| {
@@ -182,6 +312,8 @@ fn an_open_popup_follows_its_anchor_to_the_side_with_room() {
         frames::idle(scene.as_mut(), ctx, (520., 120.)).unwrap();
         let bounds = scene.select.inner.list.root.get_base().world_bounds();
         assert_eq!((bounds.y0, bounds.y1), (70., 120.));
+        let owner_width = scene.select.inner.surface.get_base().world_bounds().width();
+        assert_eq!(bounds.width(), owner_width + 15.);
         let context = scene.select.context();
         let scroll = context.scroll_snapshot().unwrap();
         assert_eq!((scroll.content_extent, scroll.viewport_extent), (75., 48.));
