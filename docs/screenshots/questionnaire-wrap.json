@@ -1,0 +1,350 @@
+{
+  "base_component_commit": "9fa01803cf8bbc2f25982688fdc168b43d3f5846",
+  "renderer": "8f60bce6c96ef033a9e00900331490e73ef15891",
+  "upstream": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "chromium": "158.0.8127.108",
+  "native_executable_sha256": "1dbb67874ce2f9cc6df6336099d7d8d7a67aa82286c7389aba32ee57ebde848f",
+  "source_hashes": {
+    "src/questionnaire/parts.rs": "b77868b41b135249a283d1623a6d3198d6c6a25d4d441f4f32cc7a1ef2e63a70",
+    "tests/questionnaire_wrap.rs": "505dc9f4217ea4924f681c9e22a8a4313299a2fbf756c760771401dd6062e6c5",
+    "upstream/base/questionnaire.tsx": "8db2dcd740e76717774c62f0bd834f5f260c737c2c5d4f003364a9414cedd94d",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/questionnaire.tsx": "e5ed1a4e9f516b77ae59914a6b4a2be266780bbfc0cfa63d383c205863090ced",
+    "reference/capture-questionnaire.mjs": "823a692cf9775307fd486905985c678ad2fd4083d10edf39a4814334c8c2f92b",
+    "examples/questionnaire.rs": "4a177bdca85dc92e1525f56df0f9bf5ffd111a24b417f3bb460209d7b9482912",
+    "examples/questionnaire/scene.rs": "e37b3f143ad8625da87025a109307c672514f7805d4d1a148eae8f19b000f2cf",
+    "tools/compare_questionnaire.py": "e4d32da6a4f2dcafa0f080cc9fd13459bdeee937038dd48916fe6c5cd4f3b222"
+  },
+  "wrapping": {
+    "copy": "Choose how this trading strategy will handle incoming orders.",
+    "scope": "Fresh Chromium measurement of the actual source parts and the authored auto control. The native regression asserts matching prepared rows, widths and heights at the selected widths, including overrides and retained identity.",
+    "before_fix_native_rows": [
+      "Choose how this trading",
+      "strategy will handle incoming",
+      "orders."
+    ],
+    "browser_profiles": {
+      "nova": {
+        "profiles": [
+          "light",
+          "dark"
+        ],
+        "measured_cases_per_profile": 80,
+        "source_differs_from_auto_per_profile": 15,
+        "selected_cases": [
+          {
+            "part": "title",
+            "width": 240,
+            "source": {
+              "rows": [
+                "Choose how this trading",
+                "strategy will handle",
+                "incoming orders."
+              ],
+              "wrap": "pretty",
+              "size": "16px",
+              "weight": "500",
+              "line": "22px",
+              "width": 240,
+              "height": 66
+            },
+            "auto": {
+              "rows": [
+                "Choose how this trading",
+                "strategy will handle incoming",
+                "orders."
+              ],
+              "wrap": "auto",
+              "size": "16px",
+              "weight": "500",
+              "line": "22px",
+              "width": 240,
+              "height": 66
+            }
+          },
+          {
+            "part": "title",
+            "width": 520,
+            "source": {
+              "rows": [
+                "Choose how this trading strategy will handle incoming orders."
+              ],
+              "wrap": "pretty",
+              "size": "16px",
+              "weight": "500",
+              "line": "22px",
+              "width": 520,
+              "height": 22
+            },
+            "auto": {
+              "rows": [
+                "Choose how this trading strategy will handle incoming orders."
+              ],
+              "wrap": "auto",
+              "size": "16px",
+              "weight": "500",
+              "line": "22px",
+              "width": 520,
+              "height": 22
+            }
+          },
+          {
+            "part": "description",
+            "width": 200,
+            "source": {
+              "rows": [
+                "Choose how this trading",
+                "strategy will handle",
+                "incoming orders."
+              ],
+              "wrap": "pretty",
+              "size": "14px",
+              "weight": "400",
+              "line": "20px",
+              "width": 200,
+              "height": 60
+            },
+            "auto": {
+              "rows": [
+                "Choose how this trading",
+                "strategy will handle incoming",
+                "orders."
+              ],
+              "wrap": "auto",
+              "size": "14px",
+              "weight": "400",
+              "line": "20px",
+              "width": 200,
+              "height": 60
+            }
+          },
+          {
+            "part": "description",
+            "width": 520,
+            "source": {
+              "rows": [
+                "Choose how this trading strategy will handle incoming orders."
+              ],
+              "wrap": "pretty",
+              "size": "14px",
+              "weight": "400",
+              "line": "20px",
+              "width": 520,
+              "height": 20
+            },
+            "auto": {
+              "rows": [
+                "Choose how this trading strategy will handle incoming orders."
+              ],
+              "wrap": "auto",
+              "size": "14px",
+              "weight": "400",
+              "line": "20px",
+              "width": 520,
+              "height": 20
+            }
+          }
+        ]
+      },
+      "vega": {
+        "profiles": [
+          "light",
+          "dark"
+        ],
+        "measured_cases_per_profile": 80,
+        "source_differs_from_auto_per_profile": 15,
+        "selected_cases": [
+          {
+            "part": "title",
+            "width": 240,
+            "source": {
+              "rows": [
+                "Choose how this trading",
+                "strategy will handle",
+                "incoming orders."
+              ],
+              "wrap": "pretty",
+              "size": "16px",
+              "weight": "600",
+              "line": "24px",
+              "width": 240,
+              "height": 72
+            },
+            "auto": {
+              "rows": [
+                "Choose how this trading",
+                "strategy will handle incoming",
+                "orders."
+              ],
+              "wrap": "auto",
+              "size": "16px",
+              "weight": "600",
+              "line": "24px",
+              "width": 240,
+              "height": 72
+            }
+          },
+          {
+            "part": "title",
+            "width": 520,
+            "source": {
+              "rows": [
+                "Choose how this trading strategy will handle incoming orders."
+              ],
+              "wrap": "pretty",
+              "size": "16px",
+              "weight": "600",
+              "line": "24px",
+              "width": 520,
+              "height": 24
+            },
+            "auto": {
+              "rows": [
+                "Choose how this trading strategy will handle incoming orders."
+              ],
+              "wrap": "auto",
+              "size": "16px",
+              "weight": "600",
+              "line": "24px",
+              "width": 520,
+              "height": 24
+            }
+          },
+          {
+            "part": "description",
+            "width": 200,
+            "source": {
+              "rows": [
+                "Choose how this trading",
+                "strategy will handle",
+                "incoming orders."
+              ],
+              "wrap": "pretty",
+              "size": "14px",
+              "weight": "400",
+              "line": "20px",
+              "width": 200,
+              "height": 60
+            },
+            "auto": {
+              "rows": [
+                "Choose how this trading",
+                "strategy will handle incoming",
+                "orders."
+              ],
+              "wrap": "auto",
+              "size": "14px",
+              "weight": "400",
+              "line": "20px",
+              "width": 200,
+              "height": 60
+            }
+          },
+          {
+            "part": "description",
+            "width": 520,
+            "source": {
+              "rows": [
+                "Choose how this trading strategy will handle incoming orders."
+              ],
+              "wrap": "pretty",
+              "size": "14px",
+              "weight": "400",
+              "line": "20px",
+              "width": 520,
+              "height": 20
+            },
+            "auto": {
+              "rows": [
+                "Choose how this trading strategy will handle incoming orders."
+              ],
+              "wrap": "auto",
+              "size": "14px",
+              "weight": "400",
+              "line": "20px",
+              "width": 520,
+              "height": 20
+            }
+          }
+        ]
+      }
+    }
+  },
+  "windows_workflow": {
+    "scope": "Current Windows DX12 executable against the previous accepted, hash-verified Chromium workflow captures.",
+    "scenes": 8,
+    "states": 56,
+    "bounds": 576,
+    "max_layout_error": 0.015625,
+    "max_title_width_error": 0.015625,
+    "scenes_detail": {
+      "nova-light-520": {
+        "states": 7,
+        "bounds": 72,
+        "max_layout_error": 0.015625,
+        "max_title_width_error": 0.015625
+      },
+      "nova-light-720": {
+        "states": 7,
+        "bounds": 72,
+        "max_layout_error": 0.015625,
+        "max_title_width_error": 0.015625
+      },
+      "nova-dark-520": {
+        "states": 7,
+        "bounds": 72,
+        "max_layout_error": 0.015625,
+        "max_title_width_error": 0.015625
+      },
+      "nova-dark-720": {
+        "states": 7,
+        "bounds": 72,
+        "max_layout_error": 0.015625,
+        "max_title_width_error": 0.015625
+      },
+      "vega-light-520": {
+        "states": 7,
+        "bounds": 72,
+        "max_layout_error": 0.015625,
+        "max_title_width_error": 0.015625
+      },
+      "vega-light-720": {
+        "states": 7,
+        "bounds": 72,
+        "max_layout_error": 0.015625,
+        "max_title_width_error": 0.015625
+      },
+      "vega-dark-520": {
+        "states": 7,
+        "bounds": 72,
+        "max_layout_error": 0.015625,
+        "max_title_width_error": 0.015625
+      },
+      "vega-dark-720": {
+        "states": 7,
+        "bounds": 72,
+        "max_layout_error": 0.015625,
+        "max_title_width_error": 0.015625
+      }
+    },
+    "capture_hashes": {
+      "browser-questionnaire-nova-dark-520.json": "9c7b7398ef9d34aba217968ab714afcae998bac2b9b6e974eebc3e73ccf2b0ca",
+      "browser-questionnaire-nova-dark-720.json": "55697aab4f8b5cc608ea7c68669f87446526acdfd03504e5a2330c92f3b061ce",
+      "browser-questionnaire-nova-light-520.json": "9c7b7398ef9d34aba217968ab714afcae998bac2b9b6e974eebc3e73ccf2b0ca",
+      "browser-questionnaire-nova-light-720.json": "55697aab4f8b5cc608ea7c68669f87446526acdfd03504e5a2330c92f3b061ce",
+      "browser-questionnaire-vega-dark-520.json": "30f44c929a0fc005300574ba6b4728bb4776d5ff69c60226f6b5d4c967b78722",
+      "browser-questionnaire-vega-dark-720.json": "c2654c73c26d01fddaf6ed346ce45283622ad5db59fb39f001d68ded4474a26d",
+      "browser-questionnaire-vega-light-520.json": "30f44c929a0fc005300574ba6b4728bb4776d5ff69c60226f6b5d4c967b78722",
+      "browser-questionnaire-vega-light-720.json": "c2654c73c26d01fddaf6ed346ce45283622ad5db59fb39f001d68ded4474a26d",
+      "native-questionnaire-nova-dark-520.json": "153b4f234d5c1fac94379ba463887799cd02480e5dd767031a372fb4eddb982d",
+      "native-questionnaire-nova-dark-720.json": "2a40c2a1999bf5eadb4de6316a1d723dc86c9923de1055d9e7d4bde1e5595aae",
+      "native-questionnaire-nova-light-520.json": "153b4f234d5c1fac94379ba463887799cd02480e5dd767031a372fb4eddb982d",
+      "native-questionnaire-nova-light-720.json": "2a40c2a1999bf5eadb4de6316a1d723dc86c9923de1055d9e7d4bde1e5595aae",
+      "native-questionnaire-vega-dark-520.json": "2bd2fd3ba3e685eb8045001c589f8cca825a5e3e830712abae710642d6e4d85c",
+      "native-questionnaire-vega-dark-720.json": "66e43adde9ff7b3ffab4b4935b03ba179ca0814bc6ab7fd4f88c0d54bef2500c",
+      "native-questionnaire-vega-light-520.json": "2bd2fd3ba3e685eb8045001c589f8cca825a5e3e830712abae710642d6e4d85c",
+      "native-questionnaire-vega-light-720.json": "66e43adde9ff7b3ffab4b4935b03ba179ca0814bc6ab7fd4f88c0d54bef2500c"
+    }
+  }
+}

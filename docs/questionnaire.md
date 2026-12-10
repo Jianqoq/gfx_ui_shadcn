@@ -42,6 +42,13 @@ formats the visible text. The readable label and numeric range clear when the la
 Previously the native progress bar exposed the number without the source's readable value. The
 regression checks controlled navigation and clearing on the same semantic node.
 
+QuestionnaireTitle and QuestionnaireDescription default to the source's
+`text-wrap: pretty` rule. Both parts previously used ordinary wrapping, which
+could leave the last word alone on a narrow line. The shared native text layout
+now chooses the breaks; the caller can still override wrapping. The regression
+checks the rendered rows and heights in Nova and Vega, toggles the override,
+and resizes the same parts without changing their text or identity.
+
 ## Windows desktop acceptance
 
 Run the example with `SHADCN_CAPTURE=1` and choose `nova-light-720`, `vega-dark-520`, or any
@@ -50,11 +57,12 @@ other combination of the two styles, modes, and widths via `SHADCN_QUESTIONNAIRE
 `@shadcn/react` source and the generated official registry wrappers.
 `python tools/compare_questionnaire.py` checks geometry, focus, readable and numeric progress,
 and ordered form values. The eight current DX12 windows match all 56 states and 576 rectangles.
-The maximum difference, including intrinsic title widths, is 0.016 logical px. The same journey
+The maximum difference, including intrinsic title widths, is 0.015625 logical px. The same journey
 checks validation focus, shortcuts, restoring answers, skipped values, keyboard submission,
 and reset while the input remains focused.
 
-[Current DX12 and Chromium evidence](screenshots/questionnaire-windows/evidence.json) ·
+[Current wrap and Windows workflow evidence](screenshots/questionnaire-wrap.json) ·
+[Earlier workflow captures](screenshots/questionnaire-windows/evidence.json) ·
 [Nova native](screenshots/questionnaire-windows/native-nova-light-720-invalid.png) ·
 [Nova Chromium](screenshots/questionnaire-windows/browser-nova-light-720-invalid.png) ·
 [Vega native](screenshots/questionnaire-windows/native-vega-dark-520-multiple.png) ·

@@ -17,12 +17,12 @@ use gfx_ui::{
     macros::component,
     prelude::*,
     semantics::{SemanticNumericRange, SemanticRole},
-    text::TextWeight,
+    text::{TextStyle, TextWeight, TextWrapStyle},
     var::VarArg,
 };
 
 macro_rules! part {
-    ($name:ident => $root:ident) => {
+    ($name:ident => $root:ident $(, $wrap:ident)?) => {
         #[component(hierarchy:root,initialize:initialize)]
         pub struct $name {
             #[child]
@@ -35,14 +35,25 @@ macro_rules! part {
         impl $name {
             fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
                 self.owner = Some(Owner::new(ctx, self.root.as_ref(), stringify!($name))?);
+                $(
+                    ctx.provide_default_text_style(
+                        self.id(),
+                        TextStyle {
+                            wrap_style: Some(TextWrapStyle::$wrap),
+                            ..Default::default()
+                        },
+                    )?;
+                )?
                 self.bindings.attach(ctx, self.id())
             }
         }
     };
 }
 part!(QuestionnaireProgress => Text);
-part!(QuestionnaireTitle => Text);
-part!(QuestionnaireDescription => Text);
+// The source applies text-pretty to these parts. Keep it as a recipe so authored
+// wrap styles still win and the shared text layout owns line breaking.
+part!(QuestionnaireTitle => Text, Pretty);
+part!(QuestionnaireDescription => Text, Pretty);
 part!(QuestionnaireError => Text);
 part!(QuestionnaireChoiceDescription => Text);
 part!(QuestionnaireChoices => DynChildren);
