@@ -8,6 +8,7 @@ use crate::{
     dialog::{DialogContext, PopupSurface, SurfaceSources},
     direction::Direction,
     native_alias::native_alias,
+    scroll_area::{CssScrollbar, ScrollAreaContext, ScrollBar, ScrollBarProps, ScrollOrientation},
     style::Style,
     theme::{Theme, alpha},
 };
@@ -28,9 +29,8 @@ use gfx_ui::{
     scene::scene_ctx::SceneCtx,
     semantics::{SemanticOrientation, SemanticRole},
     text::TextStyle,
-    var::{State, StateCell},
+    var::{State, StateCell, WatchHandle},
 };
-use std::{cell::Cell, rc::Rc};
 
 #[derive(Clone)]
 pub(crate) struct SurfaceConfig {
@@ -44,6 +44,10 @@ pub(crate) struct SurfaceConfig {
     pub layout_direction: StateCell<Direction>,
 }
 impl SurfaceConfig {
+    fn has_css_scrollbar(&self) -> bool {
+        cfg!(windows) && (self.recipe != MenuRecipe::Menubar || self.nested)
+    }
+
     fn collision(&self) -> Collision {
         match (self.recipe, self.nested) {
             // Every official SubmenuRoot uses the popup fallback axis, including DropdownMenuSub.
@@ -54,7 +58,7 @@ impl SurfaceConfig {
     }
 }
 
-#[component(hierarchy:root {popup {viewport {scroller {body}}}})]
+#[component(hierarchy:root {popup {viewport {scroller {body}} scrollbar}})]
 struct Surface<C: Widget + StyleExt + 'static> {
     #[child]
     root: Rect,
@@ -70,37 +74,27 @@ struct Surface<C: Widget + StyleExt + 'static> {
     scroller: Rect,
     #[child]
     body: C,
+    #[child]
+    scrollbar: ScrollBar,
 }
 
-#[derive(Default)]
-struct Scroll {
-    metrics: Cell<(f32, f32)>,
-    offset: Cell<f32>,
-    matrix: StateCell<Affine>,
+fn reveal_offset(top: f32, height: f32, offset: f32, viewport: f32) -> f32 {
+    if top < offset || height >= viewport {
+        top
+    } else {
+        offset.max(top + height - viewport)
+    }
 }
-impl Scroll {
-    fn set(&self, value: f32) -> f32 {
-        let (content, viewport) = self.metrics.get();
-        let next = value.clamp(0.0, (content - viewport).max(0.0));
-        let previous = self.offset.replace(next);
-        if next != previous {
-            self.matrix
-                .set_if_changed(Affine::translate((0.0, -f64::from(next))));
-        }
-        next - previous
-    }
-    fn move_by(&self, delta: f32) -> f32 {
-        self.set(self.offset.get() + delta)
-    }
-    fn reveal(&self, top: f32, height: f32) {
-        let offset = self.offset.get();
-        let bottom = top + height;
-        let viewport = self.metrics.get().1;
-        if top < offset || height >= viewport {
-            self.set(top);
-        } else if bottom > offset + viewport {
-            self.set(bottom - viewport);
-        }
+
+fn menu_scrollbar_inset(gutter: f32, has_scrollbar: bool) -> LengthPercentageAuto {
+    LengthPercentageAuto::length(if has_scrollbar { gutter } else { 0.0 })
+}
+
+fn scrollbar_side(has_scrollbar: bool) -> LengthPercentageAuto {
+    if has_scrollbar {
+        LengthPercentageAuto::length(0.0)
+    } else {
+        LengthPercentageAuto::auto()
     }
 }
 
@@ -158,7 +152,9 @@ pub struct DropdownMenuContent<C: Widget + StyleExt + 'static = DynChildren> {
     inner: Box<Surface<C>>,
     layout: AnchoredLayout,
     boundary: crate::portal_boundary::Boundary,
-    scroll: Rc<Scroll>,
+    scroll: ScrollAreaContext,
+    _scroll_binding: WatchHandle,
+    scrollbar_gutter: StateCell<f32>,
     max_height: StateCell<LengthPercentageAuto>,
     available_space: StateCell<Option<(f32, f32)>>,
     fit: Option<Fit>,
@@ -176,7 +172,14 @@ impl<C: Widget + StyleExt + 'static> DropdownMenuContent<C> {
             crate::portal_boundary::Boundary::new(ctx, inner.root.as_ref(), inner.popup.as_ref())?;
         let mut layout = AnchoredLayout::new(ctx, inner.root.as_mut())?;
         let available_space = layout.track_available_space();
-        let scroll = Rc::new(Scroll::default());
+        let scroll = ScrollAreaContext::new(ctx, inner.viewport.as_ref(), StateCell::default())?;
+        let matrix = StateCell::new(Affine::IDENTITY);
+        let scroll_binding = scroll.watch_scroll({
+            let matrix = matrix.clone();
+            move |snapshot| {
+                matrix.set_if_changed(Affine::translate((0.0, -f64::from(snapshot.offset.1))));
+            }
+        });
         let max_height = StateCell::new(LengthPercentageAuto::auto());
         inner
             .root
@@ -212,20 +215,22 @@ impl<C: Widget + StyleExt + 'static> DropdownMenuContent<C> {
             .flex_direction(flex_column())
             .flex_shrink(0.0)
             .color(Color::TRANSPARENT)
-            .translate(&scroll.matrix);
+            .translate(&matrix);
         inner.body.flex_direction(flex_column()).pad(px(4.0));
         let motion = scroll.clone();
         inner.viewport.on_wheel(ctx, move |e| {
             if !e.event.modifiers.control_key() {
                 let (_, y) = e.remaining_delta();
-                e.consume_delta(0.0, -motion.move_by(-y * 40.0) / 40.0);
+                let (_, delta) = motion.scroll_by(0.0, -y * 40.0)?;
+                e.consume_delta(0.0, -delta / 40.0);
             }
             Ok(())
         });
         let motion = scroll.clone();
         inner.viewport.on_scroll_by(ctx, move |e| {
             let (_, y) = e.remaining_delta();
-            e.consume_delta(0.0, -motion.move_by(-y));
+            let (_, delta) = motion.scroll_by(0.0, -y)?;
+            e.consume_delta(0.0, -delta);
             Ok(())
         });
         inner.popup.interaction_handle().set_focus_target(true);
@@ -235,6 +240,8 @@ impl<C: Widget + StyleExt + 'static> DropdownMenuContent<C> {
             layout,
             boundary,
             scroll,
+            _scroll_binding: scroll_binding,
+            scrollbar_gutter: StateCell::new(0.0),
             max_height,
             available_space,
             fit: None,
@@ -269,7 +276,7 @@ impl<C: Widget + StyleExt + 'static> DropdownMenuContent<C> {
         };
         let mut changed = self.layout.measure(ctx, self.inner.popup.as_ref())?;
         let natural = self.inner.body.get_base().get_size();
-        let height = self.inner.viewport.get_base().get_size().1;
+        let viewport = self.inner.viewport.get_base().get_size();
         let build = ctx.build_context();
         let has_callbacks = !config.offsets.get_ref().is_empty();
         if has_callbacks {
@@ -293,7 +300,7 @@ impl<C: Widget + StyleExt + 'static> DropdownMenuContent<C> {
                     .get_val()
                     .or_else(|| build.viewport_size())
                     .unwrap_or((960.0, 720.0)),
-                natural,
+                natural: (natural.0 + self.scrollbar_gutter.get_val(), natural.1),
                 position: config.position.get_val(),
                 direction: self.layout.direction().get_val(),
                 flow: config.layout_direction.get_val(),
@@ -305,8 +312,20 @@ impl<C: Widget + StyleExt + 'static> DropdownMenuContent<C> {
                 self.fit = Some(fit);
             }
         }
-        self.scroll.metrics.set((natural.1, height));
-        changed |= self.scroll.set(self.scroll.offset.get()) != 0.0;
+        changed |= self
+            .scroll
+            .measure_layout(viewport, (viewport.0, natural.1), None)?;
+        // The desktop browser's overflow-y:auto rail reduces client width only while
+        // content overflows. Placement and anchor sizing still use the outer popup box.
+        let gutter =
+            if config.has_css_scrollbar() && config.menu.is_open() && natural.1 > viewport.1 {
+                CssScrollbar::Classic.thickness()
+            } else {
+                0.0
+            };
+        changed |= self.scrollbar_gutter.get_val() != gutter;
+        self.scrollbar_gutter.set_if_changed(gutter);
+        self.inner.scrollbar.enabled(gutter > 0.0);
         let focused = build.focused_element().filter(|id| model.is_row(*id));
         if self.last_focused != focused {
             self.last_focused = focused;
@@ -334,15 +353,22 @@ impl<C: Widget + StyleExt + 'static> DropdownMenuContent<C> {
     }
     fn reveal(&self, ctx: &SceneCtx, id: ElementId) -> anyhow::Result<bool> {
         let mut top = 0.0;
-        let old = self.scroll.offset.get();
+        let snapshot = self.scroll.snapshot()?;
         for node in ctx.tree.node(id)?.ancestors() {
             if node.id() == self.inner.viewport.id() {
-                self.scroll.reveal(top, ctx.tree.layout(id)?.size.height);
-                break;
+                return self.scroll.scroll_to(
+                    0.0,
+                    reveal_offset(
+                        top,
+                        ctx.tree.layout(id)?.size.height,
+                        snapshot.offset.1,
+                        snapshot.viewport.1,
+                    ),
+                );
             }
             top += ctx.tree.layout(node.id())?.location.y;
         }
-        Ok(old != self.scroll.offset.get())
+        Ok(false)
     }
     fn projected(&mut self, _: &mut SceneCtx) -> gfx_ui::errors::Result<()> {
         self.layout.project(self.inner.popup.as_ref());
@@ -482,7 +508,56 @@ impl<C: Widget + StyleExt + WidgetTraceNode + 'static> PopupSurface<()> for Drop
             )
         });
         popup.border_radius(&radius);
-        self.inner.viewport.border_radius(&radius);
+        if config.has_css_scrollbar() {
+            // Clip the viewport and the scrollbar together at the popup's corners.
+            popup.clip_children(true);
+            let (gutter, direction) = (
+                self.scrollbar_gutter.clone(),
+                config.layout_direction.clone(),
+            );
+            self.inner
+                .viewport
+                .border_radius(BorderRadius::all(0.0))
+                .margin_left(&b.cell([gutter.dependency(), direction.dependency()], {
+                    let (gutter, direction) = (gutter.clone(), direction.clone());
+                    move || {
+                        menu_scrollbar_inset(
+                            gutter.get_val(),
+                            direction.get_val() == Direction::Rtl,
+                        )
+                    }
+                }))
+                .margin_right(&b.cell([gutter.dependency(), direction.dependency()], {
+                    let direction = direction.clone();
+                    move || {
+                        menu_scrollbar_inset(
+                            gutter.get_val(),
+                            direction.get_val() == Direction::Ltr,
+                        )
+                    }
+                }));
+            let scrollbar = &mut self.inner.scrollbar;
+            scrollbar.configure(ctx, theme, &self.scroll, ScrollBarProps::default())?;
+            scrollbar.use_css_skin(
+                ctx,
+                theme,
+                ScrollOrientation::Vertical,
+                CssScrollbar::Classic,
+            )?;
+            scrollbar
+                .position(absolute())
+                .inset_top(px(0.0))
+                .inset_bottom(px(0.0))
+                .inset_left(&b.cell([direction.dependency()], {
+                    let direction = direction.clone();
+                    move || scrollbar_side(direction.get_val() == Direction::Rtl)
+                }))
+                .inset_right(&b.cell([direction.dependency()], move || {
+                    scrollbar_side(direction.get_val() == Direction::Ltr)
+                }));
+        } else {
+            self.inner.viewport.border_radius(&radius);
+        }
         let tokens = theme.tokens.clone();
         popup.shadows(b.value([tokens.dependency()], move || {
             let shadow = |y, blur, spread| {
@@ -717,7 +792,7 @@ mod tests {
     }
 
     #[test]
-    fn tall_content_uses_the_usable_side_and_focus_reveal_clamps_to_the_scrollport() {
+    fn tall_content_uses_the_usable_side_and_reveal_aligns_an_oversized_row_to_the_top() {
         let fit = Fit {
             anchor: AnchorRect {
                 x: 20.0,
@@ -733,12 +808,8 @@ mod tests {
             collision: Collision::Dropdown,
         };
         assert_eq!(fit.height().unwrap(), 141.0);
-        let scroll = Scroll::default();
-        scroll.metrics.set((420.0, 141.0));
-        scroll.reveal(382.0, 28.0);
-        assert_eq!(scroll.offset.get(), 269.0);
-        assert_eq!(scroll.move_by(400.0), 10.0);
-        scroll.reveal(4.0, 28.0);
-        assert_eq!(scroll.offset.get(), 4.0);
+        assert_eq!(reveal_offset(382.0, 28.0, 0.0, 141.0), 269.0);
+        assert_eq!(reveal_offset(4.0, 28.0, 279.0, 141.0), 4.0);
+        assert_eq!(reveal_offset(115.0, 152.0, 40.0, 141.0), 115.0);
     }
 }

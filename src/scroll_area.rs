@@ -13,6 +13,7 @@ mod scroll_timing;
 mod viewport_motion;
 pub use activity::ScrollActivity;
 pub use area::{ScrollArea, ScrollAreaProps};
+pub(crate) use bar::CssScrollbar;
 pub use bar::{ScrollBar, ScrollBarProps};
 pub use model::{
     OverflowEdges, ScrollAreaContext, ScrollAreaSnapshot, ScrollOrientation, ScrollOverflowState,

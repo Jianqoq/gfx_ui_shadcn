@@ -565,7 +565,9 @@ still reports a zero first-word width under forced RTL, and the official main
 remains at the revision inspected earlier. The native no-wrap, ordinary word-wrap and fitting
 ellipsis checks pass. The shared inline overflow policy now matches the visual cutoff for the
 tested LTR and RTL long lines, with the original source fragments available for selection.
-Scroll Area is still in progress. [Current text evidence](scroll-area-text-direction.md#visual-inline-overflow)
+This was an intermediate text checkpoint. See [Windows desktop acceptance](#windows-desktop-acceptance)
+for the completed desktop review and remaining platform differences.
+[Text evidence](scroll-area-text-direction.md#visual-inline-overflow)
 
 [Current DX12 evidence](screenshots/scroll-area-rtl-windows/evidence.json) ·
 [Native narrow RTL](screenshots/scroll-area-rtl-windows/native-scroll-area-nova-light-rtl-shrink.png) ·

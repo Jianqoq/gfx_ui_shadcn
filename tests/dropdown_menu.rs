@@ -370,12 +370,15 @@ fn tall_menu_offsets_measure_the_capped_popup_and_preserve_the_body_on_resize() 
                     Default::default(),
                     move |popup, _, _| {
                         body_builds.set(body_builds.get() + 1);
-                        output.replace(Some((popup.popup_id(), popup.placement())));
+                        let popup_id = popup.popup_id();
+                        let placement = popup.placement();
+                        let body = popup.body_mut();
+                        body.height(&authored_height);
+                        output.replace(Some((popup_id, body.id(), placement)));
                         popup
                             .surface_mut()
                             .width(px(144.0))
                             .automation_id("offset-menu");
-                        popup.body_mut().height(&authored_height);
                         Ok(())
                     },
                 )
@@ -414,7 +417,7 @@ fn tall_menu_offsets_measure_the_capped_popup_and_preserve_the_body_on_resize() 
                     .id;
                 assert_eq!(*popup.get_or_insert(id), id);
                 let native = mounted.borrow();
-                let (layout_id, placement) = native.as_ref().unwrap();
+                let (layout_id, body_id, placement) = native.as_ref().unwrap();
                 let p = placement.get_val().unwrap();
                 let measured = ctx.tree.layout(*layout_id).unwrap().size;
                 let field = |i| expected["popup"][i].as_f64().unwrap();
@@ -429,6 +432,14 @@ fn tall_menu_offsets_measure_the_capped_popup_and_preserve_the_body_on_resize() 
                     profile["dir"],
                     measured.height,
                     field(3_usize)
+                );
+                // The headless oracle supplies the outer positioner. A visible Windows
+                // browser takes the classic scrollbar width from that same outer box.
+                let gutter = if cfg!(windows) && i == 1 { 15.0 } else { 0.0 };
+                assert_eq!(measured.width, 144.0);
+                assert_eq!(
+                    ctx.tree.layout(*body_id).unwrap().size.width,
+                    144.0 - gutter
                 );
                 assert_eq!(builds.get(), 1);
             }

@@ -1,5 +1,5 @@
 //! Scrollbar presses retain their original part across pointer moves. Motion owns repeat playback.
-use super::{Drag, THICKNESS};
+use super::Drag;
 use crate::scroll_area::{
     bar::Data,
     scroll_timing::{SCROLL_EPSILON, keyframes, retarget_timing},
@@ -74,7 +74,7 @@ impl Rail {
         if !(0.0..=self.span).contains(&point) {
             return None;
         }
-        let button = THICKNESS.min(self.span / 2.);
+        let button = self.cross.min(self.span / 2.);
         if point < button {
             return Some(Part::BeforeButton);
         }

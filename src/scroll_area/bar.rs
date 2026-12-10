@@ -29,6 +29,7 @@ use std::{
     cell::{Cell, OnceCell, RefCell},
     rc::Rc,
 };
+pub(crate) use thin::CssScrollbar;
 #[derive(Clone, Copy, Default)]
 pub struct ScrollBarProps<'a> {
     pub orientation: ScrollOrientation,
@@ -271,7 +272,7 @@ pub struct ScrollBar {
     direction: DirectionReading,
     attributes: [Part; 2],
     _presence: crate::data::Presence,
-    thin_skin: Option<StateCell<crate::theme::Tokens>>,
+    css_skin: Option<(CssScrollbar, StateCell<crate::theme::Tokens>)>,
     thumb_has_transform: bool,
 }
 fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
@@ -380,7 +381,7 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
             direction,
             attributes,
             _presence: presence,
-            thin_skin: None,
+            css_skin: None,
             thumb_has_transform: false,
         }))
     })
@@ -477,25 +478,44 @@ impl ScrollBar {
         theme: &Theme,
         orientation: ScrollOrientation,
     ) -> anyhow::Result<()> {
+        self.use_css_skin(ctx, theme, orientation, CssScrollbar::Thin)
+    }
+
+    pub(crate) fn use_css_skin(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        orientation: ScrollOrientation,
+        skin: CssScrollbar,
+    ) -> anyhow::Result<()> {
         use gfx_ui::props::{BorderRadius, BorderWidths};
         if self.data.thin_hold.get().is_none() {
             let hold = thin::Hold::new(ctx, self.inner.root.id(), &self.data)?;
             let _ = self.data.thin_hold.set(hold);
         }
-        self.thin_skin = Some(theme.tokens.clone());
+        self.css_skin = Some((skin, theme.tokens.clone()));
         self.data.thin.set(true);
-        let thickness = thin::THICKNESS;
+        let thickness = skin.thickness();
+        let track_inset = skin.track_inset();
         let root = self.inner.root.as_mut();
-        root.pad(px(2.)).border_widths(BorderWidths::all(0.));
+        root.pad(px(skin.inset()))
+            .border_widths(BorderWidths::all(0.));
+        if matches!(skin, CssScrollbar::Classic) {
+            // Normal color-scheme keeps the Windows scrollbar light in both recipes.
+            root.color(Color::rgb(252, 252, 252));
+            // CSS scrollbars are browser chrome. Pressing one must keep menu keyboard focus.
+            root.preserve_focus_on_pointer();
+            self.inner.thumb.preserve_focus_on_pointer();
+        }
         if orientation == ScrollOrientation::Vertical {
             root.width(px(thickness))
                 .height(gfx_ui::lib::taffy::Dimension::auto())
-                .pad_top(px(thickness))
-                .pad_bottom(px(thickness));
+                .pad_top(px(track_inset))
+                .pad_bottom(px(track_inset));
         } else {
             root.height(px(thickness))
-                .pad_left(px(thickness))
-                .pad_right(px(thickness));
+                .pad_left(px(track_inset))
+                .pad_right(px(track_inset));
         }
         let tokens = theme.tokens.clone();
         self.inner
@@ -503,7 +523,7 @@ impl ScrollBar {
             .pixel_snap_grid(RectPixelSnapGrid::Device)
             .border_radius(BorderRadius::all(thickness / 2.))
             .color(self.bindings.value([tokens.dependency()], move || {
-                gfx_ui::Brush::Solid(thin::thumb_color(tokens.get_val().mode))
+                gfx_ui::Brush::Solid(skin.thumb_color(tokens.get_val().mode))
             }));
         Ok(())
     }
@@ -514,7 +534,7 @@ impl ScrollBar {
     pub fn thumb_mut(&mut self) -> &mut Rect {
         self.inner.thumb.as_mut()
     }
-    pub(super) fn enabled(&self, value: bool) {
+    pub(crate) fn enabled(&self, value: bool) {
         self.data.enabled.set_if_changed(value);
     }
     pub fn configure(
@@ -528,7 +548,7 @@ impl ScrollBar {
         area.validate(ctx)?;
         ctx.validate_owner(self.id())?;
         self.bindings.clear();
-        self.thin_skin = None;
+        self.css_skin = None;
         self.data.thin.set(false);
         self.data.stop_thin_interaction();
         self.data.pressed.set(None);

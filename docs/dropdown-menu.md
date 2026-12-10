@@ -72,8 +72,27 @@ the automatic Editing group name through UI Automation. [Touch evidence](dropdow
 ### Remaining differences
 
 The pinned browser submenu reports duplicate close callbacks on item activation. The native
-transaction emits one committed close. Browser scrollbar paint, other translucent and accent
-recipes, frame-by-frame motion and other platforms remain outside this verification scope.
+transaction emits one committed close. Scrollbar hover and pressed paint, other translucent and
+accent recipes, frame-by-frame motion and other platforms remain outside this verification scope.
+
+### Windows overflow scrollbar
+
+Visible Chromium on Windows reserves a 15px classic scrollbar inside an overflowing menu.
+Headless Chromium omits that gutter. The native scrollport reserves it on the right in LTR
+and on the left in RTL. The popup's outer size still follows the trigger and placement.
+Changing the height of the contents can add or remove the gutter without rebuilding the
+popup or body. Thumb dragging, wheel input and keyboard reveal use the same vertical offset.
+The classic rail keeps the current menu focus on pointer press so keyboard navigation continues
+after a thumb drag.
+
+Capture the visible browser with `node reference/capture-menu-scrollbar.mjs`. Build
+`cargo build --release --locked --features dx12 --example menu_scrollbar` and run
+`python tools/compare_menu_scrollbar.py --executable <release-example>` to compare the
+short and overflowing menus in both directions and both Nova and Vega color modes.
+The DX12 run matched 56 states in 16 configurations. It checked popup and row sizes, the
+client's left and top insets, focus, Home and End, and content movement during a 40px thumb drag.
+The drag difference stayed under 1.09 logical pixels. The sampled track and thumb colors matched
+in all eight overflowing menus.
 
 ## Calculated positioning
 

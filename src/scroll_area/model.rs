@@ -151,7 +151,7 @@ impl Drop for Lifetime {
 #[derive(Clone)]
 pub struct ScrollAreaContext(pub(super) Rc<Model>);
 impl ScrollAreaContext {
-    pub(super) fn new(
+    pub(crate) fn new(
         ctx: &mut BuildContext,
         root: &impl Widget,
         viewport_direction: StateCell<Direction>,
@@ -367,7 +367,7 @@ impl ScrollAreaContext {
         self.measure_layout(viewport, content, Some(viewport))
     }
 
-    pub(super) fn measure_layout(
+    pub(crate) fn measure_layout(
         &self,
         viewport: (f32, f32),
         content: (f32, f32),
