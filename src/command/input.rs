@@ -6,6 +6,7 @@ use crate::{
     input_group::{
         InputGroup, InputGroupAddon, InputGroupAddonEvents, InputGroupAddonProps, InputGroupInput,
     },
+    layout_direction::{LayoutDirection, LayoutDirectionReading, use_layout_direction},
     owner::Owner,
     theme::{Theme, alpha},
 };
@@ -14,10 +15,12 @@ use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{Rect, Svg},
     layout::StyleExt,
+    lib::taffy::LengthPercentageAuto,
     macros::component,
     prelude::*,
     props::BorderRadius,
     semantics::{SemanticPopup, SemanticRole},
+    text::{TextAlign, TextAlignDirection, TextStyle},
 };
 
 const SEARCH: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>"#;
@@ -29,7 +32,7 @@ pub struct CommandInputEvents {
     pub on_value_change: Option<CommandSelectHandler>,
 }
 
-#[component(hierarchy:root {background {group {editor addon {icon}}}},initialize:initialize)]
+#[component(hierarchy:root {background {group {editor addon {icon}}}},initialize:initialize,prepare:prepare)]
 pub struct CommandInput {
     #[child]
     pub root: Rect,
@@ -47,6 +50,8 @@ pub struct CommandInput {
     owner: Option<Owner>,
     #[default(None)]
     source: Option<crate::data::Provider>,
+    #[default(None)]
+    direction: Option<LayoutDirectionReading>,
     #[default(Bindings::default())]
     bindings: Bindings,
 }
@@ -54,7 +59,12 @@ impl CommandInput {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.owner = Some(Owner::new(ctx, self.root.as_ref(), "Command Input")?);
         self.source = Some(crate::data::Provider::new(ctx, self.editor.root.as_ref())?);
+        self.direction = Some(use_layout_direction(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())
+    }
+
+    fn prepare(&mut self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
+        self.direction.as_ref().unwrap().prepare(ctx)
     }
 
     pub fn configure(
@@ -83,6 +93,7 @@ impl CommandInput {
         m.validate(ctx)?;
         let search = m.config()?.state.search;
         self.bindings.clear();
+        let flow = self.direction.as_ref().unwrap().flow(&self.bindings);
         self.root
             .width(pct(100.))
             .pad(px(4.))
@@ -102,6 +113,7 @@ impl CommandInput {
                 BorderRadius::all(tokens.get_val().radius)
             }));
         self.group.configure_command(ctx, theme)?;
+        self.group.layout_direction(&flow);
         self.addon.configure(
             ctx,
             theme,
@@ -160,6 +172,28 @@ impl CommandInput {
             },
         )?;
         let root = &mut self.editor.root.root;
+        // The physical input padding comes from InputGroup. Keep RTL queries at the
+        // right, including when the text extends into the editor's negative scroll range.
+        let inline = flow.clone();
+        root.text
+            .margin_left(&self.bindings.cell(
+                [inline.dependency()],
+                move || match inline.get_val() {
+                    LayoutDirection::Ltr => LengthPercentageAuto::length(0.),
+                    LayoutDirection::Rtl => LengthPercentageAuto::auto(),
+                },
+            ));
+        ctx.provide_default_text_style(
+            root.id(),
+            self.bindings.value([flow.dependency()], move || TextStyle {
+                align: Some(TextAlign::Start),
+                align_direction: Some(match flow.get_val() {
+                    LayoutDirection::Ltr => TextAlignDirection::Ltr,
+                    LayoutDirection::Rtl => TextAlignDirection::Rtl,
+                }),
+                ..Default::default()
+            }),
+        )?;
         self.source
             .as_ref()
             .unwrap()

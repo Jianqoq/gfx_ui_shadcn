@@ -1,0 +1,533 @@
+{
+  "browser": "158.0.8127.108",
+  "platform": "Windows DX12",
+  "component_base": "2b0a9113aacba7540992daa2d3b128f69f2c0b5a",
+  "renderer": "8f60bce6c96ef033a9e00900331490e73ef15891",
+  "native_executable_sha256": "adb4eabc3323fc1119e546612dd8fbcb59f61f3d5fa4f3cfbb3ed82ecb4e9414",
+  "sources_sha256": {
+    "upstream/base/command.tsx": "65c077360299bf07e26db0954e1f2472f0ecc4568e881b4b956634fa65ca6c80",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/command.tsx": "d6d574aa8497458c5dc8eb2d6c3dee9de086baf135ea3ba21b159bedb6bcdfac",
+    "tests/command_direction.rs": "c699a4a06998afb35a824668006d9bd825818cb8424322638d9cc7483a42cb7b",
+    "examples/command.rs": "32d235ffcca7ee9dc836ba2d253b6e3e59c535d69b4d68edd16c668e9035b755",
+    "examples/command/scene.rs": "049c49aeb4979212794fa2466fb4f7f2415ae730c42684087c67a8f64c4331cd",
+    "examples/command/capture.rs": "6c7576a6e0fe72b39ec1042d13b620423d9a600a677f3c692e41e793ebc6bc18",
+    "src/layout_direction.rs": "e481a4f89c03756df2cef575a9e5488846e21f19599ec303ff89dbe0731d68a5",
+    "src/command/input.rs": "c7ebf40d60bb3bf789a89c6c1e421780734936e78b1f8c1b87a40cf7c21d3110",
+    "src/command/parts.rs": "aef91d6d14873de1f213fd88c71c7eea1416db5d6387e555e7d45ab67447cdf8",
+    "src/text_field/geometry.rs": "678a16cfc8e33bee8dc93e9f371655dbc06fc651a17c949aaf1c7c8f33142bd7"
+  },
+  "images_sha256": {
+    "command-rtl-native.png": "e72ae869210e4531161982583cad4d9dfde37d158a4cd39a9b826d1c0b621cfe",
+    "command-rtl-chromium.png": "c8008653bad46176c8401c7cefccc55ee4cff605c832a8eeb8d964f34be83d7d"
+  },
+  "browser_capture_sha256": "09c3e316704b0f0523f3df7bee93d8a378b6cd02cc74ff81ee801f3bf42c63f7",
+  "max_delta": 0.005066,
+  "checks": [
+    {
+      "profile": "nova-light-inline-rtl",
+      "native_hash": "e03528aab9e67828f1bc904500132a00834503fceffcc2d5f8d1bafc459268e7",
+      "captured_interaction_states": 19,
+      "direction_states_in_browser": [
+        "ltr",
+        "rtl",
+        "nested-ltr",
+        "restore"
+      ],
+      "browser_latin_word_navigation": {
+        "before": {
+          "offset": 144,
+          "scrollLeft": -628
+        },
+        "left": {
+          "offset": 144,
+          "scrollLeft": -628
+        },
+        "right": {
+          "offset": 138,
+          "scrollLeft": -45
+        }
+      },
+      "long_query_scrolling_changed_pixels": 2348,
+      "relative_x_and_width": {
+        "input_group": {
+          "native": [
+            8.0,
+            384.0
+          ],
+          "chromium": [
+            8,
+            384
+          ]
+        },
+        "input": {
+          "native": [
+            9.0,
+            358.0
+          ],
+          "chromium": [
+            9,
+            358
+          ]
+        },
+        "shortcut": {
+          "native": [
+            272.958191,
+            39.918751
+          ],
+          "chromium": [
+            272.953125,
+            39.921875
+          ]
+        },
+        "profile": {
+          "native": [
+            8.0,
+            384.0
+          ],
+          "chromium": [
+            8,
+            384
+          ]
+        }
+      }
+    },
+    {
+      "profile": "nova-light-dialog-rtl",
+      "native_hash": "808ebd745f5d2793e838067a9923caafb7078a1564ebd854953572e546c5895f",
+      "captured_interaction_states": 4,
+      "direction_states_in_browser": [
+        "ltr",
+        "rtl",
+        "nested-ltr",
+        "restore"
+      ],
+      "browser_modal_boundary": {
+        "appDirection": "rtl",
+        "popupDirection": "ltr",
+        "popupIsInAppHost": false
+      },
+      "relative_x_and_width": {
+        "input_group": {
+          "native": [
+            8.0,
+            368.0
+          ],
+          "chromium": [
+            8,
+            368
+          ]
+        },
+        "input": {
+          "native": [
+            9.0,
+            342.0
+          ],
+          "chromium": [
+            9,
+            342
+          ]
+        },
+        "shortcut": {
+          "native": [
+            256.958191,
+            39.918751
+          ],
+          "chromium": [
+            256.953125,
+            39.921875
+          ]
+        },
+        "profile": {
+          "native": [
+            8.0,
+            368.0
+          ],
+          "chromium": [
+            8,
+            368
+          ]
+        }
+      }
+    },
+    {
+      "profile": "nova-dark-inline-rtl",
+      "native_hash": "e03528aab9e67828f1bc904500132a00834503fceffcc2d5f8d1bafc459268e7",
+      "captured_interaction_states": 19,
+      "direction_states_in_browser": [
+        "ltr",
+        "rtl",
+        "nested-ltr",
+        "restore"
+      ],
+      "browser_latin_word_navigation": {
+        "before": {
+          "offset": 144,
+          "scrollLeft": -628
+        },
+        "left": {
+          "offset": 144,
+          "scrollLeft": -628
+        },
+        "right": {
+          "offset": 138,
+          "scrollLeft": -45
+        }
+      },
+      "long_query_scrolling_changed_pixels": 2348,
+      "relative_x_and_width": {
+        "input_group": {
+          "native": [
+            8.0,
+            384.0
+          ],
+          "chromium": [
+            8,
+            384
+          ]
+        },
+        "input": {
+          "native": [
+            9.0,
+            358.0
+          ],
+          "chromium": [
+            9,
+            358
+          ]
+        },
+        "shortcut": {
+          "native": [
+            272.958191,
+            39.918751
+          ],
+          "chromium": [
+            272.953125,
+            39.921875
+          ]
+        },
+        "profile": {
+          "native": [
+            8.0,
+            384.0
+          ],
+          "chromium": [
+            8,
+            384
+          ]
+        }
+      }
+    },
+    {
+      "profile": "nova-dark-dialog-rtl",
+      "native_hash": "808ebd745f5d2793e838067a9923caafb7078a1564ebd854953572e546c5895f",
+      "captured_interaction_states": 4,
+      "direction_states_in_browser": [
+        "ltr",
+        "rtl",
+        "nested-ltr",
+        "restore"
+      ],
+      "browser_modal_boundary": {
+        "appDirection": "rtl",
+        "popupDirection": "ltr",
+        "popupIsInAppHost": false
+      },
+      "relative_x_and_width": {
+        "input_group": {
+          "native": [
+            8.0,
+            368.0
+          ],
+          "chromium": [
+            8,
+            368
+          ]
+        },
+        "input": {
+          "native": [
+            9.0,
+            342.0
+          ],
+          "chromium": [
+            9,
+            342
+          ]
+        },
+        "shortcut": {
+          "native": [
+            256.958191,
+            39.918751
+          ],
+          "chromium": [
+            256.953125,
+            39.921875
+          ]
+        },
+        "profile": {
+          "native": [
+            8.0,
+            368.0
+          ],
+          "chromium": [
+            8,
+            368
+          ]
+        }
+      }
+    },
+    {
+      "profile": "vega-light-inline-rtl",
+      "native_hash": "e03528aab9e67828f1bc904500132a00834503fceffcc2d5f8d1bafc459268e7",
+      "captured_interaction_states": 19,
+      "direction_states_in_browser": [
+        "ltr",
+        "rtl",
+        "nested-ltr",
+        "restore"
+      ],
+      "browser_latin_word_navigation": {
+        "before": {
+          "offset": 144,
+          "scrollLeft": -628
+        },
+        "left": {
+          "offset": 144,
+          "scrollLeft": -628
+        },
+        "right": {
+          "offset": 138,
+          "scrollLeft": -45
+        }
+      },
+      "long_query_scrolling_changed_pixels": 2348,
+      "relative_x_and_width": {
+        "input_group": {
+          "native": [
+            8.0,
+            384.0
+          ],
+          "chromium": [
+            8,
+            384
+          ]
+        },
+        "input": {
+          "native": [
+            9.0,
+            358.0
+          ],
+          "chromium": [
+            9,
+            358
+          ]
+        },
+        "shortcut": {
+          "native": [
+            272.958191,
+            39.918751
+          ],
+          "chromium": [
+            272.953125,
+            39.921875
+          ]
+        },
+        "profile": {
+          "native": [
+            8.0,
+            384.0
+          ],
+          "chromium": [
+            8,
+            384
+          ]
+        }
+      }
+    },
+    {
+      "profile": "vega-light-dialog-rtl",
+      "native_hash": "e89094a8d1f9baab32a1e82180bfa4cf191b790a397a3b022ca657eb20cecee5",
+      "captured_interaction_states": 4,
+      "direction_states_in_browser": [
+        "ltr",
+        "rtl",
+        "nested-ltr",
+        "restore"
+      ],
+      "browser_modal_boundary": {
+        "appDirection": "rtl",
+        "popupDirection": "ltr",
+        "popupIsInAppHost": false
+      },
+      "relative_x_and_width": {
+        "input_group": {
+          "native": [
+            8.0,
+            432.0
+          ],
+          "chromium": [
+            8,
+            432
+          ]
+        },
+        "input": {
+          "native": [
+            9.0,
+            406.0
+          ],
+          "chromium": [
+            9,
+            406
+          ]
+        },
+        "shortcut": {
+          "native": [
+            320.958191,
+            39.918751
+          ],
+          "chromium": [
+            320.953125,
+            39.921875
+          ]
+        },
+        "profile": {
+          "native": [
+            8.0,
+            432.0
+          ],
+          "chromium": [
+            8,
+            432
+          ]
+        }
+      }
+    },
+    {
+      "profile": "vega-dark-inline-rtl",
+      "native_hash": "e03528aab9e67828f1bc904500132a00834503fceffcc2d5f8d1bafc459268e7",
+      "captured_interaction_states": 19,
+      "direction_states_in_browser": [
+        "ltr",
+        "rtl",
+        "nested-ltr",
+        "restore"
+      ],
+      "browser_latin_word_navigation": {
+        "before": {
+          "offset": 144,
+          "scrollLeft": -628
+        },
+        "left": {
+          "offset": 144,
+          "scrollLeft": -628
+        },
+        "right": {
+          "offset": 138,
+          "scrollLeft": -45
+        }
+      },
+      "long_query_scrolling_changed_pixels": 2348,
+      "relative_x_and_width": {
+        "input_group": {
+          "native": [
+            8.0,
+            384.0
+          ],
+          "chromium": [
+            8,
+            384
+          ]
+        },
+        "input": {
+          "native": [
+            9.0,
+            358.0
+          ],
+          "chromium": [
+            9,
+            358
+          ]
+        },
+        "shortcut": {
+          "native": [
+            272.958191,
+            39.918751
+          ],
+          "chromium": [
+            272.953125,
+            39.921875
+          ]
+        },
+        "profile": {
+          "native": [
+            8.0,
+            384.0
+          ],
+          "chromium": [
+            8,
+            384
+          ]
+        }
+      }
+    },
+    {
+      "profile": "vega-dark-dialog-rtl",
+      "native_hash": "e89094a8d1f9baab32a1e82180bfa4cf191b790a397a3b022ca657eb20cecee5",
+      "captured_interaction_states": 4,
+      "direction_states_in_browser": [
+        "ltr",
+        "rtl",
+        "nested-ltr",
+        "restore"
+      ],
+      "browser_modal_boundary": {
+        "appDirection": "rtl",
+        "popupDirection": "ltr",
+        "popupIsInAppHost": false
+      },
+      "relative_x_and_width": {
+        "input_group": {
+          "native": [
+            8.0,
+            432.0
+          ],
+          "chromium": [
+            8,
+            432
+          ]
+        },
+        "input": {
+          "native": [
+            9.0,
+            406.0
+          ],
+          "chromium": [
+            9,
+            406
+          ]
+        },
+        "shortcut": {
+          "native": [
+            320.958191,
+            39.918751
+          ],
+          "chromium": [
+            320.953125,
+            39.921875
+          ]
+        },
+        "profile": {
+          "native": [
+            8.0,
+            432.0
+          ],
+          "chromium": [
+            8,
+            432
+          ]
+        }
+      }
+    }
+  ]
+}

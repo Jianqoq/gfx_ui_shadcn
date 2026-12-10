@@ -11,6 +11,7 @@ use gfx_ui_shadcn::{
         build::{BuildContext, WidgetInit},
         macros::app,
     },
+    layout_direction::LayoutDirection,
     style::Style,
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme},
 };
@@ -19,6 +20,7 @@ struct Case {
     style: String,
     mode: String,
     kind: String,
+    direction: LayoutDirection,
 }
 impl Case {
     fn current() -> Self {
@@ -26,6 +28,11 @@ impl Case {
             style: std::env::var("SHADCN_STYLE").unwrap_or_else(|_| "nova".into()),
             mode: std::env::var("SHADCN_MODE").unwrap_or_else(|_| "light".into()),
             kind: std::env::var("SHADCN_CASE").unwrap_or_else(|_| "inline".into()),
+            direction: if std::env::var_os("SHADCN_COMMAND_RTL").is_some() {
+                LayoutDirection::Rtl
+            } else {
+                LayoutDirection::Ltr
+            },
         }
     }
     fn close(&self) -> bool {
@@ -46,7 +53,12 @@ impl Case {
         )
     }
     fn key(&self) -> String {
-        format!("{}-{}-{}", self.style, self.mode, self.kind)
+        let suffix = if self.direction == LayoutDirection::Rtl {
+            "-rtl"
+        } else {
+            ""
+        };
+        format!("{}-{}-{}{suffix}", self.style, self.mode, self.kind)
     }
 }
 impl WidgetInit for scene::Scene {

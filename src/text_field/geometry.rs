@@ -8,6 +8,15 @@ use gfx_ui::{
     var::StateCell,
 };
 use std::rc::Rc;
+
+fn horizontal_scroll_bounds(width: f32, text_left: f32, text_width: f32) -> (f32, f32) {
+    if text_left == 0. {
+        // Preserve the ordinary editor's clearance at the caret end of a left-aligned line.
+        return (0., (text_width - width + 2.).max(0.));
+    }
+    (text_left.min(0.), (text_left + text_width - width).max(0.))
+}
+
 pub(super) struct Geometry {
     pub(super) model: Rc<Editor>,
     pub(super) viewport: ElementId,
@@ -25,9 +34,9 @@ impl Geometry {
     pub(super) fn layout<E>(&self, e: &mut EventCtx<E>) -> anyhow::Result<()> {
         let viewport = e.size(self.viewport)?;
         if viewport.0 > 0.0 && viewport.1 > 0.0 {
-            let maximum = self.maximum(e, viewport)?;
+            let (minimum, maximum) = self.scroll_bounds(e, viewport)?;
             self.scroll
-                .set_if_changed(self.scroll.get_val().min(maximum));
+                .set_if_changed(self.scroll.get_val().clamp(minimum, maximum));
         }
         self.update(e)
     }
@@ -45,7 +54,8 @@ impl Geometry {
             return Ok(0.0);
         }
         let previous = self.scroll.get_val();
-        let next = (previous + delta).clamp(0.0, self.maximum(e, size)?);
+        let (minimum, maximum) = self.scroll_bounds(e, size)?;
+        let next = (previous + delta).clamp(minimum, maximum);
         if next != previous {
             self.scroll.set(next);
             self.moved(e)?;
@@ -53,11 +63,20 @@ impl Geometry {
         Ok(next - previous)
     }
 
-    fn maximum<E>(&self, e: &mut EventCtx<E>, (width, height): (f32, f32)) -> anyhow::Result<f32> {
+    fn scroll_bounds<E>(
+        &self,
+        e: &EventCtx<E>,
+        (width, height): (f32, f32),
+    ) -> anyhow::Result<(f32, f32)> {
         let (content_width, content_height) = e.size(self.measure)?;
         Ok(match self.model.mode {
-            Mode::SingleLine | Mode::Typed(_) => (content_width - width + 2.0).max(0.0),
-            Mode::Multiline => (content_height - height).max(0.0),
+            // Text may be right-aligned and overflow before the viewport's left edge.
+            // Use the untransformed origin of the text child so bounds never depend on scroll.
+            Mode::SingleLine | Mode::Typed(_) => {
+                let text_left = e.taffy_layout(self.measure)?.location.x;
+                horizontal_scroll_bounds(width, text_left, content_width)
+            }
+            Mode::Multiline => (0., (content_height - height).max(0.)),
         })
     }
 
@@ -96,7 +115,7 @@ impl Geometry {
         };
         let mut next = self.scroll.get_val();
         if reveal {
-            let maximum = self.maximum(e, (width, viewport_height))?;
+            let (minimum, maximum) = self.scroll_bounds(e, (width, viewport_height))?;
             next = if start < next {
                 start
             } else if end > next + length {
@@ -104,7 +123,7 @@ impl Geometry {
             } else {
                 next
             }
-            .clamp(0.0, maximum);
+            .clamp(minimum, maximum);
             self.scroll.set_if_changed(next);
         }
         let (x, y) = match self.model.mode {
@@ -122,5 +141,17 @@ impl Geometry {
             PhysicalSize::new(1.0, f64::from(height)),
         )?;
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::horizontal_scroll_bounds;
+
+    #[test]
+    fn single_line_scroll_includes_the_physical_overflow_on_either_side() {
+        assert_eq!(horizontal_scroll_bounds(100., 0., 150.), (0., 52.));
+        assert_eq!(horizontal_scroll_bounds(100., -50., 150.), (-50., 0.));
+        assert_eq!(horizontal_scroll_bounds(100., 68., 32.), (0., 0.));
     }
 }

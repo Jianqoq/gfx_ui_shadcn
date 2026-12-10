@@ -62,6 +62,12 @@ command.body_mut().handle().push_with::<CommandList, _>(move |list, ctx| {
   separate when handling Enter.
 - The search frame paints its translucent fill and border on separate native surfaces. This
   preserves the CSS overlap at the edge even when both layers use the same color and opacity.
+- Input, group headings and items resolve the closest authored
+  [layout direction](direction.md#authored-native-layout-direction) at their own roots. The
+  search addon moves to inline start while its padding remains physical. In RTL the
+  pinned physical left auto margins place the shortcut and indicator beside the label.
+  An empty retained body contributes no extra gap, and a nested direction declaration
+  affects only its own row. Direction changes preserve the editor and the option identities.
 - List geometry retains the natural sizer with a 288 px viewport limit. The List owns keyboard
   fallback when the input lacks focus. It can reveal the selected option and its group heading
   with 4 px scroll padding. Wheel and accessibility scrolling use the shared Scroll Area.
@@ -116,8 +122,39 @@ Build the Command example as above and run `pwsh -File tools/capture_command_uia
 with the path to the Windows binary. The [UI Automation receipt](command-uia.json) records
 window styles, action results, and the verified source and executable hashes.
 
+## Inline layout direction
+
+Wrap the palette or its ancestor in `LayoutDirectionProvider` to supply a fixed
+or live direction. For a CommandDialog, supply `LayoutDirectionProvider` as the
+typed Command body in its content factory. The provider belongs inside the modal
+because authored layout direction follows the physical source tree. The browser reference
+uses the official Command wrapper under a document `dir` change, which also reaches
+its portal host. Setting the Profile row to `dir="ltr"` leaves the rest
+of an RTL palette unchanged. The native regression checks the same layout transition
+and verifies that inserting or removing inline body content updates only the needed
+spacing. An RTL query that fits aligns to the start edge, and an overflowing query
+can extend left of the viewport. The shared editor derives its scroll bounds from
+the untransformed text box, including the negative extent on the left. Previously
+the editor clamped its scroll position to zero or above and could only reveal
+overflow on the right.
+
+Run `cargo test --release --locked --features dx12 --test command_direction` for
+the retained direction regression. Set `SHADCN_COMMAND_RTL=1` alongside the other
+example options to open the RTL palette inline or in its modal.
+
+Eight Windows DX12 runs compare Nova and Vega in both color modes, inline and in
+the modal. The 92 captured states include filtering, row selection, opening and
+dismissal, and dragging across overflowing query text. The checked horizontal
+positions and widths differ from Chromium by at most 0.005066 logical pixels.
+[Comparison receipt](screenshots/command-rtl-evidence.json) ·
+[Native](screenshots/command-rtl-native.png) ·
+[Chromium](screenshots/command-rtl-chromium.png)
+
 ## Remaining differences
 
 The Windows desktop acceptance covers the pinned Nova and Vega recipes in light and dark.
-Cross-platform text rasterization, right-to-left composition, nested or externally wrapped
-item structures and the broader runtime contract remain open in the full parity audit.
+Cross-platform text rasterization, complex bidirectional editing, nested or externally
+wrapped item structures and the broader runtime contract remain open in the full parity audit.
+The tested Ctrl+Left gesture from the end of an all-Latin RTL query leaves the
+caret in place in both Chromium and the native editor. The viewport endpoint
+test separately positions the caret at the logical start.

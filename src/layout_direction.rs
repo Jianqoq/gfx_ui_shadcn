@@ -7,7 +7,7 @@ use gfx_ui::{
     layout::StyleExt,
     macros::component,
     text::{TextDirection, TextStyle, TextStyleOverlay},
-    var::{StateCell, VarCellArg},
+    var::{DerivedCell, StateCell, VarCellArg},
 };
 
 pub use gfx_ui::lib::taffy::Direction as LayoutDirection;
@@ -68,10 +68,7 @@ impl<W: Widget + StyleExt + 'static> LayoutDirectionProvider<W> {
                     .watch(source, move |value| output.set_if_changed(Some(value)));
             }
         }
-        let source = self.reading.as_ref().unwrap().source();
-        let flow = self.bindings.cell([source.dependency()], move || {
-            source.get_val().unwrap_or_default()
-        });
+        let flow = self.reading.as_ref().unwrap().flow(&self.bindings);
         self.root.layout_direction(&flow);
         self.text.as_ref().unwrap().set(
             ctx,
@@ -91,6 +88,13 @@ impl LayoutDirectionReading {
     /// Observe the nearest declaration. Publish changes through the provider input.
     pub fn source(&self) -> StateCell<Option<LayoutDirection>> {
         self.0.value()
+    }
+
+    pub(crate) fn flow(&self, bindings: &Bindings) -> DerivedCell<LayoutDirection> {
+        let source = self.source();
+        bindings.cell([source.dependency()], move || {
+            source.get_val().unwrap_or_default()
+        })
     }
 
     pub fn prepare(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {

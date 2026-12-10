@@ -6,13 +6,14 @@ use super::{
 };
 use crate::{
     bindings::Bindings,
+    layout_direction::{LayoutDirection, LayoutDirectionReading, use_layout_direction},
     owner::Owner,
     theme::{FONT_FAMILY, Theme},
 };
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
-    elements::{DynChildren, Rect, Svg, Text},
+    elements::{DynChildren, DynSlot, Rect, Svg, Text},
     interaction::{ActivationKeys, component_event::ActivationSource},
     layout::StyleExt,
     lib::taffy::Display,
@@ -46,7 +47,7 @@ pub struct CommandGroupProps<'a> {
     pub force_mount: Option<&'a StateCell<bool>>,
 }
 
-#[component(hierarchy:root {heading {title} body},initialize:initialize)]
+#[component(hierarchy:root {heading {title} body},initialize:initialize,prepare:prepare)]
 pub struct CommandGroup<W: Widget + StyleExt + 'static = DynChildren> {
     #[child]
     pub root: Rect,
@@ -58,13 +59,19 @@ pub struct CommandGroup<W: Widget + StyleExt + 'static = DynChildren> {
     pub body: W,
     #[default(None)]
     owner: Option<Owner>,
+    #[default(None)]
+    direction: Option<LayoutDirectionReading>,
     #[default(Bindings::default())]
     bindings: Bindings,
 }
 impl<W: Widget + StyleExt + 'static> CommandGroup<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.owner = Some(Owner::new(ctx, self.root.as_ref(), "Command Group")?);
+        self.direction = Some(use_layout_direction(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())
+    }
+    fn prepare(&mut self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
+        self.direction.as_ref().unwrap().prepare(ctx)
     }
     pub fn body_mut(&mut self) -> &mut W {
         &mut self.body
@@ -101,7 +108,9 @@ impl<W: Widget + StyleExt + 'static> CommandGroup<W> {
             .set_logical_children(m.children(id));
         display(&self.bindings, self.root.as_mut(), &part);
         self.body.width(pct(100.)).flex_direction(flex_column());
+        let flow = self.direction.as_ref().unwrap().flow(&self.bindings);
         self.heading
+            .layout_direction(&flow)
             .pad_left(px(8.))
             .pad_right(px(8.))
             .pad_top(px(6.))
@@ -157,7 +166,7 @@ impl<'a> CommandItemProps<'a> {
     }
 }
 
-#[component(hierarchy:root {icon content {label body} check},initialize:initialize)]
+#[component(hierarchy:root {icon content {label body} check},initialize:initialize,prepare:prepare)]
 pub struct CommandItem<W: Widget + StyleExt + 'static = DynChildren> {
     #[child]
     #[opacity]
@@ -174,13 +183,36 @@ pub struct CommandItem<W: Widget + StyleExt + 'static = DynChildren> {
     pub check: Svg,
     #[default(None)]
     owner: Option<Owner>,
+    #[default(None)]
+    direction: Option<LayoutDirectionReading>,
+    #[default(StateCell::new(true))]
+    body_occupies_space: StateCell<bool>,
     #[default(Bindings::default())]
     bindings: Bindings,
 }
 impl<W: Widget + StyleExt + 'static> CommandItem<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.owner = Some(Owner::new(ctx, self.root.as_ref(), "Command Item")?);
+        self.direction = Some(use_layout_direction(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())
+    }
+    fn prepare(&mut self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
+        let direction = self.direction.as_ref().unwrap();
+        direction.prepare(ctx)?;
+        if (std::any::TypeId::of::<W>() == std::any::TypeId::of::<DynChildren>()
+            || std::any::TypeId::of::<W>() == std::any::TypeId::of::<DynSlot>())
+            && direction.source().get_val() == Some(LayoutDirection::Rtl)
+        {
+            // These hosts forward caller children. An empty host is native structure only;
+            // a typed body is itself an authored box and keeps its place in the flex row.
+            let occupied = ctx.tree.node(self.body.id())?.child_ids().any(|id| {
+                ctx.tree.node(id).is_ok_and(|child| {
+                    child.is_visible() && !child.style().position.is_out_of_flow()
+                })
+            });
+            self.body_occupies_space.set_if_changed(occupied);
+        }
+        Ok(())
     }
     pub fn body_mut(&mut self) -> &mut W {
         &mut self.body
@@ -216,7 +248,9 @@ impl<W: Widget + StyleExt + 'static> CommandItem<W> {
             }),
             b,
         )?;
+        let flow = self.direction.as_ref().unwrap().flow(b);
         self.root
+            .layout_direction(&flow)
             .flex_direction(flex_row())
             .align_items(align_center())
             .gap(px(8.))
@@ -281,17 +315,41 @@ impl<W: Widget + StyleExt + 'static> CommandItem<W> {
                 ..Default::default()
             }),
         )?;
+        // The source uses physical margin-left:auto for the indicator and shortcut.
+        // Growing our intermediary boxes on RTL would put that spare width between
+        // the label and its decoration rather than to the left of the decoration.
+        let inline = flow.clone();
+        let grow = b.cell([inline.dependency()], move || match inline.get_val() {
+            LayoutDirection::Ltr => 1.,
+            LayoutDirection::Rtl => 0.,
+        });
+        let inline = flow.clone();
+        let occupied = self.body_occupies_space.clone();
         self.content
+            .layout_direction(&flow)
             .flex_direction(flex_row())
             .align_items(align_center())
-            .gap(px(8.))
-            .flex_grow(1.)
+            .gap(
+                &b.cell([inline.dependency(), occupied.dependency()], move || {
+                    // The native child host is always mounted. An empty host adds no
+                    // separate gap between the text and trailing icon in the browser.
+                    gfx_ui::lib::taffy::LengthPercentage::length(
+                        if inline.get_val() == LayoutDirection::Rtl && !occupied.get_val() {
+                            0.
+                        } else {
+                            8.
+                        },
+                    )
+                }),
+            )
+            .flex_grow(&grow)
             .min_width(px(0.));
         self.body
+            .layout_direction(&flow)
             .flex_direction(flex_row())
             .align_items(align_center())
             .gap(px(8.))
-            .flex_grow(1.)
+            .flex_grow(&grow)
             .min_width(px(0.));
         self.label
             .text(props.label.to_owned())

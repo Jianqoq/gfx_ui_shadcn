@@ -240,6 +240,27 @@ async fn exercise(ui: &UiAutomation, case: &Case, phases: &mut Vec<Value>) -> an
     key(ui, NamedKey::Home).await?;
     key(ui, NamedKey::ArrowDown).await?;
     record!("enabled");
+    if case.direction == gfx_ui_shadcn::layout_direction::LayoutDirection::Rtl {
+        let query = format!("Beginning {}ending", "content ".repeat(16));
+        fill(ui, &query).await?;
+        record!("overflow-end", true);
+        let bounds = ui.find_by_id("input").await?.snapshot().await?.bounds;
+        let y = bounds.y + bounds.height * 0.5;
+        ui.mouse_down_at((bounds.x + bounds.width * 0.5, y), MouseButton::Left)
+            .await?;
+        for step in 0..8 {
+            ui.move_mouse((2. + (step % 2) as f32, y)).await?;
+        }
+        ui.mouse_up(MouseButton::Left).await?;
+        // Clear the range after revealing the hidden side. Capture plain query text
+        // so the comparison cannot mistake a selection background for scrolling.
+        ui.click((bounds.x + 12., y), MouseButton::Left).await?;
+        record!("overflow-drag", true);
+        // Isolate viewport reveal from the renderer's mixed-direction word movement.
+        ui.invoke_command("command.query-start").await?;
+        key(ui, NamedKey::F8).await?;
+        record!("overflow-start", true);
+    }
     Ok(())
 }
 

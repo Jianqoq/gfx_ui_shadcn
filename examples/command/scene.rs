@@ -14,6 +14,7 @@ use gfx_ui_shadcn::{
         var::StateCell,
     },
     input::InputProps,
+    layout_direction::{LayoutDirection, LayoutDirectionProvider},
     scroll_area::ScrollAreaContext,
     theme::Theme,
 };
@@ -31,6 +32,7 @@ struct Settings {
     include_input: StateCell<bool>,
     controlled: bool,
     scroll: bool,
+    direction: LayoutDirection,
     reading: Rc<RefCell<Option<ScrollAreaContext>>>,
 }
 impl Settings {
@@ -45,6 +47,7 @@ impl Settings {
             state,
             controlled,
             scroll: case.kind == "scroll",
+            direction: case.direction,
             disabled: StateCell::new(true),
             policy: StateCell::new(false),
             include_input: StateCell::new(true),
@@ -56,7 +59,7 @@ impl Settings {
 #[component(hierarchy:root {inline {palette} trigger dialog})]
 pub struct Scene {
     #[child]
-    root: Rect,
+    root: LayoutDirectionProvider<Rect>,
     #[child]
     inline: Rect,
     #[child]
@@ -69,7 +72,11 @@ pub struct Scene {
 impl Scene {
     pub fn configure(&mut self, ctx: &mut BuildContext, case: &Case) -> anyhow::Result<()> {
         let theme = case.theme();
+        if case.direction == LayoutDirection::Rtl {
+            self.root.configure(ctx, case.direction)?;
+        }
         self.root
+            .root
             .width(pct(100.))
             .height(pct(100.))
             .color(theme.tokens.get_val().background);
@@ -80,6 +87,7 @@ impl Scene {
             let state = DialogState::new(false);
             let palette_theme = theme.clone();
             let config = settings.clone();
+            let direction = case.direction;
             self.dialog.configure(
                 ctx,
                 &theme,
@@ -93,7 +101,13 @@ impl Scene {
                     },
                 },
                 DialogEvents::default(),
-                move |palette, ctx, _| setup(palette, ctx, &palette_theme, &config),
+                move |palette: &mut Box<Command<LayoutDirectionProvider>>, ctx, _| {
+                    // A document direction also applies to its portal host. Author it
+                    // inside the native modal surface, past the source layout boundary.
+                    palette.body_mut().configure(ctx, direction)?;
+                    let body = palette.body_mut().root.handle();
+                    setup(palette, ctx, &palette_theme, &config, body)
+                },
             )?;
             let context = self.dialog.context();
             self.trigger.configure(
@@ -120,7 +134,8 @@ impl Scene {
                 .inset_left(px(24.))
                 .inset_top(px(20.))
                 .width(px(400.));
-            setup(self.palette.as_mut(), ctx, &theme, &settings)?;
+            let body = self.palette.body_mut().handle();
+            setup(self.palette.as_mut(), ctx, &theme, &settings, body)?;
         }
         register_read(ctx, self.root.id(), &settings)?;
         let disable = settings.disabled.clone();
@@ -176,11 +191,12 @@ fn register_read(
     ctx.register_command(owner, &command)
 }
 
-fn setup(
-    palette: &mut Command,
+fn setup<W: Widget + StyleExt + 'static>(
+    palette: &mut Command<W>,
     ctx: &mut BuildContext,
     theme: &Theme,
     config: &Settings,
+    body: DynChildrenHandle,
 ) -> gfx_ui_shadcn::gfx_ui::errors::Result<()> {
     palette.automation_id("command");
     if std::env::var_os("SHADCN_TEST_COMMAND_UIA").is_some() {
@@ -212,7 +228,6 @@ fn setup(
         },
     )?;
     register_read(ctx, palette.id(), config)?;
-    let body = palette.body_mut().handle();
     let input_theme = theme.clone();
     let command = palette.context();
     let c = command.clone();
@@ -243,6 +258,20 @@ fn setup(
                     })),
                 },
             )?;
+            if settings.direction == LayoutDirection::Rtl {
+                let edit = input.editor.root.root.text.editing_handle();
+                ctx.register_command(
+                    input.editor.id(),
+                    &WindowCommand::new(
+                        "command.query-start",
+                        "Move the query caret to start",
+                        move |_| {
+                            edit.selection().collapse_to_start();
+                            Ok(())
+                        },
+                    ),
+                )?;
+            }
             Ok(())
         })
         .map_err(anyhow::Error::from)?;
