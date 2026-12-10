@@ -97,6 +97,7 @@ pub(crate) struct Bar {
     pub modal: StateCell<DialogModal>,
     pub disabled: StateCell<bool>,
     pub translucent: StateCell<bool>,
+    pub submenu_open: StateCell<bool>,
     loop_focus: Cell<bool>,
     tab_stop: Cell<Option<ElementId>>,
     members: RefCell<Members>,
@@ -116,6 +117,7 @@ impl Bar {
             modal: StateCell::new(DialogModal::Modal),
             disabled: StateCell::new(false),
             translucent: StateCell::new(false),
+            submenu_open: StateCell::new(false),
             loop_focus: Cell::new(true),
             tab_stop: Cell::new(None),
             members: RefCell::default(),
@@ -239,6 +241,10 @@ impl Bar {
         }
         members.generation = Some(generation);
         self.select_tab_stop(&members);
+        drop(members);
+        // A removed menu can retire without emitting an open-change notification.
+        self.submenu_open
+            .set_if_changed(self.current_menu().is_some());
         Ok(())
     }
 
@@ -273,6 +279,8 @@ impl Bar {
                 .active
                 .replace(Some(menu.context()))
                 .and_then(|value| value.model());
+            // A sibling handoff keeps the bar open while the previous menu closes.
+            self.submenu_open.set_if_changed(true);
             if let Some(previous) = previous
                 && !Rc::ptr_eq(&previous, menu)
                 && previous.dialog.is_open()
@@ -293,6 +301,8 @@ impl Bar {
             if active.is_some_and(|active| Rc::ptr_eq(&active, menu)) {
                 self.active.borrow_mut().take();
             }
+            self.submenu_open
+                .set_if_changed(self.current_menu().is_some());
         }
         Ok(())
     }

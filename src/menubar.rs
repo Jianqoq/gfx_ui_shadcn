@@ -1,4 +1,6 @@
 //! Native shadcn Base Menubar with coordinated menu roots.
+#[cfg(test)]
+mod tests;
 mod trigger;
 
 pub use crate::dropdown_menu::{
@@ -26,6 +28,8 @@ pub use trigger::{MenubarButton, MenubarTrigger, MenubarTriggerOptions};
 
 use crate::{
     bindings::Bindings,
+    data::{Attributes, Provider},
+    dialog::DialogModal,
     direction::{Direction, DirectionReading, use_direction},
     dropdown_menu::{
         DropdownMenu, DropdownMenuLabel, DropdownMenuProps, DropdownMenuSeparator, bar::Bar,
@@ -74,12 +78,15 @@ pub struct Menubar<W: Widget + StyleExt + 'static = DynChildren> {
     model: Option<Rc<Bar>>,
     #[default(None)]
     direction: Option<DirectionReading>,
+    #[default(None)]
+    data: Option<Provider>,
     #[default(Bindings::default())]
     bindings: Bindings,
 }
 impl<W: Widget + StyleExt + 'static> Menubar<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())?;
+        self.data = Some(Provider::new(ctx, self.root.as_ref())?);
         let direction = use_direction(ctx, self.root.as_ref())?;
         self.model = Some(Bar::new(ctx, self.root.as_ref(), direction.source())?);
         self.direction = Some(direction);
@@ -125,6 +132,38 @@ impl<W: Widget + StyleExt + 'static> Menubar<W> {
                 Orientation::Vertical => SemanticOrientation::Vertical,
             });
         });
+        let (orientation, modal, open) = (
+            model.orientation.clone(),
+            model.modal.clone(),
+            model.submenu_open.clone(),
+        );
+        let attributes = b.value(
+            [
+                orientation.dependency(),
+                modal.dependency(),
+                open.dependency(),
+            ],
+            move || {
+                let orientation = match orientation.get_val() {
+                    Orientation::Horizontal => "horizontal",
+                    Orientation::Vertical => "vertical",
+                };
+                let mut attrs = Attributes::default()
+                    .with("slot", "menubar")
+                    .with("orientation", orientation);
+                if modal.get_val() == DialogModal::Modal {
+                    attrs = attrs.with("modal", "");
+                }
+                if open.get_val() {
+                    attrs = attrs.with("has-submenu-open", "");
+                }
+                attrs
+            },
+        );
+        self.data
+            .as_ref()
+            .unwrap()
+            .bind(ctx, attributes.as_state())?;
         self.root
             .accessible_name(props.accessible_name.unwrap_or_default().to_owned());
         let style = theme.style.clone();

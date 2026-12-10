@@ -7,7 +7,8 @@ own controlled or uncontrolled MenubarMenuState. MenubarTrigger accepts the defa
 MenubarButton or an application-owned DialogAction. Use a MenubarSub inside a popup and
 DropdownMenuProps::submenu() for the source's nested position defaults.
 
-Menubar passed Windows desktop acceptance on DX12 with mouse and keyboard.
+The recorded Windows desktop acceptance used DX12 with mouse and keyboard. See the current
+focus gate below for the regression on the later dependency pair.
 
 The pinned wrapper uses a horizontal layout recipe. An authored vertical layout sets its
 native body to a column and its outer height to automatic. MenubarState.orientation drives
@@ -20,6 +21,10 @@ the logical key direction. MenubarProps.layout_direction selects visual order.
   item with live expansion and availability. Only one available trigger participates in
   the sequential focus order. Directional navigation uses committed layout child order,
   skips hidden and disabled members, and respects loop_focus.
+- The actual bar root exposes `data-slot="menubar"`, `data-orientation`, `data-modal`, and
+  `data-has-submenu-open`. The actual trigger exposes `data-slot="menubar-trigger"`,
+  `data-popup-open`, `data-pressed`, and `data-disabled`. Boolean markers are empty strings
+  when present. The pressed marker follows the trigger's open menu.
 - Keyboard and pointer hand-offs propose opening the next menu before closing the previous
   menu. Closing the previous menu uses SiblingOpen and happens only after the next open value
   commits. A canceled or uncommitted controlled proposal leaves the previous menu active.
@@ -67,6 +72,25 @@ behavior, and the four popup palettes. The comparison filters the browser's redu
 notification from an already-closed popup during a sibling transition. The reference waits for
 one reopening click to mount the popup before measuring focus. A fallback second click could
 race the mount and close the menu before that measurement.
+
+The bar and trigger previously omitted their source data, so a selector could miss a menu whose
+semantic state was already correct. Native data providers now publish the effective orientation,
+modality, availability, and logical open state on the same nodes. A sibling handoff keeps the
+bar marker present and moves the trigger markers to the new owner. The regression originally
+failed on the missing root slot and exercises open, handoff, close, and live disabled and
+orientation changes. The pinned Chromium fixture confirmed the attribute values for modal LTR,
+nonmodal RTL, and vertical layouts.
+
+### Current focus gate
+
+The current DX12 matrix still differs at the first keyboard-open capture. With renderer
+`8f60bce6c96ef033a9e00900331490e73ef15891`, Nova light, LTR, and modal interaction, Tab to
+File and press ArrowDown. The capture reports focus on File and a 136.8px popup. The pinned
+Chromium capture has focus on Open and a 144px popup. The next End action reaches More and
+reports 144px in both engines. The same result reproduces from a fresh build of published
+component revision `a001039012438b0285b997ece11731221427192a` with the same renderer.
+The Windows comparison for this dependency pair remains open while the focus and popup entry
+timing is investigated.
 
 For intermediate frames, run `node reference/capture-menubar.mjs --motion`, then run the native
 example with `SHADCN_MENUBAR_MOTION=1` in each of the four style and theme combinations. Pass

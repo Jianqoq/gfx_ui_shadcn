@@ -4,6 +4,7 @@ use crate::{
     bindings::Bindings,
     button::ButtonEvents,
     checkable::ChangeDecision,
+    data::{Attributes, Provider},
     dialog::{DialogAction, DialogActionState, DialogButton},
     dropdown_menu::bar::open_direction,
     native_alias::native_alias,
@@ -145,6 +146,7 @@ pub struct MenubarTrigger<W: DialogAction = MenubarButton> {
     #[widget_trace]
     inner: Box<W>,
     bindings: Bindings,
+    data: Provider,
     geometry: StateCell<Option<AnchorRect>>,
     visible: StateCell<bool>,
 }
@@ -153,9 +155,11 @@ impl<W: DialogAction> MenubarTrigger<W> {
         let inner = W::build(ctx)?;
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
+        let data = Provider::new(ctx, inner.as_ref())?;
         Ok(Box::new(Self {
             inner,
             bindings,
+            data,
             geometry: StateCell::new(None),
             visible: StateCell::new(true),
         }))
@@ -264,6 +268,21 @@ impl<W: DialogAction> MenubarTrigger<W> {
             expanded.clone(),
             &self.bindings,
         )?;
+        let (popup_open, unavailable) = (expanded.clone(), disabled.clone());
+        let attributes = self.bindings.value(
+            [popup_open.dependency(), unavailable.dependency()],
+            move || {
+                let mut attrs = Attributes::default().with("slot", "menubar-trigger");
+                if popup_open.get_val() {
+                    attrs = attrs.with("popup-open", "").with("pressed", "");
+                }
+                if unavailable.get_val() {
+                    attrs = attrs.with("disabled", "");
+                }
+                attrs
+            },
+        );
+        self.data.bind(ctx, attributes.as_state())?;
         dialog.register_anchor(ctx, id, &self.geometry, None, &self.bindings)?;
         let visible = self.visible.clone();
         let unavailable = disabled.clone();
