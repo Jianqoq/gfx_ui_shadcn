@@ -63,6 +63,21 @@ multiplied by host width; that separate upstream range limit remains unchanged. 
 checks the actual declared native style before layout, while ordinary ranges have real-window
 geometry and paint evidence.
 
+## Generated value whitespace
+
+The source ProgressValue span uses normal CSS whitespace. Native generated Value text
+previously passed the formatter's result directly to the text buffer, where a newline
+became a hard line break. The generated Value now applies the shared inline whitespace
+rule. Leading and trailing collapsible whitespace disappears, internal runs collapse,
+and nonbreaking spaces are preserved. The raw formatted value, the root's readable
+automation value and custom native children keep their authored content.
+
+The pinned Chromium scene shows the same Value width for `Packing 40%` and the
+equivalent text with leading spaces, tabs and an internal newline. Whitespace-only and
+empty content both measure zero width in Nova and Vega light and dark. The native
+regression first reproduced the extra text line, then verifies the live widths,
+nonbreaking spaces and readable root value through both formatter entry points.
+
 ## Evidence and boundaries
 
 reference/capture-progress-reading.mjs executes the generated official component in real

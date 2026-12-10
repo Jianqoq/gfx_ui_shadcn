@@ -1,6 +1,6 @@
 //! User renderers are effects, not pure Derived computations; publish only the latest delivery.
 use super::{ProgressDisplay, ProgressValueFormatter};
-use crate::bindings::Bindings;
+use crate::{bindings::Bindings, source_whitespace::collapse_inline_literal};
 use gfx_ui::var::State;
 use std::{cell::Cell, rc::Rc};
 
@@ -27,11 +27,11 @@ pub(super) fn bind(
         // Release the State borrow before invoking caller code. The renderer can synchronously
         // publish a new input; its nested delivery must win over this older invocation.
         let display = input.get_ref().clone();
-        let value = formatter
-            .as_ref()
-            .map_or_else(|| display.formatted_value.clone(), |f| f(&display));
+        let formatted = formatter.as_ref().map(|render| render(&display));
         if active.get() && revision.get() == ticket {
-            text.set_if_changed(value);
+            // Base renders a normal-whitespace span. Preserve the raw value for callers and aria.
+            let literal = formatted.as_deref().unwrap_or(&display.formatted_value);
+            text.set_if_changed(collapse_inline_literal(literal));
         }
     });
     let next = deliver.clone();

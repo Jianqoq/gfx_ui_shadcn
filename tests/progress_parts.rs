@@ -323,3 +323,94 @@ fn controller_rebinding_preserves_authored_default_part_layout() {
         );
     });
 }
+
+#[test]
+fn generated_progress_value_collapses_source_whitespace_at_the_presentation_boundary() {
+    const RAW: [&str; 5] = [
+        "Packing 40%",
+        " \tPacking \n  40% \t ",
+        " \r\n\t ",
+        "Packing\u{a0}\u{a0}40%",
+        "",
+    ];
+    const VISIBLE: [&str; 5] = [
+        "Packing 40%",
+        "Packing 40%",
+        "",
+        "Packing\u{a0}\u{a0}40%",
+        "",
+    ];
+
+    for value_formatter in [false, true] {
+        fonts::with_fonts(|ctx| {
+            let input = StateCell::new(Some(0.));
+            let theme = Theme::default();
+            let mut case = scene::Case::build(ctx).unwrap();
+            case.configure(
+                ctx,
+                &theme,
+                &input,
+                ProgressProps {
+                    formatter: Some(std::rc::Rc::new(move |reading| {
+                        if value_formatter {
+                            format!("item {}", reading.value.unwrap())
+                        } else {
+                            RAW[reading.value.unwrap() as usize].to_owned()
+                        }
+                    })),
+                    value_text: Some("Transfer in progress"),
+                    ..Default::default()
+                },
+                "Transfer",
+                true,
+            )
+            .unwrap();
+            if value_formatter {
+                case.value
+                    .configure(
+                        ctx,
+                        &theme,
+                        ProgressValueProps {
+                            formatter: Some(std::rc::Rc::new(|display| {
+                                RAW[display.reading.value.unwrap() as usize].to_owned()
+                            })),
+                            ..Default::default()
+                        },
+                    )
+                    .unwrap();
+            }
+
+            let value_id = case.value.id();
+            let mut widths = Vec::new();
+            for (index, expected) in VISIBLE.into_iter().enumerate() {
+                input.set(Some(index as f64));
+                let snapshot = frames::idle(case.as_mut(), ctx, (300., 120.)).unwrap();
+                assert_eq!(case.value.id(), value_id);
+                assert_eq!(case.value.text.is_visible(), !expected.is_empty());
+                if !expected.is_empty() {
+                    let buffer = case.value.text.get_buffer();
+                    assert_eq!(buffer.lines.len(), 1);
+                    assert_eq!(buffer.lines[0].text(), expected);
+                }
+                widths.push(case.value.get_base().get_size().0);
+                let display = case.value.display();
+                let formatted = if value_formatter {
+                    format!("item {index}")
+                } else {
+                    RAW[index].to_owned()
+                };
+                assert_eq!(display.get().formatted_value, formatted);
+                let root = snapshot
+                    .nodes
+                    .iter()
+                    .find(|node| node.role == SemanticRole::ProgressBar)
+                    .unwrap();
+                assert_eq!(root.value_text.as_deref(), Some("Transfer in progress"));
+            }
+
+            assert_eq!(widths[0], widths[1]);
+            assert_eq!(widths[2], widths[4]);
+            assert!(widths[3] > widths[0]);
+        });
+    }
+}

@@ -3615,6 +3615,7 @@
         "official_progress_reading_inputs_and_behavior_sources_remain_hash_pinned",
         "native_indicator_narrows_the_ratio_after_dividing_and_never_publishes_infinite_dimensions",
         "progress_value_updates_from_positive_to_negative_zero",
+        "generated_progress_value_collapses_source_whitespace_at_the_presentation_boundary",
         "root_only_appends_the_source_track_and_authored_tracks_never_invent_indicators",
         "independent_native_parts_read_the_nearest_root_and_keep_their_owners_on_updates",
         "determinate_height_inherits_the_actual_parent_declaration_and_authored_width_survives_updates",
