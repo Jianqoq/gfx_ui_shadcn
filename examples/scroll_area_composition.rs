@@ -22,6 +22,8 @@ use gfx_ui_shadcn::{
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::time::Duration;
+#[path = "support/scroll_area_refresh.rs"]
+mod scroll_area_refresh;
 fn choice() -> (String, String, String) {
     (
         std::env::var("SHADCN_STYLE").unwrap_or_else(|_| "nova".into()),
@@ -228,6 +230,7 @@ impl WidgetInit for Scene {
             .height(px(0.))
             .automation_id("status")
             .semantic_value(&status);
+        scroll_area_refresh::install(ctx, self.id(), context.clone())?;
         let c = context.clone();
         self.actions.move_button.configure(
             ctx,
@@ -353,6 +356,9 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
         match op {
             "move" | "fit" | "grow" => ui.find_by_id(op).await?.click().await?,
             "hide" | "show" => ui.find_by_id("toggle").await?.click().await?,
+            "hide-flush" | "show-flush" | "fit-flush" | "grow-flush" => {
+                scroll_area_refresh::refresh(&ui).await?
+            }
             _ => {}
         }
         ui.wait_until_idle(Duration::from_secs(3)).await?;

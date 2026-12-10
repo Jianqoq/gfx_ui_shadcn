@@ -77,6 +77,7 @@ pub struct ScrollArea<C: Widget + StyleExt + 'static = DynChildren> {
     user_scroll: StateCell<bool>,
     viewport_tab_stop: StateCell<Option<bool>>,
     measure_native_rails: bool,
+    prepared_overflow: (bool, bool),
     attributes: [Part; 2],
     pointer: input::Pointer,
     touch: touch::TouchPan,
@@ -260,6 +261,7 @@ fn build<C: Widget + StyleExt + 'static>(
             user_scroll,
             viewport_tab_stop,
             measure_native_rails: false,
+            prepared_overflow: (false, false),
             attributes,
             pointer,
             touch,
@@ -277,6 +279,11 @@ fn before<C: Widget + StyleExt + 'static>(
     v.direction.prepare(ctx)?;
     v.context.set_css_direction(v.css_direction.get_val())?;
     v.context.0.threshold.get_val().validate()?;
+    v.prepared_overflow = v
+        .context
+        .measured_snapshot()?
+        .source_metrics()
+        .has_overflow();
     v.inner.horizontal.enabled(v.context.0.horizontal.get_val());
     let visible = v.inner.before_compute_layout(ctx, parent_visible)?;
     // A visible parent can contain a hidden area. Retire hover from effective visibility.
@@ -310,6 +317,16 @@ fn after<C: Widget + StyleExt + 'static>(
     ctx: &mut SceneCtx,
 ) -> gfx_ui::errors::Result<bool> {
     let mut changed = v.measure_viewport(ctx.tree)?;
+    let measured = v.context.measured_snapshot()?;
+    // The source measures again after overflow changes have mounted or removed the rails.
+    if measured.source_metrics().has_overflow() == v.prepared_overflow {
+        changed |= v.context.0.rails.measure(
+            ctx.tree,
+            measured,
+            v.context.0.viewport_direction.get_val(),
+            v.measure_native_rails,
+        )?;
+    }
     if let Some(post_measure) = &v.post_measure {
         changed |= post_measure(ctx.tree, v.inner.viewport.id(), &v.context)?;
     }

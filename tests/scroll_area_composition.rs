@@ -95,12 +95,19 @@ fn exported_rail_and_thumb_obey_independent_authored_inline_directions() {
 
         rail_direction.set(Direction::Ltr);
         frames::idle(scene.as_mut(), ctx, (240., 160.)).unwrap();
+        expect(&scene, 1., 36.566666, 134.859375);
+        context.scroll_to(62., 0.).unwrap();
+        context.scroll_to(61., 0.).unwrap();
+        frames::idle(scene.as_mut(), ctx, (240., 160.)).unwrap();
         expect(&scene, 1., 40.294449, 149.40625);
 
         scene
             .horizontal
             .thumb_mut()
             .layout_direction(Direction::Rtl);
+        frames::idle(scene.as_mut(), ctx, (240., 160.)).unwrap();
+        context.scroll_to(62., 0.).unwrap();
+        context.scroll_to(61., 0.).unwrap();
         frames::idle(scene.as_mut(), ctx, (240., 160.)).unwrap();
         expect(&scene, 1., 36.566666, 134.859375);
 
@@ -165,7 +172,7 @@ fn fractional_rails_use_integer_dom_measurements_without_rounding_the_painted_bo
             (scene.horizontal.thumb().get_base().get_size().0 - 225. * 238. / 361.).abs() < 0.001
         );
         assert!(
-            (scene.root.inner.vertical.thumb().get_base().get_size().1 - 111. * 159. / 520.).abs()
+            (scene.root.inner.vertical.thumb().get_base().get_size().1 - 100. * 159. / 520.).abs()
                 < 0.001
         );
         assert_eq!(context.snapshot().unwrap().viewport, (238.25, 158.625));
@@ -173,6 +180,11 @@ fn fractional_rails_use_integer_dom_measurements_without_rounding_the_painted_bo
 
         context.scroll_to(61.125, 137.25).unwrap();
         assert_eq!(context.snapshot().unwrap().offset, (61.125, 137.25));
+        frames::idle(scene.as_mut(), ctx, (250., 175.)).unwrap();
+        assert!(
+            (scene.root.inner.vertical.thumb().get_base().get_size().1 - 111. * 159. / 520.).abs()
+                < 0.001
+        );
     });
 }
 
@@ -264,7 +276,7 @@ fn dynamic_unmount_remount_and_content_changes_release_and_reacquire_the_actual_
             .inset_left(px(0.));
         let slot = s.slot.handle();
         let scroll = s.root.context();
-        for _ in 0..2 {
+        for iteration in 0..2 {
             let (theme, area) = (theme.clone(), scroll.clone());
             slot.set_with::<ScrollBar, _>(move |bar, ctx| {
                 bar.configure(
@@ -281,6 +293,11 @@ fn dynamic_unmount_remount_and_content_changes_release_and_reacquire_the_actual_
             })
             .unwrap();
             frames::idle(s.as_mut(), ctx, (300., 180.)).unwrap();
+            if iteration != 0 {
+                assert_eq!(scroll.corner_size().unwrap(), (18., 0.));
+                scroll.scroll_by(0., 1.).unwrap();
+                frames::idle(s.as_mut(), ctx, (300., 180.)).unwrap();
+            }
             assert_eq!(s.root.inner.corner.get_base().get_size(), (18., 22.));
             scroll.scroll_to(20., 40.).unwrap();
             s.root.content_mut().width(px(120.)).height(px(80.));
@@ -297,12 +314,15 @@ fn dynamic_unmount_remount_and_content_changes_release_and_reacquire_the_actual_
             assert_eq!(s.root.inner.corner.get_base().get_size(), (18., 22.));
             slot.clear().unwrap();
             frames::idle(s.as_mut(), ctx, (300., 180.)).unwrap();
+            assert_eq!(scroll.corner_size().unwrap(), (18., 22.));
+            scroll.scroll_by(0., 1.).unwrap();
+            frames::idle(s.as_mut(), ctx, (300., 180.)).unwrap();
             assert_eq!(s.root.inner.corner.get_base().get_size(), (18., 0.));
         }
     });
 }
 #[test]
-fn an_orientation_source_changes_the_registered_axis_without_a_stale_corner() {
+fn an_orientation_source_changes_the_registered_axis_before_the_next_corner_measurement() {
     use gfx_ui_shadcn::gfx_ui::var::StateCell;
     with_build_context(|ctx| {
         let mut s = Scene::build(ctx).unwrap();
@@ -326,10 +346,17 @@ fn an_orientation_source_changes_the_registered_axis_without_a_stale_corner() {
         s.horizontal.height(px(22.));
         frames::idle(s.as_mut(), ctx, (300., 180.)).unwrap();
         assert_eq!(s.root.inner.corner.get_base().get_size(), (18., 22.));
+        let scroll = s.root.context();
         axis.set(ScrollOrientation::Vertical);
+        frames::idle(s.as_mut(), ctx, (300., 180.)).unwrap();
+        assert_eq!(scroll.corner_size().unwrap(), (18., 22.));
+        scroll.scroll_by(0., 1.).unwrap();
         frames::idle(s.as_mut(), ctx, (300., 180.)).unwrap();
         assert_eq!(s.root.inner.corner.get_base().get_size(), (10., 0.));
         axis.set(ScrollOrientation::Horizontal);
+        frames::idle(s.as_mut(), ctx, (300., 180.)).unwrap();
+        assert_eq!(scroll.corner_size().unwrap(), (10., 0.));
+        scroll.scroll_by(0., 1.).unwrap();
         frames::idle(s.as_mut(), ctx, (300., 180.)).unwrap();
         // Clearing the old vertical ref does not invent a fallback to the still-mounted default bar.
         assert_eq!(s.root.inner.corner.get_base().get_size(), (0., 22.));
@@ -377,6 +404,9 @@ fn rebinding_a_part_releases_only_its_previous_area_and_retirement_is_window_own
                 )
                 .unwrap();
             s.bar.height(px(22.));
+            frames::idle(s.as_mut(), ctx, (700., 400.)).unwrap();
+            a.scroll_by(0., 1.).unwrap();
+            b.scroll_by(0., 1.).unwrap();
             frames::idle(s.as_mut(), ctx, (700., 400.)).unwrap();
             assert_eq!(a.corner_size().unwrap(), (18., if to_a { 22. } else { 0. }));
             assert_eq!(b.corner_size().unwrap(), (24., if to_a { 0. } else { 22. }));

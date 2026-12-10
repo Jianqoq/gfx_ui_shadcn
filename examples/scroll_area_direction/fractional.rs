@@ -1,5 +1,5 @@
 use super::capture::{bounds, read, rect};
-use super::{MouseButton, ScrollArea, ScrollBar, Sha256, UiAutomation, json};
+use super::{MouseButton, ScrollArea, ScrollBar, Sha256, UiAutomation, json, scroll_area_refresh};
 use gfx_ui_shadcn::gfx_ui::{build::Widget, layout::StyleExt, prelude::*};
 use serde_json::Value;
 use sha2::Digest;
@@ -109,6 +109,8 @@ pub(super) async fn capture(
             }
             _ => {}
         }
+        ui.wait_until_idle(Duration::from_secs(3)).await?;
+        scroll_area_refresh::refresh(&ui).await?;
         ui.wait_until_idle(Duration::from_secs(3)).await?;
         let mut state = read(&ui).await?;
         for id in ["vertical", "vertical-thumb", "corner", "viewport"] {

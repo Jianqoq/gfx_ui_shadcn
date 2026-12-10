@@ -105,6 +105,10 @@ pub async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
             _ => {}
         }
         ui.wait_until_idle(Duration::from_secs(3)).await?;
+        if rail_case.is_some() {
+            scroll_area_refresh::refresh(&ui).await?;
+            ui.wait_until_idle(Duration::from_secs(3)).await?;
+        }
         let frame = format!("{prefix}-{op}.png");
         ui.screenshot_full().await?.save(&frame)?;
         phases.push(json!({"op":op,"frame":frame,"state":read(&ui).await?}));

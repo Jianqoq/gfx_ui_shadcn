@@ -394,9 +394,17 @@ fn before(value: &mut ScrollBar, ctx: &mut BuildContext, v: bool) -> gfx_ui::err
     value.refresh_attributes()?;
     // A source part returning null cannot be painted by overriding a retained node's visibility.
     let mounted = value.data.mounted.get_val();
+    if let Some(reference) = value.data.reference.borrow().as_ref() {
+        reference.prepare(
+            value.data.orientation.get_val(),
+            mounted,
+            value.data.thin.get(),
+        )?;
+    }
     let visible = v && mounted;
     if !mounted {
         value.thumb_has_transform = false;
+        value.data.motion.set_if_changed(Affine::IDENTITY);
     }
     if !visible {
         value.data.stop_thin_interaction();
@@ -532,7 +540,13 @@ impl ScrollBar {
             .as_ref()
             .is_some_and(|r| r.belongs_to(&area.0.rails))
         {
-            self.data.reference.replace(Some(area.0.rails.register()?));
+            self.data
+                .reference
+                .replace(Some(area.0.rails.register(super::rails::Parts {
+                    root: self.inner.root.id(),
+                    thumb: self.inner.thumb.id(),
+                    motion: self.data.motion.clone(),
+                })?));
             self.thumb_has_transform = false;
         }
         self.data.enabled.set(true);

@@ -1,5 +1,5 @@
 {
-  "browser": "156.0.8078.82",
+  "browser": "158.0.8127.108",
   "sources": {
     "upstream/base/scroll-area.tsx": "7e49845827447091a6493473779a05ba45cb8302e3703a6f9e4225dd6315cce2",
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
@@ -7,7 +7,7 @@
     "reference/scroll-area-composition.tsx": "305eabb9937bf2e69f5aa99cb4e03c6042bd93df191338757becf3fc2bf9e706",
     "reference/scroll-area-composition.html": "4da68cd9f8a77d7c028527435cbb313dfe24729cb2cb3155917bec7174950565",
     "reference/generate-scroll-area.mjs": "477d93effe18b7f4f5f857605d78e3c9794d69f487657345750670e12ede8862",
-    "reference/capture-scroll-area-composition.mjs": "f307cd1bdc7a15d2dd6162acd97a90f2c62aa2620d07656635d718138a95a853",
+    "reference/capture-scroll-area-composition.mjs": "33c42e64b3fc4f6868478578a332178bdd017fa98ceb31ca57c4b15f5ef95025",
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/registry-base.mjs": "511aae725ef53697bb12659698490014fc0907c0eddb22a7e46370b5977e1965",
     "upstream/build/base-registry.ts": "a88f29a51b466d8a71ff933e1de99d808805b83bdf98a102bf9b696037426476",

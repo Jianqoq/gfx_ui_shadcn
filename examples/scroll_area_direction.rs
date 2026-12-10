@@ -31,6 +31,8 @@ use std::time::Duration;
 mod capture;
 #[path = "scroll_area_direction/fractional.rs"]
 mod fractional;
+#[path = "support/scroll_area_refresh.rs"]
+mod scroll_area_refresh;
 fn choice() -> (String, String, String) {
     (
         std::env::var("SHADCN_STYLE").unwrap_or_else(|_| "nova".into()),
@@ -219,7 +221,7 @@ impl WidgetInit for Scene {
                 });
             }
         }
-        if let Some(case) = fractional {
+        if let Some(case) = fractional.as_ref() {
             case.style_rails(&mut panel.area, &mut panel.bar.root);
         }
         let body = panel.area.content_mut();
@@ -249,6 +251,9 @@ impl WidgetInit for Scene {
             .automation_id("status")
             .semantic_value(&self.report_text);
         self.report = Some(c.clone());
+        if fractional.is_some() || rail_css_case.is_some() {
+            scroll_area_refresh::install(ctx, self.id(), c.clone())?;
+        }
         let move_c = c.clone();
         self.actions.move_button.configure(
             ctx,

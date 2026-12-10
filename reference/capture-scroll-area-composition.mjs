@@ -21,7 +21,14 @@ try{
   for(const op of ['initial','move','hide','hide-flush','show','show-flush','fit','fit-flush','grow','grow-flush']){
    if(op==='move'||op==='fit'||op==='grow')await page.getByTestId(op).click();
    else if(op==='hide'||op==='show')await page.getByTestId('toggle').click();
-   else if(op.endsWith('-flush'))await page.evaluate(()=>document.querySelector('[data-slot=scroll-area-viewport]').dispatchEvent(new Event('scroll')));
+   else if(op.endsWith('-flush'))await page.evaluate(()=>{
+    const viewport=document.querySelector('[data-slot=scroll-area-viewport]');
+    const y=viewport.scrollTop,max=viewport.scrollHeight-viewport.clientHeight;
+    if(max>0){
+     viewport.scrollTop=y<max?y+1:y-1;
+     viewport.scrollTop=y;
+    }
+   });
    await record(op);
   }
   reports.push({style,mode,scene:'composition-'+scene,phases});await page.close();console.log(`${style} ${mode} ${scene}: captured`);

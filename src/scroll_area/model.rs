@@ -412,12 +412,11 @@ impl ScrollAreaContext {
     }
 
     fn publish_measurement(&self, snapshot: ScrollAreaSnapshot) -> bool {
+        self.0.rails.request_measurement();
         if self.0.measured.get_val() == snapshot {
             return false;
         }
-        let (x, y) = snapshot.source_metrics().has_overflow();
         self.0.measured.set(snapshot);
-        self.0.rails.overflow(x && y);
         true
     }
 }

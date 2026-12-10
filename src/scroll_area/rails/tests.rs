@@ -2,6 +2,14 @@ use super::*;
 use crate::direction::Direction;
 use crate::scroll_area::{ScrollAreaSnapshot, geometry::round_scroll_offset};
 
+fn register(rails: &Rc<Rails>) -> anyhow::Result<Reference> {
+    rails.register(Parts {
+        root: ElementId::new(1),
+        thumb: ElementId::new(2),
+        motion: StateCell::default(),
+    })
+}
+
 #[test]
 fn each_wheel_listener_observes_the_previous_logical_scroll_assignment() {
     let route = WheelRoute {
@@ -34,22 +42,22 @@ fn simultaneous_wheel_effects_stay_with_the_original_target_across_remount() {
         axis,
         direction: Direction::Ltr,
     };
-    let base = rails.register().unwrap();
-    let extra = rails.register().unwrap();
+    let base = register(&rails).unwrap();
+    let extra = register(&rails).unwrap();
     for part in [&base, &extra] {
-        part.update(axis, true, (10., 100.)).unwrap();
+        part.prepare(axis, true, false).unwrap();
         part.stage_wheel(Some(route));
     }
     assert!(installed(&base).is_empty());
     assert_eq!(installed(&extra), [route, route]);
 
-    extra.update(axis, false, (10., 100.)).unwrap();
+    extra.prepare(axis, false, false).unwrap();
     extra.stage_wheel(None);
     assert!(installed(&base).is_empty());
     assert!(installed(&extra).is_empty());
 
     // The native widget is retained while its source-equivalent host is replaced.
-    extra.update(axis, true, (10., 100.)).unwrap();
+    extra.prepare(axis, true, false).unwrap();
     extra.stage_wheel(Some(route));
     assert!(installed(&base).is_empty());
     assert_eq!(installed(&extra), [route]);
@@ -67,13 +75,13 @@ fn changing_one_effect_rebinds_it_without_moving_an_unrelated_listener() {
         axis,
         direction: Direction::Rtl,
     };
-    let earlier = rails.register().unwrap();
-    earlier.update(axis, true, (100., 10.)).unwrap();
+    let earlier = register(&rails).unwrap();
+    earlier.prepare(axis, true, false).unwrap();
     earlier.stage_wheel(Some(ltr));
     assert_eq!(installed(&earlier), [ltr]);
 
-    let later = rails.register().unwrap();
-    later.update(axis, true, (80., 20.)).unwrap();
+    let later = register(&rails).unwrap();
+    later.prepare(axis, true, false).unwrap();
     later.stage_wheel(Some(ltr));
     assert_eq!(installed(&earlier), [ltr]);
     assert_eq!(installed(&later), [ltr]);
@@ -92,15 +100,15 @@ fn an_earlier_bar_does_not_supply_pointer_geometry_after_the_current_ref_is_remo
     let rails = Rails::new(StateCell::default());
     let axis = ScrollOrientation::Vertical;
     let geometry = |span| BarGeometry::calculate(100., 500., span, 2., 0.).unwrap();
-    let first = rails.register().unwrap();
-    first.update(axis, true, (10., 100.)).unwrap();
+    let first = register(&rails).unwrap();
+    first.prepare(axis, true, false).unwrap();
     first.publish_track(Some(Track {
         origin: 4.,
         input: geometry(100.),
         thumb: ElementId::new(1),
     }));
-    let second = rails.register().unwrap();
-    second.update(axis, true, (20., 64.)).unwrap();
+    let second = register(&rails).unwrap();
+    second.prepare(axis, true, false).unwrap();
     second.publish_track(Some(Track {
         origin: 20.,
         input: geometry(64.),
@@ -112,68 +120,24 @@ fn an_earlier_bar_does_not_supply_pointer_geometry_after_the_current_ref_is_remo
     assert_eq!(rails.track(axis).unwrap().input.span, 64.);
     assert_eq!(rails.track(axis).unwrap().thumb, ElementId::new(2));
 
-    second.update(axis, false, (20., 64.)).unwrap();
+    second.prepare(axis, false, false).unwrap();
     assert!(rails.track(axis).is_none());
     assert!(!first.is_current(&rails, axis));
 }
 
 #[test]
-fn last_attached_axis_ref_controls_corner_and_detach_has_no_invented_fallback() {
-    let corner = StateCell::new((0., 0.));
-    let rails = Rails::new(corner.clone());
-    rails.overflow(true);
-    let vertical = rails.register().unwrap();
-    let horizontal = rails.register().unwrap();
-    let extra = rails.register().unwrap();
-    vertical
-        .update(ScrollOrientation::Vertical, true, (18., 158.))
-        .unwrap();
-    horizontal
-        .update(ScrollOrientation::Horizontal, true, (220., 22.))
-        .unwrap();
-    assert_eq!(corner.get_val(), (18., 22.));
-    extra
-        .update(ScrollOrientation::Vertical, true, (26., 158.))
-        .unwrap();
-    assert_eq!(corner.get_val(), (26., 22.));
-    drop(extra);
-    assert_eq!(corner.get_val(), (0., 22.));
-    vertical
-        .update(ScrollOrientation::Vertical, true, (18., 158.))
-        .unwrap();
-    assert_eq!(corner.get_val(), (0., 22.));
-    vertical
-        .update(ScrollOrientation::Vertical, false, (18., 158.))
-        .unwrap();
-    vertical
-        .update(ScrollOrientation::Vertical, true, (18., 158.))
-        .unwrap();
-    assert_eq!(corner.get_val(), (18., 22.));
-}
-#[test]
-fn axis_switch_overflow_and_retirement_do_not_leave_stale_corner_dimensions() {
-    let corner = StateCell::new((0., 0.));
-    let rails = Rails::new(corner.clone());
-    let part = rails.register().unwrap();
-    rails.overflow(true);
-    part.update(ScrollOrientation::Vertical, true, (18., 158.))
-        .unwrap();
-    part.update(ScrollOrientation::Horizontal, true, (220., 22.))
-        .unwrap();
-    assert_eq!(corner.get_val(), (0., 22.));
-    rails.overflow(false);
-    assert_eq!(corner.get_val(), (0., 0.));
-    rails.overflow(true);
-    assert_eq!(corner.get_val(), (0., 22.));
-    assert!(
-        part.update(ScrollOrientation::Horizontal, true, (f32::NAN, 22.))
-            .is_err()
-    );
-    assert_eq!(corner.get_val(), (0., 22.));
+fn changing_axis_clears_the_previous_ref_and_retirement_rejects_updates() {
+    let rails = Rails::new(StateCell::default());
+    let part = register(&rails).unwrap();
+    let previous = ScrollOrientation::Vertical;
+    let next = ScrollOrientation::Horizontal;
+    part.prepare(previous, true, false).unwrap();
+    assert!(part.is_current(&rails, previous));
+    part.prepare(next, true, false).unwrap();
+    assert!(rails.current(previous).is_none());
+    assert!(part.is_current(&rails, next));
+
     rails.retire();
-    assert!(
-        part.update(ScrollOrientation::Horizontal, true, (220., 30.))
-            .is_err()
-    );
-    assert!(rails.register().is_err());
+    assert!(part.prepare(next, true, false).is_err());
+    assert!(register(&rails).is_err());
 }

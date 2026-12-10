@@ -567,10 +567,10 @@ last measurement until the viewport is resized. Shrinking at a nonzero offset cl
 and publishes the new measurement. Native Code Block gutters and Sidebar focus tracking
 have regression coverage for immediate updates.
 
-The exported-rail comparison still reports 24 measurements after hide/show and 36 after
-the browser fixture explicitly dispatches a synthetic scroll event at offset zero.
-There is no matching native action in those `grow-flush` steps. At the preceding `grow`
-steps, both windows now keep the last measured rail state.
+At the content-only checkpoint, the exported-rail comparison reported 24 measurements
+after hide/show and 36 after the browser fixture dispatched a synthetic scroll event at offset zero.
+The native recorder at that checkpoint captured an idle frame in those
+`grow-flush` steps. Both windows kept the last measured rail state at the preceding `grow`.
 
 Across 84 DX12 windows and 900 recorded states, the default comparison fell from 48
 to 16 fields and the authored comparison from 56 to 16. The remaining fields in both
@@ -581,4 +581,36 @@ settles, when both the live scroll range and the rail measurement can be observe
 The browser fixtures and comparison tolerance are unchanged.
 
 Release validation passed 1,055 library tests and 27 Scroll Area integration tests,
+with one existing library ignore. Rust formatting and strict Release Clippy passed.
+
+## Dual-axis corner and thumb measurement
+
+Base UI measures both current rail refs from the same layout. When the corner variables
+are still zero, it subtracts the newly measured opposite rail thickness in the thumb
+length calculation. It then publishes the corner dimensions. Layout applies those
+insets on the next pass, while the calculated thumb length and transform stay in
+place until another viewport measurement or scroll.
+
+The native viewport measures both refs together after the overflow state has
+mounted or removed the affected rails. The corner-induced layout pass uses that
+sample. The track pointer handlers use the actual rail and authored thumb
+dimensions with the live scroll range. Code Block uses native thin rails with live metrics.
+
+The exported composition captures now move the viewport by one pixel and back during
+each refresh phase on both platforms. Chromium 158 reproduced all 80 states from
+the earlier synthetic-scroll comparison exactly, including the positions before
+and after removal or remount of an exported rail. The reference records the new
+capture source hash and browser version.
+
+The core comparison covered 84 DX12 windows and 900 recorded states with zero
+differences. The remaining 32 initial and resize thumb heights and the 60 exported
+composition fields from the content-only checkpoint now match. Another 80 windows
+matched all 672 fractional, authored-direction, duplicate-rail, and backing-scale
+states at configured scales from 100% to 200%.
+
+At those four scales, all 3,133,920 track pixel pairs stayed within two RGB levels.
+The 321,120 single-scale thumb pairs and 321,304 border pairs stayed within one RGB
+level. The comparison uses the existing images and thresholds.
+
+Release validation passed 1,054 library tests and 28 Scroll Area integration tests
 with one existing library ignore. Rust formatting and strict Release Clippy passed.
