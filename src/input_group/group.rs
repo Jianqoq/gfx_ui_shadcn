@@ -3,6 +3,7 @@ use crate::input_group_context::{Kind, Part, Scope, Structure};
 use crate::{
     button_group::{ButtonGroupItem, ButtonGroupMember},
     data::{Attributes, Provider},
+    layout_direction::{LayoutDirectionReading, use_layout_direction},
     style::{ControlColors, Style},
     theme::{Mode, Theme, Tokens, alpha},
 };
@@ -29,14 +30,18 @@ pub struct InputGroup {
     data: Option<Provider>,
     #[default(None)]
     group: Option<ButtonGroupItem>,
+    #[default(None)]
+    direction: Option<LayoutDirectionReading>,
 }
 impl InputGroup {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::Group)?);
         self.data = Some(Provider::new(ctx, self.root.as_ref())?);
+        self.direction = Some(use_layout_direction(ctx, self.root.as_ref())?);
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.direction.as_ref().unwrap().prepare(ctx)?;
         self.part.as_ref().unwrap().prepare(ctx)
     }
     pub fn configure(
@@ -69,10 +74,14 @@ impl InputGroup {
         )?;
         let b = &part.bindings;
         let facts = part.facts();
+        let direction = self.direction.as_ref().unwrap();
+        direction.prepare(ctx)?;
         self.root
             .width(pct(100.0))
             .min_width(px(0.0))
             .align_items(align_center())
+            // CSS order stays relative to the inline axis. Keep structural order for Tab.
+            .layout_direction(&direction.flow(b))
             .semantic_role(SemanticRole::Group);
         let f = facts.clone();
         self.root.flex_direction(&b.cell([f.dependency()], move || {

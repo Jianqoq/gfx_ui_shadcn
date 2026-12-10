@@ -37,6 +37,32 @@ The input_group_form example drives the real grouped editor and buttons. It chec
 focus, implicit Enter submission, explicit activation with the submitter entry, reset of the editor
 and an ordinary button that leaves the form alone.
 
+### Typed editors and writing direction
+
+`InputGroupInput::configure_typed` forwards the input kind to the shared editor.
+`configure_search` forwards the existing Search Input event handler. The group surface owns
+the border and focus ring, while the editor owns the query, clear action, undo and form value.
+
+Use `LayoutDirectionProvider` to declare the group's writing direction. The missing direction
+binding had left the container, addon and inline text at the renderer's LTR default. They now
+resolve direction from the live tree. Their flex order follows the inline axis, so an RTL change
+moves the prefix and suffix while keyboard focus stays on the same control. The captured Nova
+and Vega recipes use the official physical padding and margins.
+The direction matrix exercises those declarations at both inline edges, including the end
+addon's negative button margin.
+
+```text
+node reference/capture-input-group-direction.mjs
+cargo test --release --locked --features dx12 --test input_group_direction
+cargo run --release --locked --features dx12 --example input_group_direction
+```
+
+Set `SHADCN_INPUT_GROUP_DIRECTION_PROFILE` to `0` through `3` for the four Nova/Vega and
+light/dark combinations. Four Windows DX12 windows matched 12 direction phases and 96 layout
+readings within 0.06 logical pixels. They also matched the Chromium focus behavior during
+direction changes, Tab and addon clicks, and retained the search field's focus after Escape.
+Screenshots are written to `artifacts/input-group-direction`. [Chromium reference measurements](../tests/fixtures/input-group-direction-browser.json)
+
 ## Current native parts
 
 `InputGroupButton` delegates activation, focus, disabled/invalid state, icon parsing and controlled

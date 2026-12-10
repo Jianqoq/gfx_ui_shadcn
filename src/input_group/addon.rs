@@ -3,6 +3,7 @@ use super::InputGroupAlign;
 use crate::input_group_context::{Kind, Part, Scope};
 use crate::{
     data::{Attributes, Provider},
+    layout_direction::{LayoutDirectionReading, use_layout_direction},
     style::Style,
     theme::Theme,
 };
@@ -45,14 +46,18 @@ pub struct InputGroupAddon {
     part: Option<Part>,
     #[default(None)]
     data: Option<Provider>,
+    #[default(None)]
+    direction: Option<LayoutDirectionReading>,
 }
 impl InputGroupAddon {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::Addon)?);
         self.data = Some(Provider::new(ctx, self.root.as_ref())?);
+        self.direction = Some(use_layout_direction(ctx, self.root.as_ref())?);
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.direction.as_ref().unwrap().prepare(ctx)?;
         self.part.as_ref().unwrap().prepare(ctx)
     }
     pub fn configure(
@@ -81,10 +86,13 @@ impl InputGroupAddon {
                 .with("align", a.get_val().wire())
         });
         self.data.as_ref().unwrap().bind(ctx, attrs.as_state())?;
+        let direction = self.direction.as_ref().unwrap();
+        direction.prepare(ctx)?;
         self.root
             .flex_direction(flex_row())
             .align_items(align_center())
             .gap(px(8.0))
+            .layout_direction(&direction.flow(b))
             .semantic_role(SemanticRole::Group);
         self.root.cursor_icon(CursorIcon::Text);
         let a = align.clone();

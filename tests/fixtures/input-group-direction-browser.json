@@ -1,0 +1,1698 @@
+{
+  "chromium": "158.0.8127.108",
+  "sources": {
+    "upstream/base/input-group.tsx": "b1ed344e05b4161c240fff21b6e224fcc61cbe35d5a3aaa997de02c8fb25e1fe",
+    "upstream/base/input.tsx": "00213ec177e4556e69b6680128c18023d859a8e4eaf4106fbcf6abdc4f2c419b",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/input-group-direction.html": "2c7942910dff99de89bb9afecfb075f6839f97e98e2617c5de9d36ccc4fca715",
+    "reference/input-group-direction.tsx": "3d093f0019286013ebf4ee2df700db7be3bec55e5e7a97a63661991d410f78ef",
+    "reference/capture-input-group-direction.mjs": "9c6e180956223e1e000110ca810bb5f2e0e3f34c223e7f2dfa4639542dbe9602",
+    "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "reference/generated/nova/input-group.tsx": "4373ca350180a5575bbb84341e1ff81135de39ef3726f0f05e87ab4728ce1901",
+    "reference/generated/vega/input-group.tsx": "cb6557c401f6a23b2c849e6ca56cbb241e8098f575eb49049b4e894b1e8a41a7"
+  },
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "states": [
+        {
+          "phase": "initial",
+          "group": [
+            320,
+            32
+          ],
+          "parts": {
+            "query": {
+              "box": [
+                49,
+                0,
+                242.796875,
+                32
+              ],
+              "padding": [
+                6,
+                6
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "prefix": {
+              "box": [
+                1,
+                4,
+                48,
+                24
+              ],
+              "padding": [
+                8,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "text": {
+              "box": [
+                9,
+                10,
+                40,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "first": {
+              "box": [
+                9,
+                10,
+                12,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "second": {
+              "box": [
+                29,
+                10,
+                20,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "suffix": {
+              "box": [
+                291.796875,
+                -2,
+                32,
+                36
+              ],
+              "padding": [
+                0,
+                8
+              ],
+              "margin": [
+                0,
+                -4.8
+              ]
+            },
+            "action": {
+              "box": [
+                291.796875,
+                4,
+                24,
+                24
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "button-glyph": {
+              "box": [
+                297.796875,
+                10,
+                12,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            }
+          },
+          "focused": "query"
+        },
+        {
+          "phase": "mirrored",
+          "group": [
+            320,
+            32
+          ],
+          "parts": {
+            "query": {
+              "box": [
+                28.203125,
+                0,
+                242.796875,
+                32
+              ],
+              "padding": [
+                6,
+                6
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "prefix": {
+              "box": [
+                271,
+                4,
+                48,
+                24
+              ],
+              "padding": [
+                8,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "text": {
+              "box": [
+                279,
+                10,
+                40,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "first": {
+              "box": [
+                307,
+                10,
+                12,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "second": {
+              "box": [
+                279,
+                10,
+                20,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "suffix": {
+              "box": [
+                1,
+                -2,
+                32,
+                36
+              ],
+              "padding": [
+                0,
+                8
+              ],
+              "margin": [
+                0,
+                -4.8
+              ]
+            },
+            "action": {
+              "box": [
+                1,
+                4,
+                24,
+                24
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "button-glyph": {
+              "box": [
+                7,
+                10,
+                12,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            }
+          },
+          "focused": "query"
+        },
+        {
+          "phase": "restored",
+          "group": [
+            320,
+            32
+          ],
+          "parts": {
+            "query": {
+              "box": [
+                49,
+                0,
+                242.796875,
+                32
+              ],
+              "padding": [
+                6,
+                6
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "prefix": {
+              "box": [
+                1,
+                4,
+                48,
+                24
+              ],
+              "padding": [
+                8,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "text": {
+              "box": [
+                9,
+                10,
+                40,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "first": {
+              "box": [
+                9,
+                10,
+                12,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "second": {
+              "box": [
+                29,
+                10,
+                20,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "suffix": {
+              "box": [
+                291.796875,
+                -2,
+                32,
+                36
+              ],
+              "padding": [
+                0,
+                8
+              ],
+              "margin": [
+                0,
+                -4.8
+              ]
+            },
+            "action": {
+              "box": [
+                291.796875,
+                4,
+                24,
+                24
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "button-glyph": {
+              "box": [
+                297.796875,
+                10,
+                12,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            }
+          },
+          "focused": "query"
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "states": [
+        {
+          "phase": "initial",
+          "group": [
+            320,
+            32
+          ],
+          "parts": {
+            "query": {
+              "box": [
+                49,
+                0,
+                242.796875,
+                32
+              ],
+              "padding": [
+                6,
+                6
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "prefix": {
+              "box": [
+                1,
+                4,
+                48,
+                24
+              ],
+              "padding": [
+                8,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "text": {
+              "box": [
+                9,
+                10,
+                40,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "first": {
+              "box": [
+                9,
+                10,
+                12,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "second": {
+              "box": [
+                29,
+                10,
+                20,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "suffix": {
+              "box": [
+                291.796875,
+                -2,
+                32,
+                36
+              ],
+              "padding": [
+                0,
+                8
+              ],
+              "margin": [
+                0,
+                -4.8
+              ]
+            },
+            "action": {
+              "box": [
+                291.796875,
+                4,
+                24,
+                24
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "button-glyph": {
+              "box": [
+                297.796875,
+                10,
+                12,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            }
+          },
+          "focused": "query"
+        },
+        {
+          "phase": "mirrored",
+          "group": [
+            320,
+            32
+          ],
+          "parts": {
+            "query": {
+              "box": [
+                28.203125,
+                0,
+                242.796875,
+                32
+              ],
+              "padding": [
+                6,
+                6
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "prefix": {
+              "box": [
+                271,
+                4,
+                48,
+                24
+              ],
+              "padding": [
+                8,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "text": {
+              "box": [
+                279,
+                10,
+                40,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "first": {
+              "box": [
+                307,
+                10,
+                12,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "second": {
+              "box": [
+                279,
+                10,
+                20,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "suffix": {
+              "box": [
+                1,
+                -2,
+                32,
+                36
+              ],
+              "padding": [
+                0,
+                8
+              ],
+              "margin": [
+                0,
+                -4.8
+              ]
+            },
+            "action": {
+              "box": [
+                1,
+                4,
+                24,
+                24
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "button-glyph": {
+              "box": [
+                7,
+                10,
+                12,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            }
+          },
+          "focused": "query"
+        },
+        {
+          "phase": "restored",
+          "group": [
+            320,
+            32
+          ],
+          "parts": {
+            "query": {
+              "box": [
+                49,
+                0,
+                242.796875,
+                32
+              ],
+              "padding": [
+                6,
+                6
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "prefix": {
+              "box": [
+                1,
+                4,
+                48,
+                24
+              ],
+              "padding": [
+                8,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "text": {
+              "box": [
+                9,
+                10,
+                40,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "first": {
+              "box": [
+                9,
+                10,
+                12,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "second": {
+              "box": [
+                29,
+                10,
+                20,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "suffix": {
+              "box": [
+                291.796875,
+                -2,
+                32,
+                36
+              ],
+              "padding": [
+                0,
+                8
+              ],
+              "margin": [
+                0,
+                -4.8
+              ]
+            },
+            "action": {
+              "box": [
+                291.796875,
+                4,
+                24,
+                24
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "button-glyph": {
+              "box": [
+                297.796875,
+                10,
+                12,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            }
+          },
+          "focused": "query"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "states": [
+        {
+          "phase": "initial",
+          "group": [
+            320,
+            36
+          ],
+          "parts": {
+            "query": {
+              "box": [
+                49,
+                0,
+                242,
+                36
+              ],
+              "padding": [
+                6,
+                6
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "prefix": {
+              "box": [
+                1,
+                6,
+                48,
+                24
+              ],
+              "padding": [
+                8,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "text": {
+              "box": [
+                9,
+                12,
+                40,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "first": {
+              "box": [
+                9,
+                12,
+                12,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "second": {
+              "box": [
+                29,
+                12,
+                20,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "suffix": {
+              "box": [
+                291,
+                0,
+                32,
+                36
+              ],
+              "padding": [
+                0,
+                8
+              ],
+              "margin": [
+                0,
+                -4
+              ]
+            },
+            "action": {
+              "box": [
+                291,
+                6,
+                24,
+                24
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "button-glyph": {
+              "box": [
+                297,
+                12,
+                12,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            }
+          },
+          "focused": "query"
+        },
+        {
+          "phase": "mirrored",
+          "group": [
+            320,
+            36
+          ],
+          "parts": {
+            "query": {
+              "box": [
+                29,
+                0,
+                242,
+                36
+              ],
+              "padding": [
+                6,
+                6
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "prefix": {
+              "box": [
+                271,
+                6,
+                48,
+                24
+              ],
+              "padding": [
+                8,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "text": {
+              "box": [
+                279,
+                12,
+                40,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "first": {
+              "box": [
+                307,
+                12,
+                12,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "second": {
+              "box": [
+                279,
+                12,
+                20,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "suffix": {
+              "box": [
+                1,
+                0,
+                32,
+                36
+              ],
+              "padding": [
+                0,
+                8
+              ],
+              "margin": [
+                0,
+                -4
+              ]
+            },
+            "action": {
+              "box": [
+                1,
+                6,
+                24,
+                24
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "button-glyph": {
+              "box": [
+                7,
+                12,
+                12,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            }
+          },
+          "focused": "query"
+        },
+        {
+          "phase": "restored",
+          "group": [
+            320,
+            36
+          ],
+          "parts": {
+            "query": {
+              "box": [
+                49,
+                0,
+                242,
+                36
+              ],
+              "padding": [
+                6,
+                6
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "prefix": {
+              "box": [
+                1,
+                6,
+                48,
+                24
+              ],
+              "padding": [
+                8,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "text": {
+              "box": [
+                9,
+                12,
+                40,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "first": {
+              "box": [
+                9,
+                12,
+                12,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "second": {
+              "box": [
+                29,
+                12,
+                20,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "suffix": {
+              "box": [
+                291,
+                0,
+                32,
+                36
+              ],
+              "padding": [
+                0,
+                8
+              ],
+              "margin": [
+                0,
+                -4
+              ]
+            },
+            "action": {
+              "box": [
+                291,
+                6,
+                24,
+                24
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "button-glyph": {
+              "box": [
+                297,
+                12,
+                12,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            }
+          },
+          "focused": "query"
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "states": [
+        {
+          "phase": "initial",
+          "group": [
+            320,
+            36
+          ],
+          "parts": {
+            "query": {
+              "box": [
+                49,
+                0,
+                242,
+                36
+              ],
+              "padding": [
+                6,
+                6
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "prefix": {
+              "box": [
+                1,
+                6,
+                48,
+                24
+              ],
+              "padding": [
+                8,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "text": {
+              "box": [
+                9,
+                12,
+                40,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "first": {
+              "box": [
+                9,
+                12,
+                12,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "second": {
+              "box": [
+                29,
+                12,
+                20,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "suffix": {
+              "box": [
+                291,
+                0,
+                32,
+                36
+              ],
+              "padding": [
+                0,
+                8
+              ],
+              "margin": [
+                0,
+                -4
+              ]
+            },
+            "action": {
+              "box": [
+                291,
+                6,
+                24,
+                24
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "button-glyph": {
+              "box": [
+                297,
+                12,
+                12,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            }
+          },
+          "focused": "query"
+        },
+        {
+          "phase": "mirrored",
+          "group": [
+            320,
+            36
+          ],
+          "parts": {
+            "query": {
+              "box": [
+                29,
+                0,
+                242,
+                36
+              ],
+              "padding": [
+                6,
+                6
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "prefix": {
+              "box": [
+                271,
+                6,
+                48,
+                24
+              ],
+              "padding": [
+                8,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "text": {
+              "box": [
+                279,
+                12,
+                40,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "first": {
+              "box": [
+                307,
+                12,
+                12,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "second": {
+              "box": [
+                279,
+                12,
+                20,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "suffix": {
+              "box": [
+                1,
+                0,
+                32,
+                36
+              ],
+              "padding": [
+                0,
+                8
+              ],
+              "margin": [
+                0,
+                -4
+              ]
+            },
+            "action": {
+              "box": [
+                1,
+                6,
+                24,
+                24
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "button-glyph": {
+              "box": [
+                7,
+                12,
+                12,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            }
+          },
+          "focused": "query"
+        },
+        {
+          "phase": "restored",
+          "group": [
+            320,
+            36
+          ],
+          "parts": {
+            "query": {
+              "box": [
+                49,
+                0,
+                242,
+                36
+              ],
+              "padding": [
+                6,
+                6
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "prefix": {
+              "box": [
+                1,
+                6,
+                48,
+                24
+              ],
+              "padding": [
+                8,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "text": {
+              "box": [
+                9,
+                12,
+                40,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "first": {
+              "box": [
+                9,
+                12,
+                12,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "second": {
+              "box": [
+                29,
+                12,
+                20,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "suffix": {
+              "box": [
+                291,
+                0,
+                32,
+                36
+              ],
+              "padding": [
+                0,
+                8
+              ],
+              "margin": [
+                0,
+                -4
+              ]
+            },
+            "action": {
+              "box": [
+                291,
+                6,
+                24,
+                24
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            },
+            "button-glyph": {
+              "box": [
+                297,
+                12,
+                12,
+                12
+              ],
+              "padding": [
+                0,
+                0
+              ],
+              "margin": [
+                0,
+                0
+              ]
+            }
+          },
+          "focused": "query"
+        }
+      ]
+    }
+  ]
+}

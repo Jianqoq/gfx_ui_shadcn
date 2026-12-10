@@ -1,7 +1,7 @@
 //! Group wrappers reuse Input/Textarea's editor, history, form adapter and native input route.
 use crate::{
     form::{Control, FormControl},
-    input::{Input, InputEvents, InputProps, InputState},
+    input::{Input, InputEvents, InputProps, InputSearchHandler, InputState, InputType},
     textarea::{Textarea, TextareaEvents, TextareaProps, TextareaState},
     theme::Theme,
 };
@@ -43,6 +43,34 @@ impl InputGroupInput {
     /// Preferred number of visible characters for the contained single-line input.
     pub fn columns(&self) -> StateCell<NonZeroU32> {
         self.root.columns()
+    }
+
+    /// Configure the same typed editor as Input with the group control's appearance.
+    pub fn configure_typed(
+        self: &mut Box<Self>,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        state: &InputState,
+        props: InputProps<'_>,
+        events: InputEvents,
+        kind: InputType,
+    ) -> gfx_ui::errors::Result<()> {
+        self.root
+            .configure_typed(ctx, theme, state, props, events, kind)
+    }
+
+    /// Configure a grouped search with a handler for Enter and accepted clears.
+    pub fn configure_search(
+        self: &mut Box<Self>,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        state: &InputState,
+        props: InputProps<'_>,
+        events: InputEvents,
+        on_search: InputSearchHandler,
+    ) -> gfx_ui::errors::Result<()> {
+        self.root
+            .configure_search(ctx, theme, state, props, events, on_search)
     }
 }
 control!(

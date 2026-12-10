@@ -97,7 +97,7 @@ pub struct TextControl {
     #[default(None)]
     pending_viewport: Option<StateCell<bool>>,
     #[default(None)]
-    search_direction: Option<LayoutDirectionReading>,
+    input_direction: Option<LayoutDirectionReading>,
     #[default(Rc::new(std::cell::RefCell::new(std::rc::Weak::new())))]
     pub(super) current: Rc<std::cell::RefCell<std::rc::Weak<Editor>>>,
 }
@@ -138,7 +138,7 @@ impl TextControl {
             narrow.set_if_changed(size.0 < 768.0);
         }
         self.availability.as_ref().unwrap().prepare(ctx)?;
-        if let Some(direction) = &self.search_direction {
+        if let Some(direction) = &self.input_direction {
             direction.prepare(ctx)?;
         }
         self.part.as_ref().unwrap().prepare(ctx)
@@ -190,11 +190,11 @@ impl TextControl {
         self.drop_animations(ctx)?;
         let search = mode == Mode::Typed(InputType::Search);
         self.search_clear.visible(search);
-        let search_flow = if search {
-            if self.search_direction.is_none() {
-                self.search_direction = Some(use_layout_direction(ctx, self.root.as_ref())?);
+        let input_flow = if search || self.input_group {
+            if self.input_direction.is_none() {
+                self.input_direction = Some(use_layout_direction(ctx, self.root.as_ref())?);
             }
-            let direction = self.search_direction.as_ref().unwrap();
+            let direction = self.input_direction.as_ref().unwrap();
             direction.prepare(ctx)?;
             Some(direction.flow(&self.bindings))
         } else {
@@ -310,7 +310,7 @@ impl TextControl {
             } else {
                 1.0
             }));
-        if let Some(flow) = &search_flow {
+        if let Some(flow) = &input_flow {
             self.surface.layout_direction(flow);
         } else {
             self.surface.layout_direction(LayoutDirection::Ltr);
@@ -373,7 +373,9 @@ impl TextControl {
             .width(pct(100.0))
             .min_width(px(0.0))
             .flex_direction(flex_column());
-        if let Some(flow) = &search_flow {
+        if mode.is_single_line()
+            && let Some(flow) = &input_flow
+        {
             let flow = flow.clone();
             self.content
                 .align_items(&self.bindings.cell([flow.dependency()], move || {
@@ -821,7 +823,7 @@ impl TextControl {
             mode,
             on_search.clone(),
         )?;
-        if let Some(flow) = search_flow {
+        if search && let Some(flow) = input_flow {
             super::search::install(
                 ctx,
                 self.root.as_mut(),
