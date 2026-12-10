@@ -141,6 +141,36 @@ The default track's maximum difference dropped from seven to two values at
 differences up to seven around its thumb at the fractional scales. Both
 track patches are within one value at 100% and 200%.
 
+## Fractional thumb layer sampling
+
+Chromium DevTools identifies a drawable layer for the authored thumb in the
+default capture. Its paint command is a rounded rectangle with layout-fitted
+dimensions. After a horizontal wheel at 125%, the visible thumb starts at
+70.602 CSS px. The layer starts at 70 CSS px, or 87.5 device px. The raster
+inside it places the thumb another 0.602 CSS px from that origin. At 150%,
+the vertical layer's x origin is 177 CSS px, or 265.5 device px. The layer
+transform moves the already rasterized edges to those fractional positions.
+This accounts for the lighter pixels beyond the direct native paint edge.
+[Chromium transform compositing rules](https://chromium.googlesource.com/chromium/src/+/294b59d3a4f16a2efe073653f08c91c2782aed37/third_party/blink/renderer/core/paint/compositing/compositing_reason_finder.cc)
+
+The Chromium controls reproduced the default pixels by jumping directly to an
+offset or moving through its neighboring offset. Explicit GPU mode also
+reproduced those pixels. Software compositing changed pixels at the same thumb
+bounds. Low-end device mode kept GPU compositing enabled and removed the
+authored thumb's separate layer. At 125%, that control matches the current
+native thumb within one RGB value on both axes.
+
+An isolated DX12 comparison split the same displacement into local rasterization
+and bilinear placement. It drew the fitted cap against the integer part of the
+device layer origin, then applied the remaining fraction to its premultiplied
+pixels through Tileink's existing sampling shader. The 32 Nova light frames
+covered both axes, four scales, initial paint, wheel, track drag and thumb
+drag. The maximum difference was two RGB code values over 174,840 pixel pairs.
+This comparison draws the caps into independent canvases. The full native
+component's `--scaled-tracks` regression compares 320 frames and 3,133,920
+pixel pairs to the original Chromium captures. It currently reports 18,398
+pairs above two values, all at 125% and 150%.
+
 ```shell
 node reference/capture-scroll-area-duplicate.mjs
 cargo build --release --locked --features dx12 --example scroll_area_duplicate
@@ -150,4 +180,5 @@ python tools/compare_scroll_areas.py tests/fixtures/scroll-area-duplicate-browse
 python tools/compare_scroll_area_thumb_pixels.py
 # Collect scaled native captures with SHADCN_DUPLICATE_DPI=100|125|150|200.
 python tools/compare_scroll_area_thumb_pixels.py --border
+python tools/compare_scroll_area_thumb_pixels.py --scaled-tracks
 ```
