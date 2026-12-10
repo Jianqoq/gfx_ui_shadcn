@@ -104,6 +104,7 @@ pub struct DrawerContent<W: Widget + StyleExt + 'static = DynChildren> {
     bindings: Bindings,
     stack: Rc<Member>,
     motion: Option<Rc<Motion>>,
+    stacked_height: Option<StateCell<Option<f32>>>,
 }
 impl<W: Widget + StyleExt + WidgetTraceNode + 'static> DrawerContent<W> {
     fn construct(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
@@ -116,6 +117,7 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> DrawerContent<W> {
             bindings,
             stack,
             motion: None,
+            stacked_height: None,
         }))
     }
     fn before(&mut self, ctx: &mut BuildContext, visible: bool) -> gfx_ui::errors::Result<bool> {
@@ -138,7 +140,12 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> DrawerContent<W> {
         if let Some(motion) = &self.motion
             && self.inner.is_visible()
         {
-            motion.measure(ctx.tree.size(self.popup_id())?);
+            motion.measure(
+                ctx.tree.size(self.popup_id())?,
+                self.stacked_height
+                    .as_ref()
+                    .is_some_and(|height| height.get_val().is_some()),
+            );
         }
         Ok(())
     }
@@ -303,7 +310,7 @@ impl<P: Clone + 'static, W: Widget + StyleExt + WidgetTraceNode + 'static> Popup
                 event.request_focus_with_visibility(popup, false);
                 Ok(())
             });
-        skin::configure(
+        self.stacked_height = Some(skin::configure(
             surface,
             ctx,
             theme,
@@ -314,7 +321,7 @@ impl<P: Clone + 'static, W: Widget + StyleExt + WidgetTraceNode + 'static> Popup
                 motion: &motion,
                 progress: sources.progress,
             },
-        )?;
+        )?);
         self.motion = Some(motion);
         Ok(())
     }

@@ -174,6 +174,7 @@ impl Motion {
             moves: RefCell::new(None),
             stack,
         });
+        motion.stack.set_open(motion.open.get_val());
 
         let inputs = [
             motion.measured.dependency(),
@@ -220,7 +221,12 @@ impl Motion {
         let weak = Rc::downgrade(&motion);
         scope.watch(&motion.open, move |open| {
             if let Some(motion) = weak.upgrade() {
-                motion.cancel();
+                batch(|| {
+                    // Base UI releases the rear stack on logical close. The front portal
+                    // stays mounted long enough to finish its own exit transition.
+                    motion.stack.set_open(open);
+                    motion.cancel();
+                });
                 if open {
                     motion
                         .presentation
@@ -252,16 +258,15 @@ impl Motion {
         Ok(motion)
     }
 
-    pub fn measure(&self, size: (f32, f32)) {
-        // The nested shell may temporarily use its child's height. Keep the original snap
-        // measurement until the shell can lay out its own content again.
-        let width_changed = self.measured.get_val().0 != size.0;
-        if self.stack.stack.get_val().height <= 0.0 || self.measured.get_val().1 == 0.0 {
-            self.measured.set_if_changed(size);
-        } else if width_changed {
-            self.measured
-                .set_if_changed((size.0, self.measured.get_val().1));
-        }
+    pub fn measure(&self, (width, height): (f32, f32), stacked_height: bool) {
+        // A stretched frame, including the reverse transition after logical close, is not
+        // the rear drawer's own measurement. Feeding it back would move the transition target.
+        let height = if stacked_height {
+            self.measured.get_val().1
+        } else {
+            height
+        };
+        self.measured.set_if_changed((width, height));
         if self.drag.get().is_none() {
             self.stack.report(self.measured.get_val().1, 0.0, false);
         }

@@ -32,6 +32,7 @@ struct Readings {
     veto: Rc<Cell<bool>>,
     reasons: Rc<RefCell<Vec<&'static str>>>,
     snap: StateCell<Option<DrawerSnapPoint>>,
+    stack_motion: Option<super::stack_motion::Sampler>,
 }
 impl Readings {
     fn name(&self, part: &mut impl Widget, name: String) {
@@ -44,6 +45,9 @@ impl Readings {
     fn install(&self, ctx: &mut BuildContext, owner: ElementId) -> anyhow::Result<()> {
         let read = self.clone();
         let dialog = self.dialog.clone().expect("outer Drawer context");
+        if let Some(sampler) = &self.stack_motion {
+            sampler.install(ctx, owner, &dialog)?;
+        }
         ctx.register_command(owner, &Command::new("drawer.read", "Read Drawer geometry", move |event| {
             let ids: Vec<_> = {
                 let ctx = event.build_context()?;
@@ -63,12 +67,16 @@ impl Readings {
                 Some(DrawerSnapPoint::Fraction(value)) => Some(f64::from(value)),
                 _ => None,
             };
-            READING.lock().unwrap().replace(json!({
+            let mut reading = json!({
                 "boxes": boxes,
                 "expanded": dialog.is_open(),
                 "status": format!("{:?}", dialog.status()),
                 "values": { "snap": snap, "open": dialog.is_open(), "actions": read.outside.get(), "reasons": *read.reasons.borrow() }
-            }));
+            });
+            if let Some(sampler) = &read.stack_motion {
+                reading["paintedRear"] = sampler.painted_rear(event.build_context()?.tree)?;
+            }
+            READING.lock().unwrap().replace(reading);
             Ok(())
         }))?;
         let veto = self.veto.clone();
@@ -135,6 +143,9 @@ fn configure_panel(
     read.note(name("swipe-handle"), content.swipe_handle().id());
     if !nested {
         read.note(name("overlay"), content.overlay().id());
+        if let Some(sampler) = &read.stack_motion {
+            sampler.observe(content.popup_mut(), ctx)?;
+        }
     }
     read.install(ctx, content.popup_id())?;
     let panel = content.children_mut();
@@ -256,6 +267,8 @@ impl Scene {
         let context = self.drawer.context();
         let read = Readings {
             dialog: Some(context.clone()),
+            stack_motion: super::stack_motion::enabled(case)
+                .then(super::stack_motion::Sampler::default),
             ..Default::default()
         };
         let snap = case.scene == "snap";

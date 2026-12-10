@@ -71,6 +71,11 @@ pointer transaction. Drawer trigger and close hosts register that exclusion auto
   affine basis of its neutral owner. The former translation-only placement leaked the
   parent's scale into the foreground Drawer, including its painted text and pointer
   geometry. The regression covers scale and rotation under the same Portal entry point.
+- The rear Drawer samples height, scale and resolved tuck displacement on the same 450 ms
+  Motion timeline. Previously the height jumped at open and the reverse transform used a
+  different height before the first frame. The rear keeps its own height measurement during
+  the transition, then resumes normal sizing. A front Drawer leaves the stack on logical
+  close while its portal finishes the exit. A live nested swipe applies its samples immediately.
 - DrawerDescription applies the source's `text-balance` using the shared prepared
   Text layout. Previously it inherited ordinary wrapping and could leave a short
   last line. The default recipe preserves authored wrap overrides, the source text,
@@ -98,6 +103,16 @@ It covers the two balanced rows at a 260px width, a single row at 420px, the cal
 explicit ordinary-wrap override, and returning to the default on the same native part.
 [Chromium description measurements](screenshots/drawer-description-balance.json)
 
+`node reference/capture-drawer-stack-motion.mjs` samples the pinned browser's CSS motions
+at 0, 45, 112.5, 225 and 450 ms for open and close in both styles and color modes. The
+layout regression checks the rear height and scale at those times. Set
+`SHADCN_CAPTURE=1`, `SHADCN_CASE=nested`, `SHADCN_MOTION=1` and `SHADCN_DRAWER_STACK_MOTION=1`
+to check the transformed bounds after native window mounting. The native capture also
+checks that the front portal remains present when the rear starts closing.
+All 40 states across four DX12 windows matched the browser geometry within 0.013 logical px.
+[Chromium stack measurements](screenshots/drawer-stack-motion-browser.json) ·
+[Native stack measurements](screenshots/drawer-stack-motion-native.json)
+
 Run `node reference/capture-drawer-touch.mjs`, then
 `pwsh -File tools/capture_drawer_touch.ps1 -Executable <release-example>` and
 `python tools/compare_drawer.py --touch` for the raw-touch comparison. Each fixture
@@ -116,9 +131,8 @@ The [touch receipt](drawer-touch.json) identifies the Windows executable and cap
 ### Remaining differences
 
 Touch scroll handoff, system pinch handling, virtual-keyboard insets, other platforms
-and per-frame animation comparison remain open. Windows cancels the primary swipe
+and timing checks for additional animation paths remain open. Windows cancels the primary swipe
 when another finger arrives. Pinned Base yields overlapping touch scrolling and
 pinch to the browser. Inter glyph rasterization differs by platform.
-The nested rear surface approximates brightness on its fill and uses a
-discrete height change. A subtree filter and intermediate height comparison remain
-open.
+The nested rear surface still approximates brightness on its fill. The browser transitions
+the brightness of the entire rear surface, including authored content.

@@ -29,6 +29,29 @@ pub(super) struct Sources<'a> {
     pub motion: &'a Motion,
     pub progress: &'a StateCell<f32>,
 }
+
+#[derive(Clone, Copy, PartialEq)]
+struct StackPose {
+    height_delta: f32,
+    scale: f32,
+    tuck: f32,
+}
+
+impl motion::Value for StackPose {
+    type Ramp = (Self, Self);
+
+    fn prepare(start: Self, end: Self) -> Self::Ramp {
+        (start, end)
+    }
+
+    fn sample((start, end): Self::Ramp, progress: f32) -> Self {
+        Self {
+            height_delta: f32::sample((start.height_delta, end.height_delta), progress),
+            scale: f32::sample((start.scale, end.scale), progress),
+            tuck: f32::sample((start.tuck, end.tuck), progress),
+        }
+    }
+}
 fn direction<T: Copy + PartialEq + 'static>(
     scope: &Bindings,
     geometry: &StateCell<Geometry>,
@@ -61,7 +84,7 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
     theme: &Theme,
     scope: &Bindings,
     sources: Sources<'_>,
-) -> gfx_ui::errors::Result<()> {
+) -> gfx_ui::errors::Result<StateCell<Option<f32>>> {
     let Sources {
         controller,
         stack,
@@ -72,6 +95,74 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
     let viewport = &controller.viewport;
     let nested = &stack.stack;
     let p = &mut surface.popup;
+    let owner = p.id();
+    let (layers, g, size, policy) = (
+        nested.clone(),
+        geometry.clone(),
+        gesture.measured.clone(),
+        theme.motion.clone(),
+    );
+    let target = scope.cell(
+        [
+            layers.dependency(),
+            g.dependency(),
+            size.dependency(),
+            policy.dependency(),
+        ],
+        move || {
+            let layers = layers.get_val();
+            let direction = g.get_val().direction;
+            let (width, own_height) = size.get_val();
+            let depth = layers.count as f32;
+            let swipe = layers.progress.clamp(0.0, 1.0);
+            let scale = ((1.0 - depth * 0.05).max(0.0) + swipe * 0.05).min(1.0);
+            let front_height = if layers.height > 0.0 {
+                layers.height
+            } else {
+                own_height
+            };
+            let extent = direction.main((width, front_height));
+            // CSS transitions the resolved translation. Sampling a tuck fraction against the
+            // newest height would change its starting position when the front height disappears.
+            let pose = StackPose {
+                height_delta: if direction.vertical() && own_height > 0.0 {
+                    front_height - own_height
+                } else {
+                    0.0
+                },
+                scale,
+                tuck: (depth - swipe).max(0.0) * 16.0 + (1.0 - scale) * extent,
+            };
+            (
+                pose,
+                transition(policy.get_val(), layers.swiping, 450),
+                Presentation::DRAWER_POPUP_EASE,
+            )
+        },
+    );
+    let pose = motion::bind_target(ctx, owner, scope, target.as_state());
+    let (g, size, layers, sample) = (
+        geometry.clone(),
+        gesture.measured.clone(),
+        nested.clone(),
+        pose.clone(),
+    );
+    let stacked_height = scope.cell(
+        [
+            g.dependency(),
+            size.dependency(),
+            layers.dependency(),
+            sample.dependency(),
+        ],
+        move || {
+            let own_height = size.get_val().1;
+            let delta = sample.get_val().height_delta;
+            (g.get_val().direction.vertical()
+                && own_height > 0.0
+                && (layers.get_val().count > 0 || delta != 0.0))
+                .then_some(own_height + delta)
+        },
+    );
     let (g, v) = (geometry.clone(), viewport.clone());
     let width = scope.cell([g.dependency(), v.dependency()], move || {
         let value = g.get_val();
@@ -88,7 +179,7 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
         geometry.clone(),
         viewport.clone(),
         controller.points.clone(),
-        nested.clone(),
+        stacked_height.clone(),
     );
     let height = scope.cell(
         [
@@ -103,8 +194,8 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
             if !value.direction.vertical() {
                 return Dimension::length((height - 2.0 * value.inset).max(0.0));
             }
-            if nested_height.get_val().height > 0.0 {
-                return Dimension::length(nested_height.get_val().height);
+            if let Some(height) = nested_height.get_val() {
+                return Dimension::length(height);
             }
             if points.get_ref().is_empty() {
                 Dimension::auto()
@@ -179,25 +270,13 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
             Brush::Solid(tokens.get_val().border)
         }));
 
-    let owner = p.id();
-    let (layers, policy) = (nested.clone(), theme.motion.clone());
-    let tuck = scope.cell([layers.dependency(), policy.dependency()], move || {
-        let layers = layers.get_val();
-        let fraction = (layers.count as f32 - layers.progress).max(0.0);
-        (
-            fraction,
-            transition(policy.get_val(), layers.swiping, 450),
-            Presentation::DRAWER_POPUP_EASE,
-        )
-    });
-    let tuck = motion::bind_target(ctx, owner, scope, tuck.as_state());
     let (g, v, size, offset, progress, nested_height) = (
         geometry.clone(),
         viewport.clone(),
         gesture.measured.clone(),
         gesture.offset.clone(),
         progress.clone(),
-        nested.clone(),
+        stacked_height.clone(),
     );
     let transform = scope.cell(
         [
@@ -206,22 +285,18 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
             size.dependency(),
             offset.dependency(),
             progress.dependency(),
-            tuck.dependency(),
+            pose.dependency(),
             nested_height.dependency(),
         ],
         move || {
             let value = g.get_val();
             let (width, own_height) = size.get_val();
-            let front = nested_height.get_val().height;
-            let height = if front > 0.0 {
-                front.min((v.get_val().1 - 96.0).max(0.0))
-            } else {
-                own_height
-            };
+            let height = nested_height.get_val().map_or(own_height, |height| {
+                height.min((v.get_val().1 - 96.0).max(0.0))
+            });
             let extent = value.direction.main((width, height));
-            let tuck = tuck.get_val();
-            let scale = (1.0 - 0.05 * tuck).clamp(0.0, 1.0);
-            let resting = offset.get_val() - (tuck * 16.0) - (1.0 - scale) * extent;
+            let pose = pose.get_val();
+            let resting = offset.get_val() - pose.tuck;
             let closed = extent + value.inset + 2.0;
             let distance = f64::from(
                 (closed + (resting - closed) * progress.get_val()) * value.direction.sign(),
@@ -239,7 +314,7 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
             };
             Affine::translate(move_by)
                 * Affine::translate(origin)
-                * Affine::scale(f64::from(scale))
+                * Affine::scale(f64::from(pose.scale))
                 * Affine::translate((-origin.0, -origin.1))
         },
     );
@@ -335,7 +410,7 @@ pub(super) fn configure<W: Widget + StyleExt + 'static>(
         .inset_right(&offset(DrawerDirection::Left))
         .visible(&scope.cell([front.dependency()], move || front.get_val().count == 0))
         .color(background);
-    Ok(())
+    Ok(stacked_height.as_state().clone())
 }
 
 fn transition(policy: MotionPolicy, immediate: bool, ms: u64) -> MotionPolicy {

@@ -18,6 +18,7 @@ use gfx_ui_shadcn::{
 use std::{
     cell::{Cell, RefCell},
     rc::Rc,
+    time::Duration,
 };
 
 #[component(hierarchy:root {title description})]
@@ -55,6 +56,150 @@ fn frame(drawer: &mut Drawer, ctx: &mut BuildContext, size: (f32, f32)) -> Autom
         settled_semantic_snapshot(drawer, ctx, size).unwrap();
     }
     settled_semantic_snapshot(drawer, ctx, size).unwrap()
+}
+
+#[component(hierarchy:root {nested})]
+struct RearPanel {
+    #[child]
+    root: Rect,
+    #[child]
+    nested: Drawer,
+}
+
+#[test]
+fn nested_drawer_interpolates_rear_height_on_open_and_close() {
+    let reference: serde_json::Value = serde_json::from_str(include_str!(
+        "../docs/screenshots/drawer-stack-motion-browser.json"
+    ))
+    .unwrap();
+    let cases = reference["cases"].as_array().unwrap();
+    assert_eq!(cases.len(), 4);
+    for case in cases {
+        with_build_context(|ctx| check_drawer_stack_motion(ctx, case));
+    }
+}
+
+fn check_drawer_stack_motion(ctx: &mut BuildContext, case: &serde_json::Value) {
+    let style = match case["style"].as_str().unwrap() {
+        "nova" => Style::Nova,
+        "vega" => Style::Vega,
+        other => panic!("Unexpected Drawer reference style {other}"),
+    };
+    let mode = match case["mode"].as_str().unwrap() {
+        "light" => Mode::Light,
+        "dark" => Mode::Dark,
+        other => panic!("Unexpected Drawer reference mode {other}"),
+    };
+    let opening = case["open"]["frames"].as_array().unwrap();
+    let rear_height = reference_number(&opening[0], "height");
+    let front_height = reference_number(opening.last().unwrap(), "height");
+    let mut rear: Box<Drawer> = Drawer::build(ctx).unwrap();
+    let theme = Theme::new(mode, style);
+    theme.motion.set(MotionPolicy::Instant);
+    let front_open = StateCell::new(false);
+    let front_state = DrawerState::controlled(front_open.clone());
+    rear.configure(
+        ctx,
+        &theme,
+        &DrawerState::new(true),
+        DrawerProps::default(),
+        DrawerEvents::default(),
+        move |content: &mut Box<DrawerContent<RearPanel>>, ctx, _| {
+            content.popup_mut().automation_id("rear-drawer");
+            let panel = content.children_mut();
+            panel.root.height(px(rear_height - 1.0));
+            let front_theme = Theme::new(mode, style);
+            front_theme
+                .motion
+                .set(MotionPolicy::Animated(Duration::from_millis(450)));
+            panel.nested.configure(
+                ctx,
+                &front_theme,
+                &front_state,
+                DrawerProps::default(),
+                DrawerEvents::default(),
+                move |content: &mut Box<DrawerContent<Rect>>, _, _| {
+                    content.children_mut().height(px(front_height - 1.0));
+                    Ok(())
+                },
+            )
+        },
+    )
+    .unwrap();
+    let size = (880.0, 620.0);
+    frame(&mut rear, ctx, size);
+    let popup = rear.context().popup_id().unwrap();
+    assert_eq!(ctx.tree.size(popup).unwrap().1, rear_height);
+    theme
+        .motion
+        .set(MotionPolicy::Animated(Duration::from_millis(450)));
+
+    // Pinned Chromium CSS transition samples, including the automatic start/end heights.
+    let acquire = |rear: &mut Drawer, ctx: &mut BuildContext, samples: &[serde_json::Value]| {
+        frame(rear, ctx, size);
+        ctx.motion_manager.update_animations().unwrap();
+        let tracks: Vec<_> = ctx
+            .motion_manager
+            .get_component_animations(&popup)
+            .into_iter()
+            .filter(|id| {
+                let binding = ctx.motion_manager.get(*id).unwrap();
+                binding.is_running() && binding.duration == Duration::from_millis(450)
+            })
+            .collect();
+        let [track] = tracks.as_slice() else {
+            panic!("Expected one running Drawer stack transition, found {tracks:?}");
+        };
+        ctx.motion_manager.pause_animation(*track);
+        for sample in samples {
+            let ms = reference_number(sample, "ms");
+            ctx.motion_manager
+                .get_mut(*track)
+                .unwrap()
+                .seek(Duration::from_micros((ms * 1000.0) as u64));
+            ctx.motion_manager.update_animations().unwrap();
+            let snapshot = frame(rear, ctx, size);
+            let bounds = snapshot
+                .unique_node_by_automation_id("rear-drawer")
+                .unwrap()
+                .bounds;
+            for (field, actual, expected) in [
+                (
+                    "layout height",
+                    ctx.tree.size(popup).unwrap().1,
+                    reference_number(sample, "height"),
+                ),
+                (
+                    "paint height",
+                    bounds.height,
+                    reference_number(sample, "paintHeight"),
+                ),
+                (
+                    "paint width",
+                    bounds.width,
+                    880.0 * reference_number(sample, "scale"),
+                ),
+            ] {
+                assert!(
+                    (actual - expected).abs() <= 0.03,
+                    "{style:?} {mode:?}, {ms} ms {field}: {actual} != {expected}"
+                );
+            }
+        }
+    };
+    front_open.set(true);
+    acquire(&mut rear, ctx, opening);
+    front_open.set(false);
+    acquire(&mut rear, ctx, case["close"]["frames"].as_array().unwrap());
+
+    theme.motion.set(MotionPolicy::Instant);
+    front_open.set(true);
+    frame(&mut rear, ctx, size);
+    assert_eq!(ctx.tree.size(popup).unwrap().1, front_height);
+}
+
+fn reference_number(sample: &serde_json::Value, field: &str) -> f32 {
+    sample[field].as_f64().unwrap() as f32
 }
 
 #[test]

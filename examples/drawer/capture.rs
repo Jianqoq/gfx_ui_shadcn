@@ -10,7 +10,7 @@ use gfx_ui_shadcn::{
 use serde_json::{Value, json};
 use std::time::Duration;
 
-async fn read(ui: &UiAutomation) -> anyhow::Result<Value> {
+pub(super) async fn read(ui: &UiAutomation) -> anyhow::Result<Value> {
     ui.invoke_command("drawer.read").await?;
     READING
         .lock()
@@ -18,10 +18,10 @@ async fn read(ui: &UiAutomation) -> anyhow::Result<Value> {
         .take()
         .ok_or_else(|| anyhow::anyhow!("Missing native Drawer reading"))
 }
-async fn key(ui: &UiAutomation, name: NamedKey) -> anyhow::Result<()> {
+pub(super) async fn key(ui: &UiAutomation, name: NamedKey) -> anyhow::Result<()> {
     Ok(ui.press_key(Key::Named(name)).await?)
 }
-async fn click(ui: &UiAutomation, id: &str) -> anyhow::Result<()> {
+pub(super) async fn click(ui: &UiAutomation, id: &str) -> anyhow::Result<()> {
     let target = ui.find_by_id(id).await?.snapshot().await?;
     let point = target
         .bounds
@@ -123,6 +123,9 @@ async fn capture(
 
 pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     let case = Case::current();
+    if super::stack_motion::enabled(&case) {
+        return super::stack_motion::capture(ui, &case).await;
+    }
     if case.scene == "initial-open" {
         ui.wait_for_id("popup").visible().await?;
         let open = capture(&ui, &case, "initial-open", false).await?;

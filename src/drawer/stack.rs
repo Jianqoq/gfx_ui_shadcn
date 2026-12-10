@@ -27,6 +27,7 @@ pub(super) struct Member {
     geometry: Cell<(f32, f32, bool)>,
     topology: Cell<Option<u64>>,
     alive: Cell<bool>,
+    open: Cell<bool>,
     pub nested: StateCell<bool>,
     pub stack: StateCell<Stack>,
 }
@@ -49,6 +50,7 @@ impl Member {
             geometry: Cell::default(),
             topology: Cell::new(None),
             alive: Cell::new(true),
+            open: Cell::new(false),
             nested: StateCell::new(false),
             stack: StateCell::default(),
         });
@@ -105,6 +107,12 @@ impl Member {
         }
     }
 
+    pub fn set_open(&self, open: bool) {
+        if self.open.replace(open) != open {
+            self.publish();
+        }
+    }
+
     fn child(&self, order: u64, report: Option<Stack>) {
         let changed = {
             let mut children = self.children.borrow_mut();
@@ -138,7 +146,7 @@ impl Member {
             let (height, progress, swiping) = self.geometry.get();
             parent.child(
                 self.order,
-                Some(Stack {
+                self.open.get().then_some(Stack {
                     count: nested.count + 1,
                     height: if nested.height > 0.0 {
                         nested.height

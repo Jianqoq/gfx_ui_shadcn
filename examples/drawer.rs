@@ -3,6 +3,8 @@
 mod capture;
 #[path = "drawer/scene.rs"]
 mod scene;
+#[path = "drawer/stack_motion.rs"]
+mod stack_motion;
 
 use gfx_ui_shadcn::{
     drawer::DrawerDirection,
