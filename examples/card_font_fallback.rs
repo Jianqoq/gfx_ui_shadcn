@@ -265,75 +265,78 @@ impl WidgetInit for Scene {
 impl Scene {
     fn record_fonts(&mut self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
         let rows = [("title", &self.heading), ("description", &self.copy)].map(|(part, text)| {
-            let buffer = text.get_buffer();
-            let mut counts = BTreeMap::new();
-            let mut run_fonts = BTreeMap::<usize, GlyphFonts<'_>>::new();
-            let mut run_advances = BTreeMap::<usize, f32>::new();
-            let mut ink_starts = BTreeMap::<usize, f32>::new();
-            let mut advance: f32 = 0.;
-            let mut missing = 0;
-            for run in buffer.layout_runs() {
-                advance = advance.max(run.line_w);
-                for glyph in run.glyphs {
-                    if !self.inline_locales.is_empty() {
-                        *run_advances.entry(glyph.metadata).or_default() += glyph.w;
-                        if buffer.lines[run.line_i]
-                            .text()
-                            .get(glyph.start..glyph.end)
-                            .is_some_and(|value| value.chars().any(|ch| !ch.is_whitespace()))
-                        {
-                            let left = ink_starts.entry(glyph.metadata).or_insert(glyph.x);
-                            *left = left.min(glyph.x);
-                        }
-                    }
-                    if glyph.glyph_id == 0 {
-                        missing += 1;
-                    }
-                    if let Some(face) = ctx.font_system.db().face(glyph.font_id) {
-                        let key = (
-                            face.families[0].0.as_str(),
-                            face.post_script_name.as_str(),
-                            glyph.font_weight.0,
-                        );
-                        *counts.entry(key).or_insert(0) += 1;
+            text.with_prepared_layout(|layout| {
+                let mut counts = BTreeMap::new();
+                let mut run_fonts = BTreeMap::<usize, GlyphFonts<'_>>::new();
+                let mut run_advances = BTreeMap::<usize, f32>::new();
+                let mut ink_starts = BTreeMap::<usize, f32>::new();
+                let mut advance: f32 = 0.;
+                let mut missing = 0;
+                for run in layout.runs() {
+                    advance = advance.max(run.line_w);
+                    for glyph in run.glyphs {
                         if !self.inline_locales.is_empty() {
-                            *run_fonts
-                                .entry(glyph.metadata)
-                                .or_default()
-                                .entry(key)
-                                .or_insert(0) += 1;
+                            *run_advances.entry(glyph.metadata).or_default() += glyph.w;
+                            if run
+                                .text
+                                .get(glyph.start..glyph.end)
+                                .is_some_and(|value| value.chars().any(|ch| !ch.is_whitespace()))
+                            {
+                                let left = ink_starts.entry(glyph.metadata).or_insert(glyph.x);
+                                *left = left.min(glyph.x);
+                            }
+                        }
+                        if glyph.glyph_id == 0 {
+                            missing += 1;
+                        }
+                        if let Some(face) = ctx.font_system.db().face(glyph.font_id) {
+                            let key = (
+                                face.families[0].0.as_str(),
+                                face.post_script_name.as_str(),
+                                glyph.font_weight.0,
+                            );
+                            *counts.entry(key).or_insert(0) += 1;
+                            if !self.inline_locales.is_empty() {
+                                *run_fonts
+                                    .entry(glyph.metadata)
+                                    .or_default()
+                                    .entry(key)
+                                    .or_insert(0) += 1;
+                            }
                         }
                     }
                 }
-            }
-            let mut row = json!({
-                "part": part,
-                "fonts": font_report(counts),
-                "fontSize": text.get_font_size(),
-                "lineHeight": text.get_line_height(),
-                "advance": advance,
-                "missing": missing,
-            });
-            if !self.inline_locales.is_empty() {
-                row["runAdvances"] = json!(run_advances.into_iter().collect::<Vec<_>>());
-                let mut visible: Vec<_> = ink_starts.into_iter().collect();
-                visible.sort_by(|a, b| a.1.total_cmp(&b.1));
-                row["runOrder"] = json!(
-                    visible
-                        .into_iter()
-                        .map(|(index, _)| index)
-                        .collect::<Vec<_>>()
-                );
-                row["localeRuns"] =
-                    json!(self.inline_locales.iter().map(|(index, locale)| {
+                let mut row = json!({
+                    "part": part,
+                    "fonts": font_report(counts),
+                    "fontSize": text.get_font_size(),
+                    "lineHeight": text.get_line_height(),
+                    "advance": advance,
+                    "missing": missing,
+                });
+                if !self.inline_locales.is_empty() {
+                    row["runAdvances"] = json!(run_advances.into_iter().collect::<Vec<_>>());
+                    let mut visible: Vec<_> = ink_starts.into_iter().collect();
+                    visible.sort_by(|a, b| a.1.total_cmp(&b.1));
+                    row["runOrder"] = json!(
+                        visible
+                            .into_iter()
+                            .map(|(index, _)| index)
+                            .collect::<Vec<_>>()
+                    );
+                    row["localeRuns"] = json!(self.inline_locales.iter().map(|(index, locale)| {
                     let fonts = run_fonts.remove(index).unwrap_or_default();
                     json!({ "index": index, "locale": locale, "fonts": font_report(fonts) })
                 }).collect::<Vec<_>>());
-            }
-            row
+                }
+                row
+            })
         });
+        let [Some(title), Some(description)] = rows else {
+            return Ok(());
+        };
         self.metrics.set_if_changed(
-            json!({ "locale": ctx.font_system.locale(), "rows": rows }).to_string(),
+            json!({ "locale": ctx.font_system.locale(), "rows": [title, description] }).to_string(),
         );
         Ok(())
     }
@@ -341,6 +344,9 @@ impl Scene {
 
 async fn capture(ui: UiAutomation, sample: Sample) -> anyhow::Result<()> {
     ui.wait_until_idle(Duration::from_secs(4)).await?;
+    // The recorder runs before layout. A second frame gives it the prepared
+    // glyphs from the settled window layout instead of the source buffer.
+    ui.render_frame().await?;
     let snapshot = ui.semantics_snapshot().await?;
     let Some(AutomationValue::Text(metrics)) = snapshot
         .unique_node_by_automation_id("font-metrics")

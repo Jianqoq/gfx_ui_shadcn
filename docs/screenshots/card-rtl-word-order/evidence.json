@@ -1,0 +1,239 @@
+{
+  "platform": "Windows DX12",
+  "renderer": "8f60bce6c96ef033a9e00900331490e73ef15891",
+  "cosmicText": "5ea7aae78611652a6c88ba84d8ef3e3099fb32cf",
+  "browser": "158.0.8127.108",
+  "referenceSource": "0d525c03e086b0047f7c0700850281023359cfc020eb233fdb0d74ec870ebea0",
+  "nativeExecutableSha256": "42c844a78ab1b0da202b79f049850f722be61626810d87c572bf4fe75e51932e",
+  "baselineRenderer": "6d8f2f8e23f6fe1668070beb4ef4c3cb7a65d38e",
+  "baselineVisualOrderMismatches": 8,
+  "final": {
+    "scenes": 4,
+    "textBoxes": 8,
+    "sameFamilies": 8,
+    "sameFamiliesOpticalNone": 8,
+    "missingGlyphRows": 0,
+    "maxBoxDelta": 0.0,
+    "maxInkWidthDelta": 2,
+    "maxAdvanceDelta": 0.043,
+    "maxRunAdvanceDelta": 0.0146484375,
+    "maxInkEdgeDelta": 1,
+    "visualOrderMismatches": 0
+  },
+  "runOrder": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "part": "title",
+      "browser": [
+        0,
+        3,
+        2,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "native": [
+        0,
+        3,
+        2,
+        1,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "part": "description",
+      "browser": [
+        0,
+        3,
+        2,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "native": [
+        0,
+        3,
+        2,
+        1,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "part": "title",
+      "browser": [
+        0,
+        3,
+        2,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "native": [
+        0,
+        3,
+        2,
+        1,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "part": "description",
+      "browser": [
+        0,
+        3,
+        2,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "native": [
+        0,
+        3,
+        2,
+        1,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "part": "title",
+      "browser": [
+        0,
+        3,
+        2,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "native": [
+        0,
+        3,
+        2,
+        1,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "part": "description",
+      "browser": [
+        0,
+        3,
+        2,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "native": [
+        0,
+        3,
+        2,
+        1,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "part": "title",
+      "browser": [
+        0,
+        3,
+        2,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "native": [
+        0,
+        3,
+        2,
+        1,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "part": "description",
+      "browser": [
+        0,
+        3,
+        2,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "native": [
+        0,
+        3,
+        2,
+        1,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "representativeFrames": [
+    {
+      "file": "native-before.png",
+      "sha256": "c61b90eefa728ef041b2d6380de02e50e27d216b62197311c737f0dfa4704644"
+    },
+    {
+      "file": "native-after.png",
+      "sha256": "a83832af42441191dd3928ac677bd1dd8c1b06d399c3568e38fc7ad5a6409f78"
+    },
+    {
+      "file": "chromium.png",
+      "sha256": "6acf46353f11677bcb47ac5885cb8bced0caf8244140abfb7c2c8e9ad9d8bd55"
+    }
+  ]
+}

@@ -229,11 +229,10 @@ baseline selected Arial for both Arabic spans. The native regressions verify
 font selection on the retained text, scope changes, CRLF edits, left-of-caret
 inheritance and restoring paragraph defaults with a full replacement.
 
-The browser and native captures report the order of the visible parts as well
-as per-span face, glyph count and advance. The locked Cosmic Text revision
-has a visual order issue when a right-to-left word includes multiple font
-runs. In the Card example, Chromium paints the slash between the two Arabic
-words. The native shaper places the slash after both words.
+The browser and native captures report visual order, per-span face, glyph
+count and advance. The pinned Cosmic Text revision appends independently
+shaped chunks of a right-to-left word in source order. The original Card
+capture painted the slash after both Arabic words.
 
 A dependency-only reproduction uses `ShapeWord::new` with `Level::rtl()`
 and the UTF-8 word `الحساب /`. With Arial throughout, the returned glyph
@@ -248,11 +247,21 @@ physical PostScript faces and glyph counts. The eight text boxes coincide;
 per-span advances differ by at most 0.014649 logical pixels, and the line ink
 edges differ by at most one physical pixel each.
 
-The eight inline text boxes also reproduce the visual order issue. The browser
-run indices are `[0, 3, 2, 1, 4, 5, 6, 7]`, while native uses
-`[0, 3, 1, 2, 4, 5, 6, 7]`. The comparison always reports
-`visualOrderMismatches`. Add `--require-inline-order` to reproduce the strict comparison.
-Windows Card acceptance records the official-dependency difference.
+The original eight inline text boxes reproduce the visual order issue. The browser
+run indices are `[0, 3, 2, 1, 4, 5, 6, 7]`; the original native run used
+`[0, 3, 1, 2, 4, 5, 6, 7]`.
+
+Renderer `8f60bce6c96ef033a9e00900331490e73ef15891` restores cluster order before laying out the affected
+words. The capture samples the same prepared glyphs the painter draws. The strict
+comparison matches all eight visual orders and retains matching fonts and
+text boxes. Per-span advance differs by at most 0.014649 logical px and each
+line ink edge differs by at most one physical pixel. The retained text and its
+selection offsets use the original source.
+[Strict Windows comparison](screenshots/card-rtl-word-order/evidence.json)
+
+[Windows before](screenshots/card-rtl-word-order/native-before.png) ·
+[Windows after](screenshots/card-rtl-word-order/native-after.png) ·
+[Chromium reference](screenshots/card-rtl-word-order/chromium.png)
 
 ### Official upstream recheck
 
@@ -277,7 +286,8 @@ A local upstream test preserved the shaper's order within each compatible
 font run and placed those runs in RTL visual order within the word. Both
 regressions passed, including LTR and RTL paragraph bases with `Wrap::Word`
 and `Wrap::None`. The runtime dependencies still reference the official
-revisions. The strict Card comparison still checks the browser's visual order.
+revisions. On 2026-12-10, the official remote still advertised `b07cb90`
+as main, and both tests still failed when run against that exact revision.
 [Unicode bidirectional reordering rules](https://www.unicode.org/reports/tr9/#Reordering_Resolved_Levels)
 
 ## Reproduction
@@ -303,10 +313,8 @@ commands above, then run
 `python tools/compare_card_font_fallback.py --inline-only --require-inline-order`.
 This checks the same four Nova/Vega light/dark profiles and saves
 `artifacts/card-font-fallback/comparison-inline.json` independently of the full report.
-With the current DX12 build and Chromium 158, all eight text boxes still match
-their source geometry and physical font families. The largest per-span advance
-delta is 0.014649px and the ink edges differ by at most one physical pixel. The
-strict command fails on all eight rows because the visual order still differs.
+The locked DX12 build passes the strict comparison against the existing
+Chromium 158 reference. It retains the original browser fixtures.
 
 The report in `artifacts/card-font-fallback/comparison.json` measures both
 language-matched groups and the Japanese regional control. It checks visible

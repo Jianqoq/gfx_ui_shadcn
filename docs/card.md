@@ -589,9 +589,10 @@ on Windows DX12 in Nova and Vega, light and dark. The window comparisons exercis
 spacing, media edges, borders, inline content, form controls, and the default Portal boundary.
 The composed form also passes the platform accessibility checks above.
 
-The official Cosmic Text dependency has a known visual-order difference for a right-to-left
-word split into font runs. The strict order comparison reproduces it. The Card acceptance
-records this dependency exception and the capture retains the actual observed order.
-[Reproduction and measured differences](card-font-fallback.md#official-upstream-recheck)
+The prepared native text layout corrects mixed-font, right-to-left word order while using
+the official Cosmic Text dependency. All eight mixed-font Card text boxes match Chromium's
+visual run order in the strict comparison.
+[Font fallback reproduction and comparison](card-font-fallback.md#languages-in-one-card-paragraph)
 
-The verified renderer revision is `fedcbb67b4bf7aed50272432f2550b4fce1bd4cb`.
+The full desktop Card matrix used renderer `fedcbb67b4bf7aed50272432f2550b4fce1bd4cb`.
+The mixed-font RTL check used renderer `8f60bce6c96ef033a9e00900331490e73ef15891`.

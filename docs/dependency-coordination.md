@@ -28,6 +28,12 @@ renderer with a native size conversion error and passes through two minimize and
 with the correction. Release renderer tests passed 2,292 cases with three existing ignores.
 Rust formatting and strict Release Clippy passed. App validation of this pairing is pending.
 
+Renderer `8f60bce6c96ef033a9e00900331490e73ef15891` retains that window fix and corrects mixed-font
+RTL cluster order before laying out affected paragraphs. Card's strict desktop
+comparison matches Chromium's visual order in all eight text boxes across four
+Windows DX12 windows. The component crate keeps the official Cosmic Text dependency.
+[Card comparison](screenshots/card-rtl-word-order/evidence.json)
+
 ## Earlier App-accepted baseline — 2026-11-08
 
 The authorized App chat reported main App 8916cf27e15d1c8c15fd8538b50a1b52c2c51f68 with
