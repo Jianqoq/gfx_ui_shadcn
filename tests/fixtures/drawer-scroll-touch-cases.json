@@ -1,0 +1,14 @@
+[
+  { "id": "middle-down", "direction": "down", "offset": [100, 140], "delta": [0, 72] },
+  { "id": "top-down", "direction": "down", "offset": [100, 0], "delta": [0, 72] },
+  { "id": "top-up", "direction": "down", "offset": [100, 0], "delta": [0, -72] },
+  { "id": "reach-top", "direction": "down", "offset": [100, 32], "delta": [0, 72] },
+  { "id": "cross-axis", "direction": "down", "offset": [100, 0], "delta": [72, 12] },
+  { "id": "cross-only", "direction": "down", "offset": [100, 0], "delta": [72, 12], "content": [620, 240] },
+  { "id": "top-diagonal", "direction": "down", "offset": [100, 0], "delta": [60, 72] },
+  { "id": "bottom-up", "direction": "up", "offset": [100, 380], "delta": [0, -72] },
+  { "id": "right-edge-left", "direction": "left", "offset": [300, 140], "delta": [-72, 0] },
+  { "id": "left-edge-right", "direction": "right", "offset": [0, 140], "delta": [72, 0] },
+  { "id": "rtl-middle-right", "direction": "right", "offset": [140, 140], "delta": [72, 0], "rtl": true },
+  { "id": "rtl-start-left", "direction": "left", "offset": [0, 140], "delta": [-72, 0], "rtl": true }
+]

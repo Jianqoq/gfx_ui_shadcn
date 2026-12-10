@@ -1,4 +1,5 @@
 //! Native pointer transactions drive paint-only displacement and delegate settling to Motion.
+mod touch;
 use super::{
     DrawerChangeReason, DrawerContext,
     model::{Controller, Geometry},
@@ -138,6 +139,7 @@ pub(super) struct Motion {
     dimming_target: StateCell<(f32, MotionPolicy, Ease)>,
     stops: RefCell<Stops>,
     drag: Cell<Option<Drag>>,
+    touch: touch::Routing,
     moves: RefCell<Option<PointerObserver>>,
     stack: Rc<Member>,
 }
@@ -171,6 +173,7 @@ impl Motion {
             dimming_target,
             stops: RefCell::default(),
             drag: Cell::new(None),
+            touch: touch::Routing::new(ctx, popup),
             moves: RefCell::new(None),
             stack,
         });
@@ -334,13 +337,15 @@ impl Motion {
             PointerButtonChange::Pressed {
                 button: MouseButton::Left,
                 first: true,
-            } => self.start(
-                DragInput::Pointer,
-                event.pointer.position,
-                popup,
-                list,
-                |id| event.pointer.is_within(id),
-            ),
+            } => {
+                self.start(
+                    DragInput::Pointer,
+                    event.pointer.position,
+                    popup,
+                    list,
+                    |id| event.pointer.is_within(id),
+                );
+            }
             PointerButtonChange::Released { last: true, .. } => {
                 self.release(DragInput::Pointer, context)?;
             }
@@ -361,13 +366,33 @@ impl Motion {
     ) -> anyhow::Result<()> {
         match event.phase {
             TouchPhase::Started => {
-                self.start(DragInput::Touch, event.position, popup, list, |id| {
-                    event.started_within(id)
-                });
+                if self.start(DragInput::Touch, event.position, popup, list, |id| {
+                    event.origin_path().any(|origin| origin == id)
+                }) {
+                    self.touch
+                        .start(event, self.controller.geometry.get_val().direction);
+                }
             }
-            TouchPhase::Moved => self.movement(DragInput::Touch, event.position, || {
-                event.contact().claim();
-            }),
+            TouchPhase::Moved
+                if self
+                    .drag
+                    .get()
+                    .is_some_and(|drag| drag.input == DragInput::Touch) =>
+            {
+                match self
+                    .touch
+                    .movement(event.position, self.controller.geometry.get_val().direction)
+                {
+                    touch::Decision::Wait => {}
+                    touch::Decision::Scroll => self.interrupt(DragInput::Touch),
+                    touch::Decision::Swipe => {
+                        self.movement(DragInput::Touch, event.position, || {
+                            event.contact().claim();
+                        })
+                    }
+                }
+            }
+            TouchPhase::Moved => {}
             TouchPhase::Ended => self.release(DragInput::Touch, context)?,
             TouchPhase::Cancelled => self.interrupt(DragInput::Touch),
         }
@@ -381,7 +406,7 @@ impl Motion {
         popup: ElementId,
         list: &Weak<Exclusions>,
         within: impl Fn(ElementId) -> bool,
-    ) {
+    ) -> bool {
         if self.drag.get().is_some()
             || !self.open.get_val()
             || self.stack.stack.get_val().count != 0
@@ -390,7 +415,7 @@ impl Motion {
                 .upgrade()
                 .is_some_and(|list| list.0.borrow().iter().copied().any(within))
         {
-            return;
+            return false;
         }
         self.drag.set(Some(Drag::new(
             input,
@@ -403,6 +428,7 @@ impl Motion {
         {
             moves.set_enabled(true);
         }
+        true
     }
 
     fn movement(&self, input: DragInput, position: (f32, f32), consume_click: impl FnOnce()) {
@@ -455,6 +481,7 @@ impl Motion {
     }
 
     fn cancel(&self) -> Option<Drag> {
+        self.touch.clear();
         if let Some(moves) = self.moves.borrow().as_ref() {
             moves.set_enabled(false);
         }

@@ -1,0 +1,293 @@
+{
+  "browser": "158.0.8127.108",
+  "cases": [
+    {
+      "id": "middle-down",
+      "before": {
+        "scroll": [
+          100,
+          140
+        ],
+        "popup": [
+          0,
+          335
+        ]
+      },
+      "held": {
+        "scroll": [
+          100,
+          83
+        ],
+        "popup": [
+          0,
+          335
+        ]
+      },
+      "open": true
+    },
+    {
+      "id": "top-down",
+      "before": {
+        "scroll": [
+          100,
+          0
+        ],
+        "popup": [
+          0,
+          335
+        ]
+      },
+      "held": {
+        "scroll": [
+          100,
+          0
+        ],
+        "popup": [
+          0,
+          407
+        ]
+      },
+      "open": true
+    },
+    {
+      "id": "top-up",
+      "before": {
+        "scroll": [
+          100,
+          0
+        ],
+        "popup": [
+          0,
+          335
+        ]
+      },
+      "held": {
+        "scroll": [
+          100,
+          57
+        ],
+        "popup": [
+          0,
+          335
+        ]
+      },
+      "open": true
+    },
+    {
+      "id": "reach-top",
+      "before": {
+        "scroll": [
+          100,
+          32
+        ],
+        "popup": [
+          0,
+          335
+        ]
+      },
+      "held": {
+        "scroll": [
+          100,
+          0
+        ],
+        "popup": [
+          0,
+          335
+        ]
+      },
+      "open": true
+    },
+    {
+      "id": "cross-axis",
+      "before": {
+        "scroll": [
+          100,
+          0
+        ],
+        "popup": [
+          0,
+          335
+        ]
+      },
+      "held": {
+        "scroll": [
+          43,
+          0
+        ],
+        "popup": [
+          0,
+          335
+        ]
+      },
+      "open": true
+    },
+    {
+      "id": "cross-only",
+      "before": {
+        "scroll": [
+          100,
+          0
+        ],
+        "popup": [
+          0,
+          335
+        ]
+      },
+      "held": {
+        "scroll": [
+          43,
+          0
+        ],
+        "popup": [
+          0,
+          335
+        ]
+      },
+      "open": true
+    },
+    {
+      "id": "top-diagonal",
+      "before": {
+        "scroll": [
+          100,
+          0
+        ],
+        "popup": [
+          0,
+          335
+        ]
+      },
+      "held": {
+        "scroll": [
+          100,
+          0
+        ],
+        "popup": [
+          0,
+          407
+        ]
+      },
+      "open": true
+    },
+    {
+      "id": "bottom-up",
+      "before": {
+        "scroll": [
+          100,
+          380
+        ],
+        "popup": [
+          0,
+          0
+        ]
+      },
+      "held": {
+        "scroll": [
+          100,
+          380
+        ],
+        "popup": [
+          0,
+          -72
+        ]
+      },
+      "open": true
+    },
+    {
+      "id": "right-edge-left",
+      "before": {
+        "scroll": [
+          300,
+          140
+        ],
+        "popup": [
+          0,
+          0
+        ]
+      },
+      "held": {
+        "scroll": [
+          300,
+          140
+        ],
+        "popup": [
+          -72,
+          0
+        ]
+      },
+      "open": true
+    },
+    {
+      "id": "left-edge-right",
+      "before": {
+        "scroll": [
+          0,
+          140
+        ],
+        "popup": [
+          356,
+          0
+        ]
+      },
+      "held": {
+        "scroll": [
+          0,
+          140
+        ],
+        "popup": [
+          428,
+          0
+        ]
+      },
+      "open": true
+    },
+    {
+      "id": "rtl-middle-right",
+      "before": {
+        "scroll": [
+          140,
+          140
+        ],
+        "popup": [
+          356,
+          0
+        ]
+      },
+      "held": {
+        "scroll": [
+          140,
+          140
+        ],
+        "popup": [
+          428,
+          0
+        ]
+      },
+      "open": true
+    },
+    {
+      "id": "rtl-start-left",
+      "before": {
+        "scroll": [
+          0,
+          140
+        ],
+        "popup": [
+          0,
+          0
+        ]
+      },
+      "held": {
+        "scroll": [
+          0,
+          140
+        ],
+        "popup": [
+          0,
+          0
+        ]
+      },
+      "open": true
+    }
+  ]
+}

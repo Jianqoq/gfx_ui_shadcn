@@ -66,6 +66,12 @@ pointer transaction. Drawer trigger and close hosts register that exclusion auto
   lifecycle samples the current popup and backdrop independently when it reverses. A
   rejected swipe rebounds to the current stop. An accepted release keeps its sampled
   offset for the exit.
+- When a touch starts over a scrollable descendant, the Drawer checks the nearest native
+  viewport on each axis before moving. A gesture into available scroll space or along a
+  scrollable cross-axis stays with the viewport for that contact, even after it reaches an
+  edge. A dismissal-direction gesture at the matching edge stays with the Drawer. The primary
+  contact and scroll sequence share that decision, so a diagonal swipe cannot move both
+  surfaces. The edge test uses the signed inline scroll offset required by the pinned source.
 - A nested Drawer publishes its frontmost height and swipe progress through logical
   ancestry. The parent tucks behind the child. Portal placement must invert the entire
   affine basis of its neutral owner. The former translation-only placement leaked the
@@ -135,6 +141,18 @@ dismissal, focus return and ordinary trigger and close taps. Four Windows cases
 also check that a second contact cancels a swipe while the contacts are still held.
 The [touch receipt](drawer-touch.json) identifies the Windows executable and captured states.
 
+For a Drawer containing a Scroll Area, run `node reference/capture-drawer-scroll-touch.mjs`,
+then `pwsh -File tools/capture_drawer_scroll_touch.ps1 -Executable <drawer_scroll_touch-example>`
+and `python tools/compare_drawer_scroll_touch.py`. The comparison measures the held popup
+and content separately. The old implementation moved both surfaces during an interior scroll
+and consumed a horizontal scroll while also shifting the Drawer vertically. The matrix also
+covers reaching an edge mid-gesture, a horizontal-only viewport, a diagonal dismissal swipe,
+all four Drawer directions, and the pinned source's RTL edge behavior.
+Eight of the twelve cases diverged before arbitration. All twelve then matched Chromium
+exactly in held popup travel, content travel and open state after release.
+[Chromium touch trace](drawer-scroll-touch-browser.json) ·
+[Windows DX12 touch trace](drawer-scroll-touch-native.json)
+
 | Scene | Native | Chromium |
 | --- | --- | --- |
 | Nova light, bottom | [Native](screenshots/native-drawer-nova-light-down-open.png) | [Browser](screenshots/browser-drawer-nova-light-down-open.png) |
@@ -143,7 +161,7 @@ The [touch receipt](drawer-touch.json) identifies the Windows executable and cap
 
 ### Remaining differences
 
-Touch scroll handoff, system pinch handling, virtual-keyboard insets, other platforms
+System pinch handling, virtual-keyboard insets, other platforms
 and timing checks for additional animation paths remain open. Windows cancels the primary swipe
 when another finger arrives. Pinned Base yields overlapping touch scrolling and
 pinch to the browser. Inter glyph rasterization differs by platform.

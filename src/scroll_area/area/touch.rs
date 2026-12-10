@@ -64,9 +64,19 @@ impl TouchPan {
                     // Release the gesture borrow before scroll observers can change visibility.
                     let movement = {
                         let mut input = input.borrow_mut();
-                        if let Some(pan) = input.as_mut()
-                            && event.contacts_changed()
+                        let Some(pan) = input.as_mut() else {
+                            return Ok(());
+                        };
+                        // Win32 delivers the primary contact before the sequence frame. A Drawer
+                        // that took the contact at its dismissal edge owns the rest of this pan.
+                        if let Some(registry) = registry.upgrade()
+                            && registry.drawer_owns_touch()
                         {
+                            input.take();
+                            registry.end_touch_pan(owner);
+                            return Ok(());
+                        }
+                        if event.contacts_changed() {
                             let pending_lift = pan.pending_contact_lifted(event.points());
                             let movement = pan.change_contacts(
                                 position,
@@ -81,9 +91,7 @@ impl TouchPan {
                             }
                             movement
                         } else {
-                            input.as_mut().and_then(|pan| {
-                                pan.update(position, time, event.points(), event.reported_id())
-                            })
+                            pan.update(position, time, event.points(), event.reported_id())
                         }
                     };
                     if let Some(movement) = movement {

@@ -22,13 +22,13 @@ struct Source {
 }
 
 #[derive(Clone)]
-pub(super) struct TouchViewport {
+pub(crate) struct TouchViewport {
     context: Weak<Model>,
     user_scroll: StateCell<bool>,
 }
 
 impl TouchViewport {
-    pub(super) fn context(&self) -> Option<ScrollAreaContext> {
+    pub(crate) fn context(&self) -> Option<ScrollAreaContext> {
         if self.user_scroll.get_val() {
             self.context.upgrade().map(ScrollAreaContext)
         } else {
@@ -49,6 +49,7 @@ pub(crate) struct ScrollViewports {
     sources: RefCell<HashMap<ElementId, Source>>,
     touch_barriers: RefCell<HashSet<ElementId>>,
     touch_pan: Cell<Option<ElementId>>,
+    drawer_swipe: Cell<Option<ElementId>>,
     touch_fling: RefCell<Weak<Model>>,
 }
 
@@ -67,10 +68,28 @@ impl ScrollViewports {
         }
     }
 
+    pub(crate) fn begin_drawer_swipe(&self, owner: ElementId) {
+        self.drawer_swipe.set(Some(owner));
+    }
+
+    pub(crate) fn end_drawer_swipe(&self, owner: ElementId) {
+        if self.drawer_swipe.get() == Some(owner) {
+            self.drawer_swipe.set(None);
+        }
+    }
+
+    pub(super) fn drawer_owns_touch(&self) -> bool {
+        self.drawer_swipe.get().is_some()
+    }
+
+    pub(crate) fn touch_pan_in_progress(&self) -> bool {
+        self.touch_pan.get().is_some()
+    }
+
     /// Like Chromium's default wheel gesture, viewport scrolling waits for the
     /// window's touchscreen scroll to end. Explicit wheel handlers still get the input.
     pub(super) fn touchscreen_scrolling(&self) -> bool {
-        self.touch_pan.get().is_some()
+        self.touch_pan_in_progress()
             || self
                 .touch_fling
                 .borrow()
@@ -212,6 +231,45 @@ impl ScrollViewports {
             }
         }
         (!route.is_empty()).then_some(route)
+    }
+
+    /// Find the nearest user-scrollable viewport on each axis, before the Drawer boundary.
+    /// The original physical hit route excludes the background behind independent portals.
+    pub(crate) fn touch_viewports_within(
+        &self,
+        boundary: ElementId,
+        path: impl Iterator<Item = ElementId>,
+    ) -> [Option<TouchViewport>; 2] {
+        let sources = self.sources.borrow();
+        let mut axes = [None, None];
+        for id in path.take_while(|&id| id != boundary) {
+            let Some(source) = sources
+                .get(&id)
+                .filter(|source| source.user_scroll.get_val())
+            else {
+                continue;
+            };
+            let Some(snapshot) = source
+                .context
+                .upgrade()
+                .and_then(|model| ScrollAreaContext(model).snapshot().ok())
+            else {
+                continue;
+            };
+            let (horizontal, vertical) = snapshot.has_overflow();
+            for (axis, overflows) in axes.iter_mut().zip([horizontal, vertical]) {
+                if axis.is_none() && overflows {
+                    *axis = Some(TouchViewport {
+                        context: source.context.clone(),
+                        user_scroll: source.user_scroll.clone(),
+                    });
+                }
+            }
+            if axes.iter().all(Option::is_some) {
+                break;
+            }
+        }
+        axes
     }
 }
 
