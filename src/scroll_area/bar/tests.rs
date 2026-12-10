@@ -42,11 +42,13 @@ fn the_first_captured_move_scrolls_and_enters_scrolling_state() {
         area.configure(ctx, &Theme::default(), Default::default())
             .unwrap();
         crate::test_frames::idle(area.as_mut(), ctx, (200., 100.)).unwrap();
-        let d = &area.inner.vertical.data;
-        let center = d.thumb_bounds.get().center();
+        let bar = &area.inner.vertical;
+        let d = &bar.data;
+        let center = bar.thumb().get_base().world_bounds().center();
         let point = (center.x as f32, center.y as f32);
-        d.press(point, false).unwrap();
-        d.start_drag(point, (point.0, point.1 + 18.)).unwrap();
+        d.press(point, false, |thumb| thumb == bar.thumb().id())
+            .unwrap();
+        d.drag((point.0, point.1 + 18.)).unwrap();
         assert_eq!(area.context().snapshot().unwrap().offset.1, 92.);
         assert!(area.context().activity().unwrap().scrolling_y);
         d.end_drag(false).unwrap();
@@ -85,7 +87,7 @@ fn a_retired_scroll_context_is_not_treated_as_an_unconfigured_bar() {
         bar.configure(ctx, &Theme::default(), &c, ScrollBarProps::default())
             .unwrap();
         root.drop_widget(ctx).unwrap();
-        assert!(bar.data.press((0., 0.), false).is_err());
+        assert!(bar.data.press((0., 0.), false, |_| false).is_err());
     });
 }
 
@@ -114,7 +116,11 @@ fn a_css_rtl_track_under_ltr_context_keeps_the_sources_negative_unclamped_target
         let bar = &area.inner.horizontal;
         let bounds = bar.get_base().world_bounds();
         bar.data
-            .press((bounds.x0 as f32 + 3., bounds.center().y as f32), false)
+            .press(
+                (bounds.x0 as f32 + 3., bounds.center().y as f32),
+                false,
+                |_| false,
+            )
             .unwrap();
         let browser: serde_json::Value = serde_json::from_str(include_str!(
             "../../../tests/fixtures/scroll-area-direction-browser.json"
@@ -172,21 +178,21 @@ fn thin_scrollbar_clicks_keep_pending_steps_on_release_but_cancel_on_capture_los
             ctx.motion_manager.update_animations().unwrap();
         };
         let position = |along| vertical_position(data, along);
-        data.press(position(95.), false).unwrap();
+        data.press(position(95.), false, |_| false).unwrap();
         assert_eq!(offset(), 0.);
-        data.start_drag(position(95.), position(70.)).unwrap();
+        data.drag(position(70.)).unwrap();
         assert_eq!(offset(), 0.);
         assert!(data.pressed.get().is_none());
         data.end_drag(false).unwrap();
         seek(ctx, 100);
         assert!((offset() - 20.).abs() <= 0.5);
 
-        data.press(position(95.), false).unwrap();
+        data.press(position(95.), false, |_| false).unwrap();
         data.end_drag(false).unwrap();
         seek(ctx, 300);
         assert_eq!(offset(), 80.);
 
-        data.press(position(5.), false).unwrap();
+        data.press(position(5.), false, |_| false).unwrap();
         seek(ctx, 80);
         let interrupted = offset();
         assert!(interrupted < 80. && interrupted > 40.);
@@ -194,20 +200,20 @@ fn thin_scrollbar_clicks_keep_pending_steps_on_release_but_cancel_on_capture_los
         seek(ctx, 300);
         assert_eq!(offset(), interrupted);
 
-        data.press(position(64.), true).unwrap();
+        data.press(position(64.), true, |_| false).unwrap();
         let jumped = offset();
         assert!(jumped > 240.);
-        data.start_drag(position(64.), position(70.)).unwrap();
+        data.drag(position(70.)).unwrap();
         assert!(offset() > jumped);
         data.end_drag(false).unwrap();
         let dragged = offset();
         seek(ctx, 300);
         assert_eq!(offset(), dragged);
-        data.press(position(64.), true).unwrap();
+        data.press(position(64.), true, |_| false).unwrap();
         assert!(matches!(data.pressed.get(), Some(ThumbDrag::Thin(_))));
         let interrupted = offset();
         data.stop_thin_interaction();
-        data.start_drag(position(64.), position(75.)).unwrap();
+        data.drag(position(75.)).unwrap();
         assert_eq!(offset(), interrupted);
         assert!(data.pressed.get().is_none());
     });
@@ -232,7 +238,8 @@ fn repeated_thin_scrollbar_clicks_keep_the_velocity_of_the_visible_step() {
         let owner = bar.inner.root.id();
         let offset = || area.context().snapshot().unwrap().offset.1;
         let click = |point| {
-            data.press(vertical_position(data, point), false).unwrap();
+            data.press(vertical_position(data, point), false, |_| false)
+                .unwrap();
             data.end_drag(false).unwrap();
         };
         let seek = |ctx: &mut BuildContext, ms| {

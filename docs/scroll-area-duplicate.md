@@ -42,6 +42,24 @@ at 40 px. The wheel effect retains the element it bound to across unrelated ref 
 [Wheel attachment fix and dynamic comparison](scroll-area-wheel-bindings.md).
 [Original geometry checkpoint and capture hashes](screenshots/scroll-area-duplicate/evidence.json)
 
+## Pointer-transparent thumb
+
+The track press checks the actual pointer hit against the current axis thumb's
+ancestry. A caller can make the thumb pointer-transparent while leaving it visible.
+The old bounds comparison still counted that press as a thumb press and skipped
+recentring. The existing gfx_ui hit route now identifies the track underneath.
+A captured drag uses the original press and does not infer a new one from later
+pointer positions.
+
+At the same point inside each thumb, Chromium and Windows DX12 leave the scroll
+offset at 40 px when the thumb accepts pointer input. With the thumb made
+pointer-transparent, the press recentres to 71 px on the vertical track and 94 px
+on the horizontal track. Releasing without moving preserves that offset.
+The Nova light fixture asserts both results with
+`SHADCN_DUPLICATE_THUMB_TARGET=normal|passive` and
+`SHADCN_DUPLICATE_AXIS=vertical|horizontal`. The existing eight Nova and Vega
+scenes also match all 72 Chromium states after this change.
+
 ```shell
 node reference/capture-scroll-area-duplicate.mjs
 cargo build --release --locked --features dx12 --example scroll_area_duplicate

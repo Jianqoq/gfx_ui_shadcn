@@ -15,8 +15,9 @@ use gfx_ui::{
     Color,
     build::{BuildContext, Widget},
     elements::Rect,
+    ids::ElementId,
     layout::StyleExt,
-    lib::peniko::kurbo::{Affine, Point, Rect as Bounds},
+    lib::peniko::kurbo::{Affine, Point},
     macros::{WidgetTrace, component},
     prelude::*,
     var::StateCell,
@@ -70,7 +71,6 @@ struct Data {
     thin: Cell<bool>,
     thin_hold: OnceCell<thin::Hold>,
     motion: StateCell<Affine>,
-    thumb_bounds: Cell<Bounds>,
 }
 impl Data {
     fn point(&self, x: f32, y: f32) -> RailPoint {
@@ -101,19 +101,6 @@ impl Data {
             .rails
             .track(self.orientation.get_val())
     }
-    fn hit_current_thumb(&self, (x, y): (f32, f32)) -> bool {
-        let context = self.context.borrow();
-        let Some(area) = context.as_ref() else {
-            return false;
-        };
-        self.reference.borrow().as_ref().is_some_and(|reference| {
-            reference.is_current(&area.0.rails, self.orientation.get_val())
-                && self
-                    .thumb_bounds
-                    .get()
-                    .contains(Point::new(x.into(), y.into()))
-        })
-    }
     fn offset(&self) -> anyhow::Result<Option<f32>> {
         self.context
             .borrow()
@@ -143,7 +130,12 @@ impl Data {
         }
         Ok(())
     }
-    fn press(&self, position: (f32, f32), jump: bool) -> anyhow::Result<()> {
+    fn press(
+        &self,
+        position: (f32, f32),
+        jump: bool,
+        hits_thumb: impl FnOnce(ElementId) -> bool,
+    ) -> anyhow::Result<()> {
         if self.thin.get()
             && let Some(hold) = self.thin_hold.get()
         {
@@ -160,8 +152,9 @@ impl Data {
         };
         let point = self.axis_position(position);
         let axis = self.orientation.get_val();
-        // The root reads the current axis refs even when an earlier track caught the press.
-        if !self.hit_current_thumb(position) {
+        // The current axis ref owns the thumb, but only a hit inside that thumb starts
+        // without jumping. Its painted bounds may cover a hit on a different element.
+        if !hits_thumb(track.thumb) {
             let rtl =
                 axis == ScrollOrientation::Horizontal && self.direction.get_val() == Direction::Rtl;
             let mut value = track.input.offset_at(point - track.origin, rtl);
@@ -178,15 +171,6 @@ impl Data {
         self.pressed
             .set(Some(ThumbDrag::Standard { point, offset }));
         Ok(())
-    }
-    fn start_drag(&self, start: (f32, f32), point: (f32, f32)) -> anyhow::Result<()> {
-        // Thin rails only capture a thumb or Shift jump on pointer down. An arrow
-        // hold or an interaction retired by hiding must not turn into a new drag.
-        if !self.thin.get() && self.pressed.get().is_none() {
-            self.press(start, false)?;
-        }
-        // DragStarted already carries the first moved position; ignoring it loses that displacement.
-        self.drag(point)
     }
     fn wheel(&self, x: f32, y: f32) -> anyhow::Result<bool> {
         let Some(c) = self.context.borrow().clone() else {
@@ -316,7 +300,6 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
             thin: Cell::new(false),
             thin_hold: OnceCell::new(),
             motion: StateCell::new(Affine::IDENTITY),
-            thumb_bounds: Cell::default(),
         });
         let presence = crate::data::Presence::new(ctx, inner.root.as_ref(), &data.mounted)?;
         super::nesting::ScrollViewports::block_touch_pan(ctx, inner.root.as_ref())?;
@@ -331,7 +314,12 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
         inner
             .root
             .on_mouse_down(ctx, gfx_ui::input::MouseButton::Left, move |e| {
-                d.press((e.event.x, e.event.y), e.event.modifiers.shift_key())?;
+                let pointer = e.pointer();
+                d.press(
+                    (e.event.x, e.event.y),
+                    e.event.modifiers.shift_key(),
+                    |thumb| pointer.is_within(thumb),
+                )?;
                 if let Some(hold) = d.thin_hold.get() {
                     hold.move_pointer(&d, Some((e.event.x, e.event.y)))?;
                 }
@@ -351,7 +339,8 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
         });
         let d = data.clone();
         inner.root.on_drag_started(ctx, move |e| {
-            d.start_drag((e.event.start_x, e.event.start_y), (e.event.x, e.event.y))
+            // Use the original press; the first moved position may hit another element.
+            d.drag((e.event.x, e.event.y))
         });
         let d = data.clone();
         inner.root.on_drag(ctx, move |e| {

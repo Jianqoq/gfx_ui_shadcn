@@ -97,17 +97,20 @@ fn an_earlier_bar_does_not_supply_pointer_geometry_after_the_current_ref_is_remo
     first.publish_track(Some(Track {
         origin: 4.,
         input: geometry(100.),
+        thumb: ElementId::new(1),
     }));
     let second = rails.register().unwrap();
     second.update(axis, true, (20., 64.)).unwrap();
     second.publish_track(Some(Track {
         origin: 20.,
         input: geometry(64.),
+        thumb: ElementId::new(2),
     }));
     assert!(!first.is_current(&rails, axis));
     assert!(second.is_current(&rails, axis));
     assert_eq!(rails.track(axis).unwrap().origin, 20.);
     assert_eq!(rails.track(axis).unwrap().input.span, 64.);
+    assert_eq!(rails.track(axis).unwrap().thumb, ElementId::new(2));
 
     second.update(axis, false, (20., 64.)).unwrap();
     assert!(rails.track(axis).is_none());

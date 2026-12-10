@@ -30,6 +30,8 @@ use std::time::Duration;
 
 #[path = "support/scroll_area_scale_transitions.rs"]
 mod scale_transition;
+#[path = "support/scroll_area_thumb_target.rs"]
+mod thumb_target;
 
 const REFERENCE: &str = "tests/fixtures/scroll-area-duplicate-browser.json";
 const WHEEL_REFERENCE: &str = "tests/fixtures/scroll-area-wheel-bindings-browser.json";
@@ -150,6 +152,9 @@ fn configure_extra(
     }
     extra.automation_id("extra");
     extra.thumb_mut().automation_id("extra-thumb");
+    if thumb_target::passive() {
+        extra.thumb_mut().set_pointer_events(PointerEvents::None);
+    }
     extra.set_pointer_events(PointerEvents::Auto);
     Ok(())
 }
@@ -444,6 +449,9 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     }
     if scale_transitions() {
         return scale_transition::capture(&ui, &style, &mode, &axis).await;
+    }
+    if std::env::var_os("SHADCN_DUPLICATE_THUMB_TARGET").is_some() {
+        return thumb_target::capture(&ui, &axis).await;
     }
     let percent = dpi_percent()?;
     let scene = match percent {

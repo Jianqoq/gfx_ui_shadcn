@@ -110,8 +110,6 @@ pub(super) fn measure(value: &mut ScrollBar, ctx: &mut SceneCtx) -> gfx_ui::erro
         let base = value.inner.root.get_base();
         let inverse = base.validated_world_transform(value.inner.id())?.inverse();
         value.data.inverse.set(inverse);
-        let thumb_base = value.inner.thumb.get_base();
-        value.data.thumb_bounds.set(thumb_base.world_bounds());
         if current {
             let track_bounds = base.world_bounds();
             let mut input = geometry;
@@ -128,9 +126,11 @@ pub(super) fn measure(value: &mut ScrollBar, ctx: &mut SceneCtx) -> gfx_ui::erro
                     track_bounds.y0
                 } as f32,
                 input,
+                thumb: value.inner.thumb.id(),
             }));
         }
         if thin && let Some(hold) = value.data.thin_hold.get() {
+            let thumb_base = value.inner.thumb.get_base();
             let extent = if horizontal {
                 thumb_base.get_size().0
             } else {

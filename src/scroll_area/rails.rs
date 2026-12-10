@@ -19,6 +19,7 @@ struct Entry {
 pub(super) struct Track {
     pub origin: f32,
     pub input: BarGeometry,
+    pub thumb: ElementId,
 }
 
 pub(super) struct Rails {
