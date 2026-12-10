@@ -428,9 +428,25 @@ fn render(value: &mut ScrollBar, ctx: &mut RenderCtx<'_>) -> Recording {
                     reference.is_current(&context.0.rails, value.data.orientation.get_val())
                 });
     }
+    // The browser permits viewport compositing once the backing scale reaches
+    // 1.5x. Tracks sharing the viewport can then share a sampled paint layer.
+    // A thumb with its own translation continues to rasterize independently.
+    let scale = ctx.target_canvas.scale_factor();
+    let group = if !thin && scale >= 1.5 && scale != scale.floor() {
+        value
+            .data
+            .context
+            .borrow()
+            .as_ref()
+            .map(|context| context.0.owner.id())
+    } else {
+        None
+    };
+    value.inner.root.share_fractional_layout_layer(group);
     value
         .inner
         .thumb
+        .share_fractional_layout_layer(group.filter(|_| !value.thumb_has_transform))
         .sample_fractional_layout_layer(!thin && value.thumb_has_transform);
     thin::render(value, ctx)
 }

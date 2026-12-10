@@ -1,0 +1,95 @@
+{
+  "platform": "Windows native DX12",
+  "renderer": "cbafc53f26a3142061d43c2a05bdb2bbf070705a",
+  "tileink": "0cda1ded18f734226bc2680d767a3662b03dcc70",
+  "reference_sha256": "4ee29d54555e09c94caf7b51f8c5341ba174f03eeb75abed0bd0ad3d1aa53c45",
+  "windows": 32,
+  "operation_states": 320,
+  "geometry_differences": 0,
+  "channel_tolerance": 2,
+  "track_histogram": {
+    "0": 3113494,
+    "1": 20270,
+    "2": 156
+  },
+  "border_histogram": {
+    "0": 320488,
+    "1": 816
+  },
+  "track_histograms_by_scale": {
+    "100": {
+      "0": 353874,
+      "1": 2926
+    },
+    "125": {
+      "0": 540962,
+      "1": 6058,
+      "2": 100
+    },
+    "150": {
+      "0": 795408,
+      "1": 7336,
+      "2": 56
+    },
+    "200": {
+      "0": 1423250,
+      "1": 3950
+    }
+  },
+  "representative_frames": [
+    {
+      "window": "nova-light-dpi-150-vertical",
+      "operation": "base-track-drag",
+      "browser": {
+        "file": "browser-nova-light-dpi-150-vertical-base-track-drag.png",
+        "sha256": "a5459a8e526992c029445482305733c2b7bc7bbe98d6beae8746e4993bb45551"
+      },
+      "native": {
+        "file": "native-nova-light-dpi-150-vertical-base-track-drag.png",
+        "sha256": "77018e7d9d3252d0545fb41b7132ae223fab1c40f65d36fe689fe50ce8f71edf"
+      }
+    },
+    {
+      "window": "vega-dark-dpi-150-horizontal",
+      "operation": "base-track-drag",
+      "browser": {
+        "file": "browser-vega-dark-dpi-150-horizontal-base-track-drag.png",
+        "sha256": "1ee7f3d7accd40168a41ae7ebe93b931acc833e34fa5cfe63b80207275b4c042"
+      },
+      "native": {
+        "file": "native-vega-dark-dpi-150-horizontal-base-track-drag.png",
+        "sha256": "a3a2453278268b5c17cac048e4c9348c9de0ea6d146aa50cc6e1f77cedb99190"
+      }
+    }
+  ],
+  "live_scale_transition_reports": [
+    {
+      "scene": "dpi-transitions-held-horizontal",
+      "style": "nova",
+      "mode": "light",
+      "states": 10,
+      "report_sha256": "24ff6b7f8fb9e08c3532560f0f9756b768af75cfc92ce0dd1863e7e8cf5775c3"
+    },
+    {
+      "scene": "dpi-transitions-held-vertical",
+      "style": "nova",
+      "mode": "light",
+      "states": 10,
+      "report_sha256": "663ac8c1781d973ce38d642c6106041219c633bc29231e433d654a7aa0d00c6b"
+    },
+    {
+      "scene": "dpi-transitions-horizontal",
+      "style": "vega",
+      "mode": "dark",
+      "states": 10,
+      "report_sha256": "51fc0abb4f0c918c13ed1a0a920480301b04cfe966622cf1c545d898aa557b00"
+    },
+    {
+      "scene": "dpi-transitions-vertical",
+      "style": "vega",
+      "mode": "dark",
+      "states": 10,
+      "report_sha256": "db29550c45d50ed6880384a73078a3541b87339bffc8c0b17e38ecb6f85cdb0f"
+    }
+  ]
+}

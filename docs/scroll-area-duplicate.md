@@ -220,6 +220,32 @@ each side. A fully transparent button can remain in the group through its
 hit area, while hiding the button removes it. The layer planner needs both
 paint and hit-test coverage.
 
+## Shared track sampling in the window
+
+The standard rails opt into one window paint-collection scope when the scale is fractional
+and at least 1.5x. Tracks configured with the same viewport supply the same owner. The active
+translated thumb keeps its own sample origin. The window collects ordinary surviving paint
+from the same compositing scope and uses the actual painted extent and visible hit bounds to
+resolve the shared origin. Integral scales and the thin Code Block skin use ordinary recording.
+
+The original native code treated member paint independently. At 150% the default track can
+share its backing origin with the authored track and nearby controls. The compositor bounds
+the extra unused area with the same scale-squared budget as the browser. Using an unscaled
+budget incorrectly rejected the horizontal fixture's nearby button and shifted the default
+track's raster by half a backing pixel. The layer shift applies only to paint, leaving
+scroll metrics and hit coordinates in their authoritative layout space.
+
+Renderer `cbafc53f26a3142061d43c2a05bdb2bbf070705a` supplies the window recording path. The same scene is used for an immediate
+capture and retained presentation.
+
+The locked release reproduced all 32 DX12 windows and 320 operation states at 100%, 125%,
+150% and 200%. The track comparison covers 3,133,920 pixel pairs with a maximum RGB delta
+of two. The 321,304 border pairs stay within one RGB level. Geometry and operation states
+match the original reference. The comparison uses the pinned reference and its two-level tolerance.
+Four mounted-window runs additionally verified 40 focus, scroll-offset and drag snapshots
+across live backing-scale changes, including switching scale while the thumb was held.
+[Locked DX12 evidence](screenshots/scroll-area-shared-layers/evidence.json)
+
 [Chromium overlap testing](https://chromium.googlesource.com/chromium/src/+/6004b5f4a02c5eaeea948e439d0780abb73cd595/third_party/blink/renderer/platform/graphics/compositing/paint_artifact_compositor.cc#887)
 
 ```shell

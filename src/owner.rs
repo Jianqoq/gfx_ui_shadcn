@@ -50,6 +50,9 @@ impl Owner {
             name,
         })
     }
+    pub(super) fn id(&self) -> ElementId {
+        self.id
+    }
     pub fn validate(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         anyhow::ensure!(
             self.scope == *ctx.tree.scope(),
