@@ -567,6 +567,7 @@ fn resolve(input: ResolveInput<'_>, flip: &mut FlipTrace) -> Result<ArrowPlaceme
     };
     Ok(ArrowPlacement {
         offset: arrow,
+        reference: a,
         available_width: available_width.max(0.0),
         available_height: available_height.max(0.0),
         placement: Placement {

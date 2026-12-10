@@ -74,26 +74,47 @@ impl Side {
 
 /// Clipping is independent of collision geometry. A fragmented reference can be hidden on
 /// one candidate side while another side's reference still intersects its ancestor clips.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub(crate) struct AnchorClipping([bool; 4]);
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(crate) enum AnchorClipping {
+    Sides([bool; 4]),
+    Boundary(Option<AnchorRect>),
+}
+
+impl Default for AnchorClipping {
+    fn default() -> Self {
+        Self::uniform(false)
+    }
+}
 
 impl AnchorClipping {
     pub fn uniform(hidden: bool) -> Self {
-        Self([hidden; 4])
+        Self::Sides([hidden; 4])
     }
 
     fn by_side(test: impl FnMut(Side) -> bool) -> Self {
-        Self([Side::Top, Side::Right, Side::Bottom, Side::Left].map(test))
+        Self::Sides([Side::Top, Side::Right, Side::Bottom, Side::Left].map(test))
     }
 
-    pub fn hidden(self, side: Side) -> bool {
-        self.0[match side {
-            Side::Top => 0,
-            Side::Right => 1,
-            Side::Bottom => 2,
-            Side::Left => 3,
-            _ => unreachable!("placement clipping uses a physical side"),
-        }]
+    pub fn hidden(self, side: Side, reference: AnchorRect) -> bool {
+        match self {
+            Self::Sides(sides) => {
+                sides[match side {
+                    Side::Top => 0,
+                    Side::Right => 1,
+                    Side::Bottom => 2,
+                    Side::Left => 3,
+                    _ => unreachable!("placement clipping uses a physical side"),
+                }]
+            }
+            // A cursor projection can have zero size on either axis. Touching the edge
+            // hides the reference, while a zero-size reference inside remains visible.
+            Self::Boundary(clip) => clip.is_none_or(|clip| {
+                reference.x + reference.width <= clip.x
+                    || reference.y + reference.height <= clip.y
+                    || reference.x >= clip.x + clip.width
+                    || reference.y >= clip.y + clip.height
+            }),
+        }
     }
 }
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -238,6 +259,7 @@ pub(crate) struct ArrowGeometry {
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(crate) struct ArrowPlacement {
     pub placement: Placement,
+    pub reference: AnchorRect,
     pub offset: f64,
     pub available_width: f64,
     pub available_height: f64,

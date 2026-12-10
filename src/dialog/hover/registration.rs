@@ -3,7 +3,7 @@ use super::PopoverHoverOptions;
 use crate::{
     anchored::{AnchorRect, InlinePoint, Placement},
     bindings::Bindings,
-    dialog::DialogContext,
+    dialog::{DialogContext, model::Model},
 };
 use gfx_ui::{build::BuildContext, ids::ElementId, interaction::WindowPointer, var::StateCell};
 #[derive(Clone)]
@@ -13,12 +13,19 @@ pub(crate) struct HoverLink<P: Clone + 'static> {
     lease: u64,
 }
 impl<P: Clone + 'static> HoverLink<P> {
+    fn active_model(&self) -> Option<Model<P>> {
+        let model = self.context.model().ok()?;
+        let active = model.0.state.borrow().trigger.get_val() == Some(self.id);
+        active.then_some(model)
+    }
+
+    pub(crate) fn is_active_reference(&self) -> bool {
+        self.active_model().is_some()
+    }
+
     /// The active reference may have a pointer sample. An inactive link has no reference.
     pub(crate) fn active_reference_point(&self) -> Option<Option<InlinePoint>> {
-        let model = self.context.model().ok()?;
-        if model.0.state.borrow().trigger.get_val() != Some(self.id) {
-            return None;
-        }
+        let model = self.active_model()?;
         Some(
             model
                 .0

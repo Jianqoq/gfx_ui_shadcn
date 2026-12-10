@@ -11,7 +11,7 @@ use gfx_ui_shadcn::{
         motion::MotionPolicy,
         prelude::*,
         testing::with_build_context,
-        var::StateCell,
+        var::{State, StateCell},
     },
     theme::{FONT_INTER, Theme},
     tooltip::*,
@@ -30,6 +30,137 @@ struct Scene {
     #[child]
     tip: Tooltip,
 }
+
+#[component(hierarchy:root {clip {trigger} tooltip})]
+struct ClippedTooltip {
+    #[child]
+    root: Rect,
+    #[child]
+    clip: Rect,
+    #[child]
+    trigger: TooltipTrigger,
+    #[child]
+    tooltip: Tooltip,
+}
+
+#[test]
+fn ancestor_clipping_updates_the_reference_status_and_retains_the_popup() {
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        let mut scene = ClippedTooltip::build(ctx).unwrap();
+        let theme = Theme::default();
+        theme.motion.set(MotionPolicy::Instant);
+        scene.root.width(pct(100.0)).height(pct(100.0));
+        scene
+            .clip
+            .position(absolute())
+            .inset_top(px(50.0))
+            .width(px(360.0))
+            .height(px(130.0));
+        scene.clip.clip_children(true);
+        let state = TooltipState::new(true);
+        let viewport = StateCell::new((640.0, 480.0));
+        let placement = Rc::new(RefCell::new(None));
+        let published = placement.clone();
+        let calls = Rc::new(Cell::new(0));
+        let counted = calls.clone();
+        let offsets = State::new(PositionOffsets::default().with_side(move |_| {
+            counted.set(counted.get() + 1);
+            4.0
+        }));
+        scene
+            .tooltip
+            .configure::<Text, _>(
+                ctx,
+                &theme,
+                &state,
+                TooltipProps {
+                    offsets: Some(&offsets),
+                    viewport: Some(&viewport),
+                    ..Default::default()
+                },
+                TooltipEvents::default(),
+                move |content, _, _| {
+                    published.replace(Some(content.placement()));
+                    content.inner.popup.automation_id("clipped-tooltip");
+                    content.body_mut().text("Retained tooltip".to_owned());
+                    Ok(())
+                },
+            )
+            .unwrap();
+        scene
+            .trigger
+            .configure(
+                ctx,
+                &theme,
+                &scene.tooltip.context(),
+                TooltipTriggerProps::new(TooltipButtonProps {
+                    label: "Trigger",
+                    ..Default::default()
+                }),
+                TooltipActionEvents::default(),
+            )
+            .unwrap();
+        scene
+            .trigger
+            .position(absolute())
+            .inset_top(px(30.0))
+            .width(px(120.0))
+            .height(px(32.0));
+        scene.clip.inset_left(px(80.0));
+        scene.trigger.inset_left(px(60.0));
+        let snapshot = frames::idle(scene.as_mut(), ctx, (640.0, 480.0)).unwrap();
+        let popup = snapshot
+            .unique_node_by_automation_id("clipped-tooltip")
+            .unwrap();
+        let placement = placement.borrow().clone().unwrap();
+        let placed = placement.get_val().unwrap();
+        let initial_calls = calls.get();
+        assert!(initial_calls > 0);
+        assert!(!placed.anchor_hidden);
+
+        // The positioned reference stays put while its ancestor moves past its right edge.
+        for (edge, hidden) in [(210.0, false), (260.0, true), (280.0, true), (80.0, false)] {
+            scene.clip.inset_left(px(edge));
+            scene.trigger.inset_left(px(140.0 - edge));
+            let snapshot = frames::idle(scene.as_mut(), ctx, (640.0, 480.0)).unwrap();
+            let current_popup = snapshot
+                .unique_node_by_automation_id("clipped-tooltip")
+                .unwrap();
+            assert_eq!(current_popup.id, popup.id);
+            assert_eq!(current_popup.bounds, popup.bounds);
+            assert_eq!(
+                placement.get_val(),
+                Some(Placement {
+                    anchor_hidden: hidden,
+                    ..placed
+                })
+            );
+            assert_eq!(
+                calls.get(),
+                initial_calls,
+                "the clip should not run offsets"
+            );
+        }
+        viewport.set((50.0, 50.0));
+        assert!(
+            frames::idle(scene.as_mut(), ctx, (640.0, 480.0))
+                .unwrap()
+                .unique_node_by_automation_id("clipped-tooltip")
+                .is_none()
+        );
+        viewport.set((640.0, 480.0));
+        assert_eq!(
+            frames::idle(scene.as_mut(), ctx, (640.0, 480.0))
+                .unwrap()
+                .unique_node_by_automation_id("clipped-tooltip")
+                .unwrap()
+                .id,
+            popup.id
+        );
+    });
+}
+
 fn configure(
     scene: &mut Scene,
     ctx: &mut BuildContext,

@@ -42,6 +42,40 @@ fn align(s: &str) -> Align {
 }
 
 #[test]
+fn cursor_reference_clipping_requires_strict_overlap_even_on_a_projected_axis() {
+    let boundary = AnchorClipping::Boundary(Some(AnchorRect {
+        x: 100.0,
+        y: 160.0,
+        width: 350.0,
+        height: 190.0,
+    }));
+    for (x, y, width, height, hidden) in [
+        (205.0, 205.0, 0.0, 0.0, false),
+        (100.0, 205.0, 0.0, 0.0, true),
+        (450.0, 205.0, 0.0, 0.0, true),
+        (150.0, 160.0, 0.0, 0.0, true),
+        (150.0, 350.0, 0.0, 0.0, true),
+        (205.0, 155.0, 0.0, 5.0, true),
+        (205.0, 155.0, 0.0, 6.0, false),
+        (95.0, 205.0, 5.0, 0.0, true),
+        (95.0, 205.0, 6.0, 0.0, false),
+    ] {
+        let reference = AnchorRect {
+            x,
+            y,
+            width,
+            height,
+        };
+        assert_eq!(
+            boundary.hidden(Side::Top, reference),
+            hidden,
+            "{reference:?}"
+        );
+        assert!(AnchorClipping::Boundary(None).hidden(Side::Top, reference));
+    }
+}
+
+#[test]
 fn preview_card_flips_using_the_first_line_of_an_indented_browser_reference() {
     // Measured with pinned Chromium/Base UI, with "Visit " before the link on its first row.
     for (top, point, expected) in [

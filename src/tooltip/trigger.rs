@@ -5,15 +5,17 @@ pub use crate::dialog::{
     DialogButton as TooltipButton, DialogButtonProps as TooltipButtonProps,
 };
 use crate::{
+    anchored::{AnchorClipping, AnchorRect},
     dialog::{DialogAction, DialogActionState, DialogButton},
     native_alias::native_alias,
     theme::Theme,
 };
 use gfx_ui::{
     build::{BuildContext, Widget},
+    lib::peniko::kurbo::Rect,
     macros::WidgetTrace,
     scene::scene_ctx::SceneCtx,
-    var::StateCell,
+    var::{StateCell, batch},
 };
 use std::time::{Duration, Instant};
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -67,26 +69,67 @@ pub struct TooltipTrigger<W: DialogAction = DialogButton, P: Clone + 'static = (
     #[widget_trace]
     pub inner: Box<W>,
     native: crate::passive_trigger::TriggerState<P>,
+    anchor_clipped: StateCell<AnchorClipping>,
 }
 fn build<W: DialogAction, P: Clone + 'static>(
     ctx: &mut BuildContext,
 ) -> gfx_ui::errors::Result<Box<TooltipTrigger<W, P>>> {
     let inner = W::build(ctx)?;
     let native = crate::passive_trigger::TriggerState::new(ctx, inner.as_ref())?;
-    Ok(Box::new(TooltipTrigger { inner, native }))
+    Ok(Box::new(TooltipTrigger {
+        inner,
+        native,
+        anchor_clipped: StateCell::default(),
+    }))
 }
 fn before<W: DialogAction, P: Clone + 'static>(
     value: &mut TooltipTrigger<W, P>,
     ctx: &mut BuildContext,
     parent_visible: bool,
 ) -> gfx_ui::errors::Result<bool> {
-    value.native.before(ctx, &mut value.inner, parent_visible)
+    batch(|| {
+        let visible = value.native.before(ctx, &mut value.inner, parent_visible)?;
+        if !visible {
+            value
+                .anchor_clipped
+                .set_if_changed(AnchorClipping::default());
+        }
+        Ok(visible)
+    })
 }
 fn after<W: DialogAction, P: Clone + 'static>(
     value: &mut TooltipTrigger<W, P>,
-    _: &mut SceneCtx,
+    ctx: &mut SceneCtx,
 ) -> gfx_ui::errors::Result<bool> {
-    value.native.after(value.inner.as_ref(), None);
+    batch(|| {
+        value.native.after(value.inner.as_ref(), None);
+        let active = value
+            .native
+            .link
+            .borrow()
+            .as_ref()
+            .is_some_and(|(_, hover)| hover.is_active_reference());
+        let mut clipping = AnchorClipping::default();
+        if active
+            && value.native.geometry.get_val().is_some()
+            && let Some((width, height)) = ctx.build_context().viewport_size()
+        {
+            // Observe the clip itself. A projected client point can be outside the
+            // real trigger's rect and cannot be tested by clipping that rect first.
+            let viewport = Rect::new(0.0, 0.0, width.into(), height.into());
+            clipping = AnchorClipping::Boundary(
+                ctx.clipped_window_bounds(viewport)
+                    .filter(|clip| clip.area() > 0.0)
+                    .map(|clip| AnchorRect {
+                        x: clip.x0,
+                        y: clip.y0,
+                        width: clip.width(),
+                        height: clip.height(),
+                    }),
+            );
+        }
+        value.anchor_clipped.set_if_changed(clipping);
+    });
     Ok(false)
 }
 fn hit<W: DialogAction, P: Clone + 'static>(
@@ -154,9 +197,13 @@ impl<W: DialogAction, P: Clone + 'static> TooltipTrigger<W, P> {
             },
             b,
         )?;
-        context
-            .base
-            .register_anchor(ctx, self.id(), &self.native.geometry, None, b)?;
+        context.base.register_anchor(
+            ctx,
+            self.id(),
+            &self.native.geometry,
+            Some(&self.anchor_clipped),
+            b,
+        )?;
         let provider = context.delays()?;
         let p = provider.clone();
         let value = accepted.clone();

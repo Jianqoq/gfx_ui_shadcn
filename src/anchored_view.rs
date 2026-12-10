@@ -66,6 +66,14 @@ struct SizingInputs {
     preferred_side: Option<Side>,
 }
 
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+pub(crate) enum AnchorAvailability {
+    #[default]
+    VisibleReference,
+    KeepOpen,
+    VisibleWithinOverride,
+}
+
 pub(crate) struct AnchoredLayout {
     collision: Collision,
     pub bindings: Bindings,
@@ -81,7 +89,9 @@ pub(crate) struct AnchoredLayout {
     sizing: Option<Rc<PopupSizing>>,
     lazy_side: Option<Rc<LazySide>>,
     entry_slide_open: Option<StateCell<bool>>,
-    keep_open_without_anchor: StateCell<bool>,
+    availability: StateCell<AnchorAvailability>,
+    available: StateCell<bool>,
+    reference_in_viewport: StateCell<bool>,
     anchor_clipped: StateCell<AnchorClipping>,
     pub inline_anchor: Option<State<Option<InlineAnchor>>>,
     pub bounds: StateCell<Option<AnchorRect>>,
@@ -113,7 +123,9 @@ impl AnchoredLayout {
             sizing: None,
             lazy_side: None,
             entry_slide_open: None,
-            keep_open_without_anchor: StateCell::new(false),
+            availability: StateCell::default(),
+            available: StateCell::new(false),
+            reference_in_viewport: StateCell::new(false),
             anchor_clipped: StateCell::default(),
             inline_anchor: None,
             bounds: StateCell::new(None),
@@ -127,8 +139,8 @@ impl AnchoredLayout {
         self.entry_slide_open = open;
     }
 
-    pub fn set_keep_open_without_anchor(&self, keep_open: bool) {
-        self.keep_open_without_anchor.set_if_changed(keep_open);
+    pub fn set_availability(&self, availability: AnchorAvailability) {
+        self.availability.set_if_changed(availability);
     }
 
     pub fn bind_anchor_clipping(&self, source: &StateCell<AnchorClipping>) {
@@ -212,11 +224,7 @@ impl AnchoredLayout {
         Ok(old != self.matrix.get_val())
     }
     pub fn project(&self, popup: &Rect) {
-        let bounds = if self
-            .accepted
-            .get_val()
-            .is_some_and(|p| self.keep_open_without_anchor.get_val() || !p.anchor_hidden)
-        {
+        let bounds = if self.available.get_val() && self.accepted.get_val().is_some() {
             let b = popup.get_base().world_bounds();
             Some(AnchorRect {
                 x: b.x0,
@@ -371,15 +379,18 @@ impl AnchoredLayout {
         let geometry = reading.as_state().clone();
         let clipped = self.anchor_clipped.clone();
         let positioned = b.cell([geometry.dependency(), clipped.dependency()], move || {
-            geometry.get_val().map(|mut measurement| {
-                if let Some(result) = &mut measurement {
-                    result.placement.anchor_hidden |=
-                        clipped.get_val().hidden(result.placement.side);
-                }
-                measurement
+            geometry.get_val().map(|measurement| {
+                measurement.map(|mut result| {
+                    let in_viewport = !result.placement.anchor_hidden;
+                    result.placement.anchor_hidden |= clipped
+                        .get_val()
+                        .hidden(result.placement.side, result.reference);
+                    (result, in_viewport)
+                })
             })
         });
         let accepted = self.accepted.clone();
+        let reference_in_viewport = self.reference_in_viewport.clone();
         let arrow = self.arrow.clone();
         let sizing = self.sizing.clone();
         let reporter = ctx.error_reporter();
@@ -389,6 +400,8 @@ impl AnchoredLayout {
                 // A valid placement or an unavailable anchor retires only this surface's error.
                 reporter.clear();
                 gfx_ui::var::batch(|| {
+                    reference_in_viewport.set_if_changed(value.is_some_and(|(_, visible)| visible));
+                    let value = value.map(|(result, _)| result);
                     arrow.set_if_changed(value.map(|v| v.offset));
                     if let Some(sizing) = &sizing {
                         sizing.available.set_if_changed(
@@ -400,15 +413,39 @@ impl AnchoredLayout {
             }
             Err(error) => reporter.report(anyhow::Error::from(error)),
         });
-        // Some hosted positioners remain interactive if the reference is clipped. Standalone
-        // positioners can still gate internal input without changing the authored popup.
+        // The native Tooltip viewport override can suppress the surface independently of
+        // ancestor clipping, which the hosted source uses as status only.
         let interaction = root.interaction_handle();
         let semantics = root.semantics_handle();
-        let (accepted, keep_open) = (self.accepted.clone(), self.keep_open_without_anchor.clone());
-        let available = b.cell([accepted.dependency(), keep_open.dependency()], move || {
-            keep_open.get_val() || accepted.get_val().is_some_and(|p| !p.anchor_hidden)
-        });
+        let accepted = self.accepted.clone();
+        let reference_in_viewport = self.reference_in_viewport.clone();
+        let availability = self.availability.clone();
+        let explicit = viewport_override.cloned();
+        let explicit_dependency = explicit.as_ref().map(StateCell::dependency);
+        let available = b.cell(
+            [
+                accepted.dependency(),
+                reference_in_viewport.dependency(),
+                availability.dependency(),
+            ]
+            .into_iter()
+            .chain(explicit_dependency),
+            move || match availability.get_val() {
+                AnchorAvailability::VisibleReference => {
+                    accepted.get_val().is_some_and(|p| !p.anchor_hidden)
+                }
+                AnchorAvailability::KeepOpen => true,
+                AnchorAvailability::VisibleWithinOverride => {
+                    explicit
+                        .as_ref()
+                        .is_none_or(|source| source.get_val().is_none())
+                        || reference_in_viewport.get_val()
+                }
+            },
+        );
+        let surface_available = self.available.clone();
         b.watch(available.as_state(), move |available| {
+            surface_available.set_if_changed(available);
             interaction.set_enabled(available);
             semantics.set_excluded(!available);
         });
@@ -463,22 +500,19 @@ impl AnchoredLayout {
         b.watch(transform.as_state(), move |value| {
             matrix.set_if_changed(value)
         });
-        let (accepted, paint, keep_open) = (
+        let (accepted, paint, available) = (
             self.accepted.clone(),
             progress.clone(),
-            self.keep_open_without_anchor.clone(),
+            self.available.clone(),
         );
         popup.opacity(&b.cell(
             [
                 accepted.dependency(),
                 paint.dependency(),
-                keep_open.dependency(),
+                available.dependency(),
             ],
             move || {
-                if accepted
-                    .get_val()
-                    .is_some_and(|p| keep_open.get_val() || !p.anchor_hidden)
-                {
+                if available.get_val() && accepted.get_val().is_some() {
                     paint.get_val()
                 } else {
                     0.0

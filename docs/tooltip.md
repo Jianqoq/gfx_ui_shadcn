@@ -40,6 +40,35 @@ A failed-first real-world-bounds regression caught a 2px error with an authored 
 matching only middleware offsets or transform origins would not have detected that error. This
 corrects the coordinate conversion rather than adding a border-specific offset or changing Taffy.
 
+## Ancestor clipping
+
+The hosted Tooltip observes its active trigger's ancestor clip in window coordinates and
+publishes `Placement::anchor_hidden`, equivalent to the source Positioner's
+`data-anchor-hidden`. An already positioned popup keeps its paint and existing pointer policy as
+the clip changes. A standalone TooltipContent still uses its own anchor availability policy.
+The native Root's explicit viewport override still controls availability at that viewport's
+edges independently of ancestor clipping.
+
+Clipping is evaluated on the reference used for positioning. In keyboard and untracked paths
+that is the trigger rectangle. X and Y tracking project it to a line, and Both projects it to a
+point. A line or point touching a clip edge is hidden. A point strictly inside the clip can be
+visible even when the physical trigger is entirely outside. The status update reuses placement
+and preserves popup identity when only the clipping ancestor moves.
+
+The Chromium fixture checks ordinary and keyboard openings, all cursor axes, exact clip edges,
+restoration, and pointer movement with a wholly clipped trigger. Twenty Windows DX12 windows
+match all 160 placement-side and clipping states, with a maximum popup geometry difference of
+0.01171875 logical px. Each window also reproduces the browser's pointer eligibility with a real
+click. The prior 16 cursor-tracking sequences still match all 112 states.
+[Browser fixture](../tests/fixtures/tooltip-clipping-browser.json)
+
+```powershell
+node reference/capture-tooltip-clipping.mjs
+cargo build --release --locked --features dx12 --example tooltip_clipping
+# SHADCN_CAPTURE=1; SHADCN_STYLE=nova|vega; SHADCN_MODE=light|dark
+# SHADCN_CLIP_CASE=none|x|y|both|keyboard
+```
+
 ## Evidence
 
 - tests/tooltip_content.rs exercises all 16 source layout scenes, live flipping, independent
@@ -169,7 +198,7 @@ client-box fixtures.
 ## Further fidelity coverage
 
 Cursor tracking with touch or pen, nested hover, more custom render and handle
-compositions, clipping ancestors beyond the viewport, unavailable anchors,
+compositions, unavailable anchors,
 additional motion and DPI profiles and full raster comparisons retain
 separate verification needs.
 
@@ -228,7 +257,7 @@ Tracking uses the source instant transition policy through the existing shared m
 
 Independent reference/tooltip-cursor.tsx and capture-tooltip-cursor.mjs exercise the installed
 official components, not a copied geometry formula. examples/tooltip_cursor.rs exercises real
-native window pointer/keyboard input against those recorded states. Complete touch/pen, clipping,
+native window pointer/keyboard input against those recorded states. Complete touch/pen,
 motion/DPR and broad source/native composition acceptance still remain separate full-fidelity gates.
 
 The rejected-configuration regression first failed when an invalid public Content configuration

@@ -1,7 +1,7 @@
 //! An actual native portal and measured arrow, with no dialog semantics or focus stealing.
 use super::{AnchorRect, Placement, Position, Side};
 use crate::{
-    anchored_view::{AnchoredContentProps, AnchoredLayout},
+    anchored_view::{AnchorAvailability, AnchoredContentProps, AnchoredLayout},
     native_alias::native_alias,
     theme::Theme,
 };
@@ -192,7 +192,10 @@ impl<W: Widget + StyleExt + 'static> TooltipContent<W> {
             .map_or(props.position, StateCell::get_val)
             .validate()?;
         self.cursor_bindings.clear();
-        self.configure_viewport(ctx, theme, props, None)
+        self.configure_viewport(ctx, theme, props, None)?;
+        self.layout
+            .set_availability(AnchorAvailability::VisibleReference);
+        Ok(())
     }
     fn configure_viewport(
         &mut self,
@@ -351,6 +354,9 @@ impl<P: Clone + 'static, W: Widget + StyleExt + gfx_ui::build::WidgetTraceNode +
             },
             Some(&config.viewport),
         )?;
+        self.layout
+            .set_availability(AnchorAvailability::VisibleWithinOverride);
+        self.layout.bind_anchor_clipping(sources.anchor_clipped);
         let output = self.pointer_events.clone();
         self.layout
             .bindings

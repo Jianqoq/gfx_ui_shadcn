@@ -1,6 +1,6 @@
 //! Shared retained panel geometry/paint for the source Popover and HoverCard recipes.
 use crate::anchored::{Placement, Position};
-use crate::anchored_view::AnchoredContentProps;
+use crate::anchored_view::{AnchorAvailability, AnchoredContentProps};
 use std::marker::PhantomData;
 
 #[doc(hidden)]
@@ -172,7 +172,8 @@ impl<W: Widget + StyleExt + 'static, R: PanelRecipe> AnchoredPanel<W, R> {
     ) -> gfx_ui::errors::Result<()> {
         self.layout.inline_anchor = None;
         self.configure_viewport(ctx, theme, R::anchored(props), None)?;
-        self.layout.set_keep_open_without_anchor(false);
+        self.layout
+            .set_availability(AnchorAvailability::VisibleReference);
         Ok(())
     }
     fn configure_viewport(
@@ -306,7 +307,11 @@ impl<
             Some(&config.viewport),
         )?;
         self.layout
-            .set_keep_open_without_anchor(R::ROOT_KEEPS_OPEN_WITHOUT_ANCHOR);
+            .set_availability(if R::ROOT_KEEPS_OPEN_WITHOUT_ANCHOR {
+                AnchorAvailability::KeepOpen
+            } else {
+                AnchorAvailability::VisibleReference
+            });
         self.layout.bind_anchor_clipping(sources.anchor_clipped);
         context.register_hover_popup(
             ctx,
