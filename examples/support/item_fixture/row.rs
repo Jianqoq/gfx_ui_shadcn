@@ -52,8 +52,14 @@ impl Row {
             .root
             .automation_id("header")
             .visible(spec["header"] == true);
-        self.header.left.text("Details".to_owned());
-        self.header.right.text("Today".to_owned());
+        self.header
+            .left
+            .text("Details".to_owned())
+            .automation_id("header-first");
+        self.header
+            .right
+            .text("Today".to_owned())
+            .automation_id("header-last");
         let media_variant = StateCell::new(media_variant(spec["media"].as_str()));
         media(&mut self.media.root, ctx, theme, spec, &media_variant)?;
         self.content.root.configure(ctx, theme)?;
@@ -120,8 +126,14 @@ impl Row {
             .root
             .automation_id("footer")
             .visible(spec["footer"] == true);
-        self.footer.left.text("More information".to_owned());
-        self.footer.right.text("Now".to_owned());
+        self.footer
+            .left
+            .text("More information".to_owned())
+            .automation_id("footer-first");
+        self.footer
+            .right
+            .text("Now".to_owned())
+            .automation_id("footer-last");
         if spec["dynamicMedia"] == true {
             let change = gfx_ui::Command::new("items.media", "Change media variant", move |_| {
                 media_variant.set(if media_variant.get_val() == ItemMediaVariant::Image {

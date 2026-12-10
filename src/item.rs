@@ -8,6 +8,7 @@ mod skin;
 use crate::{
     data::{Attributes, Provider},
     interaction::Control,
+    layout_direction::{LayoutDirectionReading, use_layout_direction},
     owner::Owner,
     prose::{ProseContext, ProseScope},
     separator::{Orientation, Separator},
@@ -18,6 +19,7 @@ use gfx_ui::{
     build::{BuildContext, Widget, WidgetEventBindings},
     elements::DynChildren,
     interaction::component_event::Activated,
+    layout::StyleExt,
     macros::component,
     scene::event_ctx::EventCtx,
     var::{State, StateCell},
@@ -101,6 +103,20 @@ pub type ItemNavigateHandler = Rc<dyn Fn(&str, &mut EventCtx<Activated>) -> anyh
 pub struct ItemEvents {
     pub on_navigate: Option<ItemNavigateHandler>,
 }
+
+fn bind_direction(
+    ctx: &BuildContext,
+    root: &mut DynChildren,
+    part: &Part,
+    direction: &LayoutDirectionReading,
+) -> gfx_ui::errors::Result<()> {
+    direction.prepare(ctx)?;
+    // The source applies its writing direction to each box. Taffy resolves the
+    // flex row and the cross-axis alignment while the native tree keeps source order.
+    root.layout_direction(&direction.flow(&part.bindings));
+    Ok(())
+}
+
 macro_rules! part {
     ($name:ident,$kind:ident $(,$prose:ident)?) => {
         #[component(hierarchy:root,initialize:initialize,prepare:prepare)]
@@ -112,6 +128,8 @@ macro_rules! part {
             part: Option<Part>,
             #[default(None)]
             data: Option<Provider>,
+            #[default(None)]
+            direction: Option<LayoutDirectionReading>,
             $(
                 #[default(None)]
                 $prose: Option<ProseScope>,
@@ -121,12 +139,14 @@ macro_rules! part {
             fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
                 self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::$kind)?);
                 self.data = Some(Provider::new(ctx, self.root.as_ref())?);
+                self.direction = Some(use_layout_direction(ctx, self.root.as_ref())?);
                 $(
                     self.$prose = Some(ProseScope::direct_links(ctx, self.root.as_mut())?);
                 )?
                 Ok(())
             }
             fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+                self.direction.as_ref().unwrap().prepare(ctx)?;
                 self.part.as_ref().unwrap().prepare(ctx)
             }
             pub fn configure(
@@ -142,6 +162,7 @@ macro_rules! part {
                     &State::new(Attributes::default().with("slot", Kind::$kind.slot())),
                 )?;
                 part.bindings.clear();
+                bind_direction(ctx, &mut self.root, part, self.direction.as_ref().unwrap())?;
                 skin::plain(ctx, &mut self.root, part, theme)
             }
         }
@@ -168,6 +189,8 @@ pub struct Item {
     part: Option<Part>,
     #[default(None)]
     data: Option<Provider>,
+    #[default(None)]
+    direction: Option<LayoutDirectionReading>,
     #[default(Control::default())]
     control: Control,
     #[default(WidgetEventBindings::default())]
@@ -179,10 +202,12 @@ impl Item {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::Item)?);
         self.data = Some(Provider::new(ctx, self.root.as_ref())?);
+        self.direction = Some(use_layout_direction(ctx, self.root.as_ref())?);
         self.paint = Some(paint::Paint::new(ctx, self.root.as_ref())?);
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.direction.as_ref().unwrap().prepare(ctx)?;
         self.part.as_ref().unwrap().prepare(ctx)
     }
     pub fn configure(
@@ -206,6 +231,7 @@ impl Item {
         part.validate(ctx)?;
         ctx.validate_owner(self.id())?;
         part.bindings.clear();
+        bind_direction(ctx, &mut self.root, part, self.direction.as_ref().unwrap())?;
         let size = props
             .size_source
             .cloned()
@@ -241,11 +267,14 @@ pub struct ItemMedia {
     clip_image: bool,
     #[default(None)]
     data: Option<Provider>,
+    #[default(None)]
+    direction: Option<LayoutDirectionReading>,
 }
 impl ItemMedia {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.part = Some(Part::new(ctx, self.root.as_ref(), Kind::Media)?);
         self.data = Some(Provider::new(ctx, self.root.as_ref())?);
+        self.direction = Some(use_layout_direction(ctx, self.root.as_ref())?);
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -254,6 +283,7 @@ impl ItemMedia {
             self.root.clip_children(clip);
             self.clip_image = clip;
         }
+        self.direction.as_ref().unwrap().prepare(ctx)?;
         self.part.as_ref().unwrap().prepare(ctx)
     }
     pub fn configure(
@@ -266,6 +296,7 @@ impl ItemMedia {
         part.validate(ctx)?;
         ctx.validate_owner(self.id())?;
         part.bindings.clear();
+        bind_direction(ctx, &mut self.root, part, self.direction.as_ref().unwrap())?;
         let variant = props
             .variant_source
             .cloned()
@@ -312,7 +343,7 @@ impl ItemSeparator {
             &State::new(Attributes::default().with("slot", "item-separator")),
         )?;
         self.root.configure(theme, orientation);
-        use gfx_ui::{layout::StyleExt, prelude::*};
+        use gfx_ui::prelude::*;
         self.root.margin_top(px(8.)).margin_bottom(px(8.));
         Ok(())
     }

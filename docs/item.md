@@ -189,6 +189,28 @@ node reference/capture-item-motion.mjs $fixture
 python tools/compare_item_motion.py --executable $fixture
 ```
 
+## Writing direction
+
+Use `LayoutDirectionProvider` to set an Item's writing direction. The original Item flex
+boxes stayed at the renderer's LTR default even inside an RTL provider. Item and its layout
+parts now observe the nearest direction declaration and give it to official Taffy. Changing
+direction moves the media, actions and inline children without changing author order, focus
+ownership or the retained activation handlers. The default installed Nova and Vega recipes
+use their original physical `text-left` declaration on ItemDescription.
+
+The browser oracle exercises the stock `sections` and `link` compositions in Nova and Vega
+light and dark. The native replay compares layout, the focused control, Enter and pointer
+activation during RTL, followed by a live switch back to LTR.
+[Item direction fixture](../tests/fixtures/item-direction-browser.json)
+
+```powershell
+node reference/capture-item-direction.mjs
+cargo test --release --locked --features dx12 --test item_direction
+$env:SHADCN_ITEM_DIRECTION = '1'
+$env:SHADCN_ITEM = 'sections' # Use 'link' for the anchor profile.
+cargo run --release --locked --features dx12 --example items
+```
+
 ## Accepted official Taffy difference
 
 A reduced tree using only official Taffy 0.15.1, without gfx_ui measurement, reproduces this:
