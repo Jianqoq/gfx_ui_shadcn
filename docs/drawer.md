@@ -71,6 +71,10 @@ pointer transaction. Drawer trigger and close hosts register that exclusion auto
   affine basis of its neutral owner. The former translation-only placement leaked the
   parent's scale into the foreground Drawer, including its painted text and pointer
   geometry. The regression covers scale and rotation under the same Portal entry point.
+- DrawerDescription applies the source's `text-balance` using the shared prepared
+  Text layout. Previously it inherited ordinary wrapping and could leave a short
+  last line. The default recipe preserves authored wrap overrides, the source text,
+  and the mounted node when the available width changes.
 
 ## Windows desktop acceptance
 
@@ -88,6 +92,11 @@ largest difference was 0.008789 logical px. The largest sampled RGB channel
 difference was one level. Twelve additional Motion-enabled runs matched 88 settled
 states against the direct-manipulation baseline. The initially open native fixture
 also accepted its Close action before any trigger interaction.
+
+The description regression uses the pinned Chromium line breaks in Nova and Vega.
+It covers the two balanced rows at a 260px width, a single row at 420px, the caller's
+explicit ordinary-wrap override, and returning to the default on the same native part.
+[Chromium description measurements](screenshots/drawer-description-balance.json)
 
 Run `node reference/capture-drawer-touch.mjs`, then
 `pwsh -File tools/capture_drawer_touch.ps1 -Executable <release-example>` and
@@ -109,8 +118,7 @@ The [touch receipt](drawer-touch.json) identifies the Windows executable and cap
 Touch scroll handoff, system pinch handling, virtual-keyboard insets, other platforms
 and per-frame animation comparison remain open. Windows cancels the primary swipe
 when another finger arrives. Pinned Base yields overlapping touch scrolling and
-pinch to the browser. Inter glyph rasterization differs by platform. Native
-description text wraps at ordinary boundaries. The browser also balances wrapped
-lines. The nested rear surface approximates brightness on its fill and uses a
+pinch to the browser. Inter glyph rasterization differs by platform.
+The nested rear surface approximates brightness on its fill and uses a
 discrete height change. A subtree filter and intermediate height comparison remain
 open.

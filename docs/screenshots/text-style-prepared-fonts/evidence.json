@@ -1,0 +1,70 @@
+{
+  "platform": "Windows DX12",
+  "component_base": "2e389480aa3cdcba31d7d0a4c7e43cf69b33b15f",
+  "renderer": "8f60bce6c96ef033a9e00900331490e73ef15891",
+  "cosmic_text": "5ea7aae78611652a6c88ba84d8ef3e3099fb32cf",
+  "browser": "156.0.8078.82",
+  "native_executable_sha256": "140c83fc5f60d35e73ae41728315aaa3eb341ce2c2b09181d4580555dcd47aa3",
+  "capture_source_sha256": {
+    "examples/text_style.rs": "cf62462e2e1fe0eede2d1414c5cb96109c060703f23851436884f8630fc45873",
+    "examples/text_style/scene.rs": "158eccff7559cecf777471720bc80d5b3134aee5d69191c4fb81e8ab70d2db8d",
+    "examples/text_style/capture.rs": "773c300846da5b8ab019502c1e3c36afe97885362c30ec5ad88996f83643cc0f",
+    "tools/compare_text_style.py": "5f12ba582bc82bb8a31ef8297c3fbb10a4a0fd4192e363b7c386dc34ab411800"
+  },
+  "capture_metrics_sha256": {
+    "native-text-style-nova-dark.json": "d3cde7c742fb3bcdc8293da50eb530faabb22e7c1688b345313a8590adb41639",
+    "native-text-style-nova-light.json": "83d7341de2d10ef200320273f4d81549d2fa572ba3439246b5f5f8966580d0dd",
+    "native-text-style-vega-dark.json": "9f0f67903641742832aef737c2afaddbc811f6c5e21447bcbed1c5560242183b",
+    "native-text-style-vega-light.json": "163987cd2179d0146caf5e8558df221be1fa23057a19eb300576250740a6de42"
+  },
+  "comparison_images_sha256": {
+    "docs/screenshots/browser-text-style-nova-light-child.png": "9771e7239adb58b5a72246dd2604823e7456cfe3229ec28a9d9b0818b3d24480",
+    "docs/screenshots/text-style-prepared-fonts/native-nova-light-28px.png": "f968c95208fe663d7c3516d6894e67995bd123eac354cbde523ca90fa4716d9b"
+  },
+  "comparison": {
+    "profiles": 4,
+    "retained_phases": 48,
+    "part_boxes_per_condition": 288,
+    "text_rows_per_condition": 96,
+    "max_box_delta": 0.0,
+    "default_auto_max_ink_width_delta": 1,
+    "default_auto_ink_bound_passes": true,
+    "worst_default_auto_ink": {
+      "style": "nova",
+      "mode": "light",
+      "phase": "initial",
+      "part": "label",
+      "native_width": 83,
+      "default_browser_width": 82
+    },
+    "default_auto_ink_by_font_size": {
+      "14.0": {
+        "rows": 36,
+        "max_width_delta": 1
+      },
+      "16.0": {
+        "rows": 28,
+        "max_width_delta": 1
+      },
+      "18.0": {
+        "rows": 16,
+        "max_width_delta": 1
+      },
+      "24.0": {
+        "rows": 8,
+        "max_width_delta": 1
+      },
+      "28.0": {
+        "rows": 8,
+        "max_width_delta": 1
+      }
+    },
+    "optical_none_control_max_ink_width_delta": 12,
+    "actual_font_sets": 96,
+    "serif_font_sets": 24,
+    "reference_sha256": "df9b8c12843066e4accf4801e594bb1f6d98edde2c16efe3191723e8525d5960",
+    "optical_none_reference_sha256": "9336ff779c4e127610885562b94cb545d7a8f53ca64ac31cdf63cc0ace5b98bf",
+    "scope": "Retained identity, sparse declarations, root/descendant size inheritance, small-size leading, palette and font-family selection compared with default source. Ink bounds are gated against default optical-auto. The separately labelled optical-none condition is retained to measure the effect of selecting the optical instances.",
+    "not_claimed": "Exact glyph raster equality, arbitrary optical coordinates, and broader script/platform fallback."
+  }
+}

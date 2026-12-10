@@ -218,14 +218,16 @@ impl Scene {
                 Some(Brush::Solid(color)) => [color.r, color.g, color.b],
                 _ => return Err(anyhow::anyhow!("Example expects solid resolved text ink").into()),
             };
-            let mut faces = std::collections::BTreeSet::new();
-            for run in buffer.layout_runs() {
-                for glyph in run.glyphs {
-                    if let Some(face) = ctx.font_system.db().face(glyph.font_id) {
-                        faces.insert((face.families[0].0.clone(), face.post_script_name.clone()));
-                    }
-                }
-            }
+            let faces = text
+                .with_prepared_layout(|layout| {
+                    layout
+                        .runs()
+                        .flat_map(|run| run.glyphs)
+                        .filter_map(|glyph| ctx.font_system.db().face(glyph.font_id))
+                        .map(|face| (&face.families[0].0, &face.post_script_name))
+                        .collect::<std::collections::BTreeSet<_>>()
+                })
+                .unwrap_or_default();
             let fonts: Vec<_> = faces.into_iter().map(|(family, post_script)|
                 serde_json::json!({"family":family,"post_script":post_script})).collect();
             rows.push(serde_json::json!({

@@ -56,6 +56,7 @@ control, control_digest = reference("-optical-none", "optical-none")
 phases = boxes = rows = font_sets = serif_font_sets = 0
 maximum = auto_ink_delta = none_ink_delta = 0.
 worst_auto = None
+auto_ink_by_size = {}
 for expected, isolated in zip(source["reports"], control["reports"], strict=True):
     style, mode = expected["style"], expected["mode"]
     assert (style, mode) == (isolated["style"], isolated["mode"])
@@ -102,25 +103,28 @@ for expected, isolated in zip(source["reports"], control["reports"], strict=True
                     "native_width": native_ink[part], "default_browser_width": auto_ink[part],
                 }
             auto_ink_delta = max(auto_ink_delta, default_error)
+            size = row["font_size"]
+            size_report = auto_ink_by_size.setdefault(size, {"rows": 0, "max_width_delta": 0})
+            size_report["rows"] += 1
+            size_report["max_width_delta"] = max(size_report["max_width_delta"], default_error)
             control_error = abs(native_ink[part] - control_ink[part])
             none_ink_delta = max(none_ink_delta, control_error)
-            # after_prepare can precede lazy shaping. Palette retains a shaped buffer.
-            if name == "palette":
-                assert row["fonts"], (style, mode, name, part, "missing shaped font")
-            if row["fonts"]:
-                families = {
-                    "Inter" if font["family"].startswith("Shadcn Optical ") else font["family"]
-                    for font in row["fonts"]
-                }
-                for condition in (normal, isolated_row):
-                    assert families == {
-                        font["family"] for font in condition["fonts"]
-                    }, (style, mode, name, part, row["fonts"], condition["fonts"])
-                    if row["family"] == "serif":
-                        assert row["fonts"] == condition["fonts"]
+            assert row["fonts"], (style, mode, name, part, "missing prepared glyph fonts")
+            physical_families = {font["family"] for font in row["fonts"]}
+            if row["family"] == "Inter":
+                assert physical_families == {row["face"]}, (style, mode, name, part, row)
+                families = {"Inter"}
+            else:
+                families = physical_families
+            for condition in (normal, isolated_row):
+                assert families == {
+                    font["family"] for font in condition["fonts"]
+                }, (style, mode, name, part, row["fonts"], condition["fonts"])
                 if row["family"] == "serif":
-                    serif_font_sets += 1
-                font_sets += 1
+                    assert row["fonts"] == condition["fonts"]
+            if row["family"] == "serif":
+                serif_font_sets += 1
+            font_sets += 1
             rows += 1
         phases += 1
 
@@ -131,6 +135,7 @@ report = {
     "default_auto_max_ink_width_delta": auto_ink_delta,
     "default_auto_ink_bound_passes": auto_ink_delta <= 2,
     "worst_default_auto_ink": worst_auto,
+    "default_auto_ink_by_font_size": dict(sorted(auto_ink_by_size.items())),
     "optical_none_control_max_ink_width_delta": none_ink_delta,
     "actual_font_sets": font_sets, "serif_font_sets": serif_font_sets,
     "reference_sha256": digest, "optical_none_reference_sha256": control_digest,
@@ -142,11 +147,11 @@ report = {
     ),
     "not_claimed": (
         "Exact glyph raster equality, arbitrary optical coordinates, and broader "
-        "script/platform fallback. Unlisted font sizes use the original Inter family."
+        "script/platform fallback."
     ),
 }
 assert (phases, boxes, rows) == (48, 288, 96), report
-assert font_sets >= 8 and serif_font_sets >= 8, report
+assert (font_sets, serif_font_sets) == (rows, 24), report
 assert report["default_auto_ink_bound_passes"], report
 (args.directory / "text-style-comparison.json").write_text(
     json.dumps(report, indent=2) + "\n", encoding="utf-8"

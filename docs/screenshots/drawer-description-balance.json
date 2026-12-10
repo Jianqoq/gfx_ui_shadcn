@@ -1,0 +1,66 @@
+{
+  "browser": "158.0.8127.108",
+  "upstream": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "source_sha256": {
+    "upstream/base/drawer.tsx": "7180299dff3cc1659ab75130f0521ba485e18b38625b904e1da4049f23479060",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/drawer.tsx": "7dcb0ac5521fa8690a20d4e2f85cd601a7c049e2fe40e25867607d2c90419333"
+  },
+  "scope": "Rendered DrawerDescription inside the actual pinned Drawer. The fixture sets the description copy and width, and toggles the CSS text-wrap-style override. DOM ranges assign each word to its painted row.",
+  "profiles": [
+    "nova/light",
+    "nova/dark",
+    "vega/light",
+    "vega/dark"
+  ],
+  "identical_across_profiles": [
+    {
+      "name": "narrow",
+      "width": 260,
+      "height": 40,
+      "wrap": "balance",
+      "font": "14px / 20px Inter, sans-serif",
+      "lineHeight": "20px",
+      "rows": [
+        "No tasks to show right now.",
+        "Add a task to get started."
+      ]
+    },
+    {
+      "name": "wide",
+      "width": 420,
+      "height": 20,
+      "wrap": "balance",
+      "font": "14px / 20px Inter, sans-serif",
+      "lineHeight": "20px",
+      "rows": [
+        "No tasks to show right now. Add a task to get started."
+      ]
+    },
+    {
+      "name": "auto",
+      "width": 260,
+      "height": 40,
+      "wrap": "auto",
+      "font": "14px / 20px Inter, sans-serif",
+      "lineHeight": "20px",
+      "rows": [
+        "No tasks to show right now. Add a task",
+        "to get started."
+      ]
+    },
+    {
+      "name": "restore",
+      "width": 260,
+      "height": 40,
+      "wrap": "balance",
+      "font": "14px / 20px Inter, sans-serif",
+      "lineHeight": "20px",
+      "rows": [
+        "No tasks to show right now.",
+        "Add a task to get started."
+      ]
+    }
+  ]
+}

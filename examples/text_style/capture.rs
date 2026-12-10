@@ -28,6 +28,8 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         }
         ui.move_mouse((460., 280.)).await?;
         ui.wait_until_idle(Duration::from_secs(5)).await?;
+        // after_prepare precedes layout. Read the settled glyphs on the following frame.
+        ui.render_frame().await?;
         let snapshot = ui.semantics_snapshot().await?;
         for (id, node) in &retained {
             anyhow::ensure!(snapshot.unique_node_by_automation_id(id).unwrap().id == *node);
@@ -42,6 +44,12 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         let mut rows: Vec<serde_json::Value> = serde_json::from_str(metrics)?;
         anyhow::ensure!(rows.len() == 2);
         for row in &mut rows {
+            anyhow::ensure!(
+                row["fonts"]
+                    .as_array()
+                    .is_some_and(|fonts| !fonts.is_empty()),
+                "{phase}: missing prepared glyph fonts: {row}"
+            );
             let title = row["part"] == "title";
             anyhow::ensure!(row["family"] == if custom { "serif" } else { "Inter" });
             anyhow::ensure!(row["weight"] == if custom { 700 } else { 500 });

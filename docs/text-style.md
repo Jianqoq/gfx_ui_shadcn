@@ -114,44 +114,43 @@ the palette. Size cycles 18px, 24px, an explicit 28px descendant, the small Card
 [Scene](../examples/text_style/scene.rs) ·
 [Regressions](../tests/root_text_overrides.rs) ·
 [Official browser reference](../reference/text-style.tsx) ·
-[Comparison report](text-style-comparison.json)
+[Windows DX12 comparison report](screenshots/text-style-prepared-fonts/evidence.json)
 
 Four Nova/Vega light/dark profiles cover 48 retained states, 288 part boxes and 96
-text rows **per browser condition**. Default-source font declarations, line heights,
-resolved color and full-width part/text geometry match, with zero box difference.
-Sixty-six available shaped font-family sets and ten retained serif PostScript
-records match. Native after_prepare can precede lazy shaping, so the retained
-palette state must expose actual font IDs; other available records are checked too.
+text rows per browser condition. Font declarations, line heights, resolved color
+and full-width part/text geometry match exactly. The default browser's optical-auto
+reference differs by at most one physical pixel in horizontal ink width at every
+tested size from 14px to 28px. The separate optical-none control differs by up to 12px.
 
-The original generic-family bug selected Agency FB for serif. Shared native font
-initialization now preserves available mappings and independently repairs missing
-aliases. Actual native and browser serif faces agree on Times New Roman.
+The recorder reads the prepared glyph rows on the frame after layout settles.
+The comparator requires a physical font for every row. All 72 Inter rows used
+their intended original or optical face, and all 24 serif rows matched the
+browser's Times New Roman PostScript face. The old recorder could see an empty
+source buffer before lazy shaping and therefore had only partial face coverage.
 
-Default optical-auto glyph widths remain different: this expanded matrix measures
-up to 14px at 28px Inter. The unmodified source PNGs and measurements are retained.
-A separately labelled, authored optical-none condition matches the current official
-Cosmic Text axis support and has at most 2px of ink-width difference. The comparator
-reports both results and explicitly records default-auto ink fidelity as false.
-See [the upstream optical-size boundary](cosmic-text-optical-sizing.md).
-The matched condition does not establish default font parity or glyph-raster equality.
+[Native 28px title](screenshots/text-style-prepared-fonts/native-nova-light-28px.png) ·
+[Default Chromium 28px title](screenshots/browser-text-style-nova-light-child.png)
+
+The original generic-family bug selected Agency FB for serif. Shared font
+initialization preserves available aliases and repairs each missing alias separately.
+The [original optical sizing report](text-style-comparison.json) retains the
+earlier 14px width difference at 28px before the native Inter optical faces shipped.
+[Inter optical sizing and reproduction](cosmic-text-optical-sizing.md)
+
+## Earlier typography checkpoints
 
 The typography checkpoint at SDK `df44bdacc56f5562fdca6264df6d720bd4ed2968` passed
-1,744 SDK tests and 1,155 component tests. The current SDK
-`99dbb6b8776418bef8e82731a4f3b1bdb7f00515` adds the independent readable numeric value
-channel; its release gate passes 1,751 tests with two existing ignores. The component
-workspace now passes 1,158 tests in 104 suites with five existing ignores, including the
-independent copied-source consumer. Documentation tests, formatting and strict all-target
-release Clippy pass.
+1,744 SDK tests and 1,155 component tests. SDK
+`99dbb6b8776418bef8e82731a4f3b1bdb7f00515` subsequently added the independent readable
+numeric value channel. That release gate passed 1,751 SDK tests with two ignores and
+1,158 component tests in 104 suites with five ignores. Documentation tests,
+formatting and strict all-target Release Clippy passed.
 
 The typography checkpoint also re-ran Kbd's four real windows (104 boxes within 0.031250px,
 eight non-square icon viewports matching painted bounds exactly) and Code Block's
 24 scenes / 50 states (302 bounds within 0.007812px; 41 screenshot pairs). These retained
 captures identify that checkpoint's exact inputs; a later SDK pin does not relabel them.
-The current SDK is separately checked against 24 actual Code Block windows / 48 states,
+SDK `99dbb6b8` was separately checked against 24 actual Code Block windows / 48 states,
 292 bounds and 40 image pairs in [this report](code-block-native-current.json). Its two
 clipboard-writing states were omitted to preserve the user's existing image/rich data;
 the older complete Copy/expiry evidence remains associated with its original revision.
-The complete registry, broader fallback, remaining component recipes and App migration
-remain in progress.
-
-![Native authored root text](screenshots/native-text-style-nova-light-styled.png)

@@ -2,16 +2,18 @@ use gfx_ui_shadcn::{
     drawer::*,
     gfx_ui::{
         build::{BuildContext, Widget},
-        elements::Rect,
+        elements::{Rect, Text},
         layout::StyleExt,
         macros::component,
         motion::MotionPolicy,
         prelude::*,
         semantics::{AutomationSnapshot, SemanticRole},
         testing::{settled_semantic_snapshot, with_build_context},
+        text::{TextStyle, TextWrapStyle},
         var::{State, StateCell},
     },
-    theme::{FONT_INTER, Theme},
+    style::Style,
+    theme::{FONT_INTER, Mode, Theme},
 };
 use std::{
     cell::{Cell, RefCell},
@@ -53,6 +55,77 @@ fn frame(drawer: &mut Drawer, ctx: &mut BuildContext, size: (f32, f32)) -> Autom
         settled_semantic_snapshot(drawer, ctx, size).unwrap();
     }
     settled_semantic_snapshot(drawer, ctx, size).unwrap()
+}
+
+#[test]
+fn drawer_description_balances_soft_lines_and_allows_an_authored_override() {
+    let source = "No tasks to show right now. Add a task to get started.";
+    let lines = |text: &Text| -> Vec<_> {
+        text.with_prepared_layout(|layout| {
+            layout
+                .runs()
+                .map(|run| {
+                    let start = run.glyphs.iter().map(|glyph| glyph.start).min().unwrap();
+                    let end = run.glyphs.iter().map(|glyph| glyph.end).max().unwrap();
+                    run.text[start..end].trim().to_owned()
+                })
+                .collect()
+        })
+        .unwrap()
+    };
+
+    for style in [Style::Nova, Style::Vega] {
+        with_build_context(|ctx| {
+            ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+            let theme = Theme::new(Mode::Light, style);
+            let drawer: Box<Drawer> = Drawer::build(ctx).unwrap();
+            let mut description = DrawerDescription::build(ctx).unwrap();
+            let id = description.id();
+            description
+                .configure(ctx, &theme, source, &drawer.context())
+                .unwrap();
+            theme.provide_text_style(ctx, id).unwrap();
+            description.root.width(px(260.));
+            let size = (440., 200.);
+            settled_semantic_snapshot(description.as_mut(), ctx, size).unwrap();
+
+            // Measured on the pinned DrawerDescription in Chromium 158 with Inter 14/20.
+            assert_eq!(
+                lines(&description.root),
+                ["No tasks to show right now.", "Add a task to get started."]
+            );
+            assert_eq!(description.root.get_buffer().lines[0].text(), source);
+            assert_eq!(ctx.tree.size(id).unwrap(), (260., 40.));
+
+            ctx.provide_text_style(
+                id,
+                TextStyle {
+                    wrap_style: Some(TextWrapStyle::Auto),
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+            settled_semantic_snapshot(description.as_mut(), ctx, size).unwrap();
+            assert_eq!(
+                lines(&description.root),
+                ["No tasks to show right now. Add a task", "to get started."]
+            );
+
+            ctx.provide_text_style(id, TextStyle::default()).unwrap();
+            description.root.width(px(420.));
+            settled_semantic_snapshot(description.as_mut(), ctx, size).unwrap();
+            assert_eq!(lines(&description.root), [source]);
+            assert_eq!(ctx.tree.size(id).unwrap(), (420., 20.));
+
+            description.root.width(px(260.));
+            settled_semantic_snapshot(description.as_mut(), ctx, size).unwrap();
+            assert_eq!(
+                lines(&description.root),
+                ["No tasks to show right now.", "Add a task to get started."]
+            );
+            assert_eq!(description.id(), id);
+        });
+    }
 }
 
 #[test]

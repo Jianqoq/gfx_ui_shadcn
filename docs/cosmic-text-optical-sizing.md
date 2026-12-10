@@ -19,6 +19,12 @@ ordinary shape and paint paths consume the selected face with the caller's
 weight. Measurement, inline runs, editing and glyph drawing use the same face
 identity. No per-layout font instantiation or dependency fork is needed.
 
+The Windows DX12 recheck with the 1,152-face collection matches all 288 boxes
+in the original 48-state Chromium reference. All 96 text rows, including the
+eight 28px rows, differ by at most one physical pixel in horizontal ink width.
+The measured glyph faces are present for every row, and the optical-none
+control remains separate. [Current comparison and hashes](screenshots/text-style-prepared-fonts/evidence.json)
+
 The renderer registers the collection when initializing the window's font system
 and excludes its aliases from ordinary fallback. The 1,152-face collection
 occupies 4,480,068 bytes, versus 3,584,744 bytes for the earlier six-face asset.
@@ -67,11 +73,11 @@ The default capture uses untouched optical:auto. The second capture explicitly a
 optical:none on the reference application's host and keeps separate filenames, JSON,
 source hashes and screenshots. Native is unchanged between comparisons.
 
-The four profiles contain 48 retained states and 96 text rows per condition. Default
-font declarations and full-width box/line geometry agree exactly. Default Inter ink
-width differs by 9px in the 24px title case; the maximum is 14px in the 28px title.
-The latter native width is 224px and default browser width 210px. Disabling browser
-optical sizing reduces the matrix's maximum ink-width difference to 2px.
+The four original profiles contained 48 retained states and 96 text rows per condition.
+Default font declarations and full-width box/line geometry agreed exactly. Before native
+optical sizing, Inter ink width differed by 9px in the 24px title and 14px in the 28px
+title. The latter painted 224px natively and 210px in default Chromium. On that
+native baseline, disabling browser optical sizing reduced the maximum difference to 2px.
 
 Chromium reports Inter-24pt-Medium / Inter-28pt-Medium for the enlarged default source
 text, while native retains the underlying Inter-Regular font ID. Those names alone
@@ -97,14 +103,13 @@ On the original native font path, the matched optical-none condition isolated
 component leading and is labelled in the
 report. It is not evidence that default optical-auto font parity is complete.
 `text-style-comparison.json` preserves `default_auto_ink_bound_passes: false`.
-The existing [Empty evidence](empty.md) independently records this same upstream
-boundary. Broader font/raster review and the full registry remain in progress.
+The earlier [Empty evidence](empty.md) independently recorded the same upstream boundary.
 
 [Default browser, 24px](screenshots/browser-text-style-nova-light-resized.png) ·
 [Explicit optical-none, 24px](screenshots/browser-text-style-optical-none-nova-light-resized.png) ·
 [Actual native, 24px](screenshots/native-text-style-nova-light-resized.png)
 
-## Current-version revalidation — 2026-11-08
+## Earlier revalidation — 2026-11-08
 
 The exact published component 7397bff4cfa348cfd3933f7404d6f754cc3926f4 and renderer
 ad2421602bdffedea2c48f9020eeb24ad60aebda reproduce the gap in four fresh native windows.
@@ -121,7 +126,7 @@ supply the missing coordinate. Neither the pinned dependency nor the official fo
 [The current source/executable-bound evidence](screenshots/text-style-current-native.json)
 preserves the new native captures separately from earlier checkpoint reports. The red acceptance
 command is the regular comparison followed by requiring default_auto_ink_bound_passes to be true;
-it currently fails with the native 224px / browser 210px title. The ordinary comparator retains
+it failed at that revision with the native 224px / browser 210px title. The comparator retains
 both independent browser conditions rather than accepting optical-none as the default source.
 
 ## Official API and issue recheck — 2026-11-09

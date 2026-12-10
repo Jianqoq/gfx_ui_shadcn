@@ -22,7 +22,7 @@ use gfx_ui::{
     prelude::*,
     props::BorderRadius,
     semantics::SemanticRole,
-    text::{TextAlign, TextStyle, TextWeight},
+    text::{TextAlign, TextStyle, TextWeight, TextWrapStyle},
     var::{State, StateCell},
 };
 
@@ -339,6 +339,17 @@ impl<const TITLE: bool> DrawerText<TITLE> {
                 "drawer-description"
             },
         )?);
+        if !TITLE {
+            // The official description balances legal soft breaks. Use the shared text
+            // policy as a recipe so an authored description style still takes precedence.
+            ctx.provide_default_text_style(
+                self.id(),
+                TextStyle {
+                    wrap_style: Some(TextWrapStyle::Balance),
+                    ..Default::default()
+                },
+            )?;
+        }
         self.bindings.attach(ctx, self.id())
     }
     pub fn configure<P: Clone + 'static>(
