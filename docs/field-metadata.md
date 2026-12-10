@@ -44,6 +44,28 @@ checks that a caller's replacement slot wins on a rendered part and cannot reviv
 Fresh Windows captures passed the existing Nova and Vega matrix in both color modes, with 36
 interaction states, 108 pointer attempts and four Tab and Enter sequences.
 
+## Description spacing
+
+Use `DescriptionPosition::default()` for the source recipe. The old position hint was fixed at
+configuration time, so showing or clearing a validation message could leave the description
+with the wrong top margin.
+
+The automatic recipe reads committed source siblings. A preceding element with
+`data-variant="legend"` gives a −6px top margin. The second-to-last description otherwise gets
+−4px, and other positions use 0px. Elements hidden with display styling still count as
+siblings. A FieldError that returns no content is absent from that count. The FieldSet's
+anonymous native content wrapper preserves the legend and description's source adjacency.
+
+The automatic margin resolves existing siblings during widget preparation and rechecks
+committed changes before layout. It only updates when source structure or attributes change.
+A caller's later margin setter owns the layout property. The browser capture records 12 spacing
+states across Nova and Vega, including live legend variants and the FieldSet case.
+[Browser results](../tests/fixtures/field-slots-browser.json)
+
+The Nova and Vega Windows examples now use the automatic position. Both passed the
+label activation, disabled fieldset and responsive resize sequences. Their 88 captured
+layout coordinates match the earlier explicit-position baseline.
+
 ## Evidence
 
 The independent reference/field-metadata.tsx scene uses unchanged, pinned official

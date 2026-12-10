@@ -64,5 +64,127 @@
       "separatorContent": "false",
       "gapWithoutError": 8
     }
+  ],
+  "descriptionSpacing": [
+    {
+      "style": "nova",
+      "step": "last",
+      "legend": false,
+      "error": false,
+      "trailing": false,
+      "marginTop": 0,
+      "gap": 8,
+      "fieldsetGap": 6
+    },
+    {
+      "style": "nova",
+      "step": "penultimate",
+      "legend": false,
+      "error": true,
+      "trailing": false,
+      "marginTop": -4,
+      "gap": 4,
+      "fieldsetGap": 6
+    },
+    {
+      "style": "nova",
+      "step": "middle",
+      "legend": false,
+      "error": true,
+      "trailing": true,
+      "marginTop": 0,
+      "gap": 8,
+      "fieldsetGap": 6
+    },
+    {
+      "style": "nova",
+      "step": "legend-middle",
+      "legend": true,
+      "error": true,
+      "trailing": true,
+      "marginTop": -6,
+      "gap": 2,
+      "fieldsetGap": 0
+    },
+    {
+      "style": "nova",
+      "step": "legend-penultimate",
+      "legend": true,
+      "error": true,
+      "trailing": false,
+      "marginTop": -6,
+      "gap": 2,
+      "fieldsetGap": 0
+    },
+    {
+      "style": "nova",
+      "step": "legend-last",
+      "legend": true,
+      "error": false,
+      "trailing": false,
+      "marginTop": -6,
+      "gap": 2,
+      "fieldsetGap": 0
+    },
+    {
+      "style": "vega",
+      "step": "last",
+      "legend": false,
+      "error": false,
+      "trailing": false,
+      "marginTop": 0,
+      "gap": 12,
+      "fieldsetGap": 12
+    },
+    {
+      "style": "vega",
+      "step": "penultimate",
+      "legend": false,
+      "error": true,
+      "trailing": false,
+      "marginTop": -4,
+      "gap": 8,
+      "fieldsetGap": 12
+    },
+    {
+      "style": "vega",
+      "step": "middle",
+      "legend": false,
+      "error": true,
+      "trailing": true,
+      "marginTop": 0,
+      "gap": 12,
+      "fieldsetGap": 12
+    },
+    {
+      "style": "vega",
+      "step": "legend-middle",
+      "legend": true,
+      "error": true,
+      "trailing": true,
+      "marginTop": -6,
+      "gap": 6,
+      "fieldsetGap": 6
+    },
+    {
+      "style": "vega",
+      "step": "legend-penultimate",
+      "legend": true,
+      "error": true,
+      "trailing": false,
+      "marginTop": -6,
+      "gap": 6,
+      "fieldsetGap": 6
+    },
+    {
+      "style": "vega",
+      "step": "legend-last",
+      "legend": true,
+      "error": false,
+      "trailing": false,
+      "marginTop": -6,
+      "gap": 6,
+      "fieldsetGap": 6
+    }
   ]
 }

@@ -87,7 +87,7 @@ impl Email {
         self.description.configure(
             theme,
             "Used for important account updates.",
-            DescriptionPosition::BeforeFinalSibling,
+            DescriptionPosition::default(),
         );
         self.error.configure(
             ctx,
@@ -177,7 +177,7 @@ impl Notification {
         self.copy.description.configure(
             theme,
             "Receive occasional product news.",
-            DescriptionPosition::Normal,
+            DescriptionPosition::default(),
         );
         Ok(())
     }
@@ -313,7 +313,7 @@ impl Security {
         self.copy.description.configure(
             theme,
             "Keep account protection enabled.",
-            DescriptionPosition::Normal,
+            DescriptionPosition::default(),
         );
         Ok(())
     }
@@ -471,7 +471,7 @@ impl Panel {
                 description.configure(
                     &t,
                     "Choose how your account appears.",
-                    DescriptionPosition::AfterLegend,
+                    DescriptionPosition::default(),
                 );
                 Ok(())
             })?;

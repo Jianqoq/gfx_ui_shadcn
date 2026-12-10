@@ -2,18 +2,25 @@
 mod font_context;
 use font_context::with_fonts as with_build_context;
 use gfx_ui_shadcn::{
+    data::{Attributes, DataAttributes},
     field::{
         ControlKind, DescriptionPosition, Field, FieldContent, FieldContext, FieldDescription,
         FieldError, FieldErrorState, FieldGroup, FieldGroupContext, FieldLabel, FieldLabelProps,
         FieldProps, FieldSet, FieldState, FieldTextProps, GroupKind, LegendVariant, Orientation,
     },
     gfx_ui::{
-        build::Widget, elements::Rect, layout::StyleExt, macros::component, prelude::*,
-        semantics::SemanticRole, testing::semantic_snapshot,
+        build::Widget,
+        elements::Rect,
+        layout::StyleExt,
+        macros::component,
+        prelude::*,
+        semantics::SemanticRole,
+        testing::{semantic_snapshot, settled_semantic_snapshot},
+        var::State,
     },
     input::{Input, InputEvents, InputProps},
     style::Style,
-    theme::Theme,
+    theme::{Mode, Theme},
 };
 #[component(hierarchy:root {label input description error})]
 struct Email {
@@ -63,11 +70,8 @@ impl Email {
         self.label
             .link()
             .connect_text_input(ctx, &mut *self.input)?;
-        self.description.configure(
-            theme,
-            "Account updates",
-            DescriptionPosition::BeforeFinalSibling,
-        );
+        self.description
+            .configure(theme, "Account updates", DescriptionPosition::default());
         self.error.configure(
             ctx,
             theme,
@@ -110,6 +114,136 @@ fn field_parts_compose_directly_in_an_external_native_hierarchy_with_browser_geo
         assert_eq!(input.invalid, Some(true));
     });
 }
+
+#[component(hierarchy:field {preceding description error trailing})]
+struct DescriptionSpacing {
+    #[child]
+    field: Field,
+    #[child]
+    preceding: DataAttributes<Rect>,
+    #[child]
+    description: FieldDescription,
+    #[child]
+    error: FieldError,
+    #[child]
+    trailing: FieldError,
+}
+
+#[test]
+fn field_description_source_spacing_matches_committed_browser_siblings() {
+    let report: serde_json::Value =
+        serde_json::from_str(include_str!("fixtures/field-slots-browser.json")).unwrap();
+    let phases = report["descriptionSpacing"].as_array().unwrap();
+    assert_eq!(phases.len(), 12);
+    for (style_name, style, base_gap) in [("nova", Style::Nova, 8.0), ("vega", Style::Vega, 12.0)] {
+        with_build_context(|ctx| {
+            let theme = Theme::new(Mode::Light, style);
+            let mut scene = DescriptionSpacing::build(ctx).unwrap();
+            scene
+                .field
+                .configure(&theme, &FieldState::default(), FieldProps::default());
+            scene.preceding.height(px(12.0));
+            let metadata = State::new(Attributes::default());
+            scene.preceding.configure(ctx, &metadata).unwrap();
+            scene.description.configure(
+                &theme,
+                "Use a work email.",
+                DescriptionPosition::default(),
+            );
+            let feedback = FieldErrorState::default();
+            let hidden = FieldErrorState::default();
+            scene.error.configure(ctx, &theme, &feedback).unwrap();
+            scene.trailing.configure(ctx, &theme, &hidden).unwrap();
+            // Like display:none, a painted-out element still participates while rendered.
+            scene.trailing.visible(false);
+
+            let mut fieldset = FieldSet::build(ctx).unwrap();
+            fieldset.configure(&theme, None, GroupKind::Default);
+            fieldset.legend.automation_id("fieldset-legend");
+            let caption_theme = theme.clone();
+            fieldset
+                .content
+                .handle()
+                .push_with::<FieldDescription, _>(move |description, _| {
+                    description.configure(
+                        &caption_theme,
+                        "Choose your profile settings.",
+                        DescriptionPosition::default(),
+                    );
+                    description.automation_id("fieldset-help");
+                    Ok(())
+                })
+                .unwrap();
+
+            let description_id = scene.description.id();
+            let gap = |scene: &DescriptionSpacing| {
+                let previous = scene.preceding.get_base().world_bounds();
+                let description = scene.description.get_base().world_bounds();
+                description.y0 - previous.y1
+            };
+            let errors = |show| {
+                if show {
+                    vec![Some("Required".to_owned())]
+                } else {
+                    vec![]
+                }
+            };
+            for phase in phases.iter().filter(|phase| phase["style"] == style_name) {
+                metadata.set(if phase["legend"] == true {
+                    Attributes::default().with("variant", "legend")
+                } else {
+                    Attributes::default()
+                });
+                feedback.errors.set(errors(phase["error"] == true));
+                hidden.errors.set(errors(phase["trailing"] == true));
+                settled_semantic_snapshot(&mut *scene, ctx, (320.0, 200.0)).unwrap();
+                let expected = phase["gap"].as_f64().unwrap();
+                assert!(
+                    (gap(&scene) - expected).abs() < 0.03,
+                    "{style_name}/{}: native gap {}, browser {expected}",
+                    phase["step"],
+                    gap(&scene)
+                );
+                assert_eq!(scene.description.id(), description_id);
+
+                let variant = if phase["legend"] == true {
+                    LegendVariant::Legend
+                } else {
+                    LegendVariant::Label
+                };
+                fieldset.legend.configure(&theme, "Profile", variant);
+                let snapshot =
+                    settled_semantic_snapshot(&mut *fieldset, ctx, (320.0, 200.0)).unwrap();
+                let legend = snapshot
+                    .unique_node_by_automation_id("fieldset-legend")
+                    .unwrap()
+                    .bounds;
+                let help = snapshot
+                    .unique_node_by_automation_id("fieldset-help")
+                    .unwrap()
+                    .bounds;
+                let expected = phase["fieldsetGap"].as_f64().unwrap();
+                let actual = f64::from(help.y - legend.y - legend.height);
+                assert!(
+                    (actual - expected).abs() < 0.03,
+                    "{style_name}/{}: native legend gap {actual}, browser {expected}",
+                    phase["step"],
+                );
+            }
+
+            scene.description.margin_top(px(7.0));
+            feedback.errors.set(errors(true));
+            settled_semantic_snapshot(&mut *scene, ctx, (320.0, 200.0)).unwrap();
+            assert_eq!(gap(&scene), base_gap + 7.0);
+            scene
+                .description
+                .configure(&theme, "Use a work email.", DescriptionPosition::Normal);
+            settled_semantic_snapshot(&mut *scene, ctx, (320.0, 200.0)).unwrap();
+            assert_eq!(gap(&scene), base_gap);
+        });
+    }
+}
+
 #[component(hierarchy:root {label input})]
 struct Responsive {
     #[child]

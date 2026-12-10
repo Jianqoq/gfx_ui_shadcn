@@ -56,8 +56,35 @@ try {
   }
 
   const output = path.resolve(root, "../tests/fixtures/field-slots-browser.json")
-  await fs.writeFile(output, JSON.stringify({ browser: browser.version(), states }, null, 2) + "\n")
-  console.log(`Captured ${states.length} official Field source states`)
+  const descriptionSpacing = []
+  const spacingCases = [
+    { step: "last", legend: false, error: false, trailing: false },
+    { step: "penultimate", legend: false, error: true, trailing: false },
+    { step: "middle", legend: false, error: true, trailing: true },
+    { step: "legend-middle", legend: true, error: true, trailing: true },
+    { step: "legend-penultimate", legend: true, error: true, trailing: false },
+    { step: "legend-last", legend: true, error: false, trailing: false },
+  ]
+  for (const style of ["nova", "vega"]) {
+    await page.goto(`http://127.0.0.1:4236/field-slots.html?style=${style}`)
+    await page.waitForFunction(() => typeof window.setFieldDescriptionSpacing === "function")
+    for (const scenario of spacingCases) {
+      await page.evaluate((scenario) => window.setFieldDescriptionSpacing(scenario), scenario)
+      await page.locator(`[data-step="${scenario.step}"]`).waitFor()
+      const geometry = await page.getByTestId("spacing-description").evaluate((node) => {
+        const fieldsetHelp = document.querySelector('[data-testid="fieldset-description"]')
+        const legend = document.querySelector('[data-testid="spacing-legend"]')
+        return {
+          marginTop: parseFloat(getComputedStyle(node).marginTop),
+          gap: node.getBoundingClientRect().top - node.previousElementSibling.getBoundingClientRect().bottom,
+          fieldsetGap: fieldsetHelp.getBoundingClientRect().top - legend.getBoundingClientRect().bottom,
+        }
+      })
+      descriptionSpacing.push({ style, ...scenario, ...geometry })
+    }
+  }
+  await fs.writeFile(output, JSON.stringify({ browser: browser.version(), states, descriptionSpacing }, null, 2) + "\n")
+  console.log(`Captured ${states.length} official Field source states and ${descriptionSpacing.length} spacing states`)
 } finally {
   await browser?.close()
   await server.close()

@@ -8,6 +8,7 @@ use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
     elements::{DynChildren, Rect, Text},
+    ids::ElementId,
     layout::StyleExt,
     lib::taffy::{Display, LengthPercentageAuto},
     macros::component,
@@ -16,6 +17,7 @@ use gfx_ui::{
     text::{TextAlign, TextColorReading, TextColorScope, TextLineHeight, TextStyle, TextWeight},
     var::{State, StateCell},
 };
+use std::{cell::Cell, rc::Rc};
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum LegendVariant {
     #[default]
@@ -24,9 +26,14 @@ pub enum LegendVariant {
 }
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum DescriptionPosition {
+    /// Resolve the source's margin from surrounding elements.
     #[default]
+    Auto,
+    /// Use a zero top margin, independent of surrounding elements.
     Normal,
+    /// Use the penultimate-child margin explicitly.
     BeforeFinalSibling,
+    /// Use the adjacent-legend margin explicitly.
     AfterLegend,
 }
 #[derive(Default)]
@@ -257,7 +264,7 @@ impl FieldTitle {
             .gap(px(8.0));
     }
 }
-#[component(hierarchy:root {text content},initialize:initialize)]
+#[component(hierarchy:root {text content},initialize:initialize,prepare:prepare)]
 pub struct FieldDescription {
     #[default(None)]
     labelable: Option<super::labelable::Member>,
@@ -273,6 +280,8 @@ pub struct FieldDescription {
     typography: Typography,
     #[default(None)]
     _slot: Option<data::Provider>,
+    #[default(None)]
+    spacing: Option<Rc<DescriptionSpacing>>,
 }
 impl FieldDescription {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -287,8 +296,14 @@ impl FieldDescription {
             super::labelable::Role::Message,
             false,
         )?);
+        self.spacing = Some(DescriptionSpacing::attach(ctx, self.root.as_ref())?);
         self.typography.attach(ctx, self.id())?;
         self.bindings.attach(ctx, self.id())
+    }
+
+    fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.spacing.as_ref().unwrap().refresh(ctx)?;
+        Ok(())
     }
 
     /// Render Base Field.Description and publish it to the nearest Field scope.
@@ -316,16 +331,20 @@ impl FieldDescription {
             Display::None
         });
         self.bindings.clear();
+        let spacing = self.spacing.as_ref().unwrap();
+        spacing.automatic.set(position == DescriptionPosition::Auto);
         self.root
             .color(Color::TRANSPARENT)
             .flex_direction(flex_column())
             .semantic_role(SemanticRole::Label)
-            .accessible_name(text)
-            .margin_top(px(match position {
-                DescriptionPosition::Normal => 0.0,
-                DescriptionPosition::BeforeFinalSibling => -4.0,
-                DescriptionPosition::AfterLegend => -6.0,
-            }));
+            .accessible_name(text);
+        match position {
+            // Mutate the bound value after sibling changes; a later caller setter owns the margin.
+            DescriptionPosition::Auto => self.root.margin_top(&spacing.margin),
+            DescriptionPosition::Normal => self.root.margin_top(px(0.0)),
+            DescriptionPosition::BeforeFinalSibling => self.root.margin_top(px(-4.0)),
+            DescriptionPosition::AfterLegend => self.root.margin_top(px(-6.0)),
+        };
         self.text
             .text(text.to_owned())
             .visible(!text.is_empty())
@@ -350,4 +369,85 @@ impl FieldDescription {
             .flex_direction(flex_row())
             .flex_wrap(gfx_ui::lib::taffy::FlexWrap::Wrap);
     }
+}
+
+struct DescriptionSpacing {
+    owner: ElementId,
+    source: data::Reading,
+    automatic: Cell<bool>,
+    margin: StateCell<LengthPercentageAuto>,
+    prepared: Cell<Option<(u64, u64)>>,
+}
+
+impl DescriptionSpacing {
+    fn attach(ctx: &mut BuildContext, root: &impl Widget) -> gfx_ui::errors::Result<Rc<Self>> {
+        let spacing = Rc::new(Self {
+            owner: root.id(),
+            source: data::Reading::new(ctx, Rc::downgrade(&root.get_base().get_redraw_signal())),
+            automatic: Cell::new(false),
+            margin: StateCell::new(LengthPercentageAuto::length(0.0)),
+            prepared: Cell::new(None),
+        });
+        let live = Rc::downgrade(&spacing);
+        // A dynamic sibling can commit after this part prepares. Recheck before layout so
+        // selectors and the measured spacing use the same committed source tree.
+        ctx.on_layout_inputs_prepared(root.id(), move |ctx| {
+            live.upgrade().map_or(Ok(false), |spacing| {
+                spacing.refresh(ctx).map_err(Into::into)
+            })
+        })?;
+        Ok(spacing)
+    }
+
+    fn refresh(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<bool> {
+        if !self.automatic.get() {
+            return Ok(false);
+        }
+        let key = (ctx.tree.structure_generation(), self.source.revision());
+        if self.prepared.get() == Some(key) {
+            return Ok(false);
+        }
+        let next = LengthPercentageAuto::length(description_margin(ctx, &self.source, self.owner)?);
+        self.prepared.set(Some(key));
+        if self.margin.get_val() == next {
+            return Ok(false);
+        }
+        self.margin.set(next);
+        Ok(true)
+    }
+}
+
+fn description_margin(
+    ctx: &BuildContext,
+    source: &data::Reading,
+    id: ElementId,
+) -> gfx_ui::errors::Result<f32> {
+    let Some(parent) = source.source_parent(ctx, id)? else {
+        return Ok(0.0);
+    };
+    let mut previous = None;
+    let mut found = false;
+    let mut following = 0;
+    source.visit_source_children(ctx, parent, |sibling| {
+        if found {
+            following += 1;
+        } else if sibling == id {
+            found = true;
+        } else {
+            previous = Some(sibling);
+        }
+    })?;
+    if !found {
+        return Ok(0.0);
+    }
+    // The measured adjacent-legend selector outranks :nth-last-child(2) and :last-child.
+    Ok(
+        if previous.is_some_and(|sibling| source.matches(ctx, sibling, "variant", "legend")) {
+            -6.0
+        } else if following == 1 {
+            -4.0
+        } else {
+            0.0
+        },
+    )
 }
