@@ -6,6 +6,7 @@ pub use gfx_ui::platform::file_dialog::OpenFileOptions;
 pub use crate::text_field::{
     DEFAULT_INPUT_COLUMNS, InputType, TextFieldEvents as InputEvents, TextFieldProps as InputProps,
     TextFieldState as InputState, TextKeyHandler, TextKeyInput,
+    TextSubmitHandler as InputSearchHandler,
 };
 use crate::{
     form::{Control, FormControl},
@@ -57,6 +58,27 @@ impl Input {
     ) -> gfx_ui::errors::Result<()> {
         self.root
             .configure(ctx, theme, state, props, events, Mode::for_input(kind))
+    }
+
+    /// A search input with a handler for Enter and accepted pointer or Escape clears.
+    /// Ordinary edits continue to report through `events.on_change`.
+    pub fn configure_search(
+        self: &mut Box<Self>,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        state: &InputState,
+        props: InputProps<'_>,
+        events: InputEvents,
+        on_search: InputSearchHandler,
+    ) -> gfx_ui::errors::Result<()> {
+        self.root.configure_editor(
+            ctx,
+            theme,
+            state,
+            props,
+            events,
+            (Mode::for_input(InputType::Search), Some(on_search)),
+        )
     }
 }
 

@@ -1,5 +1,5 @@
 //! Native pointer, keyboard, IME and command routing into one retained editor.
-use super::{Editor, Mode, TextChangeReason, geometry::Geometry};
+use super::{Editor, InputType, Mode, TextChangeReason, TextSubmitHandler, geometry::Geometry};
 use crate::bindings::Bindings;
 use gfx_ui::{
     Command, Shortcut,
@@ -16,6 +16,7 @@ pub(super) fn install(
     scope: &Bindings,
     geometry: &Rc<Geometry>,
     mode: Mode,
+    on_search: Option<TextSubmitHandler>,
 ) -> gfx_ui::errors::Result<()> {
     let model = geometry.model.clone();
     let state = &model.state;
@@ -83,6 +84,7 @@ pub(super) fn install(
     let edit = model.clone();
     let g = geometry.clone();
     let control_id = root.id();
+    let search = mode == Mode::Typed(InputType::Search);
     root.on_keyboard_input(ctx, move |e, modifiers| {
         if e.event.state != ElementState::Pressed
             || !edit.active.get_val()
@@ -160,15 +162,25 @@ pub(super) fn install(
                 edit.delete(e.font_system, false, word)?;
             }
             Key::Named(NamedKey::Escape) => {
+                let composing = edit.composing();
                 e.cancel_ime_composition()?;
                 edit.cancel_composition();
+                if search && !composing && edit.editable() && !edit.display.get_ref().is_empty() {
+                    e.prevent_keyboard_activation();
+                    if edit.clear_search()? {
+                        super::search::notify(&edit, on_search.as_ref())?;
+                    }
+                }
             }
             Key::Named(NamedKey::Enter) => {
                 if mode == Mode::Multiline {
                     edit.insert("\n", TextChangeReason::Input)?;
-                } else {
+                } else if !search || !edit.composing() {
                     edit.submit()?;
                     crate::form::submit_from_control(e, control_id)?;
+                    if search {
+                        super::search::notify(&edit, on_search.as_ref())?;
+                    }
                 }
             }
             _ => {
@@ -182,7 +194,10 @@ pub(super) fn install(
                 }
             }
         }
-        g.update(e)
+        if edit.active.get_val() {
+            g.update(e)?;
+        }
+        Ok(())
     });
     let edit = model.clone();
     let g = geometry.clone();

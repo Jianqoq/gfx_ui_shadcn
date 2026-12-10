@@ -1,13 +1,14 @@
 //! Native anatomy and input routing shared by the two upstream editable components.
 use super::{
-    DEFAULT_INPUT_COLUMNS, EditPolicy, Editor, Mode, TextFieldEvents, TextFieldState,
-    geometry::Geometry,
+    DEFAULT_INPUT_COLUMNS, EditPolicy, Editor, InputType, Mode, TextFieldEvents, TextFieldState,
+    TextSubmitHandler, geometry::Geometry,
 };
 use crate::{
     animation_cycle,
     bindings::Bindings,
     button_group::{ButtonGroupItem, ring_radius},
     label::LabelLink,
+    layout_direction::{LayoutDirection, LayoutDirectionReading, use_layout_direction},
     motion,
     style::{ControlColors, Style, input_frame_colors},
     theme::{FONT_FAMILY, Theme, alpha},
@@ -40,7 +41,7 @@ pub(crate) struct EditorProjection {
     pub height: StateCell<f32>,
     pub family: Family,
 }
-#[component(hierarchy:root {surface {viewport {content {text placeholder} caret}} ring resize},initialize:initialize,prepare:prepare)]
+#[component(hierarchy:root {surface {viewport {content {text placeholder} caret} search_clear} ring resize},initialize:initialize,prepare:prepare)]
 pub struct TextControl {
     #[child]
     pub root: Rect,
@@ -59,6 +60,8 @@ pub struct TextControl {
     #[child]
     #[opacity]
     pub caret: Rect,
+    #[child]
+    search_clear: Svg,
     #[child]
     #[overlay]
     ring: Rect,
@@ -93,6 +96,8 @@ pub struct TextControl {
     data: Option<crate::data::Provider>,
     #[default(None)]
     pending_viewport: Option<StateCell<bool>>,
+    #[default(None)]
+    search_direction: Option<LayoutDirectionReading>,
     #[default(Rc::new(std::cell::RefCell::new(std::rc::Weak::new())))]
     pub(super) current: Rc<std::cell::RefCell<std::rc::Weak<Editor>>>,
 }
@@ -107,6 +112,8 @@ impl TextControl {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.ring
             .set_pointer_events(gfx_ui::interaction::PointerEvents::None);
+        self.search_clear.visible(false);
+        self.search_clear.semantics_handle().set_excluded(true);
         // The input owns its value/selection; placeholders and caret paint are not DOM text.
         ctx.provide_text_selection_host(
             self.root.id(),
@@ -131,6 +138,9 @@ impl TextControl {
             narrow.set_if_changed(size.0 < 768.0);
         }
         self.availability.as_ref().unwrap().prepare(ctx)?;
+        if let Some(direction) = &self.search_direction {
+            direction.prepare(ctx)?;
+        }
         self.part.as_ref().unwrap().prepare(ctx)
     }
     pub(crate) fn configure(
@@ -141,6 +151,18 @@ impl TextControl {
         props: TextFieldProps<'_>,
         events: TextFieldEvents,
         mode: Mode,
+    ) -> gfx_ui::errors::Result<()> {
+        self.configure_editor(ctx, theme, state, props, events, (mode, None))
+    }
+
+    pub(crate) fn configure_editor(
+        self: &mut Box<Self>,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        state: &TextFieldState,
+        props: TextFieldProps<'_>,
+        events: TextFieldEvents,
+        (mode, on_search): (Mode, Option<TextSubmitHandler>),
     ) -> gfx_ui::errors::Result<()> {
         // Root cause fix: reject a foreign window before retiring the existing editor/events.
         // Numeric element IDs alone cannot establish native control ownership.
@@ -166,6 +188,18 @@ impl TextControl {
         self.drop_events(ctx)?;
         self.bindings.clear();
         self.drop_animations(ctx)?;
+        let search = mode == Mode::Typed(InputType::Search);
+        self.search_clear.visible(search);
+        let search_flow = if search {
+            if self.search_direction.is_none() {
+                self.search_direction = Some(use_layout_direction(ctx, self.root.as_ref())?);
+            }
+            let direction = self.search_direction.as_ref().unwrap();
+            direction.prepare(ctx)?;
+            Some(direction.flow(&self.bindings))
+        } else {
+            None
+        };
         // A parent hit gate cannot model native :disabled: it left FormData, validation,
         // opacity and editing capabilities enabled. Share values but derive availability.
         let mut effective = state.clone();
@@ -254,7 +288,13 @@ impl TextControl {
             .width(pct(100.0))
             .flex_grow(1.0)
             .min_width(px(0.0))
-            .flex_direction(flex_column())
+            .flex_direction(if search { flex_row() } else { flex_column() })
+            .align_items(if search {
+                align_center()
+            } else {
+                align_stretch()
+            })
+            .gap_width(px(if search { 1.0 } else { 0.0 }))
             // A textarea's first line stays at its top padding; only a single-line input centers.
             .justify_content(if mode.is_single_line() {
                 justify_center()
@@ -270,6 +310,11 @@ impl TextControl {
             } else {
                 1.0
             }));
+        if let Some(flow) = &search_flow {
+            self.surface.layout_direction(flow);
+        } else {
+            self.surface.layout_direction(LayoutDirection::Ltr);
+        }
         if unstyled {
             self.surface.pad(px(0.0));
         } else {
@@ -328,6 +373,19 @@ impl TextControl {
             .width(pct(100.0))
             .min_width(px(0.0))
             .flex_direction(flex_column());
+        if let Some(flow) = &search_flow {
+            let flow = flow.clone();
+            self.content
+                .align_items(&self.bindings.cell([flow.dependency()], move || {
+                    if flow.get_val() == LayoutDirection::Rtl {
+                        align_end()
+                    } else {
+                        align_start()
+                    }
+                }));
+        } else {
+            self.content.align_items(align_stretch());
+        }
         if mode == Mode::Multiline {
             // The control's assigned height limits the viewport. Its text keeps the full
             // measured height so selection and scrolling use the wrapped content geometry.
@@ -761,7 +819,19 @@ impl TextControl {
             &self.bindings,
             &geometry,
             mode,
+            on_search.clone(),
         )?;
+        if let Some(flow) = search_flow {
+            super::search::install(
+                ctx,
+                self.root.as_mut(),
+                self.search_clear.as_mut(),
+                &self.bindings,
+                &geometry,
+                (font.clone(), flow),
+                on_search,
+            )?;
+        }
         Ok(())
     }
 }

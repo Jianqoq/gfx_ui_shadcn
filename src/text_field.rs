@@ -47,6 +47,7 @@ pub enum TextChangeReason {
     Redo,
     Ime,
     SetValue,
+    SearchClear,
 }
 pub struct TextChange<'a> {
     pub value: &'a str,
@@ -156,6 +157,7 @@ pub(crate) use model::{EditPolicy, Editor, Insertion};
 mod events;
 mod geometry;
 mod resize;
+mod search;
 mod view;
 pub(crate) use view::EditorProjection;
 pub use view::{TextControl, TextFieldProps};

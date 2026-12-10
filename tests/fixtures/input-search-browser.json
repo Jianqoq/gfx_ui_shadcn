@@ -1,0 +1,324 @@
+{
+  "chromium": "158.0.8127.108",
+  "sources": {
+    "upstream/base/input.tsx": "00213ec177e4556e69b6680128c18023d859a8e4eaf4106fbcf6abdc4f2c419b",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/generated/nova/input.tsx": "2f29eb0211cc678a40e08f5ec02dd4c5c94e539f46345d80c14ab791390d9fc9",
+    "reference/generated/vega/input.tsx": "0f27109a1b61a70e4c0296e31ddc426f5aaeffbe1d945b4981efa219e23a1bb8",
+    "reference/input-types.tsx": "56a1df1d3c951f61b27313b263ec932ed152a52de4d8586abd5f5a619c608845",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "reference/capture-input-search.mjs": "48c05c341cd673f8580c3d543ecf3155b3e21f752fd1f7c683d1bcec6d854f36"
+  },
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "dir": "ltr",
+      "availability": "editable",
+      "clearBox": [
+        280,
+        35,
+        10,
+        10
+      ],
+      "steps": [
+        {
+          "name": "idle",
+          "value": "market",
+          "focused": false,
+          "events": []
+        },
+        {
+          "name": "hover",
+          "value": "market",
+          "focused": false,
+          "events": []
+        },
+        {
+          "name": "click",
+          "value": "",
+          "focused": true,
+          "events": [
+            [
+              "input",
+              ""
+            ],
+            [
+              "search",
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "undo-clear",
+          "value": "",
+          "focused": true,
+          "events": []
+        },
+        {
+          "name": "type",
+          "value": "s",
+          "focused": true,
+          "events": [
+            [
+              "input",
+              "s"
+            ]
+          ]
+        },
+        {
+          "name": "enter",
+          "value": "s",
+          "focused": true,
+          "events": [
+            [
+              "submit",
+              "s"
+            ],
+            [
+              "search",
+              "s"
+            ]
+          ]
+        },
+        {
+          "name": "escape",
+          "value": "",
+          "focused": true,
+          "events": [
+            [
+              "input",
+              ""
+            ],
+            [
+              "search",
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "escape-again",
+          "value": "",
+          "focused": true,
+          "events": []
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "dir": "rtl",
+      "availability": "editable",
+      "clearBox": [
+        38,
+        37,
+        10,
+        10
+      ],
+      "steps": [
+        {
+          "name": "idle",
+          "value": "market",
+          "focused": false,
+          "events": []
+        },
+        {
+          "name": "hover",
+          "value": "market",
+          "focused": false,
+          "events": []
+        },
+        {
+          "name": "click",
+          "value": "",
+          "focused": true,
+          "events": [
+            [
+              "input",
+              ""
+            ],
+            [
+              "search",
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "undo-clear",
+          "value": "",
+          "focused": true,
+          "events": []
+        },
+        {
+          "name": "type",
+          "value": "s",
+          "focused": true,
+          "events": [
+            [
+              "input",
+              "s"
+            ]
+          ]
+        },
+        {
+          "name": "enter",
+          "value": "s",
+          "focused": true,
+          "events": [
+            [
+              "submit",
+              "s"
+            ],
+            [
+              "search",
+              "s"
+            ]
+          ]
+        },
+        {
+          "name": "escape",
+          "value": "",
+          "focused": true,
+          "events": [
+            [
+              "input",
+              ""
+            ],
+            [
+              "search",
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "escape-again",
+          "value": "",
+          "focused": true,
+          "events": []
+        }
+      ]
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "dir": "ltr",
+      "availability": "readonly",
+      "clearBox": [
+        280,
+        35,
+        10,
+        10
+      ],
+      "steps": [
+        {
+          "name": "idle",
+          "value": "market",
+          "focused": false,
+          "events": []
+        },
+        {
+          "name": "hover",
+          "value": "market",
+          "focused": false,
+          "events": []
+        },
+        {
+          "name": "click",
+          "value": "market",
+          "focused": true,
+          "events": []
+        },
+        {
+          "name": "undo-clear",
+          "value": "market",
+          "focused": true,
+          "events": []
+        },
+        {
+          "name": "enter",
+          "value": "market",
+          "focused": true,
+          "events": [
+            [
+              "submit",
+              "market"
+            ],
+            [
+              "search",
+              "market"
+            ]
+          ]
+        },
+        {
+          "name": "escape",
+          "value": "market",
+          "focused": true,
+          "events": []
+        },
+        {
+          "name": "escape-again",
+          "value": "market",
+          "focused": true,
+          "events": []
+        }
+      ]
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "dir": "ltr",
+      "availability": "disabled",
+      "clearBox": [
+        280,
+        37,
+        10,
+        10
+      ],
+      "steps": [
+        {
+          "name": "idle",
+          "value": "market",
+          "focused": false,
+          "events": []
+        },
+        {
+          "name": "hover",
+          "value": "market",
+          "focused": false,
+          "events": []
+        },
+        {
+          "name": "click",
+          "value": "market",
+          "focused": false,
+          "events": []
+        },
+        {
+          "name": "undo-clear",
+          "value": "market",
+          "focused": false,
+          "events": []
+        },
+        {
+          "name": "enter",
+          "value": "market",
+          "focused": false,
+          "events": []
+        },
+        {
+          "name": "escape",
+          "value": "market",
+          "focused": false,
+          "events": []
+        },
+        {
+          "name": "escape-again",
+          "value": "market",
+          "focused": false,
+          "events": []
+        }
+      ]
+    }
+  ]
+}

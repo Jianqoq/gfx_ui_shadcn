@@ -32,6 +32,7 @@ enum Publication {
     Edit,
     FormattedPaste,
     History,
+    SearchClear,
     Typing,
     Backward,
     Forward,
@@ -384,11 +385,19 @@ impl Editor {
                 return Ok(false);
             }
         }
-        if publication != Publication::History {
-            self.history
-                .borrow_mut()
-                .record(before, after, publication.kind());
-            self.refresh_history();
+        match publication {
+            Publication::History => {}
+            Publication::SearchClear => {
+                // Clearing a query is a browser control action, not an undoable text edit.
+                self.history.borrow_mut().clear();
+                self.refresh_history();
+            }
+            _ => {
+                self.history
+                    .borrow_mut()
+                    .record(before, after, publication.kind());
+                self.refresh_history();
+            }
         }
         self.refresh();
         Ok(true)
@@ -421,6 +430,22 @@ impl Editor {
         }
         self.replace_value(&self.mode.source(value));
         self.publish(before, TextChangeReason::SetValue, Publication::Edit)
+    }
+    pub fn clear_search(&self) -> anyhow::Result<bool> {
+        if !self.editable() {
+            return Ok(false);
+        }
+        self.cancel_composition();
+        let before = self.snapshot();
+        if before.text.is_empty() {
+            return Ok(false);
+        }
+        self.replace_value("");
+        self.publish(
+            before,
+            TextChangeReason::SearchClear,
+            Publication::SearchClear,
+        )
     }
     fn insert_with_policy(
         &self,

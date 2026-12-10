@@ -1,10 +1,12 @@
 use std::borrow::Cow;
 
-/// Native text entry modes provided by the official Input's form examples.
+/// Native text entry modes for the official Input.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum InputType {
     #[default]
     Text,
+    /// Free-form search with an inline clear affordance and Escape handling.
+    Search,
     /// Comma-separated address lists are accepted when multiple is true.
     Email {
         multiple: bool,
@@ -33,7 +35,7 @@ impl InputType {
                 }
             }
             Self::Email { multiple: false } => Cow::Borrowed(trimmed(text)),
-            Self::Text | Self::Url | Self::Telephone => Cow::Borrowed(text),
+            Self::Text | Self::Search | Self::Url | Self::Telephone => Cow::Borrowed(text),
         }
     }
 
