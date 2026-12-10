@@ -13,7 +13,7 @@ use crate::{
 };
 use gfx_ui::{
     Color,
-    build::{BuildContext, Widget},
+    build::{BuildContext, Recording, RenderCtx, Widget},
     elements::{Rect, RectPixelSnapGrid},
     ids::ElementId,
     layout::StyleExt,
@@ -272,6 +272,7 @@ pub struct ScrollBar {
     attributes: [Part; 2],
     _presence: crate::data::Presence,
     thin_skin: Option<StateCell<crate::theme::Tokens>>,
+    thumb_has_transform: bool,
 }
 fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
     ctx.construct(|ctx| {
@@ -380,6 +381,7 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<ScrollBar>> {
             attributes,
             _presence: presence,
             thin_skin: None,
+            thumb_has_transform: false,
         }))
     })
 }
@@ -391,7 +393,11 @@ fn before(value: &mut ScrollBar, ctx: &mut BuildContext, v: bool) -> gfx_ui::err
     value.direction.prepare(ctx)?;
     value.refresh_attributes()?;
     // A source part returning null cannot be painted by overriding a retained node's visibility.
-    let visible = v && value.data.mounted.get_val();
+    let mounted = value.data.mounted.get_val();
+    let visible = v && mounted;
+    if !mounted {
+        value.thumb_has_transform = false;
+    }
     if !visible {
         value.data.stop_thin_interaction();
     }
@@ -406,7 +412,30 @@ fn hit(
 ) -> gfx_ui::errors::Result<bool> {
     value.inner.hit_test(out, p, clip)
 }
-native_alias!([] ScrollBar => Surface,build:build,before:before,hit:hit,after:layout::measure,render:thin::render);
+fn render(value: &mut ScrollBar, ctx: &mut RenderCtx<'_>) -> Recording {
+    let thin = value.data.thin.get();
+    if !thin && !value.thumb_has_transform {
+        // Base UI writes translate3d to the current thumb ref after the DOM is committed.
+        // An earlier duplicate may have been measured before that ref was replaced, but
+        // sampling it as a separate layer would resample a thumb painted with its track.
+        let context = value.data.context.borrow();
+        let reference = value.data.reference.borrow();
+        value.thumb_has_transform =
+            context
+                .as_ref()
+                .zip(reference.as_ref())
+                .is_some_and(|(context, reference)| {
+                    reference.is_current(&context.0.rails, value.data.orientation.get_val())
+                });
+    }
+    value
+        .inner
+        .thumb
+        .sample_fractional_layout_layer(!thin && value.thumb_has_transform);
+    thin::render(value, ctx)
+}
+
+native_alias!([] ScrollBar => Surface,build:build,before:before,hit:hit,after:layout::measure,render:render);
 impl ScrollBar {
     fn refresh_attributes(&self) -> anyhow::Result<()> {
         if let Some(c) = self.data.context.borrow().as_ref() {
@@ -488,6 +517,7 @@ impl ScrollBar {
             .is_some_and(|r| r.belongs_to(&area.0.rails))
         {
             self.data.reference.replace(Some(area.0.rails.register()?));
+            self.thumb_has_transform = false;
         }
         self.data.enabled.set(true);
         let orientation = self.data.orientation.clone();

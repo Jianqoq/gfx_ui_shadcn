@@ -168,8 +168,59 @@ covered both axes, four scales, initial paint, wheel, track drag and thumb
 drag. The maximum difference was two RGB code values over 174,840 pixel pairs.
 This comparison draws the caps into independent canvases. The full native
 component's `--scaled-tracks` regression compares 320 frames and 3,133,920
-pixel pairs to the original Chromium captures. It currently reports 18,398
-pairs above two values, all at 125% and 150%.
+pixel pairs to the original Chromium captures. Before the active-thumb fix,
+it reported 18,398 pairs above two values, all at 125% and 150%.
+
+## Matching the active thumb's native layer
+
+Base UI writes a 3D transform to the current thumb ref. Mounted duplicates that have
+never held that ref stay in the regular paint. A visible thumb keeps its transform
+after the ref changes until the DOM node unmounts. Native applies layer sampling only
+to the translated thumb, following the settled ref before recording.
+
+The locked DX12 build with renderer `edcc4a075b41832c4cdb1dca5972090f6d9a7b64` matched
+all 320 input and geometry states. The border stayed within one RGB level over 321,304
+pixel pairs. Both tracks stayed within one RGB level at 100% and 200%. The translated thumb stayed within two levels at
+125% and 150%, across all 756,400 pixel pairs in the fractional track patches.
+The reference and tolerance are unchanged. The number of out-of-tolerance pairs
+dropped from 18,398 to 4,760 in the full 3,133,920-pair comparison.
+
+The remaining pairs are in the 150% default track. Chromium places the vertical
+default thumb on the scrollbar's shared layer and reports an overlap promotion.
+The shared layer starts at (175, 25) CSS px. Both axes have half a backing pixel
+of phase. At 125% the default thumb is painted in the document layer instead.
+Reconstructing the 150% vertical shared layer with its measured origin reduced
+the worst difference from seven levels to two. The independent premultiplied
+reference covered both themes and modes, 40 frames and 41,760 pixel pairs.
+This is the isolated layer reconstruction. The production gate still checks
+the complete native matrix.
+Two Chromium controls verified what changes the group. Strongly preferring LCD
+text removed the shared layer at 150%, while disabling LCD text created it at 125%,
+with the same DOM and scroll offset. Fresh pages reproduced the difference across
+capture order. Chromium's screen-scale policy stops prioritizing LCD sampling at
+1.5x, and that policy changes whether a user-scrollable viewport can be composited.
+[Chromium LCD preference](https://chromium.googlesource.com/chromium/src/third_party/+/ac6d65fd2d71687e1079b576dc8481e50b59159b/blink/renderer/platform/widget/widget_base.cc#2066)
+
+The shared layer can contain paint outside Scroll Area. At 150% in the horizontal
+case, hiding Reset moved the layer's x origin from 24 to 25 CSS px. Moving the button
+to x=16 moved the layer origin to x=16. Both scrollbar boxes stayed fixed. Deriving
+the layer phase from the scrollbar's layout alone would miss this dependency.
+
+The settled sibling controls moved one ordinary button through 23 positions on each
+axis at 150% and 160%. The model matches all 92 reported origins and group bounds.
+It starts with the two track paint chunks, keeps the active translated thumb
+isolated, and adds the button only if moving it into the earlier group would
+preserve painter order and stay within Blink's unused-area budget. The comparison
+disables the button's transition so each reading uses the settled position.
+
+Additional controls hold every widget box fixed. In the horizontal case the
+button's seven-pixel shadow moves the shared layer left by seven pixels. An
+outline extends its paint, a clip reduces it, and blur adds nine pixels on
+each side. A fully transparent button can remain in the group through its
+hit area, while hiding the button removes it. The layer planner needs both
+paint and hit-test coverage.
+
+[Chromium overlap testing](https://chromium.googlesource.com/chromium/src/+/6004b5f4a02c5eaeea948e439d0780abb73cd595/third_party/blink/renderer/platform/graphics/compositing/paint_artifact_compositor.cc#887)
 
 ```shell
 node reference/capture-scroll-area-duplicate.mjs

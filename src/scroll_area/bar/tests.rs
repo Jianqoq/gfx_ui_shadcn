@@ -313,3 +313,20 @@ fn thin_scrollbar_in_a_rtl_ancestor_uses_the_preformatted_viewports_direction() 
         assert!(rail.motion.get_val().as_coeffs()[4] > 0.);
     });
 }
+
+#[test]
+fn a_hidden_ancestor_preserves_the_laid_out_thumb_transform_until_unmount() {
+    gfx_ui::testing::with_build_context(|ctx| {
+        let mut bar = ScrollBar::build(ctx).unwrap();
+        bar.data.mounted.set(true);
+        bar.thumb_has_transform = true;
+
+        // A hidden ancestor removes paint but leaves the underlying thumb mounted.
+        before(&mut bar, ctx, false).unwrap();
+        assert!(bar.thumb_has_transform);
+
+        bar.data.mounted.set(false);
+        before(&mut bar, ctx, true).unwrap();
+        assert!(!bar.thumb_has_transform);
+    });
+}
