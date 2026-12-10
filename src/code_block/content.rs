@@ -93,6 +93,7 @@ impl CodeBlockContent {
             },
             false,
         )?;
+        self.inner.measure_native_rails();
         self.inner
             .inner
             .root

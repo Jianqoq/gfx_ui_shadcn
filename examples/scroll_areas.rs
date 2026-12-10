@@ -15,7 +15,7 @@ use gfx_ui_shadcn::{
         prelude::*,
         semantics::AutomationValue,
         text::TextStyle,
-        var::{State, StateCell, WatchHandle},
+        var::{State, StateCell},
     },
     scroll_area::{ScrollArea, ScrollAreaProps},
     style::Style,
@@ -55,7 +55,7 @@ struct Actions {
     #[child]
     resize: Button,
 }
-#[component(hierarchy:root {area actions status})]
+#[component(hierarchy:root {area actions status},after_prepare:refresh_status)]
 struct Scene {
     #[child]
     root: Rect,
@@ -65,8 +65,22 @@ struct Scene {
     actions: Actions,
     #[child]
     status: Rect,
-    #[default(Vec::new())]
-    watches: Vec<WatchHandle>,
+    #[default(State::new(String::new()))]
+    scroll_status: State<String>,
+}
+impl Scene {
+    fn refresh_status(&mut self, _: &BuildContext) -> gfx_ui::errors::Result<()> {
+        let area = &self.area.root;
+        let context = area.context();
+        // Scroll observers can run before the rail measurement updates the viewport's
+        // tab stop. Sample the handle from the settled frame alongside the scroll state.
+        self.scroll_status.set_if_changed(status_value(
+            context.snapshot()?,
+            context.activity()?,
+            area.inner.viewport.interaction_handle().is_tab_stop(),
+        ));
+        Ok(())
+    }
 }
 impl WidgetInit for Scene {
     type Args<'a> = ();
@@ -199,33 +213,12 @@ impl WidgetInit for Scene {
         if scene == focus_ring_capture::CASE {
             focus_ring_capture::register(ctx, self.id(), self.area.root.inner.viewport.id())?;
         }
-        let viewport_handle = self.area.root.inner.viewport.interaction_handle();
-        let status = State::new(serde_json::to_string(&json!({"offset":[0.,0.]}))?);
-        let output = status.clone();
-        let latest = StateCell::new(c.snapshot()?);
-        let activity = StateCell::new(c.activity()?);
-        let a = activity.clone();
-        let latest_out = latest.clone();
-        let viewport = viewport_handle.clone();
-        self.watches.push(c.watch_scroll(move |s| {
-            latest_out.set(s);
-            output.set(status_value(s, a.get_val(), viewport.is_tab_stop()));
-        }));
-        let output = status.clone();
-        self.watches.push(c.watch_activity(move |a| {
-            activity.set(a);
-            output.set(status_value(
-                latest.get_val(),
-                a,
-                viewport_handle.is_tab_stop(),
-            ));
-        }));
         self.status
             .position(absolute())
             .width(px(0.))
             .height(px(0.))
             .automation_id("status")
-            .semantic_value(&status);
+            .semantic_value(&self.scroll_status);
         self.actions.move_button.configure(
             ctx,
             &theme,

@@ -263,8 +263,9 @@ fn dynamic_unmount_remount_and_content_changes_release_and_reacquire_the_actual_
             .inset_top(px(0.))
             .inset_left(px(0.));
         let slot = s.slot.handle();
+        let scroll = s.root.context();
         for _ in 0..2 {
-            let (theme, area) = (theme.clone(), s.root.context());
+            let (theme, area) = (theme.clone(), scroll.clone());
             slot.set_with::<ScrollBar, _>(move |bar, ctx| {
                 bar.configure(
                     ctx,
@@ -281,11 +282,17 @@ fn dynamic_unmount_remount_and_content_changes_release_and_reacquire_the_actual_
             .unwrap();
             frames::idle(s.as_mut(), ctx, (300., 180.)).unwrap();
             assert_eq!(s.root.inner.corner.get_base().get_size(), (18., 22.));
+            scroll.scroll_to(20., 40.).unwrap();
             s.root.content_mut().width(px(120.)).height(px(80.));
             frames::idle(s.as_mut(), ctx, (300., 180.)).unwrap();
-            assert_eq!(s.root.context().corner_size().unwrap(), (0., 0.));
+            assert_eq!(scroll.snapshot().unwrap().offset, (0., 0.));
+            assert_eq!(scroll.corner_size().unwrap(), (0., 0.));
             assert!(!s.root.inner.corner.is_visible());
+
             s.root.content_mut().width(px(600.)).height(px(900.));
+            frames::idle(s.as_mut(), ctx, (300., 180.)).unwrap();
+            assert!(!s.root.inner.corner.is_visible());
+            scroll.scroll_to(20., 40.).unwrap();
             frames::idle(s.as_mut(), ctx, (300., 180.)).unwrap();
             assert_eq!(s.root.inner.corner.get_base().get_size(), (18., 22.));
             slot.clear().unwrap();

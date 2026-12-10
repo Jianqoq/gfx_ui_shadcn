@@ -50,7 +50,7 @@ impl Part {
         })
     }
     pub fn refresh(&self, area: &ScrollAreaContext, axis: ScrollOrientation) -> anyhow::Result<()> {
-        let s = area.snapshot()?;
+        let s = area.measured_snapshot()?;
         let a = area.activity()?;
         let facts = Facts {
             overflow: if matches!(self.kind, Kind::Thumb) {

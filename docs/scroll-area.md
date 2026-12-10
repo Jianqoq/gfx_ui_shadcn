@@ -22,11 +22,18 @@ fractional positions. Invalid/nonfinite input changes neither axis. Content/view
 commit together, clamp only against the new range, and do not rebuild content or change its IDs.
 Retired handles reject mutations, and another window cannot configure a bar with this context.
 
-The viewport remains an explicit focus target when it fits, equivalent to source tabindex=-1;
-only overflowing content enters Tab order. Space scrolls a directly focused viewport. Arrows,
-page navigation, Home and End can also reach the viewport from a descendant after the focused
-control has handled its own keys. Wheel and semantic handlers consume actual movement and
-leave unused deltas for enclosing scroll regions.
+The viewport remains an explicit focus target when its last source measurement fits, equivalent
+to tabindex=-1. Scrollbar visibility, thumb metrics, overflow attributes, and the viewport's
+Tab stop use that measurement. Base UI observes the viewport content box, so an isolated
+content change can update the live scroll range before the parts update. A viewport box change,
+scroll movement (including an offset clamped by shrinking content), or a new threshold or
+behavioral direction publishes fresh metrics. CSS scrolling, such as Code Block's thin
+scrollbars and Sidebar's barless viewport, uses live metrics because those viewports do not
+depend on the Scroll Area observer.
+
+Space scrolls a directly focused viewport. Arrows, page navigation, Home and End can also reach
+the viewport from a descendant after the focused control has handled its own keys. Wheel and
+semantic handlers consume actual movement and leave unused deltas for enclosing scroll regions.
 The native wheel adapter uses gfx_ui's device units; semantic scrolling is in exact content pixels.
 
 Each viewport registers a weak, window-local geometry reader for captured selection reveal.
@@ -549,3 +556,29 @@ Scroll Area is still in progress. [Current text evidence](scroll-area-text-direc
 [Native narrow RTL](screenshots/scroll-area-rtl-windows/native-scroll-area-nova-light-rtl-shrink.png) ·
 [Chromium narrow RTL](screenshots/scroll-area-rtl-windows/browser-scroll-area-nova-light-rtl-shrink.png) ·
 [Earlier DX12 record](screenshots/scroll-area-current-windows.json)
+
+## Content-only resize and measurement delivery
+
+The viewport can acquire a new scroll range without changing the box watched by Base UI.
+The Windows regression changes a fitting child from 50 to 300 pixels tall under a
+100-pixel viewport. The live range gains 200 pixels while the rail and Tab stop remain as
+they were. Scrolling into that range publishes both; shrinking at offset zero keeps the
+last measurement until the viewport is resized. Shrinking at a nonzero offset clamps it
+and publishes the new measurement. Native Code Block gutters and Sidebar focus tracking
+have regression coverage for immediate updates.
+
+The exported-rail comparison still reports 24 measurements after hide/show and 36 after
+the browser fixture explicitly dispatches a synthetic scroll event at offset zero.
+There is no matching native action in those `grow-flush` steps. At the preceding `grow`
+steps, both windows now keep the last measured rail state.
+
+Across 84 DX12 windows and 900 recorded states, the default comparison fell from 48
+to 16 fields and the authored comparison from 56 to 16. The remaining fields in both
+are vertical thumb heights during the first dual-axis measurement and viewport resize.
+The activity and direction comparisons still have zero differences. The native
+recorder samples the viewport's actual Tab stop after the previous layout pass
+settles, when both the live scroll range and the rail measurement can be observed.
+The browser fixtures and comparison tolerance are unchanged.
+
+Release validation passed 1,055 library tests and 27 Scroll Area integration tests,
+with one existing library ignore. Rust formatting and strict Release Clippy passed.

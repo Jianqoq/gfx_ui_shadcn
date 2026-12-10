@@ -76,6 +76,7 @@ pub struct ScrollArea<C: Widget + StyleExt + 'static = DynChildren> {
     viewport_focusable: StateCell<bool>,
     user_scroll: StateCell<bool>,
     viewport_tab_stop: StateCell<Option<bool>>,
+    measure_native_rails: bool,
     attributes: [Part; 2],
     pointer: input::Pointer,
     touch: touch::TouchPan,
@@ -194,7 +195,7 @@ fn build<C: Widget + StyleExt + 'static>(
             .translate(&bindings.cell([s.dependency()], move || {
                 Affine::translate(s.get_val().translation())
             }));
-        let snapshot = context.0.snapshot.clone();
+        let snapshot = context.0.measured.clone();
         inner
             .corner
             .visible(&bindings.cell([snapshot.dependency()], move || {
@@ -206,7 +207,7 @@ fn build<C: Widget + StyleExt + 'static>(
         let viewport_tab_stop = StateCell::new(None);
         let tab_stop = viewport_tab_stop.clone();
         let focusable = viewport_focusable.clone();
-        let s = context.0.snapshot.clone();
+        let s = context.0.measured.clone();
         let focus = bindings.cell(
             [
                 focusable.dependency(),
@@ -258,6 +259,7 @@ fn build<C: Widget + StyleExt + 'static>(
             viewport_focusable,
             user_scroll,
             viewport_tab_stop,
+            measure_native_rails: false,
             attributes,
             pointer,
             touch,
@@ -335,12 +337,19 @@ native_alias!([<C:Widget+StyleExt+'static>] ScrollArea<C> => Surface<C>,build:bu
 impl<C: Widget + StyleExt + 'static> ScrollArea<C> {
     fn measure_viewport(&self, tree: &LayoutTree) -> gfx_ui::errors::Result<bool> {
         let viewport = tree.layout(self.inner.viewport.id())?;
-        Ok(self.context.measure(
+        let observed_box = (!self.measure_native_rails).then(|| {
+            (
+                viewport.content_box_width().max(0.),
+                viewport.content_box_height().max(0.),
+            )
+        });
+        Ok(self.context.measure_layout(
             (viewport.size.width, viewport.size.height),
             (
                 viewport.scrollable_overflow_rect.right,
                 viewport.scrollable_overflow_rect.bottom,
             ),
+            observed_box,
         )?)
     }
 
@@ -382,6 +391,7 @@ impl<C: Widget + StyleExt + 'static> ScrollArea<C> {
 
     /// Use the same viewport with CSS overflow-hidden behavior and no scrollbar ink.
     pub(crate) fn set_bare_viewport(&mut self, user_scroll: &StateCell<bool>) {
+        self.measure_native_rails();
         self.inner.vertical.enabled(false);
         let enabled = self.user_scroll.clone();
         let focusable = self.viewport_focusable.clone();
@@ -393,6 +403,11 @@ impl<C: Widget + StyleExt + 'static> ScrollArea<C> {
                 context.viewport_motion().cancel();
             }
         });
+    }
+
+    /// Native rails (such as CSS thin scrollbars) track the live overflow range.
+    pub(crate) fn measure_native_rails(&mut self) {
+        self.measure_native_rails = true;
     }
 
     pub(crate) fn set_viewport_tab_stop(&self, tab_stop: Option<bool>) {
@@ -528,6 +543,32 @@ impl<C: Widget + StyleExt + 'static> ScrollArea<C> {
 mod tests {
     use super::*;
     use gfx_ui::testing::with_build_context;
+
+    #[test]
+    fn bare_viewport_tab_stop_tracks_live_overflow() {
+        with_build_context(|ctx| {
+            let mut area = ScrollArea::<Rect>::build(ctx).unwrap();
+            area.width(px(200.)).height(px(100.));
+            area.content_mut().height(px(70.));
+            area.configure(ctx, &Theme::default(), ScrollAreaProps::default())
+                .unwrap();
+            area.set_bare_viewport(&StateCell::new(true));
+
+            let viewport = area.inner.viewport.interaction_handle();
+            let window = (200., 100.);
+            crate::test_frames::idle(area.as_mut(), ctx, window).unwrap();
+            assert!(!viewport.is_tab_stop());
+
+            area.content_mut().height(px(300.));
+            crate::test_frames::idle(area.as_mut(), ctx, window).unwrap();
+            assert!(viewport.is_tab_stop());
+            assert!(!area.inner.vertical.is_visible());
+
+            area.content_mut().height(px(70.));
+            crate::test_frames::idle(area.as_mut(), ctx, window).unwrap();
+            assert!(!viewport.is_tab_stop());
+        });
+    }
 
     #[test]
     fn viewport_focus_ring_interpolates_with_the_authored_shadow_timing() {

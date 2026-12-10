@@ -17,7 +17,7 @@ pub(super) fn measure(value: &mut ScrollBar, ctx: &mut SceneCtx) -> gfx_ui::erro
     let Some(c) = value.data.context.borrow().clone() else {
         return Ok(false);
     };
-    let snapshot = c.snapshot()?;
+    let snapshot = c.measured_snapshot()?;
     let axis = value.data.orientation.get_val();
     let horizontal = axis == ScrollOrientation::Horizontal;
     let thin = value.data.thin.get();

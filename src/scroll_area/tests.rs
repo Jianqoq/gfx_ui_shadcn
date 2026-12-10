@@ -71,7 +71,7 @@ fn official_slots_and_overflow_attributes_follow_the_rendered_parts_and_boundari
 }
 
 #[test]
-fn caller_slots_keep_priority_across_reconfiguration_and_inactive_content_drops_overflow_flags() {
+fn caller_slots_keep_priority_and_overflow_attributes_follow_viewport_measurement() {
     use crate::data::{Attributes, DataAttributes};
     use gfx_ui::var::State;
     with_build_context(|ctx| {
@@ -104,6 +104,12 @@ fn caller_slots_keep_priority_across_reconfiguration_and_inactive_content_drops_
         }
         outer.root.content_mut().width(px(80.)).height(px(50.));
         crate::test_frames::idle(outer.as_mut(), ctx, (200., 100.)).unwrap();
+        assert_eq!(outer.root.context().snapshot().unwrap().maximum(), (0., 0.));
+        assert!(reading.contains(ctx, outer.id(), "has-overflow-y"));
+
+        outer.root.height(px(90.));
+        crate::test_frames::idle(outer.as_mut(), ctx, (200., 100.)).unwrap();
+        assert!(reading.matches(ctx, outer.id(), "slot", "application-scroll"));
         for key in [
             "has-overflow-x",
             "has-overflow-y",

@@ -110,10 +110,19 @@ impl ScrollAreaSnapshot {
         (-f64::from(self.scroll_left()), -f64::from(self.offset.1))
     }
 }
+#[derive(Clone, Copy, PartialEq)]
+struct ViewportObservation {
+    content_box: (f32, f32),
+    direction: Direction,
+    threshold: OverflowEdges,
+}
+
 pub(super) struct Model {
     pub owner: Owner,
     alive: Rc<Cell<bool>>,
     pub snapshot: StateCell<ScrollAreaSnapshot>,
+    pub measured: StateCell<ScrollAreaSnapshot>,
+    observation: Cell<Option<ViewportObservation>>,
     pub activity: Rc<Activity>,
     pub viewport_motion: OnceCell<ViewportMotion>,
     pub viewport_direction: StateCell<Direction>,
@@ -166,6 +175,8 @@ impl ScrollAreaContext {
             viewport_direction,
             alive,
             snapshot: StateCell::default(),
+            measured: StateCell::default(),
+            observation: Cell::new(None),
             corner,
             rails,
             horizontal: StateCell::new(false),
@@ -188,6 +199,10 @@ impl ScrollAreaContext {
         self.live()?;
         Ok(self.0.snapshot.get_val())
     }
+    pub(super) fn measured_snapshot(&self) -> anyhow::Result<ScrollAreaSnapshot> {
+        self.live()?;
+        Ok(self.0.measured.get_val())
+    }
     pub(super) fn viewport_motion(&self) -> &ViewportMotion {
         self.0
             .viewport_motion
@@ -206,10 +221,14 @@ impl ScrollAreaContext {
         let mut next = old;
         next.direction = direction;
         next.offset.0 = next.inline_offset(old.scroll_left());
-        if next.offset != old.offset {
+        let scrolled = next.offset != old.offset;
+        if scrolled {
             self.0.activity.scroll_event(next.offset)?;
         }
         self.0.snapshot.set(next);
+        if scrolled {
+            self.publish_measurement(next);
+        }
         Ok(true)
     }
     /// A clipped, transactional update. Invalid input leaves both axes unchanged.
@@ -238,6 +257,7 @@ impl ScrollAreaContext {
         if changed {
             self.0.activity.scroll_event(s.offset)?;
             self.0.snapshot.set(s);
+            self.publish_measurement(s);
             self.0.request_redraw();
         }
         Ok(changed)
@@ -278,7 +298,7 @@ impl ScrollAreaContext {
         Ok((accepted.0 - s.offset.0, accepted.1 - s.offset.1))
     }
     pub fn overflow_state(&self) -> anyhow::Result<ScrollOverflowState> {
-        let s = self.snapshot()?.source_metrics();
+        let s = self.measured_snapshot()?.source_metrics();
         let m = s.maximum();
         let threshold = self.0.threshold.get_val();
         threshold.validate()?;
@@ -338,15 +358,33 @@ impl ScrollAreaContext {
     ) -> gfx_ui::var::WatchHandle {
         self.0.snapshot.watch(callback)
     }
+    #[cfg(test)]
     pub(super) fn measure(
         &self,
         viewport: (f32, f32),
         content: (f32, f32),
     ) -> anyhow::Result<bool> {
+        self.measure_layout(viewport, content, Some(viewport))
+    }
+
+    pub(super) fn measure_layout(
+        &self,
+        viewport: (f32, f32),
+        content: (f32, f32),
+        observed_box: Option<(f32, f32)>,
+    ) -> anyhow::Result<bool> {
+        let content_box = observed_box.unwrap_or(viewport);
         anyhow::ensure!(
-            [viewport.0, viewport.1, content.0, content.1]
-                .into_iter()
-                .all(|v| v.is_finite() && v >= 0.),
+            [
+                viewport.0,
+                viewport.1,
+                content.0,
+                content.1,
+                content_box.0,
+                content_box.1
+            ]
+            .into_iter()
+            .all(|v| v.is_finite() && v >= 0.),
             "Scroll measurements must be finite nonnegative extents"
         );
         let old = self.0.snapshot.get_val();
@@ -355,14 +393,32 @@ impl ScrollAreaContext {
         s.content = (content.0.max(viewport.0), content.1.max(viewport.1));
         let m = s.maximum();
         s.offset = (s.offset.0.min(m.0), s.offset.1.min(m.1));
-        let changed = s != old;
-        if s.offset != old.offset {
+        let clamped = s.offset != old.offset;
+        if clamped {
             self.0.activity.scroll_event(s.offset)?;
         }
         self.0.snapshot.set_if_changed(s);
-        let (x, y) = s.source_metrics().has_overflow();
+        // Base UI observes the viewport box, while the scroll range follows its content
+        // immediately. Until an observer or scroll event fires, the rails use its last sample.
+        let observation = ViewportObservation {
+            content_box,
+            direction: self.0.viewport_direction.get_val(),
+            threshold: self.0.threshold.get_val(),
+        };
+        let remeasure = self.0.observation.replace(Some(observation)) != Some(observation);
+        let published =
+            (observed_box.is_none() || remeasure || clamped) && self.publish_measurement(s);
+        Ok(s != old || published)
+    }
+
+    fn publish_measurement(&self, snapshot: ScrollAreaSnapshot) -> bool {
+        if self.0.measured.get_val() == snapshot {
+            return false;
+        }
+        let (x, y) = snapshot.source_metrics().has_overflow();
+        self.0.measured.set(snapshot);
         self.0.rails.overflow(x && y);
-        Ok(changed)
+        true
     }
 }
 #[cfg(test)]

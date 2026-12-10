@@ -550,7 +550,7 @@ impl ScrollBar {
             keep.set_if_changed(props.keep_mounted);
         }
         let (snapshot, orientation, keep, enabled) = (
-            area.0.snapshot.clone(),
+            area.0.measured.clone(),
             self.data.orientation.clone(),
             self.data.keep.clone(),
             self.data.enabled.clone(),

@@ -231,6 +231,8 @@ fn replacing_the_document_can_release_two_mutually_dependent_gutters() {
             content.scroll().snapshot().unwrap().has_overflow(),
             (true, true)
         );
+        assert!(content.inner.inner.vertical.is_visible());
+        assert!(content.inner.inner.horizontal.is_visible());
         state
             .source
             .set(CodeBlockSource::from(format!("{line}\nx\nx")));
@@ -238,5 +240,7 @@ fn replacing_the_document_can_release_two_mutually_dependent_gutters() {
         let view = content.scroll().snapshot().unwrap();
         assert_eq!(view.has_overflow(), (false, false));
         assert_eq!(view.viewport, (width, 97.));
+        assert!(!content.inner.inner.vertical.is_visible());
+        assert!(!content.inner.inner.horizontal.is_visible());
     });
 }

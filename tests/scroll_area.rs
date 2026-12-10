@@ -128,6 +128,55 @@ fn viewport_without_overflow_accepts_explicit_focus_but_stays_out_of_tab_order()
 }
 
 #[test]
+fn content_only_resize_updates_scroll_range_before_rails_and_tab_stop() {
+    with_build_context(|ctx| {
+        let mut scene = Scene::build(ctx).unwrap();
+        let window = (500., 400.);
+        scene.root.width(px(window.0)).height(px(window.1));
+        scene.area.width(px(200.)).height(px(100.));
+        scene.area.content_mut().width(px(100.)).height(px(50.));
+        scene
+            .area
+            .configure(ctx, &Theme::default(), ScrollAreaProps::default())
+            .unwrap();
+
+        let scroll = scene.area.context();
+        let viewport = scene.area.inner.viewport.interaction_handle();
+        frames::idle(scene.as_mut(), ctx, window).unwrap();
+        assert!(!scene.area.inner.vertical.is_visible());
+        assert!(!viewport.is_tab_stop());
+
+        // Base UI observes the viewport box. Changing only its contents does not
+        // refresh the rails until the box changes or the viewport emits scroll.
+        scene.area.content_mut().height(px(300.));
+        frames::idle(scene.as_mut(), ctx, window).unwrap();
+        assert_eq!(scroll.snapshot().unwrap().maximum(), (0., 200.));
+        assert!(!scene.area.inner.vertical.is_visible());
+        assert!(!viewport.is_tab_stop());
+        assert!(!scroll.overflow_state().unwrap().y_end);
+
+        assert!(scroll.scroll_to(0., 80.).unwrap());
+        frames::idle(scene.as_mut(), ctx, window).unwrap();
+        assert!(scene.area.inner.vertical.is_visible());
+        assert!(viewport.is_tab_stop());
+        assert!(scroll.overflow_state().unwrap().y_end);
+
+        scroll.scroll_to(0., 0.).unwrap();
+        scene.area.content_mut().height(px(50.));
+        frames::idle(scene.as_mut(), ctx, window).unwrap();
+        assert_eq!(scroll.snapshot().unwrap().maximum(), (0., 0.));
+        assert!(scene.area.inner.vertical.is_visible());
+        assert!(viewport.is_tab_stop());
+
+        scene.area.height(px(120.));
+        frames::idle(scene.as_mut(), ctx, window).unwrap();
+        assert!(!scene.area.inner.vertical.is_visible());
+        assert!(!viewport.is_tab_stop());
+        assert!(!scroll.overflow_state().unwrap().y_end);
+    });
+}
+
+#[test]
 fn source_vertical_full_height_overlays_content_even_with_a_corner() {
     with_build_context(|ctx| {
         let mut s = Scene::build(ctx).unwrap();
