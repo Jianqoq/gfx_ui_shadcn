@@ -17,7 +17,7 @@ use crate::{
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, SceneInfo, Widget},
-    elements::{DynChildren, Empty, Rect},
+    elements::{DynChildren, Empty, Rect, RectPixelSnapGrid},
     ids::ElementId,
     layout::{LayoutTree, StyleExt},
     lib::{
@@ -87,7 +87,13 @@ fn build<C: Widget + StyleExt + 'static>(
 ) -> gfx_ui::errors::Result<Box<ScrollArea<C>>> {
     ctx.construct(|ctx| {
         let mut inner = Surface::build(ctx)?;
-        inner.root.display(Display::Block).color(Color::TRANSPARENT);
+        // CSS fits the outer box in layout pixels before scaling the border to the
+        // backing surface. Fitting the backing pixels changes the stroke thickness.
+        inner
+            .root
+            .display(Display::Block)
+            .color(Color::TRANSPARENT)
+            .pixel_snap_grid(RectPixelSnapGrid::Layout);
         inner
             .viewport
             .display(Display::Block)

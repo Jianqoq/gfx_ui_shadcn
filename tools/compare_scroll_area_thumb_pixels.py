@@ -1,4 +1,5 @@
-"""Compare both Scroll Area tracks in the paired 96 DPI desktop captures."""
+"""Compare Scroll Area tracks at 96 DPI or the outer border at four backing scales."""
+import argparse
 from collections import Counter
 from hashlib import sha256
 import json
@@ -9,7 +10,7 @@ from png_pixels import read_png
 
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACTS = ROOT / "artifacts"
-REFERENCE = ROOT / "tests/fixtures/scroll-area-duplicate-browser.json"
+FIXTURES = ROOT / "tests/fixtures"
 # The duplicate fixture places a 10px default rail and an authored 20px rail.
 # These boxes include the stationary track and the entire thumb travel.
 TRACKS = {
@@ -17,16 +18,27 @@ TRACKS = {
     "duplicate-horizontal": ((25, 173, 263, 183), (53, 108, 189, 128)),
 }
 MAX_CHANNEL_DELTA = 2
+# The fixture's border box is (24, 24) to (264, 184) with an 8px radius.
+# Use the initial frame and choose bands clear of the thumb on either axis.
+BORDER_EDGES = ((21, 40, 28, 165), (261, 90, 268, 165),
+                (40, 21, 246, 28), (100, 181, 246, 188))
+BORDER_CORNERS = {
+    "vertical": ((21, 21, 36, 36), (252, 172, 268, 188), (21, 172, 36, 188)),
+    "horizontal": ((21, 21, 36, 36), (252, 172, 268, 188), (252, 21, 268, 36)),
+}
 
 
-def compare_frame(browser, native, tracks):
+def compare_frame(browser, native, patches):
     frames = [ROOT / record["frame"] for record in (browser, native)]
     (source_size, source), (actual_size, actual) = map(read_png, frames)
-    if source_size != (540, 320) or actual_size != source_size:
+    size = tuple(browser["state"].get("physical", (540, 320)))
+    scale = browser["state"].get("scale", 1)
+    if source_size != size or actual_size != size or native["state"].get("scale", 1) != scale:
         raise ValueError(f"Unexpected capture extents: {source_size}, {actual_size}")
     counts = Counter()
     worst = (-1, None)
-    for left, top, right, bottom in tracks:
+    for patch in patches:
+        left, top, right, bottom = (round(spot * scale) for spot in patch)
         for y in range(top, bottom):
             for x in range(left, right):
                 expected, observed = source(x, y), actual(x, y)
@@ -43,7 +55,13 @@ def compare_frame(browser, native, tracks):
 
 
 def main():
-    reference = REFERENCE.read_bytes()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--border", action="store_true", help="Compare the four outer edges and their corners",
+    )
+    border = parser.parse_args().border
+    fixture = "scroll-area-scales-browser.json" if border else "scroll-area-duplicate-browser.json"
+    reference = (FIXTURES / fixture).read_bytes()
     browser = json.loads(reference)
     reference_hash = sha256(reference).hexdigest()
     for source, expected in browser["sources"].items():
@@ -54,13 +72,17 @@ def main():
     reports = []
     for scene in browser["reports"]:
         key = "-".join(scene[field] for field in ("style", "mode", "scene"))
+        axis = scene["scene"].rsplit("-", 1)[-1]
+        patches = BORDER_EDGES + BORDER_CORNERS[axis] if border else TRACKS[scene["scene"]]
         native = json.loads((ARTIFACTS / f"native-scroll-area-{key}.json").read_bytes())
         if not native["capture_completed"] or native["reference_sha256"] != reference_hash:
             raise ValueError(f"{key}: native capture does not match the pinned reference")
         for source, actual in zip(scene["phases"], native["phases"], strict=True):
             if source["op"] != actual["op"]:
                 raise ValueError(f"{key}: capture phases differ")
-            frame = compare_frame(source, actual, TRACKS[scene["scene"]])
+            if border and source["op"] != "initial":
+                continue
+            frame = compare_frame(source, actual, patches)
             counts.update(frame["counts"])
             reports.append(dict(scene=key, phase=source["op"], **frame))
 
@@ -76,13 +98,14 @@ def main():
         counts=counts,
         reports=reports,
     )
-    (ARTIFACTS / "scroll-area-thumb-pixels.json").write_text(
+    region = "border" if border else "thumb"
+    (ARTIFACTS / f"scroll-area-{region}-pixels.json").write_text(
         json.dumps(result, indent=2) + "\n", encoding="utf-8",
     )
     print(f"{len(reports)} frames; {result['pixels']} pixel pairs; max RGB delta {maximum}; "
           f"{over_tolerance} pairs above {MAX_CHANNEL_DELTA}")
     if over_tolerance:
-        raise SystemExit("Scroll Area track pixels exceed the compositor tolerance")
+        raise SystemExit(f"Scroll Area {region} pixels exceed the compositor tolerance")
 
 
 if __name__ == "__main__":

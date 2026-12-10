@@ -96,13 +96,50 @@ same measured position. The 2D control was within one value of the native
 layout-fit thumb on both axes after the wheel. The primary comparison uses the
 pinned `translate3d` capture.
 
-The production build also matched all 320 geometry and input states across
+Adding `will-change: transform` to the Nova light horizontal thumb produces
+identical pixels for the 2D and 3D variants at all four scales in the wheel
+capture. At 125%, the hint changes the pinned 3D variant's edge by up to three
+RGB code values at the same position. A separate bilinear shift of the rest
+frame reduces the 125% wheel difference from seven to two on both axes and
+increases the difference in some 100% and 200% frames.
+
+The thumb change also matched all 320 geometry and input states across
 the 32 scaled captures. A pixel scan of both track patches compared 3,133,920
 pairs. Both tracks stayed within one RGB code value at 100% and 200%.
 The authored track reached seven at 125% and 150%. The default track patch
 reached seven at 125% and thirteen at 150%. The thirteen-value sample is at
 the outer right border. It also occurs at y=100 CSS px on the empty portion of
 that border, away from the thumb.
+
+## Outer border at fractional backing scales
+
+The outer Scroll Area surface now fits the border box and stroke in logical
+layout pixels before scaling them for paint. The device grid had rounded a
+1 px stroke to one device pixel at 125% and two at 150%. Chromium covers
+1.25 and 1.5 device pixels respectively. The resulting mismatch repeated
+along the straight edges, including the empty side of the viewport. The
+layout grid preserves that fractional coverage and keeps the logical box
+available for the caller's CSS-like size and position declarations.
+
+An isolated case placed the root at (24.625, 24.375) CSS px with a
+240.25 × 160.625 px size and the same 1 px border. At 100%, 125%, 150%,
+and 200%, the layout grid matched all sampled straight-edge pixels.
+Painting the raw fractional box differed by up to 19 RGB code values.
+Device fitting differed by up to 26.
+
+The `--border` regression uses the four straight bands and the exposed
+rounded corners in each of the 32 scaled captures. It samples the parts of
+the border clear of scrollbar thumbs in the initial frame. The old build
+had a maximum difference of 13 RGB code values and
+13,600 of 321,304 pixel pairs above the two-value raster tolerance. The
+corrected build matches within one value throughout that matrix. The
+320 scaled geometry and input states also match.
+
+The full track patches were scanned again after the border correction.
+The default track's maximum difference dropped from seven to two values at
+125% and from thirteen to seven at 150%. The authored track still has
+differences up to seven around its thumb at the fractional scales. Both
+track patches are within one value at 100% and 200%.
 
 ```shell
 node reference/capture-scroll-area-duplicate.mjs
@@ -111,4 +148,6 @@ cargo build --release --locked --features dx12 --example scroll_area_duplicate
 # SHADCN_DUPLICATE_AXIS=vertical|horizontal
 python tools/compare_scroll_areas.py tests/fixtures/scroll-area-duplicate-browser.json
 python tools/compare_scroll_area_thumb_pixels.py
+# Collect scaled native captures with SHADCN_DUPLICATE_DPI=100|125|150|200.
+python tools/compare_scroll_area_thumb_pixels.py --border
 ```
