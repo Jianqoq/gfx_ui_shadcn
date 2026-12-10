@@ -151,13 +151,15 @@ impl ProseScope {
         primary_hover: bool,
     ) -> anyhow::Result<Self> {
         let viewport = owner.geometry_handle(ctx)?;
+        // The viewport serves explicit inline contexts too, but direct anchors follow source ancestry.
+        let inherited = Descendants::new(ctx, owner);
         Self::with_links(
             ctx,
             owner.id(),
             None,
             LinkRecipe::direct(offset, primary_hover),
             Some(viewport),
-            Descendants::default(),
+            inherited,
         )
     }
     fn with_links(

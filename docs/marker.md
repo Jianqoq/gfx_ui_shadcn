@@ -79,10 +79,13 @@ Marker originally inspected logical ancestry, so a detached Content still receiv
 It now uses shared physical source ancestry. The regression compares nested and detached
 Content in the same retained tree.
 
-Content's `prose()` supplies the source direct-child link rule: 3px underline offset and foreground
-on hover. Direct ancestry is independent of underline/color choice. The common Prose recipe was
-split along those axes so Item metadata retains its existing 4px/primary rule. Grouped deeper
-anchors do not accidentally acquire the direct-child style.
+Actual direct-child anchors automatically use a 3px underline offset and foreground on hover.
+Grouped deeper anchors and role-only non-anchors keep their authored styles. The viewport-backed
+Prose scope previously supplied the recipe only through an explicit `prose()` context. It now
+registers the same recipe for discovery through live source ancestry by standalone links and
+InlineText. `prose()` remains available to give inline formatting an explicit clipping viewport.
+Item metadata uses the same discovery with its own 4px/primary rule. The regression moves a
+retained link into and out of a group and changes its source tag without replacing its semantic node.
 
 ## Evidence
 
@@ -121,6 +124,18 @@ role-only link as Hyperlink without InvokePattern. The placeholder is nonfocusab
 The independent scene must supply its browser body's 14px/20px font context. An initial native
 fixture inherited default 16px/24px for standalone Content and wrapped into a different height.
 The fixture now declares the same host context; the component continues to inherit normally.
+
+The automatic link regression originally failed on the missing direct-child recipe. The new
+`capture-marker-content-links.mjs` fixture and DX12 `marker_content_links` example exercise
+rest and pointer hover on direct anchors, nested anchors and role-only links in all four profiles.
+Across 48 sampled link regions, underline presence agrees and the strongest ink differs by zero
+RGB levels. The largest link width or height difference is 0.011719px. Tab and Enter activate a
+direct link, and a pointer click still activates a nested link. The DX12 links keep their UI
+Automation identities across the pointer states.
+
+Run `node reference/capture-marker-content-links.mjs`, build the `marker_content_links` Release
+example with `dx12`, and run it with `SHADCN_PROFILE` set to each value from 0 through 3. Run
+`python tools/compare_marker_content_links.py` to verify the paired captures.
 A regression tests that distinction rather than forcing Root typography on standalone Content.
 
 `tests/marker.rs` verifies source hashes/coverage and retained real compositions. Internal semantic

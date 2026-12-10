@@ -228,7 +228,7 @@ fn marker_content_links_have_direct_ancestry_without_item_hover_color_or_offset(
         body.configure(
             ctx,
             &theme,
-            marker.prose(),
+            None,
             InlineContent::new([
                 InlineNode::Link(InlineLink {
                     id: "direct".into(),
