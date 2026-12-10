@@ -1091,14 +1091,15 @@
     }
   ],
   "sources": {
-    "Cargo.lock": "9a9766926d4fe452e53ea441366283f65c292c95a829f40cb33615bd808e40d4",
-    "src/anchored_view.rs": "4f56783788f5531d97a9dc9f14846692c453a4f591968073413d4d77b51b32cf",
-    "src/dropdown_menu/surface.rs": "165e03da5649c55adcd518377619f34550ca643558bc0f84bdeb1ac110fbd548",
-    "src/dialog/lifecycle.rs": "3457f0aafd063298ae31916c8856f542af72e8d7a578cb0697662ad5a7cb2760",
+    "Cargo.lock": "3ba56e73ce4f71859474488065b3afff496b97e155374180b97209574b73fdb6",
+    "src/anchored_view.rs": "307f17550a5b10aa9e809f533a00926caaeb6d1ebc4cb695d37603eb662defbc",
+    "src/dropdown_menu/surface.rs": "381b1a3d55a40c0f16b864fc0de36a32b28c623cd7715502d092ee80ec7912d2",
+    "src/dialog/lifecycle.rs": "e8048e70a088b1bc03007f0970022041051b2b148325ef77ccd7783356aa7002",
+    "src/dialog/root.rs": "1e68c19f4919be774b81cb001c5fad7f53f0f4bca475512397cef36d812b013d",
     "examples/menubar.rs": "16f5c25821313b4ae698c4f0cc7ad800f35c177fad5b48e645278dde3c95db9e",
     "examples/menubar/scene.rs": "318aca56ce226c3dabc4b4719d86b4d85a2ab8bc0d21cc377e1a34b4ed532233",
     "examples/menubar/motion.rs": "edd90e56a173b6c9e621bcc8379c209825666270cb520ab3bd61e40b48f7ff9b",
-    "tools/compare_menubar.py": "11b1da1cac76b16e1be661a0b6f909ade4f7e8ebac1da77df99b7a460b5baa28",
+    "tools/compare_menubar.py": "046c5f3dcea8dec64cda44da7902a20d24b0cc99790993cb4674fbee16550655",
     "reference/capture-menubar.mjs": "2d2ab041eb3c548564fb21fb1704abdb179487a91455b467c6ad1853a538f51c",
     "reference/menubar-motion.mjs": "4d1c42c003ca0baf33b07abc4265bf6701a1afa3728fdc5a3247ab229b1e84a5",
     "reference/menubar.tsx": "ff68cb73b8dae23ce7f734586fbe14ac536b578a193f1589a82fb940a2f09183",
@@ -1107,7 +1108,7 @@
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e"
   },
-  "executable": "3271b7d68e399ec19913fa177ebf2c560aaa673c0de6f2ca5642c2a21fb0b395",
+  "executable": "2046787ce9cba7fbd35b3c4c0c79da972bb003aaa6ffa38389f18efb00cad525",
   "matched_frames": 40,
   "maximum_geometry_error_px": 4.9591064453125e-05
 }

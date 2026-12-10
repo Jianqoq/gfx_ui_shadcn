@@ -171,7 +171,7 @@ def compare(freeze):
         ]
         sources += [
             "Cargo.lock", "src/menubar.rs", "src/anchored_view.rs", "src/dialog/dismiss.rs", "src/dialog/lifecycle.rs",
-            "src/dialog/model.rs", "src/dialog/surface.rs", "examples/menubar.rs",
+            "src/dialog/model.rs", "src/dialog/root.rs", "src/dialog/surface.rs", "examples/menubar.rs",
             "reference/menubar.html", "reference/menubar.tsx", "reference/capture-menubar.mjs",
             "reference/package-lock.json", "tools/compare_menubar.py", "tools/compare_dropdown_menu.py",
             "upstream/base/menubar.tsx", "upstream/styles/nova.css", "upstream/styles/vega.css",
@@ -213,6 +213,7 @@ def compare_motion(executable, freeze):
     if freeze:
         sources = (
             "Cargo.lock", "src/anchored_view.rs", "src/dropdown_menu/surface.rs", "src/dialog/lifecycle.rs",
+            "src/dialog/root.rs",
             "examples/menubar.rs", "examples/menubar/scene.rs", "examples/menubar/motion.rs",
             "tools/compare_menubar.py", "reference/capture-menubar.mjs", "reference/menubar-motion.mjs",
             "reference/menubar.tsx", "upstream/base/menubar.tsx", "upstream/base/dropdown-menu.tsx",

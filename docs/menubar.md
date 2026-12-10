@@ -7,8 +7,8 @@ own controlled or uncontrolled MenubarMenuState. MenubarTrigger accepts the defa
 MenubarButton or an application-owned DialogAction. Use a MenubarSub inside a popup and
 DropdownMenuProps::submenu() for the source's nested position defaults.
 
-The recorded Windows desktop acceptance used DX12 with mouse and keyboard. See the current
-focus gate below for the regression on the later dependency pair.
+The Windows desktop comparison uses DX12 with mouse and keyboard. It includes deferred popup
+entry and keyboard handoff under a stationary pointer.
 
 The pinned wrapper uses a horizontal layout recipe. An authored vertical layout sets its
 native body to a column and its outer height to automatic. MenubarState.orientation drives
@@ -28,6 +28,8 @@ the logical key direction. MenubarProps.layout_direction selects visual order.
 - Keyboard and pointer hand-offs propose opening the next menu before closing the previous
   menu. Closing the previous menu uses SiblingOpen and happens only after the next open value
   commits. A canceled or uncommitted controlled proposal leaves the previous menu active.
+  Pointer transfer follows mouse movement. A new hit test under a stationary pointer may
+  update hover paint while leaving the menu opened from the keyboard active.
 - The default modal scope passes input through to peer triggers. Its outside press closes
   the popup and consumes that press. A nonmodal bar also lets the outside target receive it.
   Tab leaves the bar's roving stop, Escape restores the trigger and nested Escape first
@@ -81,16 +83,19 @@ failed on the missing root slot and exercises open, handoff, close, and live dis
 orientation changes. The pinned Chromium fixture confirmed the attribute values for modal LTR,
 nonmodal RTL, and vertical layouts.
 
-### Current focus gate
+### Popup entry and keyboard handoff
 
-The current DX12 matrix still differs at the first keyboard-open capture. With renderer
-`8f60bce6c96ef033a9e00900331490e73ef15891`, Nova light, LTR, and modal interaction, Tab to
-File and press ArrowDown. The capture reports focus on File and a 136.8px popup. The pinned
-Chromium capture has focus on Open and a 144px popup. The next End action reaches More and
-reports 144px in both engines. The same result reproduces from a fresh build of published
-component revision `a001039012438b0285b997ece11731221427192a` with the same renderer.
-The Windows comparison for this dependency pair remains open while the focus and popup entry
-timing is investigated.
+The first keyboard-open capture previously left focus on File with a 136.8px popup, compared
+with Chrome's Open item and 144px popup. The trace showed that the Dialog mount hook had run
+while body mutations were pending. The queue drained before recording, which consumed the redraw
+signal with entry still deferred. Dialog now schedules a coalesced follow-up frame so its
+preparation can transfer focus and start the existing transition as soon as the children commit.
+
+Closing a sibling popup can expose its trigger to the stationary cursor. The native hit test
+emits a hover change for painting in that situation. Menubar opens the hovered sibling in
+response to mouse movement, preserving the result of the preceding keyboard switch. The DX12
+replay asserts the focused item after the first ArrowDown and the active popup after the
+horizontal direction key with the pointer still over the previous trigger.
 
 For intermediate frames, run `node reference/capture-menubar.mjs --motion`, then run the native
 example with `SHADCN_MENUBAR_MOTION=1` in each of the four style and theme combinations. Pass

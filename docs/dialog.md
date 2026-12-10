@@ -71,6 +71,10 @@ keyboard and accessibility openings focus the first tabbable control when presen
 preserved focus and custom resolvers take precedence. Scope entry waits for already queued body
 children to finish mounting. This lets a nested native link take its authored place in the initial
 Tab order and keeps later body updates from rerunning the entry policy.
+When the popup mounts with child mutations pending, the owner reserves a coalesced frame callback
+to resume entry after those children commit. The queue may drain before recording consumes the
+current redraw signal, so retaining the callback keeps the entry step scheduled without further
+user input. Scope activation and the existing Motion transition still run through popup preparation.
 
 The trigger reads the device from the
 matching native release, and the model carries it through the accepted opening. This fixes the

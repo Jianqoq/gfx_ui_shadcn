@@ -352,8 +352,11 @@ impl<W: DialogAction> MenubarTrigger<W> {
         });
         if options.open_on_hover {
             let owner = bar.clone();
-            self.inner.on_hovered(ctx, move |event| {
-                if let Some(bar) = owner.model()
+            // Closing a sibling can expose this trigger under a stationary pointer.
+            // Only movement can transfer the open menu back from keyboard navigation.
+            self.inner.on_mouse_move(ctx, move |event| {
+                if (event.event.movement_x != 0.0 || event.event.movement_y != 0.0)
+                    && let Some(bar) = owner.model()
                     && bar.hover_trigger(id)?
                 {
                     event.request_focus_with_visibility(id, false);

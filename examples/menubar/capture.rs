@@ -29,6 +29,17 @@ async fn record(
         .iter()
         .find(|node| node.focused)
         .and_then(|node| node.automation_id.as_deref());
+    let expected_focus = match phase {
+        "keyboard-open" => Some("open"),
+        "keyboard-switch" if case.orientation == Orientation::Horizontal => Some("edit-menu"),
+        _ => None,
+    };
+    if let Some(expected) = expected_focus {
+        anyhow::ensure!(
+            focus == Some(expected),
+            "{phase} should focus {expected} before any further input, got {focus:?}"
+        );
+    }
     let nodes: Vec<_> = snapshot
         .nodes
         .iter()

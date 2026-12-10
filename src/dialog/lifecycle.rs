@@ -2,7 +2,7 @@
 use super::{DialogChangeReason, DialogContext, model::Model, movement::Movement};
 use crate::popup_retirement::PopupRetirements;
 use gfx_ui::{
-    build::BuildContext,
+    build::{BuildContext, FrameCallbackTrigger},
     elements::{DynMutationOutcome, DynMutationTicket, DynSlotHandle},
     ids::ElementId,
     interaction::{PointerDevice, component_event::ActivationSource},
@@ -46,6 +46,7 @@ pub(super) struct Lifecycle {
     pub movement: RefCell<Option<Movement>>,
     pub scope_pending: Cell<bool>,
     mount_observed: Cell<bool>,
+    entry_retry: RefCell<Option<FrameCallbackTrigger>>,
     pub dismiss_options: Cell<Option<gfx_ui::scene::event_ctx::DismissScopeOptions>>,
     pub initial_focus: Cell<gfx_ui::scene::focus_scope::FocusScopeInitialFocus>,
     pub serial: Cell<u64>,
@@ -80,6 +81,7 @@ impl Default for Lifecycle {
             movement: RefCell::default(),
             scope_pending: Cell::new(false),
             mount_observed: Cell::new(false),
+            entry_retry: RefCell::default(),
             dismiss_options: Cell::new(None),
             initial_focus: Cell::new(
                 gfx_ui::scene::focus_scope::FocusScopeInitialFocus::FirstTabbable,
@@ -114,6 +116,22 @@ impl<P: Clone + 'static> DialogContext<P> {
     }
 }
 impl<P: Clone + 'static> Model<P> {
+    pub(super) fn init_entry_retry(
+        &self,
+        ctx: &mut BuildContext,
+        owner: ElementId,
+    ) -> gfx_ui::errors::Result<()> {
+        let weak = self.context();
+        let retry = ctx.frame_callback(owner, move || {
+            if let Ok(model) = weak.model() {
+                model.invalidate();
+            }
+            Ok(())
+        })?;
+        self.0.lifecycle.entry_retry.replace(Some(retry));
+        Ok(())
+    }
+
     pub fn init_timeline(&self, ctx: &mut BuildContext, owner: ElementId) {
         let weak = self.context();
         let done = self.context();
@@ -378,7 +396,15 @@ impl<P: Clone + 'static> Model<P> {
                 // The outer popup can mount before nested body factories commit. Select
                 // initial focus once those native children can enter the same Tab order.
                 if ctx.has_pending_widget_mutations() {
+                    // The mutation queue can drain before recording consumes the redraw bit.
+                    // Retain a coalesced next-frame request until preparation can enter.
+                    if let Some(retry) = l.entry_retry.borrow().as_ref() {
+                        retry.request();
+                    }
                     return;
+                }
+                if let Some(retry) = l.entry_retry.borrow().as_ref() {
+                    retry.cancel();
                 }
                 let options = self.entry_scope_options(popup, ctx.focused_element());
                 if !ctx.activate_focus_scope_with_options(popup, options) {
@@ -409,6 +435,9 @@ impl<P: Clone + 'static> Model<P> {
         l.popup.set(None);
         l.surface.set(None);
         l.mount_observed.set(false);
+        if let Some(retry) = l.entry_retry.borrow().as_ref() {
+            retry.cancel();
+        }
         if self.0.presentation.get_val().is_sheet() {
             self.cancel_timeline();
         }

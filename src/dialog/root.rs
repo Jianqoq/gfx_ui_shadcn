@@ -75,6 +75,7 @@ impl<P: Clone + 'static> Dialog<P> {
             .retirements
             .replace(ctx.window_shared(PopupRetirements::default));
         self.model.init_timeline(ctx, self.id());
+        self.model.init_entry_retry(ctx, self.id())?;
         let lease = RootLease(self.model.clone());
         ctx.on_unmount(self.id(), move |_| {
             drop(lease);
