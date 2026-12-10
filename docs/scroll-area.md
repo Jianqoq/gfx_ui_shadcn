@@ -198,6 +198,10 @@ scales of 100%, 125%, 150% and 200%. Changing scales in the same mounted window 
 focus, the logical scroll offset and scrollbar geometry across 40 stages.
 [Backing scale pointer comparison](scroll-area-scales.md)
 
+The standard thumb retains fractional movement after fitting its resting layout box.
+Across 72 DX12 frames at 96 DPI, the two track patches match Chromium within one RGB
+code value. [Thumb raster and fractional backing scale measurements](scroll-area-duplicate.md#thumb-pixels-after-scrolling)
+
 Keyboard motion now follows the source's desktop curve and retargets through the existing
 native Motion binding. Routed navigation from descendant buttons preserves their activation keys.
 The Windows comparison also covers default viewport wheel input, wheel input over the scrollbar,

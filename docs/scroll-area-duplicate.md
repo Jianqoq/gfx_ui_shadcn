@@ -60,10 +60,55 @@ The Nova light fixture asserts both results with
 `SHADCN_DUPLICATE_AXIS=vertical|horizontal`. The existing eight Nova and Vega
 scenes also match all 72 Chromium states after this change.
 
+## Thumb pixels after scrolling
+
+The standard thumb fits its resting layout box before applying the scroll
+translation. Device fitting had rounded its painted origin and far edge after
+every translation. At 96 DPI, a horizontal wheel moved the additional thumb to
+x=70.602. The source still covered part of pixel x=121 while native paint ended
+before that pixel. This difference occurred with matching offsets and positions
+in both runtimes. The layout grid preserves the fractional movement and gives the
+thumb a stable fitted size.
+
+The visual regression pairs both full track patches in every duplicate-track
+capture. The old build differed by up to 15 RGB code values, with 896 of
+321,120 pixel pairs differing by more than two values. The updated build's
+maximum is one value across all 72 frames, and the 72 geometry and input
+states also match. The regression verifies the pinned browser inputs and the
+reference hash embedded in each native capture. Its output records the complete
+pixel-delta histogram and the coordinates of each frame's worst pixel.
+
+A separate Nova light trial compared 32 frames per paint policy across the two
+axes at the four configured backing scales. The trial included a resting thumb
+and the results of a wheel, a thumb drag, and a track drag.
+
+| Backing scale | Previous device fit | Layout fit | Exact unrounded box |
+| --- | ---: | ---: | ---: |
+| 100% | 15 | 1 | 12 |
+| 125% | 21 | 7 | 14 |
+| 150% | 15 | 7 | 16 |
+| 200% | 26 | 1 | 22 |
+
+The table reports the largest difference in any 8-bit RGB channel. At 125%,
+changing only Chromium's translation from `translate3d` to the equivalent
+axis-specific 2D transform changed edge pixels by up to seven values at the
+same measured position. The 2D control was within one value of the native
+layout-fit thumb on both axes after the wheel. The primary comparison uses the
+pinned `translate3d` capture.
+
+The production build also matched all 320 geometry and input states across
+the 32 scaled captures. A pixel scan of both track patches compared 3,133,920
+pairs. Both tracks stayed within one RGB code value at 100% and 200%.
+The authored track reached seven at 125% and 150%. The default track patch
+reached seven at 125% and thirteen at 150%. The thirteen-value sample is at
+the outer right border. It also occurs at y=100 CSS px on the empty portion of
+that border, away from the thumb.
+
 ```shell
 node reference/capture-scroll-area-duplicate.mjs
 cargo build --release --locked --features dx12 --example scroll_area_duplicate
 # SHADCN_CAPTURE=1, SHADCN_STYLE=nova|vega, SHADCN_MODE=light|dark
 # SHADCN_DUPLICATE_AXIS=vertical|horizontal
 python tools/compare_scroll_areas.py tests/fixtures/scroll-area-duplicate-browser.json
+python tools/compare_scroll_area_thumb_pixels.py
 ```

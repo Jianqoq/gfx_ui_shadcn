@@ -8,6 +8,7 @@ use crate::{
 };
 use gfx_ui::{
     Brush, Color,
+    elements::RectPixelSnapGrid,
     layout::StyleExt,
     lib::taffy::{Dimension, Direction as InlineDirection, FlexDirection, LengthPercentageAuto},
     prelude::*,
@@ -129,7 +130,12 @@ pub(super) fn configure(
         .border_color(Color::TRANSPARENT)
         .pad(px(1.));
     inner.root.align_items(align_stretch());
-    inner.thumb.flex(1.);
+    // The source fits the resting box before translate3d moves it. Device fitting
+    // after translation drops fractional movement and changes the painted length.
+    inner
+        .thumb
+        .flex(1.)
+        .pixel_snap_grid(RectPixelSnapGrid::Layout);
     let (axis, size) = (data.orientation.clone(), area.0.rails.thumb_size.clone());
     inner
         .thumb

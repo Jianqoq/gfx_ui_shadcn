@@ -14,7 +14,7 @@ use crate::{
 use gfx_ui::{
     Color,
     build::{BuildContext, Widget},
-    elements::Rect,
+    elements::{Rect, RectPixelSnapGrid},
     ids::ElementId,
     layout::StyleExt,
     lib::peniko::kurbo::{Affine, Point},
@@ -447,6 +447,7 @@ impl ScrollBar {
         let tokens = theme.tokens.clone();
         self.inner
             .thumb
+            .pixel_snap_grid(RectPixelSnapGrid::Device)
             .border_radius(BorderRadius::all(thickness / 2.))
             .color(self.bindings.value([tokens.dependency()], move || {
                 gfx_ui::Brush::Solid(thin::thumb_color(tokens.get_val().mode))
