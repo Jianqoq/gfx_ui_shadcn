@@ -71,6 +71,8 @@ pub struct FieldLabel {
     typography: Option<Typography>,
     #[default(None)]
     source_hosts: Option<[data::Provider; 4]>,
+    #[default(None)]
+    _slot: Option<data::Provider>,
     #[default(LabelLink::default())]
     link: LabelLink,
     #[default(None)]
@@ -80,6 +82,11 @@ pub struct FieldLabel {
 }
 impl FieldLabel {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self._slot = Some(data::Provider::slot(
+            ctx,
+            self.root.as_ref(),
+            "field-label",
+        )?);
         self.link.attach(ctx, self.root.as_ref())?;
         self.labelable = Some(Member::attach(ctx, self.root.as_ref(), Role::Label, false)?);
         self.source_hosts = Some([

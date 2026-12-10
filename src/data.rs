@@ -267,6 +267,16 @@ impl Drop for Provider {
     }
 }
 impl Provider {
+    pub(crate) fn slot(
+        ctx: &mut BuildContext,
+        root: &impl Widget,
+        slot: &str,
+    ) -> anyhow::Result<Self> {
+        let provider = Self::new(ctx, root)?;
+        provider.bind(ctx, &State::new(Attributes::default().with("slot", slot)))?;
+        Ok(provider)
+    }
+
     pub fn new(ctx: &mut BuildContext, root: &impl Widget) -> anyhow::Result<Self> {
         ctx.validate_widget_owner(root)?;
         let reading = Reading::new(ctx, Rc::downgrade(&root.get_base().get_redraw_signal()));

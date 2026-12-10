@@ -30,16 +30,6 @@ use std::rc::Rc;
 
 const MORE: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>"#;
 
-fn source_slot(
-    ctx: &mut BuildContext,
-    root: &impl Widget,
-    slot: &str,
-) -> gfx_ui::errors::Result<Provider> {
-    let provider = Provider::new(ctx, root)?;
-    provider.bind(ctx, &State::new(Attributes::default().with("slot", slot)))?;
-    Ok(provider)
-}
-
 #[component(hierarchy:root,initialize:initialize)]
 pub struct Pagination {
     #[child]
@@ -49,7 +39,7 @@ pub struct Pagination {
 }
 impl Pagination {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.slot = Some(source_slot(ctx, self.root.as_ref(), "pagination")?);
+        self.slot = Some(Provider::slot(ctx, self.root.as_ref(), "pagination")?);
         Ok(())
     }
     pub fn configure(&mut self, accessible_name: Option<&str>) {
@@ -75,7 +65,11 @@ pub struct PaginationContent {
 impl PaginationContent {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.direction = Some(use_layout_direction(ctx, self.root.as_ref())?);
-        self.slot = Some(source_slot(ctx, self.root.as_ref(), "pagination-content")?);
+        self.slot = Some(Provider::slot(
+            ctx,
+            self.root.as_ref(),
+            "pagination-content",
+        )?);
         self.bindings.attach(ctx, self.id())
     }
 
@@ -110,7 +104,7 @@ pub struct PaginationItem {
 }
 impl PaginationItem {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.slot = Some(source_slot(ctx, self.root.as_ref(), "pagination-item")?);
+        self.slot = Some(Provider::slot(ctx, self.root.as_ref(), "pagination-item")?);
         Ok(())
     }
     pub fn configure(&mut self) {
@@ -349,7 +343,11 @@ pub struct PaginationEllipsis {
 }
 impl PaginationEllipsis {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.slot = Some(source_slot(ctx, self.root.as_ref(), "pagination-ellipsis")?);
+        self.slot = Some(Provider::slot(
+            ctx,
+            self.root.as_ref(),
+            "pagination-ellipsis",
+        )?);
         self.foreground =
             Some(ctx.text_color_reader(self.icon.id(), TextColorScope::SelfAndAncestors)?);
         self.bindings.attach(ctx, self.id())

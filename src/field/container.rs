@@ -18,7 +18,7 @@ use gfx_ui::{
     prelude::*,
     semantics::SemanticRole,
     text::TextStyle,
-    var::{State, StateCell},
+    var::StateCell,
 };
 use std::{cell::Cell, rc::Rc};
 fn gap(
@@ -51,9 +51,15 @@ pub struct FieldSet {
     context: FieldSetContext,
     #[default(None)]
     availability: Option<crate::fieldset::Scope>,
+    #[default(None)]
+    _source: Option<[data::Provider; 2]>,
 }
 impl FieldSet {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self._source = Some([
+            data::Provider::slot(ctx, self.root.as_ref(), "field-set")?,
+            data::Provider::children_host(ctx, self.content.as_ref())?,
+        ]);
         self.legend.visible(false);
         self.bindings.attach(ctx, self.id())?;
         self.availability = Some(crate::fieldset::Scope::new(
@@ -145,9 +151,16 @@ pub struct FieldGroup {
     context: FieldGroupContext,
     #[default(None)]
     row: Option<scoped::Provider<ResponsiveRow>>,
+    #[default(None)]
+    _slot: Option<data::Provider>,
 }
 impl FieldGroup {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self._slot = Some(data::Provider::slot(
+            ctx,
+            self.root.as_ref(),
+            "field-group",
+        )?);
         self.row = Some(scoped::Provider::new(ctx, self.root.as_ref())?);
         self.bindings.attach(ctx, self.id())
     }
@@ -199,12 +212,7 @@ pub struct FieldContent {
 }
 impl FieldContent {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        let slot = data::Provider::new(ctx, self.root.as_ref())?;
-        slot.bind(
-            ctx,
-            &State::new(data::Attributes::default().with("slot", CONTENT_SLOT)),
-        )?;
-        self._slot = Some(slot);
+        self._slot = Some(data::Provider::slot(ctx, self.root.as_ref(), CONTENT_SLOT)?);
         ctx.provide_default_text_style(
             self.id(),
             TextStyle {
@@ -248,6 +256,36 @@ impl Field {
         let root = self.root.as_ref();
         let provider = data::Provider::new(ctx, root)?;
         provider.set_named_group(data::source::NamedGroup::Field);
+        let source_bindings = Bindings::default();
+        source_bindings.attach(ctx, root.id())?;
+        let orientation = self.orientation.clone();
+        let disabled = self.context.disabled.clone();
+        let invalid = self.context.invalid.clone();
+        let attributes = source_bindings.value(
+            [
+                orientation.dependency(),
+                disabled.dependency(),
+                invalid.dependency(),
+            ],
+            move || {
+                let orientation = match orientation.get_val().unwrap_or_default() {
+                    Orientation::Vertical => "vertical",
+                    Orientation::Horizontal => "horizontal",
+                    Orientation::Responsive => "responsive",
+                };
+                let mut attributes = data::Attributes::default()
+                    .with("slot", "field")
+                    .with("orientation", orientation);
+                if disabled.get_val() {
+                    attributes = attributes.with("disabled", "true");
+                }
+                if invalid.get_val() {
+                    attributes = attributes.with("invalid", "true");
+                }
+                attributes
+            },
+        );
+        provider.bind(ctx, attributes.as_state())?;
         self._data = Some(provider);
         self.nearest_row = Some(scoped::Reading::new_source_ancestor(ctx, root)?);
 

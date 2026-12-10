@@ -2,7 +2,8 @@
 mod font_context;
 use font_context::with_fonts as with_build_context;
 use gfx_ui_shadcn::{
-    field::{FieldError, FieldErrorState},
+    data::{Attributes, DataAttributes},
+    field::{Field, FieldError, FieldErrorState, FieldProps, FieldState},
     gfx_ui::{
         build::Widget,
         elements::{Rect, Text},
@@ -10,11 +11,72 @@ use gfx_ui_shadcn::{
         macros::component,
         prelude::*,
         semantics::{AutomationSnapshot, SemanticRole},
-        testing::semantic_snapshot,
+        testing::{semantic_snapshot, settled_semantic_snapshot},
+        var::State,
     },
     input::{Input, InputEvents, InputProps, InputState},
     theme::{Mode, Theme},
 };
+
+#[component(hierarchy:field {before error after})]
+struct ConditionalFeedback {
+    #[child]
+    field: Field,
+    #[child]
+    before: Rect,
+    #[child]
+    error: DataAttributes<FieldError>,
+    #[child]
+    after: Rect,
+}
+
+#[test]
+fn field_error_only_participates_in_source_selectors_while_rendered() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut scene = ConditionalFeedback::build(ctx).unwrap();
+        scene
+            .field
+            .configure(&theme, &FieldState::default(), FieldProps::default());
+        scene.before.height(px(12.0));
+        scene.after.height(px(12.0));
+        let validation = FieldErrorState::default();
+        scene
+            .error
+            .root
+            .configure(ctx, &theme, &validation)
+            .unwrap();
+        // The source allows a caller to override the slot on the alert when it exists.
+        scene
+            .error
+            .configure(
+                ctx,
+                &State::new(Attributes::default().with("slot", "field-content")),
+            )
+            .unwrap();
+        let context = scene.field.context().clone();
+        scene.error.automation_id("feedback");
+        let id = scene.error.id();
+        for message in [None, Some("Required"), None] {
+            validation
+                .errors
+                .set(message.into_iter().map(|s| Some(s.to_owned())).collect());
+            let found = settled_semantic_snapshot(&mut *scene, ctx, (320.0, 180.0))
+                .unwrap()
+                .unique_node_by_automation_id("feedback")
+                .is_some_and(|node| node.role == SemanticRole::Alert);
+            assert_eq!(found, message.is_some());
+            assert_eq!(scene.error.id(), id);
+            assert_eq!(context.has_content.get_val(), message.is_some());
+            if message.is_none() {
+                let before = scene.before.get_base().world_bounds();
+                let after = scene.after.get_base().world_bounds();
+                assert_eq!(after.y0 - before.y1, 8.0);
+            }
+        }
+    });
+}
+
 fn items(snapshot: &AutomationSnapshot) -> Vec<&str> {
     snapshot
         .nodes

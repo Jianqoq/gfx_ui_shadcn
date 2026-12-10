@@ -1,6 +1,6 @@
 //! Reactive validation feedback with the upstream children/deduplication/list semantics.
 use super::typography::{SMALL_LEADING, Typography};
-use crate::{bindings::Bindings, retained_collection::RetainedCollection, theme::Theme};
+use crate::{bindings::Bindings, data, retained_collection::RetainedCollection, theme::Theme};
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
@@ -172,9 +172,19 @@ pub struct FieldError {
     labelable: Option<super::labelable::Member>,
     #[default(Bindings::default())]
     bindings: Bindings,
+    #[default(StateCell::default())]
+    present: StateCell<bool>,
+    #[default(None)]
+    _source: Option<(data::Provider, data::Presence)>,
 }
 impl FieldError {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        let root = self.root.as_ref();
+        self._source = Some((
+            data::Provider::slot(ctx, root, "field-error")?,
+            data::Presence::new(ctx, root, &self.present)?,
+        ));
+        self.root.visible(&self.present);
         self.labelable = Some(super::labelable::Member::attach(
             ctx,
             self.root.as_ref(),
@@ -252,6 +262,11 @@ impl FieldError {
         let visible = self.bindings.cell([source.dependency()], move || {
             !matches!(&*source.get_ref(), Content::Hidden)
         });
+        // A source render-null alert has no selector membership, including caller data aliases.
+        let present = self.present.clone();
+        self.bindings.watch(visible.as_state(), move |visible| {
+            present.set_if_changed(visible)
+        });
         let labelable = self.labelable.as_ref().unwrap();
         if list == ListPresentation::Authored {
             labelable.bind_active(&self.bindings, visible.as_state());
@@ -263,8 +278,7 @@ impl FieldError {
             .default_width(pct(100.0))
             .min_width(px(0.0))
             .flex_direction(flex_column())
-            .semantic_role(SemanticRole::Alert)
-            .visible(&visible);
+            .semantic_role(SemanticRole::Alert);
         let source = content.clone();
         let text = self.bindings.value([source.dependency()], move || {
             if let Content::Text(text) = &*source.get_ref() {

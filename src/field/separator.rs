@@ -2,6 +2,7 @@
 use super::typography::{SMALL_LEADING, Typography};
 use crate::{
     bindings::Bindings,
+    data,
     separator::{Orientation, Separator},
     theme::Theme,
 };
@@ -14,6 +15,7 @@ use gfx_ui::{
     prelude::*,
     semantics::SemanticRole,
     text::TextStyle,
+    var::{State, StateCell},
 };
 #[component(hierarchy:root {rule content {text custom}},initialize:initialize)]
 pub struct FieldSeparator {
@@ -31,9 +33,31 @@ pub struct FieldSeparator {
     bindings: Bindings,
     #[default(Typography::default())]
     content_typography: Typography,
+    #[default(StateCell::default())]
+    has_content: StateCell<bool>,
+    #[default(State::new(separator_attributes(false)))]
+    source_attributes: State<data::Attributes>,
+    #[default(None)]
+    _source: Option<(data::Provider, data::Provider, data::Presence)>,
 }
+
+fn separator_attributes(has_content: bool) -> data::Attributes {
+    data::Attributes::default()
+        .with("slot", "field-separator")
+        .with("content", if has_content { "true" } else { "false" })
+}
+
 impl FieldSeparator {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        let root = data::Provider::new(ctx, self.root.as_ref())?;
+        root.bind(ctx, &self.source_attributes)?;
+        let content = self.content.as_ref();
+        self._source = Some((
+            root,
+            data::Provider::slot(ctx, content, "field-separator-content")?,
+            data::Presence::new(ctx, content, &self.has_content)?,
+        ));
+        self.content.visible(&self.has_content);
         ctx.provide_default_text_style(
             self.id(),
             TextStyle {
@@ -47,6 +71,10 @@ impl FieldSeparator {
     }
     pub fn configure(&mut self, theme: &Theme, text: &str, has_custom_content: bool) {
         self.bindings.clear();
+        let has_content = !text.is_empty() || has_custom_content;
+        self.source_attributes
+            .set_if_changed(separator_attributes(has_content));
+        self.has_content.set_if_changed(has_content);
         self.root
             .color(Color::TRANSPARENT)
             .default_width(pct(100.0))
@@ -64,7 +92,6 @@ impl FieldSeparator {
             .inset_top(pct(50.0))
             .inset_bottom(px(0.0));
         self.content
-            .visible(!text.is_empty() || has_custom_content)
             .width(gfx_ui::lib::taffy::Dimension::fit_content())
             .height(px(20.0))
             .margin_left(auto())

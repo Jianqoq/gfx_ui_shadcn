@@ -1,0 +1,68 @@
+{
+  "browser": "158.0.8127.108",
+  "states": [
+    {
+      "slots": {
+        "fieldset": "field-set",
+        "legend": null,
+        "group": "field-group",
+        "field": "field",
+        "label": "field-label",
+        "title": "field-label",
+        "content": "field-content",
+        "description": "field-description",
+        "separator": "field-separator",
+        "error": null,
+        "separatorContent": null
+      },
+      "orientation": "vertical",
+      "invalid": null,
+      "disabled": null,
+      "legendVariant": null,
+      "separatorContent": "false",
+      "gapWithoutError": 8
+    },
+    {
+      "slots": {
+        "fieldset": "field-set",
+        "legend": "field-legend",
+        "group": "field-group",
+        "field": "field",
+        "label": "field-label",
+        "title": "field-label",
+        "content": "field-content",
+        "description": "field-description",
+        "separator": "field-separator",
+        "error": "field-error",
+        "separatorContent": "field-separator-content"
+      },
+      "orientation": "horizontal",
+      "invalid": "true",
+      "disabled": "true",
+      "legendVariant": "label",
+      "separatorContent": "true",
+      "gapWithoutError": null
+    },
+    {
+      "slots": {
+        "fieldset": "field-set",
+        "legend": "field-legend",
+        "group": "field-group",
+        "field": "field",
+        "label": "field-label",
+        "title": "field-label",
+        "content": "field-content",
+        "description": "field-description",
+        "separator": "field-separator",
+        "error": null,
+        "separatorContent": null
+      },
+      "orientation": "responsive",
+      "invalid": null,
+      "disabled": null,
+      "legendVariant": "legend",
+      "separatorContent": "false",
+      "gapWithoutError": 8
+    }
+  ]
+}

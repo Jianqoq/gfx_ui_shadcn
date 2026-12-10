@@ -3,7 +3,7 @@ use super::{
     FieldContext, FieldTextProps,
     typography::{SMALL_LEADING, Typography},
 };
-use crate::{bindings::Bindings, style::Style, theme::Theme};
+use crate::{bindings::Bindings, data, style::Style, theme::Theme};
 use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
@@ -14,7 +14,7 @@ use gfx_ui::{
     prelude::*,
     semantics::SemanticRole,
     text::{TextAlign, TextColorReading, TextColorScope, TextLineHeight, TextStyle, TextWeight},
-    var::StateCell,
+    var::{State, StateCell},
 };
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum LegendVariant {
@@ -85,9 +85,19 @@ pub struct FieldLegend {
     bindings: Bindings,
     #[default(CaptionTypography::default())]
     typography: CaptionTypography,
+    #[default(State::default())]
+    source_attributes: State<data::Attributes>,
+    #[default(StateCell::default())]
+    present: StateCell<bool>,
+    #[default(None)]
+    _source: Option<(data::Provider, data::Presence)>,
 }
 impl FieldLegend {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        let root = self.root.as_ref();
+        let slot = data::Provider::new(ctx, root)?;
+        slot.bind(ctx, &self.source_attributes)?;
+        self._source = Some((slot, data::Presence::new(ctx, root, &self.present)?));
         self.typography.attach(ctx, self.id())?;
         self.bindings.attach(ctx, self.id())
     }
@@ -140,6 +150,17 @@ impl FieldLegend {
         self.content
             .flex_direction(flex_row())
             .align_items(align_center());
+        let name = match variant {
+            LegendVariant::Legend => "legend",
+            LegendVariant::Label => "label",
+        };
+        self.source_attributes.set_if_changed(
+            data::Attributes::default()
+                .with("slot", "field-legend")
+                .with("variant", name),
+        );
+        // The FieldSet allocation is retained, but only an authored legend is a source child.
+        self.present.set_if_changed(true);
     }
 }
 #[component(hierarchy:root {text content},initialize:initialize,prepare:prepare)]
@@ -158,9 +179,16 @@ pub struct FieldTitle {
     opacity: StateCell<f32>,
     #[default(StateCell::default())]
     include_content: StateCell<bool>,
+    #[default(None)]
+    _slot: Option<data::Provider>,
 }
 impl FieldTitle {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self._slot = Some(data::Provider::slot(
+            ctx,
+            self.root.as_ref(),
+            "field-label",
+        )?);
         self.typography.attach(ctx, self.id())?;
         self.root.bind_subtree_opacity(Some(&self.opacity))?;
         let content = self.content.id();
@@ -243,9 +271,16 @@ pub struct FieldDescription {
     bindings: Bindings,
     #[default(Typography::default())]
     typography: Typography,
+    #[default(None)]
+    _slot: Option<data::Provider>,
 }
 impl FieldDescription {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self._slot = Some(data::Provider::slot(
+            ctx,
+            self.root.as_ref(),
+            "field-description",
+        )?);
         self.labelable = Some(super::labelable::Member::attach(
             ctx,
             self.root.as_ref(),

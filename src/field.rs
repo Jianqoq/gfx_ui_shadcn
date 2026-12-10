@@ -7,6 +7,8 @@ mod label;
 pub(crate) mod labelable;
 mod root;
 mod separator;
+#[cfg(test)]
+mod source_tests;
 mod text;
 mod typography;
 use crate::{checkable::CheckableState, text_field::TextFieldState};

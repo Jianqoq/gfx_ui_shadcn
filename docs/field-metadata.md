@@ -20,6 +20,30 @@ remains an explicit context composition; it does not replace native scope resolu
 Reconfiguration detaches old metadata sources, preserves the retained context and
 node identity, and does not overwrite a caller's independent set_enabled choice.
 
+## Source attributes and conditional parts
+
+Field publishes the configured orientation and the active disabled and invalid metadata on
+its native root. The responsive orientation keeps its source value when the container changes
+between rows and columns. All ten Field parts publish their source slots, including the shared
+`field-label` slot used by both FieldLabel and FieldTitle.
+
+FieldError's visible flag already removed the alert from native paint and layout. Source
+selectors use a separate registry, so a hidden alert with a caller-supplied `field-content`
+alias could still affect its parent's alignment. FieldError now uses the same content decision
+for both visibility and source presence. The existing native owner and caller attributes are
+available again when feedback returns.
+
+The separator publishes `data-content` and includes its content slot when there is authored
+content. An unconfigured FieldSet legend is absent from the source tree. Configuring it publishes
+the Legend or Label variant and preserves the authored legend's identity.
+
+Run `node reference/check-field-slots.mjs` to capture the three phases in visible Chromium.
+The [browser result](../tests/fixtures/field-slots-browser.json) records source slots, changes in
+orientation and metadata, and the 8px Nova gap when the error is absent. The native regression also
+checks that a caller's replacement slot wins on a rendered part and cannot revive an omitted alert.
+Fresh Windows captures passed the existing Nova and Vega matrix in both color modes, with 36
+interaction states, 108 pointer attempts and four Tab and Enter sequences.
+
 ## Evidence
 
 The independent reference/field-metadata.tsx scene uses unchanged, pinned official
