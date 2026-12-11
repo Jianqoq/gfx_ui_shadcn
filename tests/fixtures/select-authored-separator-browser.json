@@ -1,0 +1,1843 @@
+{
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/select.tsx": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/node_modules/@base-ui/react/select/index.parts.mjs": "3ffc0815b3b1da65f6fc42a2a10aece2bda56d024cbcf7477b6380d4249ff8a1",
+    "reference/node_modules/@base-ui/react/separator/Separator.mjs": "f4e3d838d3c386fc1a3aff2b65098bc173888665c134bdb4bff0a40aadd36943",
+    "reference/select-authored-separator.html": "830e3ceb10b674dc6a098c666a8a69b944d8c5e290bcf86ae9d8434ebb406657",
+    "reference/select-authored-separator.tsx": "490e2f7eb47ff69ac9451daffd116530bd0270669bdecff15adc5d97063d3678",
+    "reference/capture-select-authored-separator.mjs": "7d5af6ec151d6a2938bc513a2a169d139f9eade89077ca44522a05d6863a56cc"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "states": {
+        "initial": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "vertical",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "vertical",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 0
+          }
+        },
+        "horizontal": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 0
+          }
+        },
+        "marker-overridden": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "diagonal",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 0
+          }
+        },
+        "aria-overridden": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "diagonal",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 0
+          }
+        },
+        "marker-restored": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 0
+          }
+        },
+        "resized": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              120,
+              3
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 0
+          }
+        },
+        "inert-click": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              120,
+              3
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 1
+          }
+        },
+        "pointer-enabled": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              120,
+              3
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "horizontal",
+            "pointer": "auto",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 1
+          }
+        },
+        "author-click": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              120,
+              3
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "horizontal",
+            "pointer": "auto",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 1,
+            "stageClicks": 1
+          }
+        },
+        "reset": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "vertical",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "vertical",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 1,
+            "stageClicks": 1
+          }
+        },
+        "inert-again": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "vertical",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "vertical",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 1,
+            "stageClicks": 2
+          }
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "states": {
+        "initial": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "vertical",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "vertical",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 0
+          }
+        },
+        "horizontal": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 0
+          }
+        },
+        "marker-overridden": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "diagonal",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 0
+          }
+        },
+        "aria-overridden": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "diagonal",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 0
+          }
+        },
+        "marker-restored": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 0
+          }
+        },
+        "resized": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              120,
+              3
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 0
+          }
+        },
+        "inert-click": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              120,
+              3
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 1
+          }
+        },
+        "pointer-enabled": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              120,
+              3
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "horizontal",
+            "pointer": "auto",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 1
+          }
+        },
+        "author-click": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              120,
+              3
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "horizontal",
+            "pointer": "auto",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 1,
+            "stageClicks": 1
+          }
+        },
+        "reset": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "vertical",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "vertical",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 1,
+            "stageClicks": 1
+          }
+        },
+        "inert-again": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "vertical",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "vertical",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 1,
+            "stageClicks": 2
+          }
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "states": {
+        "initial": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "vertical",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "vertical",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 0
+          }
+        },
+        "horizontal": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 0
+          }
+        },
+        "marker-overridden": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "diagonal",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 0
+          }
+        },
+        "aria-overridden": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "diagonal",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 0
+          }
+        },
+        "marker-restored": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 0
+          }
+        },
+        "resized": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              120,
+              3
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 0
+          }
+        },
+        "inert-click": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              120,
+              3
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 1
+          }
+        },
+        "pointer-enabled": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              120,
+              3
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "horizontal",
+            "pointer": "auto",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 1
+          }
+        },
+        "author-click": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              120,
+              3
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "horizontal",
+            "pointer": "auto",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 1,
+            "stageClicks": 1
+          }
+        },
+        "reset": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "vertical",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "vertical",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 1,
+            "stageClicks": 1
+          }
+        },
+        "inert-again": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "vertical",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "vertical",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 1,
+            "stageClicks": 2
+          }
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "states": {
+        "initial": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "vertical",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "vertical",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 0
+          }
+        },
+        "horizontal": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 0
+          }
+        },
+        "marker-overridden": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "diagonal",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 0
+          }
+        },
+        "aria-overridden": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "diagonal",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 0
+          }
+        },
+        "marker-restored": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 0
+          }
+        },
+        "resized": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              120,
+              3
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 0
+          }
+        },
+        "inert-click": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              120,
+              3
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 1
+          }
+        },
+        "pointer-enabled": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              120,
+              3
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "horizontal",
+            "pointer": "auto",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 0,
+            "stageClicks": 1
+          }
+        },
+        "author-click": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              120,
+              3
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "horizontal",
+            "pointer": "auto",
+            "slot": "select-separator",
+            "state": "horizontal",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 1,
+            "stageClicks": 1
+          }
+        },
+        "reset": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "vertical",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "vertical",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 1,
+            "stageClicks": 1
+          }
+        },
+        "inert-again": {
+          "stock": {
+            "box": [
+              0,
+              20,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "horizontal",
+            "marker": "horizontal",
+            "pointer": "none",
+            "slot": "select-separator"
+          },
+          "rule": {
+            "box": [
+              0,
+              39,
+              260,
+              1
+            ],
+            "role": "separator",
+            "orientation": "vertical",
+            "marker": "vertical",
+            "pointer": "none",
+            "slot": "select-separator",
+            "state": "vertical",
+            "tag": "SECTION",
+            "author": "caller"
+          },
+          "mark": [
+            6,
+            39,
+            2,
+            2
+          ],
+          "events": {
+            "rootClicks": 1,
+            "stageClicks": 2
+          }
+        }
+      }
+    }
+  ]
+}

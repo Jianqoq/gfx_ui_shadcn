@@ -128,6 +128,30 @@ fn groups_label_their_actual_native_group_and_separator_preserves_the_source_spa
 }
 
 #[test]
+fn select_separator_is_horizontally_labelled_and_pointer_inert_by_default() {
+    use gfx_ui_shadcn::{
+        gfx_ui::{
+            interaction::PointerEvents,
+            semantics::{SemanticOrientation, SemanticRole},
+        },
+        select::SelectSeparator,
+        theme::Theme,
+    };
+
+    with_build_context(|ctx| {
+        let mut rule = SelectSeparator::build(ctx).unwrap();
+        rule.root.automation_id("rule");
+        rule.configure(ctx, &Theme::default()).unwrap();
+        let snapshot = frames::idle(rule.as_mut(), ctx, (120., 40.)).unwrap();
+        let separator = snapshot.unique_node_by_automation_id("rule").unwrap();
+        assert_eq!(separator.role, SemanticRole::Separator);
+        assert_eq!(separator.orientation, Some(SemanticOrientation::Horizontal));
+        assert_eq!(rule.root.pointer_events(), PointerEvents::None);
+        assert!(!separator.focusable && !separator.invokable);
+    });
+}
+
+#[test]
 fn rejected_group_label_cannot_replace_the_committed_accessible_name() {
     use gfx_ui_shadcn::{
         gfx_ui::{layout::StyleExt, prelude::*},

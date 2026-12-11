@@ -788,6 +788,34 @@ mount and removal behavior. Windows DX12 matches all 36 states across the four
 Nova and Vega light/dark profiles. Windows UI Automation exposes the expected
 Group role and initial accessible name for both Groups in all four profiles.
 
+### Authored Separator roots
+
+`SelectSeparatorWithRoot<W>` places the separator role, paint and source data on
+the caller's root. The supplied `SeparatorSurface` exposes the Rect at that same
+node. `SelectSeparatorRootProps` describes the authored element and reactive
+data overrides. The render callback receives the live orientation state.
+
+The pinned Select recipe keeps a one-pixel block size and the same margins for
+either orientation. The orientation passed to the component controls its state
+and default data marker. An authored data marker and an accessible orientation
+override are independent. The default divider is pointer-inert. An authored
+root can explicitly opt into pointer targeting, and its event handlers survive
+reconfiguration.
+
+The old implementation published a horizontal data marker without an accessible
+orientation, and it left pointer targeting at the renderer's inherited default.
+Select now shares the Base Separator's orientation publication while applying
+the Select-specific layout and pointer policy.
+
+Run `node reference/capture-select-authored-separator.mjs` to refresh the pinned
+Chromium comparison. The Windows DX12 `select_authored_separator` example uses
+`SHADCN_CAPTURE=1`, `SHADCN_STYLE=nova|vega` and `SHADCN_MODE=light|dark`. It
+compares both dividers, authored child placement, live orientation, geometry
+overrides, and physical clicks with and without authored pointer targeting.
+Windows DX12 matches all 44 states across Nova and Vega in light and dark.
+Windows UI Automation verifies the Separator role, orientation, and absence of
+keyboard focus for both dividers in all four initial scenes.
+
 ## Native accessibility, Field wiring and committed part ownership
 
 Trigger now declares a ListBox popup kind and exposes the current List as its controlled target

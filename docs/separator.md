@@ -31,6 +31,10 @@ catches changes published later in the same preparation pass and settles them be
 weak owner binding prevents a retired wrapper from requesting layout after its attribute
 provider has gone away. The regressions cover late publication and wrapper retirement.
 
+Select's divider shares the Base role and orientation publisher. The
+[Select recipe](select.md#authored-separator-roots) uses a fixed block size,
+its own margins and default pointer pass-through.
+
 ## Verified evidence
 
 The pinned browser and native DX12 scenes cover horizontal and vertical defaults, intrinsic and

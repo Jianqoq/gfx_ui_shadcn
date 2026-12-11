@@ -48,7 +48,7 @@ pub use trigger::{
 mod parts;
 pub use parts::{
     SelectGroup, SelectGroupContext, SelectGroupPartProps, SelectGroupWithRoot, SelectLabel,
-    SelectLabelWithRoot, SelectSeparator,
+    SelectLabelWithRoot, SelectSeparator, SelectSeparatorRootProps, SelectSeparatorWithRoot,
 };
 
 fn accepts_enter(native_button: bool, modifiers: ModifiersState) -> bool {

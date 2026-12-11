@@ -2,13 +2,14 @@
 use super::{Orientation, SeparatorProps, SeparatorSurface};
 use crate::{
     bindings::Bindings,
-    data::{Attributes, Provider, Reading},
+    data::{Attributes, Provider, Reading, SourceElement},
     theme::Theme,
 };
 use gfx_ui::{
     Brush,
     build::{BuildContext, Widget},
     ids::ElementId,
+    interaction::PointerEvents,
     layout::StyleExt,
     lib::taffy::{AlignSelf, Dimension},
     prelude::*,
@@ -21,18 +22,20 @@ use std::{cell::Cell, rc::Rc};
 pub(crate) enum SeparatorKind {
     Standalone,
     ButtonGroup,
+    Select,
 }
 impl SeparatorKind {
     pub(super) fn slot(self) -> &'static str {
         match self {
             Self::Standalone => "separator",
             Self::ButtonGroup => "button-group-separator",
+            Self::Select => "select-separator",
         }
     }
 
     fn default_orientation(self) -> Orientation {
         match self {
-            Self::Standalone => Orientation::Horizontal,
+            Self::Standalone | Self::Select => Orientation::Horizontal,
             Self::ButtonGroup => Orientation::Vertical,
         }
     }
@@ -42,8 +45,8 @@ pub(crate) struct SeparatorSkin {
     kind: SeparatorKind,
     pub(crate) bindings: Bindings,
     attributes: State<Attributes>,
-    _provider: Provider,
-    layout: Rc<SelectorLayout>,
+    provider: Provider,
+    layout: Option<Rc<SelectorLayout>>,
 }
 impl SeparatorSkin {
     pub(crate) fn new(
@@ -51,11 +54,14 @@ impl SeparatorSkin {
         root: &mut impl SeparatorSurface,
         kind: SeparatorKind,
     ) -> gfx_ui::errors::Result<Self> {
-        if root.id() != root.separator_surface_mut().id() {
+        let id = root.id();
+        let surface = root.separator_surface_mut();
+        ctx.validate_widget_owner(surface)?;
+        if id != surface.id() {
             return Err(anyhow::anyhow!("Separator surface must own the render root").into());
         }
         let bindings = Bindings::default();
-        bindings.attach(ctx, root.id())?;
+        bindings.attach(ctx, id)?;
         let orientation = kind.default_orientation();
         let attributes = State::new(orientation.attributes(kind));
         let provider = Provider::new(ctx, root)?;
@@ -63,18 +69,43 @@ impl SeparatorSkin {
         root.semantic_role(SemanticRole::Separator)
             .semantic_orientation(orientation.semantic())
             .flex_shrink(0.0);
-        let layout = SelectorLayout::new(ctx, root, kind)?;
+        let layout = (kind != SeparatorKind::Select)
+            .then(|| SelectorLayout::new(ctx, root, kind))
+            .transpose()?;
         Ok(Self {
             kind,
             bindings,
             attributes,
-            _provider: provider,
+            provider,
             layout,
         })
     }
 
     pub(crate) fn prepare(&self, ctx: &BuildContext) {
-        self.layout.refresh(ctx);
+        if let Some(layout) = &self.layout {
+            layout.refresh(ctx);
+        }
+    }
+
+    pub(crate) fn bind_authored_source(
+        &self,
+        ctx: &BuildContext,
+        element: SourceElement,
+        authored: Option<&State<Attributes>>,
+    ) -> anyhow::Result<()> {
+        self.provider.set_source_element(Some(element));
+        let Some(authored) = authored.cloned() else {
+            return self.provider.bind(ctx, &self.attributes);
+        };
+        let base = self.attributes.clone();
+        let attributes =
+            self.bindings
+                .value([base.dependency(), authored.dependency()], move || {
+                    let mut attributes = base.get_ref().clone();
+                    attributes.overlay(&authored.get_ref());
+                    attributes
+                });
+        self.provider.bind(ctx, attributes.as_state())
     }
 
     pub(crate) fn configure(
@@ -85,12 +116,22 @@ impl SeparatorSkin {
     ) {
         self.bindings.clear();
         let kind = self.kind;
+        if kind == SeparatorKind::Select {
+            // The Select recipe uses a one-pixel block size and fixed margins for either
+            // semantic orientation. Standalone and ButtonGroup use orientation selectors.
+            root.height(px(1.))
+                .margin_top(px(4.))
+                .margin_bottom(px(4.))
+                .margin_left(px(-4.))
+                .margin_right(px(-4.));
+            root.set_pointer_events(PointerEvents::None);
+        }
         let tokens = theme.tokens.clone();
         root.separator_surface_mut()
             .color(self.bindings.value([tokens.dependency()], move || {
                 let tokens = tokens.get_val();
                 Brush::Solid(match kind {
-                    SeparatorKind::Standalone => tokens.border,
+                    SeparatorKind::Standalone | SeparatorKind::Select => tokens.border,
                     SeparatorKind::ButtonGroup => tokens.input,
                 })
             }));
