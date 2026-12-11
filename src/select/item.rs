@@ -206,15 +206,31 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static, R: SelectIt
             Ok(())
         });
         let n = node.clone();
-        self.root.on_hovered(&mut events, move |e| {
+        // A stationary re-hit after scrolling delivers hover enter, but Base only
+        // focuses options on mouse movement. Leave still handles actual boundaries.
+        self.root.on_mouse_move(&mut events, move |e| {
             if e.pointer().device() != PointerDevice::Touch
                 && !n.disabled()
                 && let Ok(m) = n.model()
-                && m.state()?.available()
-                && m.state()?.highlight_item_on_hover.get_val()
+                && m.active().get_val() != Some(n.id())
             {
-                m.highlight(&n);
-                e.request_focus_with_visibility(n.id(), false);
+                let state = m.state()?;
+                if state.open.get_val()
+                    && state.available()
+                    && state.highlight_item_on_hover.get_val()
+                {
+                    m.highlight(&n);
+                    if !e.is_focused(n.id()) {
+                        e.request_focus_with_visibility(n.id(), false);
+                    }
+                }
+            }
+            Ok(())
+        });
+        let n = node.clone();
+        self.root.on_hovered_out(&mut events, move |e| {
+            if let Ok(m) = n.model() {
+                m.leave_item(e)?;
             }
             Ok(())
         });

@@ -95,6 +95,7 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     active_slot: Cell<Option<usize>>,
     registrations: RefCell<Vec<Weak<node::Entry<T>>>>,
     focus_visible: Cell<bool>,
+    pointer_navigation: Cell<bool>,
     index_snapshot: Cell<Option<(u64, u64, bool, bool)>>,
     reveal: Cell<Option<ElementId>>,
     focus_request: Cell<Option<ElementId>>,
@@ -205,6 +206,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             active_slot: Cell::new(None),
             registrations: RefCell::default(),
             focus_visible: Cell::new(false),
+            pointer_navigation: Cell::new(true),
             index_snapshot: Cell::new(None),
             reveal: Cell::new(None),
             focus_request: Cell::new(None),
@@ -383,7 +385,9 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             .gesture
             .borrow_mut()
             .sync_open(open, std::time::Instant::now());
-        self.observe_item_buttons(open && self.state().is_ok_and(|state| state.available()));
+        let enabled = open && self.state().is_ok_and(|state| state.available());
+        self.observe_item_buttons(enabled);
+        self.observe_pointer_navigation(enabled);
         if !open {
             self.0.mouse_press.take();
             self.0.reveal.set(None);
@@ -500,6 +504,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         }
         self.0.bindings.clear();
         self.cancel_pointer();
+        self.observe_pointer_navigation(false);
         self.cancel_opening_release();
         self.observe_item_buttons(false);
         // Parts may be retained outside the zero-footprint owner. Retiring the root must

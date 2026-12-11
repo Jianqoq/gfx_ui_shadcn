@@ -26,6 +26,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             if let Ok(m) = weak.model()
                 && m.0.trigger.get() == Some(id)
             {
+                m.observe_pointer_navigation(false);
                 m.cancel_pointer();
                 m.cancel_opening_release();
                 m.0.trigger.set(None);

@@ -875,9 +875,15 @@ side flip and an explicit return-focus target. Both sides sample geometry after 
 and any side-dependent animation have settled. All eight Nova and Vega profiles pass
 on Windows DX12, with 16 additional native regressions covering stock and authored
 scroll arrows.
-The wheel sequence checks that focus remains inside the Popup. Chromium can focus
-the Popup itself in this sequence, and native Select can keep a visible option
-focused. Opening keyboard focus and Escape return focus have separate assertions.
+Moving over an option highlights and focuses it. A stationary re-hit after scrolling
+only delivers a pointer boundary, so it cannot highlight the newly exposed row. When
+the pointer leaves an option for anything other than another option root, pointer
+navigation clears the highlight and moves focus to the Popup without revealing a row.
+The current keyboard member survives the same scroll in keyboard navigation mode.
+The Chromium and DX12 sequences compare the exact focus owner before and after
+scrolling, after the next pointer movement, and on Escape.
+The stock Select also passes the 50 default-Portal focus sequences and 30
+press-drag-release sequences against Chromium.
 
 ## Native accessibility, Field wiring and committed part ownership
 

@@ -44,6 +44,16 @@ async function read(page) {
   })
 }
 
+async function readFocus(page) {
+  return page.getByTestId("popup").evaluate(popup => {
+    const active = document.activeElement
+    return {
+      focused: active === popup ? "popup" : active?.closest('[role="option"]')?.textContent ?? "outside",
+      highlighted: popup.querySelector('[role="option"][data-highlighted]')?.textContent ?? null,
+    }
+  })
+}
+
 let browser
 try {
   await server.listen()
@@ -72,19 +82,25 @@ try {
     assert.equal(initial.focused, "00")
     const [x, y, width, height] = initial.box
     await page.mouse.move(x + width / 2, y + height / 2)
+    await settled(page)
+    const focus = { hover: await readFocus(page) }
     await page.mouse.wheel(0, 40)
     await page.waitForFunction(() => {
       const popup = document.querySelector('[data-testid="popup"]')
       return Number(popup.dataset.wheels) === 1 && Math.max(popup.scrollTop, popup.querySelector('[role="listbox"]').scrollTop) > 0
     })
+    await settled(page)
+    focus.stationaryWheel = await readFocus(page)
     await page.mouse.move(594, 344)
+    await settled(page)
+    focus.leave = await readFocus(page)
     const wheel = await read(page)
     await page.evaluate(() => document.dispatchEvent(new Event("select-popup-rename")))
     await page.waitForFunction(() => document.querySelector('[data-testid="popup"]').dataset.author === "updated")
     const rename = await read(page)
     assert.equal(rename.author, "updated")
     assert.equal(rename.scroll, wheel.scroll)
-    const states = { initial, wheel, rename }
+    const states = { initial, wheel, rename, focus }
     if (!aligned) {
       await page.evaluate(() => document.dispatchEvent(new Event("select-popup-flip")))
       await page.waitForFunction(() => document.querySelector('[data-testid="popup"]').dataset.side === "top")
@@ -93,6 +109,28 @@ try {
       assert.equal(states.flipped.state.side, "top")
     }
     assert(await mounted.evaluate(node => node === document.querySelector('[data-testid="popup"]')))
+    await page.keyboard.press("ArrowDown")
+    await settled(page)
+    focus.keyboard = await readFocus(page)
+    const returned = await read(page)
+    const [rx, ry, rw, rh] = returned.box
+    await page.mouse.move(rx + rw / 2, ry + rh / 2)
+    await settled(page)
+    await page.keyboard.press("ArrowDown")
+    await settled(page)
+    focus.keyboardBeforeWheel = await readFocus(page)
+    const before = await read(page)
+    await page.mouse.wheel(0, 40)
+    await page.waitForFunction(prior => {
+      const popup = document.querySelector('[data-testid="popup"]')
+      return Number(popup.dataset.wheels) === 2 && Math.max(popup.scrollTop, popup.querySelector('[role="listbox"]').scrollTop) > prior
+    }, before.scroll)
+    await settled(page)
+    focus.keyboardWheel = await readFocus(page)
+    assert.deepEqual(focus.keyboardWheel, focus.keyboardBeforeWheel)
+    await page.mouse.move(rx + rw / 2 + 1, ry + rh / 2)
+    await settled(page)
+    focus.pointerAgain = await readFocus(page)
     await page.keyboard.press("Escape")
     await page.waitForFunction(() => document.activeElement?.dataset.testid === "after")
     states.finalFocus = await page.evaluate(() => document.activeElement.dataset.testid)
@@ -101,7 +139,8 @@ try {
     await page.close()
   }
   const files = ["upstream/base/select.tsx", "upstream/styles/nova.css", "upstream/styles/vega.css",
-    "reference/node_modules/@base-ui/react/select/popup/SelectPopup.mjs", "reference/select-authored-popup.html",
+    "reference/node_modules/@base-ui/react/select/popup/SelectPopup.mjs",
+    "reference/node_modules/@base-ui/react/floating-ui-react/hooks/useListNavigation.mjs", "reference/select-authored-popup.html",
     "reference/select-authored-popup.tsx", "reference/capture-select-authored-popup.mjs"]
   const sources = Object.fromEntries(await Promise.all(files.map(async file => [
     file, createHash("sha256").update(await fs.readFile(path.join(repo, file))).digest("hex"),

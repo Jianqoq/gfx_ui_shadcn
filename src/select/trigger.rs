@@ -497,6 +497,9 @@ impl<
             }
             let Ok(m) = c.model() else { return Ok(()) };
             let available = m.state()?.available();
+            if available {
+                m.use_keyboard_navigation();
+            }
             let character = available
                 .then(|| m.character(&e.event.logical_key, modifiers))
                 .flatten();

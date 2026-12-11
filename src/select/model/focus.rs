@@ -1,7 +1,13 @@
 //! Focus transitions preserve source session/Portal policies without guessing from visibility.
 use super::*;
 use crate::select::SelectFocusInteraction;
-use gfx_ui::interaction::component_event::{FocusOrigin, Focused};
+use gfx_ui::{
+    interaction::{
+        PointerDevice,
+        component_event::{FocusOrigin, Focused, HoveredOut},
+    },
+    scene::event_ctx::EventCtx,
+};
 fn contains(ctx: &BuildContext, root: Option<ElementId>, next: Option<ElementId>) -> bool {
     root.zip(next).is_some_and(|(root, id)| {
         ctx.tree
@@ -10,6 +16,49 @@ fn contains(ctx: &BuildContext, root: Option<ElementId>, next: Option<ElementId>
     })
 }
 impl<T: Clone + PartialEq + 'static> Model<T> {
+    pub fn use_keyboard_navigation(&self) {
+        if self.0.pointer_navigation.replace(false) {
+            self.observe_pointer_navigation(
+                self.0.view.open.get_val() && self.state().is_ok_and(|state| state.available()),
+            );
+        }
+    }
+    pub fn leave_item(&self, event: &mut EventCtx<'_, HoveredOut>) -> anyhow::Result<()> {
+        let pointer = event.pointer();
+        if !self.0.view.open.get_val()
+            || !self.0.pointer_navigation.get()
+            || pointer.device() == PointerDevice::Touch
+        {
+            return Ok(());
+        }
+        let state = self.state()?;
+        if !state.available()
+            || !state.highlight_item_on_hover.get_val()
+            || pointer.target.is_some_and(|id| {
+                self.0
+                    .nodes
+                    .borrow()
+                    .get(&id)
+                    .and_then(Weak::upgrade)
+                    .is_some()
+            })
+        {
+            return Ok(());
+        }
+        // Base's relatedTarget exception applies to the option root itself. Moving to
+        // another option's content through a scroll can leave the old option without
+        // any mouse movement that would highlight a new one.
+        self.clear_highlight();
+        if let Some(popup) = self.0.popup.get()
+            && event
+                .focused_element()
+                .is_some_and(|id| event.is_layout_descendant(id, popup))
+        {
+            event.request_focus_with_visibility(popup, false);
+        }
+        Ok(())
+    }
+
     pub fn blur_to(&self, ctx: &BuildContext, next: Option<ElementId>) {
         if !contains(ctx, self.trigger_id(), next) && !contains(ctx, self.0.popup.get(), next) {
             self.reset_typing();

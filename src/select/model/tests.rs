@@ -516,17 +516,20 @@ fn changing_configuration_disabling_closing_and_retiring_cancel_the_owned_pointe
             &Bindings::default(),
         )
         .unwrap();
-        let observer =
-            m.0.trigger_pointer
-                .borrow()
-                .as_ref()
-                .unwrap()
-                .movement
-                .clone();
+        let (observer, navigation) = {
+            let pointer = m.0.trigger_pointer.borrow();
+            let pointer = pointer.as_ref().unwrap();
+            (pointer.movement.clone(), pointer.navigation.clone())
+        };
+        assert!(!navigation.is_enabled());
+        m.use_keyboard_navigation();
+        assert!(navigation.is_enabled());
+        assert!(!observer.is_enabled());
         m.begin_pointer(None, 0.).unwrap();
         assert!(observer.is_enabled());
         state.read_only.set(true);
         assert!(!observer.is_enabled());
+        assert!(!navigation.is_enabled());
         assert_eq!(
             m.0.gesture.borrow_mut().release(None, true, Instant::now()),
             None
@@ -535,10 +538,12 @@ fn changing_configuration_disabling_closing_and_retiring_cancel_the_owned_pointe
         m.begin_pointer(None, 0.).unwrap();
         state.open.set(false);
         assert!(!observer.is_enabled());
+        assert!(!navigation.is_enabled());
         state.open.set(true);
         m.begin_pointer(None, 0.).unwrap();
         m.configure(ctx, &state, SelectEvents::default()).unwrap();
         assert!(!observer.is_enabled());
+        assert!(navigation.is_enabled());
         assert!(m.0.mouse_press.borrow().is_none());
         m.begin_pointer(None, 0.).unwrap();
         m.configure(ctx, &state, SelectEvents::default()).unwrap();
@@ -550,6 +555,7 @@ fn changing_configuration_disabling_closing_and_retiring_cancel_the_owned_pointe
         m.begin_pointer(None, 0.).unwrap();
         m.retire();
         assert!(!observer.is_enabled());
+        assert!(!navigation.is_enabled());
     });
 }
 

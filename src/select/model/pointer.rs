@@ -21,6 +21,7 @@ pub(super) struct MousePress<T: Clone + PartialEq + 'static> {
 pub(super) struct TriggerPointer {
     pub(super) owner: ElementId,
     pub(super) movement: PointerObserver,
+    pub(super) navigation: PointerObserver,
     pub(super) release: PointerButtonObserver,
     arm_release: FrameCallbackTrigger,
     release_armed: Rc<Cell<bool>>,
@@ -115,12 +116,23 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         {
             return Ok(());
         }
+        self.observe_pointer_navigation(false);
         self.cancel_pointer();
         self.cancel_opening_release();
         let c = self.context();
         let movement = ctx.pointer_observer(id, move |p| {
             if let Ok(m) = c.model() {
                 m.pointer_move(p)?;
+            }
+            Ok(())
+        })?;
+        let c = self.context();
+        let navigation = ctx.pointer_observer(id, move |p| {
+            if let Ok(m) = c.model()
+                && m.0.popup.get().is_some_and(|popup| p.is_within(popup))
+            {
+                m.0.pointer_navigation.set(true);
+                m.observe_pointer_navigation(false);
             }
             Ok(())
         })?;
@@ -140,10 +152,12 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.trigger_pointer.replace(Some(TriggerPointer {
             owner: id,
             movement,
+            navigation,
             release,
             arm_release,
             release_armed,
         }));
+        self.observe_pointer_navigation(self.0.view.open.get_val() && self.state()?.available());
         Ok(())
     }
 
@@ -266,6 +280,16 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     pub(super) fn observe_pointer(&self, enabled: bool) {
         if let Some(pointer) = self.0.trigger_pointer.borrow().as_ref() {
             pointer.movement.set_enabled(enabled);
+        }
+    }
+
+    pub(super) fn observe_pointer_navigation(&self, enabled: bool) {
+        if let Some(pointer) = self.0.trigger_pointer.borrow().as_ref() {
+            // Only the first real movement inside the Popup can change keyboard navigation
+            // to pointer navigation. This observer is independent of the held-button gesture.
+            pointer
+                .navigation
+                .set_enabled(enabled && !self.0.pointer_navigation.get());
         }
     }
 

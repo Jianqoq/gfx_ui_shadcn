@@ -349,6 +349,26 @@ fn compare_state(actual: &Value, source: &Value, phase: &str) {
     }
 }
 
+async fn compare_focus(ui: &UiAutomation, expected: &Value, phase: &str) -> anyhow::Result<()> {
+    ui.render_frame().await?;
+    ui.wait_until_idle(Duration::from_secs(3)).await?;
+    let snapshot = ui.semantics_snapshot().await?;
+    let active = snapshot
+        .nodes
+        .iter()
+        .find(|node| node.focused)
+        .and_then(|node| node.automation_id.as_deref())
+        .unwrap_or("outside");
+    assert_eq!(
+        active.strip_prefix("option-").unwrap_or(active),
+        expected["focused"]
+            .as_str()
+            .context("missing Chromium focus")?,
+        "{phase} focus"
+    );
+    Ok(())
+}
+
 async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     let (style, mode, aligned) = profile();
     let browser: Value = serde_json::from_str(include_str!(
@@ -372,9 +392,12 @@ async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     let frame = popup.bounds;
     ui.move_mouse((frame.x + frame.width / 2., frame.y + frame.height / 2.))
         .await?;
+    let focus = &expected["focus"];
+    compare_focus(&ui, &focus["hover"], "hover").await?;
     ui.scroll(0., -1.).await?;
+    compare_focus(&ui, &focus["stationaryWheel"], "stationary wheel").await?;
     ui.move_mouse((594., 344.)).await?;
-    ui.wait_until_idle(Duration::from_secs(3)).await?;
+    compare_focus(&ui, &focus["leave"], "leave").await?;
     for (phase, action) in [
         ("wheel", None),
         ("rename", Some("rename")),
@@ -400,6 +423,18 @@ async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         compare_geometry(&actual, &expected[phase], phase);
         compare_state(&actual, &expected[phase], phase);
     }
+    ui.press_key(Key::Named(NamedKey::ArrowDown)).await?;
+    compare_focus(&ui, &focus["keyboard"], "keyboard").await?;
+    let (returned, _) = read(&ui).await?;
+    let rect = returned.bounds;
+    let center = (rect.x + rect.width / 2., rect.y + rect.height / 2.);
+    ui.move_mouse(center).await?;
+    ui.press_key(Key::Named(NamedKey::ArrowDown)).await?;
+    compare_focus(&ui, &focus["keyboardBeforeWheel"], "keyboard before wheel").await?;
+    ui.scroll(0., -1.).await?;
+    compare_focus(&ui, &focus["keyboardWheel"], "keyboard after wheel").await?;
+    ui.move_mouse((center.0 + 1., center.1)).await?;
+    compare_focus(&ui, &focus["pointerAgain"], "pointer movement after wheel").await?;
     ui.press_key(Key::Named(NamedKey::Escape)).await?;
     ui.wait_until_idle(Duration::from_secs(3)).await?;
     let snapshot = ui.semantics_snapshot().await?;

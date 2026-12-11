@@ -131,6 +131,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         modifiers: ModifiersState,
         focused_item: Option<ElementId>,
     ) -> anyhow::Result<bool> {
+        self.use_keyboard_navigation();
         if let Some(c) = self.character(&event.event.logical_key, modifiers) {
             if let Some(id) = self.typeahead(c)?
                 && self.is_item_visible(event.build_context()?.tree, id)
