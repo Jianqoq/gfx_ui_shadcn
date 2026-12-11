@@ -104,6 +104,12 @@ impl Scroll {
     pub fn range(&self) -> f64 {
         (self.0.content.get() - self.0.height.get_val()).max(0.)
     }
+    pub(super) fn is_open(&self) -> bool {
+        self.0.alive.get() && self.0.open.get_val()
+    }
+    fn scrolls_list(&self) -> bool {
+        self.is_open() && self.0.aligned.get().is_some() && !self.0.auto_height.get()
+    }
     pub fn start_fling(&self, velocity: f64, window: (f32, f32)) -> anyhow::Result<()> {
         self.0.fling.start(self, velocity, window)
     }
@@ -127,17 +133,14 @@ impl Scroll {
             .set_if_changed(Affine::translate((0., -offset)));
         // The stock normal-positioning recipe scrolls Popup, not List; its List arrows
         // therefore have no overflowing viewport. Effective alignment selects List scrolling.
-        let arrows = self.0.alive.get()
-            && self.0.open.get_val()
-            && self.0.aligned.get().is_some()
-            && !self.0.auto_height.get();
+        let arrows = self.scrolls_list();
         let edge = edge_offset(offset, maximum);
         self.0.up.set_if_changed(arrows && edge > 0.);
         self.0.down.set_if_changed(arrows && edge < maximum);
     }
     pub fn move_by(&self, delta: f64) -> anyhow::Result<f64> {
         anyhow::ensure!(delta.is_finite(), "Select scroll delta must be finite");
-        if !self.0.alive.get() || !self.0.open.get_val() {
+        if !self.is_open() {
             return Ok(0.);
         }
         let before = self.0.offset.get_val();
@@ -196,36 +199,42 @@ impl Scroll {
         }
     }
     pub fn step(&self, up: bool, arrow_height: f64) -> anyhow::Result<bool> {
-        if !self.0.open.get_val() || !self.0.alive.get() {
+        if !self.is_open() {
             return Ok(false);
         }
-        if !(if up {
-            self.0.up.get_val()
-        } else {
-            self.0.down.get_val()
-        }) {
+        // Base clears activeIndex even when the arrow is retained at an edge. In the ordinary
+        // positioning recipe an overflowing Popup still has a naturally sized List.
+        self.clear_active();
+        if !self.scrolls_list() {
             return Ok(false);
         }
         let before = self.0.offset.get_val();
-        let offset = edge_offset(before, self.range());
+        let maximum = self.range();
+        let offset = edge_offset(before, maximum);
         if offset != before {
             self.move_by(offset - before)?;
         }
-        self.clear_active();
-        let next = arrow_target(
-            &self.0.rows.borrow(),
-            up,
-            offset,
-            self.0.height.get_val(),
-            arrow_height,
-            self.range(),
-        );
-        self.move_by(next - offset)?;
-        Ok(if up {
-            self.0.up.get_val()
-        } else {
-            self.0.down.get_val()
-        })
+        if offset == if up { 0. } else { maximum } {
+            return Ok(false);
+        }
+        let next = {
+            let rows = self.0.rows.borrow();
+            (!rows.is_empty()).then(|| {
+                arrow_target(
+                    &rows,
+                    up,
+                    offset,
+                    self.0.height.get_val(),
+                    arrow_height,
+                    maximum,
+                )
+            })
+        };
+        if let Some(next) = next {
+            self.move_by(next - self.0.offset.get_val())?;
+        }
+        // The next tick rechecks the actual edge and handles rows registered since this tick.
+        Ok(true)
     }
 }
 // Match Base UI's visual edge policy without quantizing the retained scroll position.

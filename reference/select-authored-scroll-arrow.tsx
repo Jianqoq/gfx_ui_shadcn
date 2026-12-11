@@ -1,4 +1,5 @@
 import { Select as Primitive } from "@base-ui/react/select"
+import type { BaseUIEvent } from "@base-ui/react/types"
 import { createRoot } from "react-dom/client"
 import {
   Select, SelectItem, SelectScrollUpButton, SelectScrollDownButton, SelectTrigger, SelectValue,
@@ -15,10 +16,17 @@ const tokens = Object.fromEntries(Object.entries(theme).map(([key, value]) => ["
 if (mode === "dark") document.documentElement.classList.add("dark")
 
 const counts = { up: 0, down: 0, leaveUp: 0, leaveDown: 0 }
-function moved(event: React.MouseEvent, key: "up" | "down") {
+const arrowPolicy = { move: false, leave: false, dom: false }
+function moved(event: BaseUIEvent<React.MouseEvent>, key: "up" | "down") {
   if (event.movementX || event.movementY) counts[key]++
+  if (arrowPolicy.dom) event.preventDefault()
+  if (arrowPolicy.move) event.preventBaseUIHandler()
 }
-Object.assign(window, { arrowCounts: counts })
+function left(event: BaseUIEvent<React.MouseEvent>, key: "leaveUp" | "leaveDown") {
+  counts[key]++
+  if (arrowPolicy.leave) event.preventBaseUIHandler()
+}
+Object.assign(window, { arrowCounts: counts, arrowPolicy })
 
 function Scene() {
   return <main className={style} style={{ ...tokens, minHeight: "100vh", background: "var(--background)" }}>
@@ -29,7 +37,7 @@ function Scene() {
           <Primitive.Positioner side="bottom" align="center" sideOffset={4} alignItemWithTrigger={aligned} className="isolate z-50">
             <Primitive.Popup data-testid="popup" data-slot="select-content" data-align-trigger={aligned}
               className="cn-select-content cn-select-content-logical cn-menu-target cn-menu-translucent relative isolate z-50 max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto data-[align-trigger=true]:animate-none">
-              <SelectScrollUpButton keepMounted onMouseMove={event => moved(event, "up")} onMouseLeave={() => counts.leaveUp++}
+              <SelectScrollUpButton keepMounted onMouseMove={event => moved(event, "up")} onMouseLeave={event => left(event, "leaveUp")}
                 render={(props, state) => <section {...props} data-testid="up" data-author="caller"
                   data-state={state.visible} style={{ ...props.style, boxSizing: "border-box", height: 28 }}>
                   <span aria-hidden style={{ width: 6, height: 4, background: "var(--foreground)" }} />
@@ -39,7 +47,7 @@ function Scene() {
                   {String(index).padStart(2, "0")}
                 </SelectItem>)}
               </Primitive.List>
-              <SelectScrollDownButton onMouseMove={event => moved(event, "down")} onMouseLeave={() => counts.leaveDown++}
+              <SelectScrollDownButton onMouseMove={event => moved(event, "down")} onMouseLeave={event => left(event, "leaveDown")}
                 render={(props, state) => <section {...props} data-testid="down" data-author="caller"
                   data-state={state.visible} style={{ ...props.style, boxSizing: "border-box", height: 42 }}>
                   <span aria-hidden style={{ width: 6, height: 4, background: "var(--foreground)" }} />

@@ -24,14 +24,19 @@ impl Hover {
         let hover = Rc::new(Self::default());
         let weak = Rc::downgrade(&hover);
         let timer = ctx.frame_callback(id, move || {
-            if let Some(hover) = weak.upgrade()
-                && let Some(scroll) = hover.current()
-                && scroll.step(UP, hover.height.get())?
-                && hover.armed.get()
-            {
+            let Some(hover) = weak.upgrade() else {
+                return Ok(());
+            };
+            let step = match hover.current() {
+                Some(scroll) if hover.armed.get() => scroll.step(UP, hover.height.get()),
+                _ => Ok(false),
+            };
+            if matches!(step, Ok(true)) && hover.armed.get() {
                 hover.timer().request_after(STEP_INTERVAL);
+            } else {
+                hover.stop();
             }
-            Ok(())
+            step.map(|_| ())
         })?;
         let _ = hover.timer.set(timer);
         Ok(hover)
@@ -60,8 +65,8 @@ impl Hover {
     }
 
     pub fn arm(&self) {
-        if !self.armed.replace(true)
-            && let Some(scroll) = self.current()
+        if let Some(scroll) = self.current().filter(Scroll::is_open)
+            && !self.armed.replace(true)
         {
             scroll.clear_active();
             if self.armed.get() {

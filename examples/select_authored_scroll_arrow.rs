@@ -5,9 +5,10 @@ use gfx_ui_shadcn::{
     gfx_ui::{
         app::{AppRunner, Window, WindowConfig, WindowFlags},
         automation::{AutomationScenario, UiAutomation},
-        build::{BuildContext, Widget, WidgetInit},
+        build::{BuildContext, InteractionHandle, Widget, WidgetInit},
         command::Command,
         elements::{DynChildren, Rect},
+        ids::ElementId,
         input::{Key, NamedKey},
         layout::StyleExt,
         lib::tokio::time::sleep,
@@ -19,9 +20,9 @@ use gfx_ui_shadcn::{
     },
     select::{
         Select, SelectContentProps, SelectEvents, SelectItem, SelectItemProps,
-        SelectScrollButtonRootProps, SelectScrollButtonState, SelectScrollButtonSurface,
-        SelectScrollButtonWithRoot, SelectState, SelectTrigger, SelectTriggerProps, SelectValue,
-        Side,
+        SelectScrollButtonEvents, SelectScrollButtonRootProps, SelectScrollButtonState,
+        SelectScrollButtonSurface, SelectScrollButtonWithRoot, SelectState, SelectTrigger,
+        SelectTriggerProps, SelectValue, Side,
     },
     style::Style,
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme},
@@ -52,6 +53,9 @@ struct Reading {
     moves: [Cell<u32>; 2],
     leaves: [Cell<u32>; 2],
     roots: RefCell<Vec<StateCell<SelectScrollButtonState>>>,
+    items: RefCell<Vec<(usize, ElementId, InteractionHandle)>>,
+    veto_move: Cell<bool>,
+    veto_leave: Cell<bool>,
 }
 
 impl Reading {
@@ -63,21 +67,32 @@ impl Reading {
     ) -> gfx_ui_shadcn::gfx_ui::errors::Result<()> {
         let id = arrow.id();
         let index = usize::from(!UP);
-        let root = &mut arrow.arrow_root_mut().root;
-        let reading = self.clone();
-        root.on_mouse_move(ctx, move |event| {
-            if event.event.movement_x != 0. || event.event.movement_y != 0. {
-                let count = &reading.moves[index];
-                count.set(count.get() + 1);
-            }
-            Ok(())
-        });
-        let reading = self.clone();
-        root.on_hovered_out(ctx, move |_| {
-            let count = &reading.leaves[index];
-            count.set(count.get() + 1);
-            Ok(())
-        });
+        let move_reading = self.clone();
+        let leave_reading = self.clone();
+        arrow.set_events(
+            ctx,
+            SelectScrollButtonEvents {
+                on_mouse_move: Some(Rc::new(move |event| {
+                    let movement = event.native.event;
+                    if movement.movement_x != 0. || movement.movement_y != 0. {
+                        let count = &move_reading.moves[index];
+                        count.set(count.get() + 1);
+                    }
+                    if move_reading.veto_move.get() {
+                        event.prevent_component_action();
+                    }
+                    Ok(())
+                })),
+                on_mouse_leave: Some(Rc::new(move |event| {
+                    let count = &leave_reading.leaves[index];
+                    count.set(count.get() + 1);
+                    if leave_reading.veto_leave.get() {
+                        event.prevent_component_action();
+                    }
+                    Ok(())
+                })),
+            },
+        )?;
         let attributes = State::new(Attributes::default().with("author", "caller"));
         arrow.render_root(
             ctx,
@@ -102,7 +117,7 @@ impl Reading {
         )
     }
 
-    fn report(&self) -> Value {
+    fn report(&self, focus: Option<ElementId>) -> Value {
         let states: Vec<_> = self
             .roots
             .borrow()
@@ -118,8 +133,14 @@ impl Reading {
                 json!({ "visible": state.visible, "side": side, "up": state.up })
             })
             .collect();
+        let items = self.items.borrow();
+        let item_label = |item: Option<&(usize, ElementId, InteractionHandle)>| {
+            item.map(|(index, _, _)| format!("{index:02}"))
+        };
         json!({
             "arrows": states,
+            "highlighted": item_label(items.iter().find(|(_, _, input)| input.is_tab_stop())),
+            "focused": item_label(items.iter().find(|(_, id, _)| Some(*id) == focus)),
             "counts": {
                 "up": self.moves[0].get(), "down": self.moves[1].get(),
                 "leaveUp": self.leaves[0].get(), "leaveDown": self.leaves[1].get(),
@@ -198,6 +219,7 @@ impl WidgetInit for Scene {
                 },
                 move |content, ctx, context| {
                     output.roots.borrow_mut().clear();
+                    output.items.borrow_mut().clear();
                     output.arrow(content.scroll_up_mut(), ctx, &palette)?;
                     output.arrow(content.scroll_down_mut(), ctx, &palette)?;
                     content.popup_mut().automation_id("popup");
@@ -208,6 +230,7 @@ impl WidgetInit for Scene {
                     for i in 0..48 {
                         let context = context.clone();
                         let palette = palette.clone();
+                        let reading = output.clone();
                         body.handle()
                             .push_with::<SelectItem<usize>, _>(move |item, ctx| {
                                 item.configure(
@@ -215,17 +238,42 @@ impl WidgetInit for Scene {
                                     &palette,
                                     &context,
                                     SelectItemProps::new(i, &format!("{i:02}")),
-                                )
+                                )?;
+                                reading.items.borrow_mut().push((
+                                    i,
+                                    item.id(),
+                                    item.interaction_handle(),
+                                ));
+                                Ok(())
                             })
                             .map_err(anyhow::Error::from)?;
                     }
                     Ok(())
                 },
             )?;
+        for (name, leave, value) in [
+            ("veto-move", false, true),
+            ("allow-move", false, false),
+            ("veto-leave", true, true),
+            ("allow-leave", true, false),
+        ] {
+            let reading = reading.clone();
+            ctx.register_command(
+                self.id(),
+                &Command::new(name, name, move |_| {
+                    if leave {
+                        reading.veto_leave.set(value)
+                    } else {
+                        reading.veto_move.set(value)
+                    }
+                    Ok(())
+                }),
+            )?;
+        }
         ctx.register_command(
             self.id(),
-            &Command::new("read", "Read scroll arrows", move |_| {
-                metadata.set(reading.report().to_string());
+            &Command::new("read", "Read scroll arrows", move |event| {
+                metadata.set(reading.report(event.focused_element()).to_string());
                 Ok(())
             }),
         )?;
@@ -259,6 +307,18 @@ async fn read_state(ui: &UiAutomation) -> anyhow::Result<Value> {
     Ok(serde_json::from_str(text)?)
 }
 
+async fn park(ui: &UiAutomation) -> anyhow::Result<()> {
+    ui.move_mouse((594., 344.)).await?;
+    Ok(())
+}
+
+async fn enter(ui: &UiAutomation, popup: AutomationBounds, up: bool) -> anyhow::Result<()> {
+    let y = if up { 14. } else { popup.height - 21. };
+    ui.move_mouse((popup.x + popup.width / 2., popup.y + y))
+        .await?;
+    Ok(())
+}
+
 async fn hover(
     ui: &UiAutomation,
     popup: AutomationBounds,
@@ -269,9 +329,7 @@ async fn hover(
         .as_array()
         .context("missing source scroll trajectory")?;
     let initial = scroll(ui).await?.1;
-    let y = if up { 14. } else { popup.height - 21. };
-    ui.move_mouse((popup.x + popup.width / 2., popup.y + y))
-        .await?;
+    enter(ui, popup, up).await?;
     let start = Instant::now();
     loop {
         let sample = scroll(ui).await?.1;
@@ -291,13 +349,92 @@ async fn hover(
         );
         sleep(Duration::from_millis(2)).await;
     }
-    ui.move_mouse((594., 344.)).await?;
+    park(ui).await?;
     let stopped = scroll(ui).await?.1;
     sleep(Duration::from_millis(160)).await;
     assert!(
         (scroll(ui).await?.1 - stopped).abs() < 0.06,
         "leaving must cancel the hover timer"
     );
+    Ok(())
+}
+
+async fn wait_for_next_step(ui: &UiAutomation, from: f64) -> anyhow::Result<f64> {
+    let start = Instant::now();
+    loop {
+        let position = scroll(ui).await?.1;
+        if position > from + 0.06 {
+            return Ok(position);
+        }
+        anyhow::ensure!(
+            start.elapsed() < Duration::from_secs(2),
+            "expected scrolling beyond {from}"
+        );
+        sleep(Duration::from_millis(4)).await;
+    }
+}
+
+async fn check_hover_events(
+    ui: &UiAutomation,
+    popup: AutomationBounds,
+    initial: f64,
+    aligned: bool,
+    base: &Value,
+) -> anyhow::Result<()> {
+    let starting = read_state(ui).await?;
+    ui.invoke_command("veto-move").await?;
+    enter(ui, popup, !aligned).await?;
+    sleep(Duration::from_millis(120)).await;
+    let vetoed = read_state(ui).await?;
+    assert!(
+        vetoed["counts"][if aligned { "down" } else { "up" }]
+            .as_u64()
+            .unwrap()
+            > 0
+    );
+    assert!((scroll(ui).await?.1 - initial).abs() < 0.06);
+    for key in ["highlighted", "focused"] {
+        assert_eq!(
+            vetoed[key], base["movePrevented"][key],
+            "vetoed move {key}, initial {starting}"
+        );
+    }
+    park(ui).await?;
+    ui.invoke_command("allow-move").await?;
+    enter(ui, popup, true).await?;
+    sleep(Duration::from_millis(120)).await;
+    let inactive = read_state(ui).await?;
+    assert!((scroll(ui).await?.1 - initial).abs() < 0.06);
+    for key in ["highlighted", "focused"] {
+        assert_eq!(
+            inactive[key], base["inactiveEntered"][key],
+            "inactive move {key}"
+        );
+    }
+    park(ui).await
+}
+
+async fn check_leave_veto(ui: &UiAutomation, base: &Value) -> anyhow::Result<()> {
+    let (popup, initial) = scroll(ui).await?;
+    ui.invoke_command("veto-leave").await?;
+    enter(ui, popup, false).await?;
+    wait_for_next_step(ui, initial).await?;
+    let before = read_state(ui).await?;
+    park(ui).await?;
+    wait_for_next_step(ui, scroll(ui).await?.1).await?;
+    let after = read_state(ui).await?;
+    assert!(
+        after["counts"]["leaveDown"].as_u64().unwrap()
+            > before["counts"]["leaveDown"].as_u64().unwrap()
+    );
+    assert_eq!(after["focused"], base["afterPreventedLeave"]["focused"]);
+
+    ui.invoke_command("allow-leave").await?;
+    enter(ui, scroll(ui).await?.0, false).await?;
+    park(ui).await?;
+    let stopped = scroll(ui).await?.1;
+    sleep(Duration::from_millis(160)).await;
+    assert!((scroll(ui).await?.1 - stopped).abs() < 0.06);
     Ok(())
 }
 
@@ -313,7 +450,7 @@ async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         .find(|case| case["style"] == style && case["mode"] == mode && case["aligned"] == aligned)
         .context("missing official scroll-arrow profile")?["states"];
     ui.resize_logical(620, 360).await?;
-    ui.move_mouse((594., 344.)).await?;
+    park(&ui).await?;
     ui.find_by_id("trigger").await?.focus().await?;
     ui.press_key(Key::Named(NamedKey::ArrowDown)).await?;
     ui.wait_for_id("popup").visible().await?;
@@ -330,6 +467,7 @@ async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         expected["initial"]["up"]["side"]
     );
     assert_eq!(initial["arrows"][1]["visible"], aligned);
+    check_hover_events(&ui, popup, position, aligned, &expected["events"]).await?;
     if aligned {
         hover(&ui, popup, &expected["trajectory"]["down"], false).await?;
         let after_down = read_state(&ui).await?;
@@ -349,6 +487,7 @@ async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         let after_up = read_state(&ui).await?;
         assert!(after_up["counts"]["up"].as_u64().unwrap() > 0);
         assert!(after_up["counts"]["leaveUp"].as_u64().unwrap() > 0);
+        check_leave_veto(&ui, &expected["events"]).await?;
     }
     println!("Authored Select scroll arrows verified for {style}/{mode} aligned={aligned}");
     Ok(())

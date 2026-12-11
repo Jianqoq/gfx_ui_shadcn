@@ -25,7 +25,8 @@ pub use content::{SelectContent, SelectContentProps};
 mod arrows;
 mod scroll;
 pub use arrows::{
-    SelectScrollButton, SelectScrollButtonRootProps, SelectScrollButtonState,
+    SelectScrollButton, SelectScrollButtonEvent, SelectScrollButtonEvents,
+    SelectScrollButtonHandler, SelectScrollButtonRootProps, SelectScrollButtonState,
     SelectScrollButtonSurface, SelectScrollButtonWithRoot, SelectScrollDownButton,
     SelectScrollUpButton,
 };

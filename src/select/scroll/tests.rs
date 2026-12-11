@@ -110,6 +110,59 @@ fn arrow_visibility_uses_one_pixel_edge_tolerance_without_rounding_the_offset() 
 }
 
 #[test]
+fn retained_arrow_dispatch_clears_highlight_and_normalizes_only_its_own_scroller() {
+    gfx_ui::testing::with_build_context(|ctx| {
+        use gfx_ui::{build::Widget, elements::Rect};
+        let root = Rect::build(ctx).unwrap();
+        let scroll = Scroll::new(ctx, root.id()).unwrap();
+        let clears = Rc::new(Cell::new(0));
+        let count = clears.clone();
+        scroll
+            .0
+            .clear_active
+            .replace(Some(Rc::new(move || count.set(count.get() + 1))));
+        scroll.0.open.set(true);
+        scroll.metrics(250., 100.);
+        scroll.publish(60.);
+        assert!(!scroll.step(true, 28.).unwrap());
+        assert_eq!(
+            scroll.0.offset.get_val(),
+            60.,
+            "the arrow belongs to List, whose height is natural"
+        );
+        assert_eq!(clears.get(), 1);
+
+        scroll.0.aligned.set(Some(AlignedPlacement {
+            x: 0.,
+            y: 10.,
+            height: 100.,
+            scroll: 0.5,
+            edge: super::super::position::Edge::Top,
+            reached_max: true,
+        }));
+        scroll.publish(0.5);
+        assert!(!scroll.0.up.get_val());
+        assert!(!scroll.step(true, 28.).unwrap());
+        assert_eq!(
+            scroll.0.offset.get_val(),
+            0.,
+            "an invisible retained up arrow normalizes its List edge"
+        );
+        assert_eq!(clears.get(), 2);
+        assert!(
+            scroll.step(false, 42.).unwrap(),
+            "an open list can register its first rows before the next step"
+        );
+        assert_eq!(
+            scroll.0.offset.get_val(),
+            0.,
+            "a timer must not jump to the far edge without a row target"
+        );
+        assert_eq!(clears.get(), 3);
+    });
+}
+
+#[test]
 fn arrow_targets_match_all_captured_official_up_and_down_steps() {
     let source: serde_json::Value = serde_json::from_str(include_str!(
         "../../../tests/fixtures/select-scroll-browser.json"

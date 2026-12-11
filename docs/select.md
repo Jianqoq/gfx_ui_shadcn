@@ -498,21 +498,31 @@ effective side, including live placement flips.
 
 The physical overlay root owns painting, pointer handlers and height measurement.
 `keep_mounted` retains that root and its source metadata after `data-visible` clears.
-A retained inactive arrow does not arm the scroll timer. Previously reconfiguration
-cleared every handler on the surface and allocated another frame callback. The part now
-owns only its hover handlers and reuses one callback for its lifetime. Rebinding,
-leaving the overlay, hiding it and teardown cancel the pending step.
+Its mouse movement still clears the active option at the List edge without moving
+keyboard focus. A normally anchored popup can overflow while its naturally sized
+List stays at its edge. The retained arrow never scrolls the enclosing Popup.
+
+`set_events` installs authored handlers before the component's move and leave
+behavior. Calling `prevent_component_action()` on a move leaves the current
+highlight and timer intact. The same call on leave preserves an already armed
+timer. Raw callbacks registered on the authored root keep their existing bindings.
+The previous implementation gated movement on `data-visible` and wired default
+callbacks independently, so retained arrows could not clear highlight and authors
+could not veto a default action. The current arrow owns one callback for its
+lifetime. A default leave, reaching the List edge, rebind, popup close or teardown
+ends its repeat.
 
 `node reference/capture-select-authored-scroll-arrow.mjs` records retained presence,
 source state and both hover trajectories for 28 px and 42 px custom overlays. Run the
 DX12 `select_authored_scroll_arrow` example with `SHADCN_CAPTURE=1` to compare native
-hover, leave and accessible exclusion against these captures.
+hover, leave, authored veto, highlight, keyboard focus and accessible exclusion
+against these captures.
 
 The first native hover regression failed because Hovered was delivered before MouseMove: storing
 its position made the first real move appear unchanged and never armed the timer. Core `5040b6e1`
 retains immutable logical movement across hover entry, capture and bubbling; layout-only hover
-refreshes do not consume it. Select starts one 40ms timer on actual motion and cancels on leave,
-hide or retirement. It does not use a polling timer or fabricate item pointer events.
+refreshes do not consume it. Select starts one 40ms timer on actual mouse motion
+and cancels on default leave, popup close or retirement.
 
 Keyboard navigation and typeahead own one pending reveal by item identity. Native focus does not
 implicitly scroll an item as the browser does, and a navigation key can target an already focused
@@ -973,8 +983,8 @@ A retained closed Popup keeps its source children available for typeahead measur
 matching the browser's force-mounted popup. Each stock scroll arrow uses the same phase
 cycle as Popup, with completion on the next native frame because its recipe has no exit
 animation. Previously the arrow disappeared from source selectors and paint as soon as
-scrolling became unavailable. It now drops `data-visible` immediately, stops its hover
-timer, and retains the same node for the exit frame. Reversing visibility during this
+scrolling became unavailable. It now drops `data-visible` immediately and retains
+the same node for the exit frame. Reversing visibility during this
 frame reuses the arrow and clears the exit marker after presentation. Trigger's Base
 disabled marker follows authored state independently of HTML Fieldset native disability.
 
@@ -1217,9 +1227,6 @@ listener.
   during live option changes and further scroll-growth/custom-arrow geometry cases. Primary mouse
   delay/drag/release, authored-child cross-row release, static long-list scrolling and the live
   idle/hover/keyboard mutation matrix have separate source/native evidence.
-- Authored scroll-arrow event veto and Base UI's hover handling on an inactive
-  force-mounted arrow. The native inactive part dispatches authored events without
-  arming its component timer.
 - Extended Tab/outside/Escape boundaries with removed, nested, empty and unavailable focus targets;
   resize-close and focus removal policies;
   further reentrant callbacks, removed/nested

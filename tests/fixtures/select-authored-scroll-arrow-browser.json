@@ -5,9 +5,10 @@
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
     "reference/node_modules/@base-ui/react/select/scroll-arrow/SelectScrollArrow.mjs": "baacd68f6cf064ca951ab2d06c964fba214548be4881ed1ae6dd73e44f43bca0",
+    "reference/node_modules/@base-ui/react/merge-props/mergeProps.mjs": "aaf724d170a81782264b4ecbe174c99f0b3be4ec4da5f4727e8fa42250e07209",
     "reference/select-authored-scroll-arrow.html": "802c8a3a21b08539ae141498febb1f199ffbbfa4771a32ff98b00154f00f3fc2",
-    "reference/select-authored-scroll-arrow.tsx": "ead228514707876df42baa8f6162fda23b926e31cfdba45ece8182ab876688bb",
-    "reference/capture-select-authored-scroll-arrow.mjs": "fe958f82134cb22ee1e878b58963041b9a81418607a5318df08ebe4893309732"
+    "reference/select-authored-scroll-arrow.tsx": "09c6f739ce1de4d435b58a2307b0575e451799d5c2e1a87927c77762bd79002e",
+    "reference/capture-select-authored-scroll-arrow.mjs": "a4ec5f04c489721fc48e52ce23a2193d8264b18d213b72615eedb215a4c4ccf5"
   },
   "reports": [
     {
@@ -52,6 +53,65 @@
             "down": 0,
             "leaveUp": 0,
             "leaveDown": 0
+          },
+          "highlighted": "00",
+          "focused": "00"
+        },
+        "events": {
+          "movePrevented": {
+            "scroll": 0,
+            "highlighted": "00",
+            "focused": "00",
+            "counts": {
+              "up": 0,
+              "down": 1,
+              "leaveUp": 0,
+              "leaveDown": 0
+            }
+          },
+          "inactiveEntered": {
+            "scroll": 0,
+            "highlighted": null,
+            "focused": "00",
+            "counts": {
+              "up": 1,
+              "down": 1,
+              "leaveUp": 0,
+              "leaveDown": 1
+            }
+          },
+          "beforePreventedLeave": {
+            "scroll": 39,
+            "highlighted": null,
+            "focused": "00",
+            "counts": {
+              "up": 2,
+              "down": 3,
+              "leaveUp": 2,
+              "leaveDown": 2
+            }
+          },
+          "afterPreventedLeave": {
+            "scroll": 95,
+            "highlighted": null,
+            "focused": "00",
+            "counts": {
+              "up": 2,
+              "down": 3,
+              "leaveUp": 2,
+              "leaveDown": 3
+            }
+          },
+          "afterDefaultLeave": {
+            "scroll": 95,
+            "highlighted": null,
+            "focused": "00",
+            "counts": {
+              "up": 2,
+              "down": 4,
+              "leaveUp": 2,
+              "leaveDown": 4
+            }
           }
         },
         "entered": {
@@ -87,11 +147,13 @@
             "child": "SPAN"
           },
           "counts": {
-            "up": 0,
-            "down": 1,
-            "leaveUp": 0,
-            "leaveDown": 0
-          }
+            "up": 1,
+            "down": 2,
+            "leaveUp": 1,
+            "leaveDown": 1
+          },
+          "highlighted": null,
+          "focused": "00"
         },
         "first": {
           "scroll": 11,
@@ -105,8 +167,8 @@
             "slot": "select-scroll-up-button",
             "side": "none",
             "direction": "up",
-            "state": "false",
-            "visible": false,
+            "state": "true",
+            "visible": true,
             "ariaHidden": "true",
             "child": "SPAN"
           },
@@ -126,11 +188,13 @@
             "child": "SPAN"
           },
           "counts": {
-            "up": 0,
-            "down": 1,
-            "leaveUp": 0,
-            "leaveDown": 0
-          }
+            "up": 1,
+            "down": 2,
+            "leaveUp": 1,
+            "leaveDown": 1
+          },
+          "highlighted": null,
+          "focused": "00"
         },
         "left": {
           "scroll": 179,
@@ -165,11 +229,13 @@
             "child": "SPAN"
           },
           "counts": {
-            "up": 0,
-            "down": 1,
-            "leaveUp": 0,
-            "leaveDown": 1
-          }
+            "up": 1,
+            "down": 2,
+            "leaveUp": 1,
+            "leaveDown": 2
+          },
+          "highlighted": null,
+          "focused": "00"
         },
         "back": {
           "scroll": 28,
@@ -204,11 +270,13 @@
             "child": "SPAN"
           },
           "counts": {
-            "up": 1,
-            "down": 1,
-            "leaveUp": 1,
-            "leaveDown": 1
-          }
+            "up": 2,
+            "down": 2,
+            "leaveUp": 2,
+            "leaveDown": 2
+          },
+          "highlighted": null,
+          "focused": "00"
         },
         "trajectory": {
           "down": [
@@ -259,6 +327,32 @@
             "down": 0,
             "leaveUp": 0,
             "leaveDown": 0
+          },
+          "highlighted": "00",
+          "focused": "00"
+        },
+        "events": {
+          "movePrevented": {
+            "scroll": 0,
+            "highlighted": "00",
+            "focused": "00",
+            "counts": {
+              "up": 1,
+              "down": 0,
+              "leaveUp": 0,
+              "leaveDown": 0
+            }
+          },
+          "inactiveEntered": {
+            "scroll": 0,
+            "highlighted": null,
+            "focused": "00",
+            "counts": {
+              "up": 2,
+              "down": 0,
+              "leaveUp": 1,
+              "leaveDown": 0
+            }
           }
         }
       }
@@ -305,6 +399,65 @@
             "down": 0,
             "leaveUp": 0,
             "leaveDown": 0
+          },
+          "highlighted": "00",
+          "focused": "00"
+        },
+        "events": {
+          "movePrevented": {
+            "scroll": 0,
+            "highlighted": "00",
+            "focused": "00",
+            "counts": {
+              "up": 0,
+              "down": 1,
+              "leaveUp": 0,
+              "leaveDown": 0
+            }
+          },
+          "inactiveEntered": {
+            "scroll": 0,
+            "highlighted": null,
+            "focused": "00",
+            "counts": {
+              "up": 1,
+              "down": 1,
+              "leaveUp": 0,
+              "leaveDown": 1
+            }
+          },
+          "beforePreventedLeave": {
+            "scroll": 39,
+            "highlighted": null,
+            "focused": "00",
+            "counts": {
+              "up": 2,
+              "down": 3,
+              "leaveUp": 2,
+              "leaveDown": 2
+            }
+          },
+          "afterPreventedLeave": {
+            "scroll": 95,
+            "highlighted": null,
+            "focused": "00",
+            "counts": {
+              "up": 2,
+              "down": 3,
+              "leaveUp": 2,
+              "leaveDown": 3
+            }
+          },
+          "afterDefaultLeave": {
+            "scroll": 95,
+            "highlighted": null,
+            "focused": "00",
+            "counts": {
+              "up": 2,
+              "down": 4,
+              "leaveUp": 2,
+              "leaveDown": 4
+            }
           }
         },
         "entered": {
@@ -340,11 +493,13 @@
             "child": "SPAN"
           },
           "counts": {
-            "up": 0,
-            "down": 1,
-            "leaveUp": 0,
-            "leaveDown": 0
-          }
+            "up": 1,
+            "down": 2,
+            "leaveUp": 1,
+            "leaveDown": 1
+          },
+          "highlighted": null,
+          "focused": "00"
         },
         "first": {
           "scroll": 11,
@@ -358,8 +513,8 @@
             "slot": "select-scroll-up-button",
             "side": "none",
             "direction": "up",
-            "state": "false",
-            "visible": false,
+            "state": "true",
+            "visible": true,
             "ariaHidden": "true",
             "child": "SPAN"
           },
@@ -379,11 +534,13 @@
             "child": "SPAN"
           },
           "counts": {
-            "up": 0,
-            "down": 1,
-            "leaveUp": 0,
-            "leaveDown": 0
-          }
+            "up": 1,
+            "down": 2,
+            "leaveUp": 1,
+            "leaveDown": 1
+          },
+          "highlighted": null,
+          "focused": "00"
         },
         "left": {
           "scroll": 179,
@@ -418,11 +575,13 @@
             "child": "SPAN"
           },
           "counts": {
-            "up": 0,
-            "down": 1,
-            "leaveUp": 0,
-            "leaveDown": 1
-          }
+            "up": 1,
+            "down": 2,
+            "leaveUp": 1,
+            "leaveDown": 2
+          },
+          "highlighted": null,
+          "focused": "00"
         },
         "back": {
           "scroll": 28,
@@ -457,11 +616,13 @@
             "child": "SPAN"
           },
           "counts": {
-            "up": 1,
-            "down": 1,
-            "leaveUp": 1,
-            "leaveDown": 1
-          }
+            "up": 2,
+            "down": 2,
+            "leaveUp": 2,
+            "leaveDown": 2
+          },
+          "highlighted": null,
+          "focused": "00"
         },
         "trajectory": {
           "down": [
@@ -512,6 +673,32 @@
             "down": 0,
             "leaveUp": 0,
             "leaveDown": 0
+          },
+          "highlighted": "00",
+          "focused": "00"
+        },
+        "events": {
+          "movePrevented": {
+            "scroll": 0,
+            "highlighted": "00",
+            "focused": "00",
+            "counts": {
+              "up": 1,
+              "down": 0,
+              "leaveUp": 0,
+              "leaveDown": 0
+            }
+          },
+          "inactiveEntered": {
+            "scroll": 0,
+            "highlighted": null,
+            "focused": "00",
+            "counts": {
+              "up": 2,
+              "down": 0,
+              "leaveUp": 1,
+              "leaveDown": 0
+            }
           }
         }
       }
@@ -558,6 +745,65 @@
             "down": 0,
             "leaveUp": 0,
             "leaveDown": 0
+          },
+          "highlighted": "00",
+          "focused": "00"
+        },
+        "events": {
+          "movePrevented": {
+            "scroll": 0,
+            "highlighted": "00",
+            "focused": "00",
+            "counts": {
+              "up": 0,
+              "down": 1,
+              "leaveUp": 0,
+              "leaveDown": 0
+            }
+          },
+          "inactiveEntered": {
+            "scroll": 0,
+            "highlighted": null,
+            "focused": "00",
+            "counts": {
+              "up": 1,
+              "down": 1,
+              "leaveUp": 0,
+              "leaveDown": 1
+            }
+          },
+          "beforePreventedLeave": {
+            "scroll": 43,
+            "highlighted": null,
+            "focused": "00",
+            "counts": {
+              "up": 2,
+              "down": 3,
+              "leaveUp": 2,
+              "leaveDown": 2
+            }
+          },
+          "afterPreventedLeave": {
+            "scroll": 107,
+            "highlighted": null,
+            "focused": "00",
+            "counts": {
+              "up": 2,
+              "down": 3,
+              "leaveUp": 2,
+              "leaveDown": 3
+            }
+          },
+          "afterDefaultLeave": {
+            "scroll": 107,
+            "highlighted": null,
+            "focused": "00",
+            "counts": {
+              "up": 2,
+              "down": 4,
+              "leaveUp": 2,
+              "leaveDown": 4
+            }
           }
         },
         "entered": {
@@ -593,11 +839,13 @@
             "child": "SPAN"
           },
           "counts": {
-            "up": 0,
-            "down": 1,
-            "leaveUp": 0,
-            "leaveDown": 0
-          }
+            "up": 1,
+            "down": 2,
+            "leaveUp": 1,
+            "leaveDown": 1
+          },
+          "highlighted": null,
+          "focused": "00"
         },
         "first": {
           "scroll": 11,
@@ -632,11 +880,13 @@
             "child": "SPAN"
           },
           "counts": {
-            "up": 0,
-            "down": 1,
-            "leaveUp": 0,
-            "leaveDown": 0
-          }
+            "up": 1,
+            "down": 2,
+            "leaveUp": 1,
+            "leaveDown": 1
+          },
+          "highlighted": null,
+          "focused": "00"
         },
         "left": {
           "scroll": 203,
@@ -671,11 +921,13 @@
             "child": "SPAN"
           },
           "counts": {
-            "up": 0,
-            "down": 1,
-            "leaveUp": 0,
-            "leaveDown": 1
-          }
+            "up": 1,
+            "down": 2,
+            "leaveUp": 1,
+            "leaveDown": 2
+          },
+          "highlighted": null,
+          "focused": "00"
         },
         "back": {
           "scroll": 36,
@@ -710,11 +962,13 @@
             "child": "SPAN"
           },
           "counts": {
-            "up": 1,
-            "down": 1,
-            "leaveUp": 1,
-            "leaveDown": 1
-          }
+            "up": 2,
+            "down": 2,
+            "leaveUp": 2,
+            "leaveDown": 2
+          },
+          "highlighted": null,
+          "focused": "00"
         },
         "trajectory": {
           "down": [
@@ -765,6 +1019,32 @@
             "down": 0,
             "leaveUp": 0,
             "leaveDown": 0
+          },
+          "highlighted": "00",
+          "focused": "00"
+        },
+        "events": {
+          "movePrevented": {
+            "scroll": 0,
+            "highlighted": "00",
+            "focused": "00",
+            "counts": {
+              "up": 1,
+              "down": 0,
+              "leaveUp": 0,
+              "leaveDown": 0
+            }
+          },
+          "inactiveEntered": {
+            "scroll": 0,
+            "highlighted": null,
+            "focused": "00",
+            "counts": {
+              "up": 2,
+              "down": 0,
+              "leaveUp": 1,
+              "leaveDown": 0
+            }
           }
         }
       }
@@ -811,6 +1091,65 @@
             "down": 0,
             "leaveUp": 0,
             "leaveDown": 0
+          },
+          "highlighted": "00",
+          "focused": "00"
+        },
+        "events": {
+          "movePrevented": {
+            "scroll": 0,
+            "highlighted": "00",
+            "focused": "00",
+            "counts": {
+              "up": 0,
+              "down": 1,
+              "leaveUp": 0,
+              "leaveDown": 0
+            }
+          },
+          "inactiveEntered": {
+            "scroll": 0,
+            "highlighted": null,
+            "focused": "00",
+            "counts": {
+              "up": 1,
+              "down": 1,
+              "leaveUp": 0,
+              "leaveDown": 1
+            }
+          },
+          "beforePreventedLeave": {
+            "scroll": 43,
+            "highlighted": null,
+            "focused": "00",
+            "counts": {
+              "up": 2,
+              "down": 3,
+              "leaveUp": 2,
+              "leaveDown": 2
+            }
+          },
+          "afterPreventedLeave": {
+            "scroll": 107,
+            "highlighted": null,
+            "focused": "00",
+            "counts": {
+              "up": 2,
+              "down": 3,
+              "leaveUp": 2,
+              "leaveDown": 3
+            }
+          },
+          "afterDefaultLeave": {
+            "scroll": 107,
+            "highlighted": null,
+            "focused": "00",
+            "counts": {
+              "up": 2,
+              "down": 4,
+              "leaveUp": 2,
+              "leaveDown": 4
+            }
           }
         },
         "entered": {
@@ -846,11 +1185,13 @@
             "child": "SPAN"
           },
           "counts": {
-            "up": 0,
-            "down": 1,
-            "leaveUp": 0,
-            "leaveDown": 0
-          }
+            "up": 1,
+            "down": 2,
+            "leaveUp": 1,
+            "leaveDown": 1
+          },
+          "highlighted": null,
+          "focused": "00"
         },
         "first": {
           "scroll": 11,
@@ -885,11 +1226,13 @@
             "child": "SPAN"
           },
           "counts": {
-            "up": 0,
-            "down": 1,
-            "leaveUp": 0,
-            "leaveDown": 0
-          }
+            "up": 1,
+            "down": 2,
+            "leaveUp": 1,
+            "leaveDown": 1
+          },
+          "highlighted": null,
+          "focused": "00"
         },
         "left": {
           "scroll": 203,
@@ -924,11 +1267,13 @@
             "child": "SPAN"
           },
           "counts": {
-            "up": 0,
-            "down": 1,
-            "leaveUp": 0,
-            "leaveDown": 1
-          }
+            "up": 1,
+            "down": 2,
+            "leaveUp": 1,
+            "leaveDown": 2
+          },
+          "highlighted": null,
+          "focused": "00"
         },
         "back": {
           "scroll": 36,
@@ -963,11 +1308,13 @@
             "child": "SPAN"
           },
           "counts": {
-            "up": 1,
-            "down": 1,
-            "leaveUp": 1,
-            "leaveDown": 1
-          }
+            "up": 2,
+            "down": 2,
+            "leaveUp": 2,
+            "leaveDown": 2
+          },
+          "highlighted": null,
+          "focused": "00"
         },
         "trajectory": {
           "down": [
@@ -1018,6 +1365,32 @@
             "down": 0,
             "leaveUp": 0,
             "leaveDown": 0
+          },
+          "highlighted": "00",
+          "focused": "00"
+        },
+        "events": {
+          "movePrevented": {
+            "scroll": 0,
+            "highlighted": "00",
+            "focused": "00",
+            "counts": {
+              "up": 1,
+              "down": 0,
+              "leaveUp": 0,
+              "leaveDown": 0
+            }
+          },
+          "inactiveEntered": {
+            "scroll": 0,
+            "highlighted": null,
+            "focused": "00",
+            "counts": {
+              "up": 2,
+              "down": 0,
+              "leaveUp": 1,
+              "leaveDown": 0
+            }
           }
         }
       }

@@ -14,14 +14,17 @@ use gfx_ui::{
     Brush,
     build::{BuildContext, Widget, WidgetEventBindings},
     elements::{Rect, Svg},
+    interaction::PointerDevice,
     layout::StyleExt,
     macros::{WidgetTrace, component},
     prelude::*,
     var::StateCell,
 };
-use std::{any::TypeId, rc::Rc};
+use std::{any::TypeId, cell::RefCell, rc::Rc};
+mod events;
 mod hover;
 mod surface;
+pub use events::{SelectScrollButtonEvent, SelectScrollButtonEvents, SelectScrollButtonHandler};
 use hover::Hover;
 pub use surface::{
     SelectScrollButtonRootProps, SelectScrollButtonState, SelectScrollButtonSurface,
@@ -41,6 +44,7 @@ pub struct SelectScrollButtonWithRoot<R: SelectScrollButtonSurface, const UP: bo
     owner: Owner,
     bindings: Bindings,
     events: WidgetEventBindings,
+    authored_events: Rc<RefCell<SelectScrollButtonEvents>>,
     source: Provider,
     attributes: Bindings,
     _appearance: Bindings,
@@ -111,6 +115,7 @@ impl<R: SelectScrollButtonSurface, const UP: bool> SelectScrollButtonWithRoot<R,
             owner,
             bindings,
             events: WidgetEventBindings::default(),
+            authored_events: Rc::new(RefCell::new(SelectScrollButtonEvents::default())),
             source,
             attributes,
             _appearance: appearance,
@@ -171,6 +176,17 @@ impl<R: SelectScrollButtonSurface, const UP: bool> SelectScrollButtonWithRoot<R,
     /// Access the retained caller root to initialize children or register its own handlers.
     pub fn arrow_root_mut(&mut self) -> &mut R {
         self.inner.root.as_mut()
+    }
+
+    /// Replace the callbacks that compose with the arrow's hover behavior.
+    pub fn set_events(
+        &mut self,
+        ctx: &BuildContext,
+        events: SelectScrollButtonEvents,
+    ) -> gfx_ui::errors::Result<()> {
+        self.owner.validate(ctx)?;
+        self.authored_events.replace(events);
+        Ok(())
     }
     fn prepare_arrow(&mut self, ctx: &mut BuildContext, v: bool) -> gfx_ui::errors::Result<bool> {
         let visible = self.inner.before_compute_layout(ctx, v)?;
@@ -246,12 +262,15 @@ impl<R: SelectScrollButtonSurface, const UP: bool> SelectScrollButtonWithRoot<R,
                 .cell([t.dependency()], move || t.get_val().popover_foreground),
         );
         let hover = self.hover.clone();
-        let status = self.transition.status();
+        let authored = self.authored_events.clone();
         // Reconfiguration replaces just the component's hover handlers.
         let root = self.inner.root.select_scroll_button_surface_mut();
         let mut events = ctx.replace_widget_event_bindings(root, &mut self.events)?;
         root.on_mouse_move(&mut events, move |e| {
-            if status.get_val().active() && (e.event.movement_x != 0. || e.event.movement_y != 0.) {
+            let moved = e.event.movement_x != 0. || e.event.movement_y != 0.;
+            let mouse = e.pointer().device() != PointerDevice::Touch;
+            let handler = authored.borrow().on_mouse_move.clone();
+            if events::should_run(handler, e)? && mouse && moved {
                 // Hovered is delivered before the first move. Use immutable real movement
                 // rather than a position cache that would discard that entry event.
                 hover.arm();
@@ -259,15 +278,21 @@ impl<R: SelectScrollButtonSurface, const UP: bool> SelectScrollButtonWithRoot<R,
             Ok(())
         });
         let hover = self.hover.clone();
-        root.on_hovered_out(&mut events, move |_| {
-            hover.stop();
+        let authored = self.authored_events.clone();
+        root.on_hovered_out(&mut events, move |e| {
+            let handler = authored.borrow().on_mouse_leave.clone();
+            if events::should_run(handler, e)? {
+                hover.stop();
+            }
             Ok(())
         });
-        let hover = self.hover.clone();
         let transition = self.transition.clone();
         self.bindings.watch(visible, move |show| {
             transition.observe(show, true);
-            if !show {
+        });
+        let hover = self.hover.clone();
+        self.bindings.watch(&scroll.0.open, move |open| {
+            if !open {
                 hover.stop();
             }
         });
