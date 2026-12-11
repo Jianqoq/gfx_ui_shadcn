@@ -643,6 +643,12 @@ Chromium retains this direct-input behavior with reduced motion enabled. A fresh
 one outside the popup, stops momentum and consumes that contact. The next tap acts normally. A
 keyboard reveal interrupts the fling. Wheel input over a flinging popup leaves its trajectory intact.
 
+The popup follows the renderer's touch sequence and shares Scroll Area's contact sampling and
+15 px tap tolerance. Joining or lifting a finger rebases the contact set without shifting the
+viewport. Movement averages the contacts that are still down. Per-finger velocity remains separate
+from that average, so the final release uses the lifting finger's history. Opposing velocities
+clear the relevant release history. Multi-contact input never activates an option by itself.
+
 `node reference/check-select-touch.mjs` checks the pinned Base source on Chromium with genuine
 touch input. `tools/check_native_select_touch.ps1 -Executable <selects.exe>` runs the Windows DX12
 fixture with `InjectTouchInput` and checks the visible popup by UI Automation. Both cover Nova and
@@ -650,9 +656,15 @@ Vega in light and dark mode. They cover the opening side, a slow pan, viewport r
 braking from inside or outside, option selection and mouse reopening. The first native regression
 failed on selected-item placement. The fling regression failed because scrolling ended on release.
 
+`node reference/check-select-touch-sequence.mjs` and the native check with `-MultiContactOnly`
+replay the same Win32 contact frames. The checkpoints separate the first drag, contact joining,
+together movement, one stationary finger, contact lifting and movement by the remaining finger.
+Chromium 158 and Windows DX12 both measure deltas of 45, 0, 60, 20, 0 and 36 logical pixels
+in Nova and Vega, in light and dark mode.
+
 ## Further parity coverage
 
-- Multi-contact and simultaneous multi-button pointer modality; held/captured pointer ownership
+- Simultaneous multi-button pointer modality; held/captured pointer ownership
   during live option changes and further scroll-growth/custom-arrow geometry cases. Primary mouse
   delay/drag/release, authored-child cross-row release, static long-list scrolling and the live
   idle/hover/keyboard mutation matrix have separate source/native evidence.

@@ -4,10 +4,10 @@ use smallvec::SmallVec;
 use std::time::Duration;
 
 #[derive(Default)]
-pub(super) struct ContactVelocity(SmallVec<[(u32, VelocitySamples); 2]>);
+pub(crate) struct ContactVelocity(SmallVec<[(u32, VelocitySamples); 2]>);
 
 impl ContactVelocity {
-    pub(super) fn record(
+    pub(crate) fn record(
         &mut self,
         time: Option<Duration>,
         points: impl IntoIterator<Item = TouchPoint>,
@@ -18,7 +18,7 @@ impl ContactVelocity {
         }
     }
 
-    pub(super) fn record_moves(
+    pub(crate) fn record_moves(
         &mut self,
         time: Option<Duration>,
         points: &[TouchPoint],
@@ -55,7 +55,7 @@ impl ContactVelocity {
         }
     }
 
-    pub(super) fn record_arrivals(
+    pub(crate) fn record_arrivals(
         &mut self,
         time: Option<Duration>,
         previous: &[TouchPoint],
@@ -88,7 +88,7 @@ impl ContactVelocity {
         }
     }
 
-    pub(super) fn change_contacts(
+    pub(crate) fn change_contacts(
         &mut self,
         time: Option<Duration>,
         previous: &[TouchPoint],
@@ -136,7 +136,7 @@ impl ContactVelocity {
         &mut self.0.last_mut().unwrap().1
     }
 
-    pub(super) fn release(&self, time: Option<Duration>, released: &[u32]) -> Option<Vec2> {
+    pub(crate) fn release(&self, time: Option<Duration>, released: &[u32]) -> Option<Vec2> {
         let last = *released.last()?;
         if self.opposed(time, released) {
             return None;

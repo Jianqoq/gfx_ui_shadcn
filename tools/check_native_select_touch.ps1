@@ -1,4 +1,4 @@
-param([Parameter(Mandatory = $true)][string]$Executable)
+param([Parameter(Mandatory = $true)][string]$Executable, [switch]$MultiContactOnly)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
@@ -43,6 +43,7 @@ function Read-Option($Process, [string]$Key, [int]$X, [int]$Y) {
     [pscustomobject]@{
         Index = [int]($row.AutomationId.Substring("$Key-option-".Length))
         Height = $row.BoundingRectangle.Height
+        Top = $row.BoundingRectangle.Y
         Label = $row.Name
     }
 }
@@ -61,6 +62,40 @@ function Start-Fling($Process, [string]$Key, [int]$X, [int]$Y) {
         Start-Sleep -Milliseconds 10
     } while ([DateTime]::UtcNow -lt $deadline)
     throw "$Key did not keep scrolling after touch release ($($before.Index) -> $($later.Index), finger reach $fingerReach)"
+}
+
+function Test-MultiContactPan($Process, $Window, [string]$Key, [int]$X, [int]$Y) {
+    $dpi = [WindowsTouch]::GetDpiForWindow($Process.MainWindowHandle) / 96.0
+    $fixture = Get-Content -LiteralPath (Join-Path $PSScriptRoot '../tests/fixtures/select-touch-sequence.json') -Raw | ConvertFrom-Json
+    $frames = [Collections.Generic.List[int[]]]::new()
+    foreach ($points in $fixture.frames) {
+        $frame = [Collections.Generic.List[int]]::new()
+        foreach ($point in $points) {
+            $px = [int]($X + $point[1] * $dpi)
+            $py = [int]($Y + $point[2] * $dpi)
+            [void](Assert-Owned $Process $px $py)
+            $frame.Add($point[0]); $frame.Add($px); $frame.Add($py)
+        }
+        $frames.Add($frame.ToArray())
+    }
+
+    $samples = [Collections.Generic.List[double]]::new()
+    $initial = Read-Option $Process $Key $X $Y
+    [WindowsTouch]::ContactFrames($frames.ToArray(), [Action]{
+        $row = Read-Option $Process $Key $X $Y
+        $samples.Add((($row.Index - $initial.Index) * $initial.Height + $initial.Top - $row.Top) / $dpi)
+    })
+    $actual = foreach ($checkpoint in $fixture.checkpoints) {
+        $delta = $samples[$checkpoint[1]] - $samples[$checkpoint[0]]
+        if ([Math]::Abs($delta - $checkpoint[2]) -gt 2) {
+            throw "$Key delta $delta differs from $($checkpoint[2]) at [$($checkpoint[0]), $($checkpoint[1])], samples [$($samples -join ', ')]"
+        }
+        $delta
+    }
+    if (!(Is-Open $Window $Key) -or (Read-Value $Window $Key) -ne 'Option 25') {
+        throw "$Key multi-contact gesture selected an item"
+    }
+    Write-Output "Multi-contact deltas [$($actual -join ', ')]"
 }
 
 foreach ($style in 'nova', 'vega') {
@@ -111,6 +146,10 @@ foreach ($style in 'nova', 'vega') {
 
             [int]$x = $popup.X + $popup.Width / 2
             [int]$y = $popup.Y + [Math]::Min(225, $popup.Height * 0.65)
+            if ($MultiContactOnly) {
+                Test-MultiContactPan $process $window $key $x $y
+                continue
+            }
             $initial = (Assert-Owned $process $x $y).Current.AutomationId
             if ($initial -notlike "$key-option-*") { throw "Missing initial option at the pan location: $initial" }
             [int[]]$xs = @($x) * 8
