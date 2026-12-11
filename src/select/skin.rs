@@ -81,7 +81,10 @@ pub(super) fn item(
     });
     icon.current_color(&fg);
     let d = disabled.clone();
-    root.opacity(&b.cell([d.dependency()], move || if d.get_val() { 0.5 } else { 1. }));
+    // The root's presentation group also covers ItemText and the indicator, even
+    // when the supplied root is itself a widget made from several native parts.
+    let opacity = b.cell([d.dependency()], move || if d.get_val() { 0.5 } else { 1. });
+    root.bind_subtree_opacity(Some(opacity.as_state()))?;
     theme.provide_text_style(ctx, root.id())?;
     Ok(fg.as_state().clone())
 }

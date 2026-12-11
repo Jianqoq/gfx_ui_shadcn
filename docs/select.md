@@ -834,6 +834,58 @@ bindings. Capture cancellation discards the press. The browser captures and DX12
 the child stopping propagation, a veto on the option itself, and the subsequent successful
 ordinary click or cross-row release, as well as disabled keyboard focus.
 
+## Authored option roots
+
+`SelectItemWithRoot<W>` uses the supplied widget as the actual Select option.
+Implement `SelectItemSurface` by returning the `Rect` on that widget's own element ID.
+`Rect` and `DynChildren` already implement the trait. The ID owns the ListBoxOption
+role, the collection member, focus and input. The measured ItemText and the
+indicator remain children of that root, with the same disabled opacity group.
+`SelectItemContent<T>` uses the same implementation with its default Rect root.
+
+```rust
+let mut item = SelectItemWithRoot::<DynChildren>::build(ctx)?;
+item.configure_rendered(
+    ctx,
+    &theme,
+    &context,
+    SelectItemProps::new("g".to_owned(), "Green Apple"),
+    SelectItemRootProps::default(),
+    |root, style| {
+        let padding = style.bind(|state| {
+            gfx_ui::lib::taffy::LengthPercentage::length(if state.highlighted { 18. } else { 12. })
+        });
+        root.pad_left(&padding);
+    },
+)?;
+item.content().handle().push_with::<Text, _>(|label, _| {
+    label.text("Green Apple".to_owned());
+    Ok(())
+})?;
+```
+
+`SelectItemRootProps` declares source identity and native-button behavior independently.
+Its optional reactive attributes take precedence over the recipe's data attributes.
+Apply authored layout and paint after the recipe using the style callback.
+`bind` and `bind_value` derive native properties from disabled, selected and
+highlighted. The option owns the computation until reconfiguration or unmount.
+
+Register application handlers on `rendered_root_mut()`. Reconfiguring the option
+replaces its own handlers and preserves the application handlers. Enter and Space
+use the native activation route so the caller can veto the key activation or the
+resulting component action. Arrow navigation and typeahead still belong to the
+option, and disabled options retain their existing focus policy.
+
+The ordinary option previously owned a fixed Rect and committed keyboard selection
+directly in its raw key callback. The authored widget now shares the native option
+identity, and its event hooks run before the same component action for keyboard
+and pointer input. Run `node reference/capture-select-item-root.mjs` and the
+Release DX12 `select_item_root` example with the same style, mode, native and
+aligned options as the rich-content fixture. The browser renders a supplied
+button element and a function-rendered section with reactive inline padding.
+The native scene checks that padding, root identity, focus, selection, disability
+and the separate keyboard and activation vetoes.
+
 ## Windows desktop acceptance
 
 The current locked DX12 build passed 314 native windows across Nova and Vega. The
@@ -949,7 +1001,7 @@ listener.
   further reentrant callbacks, removed/nested
   surfaces and intermediate native raster/DPR captures under animation reversal. Basic 100ms
   entry/exit paint and close-start retained placement have source-frame and real-widget evidence.
-- Arbitrary item render roots, nullable/object values in actual windows, custom-equality
+- Nullable/object values in actual windows, custom-equality
   interaction and transformed/DPR layout captures. Ordinary
   single/multiple selected-value removal, controlled/canceled fallback and truly empty/unavailable
   collection geometry/focus have the separate matrix above; this does not prove arbitrary rich

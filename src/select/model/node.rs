@@ -108,6 +108,9 @@ impl<T: Clone + PartialEq + 'static> Node<T> {
     pub fn disabled(&self) -> bool {
         self.0.disabled.get_val()
     }
+    pub fn disabled_state(&self) -> StateCell<bool> {
+        self.0.disabled.clone()
+    }
     pub fn value(&self) -> Option<T> {
         self.0.value.borrow().clone()
     }

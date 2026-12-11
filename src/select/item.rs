@@ -2,7 +2,7 @@
 use super::{SelectChangeReason, SelectContext, model::Node};
 use crate::{
     bindings::Bindings,
-    data::{Attributes, Provider, SourceElement},
+    data::{Attributes, Provider},
     layout_direction::{LayoutDirectionReading, use_layout_direction},
     owner::Owner,
     theme::{FONT_FAMILY, Theme},
@@ -10,16 +10,23 @@ use crate::{
 use gfx_ui::{
     Brush,
     build::{BuildContext, Widget, WidgetEventBindings},
-    elements::{DynChildren, Rect, Svg, SvgDescendantDefaults, SvgDescendantStyle, Text},
+    elements::{Rect, Svg, Text},
     input::{ElementState, Key, MouseButton, NamedKey},
     interaction::{PointerDevice, component_event::ActivationSource},
     layout::StyleExt,
     macros::component,
     prelude::*,
     semantics::SemanticRole,
-    text::{TextStyle, TextWrap},
-    var::StateCell,
+    text::TextWrap,
+    var::{State, StateCell},
 };
+mod rendered;
+use rendered::ItemSignals;
+pub use rendered::{
+    SelectItemContent, SelectItemRootProps, SelectItemState, SelectItemStyleContext,
+    SelectItemSurface, SelectItemWithRoot,
+};
+
 #[derive(Clone)]
 pub struct SelectItemProps<'a, T: Clone + PartialEq + 'static = String> {
     pub value: T,
@@ -36,10 +43,13 @@ impl<T: Clone + PartialEq + 'static> SelectItemProps<'_, T> {
     }
 }
 #[component(hierarchy:root {label indicator},initialize:initialize,prepare:prepare)]
-struct Surface<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> {
+struct Surface<
+    T: Clone + PartialEq + 'static,
+    W: Widget + StyleExt + 'static,
+    R: SelectItemSurface = Rect,
+> {
     #[child]
-    #[opacity]
-    pub root: Rect,
+    pub root: R,
     #[child]
     pub label: W,
     #[child]
@@ -57,8 +67,19 @@ struct Surface<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> {
     #[default(None)]
     layout_direction: Option<LayoutDirectionReading>,
 }
-impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> Surface<T, W> {
+impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static, R: SelectItemSurface>
+    Surface<T, W, R>
+{
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        let id = self.root.id();
+        let surface = self.root.select_item_surface_mut();
+        ctx.validate_widget_owner(surface)?;
+        if surface.id() != id {
+            return Err(anyhow::anyhow!(
+                "SelectItemSurface must expose a Rect on its authored root"
+            )
+            .into());
+        }
         self.owner = Some(Owner::new(ctx, self.root.as_ref(), "Select Item")?);
         self.bindings.attach(ctx, self.id())?;
         self.data = Some(Provider::new(ctx, self.root.as_ref())?);
@@ -74,7 +95,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> Surface<T, 
         theme: &Theme,
         context: &SelectContext<T>,
         props: SelectItemProps<'_, T>,
-        content: ItemPresentation,
+        content: ItemPresentation<'_>,
     ) -> gfx_ui::errors::Result<StateCell<gfx_ui::Color>> {
         self.owner.as_ref().unwrap().validate(ctx)?;
         let model = context.model()?;
@@ -91,7 +112,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> Surface<T, 
             .cloned()
             .unwrap_or_else(|| StateCell::new(false));
         self.root
-            .activation_keys(gfx_ui::interaction::ActivationKeys::None);
+            .activation_keys(gfx_ui::interaction::ActivationKeys::EnterAndSpace);
         let node = Node::new(
             ctx,
             self.root.as_mut(),
@@ -106,43 +127,38 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> Surface<T, 
             .flex_direction(flex_row())
             .align_items(align_center())
             .width(pct(100.))
-            .gap(px(6.))
-            .pad_top(px(4.))
-            .pad_bottom(px(4.))
-            .pad_left(px(6.))
             .pad_right(px(32.));
         let interaction = self.root.interaction_handle();
         interaction.set_focus_target(true);
         interaction.set_activation_target(true);
+        interaction.set_space_activation_on_press(true);
+        interaction.set_enter_activation_repeats(true);
         interaction.set_descendant_click_activation(content.authored);
         let data = self.data.as_ref().unwrap();
-        data.set_source_element(Some(match content.render {
-            SelectItemRender::Default => SourceElement::Other,
-            SelectItemRender::Button => SourceElement::Button,
-        }));
-        let selected = node.selected();
-        let highlighted = node.highlighted();
-        let unavailable = disabled.clone();
-        let attrs = self.bindings.value(
-            [
-                selected.dependency(),
-                highlighted.dependency(),
-                unavailable.dependency(),
-            ],
-            move || {
-                let mut attrs = Attributes::default().with("slot", "select-item");
-                for (name, present) in [
-                    ("selected", selected.get_val()),
-                    ("highlighted", highlighted.get_val()),
-                    ("disabled", unavailable.get_val()),
-                ] {
-                    if present {
-                        attrs = attrs.with(name, "");
-                    }
+        data.set_source_element(Some(content.root.source_element));
+        let state = ItemSignals::new(&node);
+        let authored_attrs = content.root.attributes.cloned();
+        let inputs = state
+            .dependencies()
+            .into_iter()
+            .chain(authored_attrs.as_ref().map(State::dependency));
+        let attrs = self.bindings.value(inputs, move || {
+            let state = state.get();
+            let mut attrs = Attributes::default().with("slot", "select-item");
+            for (name, present) in [
+                ("selected", state.selected),
+                ("highlighted", state.highlighted),
+                ("disabled", state.disabled),
+            ] {
+                if present {
+                    attrs = attrs.with(name, "");
                 }
-                attrs
-            },
-        );
+            }
+            if let Some(authored_attrs) = &authored_attrs {
+                attrs.overlay(&authored_attrs.get_ref());
+            }
+            attrs
+        });
         data.bind(ctx, attrs.as_state())?;
         self.indicator.data(super::skin::CHECK)?;
         self.indicator
@@ -203,36 +219,32 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> Surface<T, 
             Ok(())
         });
         let n = node.clone();
-        let native_button = content.render == SelectItemRender::Button;
-        self.root
-            .on_keyboard_input(&mut events, move |e, modifiers| {
-                if e.event.state != ElementState::Pressed {
-                    return Ok(());
-                }
-                if let Ok(m) = n.model() {
-                    if m.handle_list_key(e, modifiers, Some(n.id()))? {
-                        return Ok(());
-                    }
-                    match &e.event.logical_key {
-                        Key::Named(key @ (NamedKey::Enter | NamedKey::Space))
-                            if *key == NamedKey::Space
-                                || super::accepts_enter(native_button, modifiers) =>
-                        {
-                            m.choose(
-                                &n,
-                                SelectChangeReason::ItemPress,
-                                Some(ActivationSource::Keyboard),
-                            )?;
+        let native_button = content.root.native_button;
+        // A focused option owns list navigation. Keep native scroll fallback suppressed
+        // while running the selection default after all authored key handlers.
+        self.root.on_keyboard_input(&mut events, |_, _| Ok(()));
+        events.set_keyboard_default(move |e, modifiers| {
+            if e.event.state != ElementState::Pressed {
+                return Ok(());
+            }
+            if let Ok(m) = n.model()
+                && (m.handle_list_key(e, modifiers, Some(n.id()))?
+                    || match e.event.logical_key {
+                        Key::Named(NamedKey::Enter) => {
+                            n.disabled() || !super::accepts_enter(native_button, modifiers)
                         }
-                        _ => {}
-                    }
-                }
-                Ok(())
-            });
+                        Key::Named(NamedKey::Space) => n.disabled(),
+                        _ => false,
+                    })
+            {
+                e.prevent_keyboard_activation();
+            }
+            Ok(())
+        });
         drop(events);
         let fg = super::skin::item(
             ctx,
-            self.root.as_mut(),
+            self.root.select_item_surface_mut(),
             self.indicator.as_mut(),
             &self.bindings,
             theme,
@@ -285,8 +297,8 @@ pub enum SelectItemRender {
 }
 
 #[derive(Clone, Copy, Default)]
-struct ItemPresentation {
-    render: SelectItemRender,
+struct ItemPresentation<'a> {
+    root: SelectItemRootProps<'a>,
     authored: bool,
 }
 
@@ -356,112 +368,6 @@ impl<T: Clone + PartialEq + 'static> SelectItem<T> {
     }
 }
 crate::native_alias::native_alias!([<T:Clone+PartialEq+'static>]SelectItem<T> => Surface<T,Text>,build:Self::build_item,before:Self::prepare_item,hit:Self::hit_item,after:Self::measured);
-
-/// A Select option with caller-owned widgets inside its measured ItemText surface.
-///
-/// Set the text used by typeahead and accessibility through SelectItemProps::label.
-/// The same option owns selection and keyboard focus for both source element choices.
-#[derive(gfx_ui::macros::WidgetTrace)]
-pub struct SelectItemContent<T: Clone + PartialEq + 'static = String> {
-    #[widget_trace]
-    inner: Box<Surface<T, DynChildren>>,
-}
-
-impl<T: Clone + PartialEq + 'static> SelectItemContent<T> {
-    fn build_item(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
-        let mut inner = Surface::<T, DynChildren>::build(ctx)?;
-        inner
-            .label
-            .flex_direction(flex_row())
-            .flex_grow(1.)
-            .flex_shrink(0.)
-            .gap(px(8.));
-        let id = inner.id();
-        ctx.provide_svg_descendant_style(
-            id,
-            SvgDescendantStyle {
-                inherit_current_color: true,
-                ..Default::default()
-            },
-        )?;
-        ctx.provide_svg_descendant_defaults(
-            id,
-            SvgDescendantDefaults {
-                size: Some([16.; 2]),
-                flex_shrink: Some(0.),
-                pointer_events: Some(gfx_ui::interaction::PointerEvents::None),
-            },
-        )?;
-        Ok(Box::new(Self { inner }))
-    }
-
-    fn prepare_item(
-        &mut self,
-        ctx: &mut BuildContext,
-        visible: bool,
-    ) -> gfx_ui::errors::Result<bool> {
-        self.inner.before_compute_layout(ctx, visible)
-    }
-
-    fn measured(
-        &mut self,
-        _: &mut gfx_ui::scene::scene_ctx::SceneCtx,
-    ) -> gfx_ui::errors::Result<bool> {
-        self.inner.measured();
-        Ok(false)
-    }
-
-    fn hit_item(
-        &self,
-        out: &mut gfx_ui::hit_test::result::BoxHitTestResult,
-        point: (f32, f32),
-        clip: Option<&gfx_ui::interaction::spatial_index::ClipRegion>,
-    ) -> gfx_ui::errors::Result<bool> {
-        self.inner.hit(out, point, clip)
-    }
-
-    /// Change the source kind or value while retaining the measured content and its children.
-    pub fn configure(
-        &mut self,
-        ctx: &mut BuildContext,
-        theme: &Theme,
-        context: &SelectContext<T>,
-        props: SelectItemProps<'_, T>,
-        render: SelectItemRender,
-    ) -> gfx_ui::errors::Result<()> {
-        let fg = self.inner.configure(
-            ctx,
-            theme,
-            context,
-            props,
-            ItemPresentation {
-                render,
-                authored: true,
-            },
-        )?;
-        let text = self
-            .inner
-            .bindings
-            .value([fg.dependency()], move || TextStyle {
-                font_size: Some(14.),
-                line_height: Some(20.0.into()),
-                color: Some(Brush::Solid(fg.get_val())),
-                wrap: Some(TextWrap::None),
-                ..Default::default()
-            });
-        ctx.provide_default_text_style(self.inner.id(), text)?;
-        Ok(())
-    }
-
-    pub fn content(&self) -> &DynChildren {
-        &self.inner.label
-    }
-
-    pub fn content_mut(&mut self) -> &mut DynChildren {
-        &mut self.inner.label
-    }
-}
-crate::native_alias::native_alias!([<T:Clone+PartialEq+'static>]SelectItemContent<T> => Surface<T,DynChildren>,build:Self::build_item,before:Self::prepare_item,hit:Self::hit_item,after:Self::measured);
 
 #[cfg(test)]
 mod tests;
