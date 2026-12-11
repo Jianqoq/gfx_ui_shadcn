@@ -287,11 +287,11 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         let interaction = self.inner.root.interaction_handle();
         interaction.set_space_capture_repeats(native_button);
         interaction.set_space_activation_on_focused_release(!native_button);
-        let (text, empty) = (view.text.clone(), view.empty.clone());
+        let (text, placeholder) = (view.text.clone(), view.show_placeholder.clone());
         let semantic_value =
             self.bindings
-                .value([text.dependency(), empty.dependency()], move || {
-                    if empty.get_val() {
+                .value([text.dependency(), placeholder.dependency()], move || {
+                    if placeholder.get_val() {
                         String::new()
                     } else {
                         text.get_ref().clone()
@@ -519,6 +519,54 @@ mod tests {
         select: Select,
         #[child]
         trigger: SelectTrigger<String, Rect>,
+    }
+
+    #[component(hierarchy: root { select trigger })]
+    struct NullTriggerFixture {
+        #[child]
+        root: Rect,
+        #[child]
+        select: Select<Option<&'static str>>,
+        #[child]
+        trigger: SelectTrigger<Option<&'static str>, crate::select::SelectValue>,
+    }
+
+    #[test]
+    fn null_label_replaces_placeholder_paint_but_preserves_source_attributes() {
+        with_build_context(|ctx| {
+            let mut host = NullTriggerFixture::build(ctx).unwrap();
+            let state = SelectState::with_serializers(
+                crate::select::SelectSelection::Single(None),
+                |value: &Option<&'static str>| value.unwrap().into(),
+                |value| value.unwrap().into(),
+            );
+            let redraw = host.root.get_base().get_redraw_signal();
+            let attributes = crate::data::Reading::new(ctx, Rc::downgrade(&redraw));
+            let select = host.select.context();
+            let theme = Theme::new(Mode::Light, Style::Nova);
+            host.trigger
+                .configure(ctx, &theme, &select, SelectTriggerProps::default())
+                .unwrap();
+            host.trigger
+                .content_mut()
+                .configure(ctx, &select, "Choose")
+                .unwrap();
+            for label in [Some("No preference"), None, Some("")] {
+                host.select
+                    .configure(
+                        ctx,
+                        &state.clone().with_null_item(None, label),
+                        SelectEvents::default(),
+                    )
+                    .unwrap();
+                settled_semantic_snapshot(host.as_mut(), ctx, (220., 100.)).unwrap();
+                assert!(attributes.contains(ctx, host.trigger.id(), "placeholder"));
+                assert!(attributes.contains(ctx, host.trigger.content().id(), "placeholder"));
+                let view = select.model().unwrap().view();
+                assert_eq!(view.show_placeholder.get_val(), label.is_none());
+                assert_eq!(view.text.get_ref().as_str(), label.unwrap_or_default());
+            }
+        });
     }
 
     #[test]

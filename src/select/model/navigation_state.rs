@@ -42,7 +42,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 .0
                 .registrations
                 .replace(nodes.iter().map(|node| Rc::downgrade(&node.0)).collect());
-            let value = state.value.get_ref().values().last().cloned();
+            let value = state.last_selected_value(&state.value.get_ref()).cloned();
             if let Some(value) = value {
                 for (index, node) in nodes.iter().enumerate() {
                     let same_registration = previous
@@ -92,7 +92,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         nodes: &[Node<T>],
         state: &SelectState<T>,
     ) -> Option<usize> {
-        let value = state.value.get_ref().values().last().cloned();
+        let value = state.last_selected_value(&state.value.get_ref()).cloned();
         value
             .as_ref()
             .and_then(|value| nodes.iter().position(|node| node.matches(value, state)))

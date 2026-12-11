@@ -20,9 +20,11 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 .any(|candidate| state.matches_value(candidate, value))
         };
         let next = match current {
-            SelectSelection::Single(Some(value)) if !contains(&value) => {
+            SelectSelection::Single(Some(value)) if !state.is_null(&value) && !contains(&value) => {
                 let fallback = initial.and_then(|initial| match initial {
-                    SelectSelection::Single(value) => value.filter(contains),
+                    SelectSelection::Single(value) => {
+                        value.filter(|value| !state.is_null(value) && contains(value))
+                    }
                     SelectSelection::Multiple(_) => None,
                 });
                 Some(SelectSelection::Single(fallback))

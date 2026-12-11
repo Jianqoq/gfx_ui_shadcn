@@ -635,6 +635,35 @@ selected flags, actual keyboard focus, custom text and ordered named form entrie
 updates, option removal and reordering, and keyboard activation or clearing the selection. Native
 accessibility exposes an empty selection value when the Trigger paints its placeholder.
 
+### Null-valued options
+
+`SelectState::with_null_item` declares the typed value used by a null option and its optional
+Root-level label. For example, a `Select<Option<String>>` can declare `with_null_item(None,
+Some("No preference"))` and configure a regular `SelectItem` with the value `None`.
+In single selection, the empty Root value `SelectSelection::Single(None)` matches that row.
+Activating it also proposes `Single(None)`. Multiple selection stores the null value in its
+ordered list and can select or remove it just like another row.
+
+The previous selection model treated an empty single Root value as having no candidate to match.
+That skipped the null row for the selected flag, entry focus, and selected-text alignment. A
+declared null row now participates in each path, while the filled-value flag still follows the
+serialized selection. Single null submits one empty string and fails the required constraint.
+Multiple selection containing null submits an empty string in the corresponding position and
+satisfies the required constraint. Null bypasses the custom equality, label and wire callbacks.
+
+The Root-level null label is independent of whether the row is mounted. It can replace the
+Value's fallback placeholder text while the Trigger and Value still publish the placeholder
+attribute. A mounted row without a declared label leaves the ordinary placeholder in place in
+single mode and contributes an empty label when selected in multiple mode.
+
+Run `node reference/capture-select-null-value.mjs` to regenerate the official Chromium fixture.
+Run the Windows `select_null_value` example with `SHADCN_STYLE=nova|vega`,
+`SHADCN_SELECT_ALIGNED=0|1` and `SHADCN_NULL_MODE=declared|mounted|empty-wire|multiple|multiple-mounted`.
+All 204 states across 20 native Windows DX12 scenarios matched selection, focus, presentation,
+validation, ordered entries and callbacks. The scenarios include ordinary and aligned positioning,
+controlled updates, reordering and option removal. A separate component regression checks both
+source placeholder attributes as the declared label changes.
+
 ## Native accessibility, Field wiring and committed part ownership
 
 Trigger now declares a ListBox popup kind and exposes the current List as its controlled target

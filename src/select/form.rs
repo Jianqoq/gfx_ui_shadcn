@@ -25,15 +25,16 @@ impl<T: Clone + PartialEq + 'static> SelectState<T> {
             SelectSelection::Single(value) => {
                 let mut value = value
                     .as_ref()
-                    .map_or_else(String::new, |v| (self.submission)(v));
+                    .map_or_else(String::new, |value| self.serialize_value(value));
                 // The shared input is type=text: its value sanitization strips CR/LF. Per-value
                 // type=hidden inputs in multiple mode preserve those characters.
                 value.retain(|character| !matches!(character, '\r' | '\n'));
                 vec![value]
             }
-            SelectSelection::Multiple(values) => {
-                values.iter().map(|v| (self.submission)(v)).collect()
-            }
+            SelectSelection::Multiple(values) => values
+                .iter()
+                .map(|value| self.serialize_value(value))
+                .collect(),
         };
         let disabled = self.disabled.get_val() || inherited_disabled;
         let will_validate = !disabled && !self.read_only.get_val();

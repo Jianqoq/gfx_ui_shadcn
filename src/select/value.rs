@@ -75,9 +75,9 @@ impl SelectValue {
         }));
         let placeholder = placeholder.to_owned();
         let text = self.bindings.value(
-            [view.text.dependency(), view.empty.dependency()],
+            [view.text.dependency(), view.show_placeholder.dependency()],
             move || {
-                if view.empty.get_val() {
+                if view.show_placeholder.get_val() {
                     placeholder.clone()
                 } else {
                     view.text.get_ref().clone()

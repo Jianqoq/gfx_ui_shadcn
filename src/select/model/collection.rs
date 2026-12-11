@@ -62,29 +62,25 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             self.sync_typing(&state);
             let selected = state.value.get_ref().clone();
             self.0.view.multiple.set_if_changed(selected.multiple());
-            let text = selected
-                .values()
-                .iter()
-                .map(|v| {
-                    if state.custom_label {
-                        (state.label)(v)
-                    } else {
-                        nodes
-                            .iter()
-                            .find(|n| n.matches(v, &state))
-                            .map(|n| n.label())
-                            .unwrap_or_else(|| (state.label)(v))
-                    }
-                })
-                .collect::<Vec<_>>()
-                .join(", ");
-            let empty = match &selected {
-                SelectSelection::Single(value) => value
-                    .as_ref()
-                    .is_none_or(|v| (state.submission)(v).is_empty()),
-                SelectSelection::Multiple(values) => values.is_empty(),
-            };
+            let text = state.display_selection(&selected, |value| {
+                if state.custom_label {
+                    (state.label)(value)
+                } else {
+                    nodes
+                        .iter()
+                        .find(|node| node.matches(value, &state))
+                        .map(|node| node.label())
+                        .unwrap_or_else(|| (state.label)(value))
+                }
+            });
+            let empty = !state.has_selected_value(&selected);
             self.0.view.empty.set_if_changed(empty);
+            // A declared null label suppresses the default placeholder text while leaving the
+            // Source Value and Trigger placeholder attributes tied to the filled-value flag.
+            self.0
+                .view
+                .show_placeholder
+                .set_if_changed(empty && state.null_label().is_none());
             self.0.view.text.set_if_changed(text);
             let open = state.open.get_val();
             let retained = !open && self.manual_exit_retains_popup();
@@ -119,9 +115,16 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     pub fn alignment_node(&self) -> Option<Node<T>> {
         let nodes = self.members();
         let state = self.state().ok()?;
-        match state.value.get_ref().values().last() {
-            Some(v) => nodes.into_iter().find(|n| n.matches(v, &state)),
-            None => nodes.into_iter().next(),
-        }
+        let selected = state.last_selected_value(&state.value.get_ref()).cloned();
+        let matched = selected
+            .as_ref()
+            .and_then(|value| nodes.iter().find(|node| node.matches(value, &state)));
+        matched.cloned().or_else(|| {
+            if self.0.view.empty.get_val() {
+                nodes.into_iter().next()
+            } else {
+                None
+            }
+        })
     }
 }

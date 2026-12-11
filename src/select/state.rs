@@ -12,6 +12,12 @@ pub(super) enum Proposal {
 }
 pub type SelectText<T> = Rc<dyn Fn(&T) -> String>;
 pub(super) type Equality<T> = Rc<dyn Fn(&T, &T) -> bool>;
+
+struct NullItem<T> {
+    value: T,
+    label: Option<String>,
+}
+
 #[derive(Clone)]
 pub struct SelectState<T: Clone + PartialEq + 'static = String> {
     pub value: State<SelectSelection<T>>,
@@ -29,6 +35,7 @@ pub struct SelectState<T: Clone + PartialEq + 'static = String> {
     pub(super) label: SelectText<T>,
     pub(super) custom_label: bool,
     pub(super) submission: SelectText<T>,
+    null_item: Option<Rc<NullItem<T>>>,
 }
 impl<T: Clone + PartialEq + 'static> SelectState<T> {
     fn make(
@@ -53,6 +60,7 @@ impl<T: Clone + PartialEq + 'static> SelectState<T> {
             submission,
             label,
             custom_label: true,
+            null_item: None,
         }
     }
     /// Arbitrary typed values provide independent label and wire-value projections.
@@ -118,16 +126,78 @@ impl<T: Clone + PartialEq + 'static> SelectState<T> {
         self.equal = Rc::new(equal);
         self
     }
+    /// Declare the typed null option and its optional Root-level label.
+    ///
+    /// Both an initially empty single selection and activating this item use `Single(None)`.
+    /// Multiple selection retains this value in its ordered list. Null equality and submission
+    /// bypass the custom callbacks, and the authored label is independent of the mounted row.
+    pub fn with_null_item(mut self, value: T, label: Option<&str>) -> Self {
+        self.null_item = Some(Rc::new(NullItem {
+            value,
+            label: label.map(str::to_owned),
+        }));
+        self
+    }
     pub fn with_submission(mut self, serialize: impl Fn(&T) -> String + 'static) -> Self {
         self.submission = Rc::new(serialize);
         self
     }
     pub fn display_value(&self) -> String {
-        self.value
-            .get_ref()
+        self.display_selection(&self.value.get_ref(), |value| (self.label)(value))
+    }
+    pub(super) fn null_value(&self) -> Option<&T> {
+        self.null_item.as_ref().map(|item| &item.value)
+    }
+    pub(super) fn null_label(&self) -> Option<&str> {
+        self.null_item
+            .as_ref()
+            .and_then(|item| item.label.as_deref())
+    }
+    pub(super) fn is_null(&self, value: &T) -> bool {
+        self.null_value() == Some(value)
+    }
+    pub(super) fn last_selected_value<'a>(
+        &'a self,
+        selection: &'a SelectSelection<T>,
+    ) -> Option<&'a T> {
+        match selection {
+            SelectSelection::Single(value) => value.as_ref().or(self.null_value()),
+            SelectSelection::Multiple(values) => values.last(),
+        }
+    }
+    pub(super) fn serialize_value(&self, value: &T) -> String {
+        if self.is_null(value) {
+            String::new()
+        } else {
+            (self.submission)(value)
+        }
+    }
+    pub(super) fn has_selected_value(&self, selection: &SelectSelection<T>) -> bool {
+        match selection {
+            SelectSelection::Single(value) => value
+                .as_ref()
+                .is_some_and(|value| !self.serialize_value(value).is_empty()),
+            SelectSelection::Multiple(values) => !values.is_empty(),
+        }
+    }
+    pub(super) fn display_selection(
+        &self,
+        selection: &SelectSelection<T>,
+        label: impl Fn(&T) -> String,
+    ) -> String {
+        if matches!(selection, SelectSelection::Single(None)) {
+            return self.null_label().unwrap_or_default().to_owned();
+        }
+        selection
             .values()
             .iter()
-            .map(|v| (self.label)(v))
+            .map(|value| {
+                if self.is_null(value) {
+                    self.null_label().unwrap_or_default().to_owned()
+                } else {
+                    label(value)
+                }
+            })
             .collect::<Vec<_>>()
             .join(", ")
     }
@@ -135,18 +205,31 @@ impl<T: Clone + PartialEq + 'static> SelectState<T> {
         !self.disabled.get_val() && !self.read_only.get_val()
     }
     pub(super) fn matches_value(&self, item: &T, selected: &T) -> bool {
+        if let Some(null) = self.null_value() {
+            let (item_null, selected_null) = (item == null, selected == null);
+            if item_null || selected_null {
+                return item_null && selected_null;
+            }
+        }
         (self.equal)(item, selected)
     }
     pub(super) fn selected(&self, item: &T) -> bool {
-        self.value
-            .get_ref()
-            .values()
-            .iter()
-            .any(|selected| self.matches_value(item, selected))
+        let selection = self.value.get_ref();
+        match &*selection {
+            SelectSelection::Single(value) => value
+                .as_ref()
+                .or(self.null_value())
+                .is_some_and(|selected| self.matches_value(item, selected)),
+            SelectSelection::Multiple(values) => values
+                .iter()
+                .any(|selected| self.matches_value(item, selected)),
+        }
     }
     pub(super) fn choosing(&self, value: T) -> SelectSelection<T> {
         match self.value.get_ref().clone() {
-            SelectSelection::Single(_) => SelectSelection::Single(Some(value)),
+            SelectSelection::Single(_) => {
+                SelectSelection::Single((!self.is_null(&value)).then_some(value))
+            }
             SelectSelection::Multiple(mut values) => {
                 let previous_len = values.len();
                 values.retain(|selected| !self.matches_value(&value, selected));
@@ -347,6 +430,25 @@ mod tests {
             SelectSelection::Multiple(vec![other])
         );
     }
+    #[test]
+    fn single_null_is_selected_and_preserves_the_empty_value_on_activation() {
+        let state = SelectState::with_serializers(
+            SelectSelection::Single(None::<Option<&str>>),
+            |value| value.expect("null bypasses the label projection").into(),
+            |value| value.expect("null bypasses the wire projection").into(),
+        )
+        .with_null_item(None, Some("No preference"))
+        .with_comparison(|item, selected| {
+            item.expect("null bypasses the comparator")
+                == selected.expect("null bypasses the comparator")
+        });
+
+        assert!(state.selected(&None));
+        assert!(!state.selected(&Some("alpha")));
+        assert_eq!(state.choosing(None), SelectSelection::Single(None));
+        assert_eq!(state.display_value(), "No preference");
+    }
+
     #[test]
     fn controlled_cancel_error_disable_and_retirement_do_not_default_commit() {
         let state = SelectState::new(Some(1));

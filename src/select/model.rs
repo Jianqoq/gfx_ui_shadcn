@@ -44,6 +44,7 @@ pub(super) struct View {
     pub multiple: StateCell<bool>,
     pub text: State<String>,
     pub empty: StateCell<bool>,
+    pub show_placeholder: StateCell<bool>,
     pub popup_focus_visible: StateCell<bool>,
 }
 struct Configuration<T: Clone + PartialEq + 'static> {
@@ -258,12 +259,10 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         events: SelectEvents<T>,
     ) -> anyhow::Result<()> {
         self.validate(ctx)?;
-        let comparison_changed = self
-            .0
-            .configuration
-            .borrow()
-            .as_ref()
-            .is_some_and(|old| !Rc::ptr_eq(&old.state.equal, &state.equal));
+        let comparison_changed = self.0.configuration.borrow().as_ref().is_some_and(|old| {
+            !Rc::ptr_eq(&old.state.equal, &state.equal)
+                || old.state.null_value() != state.null_value()
+        });
         if comparison_changed {
             self.invalidate_registration();
         }
@@ -489,6 +488,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.transition.reset();
         self.0.view.text.set(String::new());
         self.0.view.empty.set(true);
+        self.0.view.show_placeholder.set(true);
         self.0.view.popup_focus_visible.set(false);
         self.0.view.multiple.set(false);
         self.0.list.set(None);
