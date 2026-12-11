@@ -3,25 +3,22 @@ mod document_scroll;
 mod layout;
 mod lifecycle;
 mod paint;
+mod rendered;
 mod touch;
 use super::{
     SelectContext, SelectFinalFocus, SelectScrollButtonSurface, SelectScrollButtonWithRoot,
-    SelectScrollContext, model::Model, scroll::Scroll, trigger::popup_side_data,
+    SelectScrollContext, model::Model, scroll::Scroll,
 };
 use crate::{
-    anchored::{Align, PositionOffsets},
-    bindings::Bindings,
-    data::{Attributes, Provider},
-    layout_direction::LayoutDirection,
-    owner::Owner,
-    theme::Theme,
+    anchored::PositionOffsets, bindings::Bindings, data::Provider,
+    layout_direction::LayoutDirection, owner::Owner, theme::Theme,
 };
 use gfx_ui::{
     Color,
-    build::{BuildContext, Widget, WidgetTraceNode},
+    build::{BuildContext, Widget, WidgetEventBindings, WidgetTraceNode},
     elements::{DynChildren, Rect},
     layout::StyleExt,
-    lib::taffy::Overflow,
+    lib::{peniko::kurbo::Affine, taffy::Overflow},
     macros::{WidgetTrace, component},
     motion::MotionPolicy,
     prelude::*,
@@ -29,6 +26,7 @@ use gfx_ui::{
     semantics::SemanticRole,
     var::{State, StateCell},
 };
+pub use rendered::{SelectPopupRootProps, SelectPopupState, SelectPopupSurface};
 use std::{any::TypeId, rc::Rc, time::Duration};
 #[derive(Clone)]
 pub struct SelectContentProps {
@@ -55,6 +53,7 @@ pub(super) struct Surface<
     W: Widget + StyleExt + 'static,
     U: SelectScrollButtonSurface,
     D: SelectScrollButtonSurface,
+    P: SelectPopupSurface,
 > {
     #[child]
     pub root: Rect,
@@ -62,7 +61,7 @@ pub(super) struct Surface<
     #[portal]
     #[view_transform]
     #[opacity]
-    pub popup: Rect,
+    pub popup: P,
     #[child]
     pub list: Rect,
     #[child]
@@ -86,15 +85,18 @@ pub struct SelectContent<
     W: Widget + StyleExt + 'static = DynChildren,
     U: SelectScrollButtonSurface = Rect,
     D: SelectScrollButtonSurface = Rect,
+    P: SelectPopupSurface = Rect,
 > {
     #[widget_trace]
-    inner: Box<Surface<W, U, D>>,
+    inner: Box<Surface<W, U, D, P>>,
     owner: Owner,
     boundary: crate::portal_boundary::Boundary,
-    source: Provider,
+    presentation: rendered::Presentation,
     _assembly: [Provider; 2],
     _body_host: Option<Provider>,
     bindings: Bindings,
+    popup_events: WidgetEventBindings,
+    resize_events: WidgetEventBindings,
     model: Option<Model<T>>,
     published: bool,
     layout: layout::Layout,
@@ -111,15 +113,33 @@ impl<
     W: Widget + StyleExt + WidgetTraceNode + 'static,
     U: SelectScrollButtonSurface,
     D: SelectScrollButtonSurface,
-> SelectContent<T, W, U, D>
+    P: SelectPopupSurface,
+> SelectContent<T, W, U, D, P>
 {
     fn construct(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
-        let mut inner = Surface::<W, U, D>::build(ctx)?;
+        ctx.construct(Self::construct_popup)
+    }
+
+    fn construct_popup(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
+        let mut inner = Surface::<W, U, D, P>::build(ctx)?;
+        let popup_id = inner.popup.id();
+        let surface = inner.popup.select_popup_surface_mut();
+        ctx.validate_widget_owner(surface)?;
+        if surface.id() != popup_id {
+            return Err(
+                anyhow::anyhow!("Select Popup surface must be on its authored root").into(),
+            );
+        }
         let owner = Owner::new(ctx, inner.root.as_ref(), "Select Content")?;
         let boundary =
             crate::portal_boundary::Boundary::new(ctx, inner.root.as_ref(), inner.popup.as_ref())?;
-        ctx.set_scroll_parent(inner.popup.id(), ScrollParent::WindowRoot)?;
-        let source = Provider::slot(ctx, inner.popup.as_ref(), "select-content")?;
+        ctx.set_scroll_parent(popup_id, ScrollParent::WindowRoot)?;
+        ctx.on_unmount(popup_id, move |event| {
+            event.deactivate_dismiss_scope(popup_id);
+            event.deactivate_focus_scope(popup_id);
+            Ok(())
+        })?;
+        let presentation = rendered::Presentation::new(ctx, inner.popup.as_ref())?;
         let assembly = [
             Provider::children_host(ctx, inner.scroller.as_ref())?,
             Provider::children_host(ctx, inner.focus_outline.as_ref())?,
@@ -130,7 +150,12 @@ impl<
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
         let scroll = Scroll::new(ctx, inner.id())?;
-        let layout = layout::Layout::new(ctx, inner.root.as_mut(), inner.popup.as_mut(), &scroll)?;
+        let layout = layout::Layout::new(
+            ctx,
+            inner.root.as_mut(),
+            inner.popup.select_popup_surface_mut(),
+            &scroll,
+        )?;
         inner
             .root
             .color(Color::TRANSPARENT)
@@ -143,6 +168,7 @@ impl<
             .overflow_y(Overflow::Clip);
         inner
             .popup
+            .select_popup_surface_mut()
             .position(absolute())
             .inset_left(px(0.))
             .inset_top(px(0.))
@@ -172,10 +198,12 @@ impl<
             inner,
             owner,
             boundary,
-            source,
+            presentation,
             _assembly: assembly,
             _body_host: body_host,
             bindings,
+            popup_events: WidgetEventBindings::default(),
+            resize_events: WidgetEventBindings::default(),
             model: None,
             published: false,
             layout,
@@ -192,7 +220,23 @@ impl<
         &mut self.inner.body
     }
     pub fn popup_mut(&mut self) -> &mut Rect {
-        &mut self.inner.popup
+        self.inner.popup.select_popup_surface_mut()
+    }
+    /// Access the typed surface which owns the Popup's placement, paint and input.
+    pub fn popup_root_mut(&mut self) -> &mut P {
+        self.inner.popup.as_mut()
+    }
+    /// Apply authored metadata and styling to the retained Popup after its recipe.
+    pub fn render_popup_root(
+        &mut self,
+        ctx: &BuildContext,
+        props: SelectPopupRootProps<'_>,
+        render: impl FnOnce(&mut P, &StateCell<SelectPopupState>),
+    ) -> gfx_ui::errors::Result<()> {
+        self.owner.validate(ctx)?;
+        self.presentation.render(ctx, props)?;
+        render(&mut self.inner.popup, &self.presentation.state);
+        Ok(())
     }
     pub fn popup_id(&self) -> gfx_ui::ids::ElementId {
         self.inner.popup.id()
@@ -202,6 +246,11 @@ impl<
     }
     pub fn scroll_context(&self) -> SelectScrollContext {
         self.scroll.context()
+    }
+    /// Bind owned Popup children to the scroll viewport. This is identity when the List
+    /// scrolls independently, and the Popup's scroll translation when it owns overflow.
+    pub fn popup_scroll_transform(&self) -> StateCell<Affine> {
+        self.scroll.popup_matrix()
     }
     /// The up overlay shares this content's placement and scroll model.
     pub fn scroll_up_mut(&mut self) -> &mut SelectScrollButtonWithRoot<U, true> {
@@ -235,41 +284,16 @@ impl<
         if props.max_height.is_nan() || props.max_height < 0. {
             return Err(anyhow::anyhow!("Select max height must be nonnegative").into());
         }
-        self.inner.popup.drop_events(ctx)?;
         self.bindings.clear();
         self.published = false;
         self.layout.configure(props, &self.bindings)?;
         let view = model.view();
-        let align_trigger = if self.layout.props.align_item_with_trigger {
-            "true"
-        } else {
-            "false"
-        };
-        let popup_status = model.popup_status();
-        let source_position = self.layout.source_position.clone();
-        let attributes = self.bindings.value(
-            [popup_status.dependency(), source_position.dependency()],
-            move || {
-                let (side, align) = source_position.get_val();
-                let attributes = Attributes::default()
-                    .with("slot", "select-content")
-                    .with("align-trigger", align_trigger)
-                    .with("side", side.map_or("none", popup_side_data))
-                    .with(
-                        "align",
-                        match align {
-                            Align::Start => "start",
-                            Align::Center => "center",
-                            Align::End => "end",
-                        },
-                    );
-                let status = popup_status.get_val();
-                status.apply_phase(
-                    attributes.with(if status.active() { "open" } else { "closed" }, ""),
-                )
-            },
+        self.presentation.bind(
+            &self.bindings,
+            model.popup_status(),
+            self.layout.source_position.clone(),
+            self.layout.props.align_item_with_trigger,
         );
-        self.source.bind(ctx, attributes.as_state())?;
         let list_semantics = self.inner.list.semantics_handle();
         self.bindings.watch(&view.multiple, move |multiple| {
             if multiple {
@@ -331,36 +355,39 @@ impl<
         self.inner
             .down
             .configure(ctx, theme, &self.scroll.context())?;
-        let s = self.scroll.clone();
-        self.inner.popup.on_scroll_by(ctx, move |e| {
-            let d = e.remaining_delta().1;
-            let moved = s.move_by(-f64::from(d))?;
-            e.consume_delta(0., -moved as f32);
-            Ok(())
-        });
-        let s = self.scroll.clone();
-        self.inner.popup.on_wheel(ctx, move |e| {
-            let d = e.remaining_delta().1;
-            if s.flinging() {
-                e.consume_delta(0., d);
-                return Ok(());
-            }
-            let moved = s.move_by(-f64::from(d) * 40.)?;
-            e.consume_delta(0., -moved as f32 / 40.);
-            Ok(())
-        });
-        let lifecycle = lifecycle::Lifecycle::new(
-            ctx,
-            self.inner.popup.as_mut(),
-            context.clone(),
-            self.ready.clone(),
-        )?;
+        let lifecycle =
+            lifecycle::Lifecycle::new(ctx, self.popup_id(), context.clone(), self.ready.clone());
+        {
+            // The Popup's callers keep their handlers while these owned routes are replaced.
+            let popup = self.inner.popup.select_popup_surface_mut();
+            let mut events = ctx.replace_widget_event_bindings(popup, &mut self.popup_events)?;
+            let s = self.scroll.clone();
+            popup.on_scroll_by(&mut events, move |e| {
+                let d = e.remaining_delta().1;
+                let moved = s.move_by(-f64::from(d))?;
+                e.consume_delta(0., -moved as f32);
+                Ok(())
+            });
+            let s = self.scroll.clone();
+            popup.on_wheel(&mut events, move |e| {
+                let d = e.remaining_delta().1;
+                if s.flinging() {
+                    e.consume_delta(0., d);
+                    return Ok(());
+                }
+                let moved = s.move_by(-f64::from(d) * 40.)?;
+                e.consume_delta(0., -moved as f32 / 40.);
+                Ok(())
+            });
+            lifecycle.bind(popup, &mut events);
+        }
         let c = context.clone();
         let ready = self.ready.clone();
         let position = self.layout.source_position.clone();
-        self.inner
-            .root
-            .on_viewport_resize_before_layout(ctx, move |_| {
+        {
+            let root = self.inner.root.as_mut();
+            let mut events = ctx.replace_widget_event_bindings(root, &mut self.resize_events)?;
+            root.on_viewport_resize_before_layout(&mut events, move |_| {
                 // The authored alignment can fall back to an ordinary anchored side.
                 if ready.get_val()
                     && position.get_val().0.is_none()
@@ -371,6 +398,7 @@ impl<
                 }
                 Ok(())
             });
+        }
         let (open, ready) = (view.open.clone(), self.ready.clone());
         let target = self
             .bindings
@@ -426,11 +454,14 @@ impl<
                 }
             });
         self.paint_progress = paint.as_state().clone();
-        self.inner.popup.opacity(&self.paint_progress);
+        self.inner
+            .popup
+            .select_popup_surface_mut()
+            .opacity(&self.paint_progress);
         // Opacity/zoom preserve descendant fitting and the caller's live scope binding.
         super::skin_popup::apply(
             ctx,
-            self.inner.popup.as_mut(),
+            self.inner.popup.select_popup_surface_mut(),
             self.inner.focus_outline.as_mut(),
             &self.bindings,
             theme,
@@ -486,6 +517,7 @@ impl<
         model.prepare(&ctx.build_context())?;
         let old = self.layout.matrix.get_val();
         let old_scroll = self.scroll.0.matrix.get_val();
+        let old_popup_scroll = self.scroll.popup_matrix_sample();
         // Touch samples the initial Positioner layout before anchor sizing publishes its width.
         let popup_width = self.inner.popup.get_base().get_size().0;
         let viewport_width = self.layout.window_size().get_val().0;
@@ -530,7 +562,9 @@ impl<
         // Revealing a focused row can change only the descendant scroller transform.
         // Finalize that geometry again before publishing semantic/hit bounds, just as
         // when popup placement itself changes; the item/glyph caches remain retained.
-        Ok(old != self.layout.matrix.get_val() || old_scroll != self.scroll.0.matrix.get_val())
+        Ok(old != self.layout.matrix.get_val()
+            || old_scroll != self.scroll.0.matrix.get_val()
+            || old_popup_scroll != self.scroll.popup_matrix_sample())
     }
     fn document_scroll_mode(
         &self,
@@ -574,7 +608,7 @@ impl<
         self.inner.hit_test_portals(out, p)
     }
 }
-crate::native_alias::native_alias!([<T:Clone+PartialEq+'static,W:Widget+StyleExt+WidgetTraceNode+'static,U:SelectScrollButtonSurface,D:SelectScrollButtonSurface>] SelectContent<T,W,U,D> => Surface<W,U,D>,build:Self::construct,before:Self::before,hit:Self::hit,after:Self::measured,portal_hit:Self::portal_hit);
+crate::native_alias::native_alias!([<T:Clone+PartialEq+'static,W:Widget+StyleExt+WidgetTraceNode+'static,U:SelectScrollButtonSurface,D:SelectScrollButtonSurface,P:SelectPopupSurface>] SelectContent<T,W,U,D,P> => Surface<W,U,D,P>,build:Self::construct,before:Self::before,hit:Self::hit,after:Self::measured,portal_hit:Self::portal_hit);
 
 #[cfg(test)]
 mod tests;

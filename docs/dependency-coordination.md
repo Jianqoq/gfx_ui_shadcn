@@ -67,6 +67,20 @@ passed 2,437 cases with three existing ignores. Formatting and all-target Releas
 passed. App adoption of this pairing is pending.
 [Select pointer ownership](select.md#pointer-ownership-and-selection)
 
+## Authored Select Popup pairing
+
+Shadcn pins renderer `058ed9f20e54aa96bff79ca27015695f600b6629` on
+`codex/shared-root-declared-clip`. A native component can share its clipped
+surface with an authored widget and paint both child groups in their existing
+order. Each retained clip has a distinct identity and uses the same surface
+geometry. This keeps authored Popup content and the Select List in one
+physical scroller without recording the same layer twice.
+Renderer validation passed 2,462 workspace Release tests, with three existing
+ignores. The Windows DX12 scenario passed 17 pixel checks, including the
+shared-root portal and the preserved overlap order. Formatting and strict
+all-target Release Clippy passed.
+[Select Popup composition](select.md#authored-popup-roots)
+
 ## Earlier App-accepted baseline — 2026-11-08
 
 The authorized App chat reported main App 8916cf27e15d1c8c15fd8538b50a1b52c2c51f68 with

@@ -21,7 +21,10 @@ mod model;
 mod position;
 mod skin_popup;
 mod transition;
-pub use content::{SelectContent, SelectContentProps};
+pub use content::{
+    SelectContent, SelectContentProps, SelectPopupRootProps, SelectPopupState, SelectPopupSurface,
+};
+pub use transition::SelectPopupTransition;
 mod arrows;
 mod scroll;
 pub use arrows::{

@@ -1,0 +1,946 @@
+{
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/select.tsx": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/node_modules/@base-ui/react/select/popup/SelectPopup.mjs": "172c4ae37b0480fae78910a8e22bf96060cc6cf25e5f93addb1ec7ee9a84b282",
+    "reference/select-authored-popup.html": "ecc11aa17e55cac9cea6c3a45a8f1394bf0d4b19c74ac14f017ad08ff953e5b3",
+    "reference/select-authored-popup.tsx": "996a229b47755bc7520dcf22d2c9c7eb02f5de5fd464a8c2b8331a8526c33c6e",
+    "reference/capture-select-authored-popup.mjs": "6f5e3f22b41b01da0b680ef082d43687b8cb8a457f082090f58a30a04805dfcd"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "aligned": false,
+      "states": {
+        "initial": {
+          "box": [
+            36,
+            128,
+            192,
+            227
+          ],
+          "mark": [
+            176,
+            40,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "caller",
+          "slot": "select-content",
+          "side": "bottom",
+          "align": "center",
+          "alignTrigger": "false",
+          "state": {
+            "open": true,
+            "side": "bottom",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": "00",
+          "focusWithin": true,
+          "scroll": 0,
+          "wheels": 0
+        },
+        "wheel": {
+          "box": [
+            36,
+            128,
+            192,
+            227
+          ],
+          "mark": [
+            176,
+            0,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "caller",
+          "slot": "select-content",
+          "side": "bottom",
+          "align": "center",
+          "alignTrigger": "false",
+          "state": {
+            "open": true,
+            "side": "bottom",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": null,
+          "focusWithin": true,
+          "scroll": 40,
+          "wheels": 1
+        },
+        "rename": {
+          "box": [
+            36,
+            128,
+            192,
+            227
+          ],
+          "mark": [
+            176,
+            0,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "updated",
+          "slot": "select-content",
+          "side": "bottom",
+          "align": "center",
+          "alignTrigger": "false",
+          "state": {
+            "open": true,
+            "side": "bottom",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": null,
+          "focusWithin": true,
+          "scroll": 40,
+          "wheels": 1
+        },
+        "flipped": {
+          "box": [
+            36,
+            6,
+            192,
+            276
+          ],
+          "mark": [
+            176,
+            0,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "updated",
+          "slot": "select-content",
+          "side": "top",
+          "align": "center",
+          "alignTrigger": "false",
+          "state": {
+            "open": true,
+            "side": "top",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": null,
+          "focusWithin": true,
+          "scroll": 40,
+          "wheels": 1
+        },
+        "finalFocus": "after"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "aligned": true,
+      "states": {
+        "initial": {
+          "box": [
+            41,
+            94,
+            192,
+            227
+          ],
+          "mark": [
+            176,
+            40,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "caller",
+          "slot": "select-content",
+          "side": "none",
+          "align": "center",
+          "alignTrigger": "true",
+          "state": {
+            "open": true,
+            "side": "none",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": "00",
+          "focusWithin": true,
+          "scroll": 0,
+          "wheels": 0
+        },
+        "wheel": {
+          "box": [
+            41,
+            94,
+            192,
+            227
+          ],
+          "mark": [
+            176,
+            40,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "caller",
+          "slot": "select-content",
+          "side": "none",
+          "align": "center",
+          "alignTrigger": "true",
+          "state": {
+            "open": true,
+            "side": "none",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": null,
+          "focusWithin": true,
+          "scroll": 40,
+          "wheels": 1
+        },
+        "rename": {
+          "box": [
+            41,
+            94,
+            192,
+            227
+          ],
+          "mark": [
+            176,
+            40,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "updated",
+          "slot": "select-content",
+          "side": "none",
+          "align": "center",
+          "alignTrigger": "true",
+          "state": {
+            "open": true,
+            "side": "none",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": null,
+          "focusWithin": true,
+          "scroll": 40,
+          "wheels": 1
+        },
+        "finalFocus": "after"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "aligned": false,
+      "states": {
+        "initial": {
+          "box": [
+            36,
+            128,
+            192,
+            227
+          ],
+          "mark": [
+            176,
+            40,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "caller",
+          "slot": "select-content",
+          "side": "bottom",
+          "align": "center",
+          "alignTrigger": "false",
+          "state": {
+            "open": true,
+            "side": "bottom",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": "00",
+          "focusWithin": true,
+          "scroll": 0,
+          "wheels": 0
+        },
+        "wheel": {
+          "box": [
+            36,
+            128,
+            192,
+            227
+          ],
+          "mark": [
+            176,
+            0,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "caller",
+          "slot": "select-content",
+          "side": "bottom",
+          "align": "center",
+          "alignTrigger": "false",
+          "state": {
+            "open": true,
+            "side": "bottom",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": null,
+          "focusWithin": true,
+          "scroll": 40,
+          "wheels": 1
+        },
+        "rename": {
+          "box": [
+            36,
+            128,
+            192,
+            227
+          ],
+          "mark": [
+            176,
+            0,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "updated",
+          "slot": "select-content",
+          "side": "bottom",
+          "align": "center",
+          "alignTrigger": "false",
+          "state": {
+            "open": true,
+            "side": "bottom",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": null,
+          "focusWithin": true,
+          "scroll": 40,
+          "wheels": 1
+        },
+        "flipped": {
+          "box": [
+            36,
+            6,
+            192,
+            276
+          ],
+          "mark": [
+            176,
+            0,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "updated",
+          "slot": "select-content",
+          "side": "top",
+          "align": "center",
+          "alignTrigger": "false",
+          "state": {
+            "open": true,
+            "side": "top",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": null,
+          "focusWithin": true,
+          "scroll": 40,
+          "wheels": 1
+        },
+        "finalFocus": "after"
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "aligned": true,
+      "states": {
+        "initial": {
+          "box": [
+            41,
+            94,
+            192,
+            227
+          ],
+          "mark": [
+            176,
+            40,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "caller",
+          "slot": "select-content",
+          "side": "none",
+          "align": "center",
+          "alignTrigger": "true",
+          "state": {
+            "open": true,
+            "side": "none",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": "00",
+          "focusWithin": true,
+          "scroll": 0,
+          "wheels": 0
+        },
+        "wheel": {
+          "box": [
+            41,
+            94,
+            192,
+            227
+          ],
+          "mark": [
+            176,
+            40,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "caller",
+          "slot": "select-content",
+          "side": "none",
+          "align": "center",
+          "alignTrigger": "true",
+          "state": {
+            "open": true,
+            "side": "none",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": null,
+          "focusWithin": true,
+          "scroll": 40,
+          "wheels": 1
+        },
+        "rename": {
+          "box": [
+            41,
+            94,
+            192,
+            227
+          ],
+          "mark": [
+            176,
+            40,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "updated",
+          "slot": "select-content",
+          "side": "none",
+          "align": "center",
+          "alignTrigger": "true",
+          "state": {
+            "open": true,
+            "side": "none",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": null,
+          "focusWithin": true,
+          "scroll": 40,
+          "wheels": 1
+        },
+        "finalFocus": "after"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "aligned": false,
+      "states": {
+        "initial": {
+          "box": [
+            36,
+            132,
+            192,
+            223
+          ],
+          "mark": [
+            176,
+            40,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "caller",
+          "slot": "select-content",
+          "side": "bottom",
+          "align": "center",
+          "alignTrigger": "false",
+          "state": {
+            "open": true,
+            "side": "bottom",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": "00",
+          "focusWithin": true,
+          "scroll": 0,
+          "wheels": 0
+        },
+        "wheel": {
+          "box": [
+            36,
+            132,
+            192,
+            223
+          ],
+          "mark": [
+            176,
+            0,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "caller",
+          "slot": "select-content",
+          "side": "bottom",
+          "align": "center",
+          "alignTrigger": "false",
+          "state": {
+            "open": true,
+            "side": "bottom",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": null,
+          "focusWithin": true,
+          "scroll": 40,
+          "wheels": 1
+        },
+        "rename": {
+          "box": [
+            36,
+            132,
+            192,
+            223
+          ],
+          "mark": [
+            176,
+            0,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "updated",
+          "slot": "select-content",
+          "side": "bottom",
+          "align": "center",
+          "alignTrigger": "false",
+          "state": {
+            "open": true,
+            "side": "bottom",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": null,
+          "focusWithin": true,
+          "scroll": 40,
+          "wheels": 1
+        },
+        "flipped": {
+          "box": [
+            36,
+            6,
+            192,
+            276
+          ],
+          "mark": [
+            176,
+            0,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "updated",
+          "slot": "select-content",
+          "side": "top",
+          "align": "center",
+          "alignTrigger": "false",
+          "state": {
+            "open": true,
+            "side": "top",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": null,
+          "focusWithin": true,
+          "scroll": 40,
+          "wheels": 1
+        },
+        "finalFocus": "after"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "aligned": true,
+      "states": {
+        "initial": {
+          "box": [
+            39,
+            94,
+            192,
+            223
+          ],
+          "mark": [
+            176,
+            40,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "caller",
+          "slot": "select-content",
+          "side": "none",
+          "align": "center",
+          "alignTrigger": "true",
+          "state": {
+            "open": true,
+            "side": "none",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": "00",
+          "focusWithin": true,
+          "scroll": 0,
+          "wheels": 0
+        },
+        "wheel": {
+          "box": [
+            39,
+            94,
+            192,
+            223
+          ],
+          "mark": [
+            176,
+            40,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "caller",
+          "slot": "select-content",
+          "side": "none",
+          "align": "center",
+          "alignTrigger": "true",
+          "state": {
+            "open": true,
+            "side": "none",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": null,
+          "focusWithin": true,
+          "scroll": 40,
+          "wheels": 1
+        },
+        "rename": {
+          "box": [
+            39,
+            94,
+            192,
+            223
+          ],
+          "mark": [
+            176,
+            40,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "updated",
+          "slot": "select-content",
+          "side": "none",
+          "align": "center",
+          "alignTrigger": "true",
+          "state": {
+            "open": true,
+            "side": "none",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": null,
+          "focusWithin": true,
+          "scroll": 40,
+          "wheels": 1
+        },
+        "finalFocus": "after"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "aligned": false,
+      "states": {
+        "initial": {
+          "box": [
+            36,
+            132,
+            192,
+            223
+          ],
+          "mark": [
+            176,
+            40,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "caller",
+          "slot": "select-content",
+          "side": "bottom",
+          "align": "center",
+          "alignTrigger": "false",
+          "state": {
+            "open": true,
+            "side": "bottom",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": "00",
+          "focusWithin": true,
+          "scroll": 0,
+          "wheels": 0
+        },
+        "wheel": {
+          "box": [
+            36,
+            132,
+            192,
+            223
+          ],
+          "mark": [
+            176,
+            0,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "caller",
+          "slot": "select-content",
+          "side": "bottom",
+          "align": "center",
+          "alignTrigger": "false",
+          "state": {
+            "open": true,
+            "side": "bottom",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": null,
+          "focusWithin": true,
+          "scroll": 40,
+          "wheels": 1
+        },
+        "rename": {
+          "box": [
+            36,
+            132,
+            192,
+            223
+          ],
+          "mark": [
+            176,
+            0,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "updated",
+          "slot": "select-content",
+          "side": "bottom",
+          "align": "center",
+          "alignTrigger": "false",
+          "state": {
+            "open": true,
+            "side": "bottom",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": null,
+          "focusWithin": true,
+          "scroll": 40,
+          "wheels": 1
+        },
+        "flipped": {
+          "box": [
+            36,
+            6,
+            192,
+            276
+          ],
+          "mark": [
+            176,
+            0,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "updated",
+          "slot": "select-content",
+          "side": "top",
+          "align": "center",
+          "alignTrigger": "false",
+          "state": {
+            "open": true,
+            "side": "top",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": null,
+          "focusWithin": true,
+          "scroll": 40,
+          "wheels": 1
+        },
+        "finalFocus": "after"
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "aligned": true,
+      "states": {
+        "initial": {
+          "box": [
+            39,
+            94,
+            192,
+            223
+          ],
+          "mark": [
+            176,
+            40,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "caller",
+          "slot": "select-content",
+          "side": "none",
+          "align": "center",
+          "alignTrigger": "true",
+          "state": {
+            "open": true,
+            "side": "none",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": "00",
+          "focusWithin": true,
+          "scroll": 0,
+          "wheels": 0
+        },
+        "wheel": {
+          "box": [
+            39,
+            94,
+            192,
+            223
+          ],
+          "mark": [
+            176,
+            40,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "caller",
+          "slot": "select-content",
+          "side": "none",
+          "align": "center",
+          "alignTrigger": "true",
+          "state": {
+            "open": true,
+            "side": "none",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": null,
+          "focusWithin": true,
+          "scroll": 40,
+          "wheels": 1
+        },
+        "rename": {
+          "box": [
+            39,
+            94,
+            192,
+            223
+          ],
+          "mark": [
+            176,
+            40,
+            6,
+            4
+          ],
+          "tag": "SECTION",
+          "role": "presentation",
+          "author": "updated",
+          "slot": "select-content",
+          "side": "none",
+          "align": "center",
+          "alignTrigger": "true",
+          "state": {
+            "open": true,
+            "side": "none",
+            "align": "center"
+          },
+          "controlsList": true,
+          "focused": null,
+          "focusWithin": true,
+          "scroll": 40,
+          "wheels": 1
+        },
+        "finalFocus": "after"
+      }
+    }
+  ]
+}

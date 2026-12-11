@@ -15,6 +15,25 @@ enum Phase {
     Held,
 }
 
+/// The Popup's styling phase. An explicitly held exit remains in the ending phase.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum SelectPopupTransition {
+    #[default]
+    Idle,
+    Starting,
+    Ending,
+}
+
+impl SelectPopupTransition {
+    pub(super) fn apply(self, attributes: Attributes) -> Attributes {
+        match self {
+            Self::Idle => attributes,
+            Self::Starting => attributes.with("starting-style", ""),
+            Self::Ending => attributes.with("ending-style", ""),
+        }
+    }
+}
+
 #[derive(Clone, Copy, Default, PartialEq, Eq)]
 pub(super) struct Status {
     active: bool,
@@ -34,12 +53,16 @@ impl Status {
         self.phase == Phase::Held
     }
 
-    pub(super) fn apply_phase(self, attributes: Attributes) -> Attributes {
+    pub(super) fn source_phase(self) -> SelectPopupTransition {
         match self.phase {
-            Phase::Resting => attributes,
-            Phase::Starting => attributes.with("starting-style", ""),
-            Phase::Ending | Phase::Held => attributes.with("ending-style", ""),
+            Phase::Resting => SelectPopupTransition::Idle,
+            Phase::Starting => SelectPopupTransition::Starting,
+            Phase::Ending | Phase::Held => SelectPopupTransition::Ending,
         }
+    }
+
+    pub(super) fn apply_phase(self, attributes: Attributes) -> Attributes {
+        self.source_phase().apply(attributes)
     }
 }
 

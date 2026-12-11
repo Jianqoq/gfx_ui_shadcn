@@ -71,6 +71,34 @@ fn normal_popup_overflow_does_not_expose_the_unscrollable_list_arrows() {
 }
 
 #[test]
+fn authored_popup_children_follow_popup_overflow_and_stay_fixed_for_list_scrolling() {
+    gfx_ui::testing::with_build_context(|ctx| {
+        use gfx_ui::{build::Widget, elements::Rect};
+        let root = Rect::build(ctx).unwrap();
+        let scroll = Scroll::new(ctx, root.id()).unwrap();
+        scroll.0.open.set(true);
+        scroll.metrics(250., 100.);
+        scroll.publish(40.);
+        let authored = scroll.popup_matrix();
+        assert_eq!(authored.get_val(), Affine::translate((0., -40.)));
+        scroll.0.aligned.set(Some(AlignedPlacement {
+            x: 0.,
+            y: 10.,
+            height: 100.,
+            scroll: 40.,
+            edge: super::super::position::Edge::Top,
+            reached_max: true,
+        }));
+        scroll.publish(40.);
+        assert_eq!(scroll.0.matrix.get_val(), Affine::translate((0., -40.)));
+        assert_eq!(authored.get_val(), Affine::IDENTITY);
+        scroll.0.auto_height.set(true);
+        scroll.publish(40.);
+        assert_eq!(authored.get_val(), Affine::translate((0., -40.)));
+    });
+}
+
+#[test]
 fn arrow_visibility_uses_one_pixel_edge_tolerance_without_rounding_the_offset() {
     gfx_ui::testing::with_build_context(|ctx| {
         use gfx_ui::build::Widget;

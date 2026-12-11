@@ -4,7 +4,7 @@ use crate::select::{
     SelectFocusInteraction, SelectFocusTarget, final_focus::CloseFocus, model::Model,
 };
 use gfx_ui::{
-    build::{BuildContext, Widget},
+    build::{BuildContext, Widget, WidgetEventWriter},
     elements::Rect,
     ids::ElementId,
     input::ElementState,
@@ -28,25 +28,28 @@ pub(super) struct Lifecycle<T: Clone + PartialEq + 'static> {
 }
 impl<T: Clone + PartialEq + 'static> Lifecycle<T> {
     pub fn new(
-        ctx: &mut BuildContext,
-        popup: &mut Rect,
+        ctx: &BuildContext,
+        popup: ElementId,
         context: SelectContext<T>,
         ready: StateCell<bool>,
-    ) -> anyhow::Result<Rc<Self>> {
-        popup.interaction_handle().set_focus_target(true);
-        popup.interaction_handle().set_tab_stop(false);
-        let result = Rc::new(Self {
+    ) -> Rc<Self> {
+        Rc::new(Self {
             context,
-            popup: popup.id(),
+            popup,
             ready,
             scope: Cell::new(None),
             suspended: Cell::new(false),
             dismiss: Cell::new(None),
             last_focus: Cell::new(None),
             reporter: ctx.error_reporter(),
-        });
-        let l = Rc::downgrade(&result);
-        popup.on_dismiss_requested(ctx, move |e| {
+        })
+    }
+
+    pub fn bind(self: &Rc<Self>, popup: &mut Rect, events: &mut WidgetEventWriter<'_>) {
+        popup.interaction_handle().set_focus_target(true);
+        popup.interaction_handle().set_tab_stop(false);
+        let l = Rc::downgrade(self);
+        popup.on_dismiss_requested(events, move |e| {
             let Some(l) = l.upgrade() else { return Ok(()) };
             let Ok(m) = l.context.model() else {
                 return Ok(());
@@ -85,15 +88,15 @@ impl<T: Clone + PartialEq + 'static> Lifecycle<T> {
             m.request_open_with_focus(false, reason, None, Some(focus))?;
             Ok(())
         });
-        let c = result.context.clone();
-        popup.on_focused(ctx, move |event| {
+        let c = self.context.clone();
+        popup.on_focused(events, move |event| {
             if let Ok(model) = c.model() {
                 model.popup_focused(event.event.focus_visible);
             }
             Ok(())
         });
-        let c = result.context.clone();
-        popup.on_blurred(ctx, move |e| {
+        let c = self.context.clone();
+        popup.on_blurred(events, move |e| {
             if let Ok(m) = c.model() {
                 m.view().popup_focus_visible.set_if_changed(false);
                 let next = e.focused_element();
@@ -101,9 +104,9 @@ impl<T: Clone + PartialEq + 'static> Lifecycle<T> {
             }
             Ok(())
         });
-        let c = result.context.clone();
-        let popup_id = popup.id();
-        popup.on_keyboard_input(ctx, move |e, modifiers| {
+        let c = self.context.clone();
+        let popup_id = self.popup;
+        popup.on_keyboard_input(events, move |e, modifiers| {
             if e.event.state == ElementState::Pressed
                 && e.focused_element() == Some(popup_id)
                 && let Ok(model) = c.model()
@@ -112,15 +115,6 @@ impl<T: Clone + PartialEq + 'static> Lifecycle<T> {
             }
             Ok(())
         });
-        let l = Rc::downgrade(&result);
-        ctx.on_unmount(popup.id(), move |ctx| {
-            if let Some(l) = l.upgrade() {
-                ctx.deactivate_dismiss_scope(l.popup);
-                ctx.deactivate_focus_scope(l.popup);
-            }
-            Ok(())
-        })?;
-        Ok(result)
     }
     pub fn sync(
         &self,

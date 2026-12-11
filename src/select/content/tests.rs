@@ -8,6 +8,7 @@ use crate::select::{
 use crate::test_frames as frames;
 use gfx_ui::testing::settled_semantic_snapshot;
 use std::cell::RefCell;
+mod authored;
 #[component(hierarchy:root {select trigger})]
 struct Host {
     #[child]
@@ -16,6 +17,35 @@ struct Host {
     select: Select<String>,
     #[child]
     trigger: SelectTrigger<String, SelectValue>,
+}
+
+#[test]
+fn configuring_popup_preserves_authored_wheel_handler() {
+    gfx_ui::testing::with_build_context(|ctx| {
+        let select = Select::<String>::build(ctx).unwrap();
+        let state = SelectState::new(None::<String>);
+        select
+            .configure(ctx, &state, SelectEvents::default())
+            .unwrap();
+        let context = select.context();
+        let mut popup = SelectContent::<String>::build(ctx).unwrap();
+        let popup_id = popup.popup_id();
+        popup.popup_mut().on_wheel(ctx, |_| Ok(()));
+        for _ in 0..2 {
+            popup
+                .configure(
+                    ctx,
+                    &Theme::default(),
+                    &context,
+                    SelectContentProps::default(),
+                )
+                .unwrap();
+            assert_eq!(
+                gfx_ui::testing::pointer_handler_counts(ctx, popup_id).wheel,
+                2
+            );
+        }
+    });
 }
 #[test]
 fn a_retained_normal_popup_keeps_its_placement_at_the_start_of_exit() {

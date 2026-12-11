@@ -3,7 +3,7 @@ use super::{SelectContentProps, Surface, paint};
 mod geometry;
 mod rows;
 use crate::select::{
-    SelectScrollButtonSurface,
+    SelectPopupSurface, SelectScrollButtonSurface,
     model::{Model, has_layout},
     position::{AlignedInput, aligned},
     scroll::Scroll,
@@ -116,9 +116,10 @@ impl Layout {
         W: Widget + StyleExt + 'static,
         U: SelectScrollButtonSurface,
         D: SelectScrollButtonSurface,
+        P: SelectPopupSurface,
     >(
         &self,
-        surface: &mut Surface<W, U, D>,
+        surface: &mut Surface<W, U, D, P>,
     ) {
         let authored = self.css_direction.value();
         let flow = self.bindings.cell([authored.dependency()], move || {
@@ -171,10 +172,11 @@ impl Layout {
         W: Widget + StyleExt + WidgetTraceNode + 'static,
         U: SelectScrollButtonSurface,
         D: SelectScrollButtonSurface,
+        P: SelectPopupSurface,
     >(
         &mut self,
         ctx: &mut SceneCtx,
-        s: &mut Surface<W, U, D>,
+        s: &mut Surface<W, U, D, P>,
         model: &Model<T>,
         scroll: &Scroll,
         progress: f32,
@@ -404,7 +406,7 @@ impl Layout {
     fn project(
         &self,
         ctx: &SceneCtx,
-        popup: &Rect,
+        popup: &impl Widget,
         placement: Placement,
         progress: f32,
         entering: bool,

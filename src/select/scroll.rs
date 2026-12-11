@@ -28,6 +28,7 @@ pub(super) struct Inner {
     pub height: StateCell<f64>,
     pub content: Cell<f64>,
     pub matrix: StateCell<Affine>,
+    popup_matrix: RefCell<Option<StateCell<Affine>>>,
     pub aligned: Cell<Option<AlignedPlacement>>,
     pub auto_height: Cell<bool>,
     pub viewport: Cell<f64>,
@@ -82,6 +83,7 @@ impl Scroll {
             height: StateCell::new(0.),
             content: Cell::new(0.),
             matrix: StateCell::new(Affine::IDENTITY),
+            popup_matrix: RefCell::default(),
             aligned: Cell::new(None),
             auto_height: Cell::new(false),
             viewport: Cell::new(0.),
@@ -108,7 +110,24 @@ impl Scroll {
         self.0.alive.get() && self.0.open.get_val()
     }
     fn scrolls_list(&self) -> bool {
-        self.is_open() && self.0.aligned.get().is_some() && !self.0.auto_height.get()
+        self.is_open() && self.list_is_viewport()
+    }
+    fn list_is_viewport(&self) -> bool {
+        self.0.aligned.get().is_some() && !self.0.auto_height.get()
+    }
+    pub(super) fn popup_matrix_sample(&self) -> Affine {
+        if self.list_is_viewport() {
+            Affine::IDENTITY
+        } else {
+            self.0.matrix.get_val()
+        }
+    }
+    pub(super) fn popup_matrix(&self) -> StateCell<Affine> {
+        self.0
+            .popup_matrix
+            .borrow_mut()
+            .get_or_insert_with(|| StateCell::new(self.popup_matrix_sample()))
+            .clone()
     }
     pub fn start_fling(&self, velocity: f64, window: (f32, f32)) -> anyhow::Result<()> {
         self.0.fling.start(self, velocity, window)
@@ -131,6 +150,10 @@ impl Scroll {
         self.0
             .matrix
             .set_if_changed(Affine::translate((0., -offset)));
+        let popup_matrix = self.0.popup_matrix.borrow().clone();
+        if let Some(popup_matrix) = popup_matrix {
+            popup_matrix.set_if_changed(self.popup_matrix_sample());
+        }
         // The stock normal-positioning recipe scrolls Popup, not List; its List arrows
         // therefore have no overflowing viewport. Effective alignment selects List scrolling.
         let arrows = self.scrolls_list();

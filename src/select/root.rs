@@ -1,5 +1,8 @@
 //! Root owns lazy native content. Focusing a trigger can mount an inert collection for typeahead.
-use super::{SelectContext, SelectEvents, SelectScrollButtonSurface, SelectState, model::Model};
+use super::{
+    SelectContext, SelectEvents, SelectPopupSurface, SelectScrollButtonSurface, SelectState,
+    model::Model,
+};
 use crate::bindings::Bindings;
 use gfx_ui::{
     build::{BuildContext, Widget, WidgetTraceNode},
@@ -173,6 +176,50 @@ impl<T: Clone + PartialEq + 'static> Select<T> {
             ) -> gfx_ui::errors::Result<()>
             + 'static,
     {
+        self.set_content_with_parts::<W, U, D, Rect, F>(ctx, theme, props, factory)
+    }
+
+    /// Declare the content factory with an authored Popup root and stock scroll overlays.
+    pub fn set_content_with_popup<W, P, F>(
+        &mut self,
+        ctx: &BuildContext,
+        theme: &crate::theme::Theme,
+        props: super::SelectContentProps,
+        factory: F,
+    ) -> gfx_ui::errors::Result<()>
+    where
+        W: Widget + StyleExt + WidgetTraceNode + 'static,
+        P: SelectPopupSurface,
+        F: for<'a> Fn(
+                &mut Box<super::SelectContent<T, W, Rect, Rect, P>>,
+                &mut BuildContext<'a>,
+                &SelectContext<T>,
+            ) -> gfx_ui::errors::Result<()>
+            + 'static,
+    {
+        self.set_content_with_parts::<W, Rect, Rect, P, F>(ctx, theme, props, factory)
+    }
+
+    /// Declare a content factory with custom Popup and scroll overlay roots.
+    pub fn set_content_with_parts<W, U, D, P, F>(
+        &mut self,
+        ctx: &BuildContext,
+        theme: &crate::theme::Theme,
+        props: super::SelectContentProps,
+        factory: F,
+    ) -> gfx_ui::errors::Result<()>
+    where
+        W: Widget + StyleExt + WidgetTraceNode + 'static,
+        U: SelectScrollButtonSurface,
+        D: SelectScrollButtonSurface,
+        P: SelectPopupSurface,
+        F: for<'a> Fn(
+                &mut Box<super::SelectContent<T, W, U, D, P>>,
+                &mut BuildContext<'a>,
+                &SelectContext<T>,
+            ) -> gfx_ui::errors::Result<()>
+            + 'static,
+    {
         self.model.as_ref().unwrap().validate(ctx)?;
         let context = self.context();
         let body = Rc::new(factory);
@@ -183,7 +230,7 @@ impl<T: Clone + PartialEq + 'static> Select<T> {
             let theme = theme.clone();
             let props = props.clone();
             let (_, ticket) =
-                slot.set_with::<super::SelectContent<T, W, U, D>, _>(move |widget, ctx| {
+                slot.set_with::<super::SelectContent<T, W, U, D, P>, _>(move |widget, ctx| {
                     widget.configure(ctx, &theme, &context, props)?;
                     body(widget, ctx, &context)
                 })?;

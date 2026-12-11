@@ -845,6 +845,40 @@ Windows DX12 matches all 44 states across Nova and Vega in light and dark.
 Windows UI Automation verifies the Separator role, orientation, and absence of
 keyboard focus for both dividers in all four initial scenes.
 
+### Authored Popup roots
+
+`Select::set_content_with_popup` supplies a typed Popup with the stock scroll arrows.
+`set_content_with_parts` also accepts custom arrow roots. The authored widget is the
+physical portaled surface used by placement, clipping, opacity, dismissal and focus.
+Its surface and the native Popup share the same identity. The List still owns option
+semantics and navigation.
+
+`render_popup_root` styles that existing widget and exposes live open state, resolved
+side, alignment and transition phase. Authored source attributes can override the
+recipe and update on the same mounted node. Author-owned descendants can use
+`popup_scroll_transform()` when they belong to the Popup's scrolling content. It
+translates them when the Popup owns overflow and stays at identity when the List
+scrolls independently. The transform uses the existing scroll model and does not
+recompute or replace rows.
+
+The previous fixed Popup cleared all of its input handlers during reconfiguration,
+including callbacks registered by its caller. The Popup's own wheel, focus, dismissal
+and keyboard routes now have their own scoped bindings. The Positioner likewise
+replaces only its owned resize callback and retains the viewport measurement installed
+when the surface was built. Construction rolls back if an authored widget supplies a
+paint surface from a different node.
+
+Run `node reference/capture-select-authored-popup.mjs` for the pinned Chromium
+comparison. The DX12 `select_authored_popup` example uses `SHADCN_CAPTURE=1` to compare
+both positioning modes, wheel dispatch, the authored child, retained identity, a live
+side flip and an explicit return-focus target. Both sides sample geometry after layout
+and any side-dependent animation have settled. All eight Nova and Vega profiles pass
+on Windows DX12, with 16 additional native regressions covering stock and authored
+scroll arrows.
+The wheel sequence checks that focus remains inside the Popup. Chromium can focus
+the Popup itself in this sequence, and native Select can keep a visible option
+focused. Opening keyboard focus and Escape return focus have separate assertions.
+
 ## Native accessibility, Field wiring and committed part ownership
 
 Trigger now declares a ListBox popup kind and exposes the current List as its controlled target
