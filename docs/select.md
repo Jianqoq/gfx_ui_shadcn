@@ -78,16 +78,33 @@ Wheel input consumes only actual movement. Arrows advance through real, potentia
 rows on the source's 40ms hover cadence; they are pointer-only overlays. Geometry uses official
 Taffy, with no component-local text offsets or Taffy fork.
 
-`anchored::resolve_dropdown` shares the positioning algorithm with regular popup placement but
-preserves Base's `DROPDOWN_COLLISION_AVOIDANCE` policy: dropdowns stay on their requested axis
-and scroll, while ordinary popups can use perpendicular fallback sides. Without that distinction,
-a long Select incorrectly obtained a full-height sideways capacity. The real native/browser
-viewport matrix first failed with 620px versus 319px before this policy was corrected.
+The shared positioning algorithm applies Base's `DROPDOWN_COLLISION_AVOIDANCE` policy to Select.
+Dropdowns stay on their requested axis and scroll. The original implementation allowed a
+perpendicular fallback, and the native/browser viewport matrix failed with 620px versus 319px.
 
 Native focus/dismiss scopes track logical open state independently of retained paint. Keyboard
 selection, Escape, focus restoration, controlled values, cancellation and retained identity are
 exercised in real windows. Full focus/Tab/pointer and normal-motion lifecycle parity are still
 required; the existence of these boundaries is not evidence that every source edge is complete.
+
+## Anchored sizing at viewport edges and scaled displays
+
+The pinned Positioner publishes available height from its accepted collision box, including the
+preferred-side padding bias. Select uses that result for the Popup's height cap and scroll range.
+The previous independent five-pixel subtraction admitted an extra pixel on the side reached by
+a flip. When the cap reduces natural height, positioning restarts with the current pass's flip
+history, like Floating UI's size middleware. A new layout pass evaluates the current anchor again.
+
+The popup width uses the distance between the trigger's two snapped physical edges, with the
+recipe's 144 logical pixel minimum. The visual placement continues to use the unsnapped trigger
+rectangle. The rule handles both a fractional width and a fractional position at display scales
+such as 125% and 150%.
+
+`node reference/capture-select-anchor-geometry.mjs` captures the official Nova and Vega recipes.
+The comparison includes all four opposite-side flips, fractional trigger edges, and the minimum
+width across 100%, 125%, 150%, and 200% backing scales. The Release integration test drives the
+retained Rust widgets at 100%. Set `SHADCN_CAPTURE=1` and `SHADCN_SELECT_ANCHOR_GEOMETRY=1`
+when running the `selects` example to check the whole matrix through the native capture surface.
 
 ## Pointer ownership and selection
 

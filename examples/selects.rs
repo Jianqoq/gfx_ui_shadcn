@@ -3,6 +3,10 @@
 mod accessibility;
 #[path = "support/select_accessibility_fixture.rs"]
 mod accessibility_fixture;
+#[path = "selects/anchor_geometry.rs"]
+mod anchor_capture;
+#[path = "support/select_anchor_geometry.rs"]
+mod anchor_geometry;
 #[path = "support/capture.rs"]
 mod capture;
 #[path = "selects/dynamic.rs"]
@@ -17,6 +21,8 @@ mod focus_fixture;
 mod form;
 #[path = "support/select_form_fixture.rs"]
 mod form_fixture;
+#[path = "../tests/support/frames.rs"]
+mod frames;
 #[path = "selects/pointer.rs"]
 mod pointer;
 #[path = "selects/popup.rs"]
@@ -43,10 +49,15 @@ use std::time::Duration;
 struct Scene {
     #[child]
     root: DynChildren,
+    #[default(gfx_ui::var::StateCell::new(false))]
+    anchor_geometry_checked: gfx_ui::var::StateCell<bool>,
 }
 impl WidgetInit for Scene {
     type Args<'a> = ();
-    fn init(self: &mut Box<Self>, _: &mut BuildContext, _: ()) -> anyhow::Result<()> {
+    fn init(self: &mut Box<Self>, ctx: &mut BuildContext, _: ()) -> anyhow::Result<()> {
+        if anchor_capture::enabled() {
+            anchor_capture::register(self, ctx)?;
+        }
         let populate = if std::env::var_os("SHADCN_SELECT_FORM").is_some() {
             form_fixture::populate
         } else if std::env::var_os("SHADCN_SELECT_ACCESSIBILITY").is_some() {
@@ -118,7 +129,9 @@ fn main() -> anyhow::Result<()> {
         );
         window = window.spawn_automation_test(
             1,
-            if std::env::var_os("SHADCN_SELECT_FORM").is_some() {
+            if anchor_capture::enabled() {
+                anchor_capture::scenario(style)
+            } else if std::env::var_os("SHADCN_SELECT_FORM").is_some() {
                 form::scenario(style)
             } else if std::env::var_os("SHADCN_SELECT_ACCESSIBILITY").is_some() {
                 accessibility::scenario(style)
@@ -139,5 +152,9 @@ fn main() -> anyhow::Result<()> {
             },
         );
     }
-    AppRunner::new(Demo { window }).run(())
+    AppRunner::new(Demo { window })
+        .on_message::<anchor_capture::Capture>(|request, app, _| {
+            anchor_capture::check(&mut app.window, &request)
+        })
+        .run(())
 }

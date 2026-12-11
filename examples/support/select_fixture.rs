@@ -10,6 +10,7 @@ use gfx_ui_shadcn::{
         prelude::*,
         text::TextWeight,
     },
+    popover::Side,
     select::*,
     style::Style,
     theme::{Mode, Theme},
@@ -136,15 +137,20 @@ impl Case {
         let menu_id = id.clone();
         let long = spec["longList"] == true;
         let theme_for_menu = theme.clone();
-        self.select.set_content::<Menu, _>(
-            ctx,
-            theme,
-            SelectContentProps {
-                align_item_with_trigger: std::env::var("SHADCN_SELECT_ALIGN").as_deref()
-                    != Ok("false"),
-                ..Default::default()
-            },
-            move |content, ctx, context| {
+        let mut props = SelectContentProps {
+            align_item_with_trigger: spec["alignItemWithTrigger"]
+                .as_bool()
+                .unwrap_or_else(|| std::env::var("SHADCN_SELECT_ALIGN").as_deref() != Ok("false")),
+            ..Default::default()
+        };
+        props.position.side = match spec["side"].as_str() {
+            Some("top") => Side::Top,
+            Some("right") => Side::Right,
+            Some("left") => Side::Left,
+            _ => Side::Bottom,
+        };
+        self.select
+            .set_content::<Menu, _>(ctx, theme, props, move |content, ctx, context| {
                 content.set_final_focus(final_focus.clone());
                 content
                     .popup_mut()
@@ -152,8 +158,7 @@ impl Case {
                 content
                     .body_mut()
                     .configure(ctx, &theme_for_menu, context, &menu_id, long)
-            },
-        )?;
+            })?;
         let context = self.select.context();
         self.trigger.configure(
             ctx,

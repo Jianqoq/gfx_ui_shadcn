@@ -1,0 +1,290 @@
+[
+  {
+    "style": "nova",
+    "name": "top-flip",
+    "side": "bottom",
+    "x": 240,
+    "y": 270,
+    "width": 220,
+    "scale": 1,
+    "geometry": {
+      "side": "top",
+      "x": 240,
+      "y": 6,
+      "width": 220,
+      "height": 260,
+      "availableHeight": 260,
+      "deviceAnchorWidth": 220
+    }
+  },
+  {
+    "style": "nova",
+    "name": "bottom-flip",
+    "side": "top",
+    "x": 240,
+    "y": 40,
+    "width": 220,
+    "scale": 1,
+    "geometry": {
+      "side": "bottom",
+      "x": 240,
+      "y": 76,
+      "width": 220,
+      "height": 278,
+      "availableHeight": 278,
+      "deviceAnchorWidth": 220
+    }
+  },
+  {
+    "style": "nova",
+    "name": "left-flip",
+    "side": "right",
+    "x": 490,
+    "y": 140,
+    "width": 220,
+    "scale": 1,
+    "geometry": {
+      "side": "left",
+      "x": 266,
+      "y": 5,
+      "width": 220,
+      "height": 350,
+      "availableHeight": 350,
+      "deviceAnchorWidth": 220
+    }
+  },
+  {
+    "style": "nova",
+    "name": "right-flip",
+    "side": "left",
+    "x": 50,
+    "y": 140,
+    "width": 220,
+    "scale": 1,
+    "geometry": {
+      "side": "right",
+      "x": 274,
+      "y": 5,
+      "width": 220,
+      "height": 350,
+      "availableHeight": 350,
+      "deviceAnchorWidth": 220
+    }
+  },
+  {
+    "style": "nova",
+    "name": "fractional-125",
+    "side": "bottom",
+    "x": 120.3125,
+    "y": 270,
+    "width": 180.125,
+    "scale": 1.25,
+    "geometry": {
+      "side": "top",
+      "x": 120,
+      "y": 6.399999618530273,
+      "width": 180.796875,
+      "height": 260,
+      "availableHeight": 260,
+      "deviceAnchorWidth": 180.8
+    }
+  },
+  {
+    "style": "nova",
+    "name": "fractional-150",
+    "side": "bottom",
+    "x": 120.3125,
+    "y": 270,
+    "width": 180.125,
+    "scale": 1.5,
+    "geometry": {
+      "side": "top",
+      "x": 120,
+      "y": 6,
+      "width": 180.65625,
+      "height": 260,
+      "availableHeight": 260,
+      "deviceAnchorWidth": 180.66666666666666
+    }
+  },
+  {
+    "style": "nova",
+    "name": "fractional-200",
+    "side": "bottom",
+    "x": 120.3125,
+    "y": 270,
+    "width": 180.125,
+    "scale": 2,
+    "geometry": {
+      "side": "top",
+      "x": 120.5,
+      "y": 6,
+      "width": 180,
+      "height": 260,
+      "availableHeight": 260,
+      "deviceAnchorWidth": 180
+    }
+  },
+  {
+    "style": "nova",
+    "name": "minimum-width",
+    "side": "bottom",
+    "x": 120.3125,
+    "y": 270,
+    "width": 113.125,
+    "scale": 2,
+    "geometry": {
+      "side": "top",
+      "x": 105,
+      "y": 6,
+      "width": 144,
+      "height": 260,
+      "availableHeight": 260,
+      "deviceAnchorWidth": 113
+    }
+  },
+  {
+    "style": "vega",
+    "name": "top-flip",
+    "side": "bottom",
+    "x": 240,
+    "y": 270,
+    "width": 220,
+    "scale": 1,
+    "geometry": {
+      "side": "top",
+      "x": 240,
+      "y": 6,
+      "width": 220,
+      "height": 260,
+      "availableHeight": 260,
+      "deviceAnchorWidth": 220
+    }
+  },
+  {
+    "style": "vega",
+    "name": "bottom-flip",
+    "side": "top",
+    "x": 240,
+    "y": 40,
+    "width": 220,
+    "scale": 1,
+    "geometry": {
+      "side": "bottom",
+      "x": 240,
+      "y": 80,
+      "width": 220,
+      "height": 274,
+      "availableHeight": 274,
+      "deviceAnchorWidth": 220
+    }
+  },
+  {
+    "style": "vega",
+    "name": "left-flip",
+    "side": "right",
+    "x": 490,
+    "y": 140,
+    "width": 220,
+    "scale": 1,
+    "geometry": {
+      "side": "left",
+      "x": 266,
+      "y": 5,
+      "width": 220,
+      "height": 350,
+      "availableHeight": 350,
+      "deviceAnchorWidth": 220
+    }
+  },
+  {
+    "style": "vega",
+    "name": "right-flip",
+    "side": "left",
+    "x": 50,
+    "y": 140,
+    "width": 220,
+    "scale": 1,
+    "geometry": {
+      "side": "right",
+      "x": 274,
+      "y": 5,
+      "width": 220,
+      "height": 350,
+      "availableHeight": 350,
+      "deviceAnchorWidth": 220
+    }
+  },
+  {
+    "style": "vega",
+    "name": "fractional-125",
+    "side": "bottom",
+    "x": 120.3125,
+    "y": 270,
+    "width": 180.125,
+    "scale": 1.25,
+    "geometry": {
+      "side": "top",
+      "x": 120,
+      "y": 6.399999618530273,
+      "width": 180.796875,
+      "height": 260,
+      "availableHeight": 260,
+      "deviceAnchorWidth": 180.8
+    }
+  },
+  {
+    "style": "vega",
+    "name": "fractional-150",
+    "side": "bottom",
+    "x": 120.3125,
+    "y": 270,
+    "width": 180.125,
+    "scale": 1.5,
+    "geometry": {
+      "side": "top",
+      "x": 120,
+      "y": 6,
+      "width": 180.65625,
+      "height": 260,
+      "availableHeight": 260,
+      "deviceAnchorWidth": 180.66666666666666
+    }
+  },
+  {
+    "style": "vega",
+    "name": "fractional-200",
+    "side": "bottom",
+    "x": 120.3125,
+    "y": 270,
+    "width": 180.125,
+    "scale": 2,
+    "geometry": {
+      "side": "top",
+      "x": 120.5,
+      "y": 6,
+      "width": 180,
+      "height": 260,
+      "availableHeight": 260,
+      "deviceAnchorWidth": 180
+    }
+  },
+  {
+    "style": "vega",
+    "name": "minimum-width",
+    "side": "bottom",
+    "x": 120.3125,
+    "y": 270,
+    "width": 113.125,
+    "scale": 2,
+    "geometry": {
+      "side": "top",
+      "x": 105,
+      "y": 6,
+      "width": 144,
+      "height": 260,
+      "availableHeight": 260,
+      "deviceAnchorWidth": 113
+    }
+  }
+]

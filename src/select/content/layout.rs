@@ -7,7 +7,9 @@ use crate::select::{
     scroll::Scroll,
 };
 use crate::{
-    anchored::{self, Align, AnchorRect, Placement, Side},
+    anchored::{
+        Align, AnchorRect, ArrowGeometry, Collision, FlipTrace, Placement, ResolveInput, Side,
+    },
     bindings::Bindings,
     direction::{Direction, DirectionReading, use_direction},
 };
@@ -113,7 +115,7 @@ impl Layout {
         let Some(anchor) = model.anchor() else {
             return Ok(false);
         };
-        let width = anchor.width.max(144.);
+        let width = anchor.device_size(ctx.scale_factor()).0.max(144.);
         self.width.set_if_changed(Dimension::length(width as f32));
         let content = f64::from(s.body.get_base().get_size().1);
         let actual_width = f64::from(s.popup.get_base().get_size().0);
@@ -136,9 +138,8 @@ impl Layout {
         );
         let viewport = (f64::from(viewport.0), f64::from(viewport.1));
         scroll.0.viewport.set(viewport.1);
-        let natural = content
-            .min(f64::from(self.props.max_height))
-            .min((viewport.1 - 10.).max(0.));
+        let authored_max_height = f64::from(self.props.max_height);
+        let natural = content.min(authored_max_height);
         let direction = self.direction.source().get_val();
         let requested = self.props.position;
         let source_position = |placement: Placement| {
@@ -147,24 +148,29 @@ impl Layout {
                 placement.align,
             )
         };
-        let initial = anchored::resolve_dropdown(
-            anchor,
-            (width, natural),
-            viewport,
-            requested,
-            direction,
-            Direction::Ltr,
-        )?
-        .placement;
-        let available = match initial.side {
-            Side::Top => (anchor.y - self.props.position.side_offset - 5.).max(0.),
-            Side::Bottom => {
-                (viewport.1 - anchor.y - anchor.height - self.props.position.side_offset - 5.)
-                    .max(0.)
+        let resolve = |height: f64, flip: &mut FlipTrace| {
+            ResolveInput {
+                anchor,
+                inline: None,
+                size: (width, height),
+                viewport,
+                position: requested,
+                direction,
+                flow: Direction::Ltr,
+                arrow: ArrowGeometry {
+                    size: (0., 0.),
+                    client: (width.round(), height.round()),
+                },
+                collision: Collision::Dropdown,
+                offsets: None,
+                preferred_side: None,
             }
-            _ => viewport.1 - 10.,
+            .resolve_with_flip(flip)
         };
-        let max_height = available.min(f64::from(self.props.max_height));
+        let mut flip = FlipTrace::default();
+        let initial = resolve(natural, &mut flip)?;
+        // The collision box owns the size limit, including the preferred-side padding bias.
+        let max_height = initial.available_height.min(authored_max_height);
         scroll.0.max_height.set(max_height);
         if !open {
             // Logical close retires input/AX immediately, but retained exit paint still needs
@@ -175,7 +181,7 @@ impl Layout {
             // The retained source Popup leaves selected-item alignment once it finishes closing.
             if progress == 0. && self.source_position.get_val().0.is_none() {
                 self.source_position
-                    .set_if_changed(source_position(initial));
+                    .set_if_changed(source_position(initial.placement));
             }
             return Ok(false);
         }
@@ -242,28 +248,26 @@ impl Layout {
             self.placed = true;
         }
         let (placement, height) = if let Some(p) = scroll.0.aligned.get() {
-            self.source_position.set_if_changed((None, initial.align));
+            self.source_position
+                .set_if_changed((None, initial.placement.align));
             (
                 Placement {
                     x: p.x,
                     y: p.y,
                     side: Side::Bottom,
                     origin: (width / 2., content / 2.),
-                    ..initial
+                    ..initial.placement
                 },
                 p.height.min(max_height),
             )
         } else {
             let height = natural.min(max_height);
-            let p = anchored::resolve_dropdown(
-                anchor,
-                (width, height),
-                viewport,
-                requested,
-                direction,
-                Direction::Ltr,
-            )?
-            .placement;
+            let p = if height < natural {
+                // Floating UI's size reset continues the same flip pass after measuring the cap.
+                resolve(height, &mut flip)?.placement
+            } else {
+                initial.placement
+            };
             self.source_position.set_if_changed(source_position(p));
             (p, height)
         };

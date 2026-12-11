@@ -281,3 +281,24 @@ mod semantics;
 
 #[path = "select/form.rs"]
 mod form;
+
+#[path = "../examples/support/select_anchor_geometry.rs"]
+mod anchor_geometry;
+
+#[test]
+fn anchored_select_uses_the_resolved_side_and_available_height() {
+    let mut mismatches = Vec::new();
+    for case in anchor_geometry::cases()
+        .into_iter()
+        .filter(|case| case.scale == 1.)
+    {
+        with_build_context(|ctx| {
+            ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+            let mut root = DynChildren::build(ctx).unwrap();
+            if let Err(error) = anchor_geometry::measure(root.as_mut(), ctx, &case) {
+                mismatches.push(error.to_string());
+            }
+        });
+    }
+    assert!(mismatches.is_empty(), "{}", mismatches.join("\n"));
+}
