@@ -8,7 +8,7 @@ use super::{
     SelectScrollUpButton, model::Model, scroll::Scroll,
 };
 use crate::{
-    anchored::{Align, Side},
+    anchored::{Align, PositionOffsets, Side},
     bindings::Bindings,
     data::{Attributes, Provider},
     owner::Owner,
@@ -25,7 +25,7 @@ use gfx_ui::{
     prelude::*,
     scene::scene_ctx::SceneCtx,
     semantics::SemanticRole,
-    var::StateCell,
+    var::{State, StateCell},
 };
 use std::{any::TypeId, rc::Rc, time::Duration};
 #[derive(Clone)]
@@ -182,6 +182,11 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
     }
     pub fn scroll_context(&self) -> SelectScrollContext {
         self.scroll.context()
+    }
+    /// Publish geometry callbacks for the retained popup. Empty offsets restore the numeric
+    /// values in `SelectContentProps::position`. Each callback overrides only its own axis.
+    pub fn position_offsets(&self) -> State<PositionOffsets> {
+        self.layout.offsets.clone()
     }
     /// Set the return-focus behavior for this popup. May be called inside the
     /// content factory or updated on the retained popup.

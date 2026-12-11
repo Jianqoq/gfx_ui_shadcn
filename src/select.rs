@@ -1,4 +1,5 @@
 //! Native typed Select state and parts, translated against the immutable Base source.
+pub use crate::anchored::{Align, OffsetContext, OffsetSize, Position, PositionOffsets, Side};
 use gfx_ui::input::ModifiersState;
 
 mod appearance;

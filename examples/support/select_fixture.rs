@@ -10,7 +10,6 @@ use gfx_ui_shadcn::{
         prelude::*,
         text::TextWeight,
     },
-    popover::Side,
     select::*,
     style::Style,
     theme::{Mode, Theme},
@@ -136,6 +135,7 @@ impl Case {
         )?;
         let menu_id = id.clone();
         let long = spec["longList"] == true;
+        let calculated_offsets = spec["calculatedOffsets"] == true;
         let theme_for_menu = theme.clone();
         let mut props = SelectContentProps {
             align_item_with_trigger: spec["alignItemWithTrigger"]
@@ -152,6 +152,24 @@ impl Case {
         self.select
             .set_content::<Menu, _>(ctx, theme, props, move |content, ctx, context| {
                 content.set_final_focus(final_focus.clone());
+                if calculated_offsets {
+                    content.position_offsets().set(
+                        PositionOffsets::default()
+                            .with_side(|candidate| {
+                                candidate.anchor.height / 2.
+                                    + if candidate.side == Side::Top { 8. } else { 20. }
+                                    + if candidate.positioner.height < 300. {
+                                        12.
+                                    } else {
+                                        0.
+                                    }
+                            })
+                            .with_align(|candidate| {
+                                candidate.positioner.width / 10.
+                                    + if candidate.side == Side::Top { -5. } else { 5. }
+                            }),
+                    );
+                }
                 content
                     .popup_mut()
                     .automation_id(format!("{menu_id}-content"));

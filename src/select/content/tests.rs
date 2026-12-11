@@ -155,6 +155,7 @@ fn check_popup_open_close_and_reversal(initially_open: bool) {
 }
 
 mod dynamic;
+mod offsets;
 mod source_parts;
 
 #[test]

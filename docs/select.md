@@ -106,6 +106,34 @@ width across 100%, 125%, 150%, and 200% backing scales. The Release integration 
 retained Rust widgets at 100%. Set `SHADCN_CAPTURE=1` and `SHADCN_SELECT_ANCHOR_GEOMETRY=1`
 when running the `selects` example to check the whole matrix through the native capture surface.
 
+### Calculated offsets
+
+Inside the Select content factory, publish callbacks to `content.position_offsets()` using the
+same `PositionOffsets` type as Popover and Combobox.
+
+```rust
+use gfx_ui_shadcn::select::PositionOffsets;
+
+let offsets = content.position_offsets();
+offsets.set(
+    PositionOffsets::default()
+        .with_side(|candidate| candidate.anchor.height / 2.0)
+        .with_align(|candidate| candidate.positioner.width / 10.0),
+);
+```
+
+A callback overrides its own numeric offset in `SelectContentProps::position`. It receives the
+candidate side and alignment and the unanimated dimensions in logical pixels. A size reset can
+change the input height, so the popup resolves again with the same flip history until its height
+settles. Use pure callbacks with finite output. Invalid output or sizing that fails to settle
+reports a geometry error before replacing the last accepted placement.
+
+Publish new callbacks to recalculate an open popup in place. Publishing an empty value restores
+both numeric offsets. A closed retained popup keeps its last exit placement, and repeated frames
+with the same geometry and offset revision reuse their accepted result. The browser comparison
+covers callbacks on vertical and horizontal flips, including a case whose callback changes its
+offset after the first height cap and a case with fractional trigger edges at 125% scale.
+
 ## Pointer ownership and selection
 
 A window-owned move observer runs during an active mouse sequence and uses the frontmost native

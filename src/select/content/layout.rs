@@ -1,5 +1,6 @@
 //! Initial selected alignment freezes its anchor; ordinary positioning continues tracking it.
 use super::{SelectContentProps, Surface, paint};
+mod geometry;
 mod rows;
 use crate::select::{
     model::Model,
@@ -7,11 +8,9 @@ use crate::select::{
     scroll::Scroll,
 };
 use crate::{
-    anchored::{
-        Align, AnchorRect, ArrowGeometry, Collision, FlipTrace, Placement, ResolveInput, Side,
-    },
+    anchored::{Align, AnchorRect, Placement, PositionOffsets, Side},
     bindings::Bindings,
-    direction::{Direction, DirectionReading, use_direction},
+    direction::{DirectionReading, use_direction},
 };
 use gfx_ui::{
     build::{BuildContext, Widget, WidgetTraceNode},
@@ -19,13 +18,16 @@ use gfx_ui::{
     layout::StyleExt,
     lib::{peniko::kurbo::Affine, taffy::Dimension},
     scene::scene_ctx::SceneCtx,
-    var::StateCell,
+    var::{State, StateCell},
 };
+use std::rc::Rc;
 pub(super) struct Layout {
     pub props: SelectContentProps,
     pub matrix: StateCell<Affine>,
     // A missing anchored side means the selected item is aligned with the trigger.
     pub source_position: StateCell<(Option<Side>, Align)>,
+    pub offsets: State<PositionOffsets>,
+    geometry: Option<(geometry::Inputs, geometry::Geometry)>,
     direction: DirectionReading,
     viewport: StateCell<(f32, f32)>,
     width: StateCell<Dimension>,
@@ -58,10 +60,20 @@ impl Layout {
         bindings.watch(&scroll.0.height, move |v| {
             h.set_if_changed(Dimension::length(v as f32));
         });
+        let offsets = State::new(PositionOffsets::default());
+        let redraw = Rc::downgrade(&root.get_base().get_redraw_signal());
+        let watch = offsets.watch(move || {
+            if let Some(redraw) = redraw.upgrade() {
+                redraw.set(true);
+            }
+        });
+        bindings.on_retire(move || drop(watch));
         Ok(Self {
             props: SelectContentProps::default(),
             matrix: StateCell::new(Affine::IDENTITY),
             source_position: StateCell::new((Some(Side::Bottom), Align::Center)),
+            offsets,
+            geometry: None,
             direction,
             viewport,
             width: StateCell::new(Dimension::length(144.)),
@@ -81,6 +93,7 @@ impl Layout {
         self.source_position
             .set_if_changed((Some(props.position.side), props.position.align));
         self.props = props;
+        self.geometry = None;
         self.placed = false;
         Ok(())
     }
@@ -123,7 +136,28 @@ impl Layout {
         if (actual_width - width).abs() > 0.03 {
             return Ok(false);
         }
-        let open = model.view().open.get_val();
+        let direction = self.direction.source().get_val();
+        let requested = self.props.position;
+        let source_position = |placement: Placement| {
+            (
+                Some(placement.rendered_side(requested.side, direction)),
+                placement.align,
+            )
+        };
+        if !model.view().open.get_val() {
+            // The exit keeps its accepted paint, even if callbacks or anchor geometry change.
+            if let Some(p) = self.placement {
+                self.project(ctx, s.popup.as_ref(), p, progress, false)?;
+            }
+            if progress == 0.
+                && self.source_position.get_val().0.is_none()
+                && let Some((_, anchored)) = self.geometry
+            {
+                self.source_position
+                    .set_if_changed(source_position(anchored.placement));
+            }
+            return Ok(false);
+        }
         let viewport = self
             .props
             .viewport
@@ -138,55 +172,32 @@ impl Layout {
         );
         let viewport = (f64::from(viewport.0), f64::from(viewport.1));
         scroll.0.viewport.set(viewport.1);
-        let authored_max_height = f64::from(self.props.max_height);
-        let natural = content.min(authored_max_height);
-        let direction = self.direction.source().get_val();
-        let requested = self.props.position;
-        let source_position = |placement: Placement| {
-            (
-                Some(placement.rendered_side(requested.side, direction)),
-                placement.align,
-            )
+        let inputs = geometry::Inputs {
+            anchor,
+            viewport,
+            width,
+            content_height: content,
+            authored_max_height: f64::from(self.props.max_height),
+            position: requested,
+            direction,
+            offset_revision: self.offsets.revision(),
         };
-        let resolve = |height: f64, flip: &mut FlipTrace| {
-            ResolveInput {
-                anchor,
-                inline: None,
-                size: (width, height),
-                viewport,
-                position: requested,
-                direction,
-                flow: Direction::Ltr,
-                arrow: ArrowGeometry {
-                    size: (0., 0.),
-                    client: (width.round(), height.round()),
-                },
-                collision: Collision::Dropdown,
-                offsets: None,
-                preferred_side: None,
-            }
-            .resolve_with_flip(flip)
-        };
-        let mut flip = FlipTrace::default();
-        let initial = resolve(natural, &mut flip)?;
-        // The collision box owns the size limit, including the preferred-side padding bias.
-        let max_height = initial.available_height.min(authored_max_height);
-        scroll.0.max_height.set(max_height);
-        if !open {
-            // Logical close retires input/AX immediately, but retained exit paint still needs
-            // its accepted placement and CSS transform origin until opacity reaches zero.
-            if let Some(p) = self.placement {
-                self.project(ctx, s.popup.as_ref(), p, progress, false)?;
-            }
-            // The retained source Popup leaves selected-item alignment once it finishes closing.
-            if progress == 0. && self.source_position.get_val().0.is_none() {
-                self.source_position
-                    .set_if_changed(source_position(initial.placement));
-            }
-            return Ok(false);
-        }
-        model.finish_initial_layout();
         let first_open = !self.was_open;
+        let anchored = if !first_open
+            && let Some((key, cached)) = self.geometry
+            && key == inputs
+        {
+            cached
+        } else {
+            // Application callbacks may be reentrant. Release the State borrow before calling them.
+            let offsets = self.offsets.get_ref().clone();
+            let anchored = inputs.resolve((!offsets.is_empty()).then_some(&offsets))?;
+            self.geometry = Some((inputs, anchored));
+            anchored
+        };
+        let max_height = anchored.max_height;
+        scroll.0.max_height.set(max_height);
+        model.finish_initial_layout();
         if first_open {
             self.was_open = true;
             self.placed = false;
@@ -249,27 +260,21 @@ impl Layout {
         }
         let (placement, height) = if let Some(p) = scroll.0.aligned.get() {
             self.source_position
-                .set_if_changed((None, initial.placement.align));
+                .set_if_changed((None, anchored.placement.align));
             (
                 Placement {
                     x: p.x,
                     y: p.y,
                     side: Side::Bottom,
                     origin: (width / 2., content / 2.),
-                    ..initial.placement
+                    ..anchored.placement
                 },
                 p.height.min(max_height),
             )
         } else {
-            let height = natural.min(max_height);
-            let p = if height < natural {
-                // Floating UI's size reset continues the same flip pass after measuring the cap.
-                resolve(height, &mut flip)?.placement
-            } else {
-                initial.placement
-            };
-            self.source_position.set_if_changed(source_position(p));
-            (p, height)
+            self.source_position
+                .set_if_changed(source_position(anchored.placement));
+            (anchored.placement, anchored.height)
         };
         scroll.metrics(content, height);
         // Native focus does not run the browser's implicit scrollIntoView. Initial

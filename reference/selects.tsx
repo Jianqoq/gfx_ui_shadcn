@@ -53,7 +53,19 @@ function Case({ spec, mode, directPortal = false }) {
     };
   }
   const side = query.get("position-side") as React.ComponentProps<typeof SelectContent>["side"] | null;
-  const content = <SelectContent data-testid={`${id}-content`} alignItemWithTrigger={query.get("align") !== "false"} side={side ?? undefined} align={query.get("position-align") === "end" ? "end" : undefined} alignOffset={Number(query.get("align-offset"))} finalFocus={finalFocus}>
+  const calculateOffsets = query.get("position-offsets") === "calculated";
+  type Offset = Exclude<React.ComponentProps<typeof SelectContent>["sideOffset"], number | undefined>;
+  const sideOffset: Offset = ({side, anchor, positioner}) =>
+    anchor.height / 2 + (side === "top" ? 8 : 20) + (positioner.height < 300 ? 12 : 0);
+  const alignOffset: Offset = ({side, positioner}) => positioner.width / 10 + (side === "top" ? -5 : 5);
+  const content = <SelectContent
+    data-testid={`${id}-content`}
+    alignItemWithTrigger={query.get("align") !== "false"}
+    side={side ?? undefined}
+    sideOffset={calculateOffsets ? sideOffset : undefined}
+    align={query.get("position-align") === "end" ? "end" : undefined}
+    alignOffset={calculateOffsets ? alignOffset : Number(query.get("align-offset"))}
+    finalFocus={finalFocus}>
         <SelectGroup data-testid={`${id}-group`}><SelectLabel data-testid={`${id}-label`}>Fruits</SelectLabel>{items.map(item => <SelectItem key={item.value} value={item.value} disabled={item.disabled} style={item.height === undefined ? undefined : { height: item.height }} data-testid={`${id}-${item.value}`}>{item.label}</SelectItem>)}<SelectSeparator data-testid={`${id}-separator`} /></SelectGroup>
       </SelectContent>;
   return <section data-testid={`${id}-case`} style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 8 }}>

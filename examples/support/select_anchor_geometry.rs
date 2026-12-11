@@ -20,6 +20,7 @@ pub struct Case {
     x: f32,
     y: f32,
     width: f32,
+    calculated_offsets: bool,
     geometry: Value,
 }
 
@@ -38,6 +39,7 @@ pub fn cases() -> Vec<Case> {
             x: number(&case, "x"),
             y: number(&case, "y"),
             width: number(&case, "width"),
+            calculated_offsets: case["offsets"] == "calculated",
             geometry: case["geometry"].clone(),
         })
         .collect()
@@ -62,6 +64,7 @@ pub fn measure(root: &mut DynChildren, ctx: &mut BuildContext, case: &Case) -> a
     let spec = serde_json::json!({
         "id": "anchor-geometry", "value": "option-0", "longList": true,
         "alignItemWithTrigger": false, "side": case.side,
+        "calculatedOffsets": case.calculated_offsets,
     });
     let (x, y, width) = (case.x, case.y, case.width);
     root.handle()

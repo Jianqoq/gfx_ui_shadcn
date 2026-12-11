@@ -21,6 +21,10 @@ const cases = [
   { name: 'fractional-150', side: 'bottom', x: 120.3125, y: 270, width: 180.125, scale: 1.5 },
   { name: 'fractional-200', side: 'bottom', x: 120.3125, y: 270, width: 180.125, scale: 2 },
   { name: 'minimum-width', side: 'bottom', x: 120.3125, y: 270, width: 113.125, scale: 2 },
+  { name: 'calculated-top-flip', side: 'bottom', x: 240, y: 270, width: 220, scale: 1, offsets: 'calculated' },
+  { name: 'calculated-bottom-flip', side: 'top', x: 240, y: 40, width: 220, scale: 1, offsets: 'calculated' },
+  { name: 'calculated-left-flip', side: 'right', x: 490, y: 140, width: 220, scale: 1, offsets: 'calculated' },
+  { name: 'calculated-fractional', side: 'bottom', x: 120.3125, y: 270, width: 180.125, scale: 1.25, offsets: 'calculated' },
 ];
 const viewport = { width: 760, height: 360 };
 let browser;
@@ -36,6 +40,7 @@ try {
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
       const query = new URLSearchParams({ scene: 'selects', style, mode: 'light', case: 'scroll', value: 'option-0', align: 'false', 'position-side': spec.side });
+      if (spec.offsets) query.set('position-offsets', spec.offsets);
       await page.goto(`http://127.0.0.1:4185/?${query}`);
       const trigger = page.getByTestId('light-scroll-trigger');
       await trigger.evaluate((element, { x, y, width }) => {
