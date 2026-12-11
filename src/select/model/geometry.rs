@@ -27,6 +27,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 && m.0.trigger.get() == Some(id)
             {
                 m.cancel_pointer();
+                m.cancel_opening_release();
                 m.0.trigger.set(None);
                 m.0.anchor.set(None);
             }

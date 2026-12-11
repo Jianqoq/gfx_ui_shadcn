@@ -252,28 +252,33 @@ close, owner removal and native input cancellation retire the sequence.
 
 Opening starts the pinned 400ms accidental-release guard. Real signed vertical movement over
 items latches unselected release at 8px; reversing direction does not un-latch it, and that latch
-does not unlock the selected item early. Regular item-origin clicks remain immediate. Trigger
-opening releases outside the trigger and popup close with `CancelOpen`, retaining the source's
-inclusive 2px trigger allowance. Disabled items are pointer-inert. Release-time modifiers belong
-to the resulting proposal. Capture loss cancels the gesture without selecting an item.
+does not unlock the selected item early. Regular item-origin clicks remain immediate. Disabled
+items are pointer-inert. Release-time modifiers belong to the resulting proposal. Capture loss
+cancels the gesture without selecting an item.
 
 The renderer tracks capture separately for each physical mouse button. Base receives one
 pointerdown for the sequence and Chromium resolves a click from the latest mousedown target,
 discarding that target on each mouseup. Select now follows those transitions through the
 window observer. A primary click requires the same live option at the first pointerdown,
 the latest mousedown and the release. It is consumed once, including when a popup remains open. A
-different option can use the normal drag-release rules on any button's release. The first
-mouseup after opening consumes the outside-release listener, and drag tracking can continue
-while another button stays down. Touch and keyboard activation keep their existing routes.
+different option can use the normal drag-release rules on any button's release. Drag tracking can
+continue while another button stays down. The trigger's separate one-shot release listener arms
+on the next frame and consumes the first eligible release after arming. When that release lands
+outside the trigger and popup, it sends `CancelOpen`, retaining the source's inclusive 2px trigger
+allowance. Touch and keyboard activation keep their existing routes.
 
 The shared [mouse chord fixture](../tests/fixtures/select-pointer-chords.json) checks each
 intermediate open state and value. It includes the two-pixel drag beside the trigger boundary.
-Run `node reference/check-select-pointer-chords.mjs` for Chromium and
-`tools/check_native_select_pointer_chords.ps1 -Executable <selects.exe>` for Windows. The Windows
-runner uses real input inside the Select example window.
+Chromium and the Windows DX12 scene replay match all 194 checkpoints across 42 Nova and Vega
+windows. Run `node reference/check-select-pointer-chords.mjs` for Chromium. For a Windows scene
+replay, run the Release DX12 `selects` example with `SHADCN_CAPTURE=1`, `SHADCN_STYLE` set to
+`nova` or `vega`, and `SHADCN_SELECT_POINTER_CHORD` set to an ID from the fixture. The example
+routes each mouse transition through the window input handler and checks the published Select
+state after every action. The separate `tools/check_native_select_pointer_chords.ps1` runner
+requires foreground access and permission to inject input through Windows.
 
-Run `tools/check_native_select_single_pointer.ps1 -Executable <selects.exe>` to replay the
-original single-button cases. The runner parks and restores the desktop cursor because the
+All 30 original single-button cases pass. Run `tools/check_native_select_single_pointer.ps1
+-Executable <selects.exe>` to replay them. The runner parks and restores the desktop cursor because the
 automation moves the scene pointer separately. A real Windows move into the newly opened popup
 can otherwise inflate the measured movement in the synthetic two-pixel drag.
 
@@ -860,25 +865,24 @@ Select. The Windows `selects` example replays the same sequence with `SHADCN_CAP
 and `SHADCN_SELECT_NESTED` set to the named case. It compares the visible popups, expansion,
 focus, dismissal reasons and activations behind the Dialog.
 
-Nova and Vega match all 72 checkpoints in 14 Windows DX12 runs. Escape closes the top open
+Nova and Vega match all 82 checkpoints in 16 Windows DX12 runs. Escape closes the top open
 layer first. A closed Select retained by its manual exit policy can still hold focus while
 Escape closes the Dialog. Explicit release instead returns focus to the inner trigger. Forward
 Tab reaches the next Dialog control and the next Tab wraps inside the Dialog. A backdrop press
 closes both layers when the inner Select permits that pointer input.
 
-The additional `dialog-quick-outside` runs reproduce one missing native callback in both styles.
 Base UI registers its one-shot document mouseup listener from a zero-delay timer in
-`SelectTrigger.onMouseDown`. If the opening release happens before registration, the next
-outside release sends `cancel-open` after the inner `outside-press` and before the Dialog's
-backdrop click. When registration precedes the opening release, that first release consumes the
-listener and the extra callback is absent. The recorder controls both orderings, and the native
-comparison keeps the fast case's original expected event sequence. Its two native runs match the
-visible state, focus and outside activation. The callback order remains a parity requirement.
+`SelectTrigger.onMouseDown`. If the opening release happens before registration, the next outside
+release sends `cancel-open` after the inner `outside-press` and before the Dialog's backdrop
+click. When registration precedes the opening release, that first release consumes the listener.
+The fast and held release cases record and assert both orderings in both styles.
 
-The native gesture currently consumes its opening-release state with the physical press. Its
-window-wide pointer-button observers deliver after scene clicks, so a later callback added there
-would arrive after the enclosing backdrop dismisses. The missing callback requires both the
-source listener lifetime and delivery before the subsequent click.
+Previously the native drag gesture consumed the listener with the opening press. The trigger
+now arms an independent listener on its next frame, retains it across an ordinary close, and
+consumes it on the first eligible release. The renderer delivers that release after raw pointer
+handlers and before scene clicks, so the enclosing Dialog receives its backdrop click after the
+inner Select has reported `cancel-open`. Native cancellation and trigger retirement remove the
+listener.
 
 ## Further parity coverage
 

@@ -5,16 +5,9 @@ use std::time::{Duration, Instant};
 pub(super) struct Gesture {
     opened: Option<Instant>,
     pressed: bool,
-    opening_release: bool,
     previous_y: f32,
     drag_y: f32,
     unselected: bool,
-}
-#[derive(Debug, PartialEq)]
-pub(super) enum Release {
-    None,
-    Choose(ElementId),
-    CancelOpen,
 }
 pub(super) struct ReleasedItem {
     pub id: ElementId,
@@ -30,17 +23,15 @@ impl Gesture {
             *self = Self::default();
         }
     }
-    pub fn begin(&mut self, opening: bool, y: f32) {
+    pub fn begin(&mut self, y: f32) {
         self.cancel();
         if self.opened.is_some() {
             self.pressed = true;
-            self.opening_release = opening;
             self.previous_y = y;
         }
     }
     pub fn cancel(&mut self) {
         self.pressed = false;
-        self.opening_release = false;
         self.drag_y = 0.;
     }
     pub fn needs_movement(&self) -> bool {
@@ -61,18 +52,13 @@ impl Gesture {
     pub fn release(
         &mut self,
         item: Option<ReleasedItem>,
-        outside: bool,
         last: bool,
         now: Instant,
-    ) -> Release {
+    ) -> Option<ElementId> {
         if !self.pressed {
-            return Release::None;
+            return None;
         }
-        let Some(opened) = self.opened else {
-            return Release::None;
-        };
-        // Base's document mouseup listener is one-shot, even when the first release is inside.
-        let cancel_open = std::mem::take(&mut self.opening_release) && outside;
+        let opened = self.opened?;
         if last {
             self.cancel();
         }
@@ -82,14 +68,10 @@ impl Gesture {
             if item.primary_click
                 || (!item.origin && (elapsed || (!item.selected && self.unselected)))
             {
-                return Release::Choose(item.id);
+                return Some(item.id);
             }
         }
-        if cancel_open {
-            Release::CancelOpen
-        } else {
-            Release::None
-        }
+        None
     }
 }
 pub(super) fn near_trigger(

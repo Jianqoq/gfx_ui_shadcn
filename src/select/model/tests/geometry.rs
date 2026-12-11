@@ -55,13 +55,12 @@ fn a_rejected_trigger_cannot_steal_committed_trigger_or_pointer_ownership() {
         assert!(settled_semantic_snapshot(host, ctx, (300., 200.)).is_err());
         assert_eq!(model.trigger_id(), original);
         assert_eq!(
-            model
-                .0
-                .pointer_observer
-                .borrow()
-                .as_ref()
-                .map(|(id, h)| (*id, h.is_alive())),
-            original.map(|id| (id, true))
+            model.0.trigger_pointer.borrow().as_ref().map(|pointer| (
+                pointer.owner,
+                pointer.movement.is_alive(),
+                pointer.release.is_alive()
+            )),
+            original.map(|id| (id, true, true))
         );
         assert!(
             model.anchor().is_some(),

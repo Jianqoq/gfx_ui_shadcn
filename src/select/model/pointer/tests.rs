@@ -76,7 +76,7 @@ fn a_primary_release_requires_both_the_original_live_row_and_the_latest_down_tar
         assert!(item.origin);
         assert!(!item.primary_click);
 
-        model.begin_pointer(false, Some(&original), 20.).unwrap();
+        model.begin_pointer(Some(&original), 20.).unwrap();
         original.retire();
         assert!(model.0.mouse_press.borrow().is_none());
         let replacement = add(ctx, first.as_mut(), "replacement");

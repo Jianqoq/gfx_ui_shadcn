@@ -113,7 +113,7 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     redraw: Rc<Cell<bool>>,
     typing: RefCell<typing::Typeahead>,
     gesture: RefCell<super::gesture::Gesture>,
-    pointer_observer: RefCell<Option<(ElementId, gfx_ui::interaction::PointerObserver)>>,
+    trigger_pointer: RefCell<Option<pointer::TriggerPointer>>,
     item_buttons: RefCell<Option<gfx_ui::interaction::PointerButtonObserver>>,
     mouse_press: RefCell<Option<pointer::MousePress<T>>>,
     popup: Cell<Option<ElementId>>,
@@ -222,7 +222,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             redraw,
             typing: RefCell::default(),
             gesture: RefCell::default(),
-            pointer_observer: RefCell::default(),
+            trigger_pointer: RefCell::default(),
             item_buttons: RefCell::default(),
             mouse_press: RefCell::default(),
             popup: Cell::new(None),
@@ -276,6 +276,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.reveal.set(None);
         self.0.focus_request.set(None);
         self.cancel_pointer();
+        self.cancel_opening_release();
         self.0.close_focus.set(CloseFocus::default());
         self.0.gesture.replace(super::gesture::Gesture::default());
         self.0
@@ -340,6 +341,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                     m.sync_open(open);
                     if !m.state().is_ok_and(|s| s.available()) {
                         m.cancel_pointer();
+                        m.cancel_opening_release();
                     }
                     m.invalidate()
                 }
@@ -478,6 +480,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         }
         self.0.bindings.clear();
         self.cancel_pointer();
+        self.cancel_opening_release();
         self.observe_item_buttons(false);
         // Parts may be retained outside the zero-footprint owner. Retiring the root must
         // withdraw their interaction and visible state as well as releasing callbacks.

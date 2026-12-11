@@ -478,38 +478,86 @@ fn changing_configuration_disabling_closing_and_retiring_cancel_the_owned_pointe
             &Bindings::default(),
         )
         .unwrap();
-        let observer = m.0.pointer_observer.borrow().as_ref().unwrap().1.clone();
-        m.begin_pointer(false, None, 0.).unwrap();
+        let observer =
+            m.0.trigger_pointer
+                .borrow()
+                .as_ref()
+                .unwrap()
+                .movement
+                .clone();
+        m.begin_pointer(None, 0.).unwrap();
         assert!(observer.is_enabled());
         state.read_only.set(true);
         assert!(!observer.is_enabled());
         assert_eq!(
-            m.0.gesture
-                .borrow_mut()
-                .release(None, true, true, Instant::now()),
-            super::super::gesture::Release::None
+            m.0.gesture.borrow_mut().release(None, true, Instant::now()),
+            None
         );
         state.read_only.set(false);
-        m.begin_pointer(false, None, 0.).unwrap();
+        m.begin_pointer(None, 0.).unwrap();
         state.open.set(false);
         assert!(!observer.is_enabled());
         state.open.set(true);
-        m.begin_pointer(false, None, 0.).unwrap();
+        m.begin_pointer(None, 0.).unwrap();
         m.configure(ctx, &state, SelectEvents::default()).unwrap();
         assert!(!observer.is_enabled());
         assert!(m.0.mouse_press.borrow().is_none());
-        m.begin_pointer(true, None, 0.).unwrap();
+        m.begin_pointer(None, 0.).unwrap();
         m.configure(ctx, &state, SelectEvents::default()).unwrap();
         assert_eq!(
-            m.0.gesture
-                .borrow_mut()
-                .release(None, true, true, Instant::now()),
-            super::super::gesture::Release::None
+            m.0.gesture.borrow_mut().release(None, true, Instant::now()),
+            None
         );
         assert!(m.0.mouse_press.borrow().is_none());
-        m.begin_pointer(false, None, 0.).unwrap();
+        m.begin_pointer(None, 0.).unwrap();
         m.retire();
         assert!(!observer.is_enabled());
+    });
+}
+
+#[test]
+fn opening_release_survives_logical_close_and_retires_on_configuration_or_disable() {
+    with_build_context(|ctx| {
+        let host = Host::build(ctx).unwrap();
+        let model = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state = SelectState::new(Some("banana".to_owned()));
+        model
+            .configure(ctx, &state, SelectEvents::default())
+            .unwrap();
+        model
+            .register_trigger(
+                ctx,
+                host.a.id(),
+                &StateCell::new(None),
+                &Bindings::default(),
+            )
+            .unwrap();
+        let release = model
+            .0
+            .trigger_pointer
+            .borrow()
+            .as_ref()
+            .unwrap()
+            .release
+            .clone();
+
+        model.schedule_opening_release(host.a.id());
+        assert!(release.is_enabled());
+        state.open.set(true);
+        state.open.set(false);
+        assert!(release.is_enabled());
+        model
+            .configure(ctx, &state, SelectEvents::default())
+            .unwrap();
+        assert!(!release.is_enabled());
+
+        model.schedule_opening_release(host.a.id());
+        state.disabled.set(true);
+        assert!(!release.is_enabled());
+        state.disabled.set(false);
+        model.schedule_opening_release(host.a.id());
+        model.retire();
+        assert!(!release.is_enabled());
     });
 }
 

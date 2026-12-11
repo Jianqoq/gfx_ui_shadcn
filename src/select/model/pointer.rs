@@ -1,9 +1,13 @@
 //! Resolve Select mouse gestures from physical window transitions across Trigger and Popup.
 use super::*;
-use crate::select::gesture::{Release, ReleasedItem, near_trigger};
+use crate::select::gesture::{ReleasedItem, near_trigger};
 use gfx_ui::{
+    build::FrameCallbackTrigger,
     input::MouseButton,
-    interaction::{PointerButtonChange, PointerButtonEvent, PointerDevice, WindowPointer},
+    interaction::{
+        PointerButtonChange, PointerButtonEvent, PointerButtonObserver, PointerDevice,
+        PointerObserver, WindowPointer,
+    },
 };
 use std::time::Instant;
 
@@ -11,6 +15,22 @@ pub(super) struct MousePress<T: Clone + PartialEq + 'static> {
     origin: Option<Weak<super::node::Entry<T>>>,
     down: Option<Weak<super::node::Entry<T>>>,
     middle_autoscroll: bool,
+}
+
+pub(super) struct TriggerPointer {
+    pub(super) owner: ElementId,
+    pub(super) movement: PointerObserver,
+    pub(super) release: PointerButtonObserver,
+    arm_release: FrameCallbackTrigger,
+    release_armed: Rc<Cell<bool>>,
+}
+
+impl TriggerPointer {
+    fn clear_release(&self) {
+        self.arm_release.cancel();
+        self.release_armed.set(false);
+        self.release.set_enabled(false);
+    }
 }
 
 impl<T: Clone + PartialEq + 'static> MousePress<T> {
@@ -65,22 +85,105 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     pub fn register_pointer(&self, ctx: &mut BuildContext, id: ElementId) -> anyhow::Result<()> {
         if self
             .0
-            .pointer_observer
+            .trigger_pointer
             .borrow()
             .as_ref()
-            .is_some_and(|(owner, h)| *owner == id && h.is_alive())
+            .is_some_and(|pointer| pointer.owner == id && pointer.movement.is_alive())
         {
             return Ok(());
         }
         self.cancel_pointer();
+        self.cancel_opening_release();
         let c = self.context();
-        let observer = ctx.pointer_observer(id, move |p| {
+        let movement = ctx.pointer_observer(id, move |p| {
             if let Ok(m) = c.model() {
                 m.pointer_move(p)?;
             }
             Ok(())
         })?;
-        self.0.pointer_observer.replace(Some((id, observer)));
+        let c = self.context();
+        let release = ctx.pointer_release_observer(id, move |event| {
+            if let Ok(m) = c.model() {
+                m.opening_release(id, event)?;
+            }
+            Ok(())
+        })?;
+        let release_armed = Rc::new(Cell::new(false));
+        let armed = release_armed.clone();
+        let arm_release = ctx.frame_callback(id, move || {
+            armed.set(true);
+            Ok(())
+        })?;
+        self.0.trigger_pointer.replace(Some(TriggerPointer {
+            owner: id,
+            movement,
+            release,
+            arm_release,
+            release_armed,
+        }));
+        Ok(())
+    }
+
+    pub(in crate::select) fn schedule_opening_release(&self, id: ElementId) {
+        if let Some(pointer) = self
+            .0
+            .trigger_pointer
+            .borrow()
+            .as_ref()
+            .filter(|p| p.owner == id)
+        {
+            // Source registration is deferred. A same-turn release can precede it.
+            pointer.release_armed.set(false);
+            pointer.release.set_enabled(pointer.arm_release.request());
+        }
+    }
+
+    pub(super) fn cancel_opening_release(&self) {
+        if let Some(pointer) = self.0.trigger_pointer.borrow().as_ref() {
+            pointer.clear_release();
+        }
+    }
+
+    fn opening_release(&self, id: ElementId, event: PointerButtonEvent<'_>) -> anyhow::Result<()> {
+        if event.device() == Some(PointerDevice::Touch) {
+            return Ok(());
+        }
+        let button = {
+            let pointer = self.0.trigger_pointer.borrow();
+            let Some(pointer) = pointer.as_ref().filter(|p| p.owner == id) else {
+                return Ok(());
+            };
+            match event.change {
+                PointerButtonChange::Cancelled { .. } => {
+                    pointer.clear_release();
+                    return Ok(());
+                }
+                PointerButtonChange::Released { button, .. } if pointer.release_armed.get() => {
+                    pointer.clear_release();
+                    button
+                }
+                _ => return Ok(()),
+            }
+        };
+        let p = event.pointer;
+        if p.is_within(id)
+            || self.0.popup.get().is_some_and(|popup| p.is_within(popup))
+            || near_trigger(self.anchor(), p.position)
+        {
+            return Ok(());
+        }
+        // The originating press can have closed already through outside dismissal. The
+        // one-shot listener still reports its own release before the enclosing click.
+        self.request_open(
+            false,
+            SelectChangeReason::CancelOpen,
+            Some(ActivationSource::Pointer {
+                x: p.position.0,
+                y: p.position.1,
+                button,
+                modifiers: p.modifiers,
+            }),
+        )?;
         Ok(())
     }
 
@@ -111,7 +214,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             PointerButtonChange::Pressed { button, first } => {
                 let item = self.hit_item(pointer);
                 if first && item.is_some() {
-                    self.begin_pointer(false, item.as_ref(), pointer.position.1)?;
+                    self.begin_pointer(item.as_ref(), pointer.position.1)?;
                 }
                 if let Some(press) = self.0.mouse_press.borrow_mut().as_mut() {
                     press.down(button, item.as_ref());
@@ -138,8 +241,8 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     }
 
     pub(super) fn observe_pointer(&self, enabled: bool) {
-        if let Some((_, h)) = self.0.pointer_observer.borrow().as_ref() {
-            h.set_enabled(enabled);
+        if let Some(pointer) = self.0.trigger_pointer.borrow().as_ref() {
+            pointer.movement.set_enabled(enabled);
         }
     }
 
@@ -149,17 +252,12 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.observe_pointer(false);
     }
 
-    pub fn begin_pointer(
-        &self,
-        opening: bool,
-        origin: Option<&Node<T>>,
-        y: f32,
-    ) -> anyhow::Result<()> {
+    pub fn begin_pointer(&self, origin: Option<&Node<T>>, y: f32) -> anyhow::Result<()> {
         let state = self.state()?;
         if state.available() && state.open.get_val() {
             self.sync_open(true);
             self.0.mouse_press.replace(Some(MousePress::new(origin)));
-            self.0.gesture.borrow_mut().begin(opening, y);
+            self.0.gesture.borrow_mut().begin(y);
             self.observe_pointer(true);
         }
         Ok(())
@@ -234,30 +332,24 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             self.0.mouse_press.take();
             self.observe_pointer(false);
         }
-        let inside = self.trigger_id().is_some_and(|id| p.is_within(id))
-            || self.0.popup.get().is_some_and(|id| p.is_within(id));
-        let action = self.0.gesture.borrow_mut().release(
-            item,
-            !inside && !near_trigger(self.anchor(), p.position),
-            last,
-            Instant::now(),
-        );
-        let source = Some(ActivationSource::Pointer {
-            x: p.position.0,
-            y: p.position.1,
-            button,
-            modifiers: p.modifiers,
-        });
-        match action {
-            Release::Choose(id) => {
-                if let Some(n) = node.filter(|n| n.id() == id) {
-                    self.choose(&n, SelectChangeReason::ItemPress, source)?;
-                }
-            }
-            Release::CancelOpen => {
-                self.request_open(false, SelectChangeReason::CancelOpen, source)?;
-            }
-            Release::None => {}
+        let picked = self
+            .0
+            .gesture
+            .borrow_mut()
+            .release(item, last, Instant::now());
+        if let Some(id) = picked
+            && let Some(row) = node.filter(|row| row.id() == id)
+        {
+            self.choose(
+                &row,
+                SelectChangeReason::ItemPress,
+                Some(ActivationSource::Pointer {
+                    x: p.position.0,
+                    y: p.position.1,
+                    button,
+                    modifiers: p.modifiers,
+                }),
+            )?;
         }
         Ok(())
     }

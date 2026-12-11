@@ -31,6 +31,8 @@ mod manual_unmount;
 mod nested;
 #[path = "selects/pointer.rs"]
 mod pointer;
+#[path = "selects/pointer_chords.rs"]
+mod pointer_chords;
 #[path = "selects/popup.rs"]
 mod popup;
 #[path = "selects/removal.rs"]
@@ -159,6 +161,8 @@ fn main() -> anyhow::Result<()> {
                 dynamic::scenario(style)
             } else if std::env::var_os("SHADCN_SELECT_SCROLL").is_some() {
                 scroll::scenario(style)
+            } else if std::env::var_os("SHADCN_SELECT_POINTER_CHORD").is_some() {
+                pointer_chords::scenario(style)
             } else if std::env::var_os("SHADCN_SELECT_POINTER").is_some() {
                 pointer::scenario(style)
             } else if std::env::var_os("SHADCN_SELECT_POPUP").is_some() {

@@ -27,33 +27,11 @@ fn actual_official_pointer_outcomes_match_the_native_guard_and_drag_policy() {
             .as_str()
             .map(|name| id(if name == "banana" { 2 } else { 3 }))
             .unwrap_or(id(1));
-        g.begin(
-            case["origin"].is_null(),
-            case["start"]["y"].as_f64().unwrap() as f32,
-        );
+        g.begin(case["start"]["y"].as_f64().unwrap() as f32);
         for p in case["path"].as_array().unwrap() {
             g.moving(p["y"].as_f64().unwrap() as f32, item(&p["hit"]).is_some());
         }
-        let b = &case["trigger"];
-        let bounds = crate::anchored::AnchorRect {
-            x: b["x"].as_f64().unwrap(),
-            y: b["y"].as_f64().unwrap(),
-            width: b["width"].as_f64().unwrap(),
-            height: b["height"].as_f64().unwrap(),
-        };
-        let end = case["path"]
-            .as_array()
-            .unwrap()
-            .last()
-            .unwrap_or(&case["start"]);
-        let position = (
-            end["x"].as_f64().unwrap() as f32,
-            end["y"].as_f64().unwrap() as f32,
-        );
         let hit = &case["release"];
-        let outside = hit["inTrigger"] != true
-            && hit["inPopup"] != true
-            && !near_trigger(Some(bounds), position);
         let result = g.release(
             item(hit).map(|(id, selected)| ReleasedItem {
                 id,
@@ -61,21 +39,12 @@ fn actual_official_pointer_outcomes_match_the_native_guard_and_drag_policy() {
                 origin: id == origin,
                 primary_click: id == origin,
             }),
-            outside,
             true,
             now + Duration::from_millis(case["hold"].as_u64().unwrap() + 16),
         );
-        let expected = if case["result"]["open"] == true {
-            Release::None
-        } else if case["result"]["events"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .any(|e| e["reason"] == "cancel-open")
-        {
-            Release::CancelOpen
-        } else {
-            Release::Choose(item(hit).unwrap().0)
+        let expected = match item(hit) {
+            Some((id, _)) if case["result"]["open"] != true => Some(id),
+            _ => None,
         };
         assert_eq!(result, expected, "{} {}", case["style"], case["name"]);
     }
@@ -86,7 +55,7 @@ fn same_row_requires_the_primary_click_even_after_the_guard_expires() {
     for click in [false, true] {
         let mut g = Gesture::default();
         g.sync_open(true, now);
-        g.begin(false, 20.);
+        g.begin(20.);
         let item = ReleasedItem {
             id: id(2),
             selected: false,
@@ -94,30 +63,22 @@ fn same_row_requires_the_primary_click_even_after_the_guard_expires() {
             primary_click: click,
         };
         assert_eq!(
-            g.release(Some(item), false, true, now + Duration::from_secs(1)),
-            if click {
-                Release::Choose(id(2))
-            } else {
-                Release::None
-            }
+            g.release(Some(item), true, now + Duration::from_secs(1)),
+            if click { Some(id(2)) } else { None }
         );
     }
 }
 
 #[test]
-fn the_first_release_consumes_the_opening_listener_and_preserves_drag_until_all_buttons_are_up() {
+fn an_intermediate_release_preserves_drag_until_all_buttons_are_up() {
     let now = Instant::now();
     let mut g = Gesture::default();
     g.sync_open(true, now);
-    g.begin(true, 0.);
-    assert_eq!(g.release(None, false, false, now), Release::None);
+    g.begin(0.);
+    assert_eq!(g.release(None, false, now), None);
     assert!(g.needs_movement());
-    assert_eq!(g.release(None, true, true, now), Release::None);
+    assert_eq!(g.release(None, true, now), None);
     assert!(!g.needs_movement());
-
-    g.begin(true, 0.);
-    assert_eq!(g.release(None, true, false, now), Release::CancelOpen);
-    assert_eq!(g.release(None, true, true, now), Release::None);
 }
 
 fn moved_item(n: u64, selected: bool) -> Option<ReleasedItem> {
@@ -134,45 +95,32 @@ fn signed_item_only_movement_latches_until_close_and_never_unlocks_selected_item
     let now = Instant::now();
     let mut g = Gesture::default();
     g.sync_open(true, now);
-    g.begin(true, 0.);
+    g.begin(0.);
     g.moving(100., false);
     g.moving(104., true);
     g.moving(100., true);
-    assert_eq!(
-        g.release(moved_item(3, false), false, true, now),
-        Release::None
-    );
-    g.begin(true, 0.);
+    assert_eq!(g.release(moved_item(3, false), true, now), None);
+    g.begin(0.);
     g.moving(8., true);
     g.moving(0., true);
-    assert_eq!(
-        g.release(moved_item(2, true), false, true, now),
-        Release::None
-    );
-    g.begin(false, 0.);
-    assert_eq!(
-        g.release(moved_item(3, false), false, true, now),
-        Release::Choose(id(3))
-    );
+    assert_eq!(g.release(moved_item(2, true), true, now), None);
+    g.begin(0.);
+    assert_eq!(g.release(moved_item(3, false), true, now), Some(id(3)));
     g.sync_open(false, now);
     g.sync_open(true, now);
-    g.begin(true, 0.);
-    assert_eq!(
-        g.release(moved_item(3, false), false, true, now),
-        Release::None
-    );
+    g.begin(0.);
+    assert_eq!(g.release(moved_item(3, false), true, now), None);
 }
 #[test]
 fn the_guard_expires_at_400ms_and_cancellation_retires_the_release() {
     let now = Instant::now();
-    for (delay, expected) in [(399, Release::None), (400, Release::Choose(id(2)))] {
+    for (delay, expected) in [(399, None), (400, Some(id(2)))] {
         let mut g = Gesture::default();
         g.sync_open(true, now);
-        g.begin(true, 0.);
+        g.begin(0.);
         assert_eq!(
             g.release(
                 moved_item(2, true),
-                false,
                 true,
                 now + Duration::from_millis(delay)
             ),
@@ -181,16 +129,11 @@ fn the_guard_expires_at_400ms_and_cancellation_retires_the_release() {
     }
     let mut g = Gesture::default();
     g.sync_open(true, now);
-    g.begin(true, 0.);
+    g.begin(0.);
     g.cancel();
     assert_eq!(
-        g.release(
-            moved_item(2, true),
-            true,
-            true,
-            now + Duration::from_secs(1)
-        ),
-        Release::None
+        g.release(moved_item(2, true), true, now + Duration::from_secs(1)),
+        None
     );
 }
 #[test]

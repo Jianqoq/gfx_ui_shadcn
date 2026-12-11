@@ -50,6 +50,15 @@ ownership. The latter reproduces on the earlier renderer binary. Formatting
 and all-target Release Clippy passed.
 [Select visibility regression](select.md#navigation-geometry-and-presentation)
 
+Renderer `108d43d5a8b44e9d6c65b6517195464127ccfd86` adds
+`BuildContext::pointer_release_observer` on `codex/pointer-release-before-click`.
+It delivers physical button releases and cancellations after raw input handlers and before
+the first scene click or activation. Select uses it to report `cancel-open` before an enclosing
+Dialog handles the outside click. The renderer Release runs passed 2,435 tests with three existing
+ignores and one test blocked by the previously documented Windows clipboard ownership issue.
+Formatting and all-target Release Clippy passed. App validation of this pairing is pending.
+[Nested Select input regression](select.md#nested-popup-input)
+
 ## Earlier App-accepted baseline — 2026-11-08
 
 The authorized App chat reported main App 8916cf27e15d1c8c15fd8538b50a1b52c2c51f68 with

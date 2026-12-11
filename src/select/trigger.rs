@@ -345,7 +345,11 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                     && !disabled.get_val()
                     && let Ok(m) = c.model()
                 {
-                    let open = m.state()?.open.get_val();
+                    let state = m.state()?;
+                    let open = state.open.get_val();
+                    if !open && state.available() {
+                        m.schedule_opening_release(e.event.id);
+                    }
                     let generation = m.generation();
                     let accepted = m.toggle_pointer_trigger(
                         ActivationSource::Pointer {
@@ -357,7 +361,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                         e.pointer().device(),
                     )?;
                     if accepted && !open && m.generation() == generation {
-                        m.begin_pointer(true, None, e.event.y)?;
+                        m.begin_pointer(None, e.event.y)?;
                     }
                 }
                 Ok(())
