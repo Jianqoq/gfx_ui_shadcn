@@ -4,13 +4,14 @@ use crate::{anchored::AnchorRect, direction::Direction};
 pub(super) struct AlignedInput {
     pub trigger: AnchorRect,
     pub value: Option<AnchorRect>,
-    /// Item text in the unscrolled popup's own coordinate system.
+    /// Item text relative to the positioner, including its current scroll offset.
     pub text: Option<AnchorRect>,
     pub viewport: (f64, f64),
     pub width: f64,
     pub natural_height: f64,
     pub max_height: f64,
     pub direction: Direction,
+    pub previous: Option<AlignedPlacement>,
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum Edge {
@@ -78,8 +79,11 @@ pub(super) fn aligned(i: AlignedInput) -> anyhow::Result<Option<AlignedPlacement
     };
     let maximum = (i.natural_height - sized_height).max(0.);
     let top = scroll >= maximum - 1.;
+    let measured_height = i
+        .previous
+        .map_or(initial_height, |previous| previous.height);
     if top {
-        height = available.min(initial_height) - (scroll - maximum);
+        height = available.min(measured_height) - (scroll - maximum);
     }
     // These are source UX fallbacks, not layout-engine compensations.
     if i.trigger.y < 20.
@@ -89,7 +93,7 @@ pub(super) fn aligned(i: AlignedInput) -> anyhow::Result<Option<AlignedPlacement
         return Ok(None);
     }
     let y = if top {
-        10. + if initial_height >= available - 20. {
+        10. + if measured_height >= available - 20. {
             0.
         } else {
             (available - ideal).max(0.)
@@ -107,7 +111,9 @@ pub(super) fn aligned(i: AlignedInput) -> anyhow::Result<Option<AlignedPlacement
             scroll.min((i.natural_height - height.min(i.max_height)).max(0.))
         },
         edge: if top { Edge::Top } else { Edge::Bottom },
-        reached_max: height.max(100.) == available || height >= i.max_height,
+        reached_max: i.previous.is_some_and(|previous| previous.reached_max)
+            || height.max(100.) == available
+            || height >= i.max_height,
     }))
 }
 impl AlignedPlacement {
@@ -204,6 +210,7 @@ mod tests {
                 natural_height: c["naturalHeight"].as_f64().unwrap(),
                 max_height: c["maxHeight"].as_f64().unwrap(),
                 direction: Direction::Ltr,
+                previous: None,
             })
             .unwrap();
             assert_eq!(
@@ -282,6 +289,7 @@ mod tests {
             natural_height: 200.,
             max_height: f64::INFINITY,
             direction: Direction::Rtl,
+            previous: None,
         };
         assert_eq!(aligned(i).unwrap().unwrap().x, 5.);
         assert_eq!(

@@ -1,0 +1,334 @@
+[
+  {
+    "style": "nova",
+    "trigger": "ltr",
+    "popup": "ltr",
+    "behavior": "ltr",
+    "checkpoints": [
+      {
+        "behavior": "ltr",
+        "samePopup": true,
+        "x": 265,
+        "y": 62,
+        "width": 144,
+        "height": 56,
+        "scroll": 0,
+        "side": "none",
+        "focus": "direction-apple"
+      },
+      {
+        "behavior": "rtl",
+        "samePopup": true,
+        "x": 237,
+        "y": 62,
+        "width": 144,
+        "height": 56,
+        "scroll": 0,
+        "side": "none",
+        "focus": "direction-apple"
+      },
+      {
+        "behavior": "ltr",
+        "samePopup": true,
+        "x": 265,
+        "y": 62,
+        "width": 144,
+        "height": 56,
+        "scroll": 0,
+        "side": "none",
+        "focus": "direction-apple"
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "trigger": "rtl",
+    "popup": "rtl",
+    "behavior": "rtl",
+    "checkpoints": [
+      {
+        "behavior": "rtl",
+        "samePopup": true,
+        "x": 259,
+        "y": 62,
+        "width": 144,
+        "height": 56,
+        "scroll": 0,
+        "side": "none",
+        "focus": "direction-apple"
+      },
+      {
+        "behavior": "ltr",
+        "samePopup": true,
+        "x": 287,
+        "y": 62,
+        "width": 144,
+        "height": 56,
+        "scroll": 0,
+        "side": "none",
+        "focus": "direction-apple"
+      },
+      {
+        "behavior": "rtl",
+        "samePopup": true,
+        "x": 259,
+        "y": 62,
+        "width": 144,
+        "height": 56,
+        "scroll": 0,
+        "side": "none",
+        "focus": "direction-apple"
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "trigger": "ltr",
+    "popup": "ltr",
+    "behavior": "ltr",
+    "long": true,
+    "checkpoints": [
+      {
+        "behavior": "ltr",
+        "samePopup": true,
+        "x": 265,
+        "y": 10,
+        "width": 144,
+        "height": 299,
+        "scroll": 368,
+        "side": "none",
+        "focus": "direction-15"
+      },
+      {
+        "behavior": "rtl",
+        "samePopup": true,
+        "x": 237,
+        "y": 10,
+        "width": 144,
+        "height": 299,
+        "scroll": 0,
+        "side": "none",
+        "focus": "direction-15"
+      },
+      {
+        "behavior": "ltr",
+        "samePopup": true,
+        "x": 265,
+        "y": 10,
+        "width": 144,
+        "height": 299,
+        "scroll": 368,
+        "side": "none",
+        "focus": "direction-15"
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "trigger": "ltr",
+    "popup": "ltr",
+    "behavior": "ltr",
+    "top": 8,
+    "checkpoints": [
+      {
+        "behavior": "ltr",
+        "samePopup": true,
+        "x": 236,
+        "y": 44,
+        "width": 144,
+        "height": 56,
+        "scroll": 0,
+        "side": "bottom",
+        "focus": "direction-apple"
+      },
+      {
+        "behavior": "rtl",
+        "samePopup": true,
+        "x": 236,
+        "y": 44,
+        "width": 144,
+        "height": 56,
+        "scroll": 0,
+        "side": "bottom",
+        "focus": "direction-apple"
+      },
+      {
+        "behavior": "ltr",
+        "samePopup": true,
+        "x": 236,
+        "y": 44,
+        "width": 144,
+        "height": 56,
+        "scroll": 0,
+        "side": "bottom",
+        "focus": "direction-apple"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "trigger": "ltr",
+    "popup": "ltr",
+    "behavior": "ltr",
+    "checkpoints": [
+      {
+        "behavior": "ltr",
+        "samePopup": true,
+        "x": 263,
+        "y": 62,
+        "width": 144,
+        "height": 64,
+        "scroll": 0,
+        "side": "none",
+        "focus": "direction-apple"
+      },
+      {
+        "behavior": "rtl",
+        "samePopup": true,
+        "x": 237,
+        "y": 62,
+        "width": 144,
+        "height": 64,
+        "scroll": 0,
+        "side": "none",
+        "focus": "direction-apple"
+      },
+      {
+        "behavior": "ltr",
+        "samePopup": true,
+        "x": 263,
+        "y": 62,
+        "width": 144,
+        "height": 64,
+        "scroll": 0,
+        "side": "none",
+        "focus": "direction-apple"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "trigger": "rtl",
+    "popup": "rtl",
+    "behavior": "rtl",
+    "checkpoints": [
+      {
+        "behavior": "rtl",
+        "samePopup": true,
+        "x": 259,
+        "y": 62,
+        "width": 144,
+        "height": 64,
+        "scroll": 0,
+        "side": "none",
+        "focus": "direction-apple"
+      },
+      {
+        "behavior": "ltr",
+        "samePopup": true,
+        "x": 285,
+        "y": 62,
+        "width": 144,
+        "height": 64,
+        "scroll": 0,
+        "side": "none",
+        "focus": "direction-apple"
+      },
+      {
+        "behavior": "rtl",
+        "samePopup": true,
+        "x": 259,
+        "y": 62,
+        "width": 144,
+        "height": 64,
+        "scroll": 0,
+        "side": "none",
+        "focus": "direction-apple"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "trigger": "ltr",
+    "popup": "ltr",
+    "behavior": "ltr",
+    "long": true,
+    "checkpoints": [
+      {
+        "behavior": "ltr",
+        "samePopup": true,
+        "x": 263,
+        "y": 10,
+        "width": 144,
+        "height": 295,
+        "scroll": 428,
+        "side": "none",
+        "focus": "direction-15"
+      },
+      {
+        "behavior": "rtl",
+        "samePopup": true,
+        "x": 237,
+        "y": 10,
+        "width": 144,
+        "height": 295,
+        "scroll": 0,
+        "side": "none",
+        "focus": "direction-15"
+      },
+      {
+        "behavior": "ltr",
+        "samePopup": true,
+        "x": 263,
+        "y": 10,
+        "width": 144,
+        "height": 295,
+        "scroll": 428,
+        "side": "none",
+        "focus": "direction-15"
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "trigger": "ltr",
+    "popup": "ltr",
+    "behavior": "ltr",
+    "top": 8,
+    "checkpoints": [
+      {
+        "behavior": "ltr",
+        "samePopup": true,
+        "x": 236,
+        "y": 48,
+        "width": 144,
+        "height": 64,
+        "scroll": 0,
+        "side": "bottom",
+        "focus": "direction-apple"
+      },
+      {
+        "behavior": "rtl",
+        "samePopup": true,
+        "x": 236,
+        "y": 48,
+        "width": 144,
+        "height": 64,
+        "scroll": 0,
+        "side": "bottom",
+        "focus": "direction-apple"
+      },
+      {
+        "behavior": "ltr",
+        "samePopup": true,
+        "x": 236,
+        "y": 48,
+        "width": 144,
+        "height": 64,
+        "scroll": 0,
+        "side": "bottom",
+        "focus": "direction-apple"
+      }
+    ]
+  }
+]

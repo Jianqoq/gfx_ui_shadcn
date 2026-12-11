@@ -1,4 +1,4 @@
-//! Initial selected alignment freezes its anchor; ordinary positioning continues tracking it.
+//! Selected alignment tracks its logical direction; ordinary positioning tracks the anchor.
 use super::{SelectContentProps, Surface, paint};
 mod geometry;
 mod rows;
@@ -243,6 +243,9 @@ impl Layout {
             offset_revision: self.offsets.revision(),
         };
         let first_open = !self.was_open;
+        let direction_changed = self
+            .geometry
+            .is_some_and(|(previous, _)| previous.direction != direction);
         let anchored = if !first_open
             && let Some((key, cached)) = self.geometry
             && key == inputs
@@ -257,12 +260,28 @@ impl Layout {
         };
         let max_height = anchored.max_height;
         scroll.0.max_height.set(max_height);
-        model.finish_initial_layout(ctx.tree);
+        let align_item = self.props.align_item_with_trigger && !model.opened_by_touch();
         if first_open {
             self.was_open = true;
             self.placed = false;
             scroll.0.aligned.set(None);
+            if align_item
+                && (model.value_geometry().is_none()
+                    || model
+                        .alignment_node()
+                        .and_then(|node| node.text())
+                        .is_none())
+            {
+                // Match Base's first Positioner pass before sampling newly mounted text. Keep
+                // the popup unexposed until the next layout, when an absent label can still
+                // complete through the ordinary trigger-edge fallback.
+                scroll.metrics(content, anchored.height);
+                self.project(ctx, s.popup.as_ref(), anchored.placement, progress, true)?;
+                ctx.request_redraw();
+                return Ok(false);
+            }
         }
+        let initial_entry = model.finish_initial_layout(ctx.tree);
         let row_width = s.body.get_base().get_size().0;
         if self.rows_dirty || !self.placed || self.row_width != row_width {
             // Equal total height does not imply equal row geometry or membership. Capture
@@ -278,7 +297,7 @@ impl Layout {
             scroll.0.rows.replace(measured);
             if count_changed && let Some(mut placement) = scroll.0.aligned.get() {
                 // Base Positioner clears inline heights when its registered item count changes.
-                // Preserve its anchored edge; reopening is the boundary for selected-text alignment.
+                // A row-count change by itself retains the selected-text alignment.
                 placement.release_height(content, max_height)?;
                 scroll.0.auto_height.set(true);
                 scroll.0.aligned.set(Some(placement));
@@ -286,15 +305,32 @@ impl Layout {
             self.rows_dirty = false;
             self.row_width = row_width;
         }
-        if !self.placed {
+        let previous_alignment = (self.placed && direction_changed)
+            .then(|| scroll.0.aligned.get())
+            .flatten();
+        if !self.placed || previous_alignment.is_some() {
             scroll.0.auto_height.set(false);
-            let aligned = if self.props.align_item_with_trigger && !model.opened_by_touch() {
-                let origin = geometry::popup_layout_origin(ctx.tree, s.popup.as_ref())?;
+            let aligned = if align_item {
+                let (origin, offset) = if let Some(previous) = previous_alignment {
+                    ((previous.x, previous.y), scroll.0.offset.get_val())
+                } else {
+                    (
+                        geometry::popup_layout_origin(ctx.tree, s.popup.as_ref())?,
+                        0.,
+                    )
+                };
                 let text = model
                     .alignment_node()
                     .and_then(|node| node.text())
                     .and_then(|(label, painted)| {
-                        geometry::alignment_text(ctx.tree, s.body.as_ref(), label, painted, origin)
+                        geometry::alignment_text(
+                            ctx.tree,
+                            s.body.as_ref(),
+                            label,
+                            painted,
+                            origin,
+                            offset,
+                        )
                     });
                 aligned(AlignedInput {
                     trigger: anchor,
@@ -305,6 +341,7 @@ impl Layout {
                     natural_height: content,
                     max_height,
                     direction,
+                    previous: previous_alignment,
                 })?
             } else {
                 None
@@ -339,7 +376,7 @@ impl Layout {
         // selection and keyboard-visible focus request it explicitly; pointer hover
         // and an unchanged focus during wheel/arrow scrolling must not pull it back.
         let reveal = model.take_reveal().or_else(|| {
-            if first_open {
+            if initial_entry {
                 model.entry_target()
             } else {
                 None

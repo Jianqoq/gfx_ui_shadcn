@@ -269,11 +269,21 @@ capture the open popups. Run the Release DX12 `selects` example with `SHADCN_CAP
 direction while keeping the popup mounted.
 [Browser direction profiles](../tests/fixtures/select-direction-browser.json)
 
-Live direction changes during selected-item alignment are still under review. Chromium reruns
-that alignment when the Base UI direction changes while the popup is open. In the 520px reference
-window, toggling from LTR to RTL and back moves the Nova popup to x = 265, 237, and 265px, and the
-Vega popup to x = 263, 237, and 263px. Native selected-item alignment currently retains the
-first placement during the same opening.
+Selected-item alignment samples the selected label and trigger value after their initial layout.
+When that geometry is pending on the first pass, the native Positioner prepares a provisional
+anchored layout while the popup remains hidden from paint, focus and hit testing. This prevents
+the first measured opening from permanently using the trigger edge when the selected label has
+already mounted by the next pass. An absent label after that pass uses the source fallback.
+
+Changing Base UI direction while the selected alignment is active runs it again with the prior
+Positioner height and the currently scrolled item geometry. The popup, option focus and selected
+value retain their identity. A 30-row Nova list with the middle option selected moves its scroll
+offset from 368px to 0px and back as direction changes. A popup that fell back to ordinary
+anchoring near a viewport edge follows the normal Positioner path for the rest of that opening.
+The `aligned-0` through `aligned-3` profiles match all 24 Chromium checkpoints in Windows DX12
+through `SHADCN_SELECT_DIRECTION`, for Nova and Vega. The layout regression checks the same
+popup rectangles and scroll offsets. Windows also checks popup identity and keyboard focus.
+[Live selected-alignment profiles](../tests/fixtures/select-aligned-direction-browser.json)
 
 ## Pointer ownership and selection
 
@@ -929,7 +939,7 @@ listener.
   surfaces and intermediate native raster/DPR captures under animation reversal. Basic 100ms
   entry/exit paint and close-start retained placement have source-frame and real-widget evidence.
 - Arbitrary item render roots, nullable/object values in actual windows, custom-equality
-  interaction, RTL selected-item alignment and transformed/DPR layout captures. Ordinary
+  interaction and transformed/DPR layout captures. Ordinary
   single/multiple selected-value removal, controlled/canceled fallback and truly empty/unavailable
   collection geometry/focus have the separate matrix above; this does not prove arbitrary rich
   focus removal or every unavailable-item input route.

@@ -78,14 +78,14 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             }
         }
     }
-    pub(in crate::select) fn finish_initial_layout(&self, tree: &LayoutTree) {
+    pub(in crate::select) fn finish_initial_layout(&self, tree: &LayoutTree) -> bool {
         // Lazy items and inherited visibility must both be committed before one-shot entry.
         // An empty or entirely hidden list still completes entry at this same boundary.
-        if self.0.needs_initial.replace(false)
-            && let Some(id) = self.initial_target(tree, self.0.opening_last.get())
-        {
+        let initial = self.0.needs_initial.replace(false);
+        if initial && let Some(id) = self.initial_target(tree, self.0.opening_last.get()) {
             self.activate(id, false);
         }
+        initial
     }
     pub(super) fn selected_index(
         &self,

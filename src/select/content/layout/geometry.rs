@@ -26,6 +26,7 @@ pub(super) fn alignment_text(
     label: ElementId,
     painted: AnchorRect,
     popup_origin: (f64, f64),
+    scroll: f64,
 ) -> Option<AnchorRect> {
     let label = tree.node(label).ok()?;
     if !label.ancestors().all(LayoutNode::is_visible) {
@@ -39,7 +40,7 @@ pub(super) fn alignment_text(
     let origin = body.get_base().world_bounds();
     Some(AnchorRect {
         x: painted.x - origin.x0,
-        y: painted.y - origin.y0,
+        y: painted.y - origin.y0 - scroll,
         ..painted
     })
 }

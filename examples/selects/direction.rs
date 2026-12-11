@@ -3,7 +3,8 @@ use anyhow::{Context, ensure};
 use gfx_ui_shadcn::{
     direction::{Direction, DirectionProvider},
     gfx_ui::{
-        automation::AutomationScenario,
+        Command,
+        automation::{AutomationScenario, UiAutomation},
         build::{BuildContext, Widget},
         elements::{DynChildren, Rect},
         input::{Key, NamedKey},
@@ -46,15 +47,24 @@ struct Fixture {
 }
 
 fn profile(style: &str) -> anyhow::Result<Value> {
-    let profile: usize = std::env::var(PROFILE)?.parse()?;
-    let values: Vec<Value> = serde_json::from_str(include_str!(
-        "../../tests/fixtures/select-direction-browser.json"
-    ))?;
+    let name = std::env::var(PROFILE)?;
+    let (index, source) = if let Some(index) = name.strip_prefix("aligned-") {
+        (
+            index,
+            include_str!("../../tests/fixtures/select-aligned-direction-browser.json"),
+        )
+    } else {
+        (
+            name.as_str(),
+            include_str!("../../tests/fixtures/select-direction-browser.json"),
+        )
+    };
+    let values: Vec<Value> = serde_json::from_str(source)?;
     values
         .into_iter()
         .filter(|v| v["style"] == style)
-        .nth(profile)
-        .with_context(|| format!("unknown {style} Select direction profile {profile}"))
+        .nth(index.parse()?)
+        .with_context(|| format!("unknown {style} Select direction profile {name}"))
 }
 
 fn layout(value: &Value) -> LayoutDirection {
@@ -71,14 +81,28 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui_shadcn::gfx_ui::
         .push_with::<Fixture, _>(move |fixture, ctx| {
             let theme = Theme::new(Mode::Light, style);
             theme.motion.set(MotionPolicy::Instant);
-            fixture.behavior.configure(
-                ctx,
-                Some(&StateCell::new(if expected["behavior"] == "rtl" {
-                    Direction::Rtl
-                } else {
-                    Direction::Ltr
-                })),
-            )?;
+            let behavior = StateCell::new(if expected["behavior"] == "rtl" {
+                Direction::Rtl
+            } else {
+                Direction::Ltr
+            });
+            fixture.behavior.configure(ctx, Some(&behavior))?;
+            let aligned = expected["checkpoints"].is_array();
+            if aligned {
+                for (id, next) in [
+                    ("select-direction-ltr", Direction::Ltr),
+                    ("select-direction-rtl", Direction::Rtl),
+                ] {
+                    let behavior = behavior.clone();
+                    ctx.register_command(
+                        fixture.root.id(),
+                        &Command::new(id, "Set Select direction", move |_| {
+                            behavior.set_if_changed(next);
+                            Ok(())
+                        }),
+                    )?;
+                }
+            }
             fixture
                 .authored
                 .configure(ctx, layout(&expected["trigger"]))?;
@@ -88,7 +112,8 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui_shadcn::gfx_ui::
                 .width(px(520.))
                 .height(px(400.))
                 .color(theme.tokens.get_val().background);
-            let state = SelectState::new(Some("apple".to_owned()));
+            let long = expected["long"] == true;
+            let state = SelectState::new(Some(if long { "15" } else { "apple" }.to_owned()));
             state.modal.set(false);
             fixture.select.configure(ctx, &state, Default::default())?;
             let context = fixture.select.context();
@@ -102,11 +127,8 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui_shadcn::gfx_ui::
             fixture
                 .trigger
                 .position(absolute())
-                .inset_left(px(expected["triggerX"]
-                    .as_f64()
-                    .context("missing browser trigger x")?
-                    as f32))
-                .inset_top(px(60.))
+                .inset_left(px(expected["triggerX"].as_f64().unwrap_or(260.) as f32))
+                .inset_top(px(expected["top"].as_f64().unwrap_or(60.) as f32))
                 .width(px(120.));
             fixture.trigger.automation_id("direction-trigger");
             fixture
@@ -128,24 +150,35 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui_shadcn::gfx_ui::
                         align: Align::End,
                         ..Default::default()
                     },
-                    align_item_with_trigger: false,
+                    align_item_with_trigger: aligned,
                     layout_direction: Some(StateCell::new(layout(&expected["popup"]))),
                     ..Default::default()
                 },
                 move |content, _, context| {
                     content.popup_mut().automation_id("direction-popup");
-                    for (value, label) in [("apple", "Apple"), ("banana", "Banana")] {
+                    let items: Vec<_> = if long {
+                        (0..30)
+                            .map(|i| (i.to_string(), format!("Option {i}")))
+                            .collect()
+                    } else {
+                        [("apple", "Apple"), ("banana", "Banana")]
+                            .into_iter()
+                            .map(|(value, label)| (value.to_owned(), label.to_owned()))
+                            .collect()
+                    };
+                    for (value, label) in items {
                         let context = context.clone();
                         let theme = item_theme.clone();
                         content
                             .body_mut()
                             .handle()
                             .push_with::<SelectItem, _>(move |item, ctx: &mut BuildContext| {
+                                item.automation_id(format!("direction-{value}"));
                                 item.configure(
                                     ctx,
                                     &theme,
                                     &context,
-                                    SelectItemProps::new(value.to_owned(), label),
+                                    SelectItemProps::new(value, &label),
                                 )
                             })
                             .map_err(anyhow::Error::from)?;
@@ -169,6 +202,9 @@ pub fn scenario(style: &'static str) -> AutomationScenario {
             ui.find_by_id(trigger).await?.focus().await?;
             ui.press_key(Key::Named(NamedKey::ArrowDown)).await?;
             ui.wait_for_id("direction-popup").visible().await?;
+            if let Some(checkpoints) = expected["checkpoints"].as_array() {
+                return check_aligned(&ui, style, checkpoints).await;
+            }
             ui.wait_until_idle(Duration::from_secs(3)).await?;
             let snapshot = ui.semantics_snapshot().await?;
             let node = |id| {
@@ -206,4 +242,60 @@ pub fn scenario(style: &'static str) -> AutomationScenario {
             Ok(())
         },
     )
+}
+
+async fn check_aligned(
+    ui: &UiAutomation,
+    style: &str,
+    checkpoints: &[Value],
+) -> anyhow::Result<()> {
+    let mut identity = None;
+    let profile = std::env::var(PROFILE)?;
+    for (index, expected) in checkpoints.iter().enumerate() {
+        let direction = expected["behavior"].as_str().context("missing direction")?;
+        ui.invoke_command(format!("select-direction-{direction}"))
+            .await?;
+        ui.wait_until_idle(Duration::from_secs(3)).await?;
+        let snapshot = ui.semantics_snapshot().await?;
+        let popup = snapshot
+            .unique_node_by_automation_id("direction-popup")
+            .context("missing popup")?;
+        let trigger = snapshot
+            .unique_node_by_automation_id("direction-trigger")
+            .context("missing trigger")?;
+        ensure!(
+            *identity.get_or_insert(popup.id) == popup.id && trigger.expanded == Some(true),
+            "open Select remounted"
+        );
+        let focus = expected["focus"]
+            .as_str()
+            .context("missing focused option")?;
+        ensure!(
+            snapshot
+                .unique_node_by_automation_id(focus)
+                .is_some_and(|node| node.focused),
+            "{style}/{profile}/{index} lost focus on {focus}"
+        );
+        for (key, value) in [
+            ("x", popup.bounds.x),
+            ("y", popup.bounds.y),
+            ("width", popup.bounds.width),
+            ("height", popup.bounds.height),
+        ] {
+            let want = expected[key]
+                .as_f64()
+                .with_context(|| format!("missing browser metric {key}"))?
+                as f32;
+            ensure!(
+                (value - want).abs() < 0.6,
+                "{style}/{profile}/{index} {key} expected {want}, found {value}"
+            );
+        }
+        std::fs::create_dir_all("artifacts/select-direction")?;
+        ui.screenshot_full().await?.save(format!(
+            "artifacts/select-direction/native-{style}-{profile}-{index}.png"
+        ))?;
+    }
+    println!("{style} Select direction profile {profile} matches Chromium");
+    Ok(())
 }
