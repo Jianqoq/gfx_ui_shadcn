@@ -4,8 +4,8 @@ mod lifecycle;
 mod paint;
 mod touch;
 use super::{
-    SelectContext, SelectScrollContext, SelectScrollDownButton, SelectScrollUpButton, model::Model,
-    scroll::Scroll,
+    SelectContext, SelectFinalFocus, SelectScrollContext, SelectScrollDownButton,
+    SelectScrollUpButton, model::Model, scroll::Scroll,
 };
 use crate::{
     anchored::{Align, Side},
@@ -89,6 +89,7 @@ pub struct SelectContent<
     layout: layout::Layout,
     scroll: Scroll,
     lifecycle: Option<Rc<lifecycle::Lifecycle<T>>>,
+    final_focus: SelectFinalFocus,
     progress: StateCell<f32>,
     ready: StateCell<bool>,
 }
@@ -162,6 +163,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             layout,
             scroll,
             lifecycle: None,
+            final_focus: SelectFinalFocus::default(),
             progress: StateCell::new(0.),
             ready: StateCell::new(false),
         }))
@@ -180,6 +182,11 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
     }
     pub fn scroll_context(&self) -> SelectScrollContext {
         self.scroll.context()
+    }
+    /// Set the return-focus behavior for this popup. May be called inside the
+    /// content factory or updated on the retained popup.
+    pub fn set_final_focus(&mut self, final_focus: SelectFinalFocus) {
+        self.final_focus = final_focus;
     }
     pub fn configure(
         &mut self,
@@ -396,7 +403,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             }
         }
         if let Some(l) = &self.lifecycle {
-            l.sync(ctx, self.progress.get_val())?;
+            l.sync(ctx, self.progress.get_val(), &self.final_focus)?;
         }
         let changed = self.inner.before_compute_layout(ctx, visible)?;
         // Descendant preparation commits reactive styles and queued membership changes.
@@ -425,7 +432,11 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             model.set_popup_aligned(self.scroll.0.aligned.get().is_some());
         }
         if let Some(l) = &self.lifecycle {
-            l.sync(&mut ctx.build_context(), self.progress.get_val())?;
+            l.sync(
+                &mut ctx.build_context(),
+                self.progress.get_val(),
+                &self.final_focus,
+            )?;
             l.sample(self.progress.get_val());
             if let Some((id, visible)) = l.recover_focus(&ctx.build_context()) {
                 ctx.request_focus(id, visible);

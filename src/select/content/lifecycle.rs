@@ -1,5 +1,8 @@
 //! Focus, dismissal and completion belong to logical open state, independently of retained layout.
-use super::SelectContext;
+use super::{SelectContext, SelectFinalFocus};
+use crate::select::{
+    SelectFocusInteraction, SelectFocusTarget, final_focus::CloseFocus, model::Model,
+};
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::Rect,
@@ -54,8 +57,12 @@ impl<T: Clone + PartialEq + 'static> Lifecycle<T> {
             if !m.view().open.get_val() {
                 return Ok(());
             }
-            let reason = match e.event.source {
-                DismissSource::Escape => crate::select::SelectChangeReason::EscapeKey,
+            use crate::select::SelectChangeReason;
+            let (reason, focus) = match e.event.source {
+                DismissSource::Escape => (
+                    SelectChangeReason::EscapeKey,
+                    CloseFocus::new(Some(SelectFocusInteraction::Keyboard)),
+                ),
                 DismissSource::FocusOut { origin } => {
                     // The official Portal guards close keyboard exits; an ordinary scripted
                     // focus move out of the floating subtree only ends its typeahead session.
@@ -65,11 +72,20 @@ impl<T: Clone + PartialEq + 'static> Lifecycle<T> {
                         return Ok(());
                     }
                     m.reset_typing();
-                    crate::select::SelectChangeReason::FocusOut
+                    (
+                        SelectChangeReason::FocusOut,
+                        CloseFocus {
+                            interaction: Some(SelectFocusInteraction::Keyboard),
+                            forward_tab: true,
+                        },
+                    )
                 }
-                _ => crate::select::SelectChangeReason::OutsidePress,
+                _ => (
+                    SelectChangeReason::OutsidePress,
+                    CloseFocus::new(Some(SelectFocusInteraction::Pointer(e.pointer().device()))),
+                ),
             };
-            m.request_open(false, reason, None)?;
+            m.request_open_with_focus(false, reason, None, Some(focus))?;
             Ok(())
         });
         let c = result.context.clone();
@@ -98,7 +114,12 @@ impl<T: Clone + PartialEq + 'static> Lifecycle<T> {
         })?;
         Ok(result)
     }
-    pub fn sync(&self, ctx: &mut BuildContext, progress: f32) -> anyhow::Result<()> {
+    pub fn sync(
+        &self,
+        ctx: &mut BuildContext,
+        progress: f32,
+        final_focus: &SelectFinalFocus,
+    ) -> anyhow::Result<()> {
         let model = self.context.model().ok();
         let open = model.as_ref().is_some_and(|m| m.view().open.get_val()) && self.ready.get_val();
         if open {
@@ -156,7 +177,9 @@ impl<T: Clone + PartialEq + 'static> Lifecycle<T> {
                         .node(id)
                         .is_ok_and(|n| n.ancestors().any(|n| n.id() == self.popup))
                 });
-                let target = if focused.is_some() && !inside && focused != trigger {
+                let target = if !matches!(final_focus, SelectFinalFocus::Auto)
+                    || focused.is_some() && !inside && focused != trigger
+                {
                     FocusScopeReturnFocus::None
                 } else {
                     trigger
@@ -166,9 +189,47 @@ impl<T: Clone + PartialEq + 'static> Lifecycle<T> {
                 ctx.suspend_focus_scope(self.popup, target);
             }
             if progress == 0. && self.scope.take().is_some() {
+                if !matches!(final_focus, SelectFinalFocus::Auto)
+                    && let Some(model) = model.filter(|model| !model.view().open.get_val())
+                {
+                    self.resolve_final_focus(ctx, &model, final_focus)?;
+                }
                 ctx.deactivate_focus_scope(self.popup);
             }
         }
+        Ok(())
+    }
+    fn resolve_final_focus(
+        &self,
+        ctx: &mut BuildContext,
+        model: &Model<T>,
+        final_focus: &SelectFinalFocus,
+    ) -> anyhow::Result<()> {
+        let state = model.state()?;
+        let revision = state.open.revision();
+        let generation = model.generation();
+        let close = model.close_focus();
+        let target = final_focus.resolve(close.interaction);
+        // A resolver can publish a new open state or replace the Root. Forward Tab
+        // still calls the resolver, then preserves its already chosen destination.
+        if close.forward_tab
+            || self.context.model().is_err()
+            || model.generation() != generation
+            || state.open.revision() != revision
+        {
+            return Ok(());
+        }
+        let target = match target {
+            SelectFocusTarget::Preserve => FocusScopeReturnFocus::None,
+            SelectFocusTarget::Target(id) if ctx.tree.has_node(id) => {
+                FocusScopeReturnFocus::Target(id)
+            }
+            _ => model
+                .trigger_id()
+                .map(FocusScopeReturnFocus::Target)
+                .unwrap_or(FocusScopeReturnFocus::Previous),
+        };
+        ctx.suspend_focus_scope(self.popup, target);
         Ok(())
     }
     pub fn recover_focus(&self, ctx: &BuildContext) -> Option<(ElementId, bool)> {

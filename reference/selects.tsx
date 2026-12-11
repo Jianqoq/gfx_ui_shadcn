@@ -33,7 +33,26 @@ function Case({ spec, mode, directPortal = false }) {
   const props = spec.controlled ? { value } : { defaultValue: initial };
   const report = (kind, v, d) => { events.current.push({ kind, value: v, reason: d.reason }); refresh(x => x + 1); if ((kind === "value" && spec.cancelValue) || (kind === "open" && spec.cancelOpen)) d.cancel(); };
   const query = new URLSearchParams(location.search);
-  const content = <SelectContent data-testid={`${id}-content`} alignItemWithTrigger={query.get("align") !== "false"} align={query.get("position-align") === "end" ? "end" : undefined} alignOffset={Number(query.get("align-offset"))}>
+  const finalFocusMode = query.get("final-focus");
+  const finalTarget = React.useRef<HTMLElement | null>(null);
+  const [focusCalls, setFocusCalls] = React.useState<string[]>([]);
+  React.useLayoutEffect(() => {
+    finalTarget.current = document.querySelector('[data-testid="focus-before"]');
+  }, []);
+  let finalFocus: React.ComponentProps<typeof SelectContent>["finalFocus"];
+  if (finalFocusMode === "preserve") {
+    finalFocus = false;
+  } else if (finalFocusMode === "before") {
+    finalFocus = finalTarget;
+  } else if (finalFocusMode?.startsWith("resolve")) {
+    finalFocus = interaction => {
+      setFocusCalls(calls => [...calls, interaction]);
+      if (finalFocusMode === "resolve-auto") return true;
+      if (interaction === "keyboard") return finalTarget.current;
+      return document.querySelector<HTMLElement>('[data-testid="focus-after"]');
+    };
+  }
+  const content = <SelectContent data-testid={`${id}-content`} alignItemWithTrigger={query.get("align") !== "false"} align={query.get("position-align") === "end" ? "end" : undefined} alignOffset={Number(query.get("align-offset"))} finalFocus={finalFocus}>
         <SelectGroup data-testid={`${id}-group`}><SelectLabel data-testid={`${id}-label`}>Fruits</SelectLabel>{items.map(item => <SelectItem key={item.value} value={item.value} disabled={item.disabled} style={item.height === undefined ? undefined : { height: item.height }} data-testid={`${id}-${item.value}`}>{item.label}</SelectItem>)}<SelectSeparator data-testid={`${id}-separator`} /></SelectGroup>
       </SelectContent>;
   return <section data-testid={`${id}-case`} style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 8 }}>
@@ -43,7 +62,7 @@ function Case({ spec, mode, directPortal = false }) {
       <SelectTrigger data-testid={`${id}-trigger`} aria-label={spec.id} aria-invalid={spec.invalid || undefined} size={spec.size || "default"} style={{ width: 220 }}><SelectValue data-testid={`${id}-value`} placeholder="Choose fruit" /></SelectTrigger>
       {directPortal ? content : portal && <BaseSelect.Portal container={portal}>{content}</BaseSelect.Portal>}
     </Select>
-    <output data-testid={`${id}-state`} style={{ display: "none" }}>{JSON.stringify({ value, events: events.current, revision })}</output>
+    <output data-testid={`${id}-state`} style={{ display: "none" }}>{JSON.stringify({ value, events: events.current, revision, focusCalls })}</output>
   </section>;
 }
 export function Selects({ style, theme }) { const query = new URLSearchParams(location.search), name = query.get("case"), mode = query.get("mode"); if (query.has("mixed-form")) return <Forms style={style} theme={theme} />; if (query.has("form")) return <SelectForms style={style} theme={theme} />; if (query.has("accessibility")) return <SelectAccessibility style={style} theme={theme} />; if (query.has("removal")) return <SelectRemovals style={style} theme={theme} />; return <main style={{ display: "flex", width: 1040, minHeight: 1100 }}>{["light", "dark"].filter(m => !mode || m === mode).map(m => <div key={m} className={`style-${style} ${m === "dark" ? "dark" : ""}`} style={{ ...theme(m), width: 520, minHeight: 1100, padding: 24, background: "var(--background)", color: "var(--foreground)", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 20 }}>{query.get("focus") === "true" && <Button data-testid="focus-before">Before</Button>}{cases.filter(c => !name || c.id === name).map(c => <Case key={c.id} directPortal={query.get("focus") === "true"} spec={query.has("value") ? { ...c, value: query.get("value") || null } : c} mode={m} />)}{query.get("focus") === "true" && <Button data-testid="focus-after">After</Button>}</div>)}</main> }

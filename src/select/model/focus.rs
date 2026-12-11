@@ -1,5 +1,6 @@
 //! Focus transitions preserve source session/Portal policies without guessing from visibility.
 use super::*;
+use crate::select::SelectFocusInteraction;
 use gfx_ui::interaction::component_event::{FocusOrigin, Focused};
 fn contains(ctx: &BuildContext, root: Option<ElementId>, next: Option<ElementId>) -> bool {
     root.zip(next).is_some_and(|(root, id)| {
@@ -26,7 +27,12 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 let generation = self.generation();
                 // Base's reverse Portal guard first requests FocusOut, then its aligned
                 // trigger focus handler requests None using the pre-transition open state.
-                self.request_open(false, SelectChangeReason::FocusOut, None)?;
+                self.request_open_with_focus(
+                    false,
+                    SelectChangeReason::FocusOut,
+                    None,
+                    Some(CloseFocus::new(Some(SelectFocusInteraction::Keyboard))),
+                )?;
                 if aligned && self.0.alive.get() && self.generation() == generation {
                     self.request_open(false, SelectChangeReason::None, None)?;
                 }

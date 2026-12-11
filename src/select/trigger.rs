@@ -347,12 +347,15 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                 {
                     let open = m.state()?.open.get_val();
                     let generation = m.generation();
-                    let accepted = m.toggle_trigger(Some(ActivationSource::Pointer {
-                        x: e.event.x,
-                        y: e.event.y,
-                        button: MouseButton::Left,
-                        modifiers: e.event.modifiers,
-                    }))?;
+                    let accepted = m.toggle_pointer_trigger(
+                        ActivationSource::Pointer {
+                            x: e.event.x,
+                            y: e.event.y,
+                            button: MouseButton::Left,
+                            modifiers: e.event.modifiers,
+                        },
+                        e.pointer().device(),
+                    )?;
                     if accepted && !open && m.generation() == generation {
                         m.begin_pointer(true, None, e.event.y)?;
                     }

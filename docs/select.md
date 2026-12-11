@@ -159,6 +159,16 @@ the authored setting and closed that popup before it could remeasure. The handle
 the ready popup's effective side. Ordinary anchoring keeps its focus and can reposition on
 resize. Reopening recomputes the placement and restores resize dismissal if the item aligns.
 
+Use `popup.set_final_focus(SelectFinalFocus::Target(control.id()))` inside the native content
+factory to return to an authored focusable control. `Auto` follows the default trigger or previous
+focus policy. `Preserve` leaves focus where traversal or popup retirement placed it.
+`Resolve` selects a target after exit with an optional native pointer device or keyboard
+interaction. Dismissals and trigger toggles publish that interaction. Direct item presses
+and application-owned changes leave the floating interaction record untouched. A forward
+Tab still runs the resolver and keeps the destination chosen by traversal.
+The resolver is checked against the Root generation and committed open state before applying
+focus, so reopening or reconfiguring the Root during a callback retires the old request.
+
 The official item recipe uses actual `:focus` for paint, independently of its active navigation
 index. Native items now keep that real focus reading, including reconfiguration and retirement.
 The pixel regression first failed with white in the browser and accent gray in the native active
@@ -181,10 +191,12 @@ focus result. Earlier closed/palette reference cases retain their themed host.
   real windows, comparing value/open state and the complete callback sequence/reasons. Two more
   native cancellation scenarios assert no commit after capture cleanup. The aggregate is
   [native pointer interactions](screenshots/native-select-pointer-interactions.json).
-- `reference/capture-select-focus.mjs` captures 36 complete default-Portal sequences across
+- `reference/capture-select-focus.mjs` captures 50 complete default-Portal sequences across
   both styles, including disabled-item navigation, Enter/Space rejection, and resize with
-  selected-item alignment, ordinary anchoring and collision fallback. The native program
-  compares every checkpoint's open state, displayed value, focus owner and callback reasons.
+  selected-item alignment, ordinary anchoring and collision fallback. The authored focus
+  cases cover fixed and preserved targets, resolver input, and Tab departure. The native program
+  compares each checkpoint's open state, value, focus owner and callback reasons, including
+  resolver calls for the authored cases.
   The aggregate for the original 28 scenarios is
   [native focus interactions](screenshots/native-select-focus-interactions.json).
   `tools/check_select_focus_captures.py` compares 12 actual raster samples for focused versus

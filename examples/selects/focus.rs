@@ -2,7 +2,7 @@
 use anyhow::Context;
 use gfx_ui_shadcn::gfx_ui::{
     automation::{AutomationScenario, UiAutomation},
-    input::{Key, ModifiersState, NamedKey},
+    input::{Key, ModifiersState, MouseButton, NamedKey},
     semantics::AutomationValue,
 };
 use std::time::Duration;
@@ -38,6 +38,7 @@ async fn action(ui: &UiAutomation, action: &serde_json::Value) -> anyhow::Result
                 .click()
                 .await?;
         }
+        "outside" => ui.click((700., 450.), MouseButton::Left).await?,
         "wait" => std::thread::sleep(Duration::from_millis(action["ms"].as_u64().unwrap())),
         "resize" => {
             ui.resize_logical(
@@ -120,6 +121,26 @@ async fn run(ui: UiAutomation, style: &'static str) -> anyhow::Result<()> {
                 .with_context(|| format!("{name} step {index} focus"))?;
         }
         let snapshot = ui.semantics_snapshot().await?;
+        if let Some(expected_calls) = expected.get("focusCalls") {
+            let actual_focus = snapshot
+                .nodes
+                .iter()
+                .find(|node| node.focused)
+                .and_then(|node| node.automation_id.as_deref());
+            assert_eq!(
+                actual_focus,
+                expected["focused"].as_str(),
+                "{name} step {index} focus owner"
+            );
+            let output = snapshot
+                .unique_node_by_automation_id("focus-harness")
+                .context("missing final focus fixture output")?;
+            let Some(AutomationValue::Text(calls)) = &output.value else {
+                anyhow::bail!("missing final focus resolver history");
+            };
+            let calls: serde_json::Value = serde_json::from_str(calls)?;
+            assert_eq!(&calls, expected_calls, "{name} step {index} final focus");
+        }
         let trigger = snapshot
             .unique_node_by_automation_id("light-selected-trigger")
             .unwrap();

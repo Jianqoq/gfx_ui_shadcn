@@ -14,6 +14,7 @@ mod tests;
 mod typing;
 use super::{
     SelectChangeEvent, SelectChangeReason, SelectEvents, SelectSelection, SelectState,
+    final_focus::CloseFocus,
     transition::{ExitCompletion, Status, Transition},
 };
 use crate::bindings::Bindings;
@@ -75,6 +76,7 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     pub force_mount: StateCell<bool>,
     previous_open: Cell<bool>,
     opened_by_touch: Cell<bool>,
+    close_focus: Cell<CloseFocus>,
     opening_last: Cell<bool>,
     needs_initial: Cell<bool>,
     pub trigger: Cell<Option<ElementId>>,
@@ -169,6 +171,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             force_mount: StateCell::new(false),
             previous_open: Cell::new(false),
             opened_by_touch: Cell::new(false),
+            close_focus: Cell::default(),
             opening_last: Cell::new(false),
             needs_initial: Cell::new(false),
             trigger: Cell::new(None),
@@ -234,6 +237,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.reveal.set(None);
         self.0.focus_request.set(None);
         self.cancel_pointer();
+        self.0.close_focus.set(CloseFocus::default());
         self.0.gesture.replace(super::gesture::Gesture::default());
         self.0
             .generation
@@ -277,6 +281,8 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                     let open = open.get_val();
                     if was_open && !open {
                         m.0.opened_by_touch.set(false);
+                    } else if !was_open && open {
+                        m.0.close_focus.set(CloseFocus::default());
                     }
                     m.0.transition.observe(open, m.0.popup.get().is_some());
                     m.sync_open(open);
@@ -326,6 +332,9 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     }
     pub fn opened_by_touch(&self) -> bool {
         self.0.opened_by_touch.get()
+    }
+    pub fn close_focus(&self) -> CloseFocus {
+        self.0.close_focus.get()
     }
     pub(super) fn popup_status(&self) -> StateCell<Status> {
         self.0.transition.status()

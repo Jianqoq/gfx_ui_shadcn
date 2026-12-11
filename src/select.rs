@@ -11,6 +11,8 @@ pub use state::{
 };
 
 mod content;
+mod final_focus;
+pub use final_focus::{SelectFinalFocus, SelectFocusInteraction, SelectFocusTarget};
 mod gesture;
 mod item;
 mod model;

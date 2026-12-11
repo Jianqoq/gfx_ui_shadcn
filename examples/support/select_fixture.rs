@@ -48,6 +48,17 @@ impl Case {
         spec: &serde_json::Value,
         prefix: &str,
     ) -> gfx_ui_shadcn::gfx_ui::errors::Result<()> {
+        self.configure_with_final_focus(ctx, theme, spec, prefix, SelectFinalFocus::Auto)
+    }
+
+    pub fn configure_with_final_focus(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        spec: &serde_json::Value,
+        prefix: &str,
+        final_focus: SelectFinalFocus,
+    ) -> gfx_ui_shadcn::gfx_ui::errors::Result<()> {
         let name = spec["id"].as_str().unwrap();
         let id = format!("{prefix}-{name}");
         self.root
@@ -134,6 +145,7 @@ impl Case {
                 ..Default::default()
             },
             move |content, ctx, context| {
+                content.set_final_focus(final_focus.clone());
                 content
                     .popup_mut()
                     .automation_id(format!("{menu_id}-content"));

@@ -1,16 +1,26 @@
 use super::*;
-use crate::select::state::Proposal;
+use crate::select::{SelectFocusInteraction, state::Proposal};
+use gfx_ui::interaction::PointerDevice;
 impl<T: Clone + PartialEq + 'static> Model<T> {
     pub fn toggle_trigger(&self, source: Option<ActivationSource>) -> anyhow::Result<bool> {
-        self.toggle_trigger_for_device(source, false)
+        let interaction = matches!(source, Some(ActivationSource::Keyboard))
+            .then_some(SelectFocusInteraction::Keyboard);
+        self.toggle_trigger_with_input(source, interaction)
     }
     pub fn toggle_touch_trigger(&self, source: ActivationSource) -> anyhow::Result<bool> {
-        self.toggle_trigger_for_device(Some(source), true)
+        self.toggle_pointer_trigger(source, PointerDevice::Touch)
     }
-    fn toggle_trigger_for_device(
+    pub fn toggle_pointer_trigger(
+        &self,
+        source: ActivationSource,
+        device: PointerDevice,
+    ) -> anyhow::Result<bool> {
+        self.toggle_trigger_with_input(Some(source), Some(SelectFocusInteraction::Pointer(device)))
+    }
+    fn toggle_trigger_with_input(
         &self,
         source: Option<ActivationSource>,
-        touch: bool,
+        interaction: Option<SelectFocusInteraction>,
     ) -> anyhow::Result<bool> {
         let state = self.state()?;
         // Disabled/read-only blocks Trigger input in both directions. Dismiss/Escape and an
@@ -18,11 +28,11 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         if !state.available() {
             return Ok(false);
         }
-        self.request_open_for_device(
+        self.request_open_with_focus(
             !state.open.get_val(),
             SelectChangeReason::TriggerPress,
             source,
-            touch,
+            Some(CloseFocus::new(interaction)),
         )
     }
     pub fn request_open(
@@ -31,14 +41,14 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         reason: SelectChangeReason,
         source: Option<ActivationSource>,
     ) -> anyhow::Result<bool> {
-        self.request_open_for_device(next, reason, source, false)
+        self.request_open_with_focus(next, reason, source, None)
     }
-    fn request_open_for_device(
+    pub(in crate::select) fn request_open_with_focus(
         &self,
         next: bool,
         reason: SelectChangeReason,
         source: Option<ActivationSource>,
-        touch: bool,
+        floating_focus: Option<CloseFocus>,
     ) -> anyhow::Result<bool> {
         let state = self.state()?;
         if !self.0.alive.get() || (next && !state.available()) {
@@ -53,6 +63,14 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             .borrow()
             .as_ref()
             .and_then(|c| c.events.on_open_change.clone());
+        // The floating manager receives dismiss/navigation events even when the app
+        // vetoes them. Selection and direct programmatic requests bypass that emitter.
+        if !next
+            && state.open.get_val()
+            && let Some(focus) = floating_focus
+        {
+            self.0.close_focus.set(focus);
+        }
         let mut event = SelectChangeEvent::new(reason, source);
         if let Some(f) = callback {
             f(next, &mut event)?;
@@ -68,7 +86,11 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.command.set(command.wrapping_add(1));
         if next {
             // Positioning belongs to the accepted opening, including delayed controlled opens.
-            self.0.opened_by_touch.set(touch);
+            self.0
+                .opened_by_touch
+                .set(floating_focus.is_some_and(|focus| {
+                    focus.interaction == Some(SelectFocusInteraction::Pointer(PointerDevice::Touch))
+                }));
         }
         if !state.controlled_open && state.open.revision() == revision {
             state.open.set(next);

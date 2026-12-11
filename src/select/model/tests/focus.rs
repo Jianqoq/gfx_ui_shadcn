@@ -1,6 +1,41 @@
 use super::*;
 
 #[test]
+fn controlled_final_focus_uses_the_dispatched_close_until_a_new_opening() {
+    use crate::select::SelectFocusInteraction;
+    use gfx_ui::interaction::PointerDevice;
+
+    with_build_context(|ctx| {
+        let host = Host::build(ctx).unwrap();
+        let m = Model::new(ctx, host.root.as_ref()).unwrap();
+        let open = StateCell::new(true);
+        let state = SelectState::new(Some("banana".to_owned())).with_controlled_open(open.clone());
+        m.configure(ctx, &state, SelectEvents::default()).unwrap();
+        let interaction = Some(SelectFocusInteraction::Pointer(PointerDevice::Touch));
+        assert!(
+            m.request_open_with_focus(
+                false,
+                SelectChangeReason::OutsidePress,
+                None,
+                Some(CloseFocus::new(interaction)),
+            )
+            .unwrap()
+        );
+        assert!(m.view().open.get_val());
+        open.set(false);
+        assert_eq!(m.close_focus().interaction, interaction);
+
+        open.set(true);
+        assert!(
+            m.request_open(false, SelectChangeReason::ItemPress, None)
+                .unwrap()
+        );
+        open.set(false);
+        assert_eq!(m.close_focus().interaction, None);
+    });
+}
+
+#[test]
 fn controlled_touch_opening_keeps_its_placement_until_the_committed_close() {
     use gfx_ui::input::MouseButton;
 
