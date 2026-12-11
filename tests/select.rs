@@ -128,6 +128,62 @@ fn groups_label_their_actual_native_group_and_separator_preserves_the_source_spa
 }
 
 #[test]
+fn rejected_group_label_cannot_replace_the_committed_accessible_name() {
+    use gfx_ui_shadcn::{
+        gfx_ui::{layout::StyleExt, prelude::*},
+        select::{SelectGroup, SelectLabel},
+        theme::Theme,
+    };
+
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut group = SelectGroup::build(ctx).unwrap();
+        group.width(px(220.)).automation_id("group");
+        let scope = group.context();
+        let setup_scope = scope.clone();
+        let palette = theme.clone();
+        group
+            .root
+            .handle()
+            .push_with::<SelectLabel, _>(move |label, ctx| {
+                label.automation_id("committed");
+                label.configure(ctx, &palette, &setup_scope, "Committed label")
+            })
+            .unwrap();
+
+        let bounds = (220., 160.);
+        let initial = frames::idle(group.as_mut(), ctx, bounds).unwrap();
+        let label = initial
+            .unique_node_by_automation_id("committed")
+            .unwrap()
+            .id;
+        assert_eq!(
+            initial
+                .unique_node_by_automation_id("group")
+                .unwrap()
+                .labelled_by,
+            vec![label]
+        );
+
+        let mut candidate_host = DynChildren::build(ctx).unwrap();
+        candidate_host
+            .handle()
+            .push_with::<SelectLabel, _>(move |candidate, ctx| {
+                candidate.configure(ctx, &theme, &scope, "Rejected label")?;
+                Err(anyhow::anyhow!("reject the configured GroupLabel candidate").into())
+            })
+            .unwrap();
+        assert!(frames::idle(candidate_host.as_mut(), ctx, bounds).is_err());
+
+        let restored = frames::idle(group.as_mut(), ctx, bounds).unwrap();
+        let group = restored.unique_node_by_automation_id("group").unwrap();
+        assert_eq!(group.labelled_by, vec![label]);
+        let label = restored.unique_node_by_automation_id("committed").unwrap();
+        assert_eq!(label.name.as_deref(), Some("Committed label"));
+    });
+}
+
+#[test]
 fn retained_popup_matches_real_browser_alignment_and_becomes_inert_after_close() {
     use gfx_ui_shadcn::{
         gfx_ui::{layout::StyleExt, prelude::*},

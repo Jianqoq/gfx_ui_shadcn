@@ -758,6 +758,36 @@ the Select. All 136 states in eight Windows DX12 profiles match the correspondin
 Chromium behavior. The source metadata tests also verify collision flips, retired
 side state, and a popup closed by a reentrant layout-offset callback.
 
+### Authored Group and GroupLabel roots
+
+`SelectGroupWithRoot<W>` places the Group role and source slot on the supplied
+widget. `SelectLabelWithRoot<W>` applies the GroupLabel recipe to its supplied
+root. Its laid-out text children supply the native label reference text, including
+live text changes. Both use `SelectGroupPartProps` for source element identity
+and reactive data attributes. The standard `SelectGroup` and `SelectLabel` keep
+their existing interfaces.
+
+GroupLabel can use an explicit `SelectGroupContext` or resolve the nearest Group
+from committed native ancestry. The most recently mounted or reassociated label
+owns that Group's reference. Removing an inactive label leaves the current
+reference in place. Removing the active label withdraws the reference until a new
+label joins the Group. A nested Group owns its own reference. These cases follow
+the pinned Base GroupLabel effect and the browser's resolution of its target ID.
+
+Previously Label configuration wrote the reference before its candidate was
+committed. The failed-first regression reproduced a lost accessible relationship
+when a dynamic factory rejected the new label. Association now happens during
+preparation of the committed subtree and native retirement withdraws only the
+label's own relationship.
+
+Run `node reference/capture-select-authored-group.mjs` to refresh the pinned
+Chromium comparison. Run the Windows Release DX12 `select_authored_group` example
+with `SHADCN_CAPTURE=1`, `SHADCN_STYLE=nova|vega` and `SHADCN_MODE=light|dark`.
+The scenario compares nested and rich label geometry, live names, and label
+mount and removal behavior. Windows DX12 matches all 36 states across the four
+Nova and Vega light/dark profiles. Windows UI Automation exposes the expected
+Group role and initial accessible name for both Groups in all four profiles.
+
 ## Native accessibility, Field wiring and committed part ownership
 
 Trigger now declares a ListBox popup kind and exposes the current List as its controlled target

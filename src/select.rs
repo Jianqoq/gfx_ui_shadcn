@@ -46,7 +46,10 @@ pub use trigger::{
 };
 
 mod parts;
-pub use parts::{SelectGroup, SelectGroupContext, SelectLabel, SelectSeparator};
+pub use parts::{
+    SelectGroup, SelectGroupContext, SelectGroupPartProps, SelectGroupWithRoot, SelectLabel,
+    SelectLabelWithRoot, SelectSeparator,
+};
 
 fn accepts_enter(native_button: bool, modifiers: ModifiersState) -> bool {
     // Native button clicks follow the browser's default action. A custom source element
