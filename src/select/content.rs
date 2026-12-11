@@ -199,18 +199,18 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         self.published = false;
         self.layout.configure(props)?;
         let view = model.view();
-        let open = view.open.clone();
         let align_trigger = if self.layout.props.align_item_with_trigger {
             "true"
         } else {
             "false"
         };
+        let popup_status = model.popup_status();
         let source_position = self.layout.source_position.clone();
         let attributes = self.bindings.value(
-            [open.dependency(), source_position.dependency()],
+            [popup_status.dependency(), source_position.dependency()],
             move || {
                 let (side, align) = source_position.get_val();
-                Attributes::default()
+                let attributes = Attributes::default()
                     .with("slot", "select-content")
                     .with("align-trigger", align_trigger)
                     .with(
@@ -232,8 +232,8 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                             Align::Center => "center",
                             Align::End => "end",
                         },
-                    )
-                    .with(if open.get_val() { "open" } else { "closed" }, "")
+                    );
+                popup_status.get_val().apply(attributes)
             },
         );
         self.source.bind(ctx, attributes.as_state())?;

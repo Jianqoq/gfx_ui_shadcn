@@ -200,8 +200,10 @@ impl<T: Clone + PartialEq + 'static> Lifecycle<T> {
             return;
         };
         let open = model.view().open.get_val();
-        let completed = (open && self.ready.get_val() && progress == 1.)
-            || (!open && self.had_open.get() && progress == 0.);
+        let ready = self.ready.get_val();
+        model.sample_popup_phase(self.popup, ready, progress);
+        let completed =
+            (open && ready && progress == 1.) || (!open && self.had_open.get() && progress == 0.);
         if completed
             && self.reported.replace(Some(open)) != Some(open)
             && let Err(error) = model.complete(open)

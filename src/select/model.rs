@@ -11,6 +11,7 @@ mod reconcile;
 mod selection;
 #[cfg(test)]
 mod tests;
+mod transition;
 mod typing;
 use super::{SelectChangeEvent, SelectChangeReason, SelectEvents, SelectSelection, SelectState};
 use crate::bindings::Bindings;
@@ -58,6 +59,7 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     epoch: Cell<u64>,
     prepared: Cell<Option<(u64, u64, u64)>>,
     pub view: View,
+    transition: transition::Transition,
     pub active: StateCell<Option<ElementId>>,
     active_slot: Cell<Option<usize>>,
     registrations: RefCell<Vec<Weak<node::Entry<T>>>>,
@@ -150,6 +152,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             epoch: Cell::new(0),
             prepared: Cell::new(None),
             view: View::default(),
+            transition: transition::Transition::new(ctx, root.id())?,
             active: StateCell::new(None),
             active_slot: Cell::new(None),
             registrations: RefCell::default(),
@@ -235,6 +238,9 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             state: state.clone(),
             events,
         }));
+        if old.is_none() {
+            self.0.transition.initialize(state.open.get_val());
+        }
         drop(old);
         self.0
             .fieldset
@@ -262,7 +268,9 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             self.0.bindings.watch(source, move |v| {
                 target.set_if_changed(v);
                 if let Ok(m) = weak.model() {
-                    m.sync_open(m.view().open.get_val());
+                    let open = m.view().open.get_val();
+                    m.0.transition.observe(open, m.0.popup.get().is_some());
+                    m.sync_open(open);
                     if !m.state().is_ok_and(|s| s.available()) {
                         m.cancel_pointer();
                     }
@@ -331,6 +339,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         // withdraw their interaction and visible state as well as releasing callbacks.
         self.0.view.disabled.set(true);
         self.0.view.open.set(false);
+        self.0.transition.reset();
         self.0.view.text.set(String::new());
         self.0.view.empty.set(true);
         self.0.view.popup_focus_visible.set(false);

@@ -494,6 +494,15 @@ restores its anchored side after close. If selected-item alignment falls back at
 edge, the marker reports the resolved anchored side even with `data-align-trigger="true"`.
 `data-align-trigger` continues to reflect the caller's configuration.
 
+The Select root publishes Popup's logical open state together with its transition phase.
+Previously Popup published only open and closed, so authored selectors for
+`data-starting-style` and `data-ending-style` could never match. A fresh opening keeps the
+starting marker through its first prepared frame, including when the Popup mounts lazily.
+An initially open root starts without a phase marker. Closing exposes the ending marker
+until the current Popup's retained Motion exit completes. Reopening that Popup carries the
+ending marker through the first open frame, then clears it on the next frame callback.
+Popup replacement preserves the root cycle. Only the registered Popup can complete its exit.
+
 A retained closed Popup keeps its source children available for typeahead measurement,
 matching the browser's force-mounted popup. Each scroll arrow has its own source presence
 and only participates when its retained viewport exposes that arrow. Trigger's Base
@@ -503,6 +512,9 @@ Run `node reference/check-select-source-parts.mjs` for the Nova and Vega browser
 The native `select_source_parts_follow_the_browser_structure_and_live_state` regression
 checks source parents, portal ownership, all nine markers, closed/open transitions, value
 changes, arrow presence, live placement flips and the selected-alignment fallback.
+The same Chromium matrix checks the starting marker, retained exit, reversal and default
+open mounting. The native close-start regression also checks those markers on the actual
+retained Popup while sampling its existing Motion binding.
 The Windows DX12 comparison also passed across 24 joined-trigger and rich-option windows
 in Nova and Vega, including both orientations of Button Group and both popup alignment modes.
 

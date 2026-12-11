@@ -25,6 +25,11 @@ try {
   const attribute = async (node, name, value) =>
     assert.equal(await node.getAttribute(`data-${name}`), value, name)
   const frames = () => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+  const publishPopupOpen = open => page.evaluate(open => {
+    document.dispatchEvent(new CustomEvent("select-fixture-open", { detail: open }))
+    const popup = document.querySelector("[data-slot=select-content]")
+    return ["open", "closed", "starting-style", "ending-style"].filter(a => popup?.hasAttribute(`data-${a}`))
+  }, open)
   const placeTrigger = (mode, name, y, x = 120) => page.getByTestId(`${mode}-${name}-case`).evaluate((node, { x, y }) => {
     document.documentElement.style.overflow = "hidden"
     Object.assign(node.style, { position: "absolute", left: `${x}px`, top: `${y - 24}px` })
@@ -110,6 +115,32 @@ try {
     await show("readonly")
     await frames()
     await attribute(slot("trigger"), "readonly", "")
+
+    await show("selected", { "popup-phases": "" })
+    await slot("trigger").focus()
+    await slot("content").waitFor({ state: "attached" })
+    await page.addStyleTag({ content: `
+      @keyframes select-fixture-hold-exit { to { opacity: .2 } }
+      [data-slot=select-content][data-closed][data-ending-style] {
+        animation: select-fixture-hold-exit 100s linear both !important;
+      }
+    ` })
+    const restingOpen = page.locator("[data-slot=select-content][data-open]:not([data-starting-style]):not([data-ending-style])")
+    assert.deepEqual(await publishPopupOpen(true), ["open", "starting-style"])
+    await restingOpen.waitFor()
+    assert.deepEqual(await publishPopupOpen(false), ["closed", "ending-style"])
+    assert.deepEqual(await publishPopupOpen(true), ["open", "ending-style"])
+    await restingOpen.waitFor()
+    assert.deepEqual(await publishPopupOpen(false), ["closed", "ending-style"])
+    await slot("content").evaluate(popup => popup.getAnimations().forEach(animation => animation.finish()))
+    await page.locator("[data-slot=select-content][data-closed]:not([data-ending-style])").waitFor({ state: "attached" })
+    assert.deepEqual(await publishPopupOpen(true), ["open", "starting-style"])
+
+    await show("selected", { "popup-phases": "", "initial-open": "true", align: "true" })
+    await restingOpen.waitFor()
+    assert.deepEqual(JSON.parse(await page.getByTestId("initial-popup-phase").textContent()), ["open"])
+    assert.deepEqual(await publishPopupOpen(false), ["closed", "ending-style"])
+    await page.waitForFunction(() => !document.querySelector("[data-slot=select-content][data-ending-style]"))
   }
   console.log(`Nine Select parts and live attributes verified in four Chromium ${await browser.version()} scenes`)
 } finally {

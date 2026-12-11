@@ -1,10 +1,12 @@
 //! Drive the real retained popup through close-start, without sleeps or a test-only animation API.
 use super::*;
+use crate::data::Reading;
 use crate::select::{
     Select, SelectEvents, SelectItem, SelectItemProps, SelectState, SelectTrigger,
     SelectTriggerProps, SelectValue,
 };
 use crate::test_frames as frames;
+use gfx_ui::testing::settled_semantic_snapshot;
 use std::cell::RefCell;
 #[component(hierarchy:root {select trigger})]
 struct Host {
@@ -17,6 +19,12 @@ struct Host {
 }
 #[test]
 fn a_retained_normal_popup_keeps_its_placement_at_the_start_of_exit() {
+    for initially_open in [false, true] {
+        check_popup_open_close_and_reversal(initially_open);
+    }
+}
+
+fn check_popup_open_close_and_reversal(initially_open: bool) {
     gfx_ui::testing::with_build_context(|ctx| {
         ctx.font_system
             .db_mut()
@@ -26,6 +34,7 @@ fn a_retained_normal_popup_keeps_its_placement_at_the_start_of_exit() {
         let theme = Theme::default();
         theme.motion.set(MotionPolicy::Instant);
         let state = SelectState::new(Some("apple".to_owned()));
+        state.open.set(initially_open);
         host.select
             .configure(ctx, &state, SelectEvents::default())
             .unwrap();
@@ -55,8 +64,10 @@ fn a_retained_normal_popup_keeps_its_placement_at_the_start_of_exit() {
                 },
                 move |content, _ctx, c| {
                     captured.replace(Some((
+                        content.popup_id(),
                         content.layout.matrix.clone(),
                         content.progress.clone(),
+                        content.ready.clone(),
                     )));
                     let palette = palette.clone();
                     let c = c.clone();
@@ -77,8 +88,32 @@ fn a_retained_normal_popup_keeps_its_placement_at_the_start_of_exit() {
             )
             .unwrap();
         state.open.set(true);
+        let source = Reading::new(ctx, Rc::downgrade(&host.get_base().get_redraw_signal()));
+        let viewport = (760., 640.);
+        // The lazy factory and Trigger measurement can span separate frames. Inspect the
+        // first ready frame, before its queued callback can clear the starting marker.
+        for _ in 0..64 {
+            settled_semantic_snapshot(host.as_mut(), ctx, viewport).unwrap();
+            if paint
+                .borrow()
+                .as_ref()
+                .is_some_and(|(_, _, _, ready)| ready.get_val())
+            {
+                break;
+            }
+        }
+        let (popup, matrix, progress, ready) =
+            paint.borrow().clone().expect("the lazy Popup committed");
+        assert!(ready.get_val(), "the lazy Popup completed its first layout");
+        assert!(source.contains(ctx, popup, "open"));
+        assert_eq!(
+            source.contains(ctx, popup, "starting-style"),
+            !initially_open
+        );
+        assert!(!source.contains(ctx, popup, "ending-style"));
+        settled_semantic_snapshot(host.as_mut(), ctx, viewport).unwrap();
+        assert!(!source.contains(ctx, popup, "starting-style"));
         frames::idle(host.as_mut(), ctx, (760., 640.)).unwrap();
-        let (matrix, progress) = paint.borrow().clone().unwrap();
         let opened = matrix.get_val();
         assert_eq!(progress.get_val(), 1.);
         assert!(opened.as_coeffs()[4] > 50.);
@@ -86,6 +121,9 @@ fn a_retained_normal_popup_keeps_its_placement_at_the_start_of_exit() {
             .motion
             .set(MotionPolicy::Animated(Duration::from_millis(100)));
         state.open.set(false);
+        assert!(source.contains(ctx, popup, "closed"));
+        assert!(source.contains(ctx, popup, "ending-style"));
+        assert!(!source.contains(ctx, popup, "starting-style"));
         frames::idle(host.as_mut(), ctx, (760., 640.)).unwrap();
         assert_eq!(
             progress.get_val(),
@@ -97,9 +135,22 @@ fn a_retained_normal_popup_keeps_its_placement_at_the_start_of_exit() {
             opened,
             "exit paint must not jump to the neutral owner's origin"
         );
+        state.open.set(true);
+        assert!(source.contains(ctx, popup, "open"));
+        assert!(source.contains(ctx, popup, "ending-style"));
+        assert!(!source.contains(ctx, popup, "starting-style"));
+        frames::idle(host.as_mut(), ctx, viewport).unwrap();
+        assert!(!source.contains(ctx, popup, "ending-style"));
+        state.open.set(false);
+        assert!(source.contains(ctx, popup, "ending-style"));
         theme.motion.set(MotionPolicy::Instant);
         frames::idle(host.as_mut(), ctx, (760., 640.)).unwrap();
         assert_eq!(progress.get_val(), 0.);
+        assert!(source.contains(ctx, popup, "closed"));
+        assert!(!source.contains(ctx, popup, "ending-style"));
+        state.open.set(true);
+        settled_semantic_snapshot(host.as_mut(), ctx, viewport).unwrap();
+        assert!(source.contains(ctx, popup, "starting-style"));
     });
 }
 
