@@ -25,6 +25,10 @@ try {
   const attribute = async (node, name, value) =>
     assert.equal(await node.getAttribute(`data-${name}`), value, name)
   const frames = () => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+  const placeTrigger = (mode, name, y, x = 120) => page.getByTestId(`${mode}-${name}-case`).evaluate((node, { x, y }) => {
+    document.documentElement.style.overflow = "hidden"
+    Object.assign(node.style, { position: "absolute", left: `${x}px`, top: `${y - 24}px` })
+  }, { x, y })
 
   for (const style of ["nova", "vega"]) for (const mode of ["light", "dark"]) {
     const show = async (name, props = {}) => {
@@ -60,17 +64,47 @@ try {
     await attribute(slot("trigger"), "popup-open", null)
     await attribute(slot("content"), "closed", "")
 
+    await show("selected", { align: "false", "position-align": "end", "align-offset": "48" })
+    await placeTrigger(mode, "selected", 140)
+    await slot("trigger").focus()
+    await slot("content").waitFor({ state: "attached" })
+    await attribute(slot("content"), "side", "bottom")
+    await attribute(slot("content"), "align", "end")
+    await page.keyboard.press("ArrowDown")
+    await page.locator('[data-slot=select-content][data-open][data-side=bottom][data-align=end]').waitFor()
+    await placeTrigger(mode, "selected", 850)
+    await page.locator('[data-slot=select-content][data-open][data-side=top][data-align=end]').waitFor()
+    await placeTrigger(mode, "selected", 850, 20)
+    await page.locator('[data-slot=select-content][data-open][data-side=top][data-align=start]').waitFor()
+    await page.keyboard.press("Escape")
+    await slot("content").waitFor({ state: "hidden" })
+    await attribute(slot("content"), "side", "top")
+    await attribute(slot("content"), "align", "start")
+
     await show("scroll", { value: "option-25" })
     await slot("trigger").press("ArrowDown")
     await slot("content").waitFor()
     await attribute(slot("trigger"), "size", "default")
     await attribute(slot("content"), "align-trigger", "true")
+    await attribute(slot("content"), "side", "none")
+    await attribute(slot("content"), "align", "center")
     for (const direction of ["up", "down"]) {
       const arrow = slot("content").locator(`:scope > [data-slot=select-scroll-${direction}-button]`)
       await arrow.waitFor()
       await attribute(arrow, "direction", direction)
       await attribute(arrow, "visible", "")
     }
+    await page.keyboard.press("Escape")
+    await slot("content").waitFor({ state: "hidden" })
+    await attribute(slot("content"), "side", "bottom")
+
+    await show("selected", { "position-align": "end" })
+    await placeTrigger(mode, "selected", 8)
+    await slot("trigger").focus()
+    await page.keyboard.press("ArrowDown")
+    await page.locator('[data-slot=select-content][data-open][data-side=bottom][data-align=end]').waitFor()
+    await attribute(slot("content"), "align-trigger", "true")
+
     await show("disabled")
     await attribute(slot("trigger"), "disabled", "")
     await show("readonly")

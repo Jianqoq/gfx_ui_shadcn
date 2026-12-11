@@ -1,10 +1,11 @@
 use super::*;
 use crate::{
+    anchored::{Align, Position},
     data::{Attributes, DataAttributes, Reading},
     select::{SelectGroup, SelectLabel, SelectSelection, SelectSeparator, SelectSize},
 };
-use gfx_ui::ids::ElementId;
 use gfx_ui::var::State;
+use gfx_ui::{ids::ElementId, lib::taffy::LengthPercentageAuto};
 
 #[component(hierarchy:group {label item separator})]
 struct Group {
@@ -42,6 +43,12 @@ struct PopupParts {
 
 #[test]
 fn select_source_parts_follow_the_browser_structure_and_live_state() {
+    for align_item_with_trigger in [false, true] {
+        check_source_parts(align_item_with_trigger);
+    }
+}
+
+fn check_source_parts(align_item_with_trigger: bool) {
     gfx_ui::testing::with_build_context(|ctx| {
         ctx.font_system
             .db_mut()
@@ -55,7 +62,14 @@ fn select_source_parts_follow_the_browser_structure_and_live_state() {
             .configure(ctx, &state, SelectEvents::default())
             .unwrap();
         let owner = host.select.context();
-        host.trigger.width(px(180.)).height(px(28.));
+        let trigger_left = StateCell::new(LengthPercentageAuto::length(120.));
+        let trigger_top = StateCell::new(LengthPercentageAuto::length(140.));
+        host.trigger
+            .width(px(180.))
+            .height(px(28.))
+            .position(absolute())
+            .inset_left(&trigger_left)
+            .inset_top(&trigger_top);
         host.trigger
             .configure(
                 ctx,
@@ -80,8 +94,14 @@ fn select_source_parts_follow_the_browser_structure_and_live_state() {
                 ctx,
                 &theme,
                 SelectContentProps {
-                    align_item_with_trigger: false,
-                    ..Default::default()
+                    position: Position {
+                        align: Align::End,
+                        align_offset: 48.,
+                        ..Position::default()
+                    },
+                    align_item_with_trigger,
+                    viewport: Some(StateCell::new((540., 360.))),
+                    ..SelectContentProps::default()
                 },
                 move |content, ctx, owner| {
                     let body = content.body_mut();
@@ -147,7 +167,18 @@ fn select_source_parts_follow_the_browser_structure_and_live_state() {
         assert_eq!(reading.source_parent(ctx, group).unwrap(), Some(list));
         assert_eq!(reading.source_parent(ctx, popup).unwrap(), None);
         assert!(reading.matches(ctx, trigger, "size", "sm"));
-        assert!(reading.matches(ctx, popup, "align-trigger", "false"));
+        assert!(reading.matches(
+            ctx,
+            popup,
+            "align-trigger",
+            if align_item_with_trigger {
+                "true"
+            } else {
+                "false"
+            }
+        ));
+        assert!(reading.matches(ctx, popup, "side", "bottom"));
+        assert!(reading.matches(ctx, popup, "align", "end"));
         assert!(reading.matches(ctx, sep, "orientation", "horizontal"));
         assert!(reading.contains(ctx, trigger, "placeholder"));
         assert!(reading.contains(ctx, value, "placeholder"));
@@ -173,9 +204,43 @@ fn select_source_parts_follow_the_browser_structure_and_live_state() {
         assert!(reading.contains(ctx, trigger, "popup-open"));
         assert!(reading.contains(ctx, trigger, "pressed"));
         assert!(reading.contains(ctx, popup, "open"));
+        let open_side = if align_item_with_trigger {
+            "none"
+        } else {
+            "bottom"
+        };
+        assert!(reading.matches(ctx, popup, "side", open_side));
+        assert!(reading.matches(ctx, popup, "align", "end"));
         assert!(!reading.contains(ctx, popup, "closed"));
         assert!(!reading.contains(ctx, trigger, "disabled"));
         assert!(!reading.contains(ctx, trigger, "readonly"));
+
+        if align_item_with_trigger {
+            state.open.set(false);
+            frames::idle(host.as_mut(), ctx, (540., 360.)).unwrap();
+            assert!(reading.matches(ctx, popup, "side", "bottom"));
+        }
+        // An already-open ordinary popup flips live. A fresh selected-alignment popup
+        // falls back to ordinary positioning this close to the viewport edge.
+        trigger_top.set(LengthPercentageAuto::length(324.));
+        if align_item_with_trigger {
+            frames::idle(host.as_mut(), ctx, (540., 360.)).unwrap();
+        }
+        state.open.set(true);
+        frames::idle(host.as_mut(), ctx, (540., 360.)).unwrap();
+        let anchor = owner.model().unwrap().anchor().unwrap();
+        assert_eq!(anchor.y, 324.);
+        assert_eq!(
+            reading.value(ctx, popup, "side").as_deref(),
+            Some("top"),
+            "selected alignment: {align_item_with_trigger}, trigger: {anchor:?}"
+        );
+        assert!(reading.matches(ctx, popup, "align", "end"));
+        trigger_left.set(LengthPercentageAuto::length(20.));
+        frames::idle(host.as_mut(), ctx, (540., 360.)).unwrap();
+        assert_eq!(owner.model().unwrap().anchor().unwrap().x, 20.);
+        assert!(reading.matches(ctx, popup, "side", "top"));
+        assert_eq!(reading.value(ctx, popup, "align").as_deref(), Some("start"));
 
         let authored = State::new(Attributes::default().with("slot", "authored-value"));
         host.trigger.content().configure(ctx, &authored).unwrap();
@@ -200,6 +265,8 @@ fn select_source_parts_follow_the_browser_structure_and_live_state() {
         state.open.set(false);
         frames::idle(host.as_mut(), ctx, (540., 360.)).unwrap();
         assert!(reading.contains(ctx, popup, "closed"));
+        assert!(reading.matches(ctx, popup, "side", "top"));
+        assert!(reading.matches(ctx, popup, "align", "start"));
         assert!(!reading.contains(ctx, trigger, "popup-open"));
         assert!(!reading.contains(ctx, trigger, "pressed"));
     });

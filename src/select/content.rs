@@ -7,6 +7,7 @@ use super::{
     scroll::Scroll,
 };
 use crate::{
+    anchored::{Align, Side},
     bindings::Bindings,
     data::{Attributes, Provider},
     owner::Owner,
@@ -199,17 +200,42 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         self.layout.configure(props)?;
         let view = model.view();
         let open = view.open.clone();
-        let align = if self.layout.props.align_item_with_trigger {
+        let align_trigger = if self.layout.props.align_item_with_trigger {
             "true"
         } else {
             "false"
         };
-        let attributes = self.bindings.value([open.dependency()], move || {
-            Attributes::default()
-                .with("slot", "select-content")
-                .with("align-trigger", align)
-                .with(if open.get_val() { "open" } else { "closed" }, "")
-        });
+        let source_position = self.layout.source_position.clone();
+        let attributes = self.bindings.value(
+            [open.dependency(), source_position.dependency()],
+            move || {
+                let (side, align) = source_position.get_val();
+                Attributes::default()
+                    .with("slot", "select-content")
+                    .with("align-trigger", align_trigger)
+                    .with(
+                        "side",
+                        match side {
+                            None => "none",
+                            Some(Side::Top) => "top",
+                            Some(Side::Right) => "right",
+                            Some(Side::Bottom) => "bottom",
+                            Some(Side::Left) => "left",
+                            Some(Side::InlineStart) => "inline-start",
+                            Some(Side::InlineEnd) => "inline-end",
+                        },
+                    )
+                    .with(
+                        "align",
+                        match align {
+                            Align::Start => "start",
+                            Align::Center => "center",
+                            Align::End => "end",
+                        },
+                    )
+                    .with(if open.get_val() { "open" } else { "closed" }, "")
+            },
+        );
         self.source.bind(ctx, attributes.as_state())?;
         let list_semantics = self.inner.list.semantics_handle();
         self.bindings.watch(&view.multiple, move |multiple| {

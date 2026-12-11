@@ -7,7 +7,7 @@ use crate::select::{
     scroll::Scroll,
 };
 use crate::{
-    anchored::{self, AnchorRect, Placement, Side},
+    anchored::{self, Align, AnchorRect, Placement, Side},
     bindings::Bindings,
     direction::{Direction, DirectionReading, use_direction},
 };
@@ -22,6 +22,8 @@ use gfx_ui::{
 pub(super) struct Layout {
     pub props: SelectContentProps,
     pub matrix: StateCell<Affine>,
+    // A missing anchored side means the selected item is aligned with the trigger.
+    pub source_position: StateCell<(Option<Side>, Align)>,
     direction: DirectionReading,
     viewport: StateCell<(f32, f32)>,
     width: StateCell<Dimension>,
@@ -57,6 +59,7 @@ impl Layout {
         Ok(Self {
             props: SelectContentProps::default(),
             matrix: StateCell::new(Affine::IDENTITY),
+            source_position: StateCell::new((Some(Side::Bottom), Align::Center)),
             direction,
             viewport,
             width: StateCell::new(Dimension::length(144.)),
@@ -73,6 +76,8 @@ impl Layout {
         popup.width(&self.width).height(&self.height);
     }
     pub fn configure(&mut self, props: SelectContentProps) -> anyhow::Result<()> {
+        self.source_position
+            .set_if_changed((Some(props.position.side), props.position.align));
         self.props = props;
         self.placed = false;
         Ok(())
@@ -131,12 +136,20 @@ impl Layout {
         let natural = content
             .min(f64::from(self.props.max_height))
             .min((viewport.1 - 10.).max(0.));
+        let direction = self.direction.source().get_val();
+        let requested = self.props.position;
+        let source_position = |placement: Placement| {
+            (
+                Some(placement.rendered_side(requested.side, direction)),
+                placement.align,
+            )
+        };
         let initial = anchored::resolve_dropdown(
             anchor,
             (width, natural),
             viewport,
-            self.props.position,
-            self.direction.source().get_val(),
+            requested,
+            direction,
             Direction::Ltr,
         )?
         .placement;
@@ -155,6 +168,11 @@ impl Layout {
             // its accepted placement and CSS transform origin until opacity reaches zero.
             if let Some(p) = self.placement {
                 self.project(ctx, s.popup.as_ref(), p, progress, false)?;
+            }
+            // The retained source Popup leaves selected-item alignment once it finishes closing.
+            if progress == 0. && self.source_position.get_val().0.is_none() {
+                self.source_position
+                    .set_if_changed(source_position(initial));
             }
             return Ok(false);
         }
@@ -208,7 +226,7 @@ impl Layout {
                     width,
                     natural_height: content,
                     max_height,
-                    direction: self.direction.source().get_val(),
+                    direction,
                 })?
             } else {
                 None
@@ -220,48 +238,31 @@ impl Layout {
             }
             self.placed = true;
         }
-        let (x, y, height, origin, side) = if let Some(p) = scroll.0.aligned.get() {
+        let (placement, height) = if let Some(p) = scroll.0.aligned.get() {
+            self.source_position.set_if_changed((None, initial.align));
             (
-                p.x,
-                p.y,
+                Placement {
+                    x: p.x,
+                    y: p.y,
+                    side: Side::Bottom,
+                    origin: (width / 2., content / 2.),
+                    ..initial
+                },
                 p.height.min(max_height),
-                (width / 2., content / 2.),
-                Side::Bottom,
             )
         } else {
-            let height = content
-                .min(f64::from(self.props.max_height))
-                .min((viewport.1 - 10.).max(0.));
+            let height = natural.min(max_height);
             let p = anchored::resolve_dropdown(
                 anchor,
                 (width, height),
                 viewport,
-                self.props.position,
-                self.direction.source().get_val(),
+                requested,
+                direction,
                 Direction::Ltr,
             )?
             .placement;
-            let available = match p.side {
-                Side::Top => (anchor.y - self.props.position.side_offset - 5.).max(0.),
-                Side::Bottom => {
-                    (viewport.1 - anchor.y - anchor.height - self.props.position.side_offset - 5.)
-                        .max(0.)
-                }
-                _ => viewport.1 - 10.,
-            };
-            let height = height.min(available);
-            scroll.metrics(content, height);
-            let p = anchored::resolve_dropdown(
-                anchor,
-                (width, height),
-                viewport,
-                self.props.position,
-                self.direction.source().get_val(),
-                Direction::Ltr,
-            )?
-            .placement;
-            self.placement = Some(p);
-            (p.x, p.y, height, p.origin, p.side)
+            self.source_position.set_if_changed(source_position(p));
+            (p, height)
         };
         scroll.metrics(content, height);
         // Native focus does not run the browser's implicit scrollIntoView. Initial
@@ -277,14 +278,6 @@ impl Layout {
         if let Some(id) = reveal {
             scroll.reveal(id)?;
         }
-        let placement = Placement {
-            x,
-            y,
-            side,
-            origin,
-            align: self.props.position.align,
-            anchor_hidden: false,
-        };
         self.placement = Some(placement);
         self.project(ctx, s.popup.as_ref(), placement, progress, true)?;
         Ok(true)

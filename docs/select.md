@@ -486,6 +486,14 @@ also interrupted direct-child selectors. The source-element traversal now treats
 internal Trigger surface, focus outline and scroll translation as transparent hosts, so
 selectors see the same parent-child relationships as the browser.
 
+The Popup's `data-side` and `data-align` follow the accepted placement when collision
+handling flips its side or alignment. The positioner previously kept this result only in
+paint geometry. The source markers use the same resolved placement, with logical inline
+sides preserved. Effective selected-item alignment publishes `data-side="none"` and
+restores its anchored side after close. If selected-item alignment falls back at the viewport
+edge, the marker reports the resolved anchored side even with `data-align-trigger="true"`.
+`data-align-trigger` continues to reflect the caller's configuration.
+
 A retained closed Popup keeps its source children available for typeahead measurement,
 matching the browser's force-mounted popup. Each scroll arrow has its own source presence
 and only participates when its retained viewport exposes that arrow. Trigger's Base
@@ -494,7 +502,7 @@ disabled marker follows authored state independently of HTML Fieldset native dis
 Run `node reference/check-select-source-parts.mjs` for the Nova and Vega browser matrix.
 The native `select_source_parts_follow_the_browser_structure_and_live_state` regression
 checks source parents, portal ownership, all nine markers, closed/open transitions, value
-changes and arrow presence.
+changes, arrow presence, live placement flips and the selected-alignment fallback.
 The Windows DX12 comparison also passed across 24 joined-trigger and rich-option windows
 in Nova and Vega, including both orientations of Button Group and both popup alignment modes.
 
