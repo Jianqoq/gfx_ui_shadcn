@@ -34,6 +34,11 @@ comparison matches Chromium's visual order in all eight text boxes across four
 Windows DX12 windows. The component crate keeps the official Cosmic Text dependency.
 [Card comparison](screenshots/card-rtl-word-order/evidence.json)
 
+Renderer `3d3a136bff6649d26cf82a04de257f9d2b0d81b0` adds unclaimed Space and Shift+Space to
+the existing native keyboard scroll route. A nested Scroll Area can hand a page request to
+its outer viewport at a boundary. Focused controls retain activation and its repeat policy.
+[Scroll Area keyboard regression](scroll-area-keyboard.md)
+
 ## Earlier App-accepted baseline — 2026-11-08
 
 The authorized App chat reported main App 8916cf27e15d1c8c15fd8538b50a1b52c2c51f68 with

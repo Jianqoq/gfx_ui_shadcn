@@ -14,11 +14,27 @@ can change one axis while carrying the previous target on the other axis. The cu
 150 ms default, control points and retarget duration follow the desktop Chromium
 keyboard animator. [Chromium scroll curve](https://chromium.googlesource.com/chromium/src/+/HEAD/cc/animation/scroll_offset_animation_curve.cc)
 
-Space remains a raw action of the focused viewport. A focused button owns its Space
-and Enter activation. The renderer delivers arrows, page navigation, Home and End with
-the original press modifiers to the nearest eligible viewport after shortcuts and focused
-controls. Shift-modified navigation leaves the scroll position untouched in Scroll Area.
-Control+Home and Control+End scroll either from the viewport or an eligible descendant.
+The renderer delivers arrows, page navigation, Space, Home and End with the original press
+modifiers to the nearest eligible viewport after shortcuts and focused controls. A focused
+button owns its Space and Enter activation, including Space repeats. Control+Home and
+Control+End scroll either from the viewport or an eligible descendant. Shift+Space
+pages up. Shift with an arrow, Page Up, Page Down, Home or End leaves the offset unchanged.
+
+Previously the focused viewport handled Space directly, so a press at its boundary never
+reached an outer viewport. Space and Shift+Space now use the existing physical ancestor scroll
+route and stop at the first viewport that can move. This keeps portal and modal boundaries
+on the same path as other keyboard scrolling. The nested regression checks both boundary
+directions, room remaining in the inner viewport, Control+Space and unchanged focus.
+Run `scroll_area_focus` with `SHADCN_CAPTURE=1` and `SHADCN_SCROLL_KEYBOARD` set to
+`space-nested-bottom`, `space-nested-top`, `space-nested-room-down`, `space-nested-room-up`,
+or `space-nested-control`. `child-space-repeat` with `SHADCN_FOCUS_CASE=covers-viewport`
+checks that repeats produce one activation on release and no viewport movement.
+
+The old Windows build stayed at `[170, 258]` for Space at the bottom and `[200, 0]` for
+Shift+Space at the top. The corrected DX12 build matches Chromium 158 at `[308, 258]` and
+`[62, 0]` respectively, in `[outer, inner]` logical pixels. The remainder and shortcut cases
+also match with focus preserved. All 40 native keyboard checks pass across Nova and Vega in
+light and dark mode, including focused-button activation and repeated Space presses.
 
 Previously, a viewport read Shift from its own raw handler, so the same press from a child
 arrived without the modifier. The renderer also rejected Control before checking the key.

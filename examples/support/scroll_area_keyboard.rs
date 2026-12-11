@@ -1,7 +1,80 @@
 //! Records intermediate logical offsets through the ordinary native keyboard route.
 use super::*;
-use gfx_ui::input::ModifiersState;
+use gfx_ui::input::{KeyInput, ModifiersState};
 use std::time::Instant;
+
+pub(super) struct NestedSpace {
+    pub before: [f32; 2],
+    after: [f32; 2],
+    modifiers: ModifiersState,
+}
+
+pub(super) fn nested_space(operation: &str) -> Option<NestedSpace> {
+    // Vertical [outer, inner] offsets from the pinned Chromium focus fixture.
+    let (before, after, modifiers) = match operation {
+        "space-nested-bottom" => ([170., 258.], [308., 258.], ModifiersState::empty()),
+        "space-nested-top" => ([200., 0.], [62., 0.], ModifiersState::SHIFT),
+        "space-nested-room-down" => ([170., 26.], [170., 115.], ModifiersState::empty()),
+        "space-nested-room-up" => ([170., 220.], [170., 131.], ModifiersState::SHIFT),
+        "space-nested-control" => ([170., 258.], [170., 258.], ModifiersState::CONTROL),
+        _ => return None,
+    };
+    Some(NestedSpace {
+        before,
+        after,
+        modifiers,
+    })
+}
+
+pub(super) async fn capture_nested_space(
+    ui: UiAutomation,
+    operation: &str,
+    case: NestedSpace,
+) -> anyhow::Result<()> {
+    fn positions(frame: &AutomationSnapshot) -> anyhow::Result<[f32; 2]> {
+        Ok([
+            get_offset(frame, false)?[1],
+            offset(
+                node(frame, "inner")?.bounds,
+                node(frame, "inner-body")?.bounds,
+                false,
+            )[1],
+        ])
+    }
+
+    ui.wait_for_id("setup").visible().await?;
+    ui.find_by_id("setup").await?.click().await?;
+    ui.find_by_id("inner")
+        .await?
+        .focus_with_visibility(false)
+        .await?;
+    ui.wait_until_idle(Duration::from_secs(3)).await?;
+    let before = ui.semantics_snapshot().await?;
+    anyhow::ensure!(
+        node(&before, "inner")?.focused,
+        "Inner viewport did not receive focus"
+    );
+    anyhow::ensure!(
+        positions(&before)? == case.before,
+        "{operation} started at {:?}",
+        positions(&before)?
+    );
+
+    ui.set_modifiers(case.modifiers).await?;
+    ui.press_key(Key::Named(NamedKey::Space)).await?;
+    ui.set_modifiers(ModifiersState::empty()).await?;
+    ui.wait_until_idle(Duration::from_secs(3)).await?;
+    let after = ui.semantics_snapshot().await?;
+    let actual = positions(&after)?;
+    anyhow::ensure!(node(&after, "inner")?.focused, "{operation} moved focus");
+    anyhow::ensure!(
+        actual == case.after,
+        "{operation} scrolled to {actual:?}, expected {:?}",
+        case.after
+    );
+    println!("{operation}: {:?} -> {actual:?}", case.before);
+    Ok(())
+}
 
 fn get_offset(frame: &AutomationSnapshot, rtl: bool) -> anyhow::Result<[f32; 2]> {
     Ok(offset(
@@ -71,7 +144,9 @@ pub(super) async fn capture(
             ModifiersState::CONTROL,
             [50., 100.],
         ),
-        "child-space" => (NamedKey::Space, None, ModifiersState::empty(), [50., 100.]),
+        "child-space" | "child-space-repeat" => {
+            (NamedKey::Space, None, ModifiersState::empty(), [50., 100.])
+        }
         "child-shift-space" => (NamedKey::Space, None, ModifiersState::SHIFT, [50., 100.]),
         "child-enter" => (NamedKey::Enter, None, ModifiersState::empty(), [50., 100.]),
         "child-shift-left" => (
@@ -105,7 +180,16 @@ pub(super) async fn capture(
     let initial = get_offset(&ui.semantics_snapshot().await?, rtl)?;
     assert_eq!(initial, [if rtl { -50. } else { 50. }, 100.]);
     ui.set_modifiers(modifiers).await?;
-    ui.press_key(Key::Named(key)).await?;
+    let input = Key::Named(key);
+    if operation == "child-space-repeat" {
+        for repeat in [false, true, true] {
+            ui.key(KeyInput::pressed(input.clone()).repeat(repeat))
+                .await?;
+        }
+        ui.key(KeyInput::released(input)).await?;
+    } else {
+        ui.press_key(input).await?;
+    }
     ui.set_modifiers(ModifiersState::empty()).await?;
     let mut samples = vec![(0, initial)];
     let mut retarget = None;
@@ -140,7 +224,7 @@ pub(super) async fn capture(
     anyhow::ensure!(focus_held, "{operation} moved focus");
     let expected_activations = usize::from(matches!(
         operation,
-        "child-space" | "child-shift-space" | "child-enter"
+        "child-space" | "child-space-repeat" | "child-shift-space" | "child-enter"
     ));
     anyhow::ensure!(
         activations == expected_activations,

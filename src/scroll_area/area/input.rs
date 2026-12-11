@@ -4,7 +4,7 @@ use crate::direction::Direction;
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::Rect,
-    input::{ElementState, Key, ModifiersState, NamedKey},
+    input::ElementState,
     interaction::{PointerDevice, component_event::ScrollNavigation},
     var::StateCell,
 };
@@ -96,26 +96,9 @@ pub(super) fn install(
     let c = context.clone();
     let viewport_id = viewport.id();
     let enabled = user_scroll.clone();
-    // Space scrolls a focused viewport. Descendant buttons keep their own activation policy.
-    viewport.on_passive_keyboard_input(ctx, move |e, mods| {
-        if !enabled.get_val() || e.event.state != ElementState::Pressed {
-            return Ok(());
-        }
-        c.0.activity.input()?;
-        if e.event.logical_key == Key::Named(NamedKey::Space)
-            && !mods.intersects(
-                ModifiersState::CONTROL
-                    | ModifiersState::ALT
-                    | ModifiersState::SUPER
-                    | ModifiersState::ALT_GRAPH,
-            )
-        {
-            let navigation = if mods.shift_key() {
-                ScrollNavigation::PageUp
-            } else {
-                ScrollNavigation::PageDown
-            };
-            c.viewport_motion().press(&c, navigation)?;
+    viewport.on_passive_keyboard_input(ctx, move |e, _| {
+        if enabled.get_val() && e.event.state == ElementState::Pressed {
+            c.0.activity.input()?;
         }
         Ok(())
     });
@@ -125,8 +108,8 @@ pub(super) fn install(
         if !enabled.get_val() {
             return Ok(false);
         }
-        // Route policy follows the original press, including keys from focused descendants.
-        if e.event.modifiers.shift_key() {
+        // Shift reverses Space. Shift plus a dedicated navigation key still does not scroll.
+        if e.event.modifiers.shift_key() && e.event.navigation != ScrollNavigation::SpacePageUp {
             return Ok(true);
         }
         if c.viewport_motion().press(&c, e.event.navigation)? {

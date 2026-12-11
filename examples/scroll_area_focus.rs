@@ -136,11 +136,18 @@ impl WidgetInit for Scene {
     fn init(self: &mut Box<Self>, ctx: &mut BuildContext, _: ()) -> anyhow::Result<()> {
         let (style, mode, case) = choice();
         let mixed = keyboard_wheel::selected_case()?;
-        let fixture = fixture(
-            mixed
-                .as_ref()
-                .map_or(case.as_str(), keyboard_wheel::fixture),
-        )?;
+        let keyboard_operation = std::env::var("SHADCN_SCROLL_KEYBOARD").ok();
+        let nested_space = keyboard_operation
+            .as_deref()
+            .and_then(keyboard::nested_space);
+        let fixture = fixture(mixed.as_ref().map_or(
+            if nested_space.is_some() {
+                "nested"
+            } else {
+                &case
+            },
+            keyboard_wheel::fixture,
+        ))?;
         let touch = std::env::var("SHADCN_SCROLL_TOUCH")
             .ok()
             .map(|id| {
@@ -221,7 +228,7 @@ impl WidgetInit for Scene {
         };
         let activation = gfx_ui::var::State::new("0".to_owned());
         let presses = activation.clone();
-        let keyboard = std::env::var_os("SHADCN_SCROLL_KEYBOARD").is_some();
+        let keyboard = keyboard_operation.is_some();
         let events = if touch.is_some() || keyboard {
             let count = std::cell::Cell::new(0);
             ButtonEvents::new(move |_| {
@@ -265,6 +272,8 @@ impl WidgetInit for Scene {
             } else {
                 dimensions(&case["outer"])
             }
+        } else if let Some(case) = &nested_space {
+            [0., case.before[0]]
         } else if keyboard {
             [50., 100.]
         } else if fixture["start"].is_null() {
@@ -275,7 +284,8 @@ impl WidgetInit for Scene {
         let start_inner = touch
             .as_ref()
             .or(mixed.as_ref())
-            .and_then(|case| (!case["inner"].is_null()).then(|| dimensions::<2>(&case["inner"])));
+            .and_then(|case| (!case["inner"].is_null()).then(|| dimensions::<2>(&case["inner"])))
+            .or(nested_space.map(|case| [0., case.before[1]]));
         let start_peer = touch
             .as_ref()
             .and_then(|touch| (!touch["peer"].is_null()).then(|| dimensions::<2>(&touch["peer"])));
@@ -399,10 +409,14 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
         let fixture = fixture(keyboard_wheel::fixture(&mixed))?;
         return keyboard_wheel::capture(ui, &style, &mode, &mixed, fixture["rtl"] == true).await;
     }
-    let fixture = fixture(&case)?;
     if let Ok(operation) = std::env::var("SHADCN_SCROLL_KEYBOARD") {
+        if let Some(case) = keyboard::nested_space(&operation) {
+            return keyboard::capture_nested_space(ui, &operation, case).await;
+        }
+        let fixture = fixture(&case)?;
         return keyboard::capture(ui, &style, &mode, &operation, fixture["rtl"] == true).await;
     }
+    let fixture = fixture(&case)?;
     let scene = format!("focus-{case}");
     let prefix = format!("artifacts/native-scroll-area-{style}-{mode}-{scene}");
     let record = |op: &'static str| {
