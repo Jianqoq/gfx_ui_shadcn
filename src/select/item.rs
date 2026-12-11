@@ -3,6 +3,7 @@ use super::{SelectChangeReason, SelectContext, model::Node};
 use crate::{
     bindings::Bindings,
     data::{Attributes, Provider, SourceElement},
+    layout_direction::{LayoutDirectionReading, use_layout_direction},
     owner::Owner,
     theme::{FONT_FAMILY, Theme},
 };
@@ -34,7 +35,7 @@ impl<T: Clone + PartialEq + 'static> SelectItemProps<'_, T> {
         }
     }
 }
-#[component(hierarchy:root {label indicator},initialize:initialize)]
+#[component(hierarchy:root {label indicator},initialize:initialize,prepare:prepare)]
 struct Surface<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> {
     #[child]
     #[opacity]
@@ -51,13 +52,19 @@ struct Surface<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> {
     bindings: Bindings,
     #[default(None)]
     data: Option<Provider>,
+    #[default(None)]
+    layout_direction: Option<LayoutDirectionReading>,
 }
 impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> Surface<T, W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.owner = Some(Owner::new(ctx, self.root.as_ref(), "Select Item")?);
         self.bindings.attach(ctx, self.id())?;
         self.data = Some(Provider::new(ctx, self.root.as_ref())?);
+        self.layout_direction = Some(use_layout_direction(ctx, self.root.as_ref())?);
         Ok(())
+    }
+    fn prepare(&mut self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
+        self.layout_direction.as_ref().unwrap().prepare(ctx)
     }
     pub fn configure(
         &mut self,
@@ -72,6 +79,9 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> Surface<T, 
         model.validate(ctx)?;
         self.root.drop_events(ctx)?;
         self.bindings.clear();
+        let flow = self.layout_direction.as_ref().unwrap().flow(&self.bindings);
+        self.root.layout_direction(&flow);
+        self.label.layout_direction(&flow);
         if let Some(node) = self.node.take() {
             node.retire()
         }

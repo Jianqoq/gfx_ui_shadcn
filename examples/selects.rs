@@ -9,6 +9,8 @@ mod anchor_capture;
 mod anchor_geometry;
 #[path = "support/capture.rs"]
 mod capture;
+#[path = "selects/direction.rs"]
+mod direction;
 #[path = "selects/dynamic.rs"]
 mod dynamic;
 #[path = "support/select_fixture.rs"]
@@ -68,6 +70,8 @@ impl WidgetInit for Scene {
         }
         let populate = if manual_unmount::enabled() {
             manual_unmount::populate
+        } else if direction::enabled() {
+            direction::populate
         } else if nested::enabled() {
             nested::populate
         } else if std::env::var_os("SHADCN_SELECT_FORM").is_some() {
@@ -97,10 +101,15 @@ struct Demo {
     window: Window<Scene>,
 }
 fn main() -> anyhow::Result<()> {
+    let (width, height) = if direction::enabled() {
+        (520, 400)
+    } else {
+        (1040, 1100)
+    };
     let mut window = Window::new(WindowConfig {
         title: "shadcn/ui - Native Select".into(),
-        width: 1040,
-        height: 1100,
+        width,
+        height,
         default_font: Some(FONT_FAMILY),
         base_color: gfx_ui::Color::WHITE,
         flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,
@@ -143,6 +152,8 @@ fn main() -> anyhow::Result<()> {
             1,
             if manual_unmount::enabled() {
                 manual_unmount::scenario(style)
+            } else if direction::enabled() {
+                direction::scenario(style)
             } else if nested::enabled() {
                 nested::scenario(style)
             } else if anchor_capture::enabled() {

@@ -242,6 +242,39 @@ selected-item alignment and fallback, release on close, and the touch width and 
 Run the Release DX12 `select_scroll_lock` example with `SHADCN_SELECT_SCROLL_LOCK` set to a
 keyboard case name from the fixture to check the same document wheel behavior in a native window.
 
+## Inline layout direction
+
+`LayoutDirectionProvider` supplies the trigger's authored inline direction. The trigger binds
+that direction to its flex row, so its chevron moves to the inline-end side while retaining the
+source's physical left and right padding. The former row used Taffy's default LTR direction even
+inside an authored RTL scope.
+
+The popup starts a separate physical scope. Set `SelectContentProps::layout_direction` to a
+`StateCell<LayoutDirection>` for the direction authored on the popup surface. It drives the
+actual popup and option rows, paragraph direction, and the ordinary positioner's inline alignment.
+Without a declaration, the popup uses the existing default layout and text inheritance. The
+checkmark retains the source's physical right inset of 8px in Nova and Vega.
+
+Base `DirectionProvider` continues to supply the logical side names and the edge used for
+selected-item alignment. For example, a 144px popup below a 120px trigger with `Align::End`
+shifts 24px left under LTR popup CSS. Under RTL popup CSS the left edges align. Changing only
+Base UI direction leaves those coordinates in place.
+
+Windows DX12 matches the 16 Chromium direction profiles across Nova and Vega. Each profile
+checks the chevron position, popup geometry and keyboard selection. Run
+`node reference/check-select-direction.mjs --screenshots` to check the browser reference and
+capture the open popups. Run the Release DX12 `selects` example with `SHADCN_CAPTURE=1`,
+`SHADCN_STYLE` set to `nova` or `vega`, and `SHADCN_SELECT_DIRECTION` set to a profile index from
+0 to 7 for that style. The headless regression also changes the two CSS directions and the Base UI
+direction while keeping the popup mounted.
+[Browser direction profiles](../tests/fixtures/select-direction-browser.json)
+
+Live direction changes during selected-item alignment are still under review. Chromium reruns
+that alignment when the Base UI direction changes while the popup is open. In the 520px reference
+window, toggling from LTR to RTL and back moves the Nova popup to x = 265, 237, and 265px, and the
+Vega popup to x = 263, 237, and 263px. Native selected-item alignment currently retains the
+first placement during the same opening.
+
 ## Pointer ownership and selection
 
 A window-owned move observer runs during an active mouse sequence and uses the frontmost native
@@ -896,7 +929,7 @@ listener.
   surfaces and intermediate native raster/DPR captures under animation reversal. Basic 100ms
   entry/exit paint and close-start retained placement have source-frame and real-widget evidence.
 - Arbitrary item render roots, nullable/object values in actual windows, custom-equality
-  interaction, RTL and transformed/DPR layout/interaction captures. Ordinary
+  interaction, RTL selected-item alignment and transformed/DPR layout captures. Ordinary
   single/multiple selected-value removal, controlled/canceled fallback and truly empty/unavailable
   collection geometry/focus have the separate matrix above; this does not prove arbitrary rich
   focus removal or every unavailable-item input route.

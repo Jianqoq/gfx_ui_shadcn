@@ -53,6 +53,7 @@ pub(super) struct Inputs {
     pub authored_max_height: f64,
     pub position: Position,
     pub direction: Direction,
+    pub flow: Direction,
     pub offset_revision: u64,
 }
 
@@ -79,7 +80,7 @@ impl Inputs {
                 viewport: self.viewport,
                 position: self.position,
                 direction: self.direction,
-                flow: Direction::Ltr,
+                flow: self.flow,
                 arrow: ArrowGeometry {
                     size: (0., 0.),
                     client: (self.width.round(), height.round()),
@@ -139,6 +140,7 @@ mod tests {
                 ..Position::default()
             },
             direction: Direction::Rtl,
+            flow: Direction::Ltr,
             offset_revision: 0,
         }
         .resolve(Some(&offsets))
@@ -164,6 +166,7 @@ mod tests {
             authored_max_height: f64::INFINITY,
             position: Position::default(),
             direction: Direction::Ltr,
+            flow: Direction::Ltr,
             offset_revision: 0,
         };
         let oscillating = PositionOffsets::default().with_side(|candidate| {

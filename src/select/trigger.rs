@@ -5,6 +5,7 @@ use crate::{
     button_group::{ButtonGroupItem, ButtonGroupMember},
     data::{Attributes, Provider, SourceElement},
     interaction::{ButtonAvailability, Control},
+    layout_direction::{LayoutDirectionReading, use_layout_direction},
     owner::Owner,
     theme::Theme,
 };
@@ -69,6 +70,7 @@ pub struct SelectTrigger<
     inner: Box<Surface<W>>,
     owner: Owner,
     fieldset: crate::fieldset::Reading,
+    layout_direction: LayoutDirectionReading,
     data: Provider,
     _assembly: [Provider; 2],
     _content_host: Option<Provider>,
@@ -90,6 +92,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             .set_pointer_events(gfx_ui::interaction::PointerEvents::None);
         let owner = Owner::new(ctx, inner.root.as_ref(), "Select Trigger")?;
         let fieldset = crate::fieldset::Reading::new(ctx, inner.root.as_ref())?;
+        let layout_direction = use_layout_direction(ctx, inner.root.as_ref())?;
         let data = Provider::button(ctx, inner.root.as_ref())?;
         let assembly = [
             Provider::children_host(ctx, inner.surface.as_ref())?,
@@ -106,6 +109,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             inner,
             owner,
             fieldset,
+            layout_direction,
             data,
             _assembly: assembly,
             _content_host: content_host,
@@ -124,6 +128,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         visible: bool,
     ) -> gfx_ui::errors::Result<bool> {
         self.fieldset.prepare(ctx)?;
+        self.layout_direction.prepare(ctx)?;
         if !self.published
             && let Some(context) = &self.context
         {
@@ -471,6 +476,9 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         } else {
             SourceElement::Other
         }));
+        self.inner
+            .surface
+            .layout_direction(&self.layout_direction.flow(&self.bindings));
         self.context = Some(context.clone());
         Ok(())
     }

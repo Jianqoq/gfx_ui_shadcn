@@ -10,7 +10,9 @@ use crate::select::{
 use crate::{
     anchored::{Align, Placement, PositionOffsets, Side},
     bindings::Bindings,
-    direction::{DirectionReading, use_direction},
+    direction::{Direction, DirectionReading, use_direction},
+    layout_direction::{LayoutDirection, paragraph_direction},
+    scoped,
 };
 use gfx_ui::{
     build::{BuildContext, Widget, WidgetTraceNode},
@@ -18,6 +20,7 @@ use gfx_ui::{
     layout::StyleExt,
     lib::{peniko::kurbo::Affine, taffy::Dimension},
     scene::scene_ctx::SceneCtx,
+    text::{TextStyle, TextStyleOverlay},
     var::{State, StateCell},
 };
 use std::rc::Rc;
@@ -30,10 +33,12 @@ pub(super) struct Layout {
     pub offsets: State<PositionOffsets>,
     geometry: Option<(geometry::Inputs, geometry::Geometry)>,
     direction: DirectionReading,
+    css_direction: scoped::Provider<Option<LayoutDirection>>,
     viewport: StateCell<(f32, f32)>,
     width: StateCell<Dimension>,
     height: StateCell<Dimension>,
-    _bindings: Bindings,
+    bindings: Bindings,
+    _paragraph: TextStyleOverlay,
     was_open: bool,
     placed: bool,
     placement: Option<Placement>,
@@ -41,10 +46,27 @@ pub(super) struct Layout {
     row_width: f32,
 }
 impl Layout {
-    pub fn new(ctx: &mut BuildContext, root: &mut Rect, scroll: &Scroll) -> anyhow::Result<Self> {
+    pub fn new(
+        ctx: &mut BuildContext,
+        root: &mut Rect,
+        popup: &mut Rect,
+        scroll: &Scroll,
+    ) -> anyhow::Result<Self> {
         let bindings = Bindings::default();
         bindings.attach(ctx, root.id())?;
         let direction = use_direction(ctx, root)?;
+        // The default portal has a distinct physical CSS scope. Base UI context still
+        // comes from the logical ancestors of the Select.
+        let css_direction = scoped::Provider::<Option<LayoutDirection>>::inherited(ctx, popup)?;
+        let paragraph = ctx.text_style_overlay(popup)?;
+        let authored = css_direction.value();
+        paragraph.set(
+            ctx,
+            bindings.value([authored.dependency()], move || TextStyle {
+                direction: authored.get_val().map(paragraph_direction),
+                ..Default::default()
+            }),
+        )?;
         let viewport = StateCell::new(ctx.viewport_size().unwrap_or((960., 720.)));
         let v = viewport.clone();
         root.on_mounted(ctx, move |e| {
@@ -76,10 +98,12 @@ impl Layout {
             offsets,
             geometry: None,
             direction,
+            css_direction,
             viewport,
             width: StateCell::new(Dimension::length(MIN_POPUP_WIDTH as f32)),
             height,
-            _bindings: bindings,
+            bindings,
+            _paragraph: paragraph,
             was_open: false,
             placed: false,
             placement: None,
@@ -87,12 +111,33 @@ impl Layout {
             row_width: 0.,
         })
     }
-    pub fn bind(&self, popup: &mut Rect) {
-        popup.width(&self.width).height(&self.height);
+    pub fn bind<W: Widget + StyleExt + 'static>(&self, surface: &mut Surface<W>) {
+        let authored = self.css_direction.value();
+        let flow = self.bindings.cell([authored.dependency()], move || {
+            authored.get_val().unwrap_or_default()
+        });
+        surface
+            .popup
+            .width(&self.width)
+            .height(&self.height)
+            .layout_direction(&flow);
+        surface.list.layout_direction(&flow);
+        surface.scroller.layout_direction(&flow);
+        surface.body.layout_direction(&flow);
     }
-    pub fn configure(&mut self, props: SelectContentProps) -> anyhow::Result<()> {
+    pub fn configure(
+        &mut self,
+        props: SelectContentProps,
+        bindings: &Bindings,
+    ) -> anyhow::Result<()> {
         self.source_position
             .set_if_changed((Some(props.position.side), props.position.align));
+        let direction = self.css_direction.value();
+        if let Some(authored) = &props.layout_direction {
+            bindings.watch(authored, move |value| direction.set_if_changed(Some(value)));
+        } else {
+            direction.set_if_changed(None);
+        }
         self.props = props;
         self.geometry = None;
         self.placed = false;
@@ -100,6 +145,7 @@ impl Layout {
     }
     pub fn prepare(&self, ctx: &BuildContext) -> anyhow::Result<()> {
         self.direction.prepare(ctx)?;
+        self.css_direction.prepare(ctx)?;
         if let Some(v) = ctx.viewport_size() {
             self.viewport.set_if_changed(v);
         }
@@ -189,6 +235,11 @@ impl Layout {
             authored_max_height: f64::from(self.props.max_height),
             position: requested,
             direction,
+            flow: if self.css_direction.value().get_val() == Some(LayoutDirection::Rtl) {
+                Direction::Rtl
+            } else {
+                Direction::Ltr
+            },
             offset_revision: self.offsets.revision(),
         };
         let first_open = !self.was_open;

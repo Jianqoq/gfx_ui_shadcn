@@ -12,6 +12,7 @@ use crate::{
     anchored::{Align, PositionOffsets, Side},
     bindings::Bindings,
     data::{Attributes, Provider},
+    layout_direction::LayoutDirection,
     owner::Owner,
     theme::Theme,
 };
@@ -33,6 +34,8 @@ use std::{any::TypeId, rc::Rc, time::Duration};
 pub struct SelectContentProps {
     pub position: crate::anchored::Position,
     pub align_item_with_trigger: bool,
+    /// Authored CSS flow of the physical popup, independent of Base UI's DirectionProvider.
+    pub layout_direction: Option<StateCell<LayoutDirection>>,
     pub viewport: Option<StateCell<(f32, f32)>>,
     pub max_height: f32,
 }
@@ -41,6 +44,7 @@ impl Default for SelectContentProps {
         Self {
             position: crate::anchored::Position::default(),
             align_item_with_trigger: true,
+            layout_direction: None,
             viewport: None,
             max_height: f32::INFINITY,
         }
@@ -116,7 +120,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
         let scroll = Scroll::new(ctx, inner.id())?;
-        let layout = layout::Layout::new(ctx, inner.root.as_mut(), &scroll)?;
+        let layout = layout::Layout::new(ctx, inner.root.as_mut(), inner.popup.as_mut(), &scroll)?;
         inner
             .root
             .color(Color::TRANSPARENT)
@@ -153,7 +157,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             .flex_shrink(0.)
             .flex_direction(flex_column())
             .gap(px(0.));
-        layout.bind(inner.popup.as_mut());
+        layout.bind(&mut inner);
         Ok(Box::new(Self {
             inner,
             owner,
@@ -216,7 +220,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         self.inner.popup.drop_events(ctx)?;
         self.bindings.clear();
         self.published = false;
-        self.layout.configure(props)?;
+        self.layout.configure(props, &self.bindings)?;
         let view = model.view();
         let align_trigger = if self.layout.props.align_item_with_trigger {
             "true"
