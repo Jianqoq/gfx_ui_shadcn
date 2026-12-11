@@ -119,6 +119,11 @@ Run `node reference/check-select-pointer-chords.mjs` for Chromium and
 `tools/check_native_select_pointer_chords.ps1 -Executable <selects.exe>` for Windows. The Windows
 runner uses real input inside the Select example window.
 
+Run `tools/check_native_select_single_pointer.ps1 -Executable <selects.exe>` to replay the
+original single-button cases. The runner parks and restores the desktop cursor because the
+automation moves the scene pointer separately. A real Windows move into the newly opened popup
+can otherwise inflate the measured movement in the synthetic two-pixel drag.
+
 The actual window regression first failed because opening a modal invalidated even its explicitly
 permitted trigger's held press. On the first move, core canceled the press before the collection
 could observe motion. Core `aaf9718d` preserves only a live cutout press from the immediately
