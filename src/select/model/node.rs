@@ -133,15 +133,16 @@ impl<T: Clone + PartialEq + 'static> Node<T> {
     pub fn highlighted(&self) -> StateCell<bool> {
         self.0.highlighted.clone()
     }
-    pub fn publish(&self, state: &SelectState<T>, active: Option<ElementId>) {
+    pub fn publish(&self, state: &SelectState<T>, active: Option<ElementId>, retained: bool) {
         if !self.alive() {
             return;
         }
         let selected = self.value().is_some_and(|v| state.selected(&v));
         self.0.selected.set_if_changed(selected);
-        let highlighted = state.open.get_val() && active == Some(self.id());
+        let open = state.open.get_val();
+        let highlighted = (open || retained) && active == Some(self.id());
         self.0.highlighted.set_if_changed(highlighted);
-        self.0.handle.set_tab_stop(highlighted);
+        self.0.handle.set_tab_stop(open && highlighted);
     }
     pub fn retire(&self) {
         if !self.0.alive.replace(false) {

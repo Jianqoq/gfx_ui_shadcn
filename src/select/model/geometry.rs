@@ -88,6 +88,14 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         aligned: bool,
         bindings: &Bindings,
     ) {
+        if self
+            .0
+            .popup_release
+            .get()
+            .is_some_and(|release| release.popup() != id)
+        {
+            self.0.popup_release.set(None);
+        }
         self.0.popup.set(Some(id));
         self.0.list.set(Some(list));
         self.0.redraw.set(true);

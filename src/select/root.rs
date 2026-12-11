@@ -21,6 +21,26 @@ enum Mount {
     Ready,
     Failed,
 }
+fn queue_content(
+    factory: &Factory,
+    slot: &DynSlotHandle,
+    mount: Rc<Cell<Mount>>,
+    generation: Rc<Cell<u64>>,
+) -> anyhow::Result<()> {
+    let ticket = factory(slot)?;
+    mount.set(Mount::Queued);
+    let expected = generation.get();
+    ticket.on_complete(move |result| {
+        if generation.get() == expected {
+            mount.set(if matches!(result, DynMutationOutcome::Rejected { .. }) {
+                Mount::Failed
+            } else {
+                Mount::Ready
+            });
+        }
+    });
+    Ok(())
+}
 #[component(hierarchy:root,initialize:initialize,prepare:prepare)]
 pub struct Select<T: Clone + PartialEq + 'static = String> {
     #[child]
@@ -55,23 +75,50 @@ impl<T: Clone + PartialEq + 'static> Select<T> {
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         let model = self.model.as_ref().unwrap();
         model.prepare(ctx)?;
+        if model.take_content_release()
+            && let Some(factory) = self.factory.borrow().clone()
+        {
+            let slot = self.root.handle();
+            let ticket = slot.clear().map_err(anyhow::Error::from)?;
+            let mount = self.mount.clone();
+            let generation = self.generation.clone();
+            let expected = generation.get().wrapping_add(1);
+            generation.set(expected);
+            mount.set(Mount::Queued);
+            let owner = model.context();
+            let reporter = ctx.error_reporter();
+            ticket.on_complete(move |outcome| {
+                if generation.get() == expected {
+                    if matches!(outcome, DynMutationOutcome::Committed { .. }) {
+                        mount.set(Mount::Empty);
+                        if let Ok(model) = owner.model() {
+                            model.retire_content_members();
+                            // Focus can warm the trigger while removal is already queued.
+                            // Reconcile that demand at commit, when the slot accepts a new child.
+                            if model.wants_content()
+                                && let Err(error) =
+                                    queue_content(&factory, &slot, mount, generation)
+                            {
+                                reporter.report(error);
+                            }
+                        }
+                    } else {
+                        mount.set(Mount::Ready);
+                    }
+                }
+            });
+            return Ok(());
+        }
         if model.wants_content()
             && self.mount.get() == Mount::Empty
             && let Some(factory) = self.factory.borrow().clone()
         {
-            self.mount.set(Mount::Queued);
-            let mount = self.mount.clone();
-            let generation = self.generation.clone();
-            let expected = generation.get();
-            factory(&self.root.handle())?.on_complete(move |result| {
-                if generation.get() == expected {
-                    mount.set(if matches!(result, DynMutationOutcome::Rejected { .. }) {
-                        Mount::Failed
-                    } else {
-                        Mount::Ready
-                    });
-                }
-            });
+            queue_content(
+                &factory,
+                &self.root.handle(),
+                self.mount.clone(),
+                self.generation.clone(),
+            )?;
         }
         Ok(())
     }

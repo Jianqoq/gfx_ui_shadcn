@@ -40,6 +40,7 @@ pub(super) struct View {
     pub invalid: StateCell<bool>,
     pub required: StateCell<bool>,
     pub modal: StateCell<bool>,
+    pub manual_unmount: StateCell<bool>,
     pub multiple: StateCell<bool>,
     pub text: State<String>,
     pub empty: StateCell<bool>,
@@ -48,6 +49,18 @@ pub(super) struct View {
 struct Configuration<T: Clone + PartialEq + 'static> {
     state: SelectState<T>,
     events: SelectEvents<T>,
+}
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum PopupRelease {
+    ReturnFocus(ElementId),
+    Remove(ElementId),
+}
+impl PopupRelease {
+    fn popup(self) -> ElementId {
+        match self {
+            Self::ReturnFocus(popup) | Self::Remove(popup) => popup,
+        }
+    }
 }
 pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     alive: Cell<bool>,
@@ -64,6 +77,7 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     prepared: Cell<Option<(u64, u64, u64)>>,
     pub view: View,
     transition: Transition,
+    popup_release: Cell<Option<PopupRelease>>,
     completed_popup: Cell<Option<(ElementId, u64)>>,
     pub active: StateCell<Option<ElementId>>,
     active_slot: Cell<Option<usize>>,
@@ -139,6 +153,10 @@ impl<T: Clone + PartialEq + 'static> SelectContext<T> {
         self.model()?
             .request_open(false, SelectChangeReason::None, None)
     }
+    /// Release a consumer-managed exit and report its completed close.
+    pub fn unmount(&self) -> anyhow::Result<()> {
+        self.model()?.unmount_popup()
+    }
     pub fn displayed_value(&self) -> anyhow::Result<State<String>> {
         Ok(self.model()?.0.view.text.clone())
     }
@@ -160,6 +178,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             prepared: Cell::new(None),
             view: View::default(),
             transition: Transition::new(ctx, root.id(), ExitCompletion::Motion)?,
+            popup_release: Cell::new(None),
             completed_popup: Cell::new(None),
             active: StateCell::new(None),
             active_slot: Cell::new(None),
@@ -254,6 +273,10 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         }
         drop(old);
         self.0
+            .view
+            .manual_unmount
+            .set_if_changed(state.manual_unmount);
+        self.0
             .fieldset
             .bind_control_disabled(&self.0.bindings, &state.disabled);
         let weak = self.context();
@@ -262,7 +285,14 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             if let Ok(m) = weak.model()
                 && m.0.generation.get() == generation
             {
-                m.invalidate()
+                if m.0.view.manual_unmount.get_val()
+                    && let Ok(state) = m.state()
+                    && m.0.initial_value.borrow().as_ref() != Some(&*state.value.get_ref())
+                {
+                    m.force_mount();
+                } else {
+                    m.invalidate();
+                }
             }
         });
         self.0.bindings.on_retire(move || drop(watch));
@@ -286,6 +316,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                         m.0.opened_by_touch.set(false);
                     } else if !was_open && open {
                         m.0.close_focus.set(CloseFocus::default());
+                        m.0.popup_release.set(None);
                     }
                     m.0.transition.observe(open, m.0.popup.get().is_some());
                     m.sync_open(open);
@@ -342,6 +373,11 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     pub(super) fn popup_status(&self) -> StateCell<Status> {
         self.0.transition.status()
     }
+    pub(super) fn manual_exit_retains_popup(&self) -> bool {
+        self.0.view.manual_unmount.get_val()
+            && !self.0.view.open.get_val()
+            && self.0.transition.status().get_val().mounted()
+    }
     pub(super) fn sample_popup_phase(
         &self,
         popup: ElementId,
@@ -363,6 +399,10 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 return Ok(());
             }
         } else if !active && status.mounted() && progress == 0. {
+            if self.0.view.manual_unmount.get_val() {
+                self.0.transition.hold_exit();
+                return Ok(());
+            }
             self.0.transition.finish_exit();
         } else {
             return Ok(());
@@ -390,6 +430,26 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     }
     pub fn wants_content(&self) -> bool {
         self.0.force_mount.get_val() || self.0.view.open.get_val()
+    }
+    pub(super) fn finish_release_focus(&self, popup: ElementId) {
+        if self.0.popup_release.get() == Some(PopupRelease::ReturnFocus(popup)) {
+            self.0.popup_release.set(Some(PopupRelease::Remove(popup)));
+            self.invalidate();
+        }
+    }
+    pub(super) fn take_content_release(&self) -> bool {
+        let Some(PopupRelease::Remove(popup)) = self.0.popup_release.get() else {
+            return false;
+        };
+        self.0.popup_release.set(None);
+        !self.0.view.open.get_val() && self.0.popup.get() == Some(popup)
+    }
+    pub(super) fn retire_content_members(&self) {
+        // An explicit whole-Popup teardown is not an item removal from the active collection.
+        self.0.member_count.set(0);
+        self.0.index_snapshot.set(None);
+        self.0.selected_index.set(None);
+        self.invalidate_registration();
     }
     pub fn retire(&self) {
         if !self.0.alive.replace(false) {

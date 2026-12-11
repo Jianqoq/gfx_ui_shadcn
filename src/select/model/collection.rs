@@ -87,18 +87,21 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             self.0.view.empty.set_if_changed(empty);
             self.0.view.text.set_if_changed(text);
             let open = state.open.get_val();
+            let retained = !open && self.manual_exit_retains_popup();
             if open {
                 if !self.0.previous_open.replace(true) {
                     self.0.needs_initial.set(true);
                 }
             } else {
-                self.0.active_slot.set(None);
-                self.0.active.set_if_changed(None);
+                if !retained {
+                    self.0.active_slot.set(None);
+                    self.0.active.set_if_changed(None);
+                }
                 self.0.previous_open.set(false);
                 self.0.needs_initial.set(false);
             }
             for node in nodes {
-                node.publish(&state, self.0.active.get_val());
+                node.publish(&state, self.0.active.get_val(), retained);
             }
             if !self.0.alive.get() {
                 return Ok(());

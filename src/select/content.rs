@@ -1,4 +1,4 @@
-//! Retained native popup: the closed collection remains measurable, but paint/input/AX are inert.
+//! Native popup geometry, retained exit paint and scroll routing.
 mod document_scroll;
 mod layout;
 mod lifecycle;
@@ -93,6 +93,7 @@ pub struct SelectContent<
     document_scroll: document_scroll::Lock,
     final_focus: SelectFinalFocus,
     progress: StateCell<f32>,
+    paint_progress: StateCell<f32>,
     ready: StateCell<bool>,
 }
 impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 'static>
@@ -169,6 +170,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             document_scroll: document_scroll::Lock::default(),
             final_focus: SelectFinalFocus::default(),
             progress: StateCell::new(0.),
+            paint_progress: StateCell::new(0.),
             ready: StateCell::new(false),
         }))
     }
@@ -273,9 +275,25 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             });
         let interaction = self.inner.root.interaction_handle();
         let semantics = self.inner.root.semantics_handle();
-        self.bindings.watch(available.as_state(), move |available| {
-            interaction.set_enabled(available);
-            semantics.set_excluded(!available);
+        let manual = view.manual_unmount.clone();
+        let popup_status = model.popup_status();
+        let input = available.as_state().clone();
+        let exposed = self.bindings.cell(
+            [
+                input.dependency(),
+                manual.dependency(),
+                popup_status.dependency(),
+            ],
+            move || {
+                let status = popup_status.get_val();
+                input.get_val() || manual.get_val() && !status.active() && status.mounted()
+            },
+        );
+        self.bindings.watch(exposed.as_state(), move |exposed| {
+            // The source Positioner blocks pointer targets while closed. Its held Popup still
+            // exposes the existing keyboard and accessibility owner until explicit release.
+            interaction.set_enabled(exposed);
+            semantics.set_excluded(!exposed);
         });
         touch::bind(
             ctx,
@@ -354,13 +372,19 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             });
         let aligned = self.layout.props.align_item_with_trigger;
         let motion = theme.motion.clone();
-        let policy = self.bindings.cell([motion.dependency()], move || {
-            if aligned || motion.get_val() == MotionPolicy::Instant {
-                MotionPolicy::Instant
-            } else {
-                MotionPolicy::Animated(Duration::from_millis(100))
-            }
-        });
+        let status = model.popup_status();
+        let policy = self
+            .bindings
+            .cell([motion.dependency(), status.dependency()], move || {
+                if aligned
+                    || motion.get_val() == MotionPolicy::Instant
+                    || !status.get_val().mounted()
+                {
+                    MotionPolicy::Instant
+                } else {
+                    MotionPolicy::Animated(Duration::from_millis(100))
+                }
+            });
         self.progress = crate::motion::bind_with_easing(
             ctx,
             self.id(),
@@ -375,8 +399,23 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                 l.sample(p);
             }
         });
-        let p = self.progress.clone();
-        self.inner.popup.opacity(&p);
+        let progress = self.progress.clone();
+        let status = model.popup_status();
+        let paint = self
+            .bindings
+            .cell([progress.dependency(), status.dependency()], move || {
+                let status = status.get_val();
+                if status.held() {
+                    // The CSS exit keyframes restore the underlying paint when they finish.
+                    1.
+                } else if status.mounted() {
+                    progress.get_val()
+                } else {
+                    0.
+                }
+            });
+        self.paint_progress = paint.as_state().clone();
+        self.inner.popup.opacity(&self.paint_progress);
         // Opacity/zoom preserve descendant fitting and the caller's live scope binding.
         super::skin_popup::apply(
             ctx,
@@ -412,7 +451,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             }
         }
         if let Some(l) = &self.lifecycle {
-            l.sync(ctx, self.progress.get_val(), &self.final_focus)?;
+            l.sync(ctx, self.paint_progress.get_val(), &self.final_focus)?;
         }
         let mode = self
             .model
@@ -444,7 +483,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             &mut self.inner,
             model,
             &self.scroll,
-            self.progress.get_val(),
+            self.paint_progress.get_val(),
         )?;
         self.ready.set_if_changed(ready);
         if ready && model.view().open.get_val() {
@@ -459,7 +498,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         if let Some(l) = &self.lifecycle {
             l.sync(
                 &mut ctx.build_context(),
-                self.progress.get_val(),
+                self.paint_progress.get_val(),
                 &self.final_focus,
             )?;
             l.sample(self.progress.get_val());

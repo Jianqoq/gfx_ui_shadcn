@@ -24,6 +24,7 @@ pub struct SelectState<T: Clone + PartialEq + 'static = String> {
     pub highlight_item_on_hover: StateCell<bool>,
     pub(super) controlled_value: bool,
     pub(super) controlled_open: bool,
+    pub(super) manual_unmount: bool,
     pub(super) equal: Equality<T>,
     pub(super) label: SelectText<T>,
     pub(super) custom_label: bool,
@@ -40,6 +41,7 @@ impl<T: Clone + PartialEq + 'static> SelectState<T> {
             value,
             controlled_value,
             controlled_open: false,
+            manual_unmount: false,
             open: StateCell::new(false),
             disabled: StateCell::new(false),
             read_only: StateCell::new(false),
@@ -104,6 +106,11 @@ impl<T: Clone + PartialEq + 'static> SelectState<T> {
     pub fn with_controlled_open(mut self, open: StateCell<bool>) -> Self {
         self.open = open;
         self.controlled_open = true;
+        self
+    }
+    /// Keep a closing Popup until the application calls [`super::SelectContext::unmount`].
+    pub fn with_manual_unmount(mut self) -> Self {
+        self.manual_unmount = true;
         self
     }
     pub fn with_comparison(mut self, equal: impl Fn(&T, &T) -> bool + 'static) -> Self {

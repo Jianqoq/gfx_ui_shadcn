@@ -12,6 +12,7 @@ enum Phase {
     Resting,
     Starting,
     Ending,
+    Held,
 }
 
 #[derive(Clone, Copy, Default, PartialEq, Eq)]
@@ -26,14 +27,18 @@ impl Status {
     }
 
     pub(super) fn mounted(self) -> bool {
-        self.active || self.phase == Phase::Ending
+        self.active || matches!(self.phase, Phase::Ending | Phase::Held)
+    }
+
+    pub(super) fn held(self) -> bool {
+        self.phase == Phase::Held
     }
 
     pub(super) fn apply_phase(self, attributes: Attributes) -> Attributes {
         match self.phase {
             Phase::Resting => attributes,
             Phase::Starting => attributes.with("starting-style", ""),
-            Phase::Ending => attributes.with("ending-style", ""),
+            Phase::Ending | Phase::Held => attributes.with("ending-style", ""),
         }
     }
 }
@@ -89,7 +94,7 @@ impl Transition {
         self.clear.cancel();
         let phase = if active {
             // A still-mounted part carries its exit marker into the first reactivated frame.
-            if old.phase == Phase::Ending {
+            if matches!(old.phase, Phase::Ending | Phase::Held) {
                 Phase::Ending
             } else {
                 Phase::Starting
@@ -112,6 +117,16 @@ impl Transition {
         let status = self.status.get_val();
         if !status.active && status.mounted() {
             self.reset();
+        }
+    }
+
+    pub(super) fn hold_exit(&self) {
+        let status = self.status.get_val();
+        if !status.active && status.phase == Phase::Ending {
+            self.status.set(Status {
+                active: false,
+                phase: Phase::Held,
+            });
         }
     }
 

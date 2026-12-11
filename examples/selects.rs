@@ -25,6 +25,8 @@ mod form_fixture;
 mod frames;
 #[path = "selects/hidden_items.rs"]
 mod hidden_items;
+#[path = "selects/manual_unmount.rs"]
+mod manual_unmount;
 #[path = "selects/pointer.rs"]
 mod pointer;
 #[path = "selects/popup.rs"]
@@ -60,7 +62,9 @@ impl WidgetInit for Scene {
         if anchor_capture::enabled() {
             anchor_capture::register(self, ctx)?;
         }
-        let populate = if std::env::var_os("SHADCN_SELECT_FORM").is_some() {
+        let populate = if manual_unmount::enabled() {
+            manual_unmount::populate
+        } else if std::env::var_os("SHADCN_SELECT_FORM").is_some() {
             form_fixture::populate
         } else if std::env::var_os("SHADCN_SELECT_ACCESSIBILITY").is_some() {
             accessibility_fixture::populate
@@ -131,7 +135,9 @@ fn main() -> anyhow::Result<()> {
         );
         window = window.spawn_automation_test(
             1,
-            if anchor_capture::enabled() {
+            if manual_unmount::enabled() {
+                manual_unmount::scenario(style)
+            } else if anchor_capture::enabled() {
                 anchor_capture::scenario(style)
             } else if std::env::var_os("SHADCN_SELECT_FORM").is_some() {
                 form::scenario(style)

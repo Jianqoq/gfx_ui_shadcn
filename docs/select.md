@@ -40,6 +40,29 @@ phase and finishes its running animations for settled checkpoints. The native Re
 replays the recorded state publications, including a repeated open value and a live offset
 reconfiguration. The 50 real Windows focus scenarios also pass with the revised completion handling.
 
+### Consumer-managed exit
+
+Use `SelectState::with_manual_unmount()` with `SelectContext::unmount()` to control when
+the closed Popup is released. Motion runs the exit and restores its underlying paint once
+the keyframes finish. The retained Popup preserves the existing focus owner and its layout
+until release. Pointer targeting and the modal document scroll lock end at logical close.
+
+Reopening a retained Popup preserves its identity. Explicit release reports a close completion,
+clears the active option, and resolves final focus. For a factory-backed Select, release
+removes a Popup whose collection was still cold. If the trigger or value previously warmed the
+collection, release hides the Popup and its semantics while retaining the option registrations.
+When final focus returns to a cold trigger, the old Popup retires before a fresh hidden collection
+is mounted. Trigger focus can arrive during the queued retirement, so the slot reconciles pending
+mount demand once the clear commits. Whole-Popup retirement preserves the chosen value independently
+of item-removal reconciliation.
+
+`node reference/check-select-manual-unmount.mjs` records the cold, prewarmed and return-focus
+cases for Nova and Vega. The Release regression seeks the real Motion binding to 40ms to exercise
+early release and compares completion order, Popup identity, retained paint and value. Windows DX12
+matched focus, mounted identity, visibility and completion at all 52 checkpoints across six windows.
+The `selects` example replays them with `SHADCN_CAPTURE=1` and `SHADCN_SELECT_MANUAL_UNMOUNT` set
+to a case name. The separate default-exit replay passed all 50 Windows focus scenarios.
+
 ## Navigation, geometry and presentation
 
 Arrow navigation includes disabled items, matching the pinned source's empty disabled-indices
@@ -828,7 +851,7 @@ in Nova and Vega, in light and dark mode.
   idle/hover/keyboard mutation matrix have separate source/native evidence.
 - Extended Tab/outside/Escape boundaries with removed, nested, empty and unavailable focus targets;
   resize-close and focus removal policies;
-  application-controlled exit retention and unmount, further reentrant callbacks, removed/nested
+  further reentrant callbacks, removed/nested
   surfaces and intermediate native raster/DPR captures under animation reversal. Basic 100ms
   entry/exit paint and close-start retained placement have source-frame and real-widget evidence.
 - Arbitrary item render roots, nullable/object values in actual windows, custom-equality

@@ -97,7 +97,9 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         }
         if next {
             self.0.opening_last.set(false);
-            self.force_mount();
+            if !state.manual_unmount {
+                self.force_mount();
+            }
         }
         self.invalidate();
         Ok(true)
@@ -171,10 +173,35 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
 }
 
 impl<T: Clone + PartialEq + 'static> Model<T> {
+    pub(super) fn unmount_popup(&self) -> anyhow::Result<()> {
+        self.state()?;
+        if !self.0.view.open.get_val() {
+            if !self.0.force_mount.get_val()
+                && self.0.popup_release.get().is_none()
+                && let Some(popup) = self.0.popup.get()
+            {
+                self.0
+                    .popup_release
+                    .set(Some(PopupRelease::ReturnFocus(popup)));
+            }
+            self.0.transition.finish_exit();
+        }
+        self.0.opened_by_touch.set(false);
+        self.0.reveal.set(None);
+        self.0.focus_request.set(None);
+        self.clear_highlight();
+        self.invalidate();
+        self.notify_completion(false)
+    }
+
     pub fn complete(&self, open: bool) -> anyhow::Result<()> {
         if !self.0.alive.get() || self.state()?.open.get_val() != open {
             return Ok(());
         }
+        self.notify_completion(open)
+    }
+
+    fn notify_completion(&self, open: bool) -> anyhow::Result<()> {
         let callback = self
             .0
             .configuration

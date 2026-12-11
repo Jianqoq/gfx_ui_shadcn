@@ -196,13 +196,19 @@ impl<T: Clone + PartialEq + 'static> Lifecycle<T> {
                 };
                 ctx.suspend_focus_scope(self.popup, target);
             }
-            if progress == 0. && self.scope.take().is_some() {
-                if !matches!(final_focus, SelectFinalFocus::Auto)
-                    && let Some(model) = model.filter(|model| !model.view().open.get_val())
-                {
-                    self.resolve_final_focus(ctx, &model, final_focus)?;
+            if progress == 0. && !model.as_ref().is_some_and(Model::manual_exit_retains_popup) {
+                let closed = model.as_ref().filter(|model| !model.view().open.get_val());
+                if self.scope.take().is_some() {
+                    if !matches!(final_focus, SelectFinalFocus::Auto)
+                        && let Some(model) = closed
+                    {
+                        self.resolve_final_focus(ctx, model, final_focus)?;
+                    }
+                    ctx.deactivate_focus_scope(self.popup);
                 }
-                ctx.deactivate_focus_scope(self.popup);
+                if let Some(model) = closed {
+                    model.finish_release_focus(self.popup);
+                }
             }
         }
         Ok(())

@@ -1,6 +1,7 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react"
 import { flushSync } from "react-dom"
 import { createRoot } from "react-dom/client"
+import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { THEMES } from "../upstream/themes"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./generated/components/select"
 import { Selects } from "./selects"
@@ -16,6 +17,7 @@ function PopupPhases() {
   const [open, setOpen] = useState(params.get("initial-open") === "true")
   const [offset, setOffset] = useState(4)
   const initial = useRef<HTMLOutputElement>(null)
+  const actions = useRef<SelectPrimitive.Root.Actions | null>(null)
   const completion = useRef<HTMLOutputElement>(null)
   const complete = useCallback((value: boolean) => {
     if (completion.current) {
@@ -34,19 +36,25 @@ function PopupPhases() {
   useLayoutEffect(() => {
     const change = (event: Event) => flushSync(() => setOpen((event as CustomEvent<boolean>).detail))
     const reposition = (event: Event) => flushSync(() => setOffset((event as CustomEvent<number>).detail))
+    const unmount = () => flushSync(() => actions.current?.unmount())
     document.addEventListener("select-fixture-open", change)
     document.addEventListener("select-fixture-offset", reposition)
+    document.addEventListener("select-fixture-unmount", unmount)
     return () => {
       document.removeEventListener("select-fixture-open", change)
       document.removeEventListener("select-fixture-offset", reposition)
+      document.removeEventListener("select-fixture-unmount", unmount)
     }
   }, [])
   return <main className={`style-${style}${dark ? " dark" : ""}`} style={{...theme(dark ? "dark" : "light"), padding: 48}}>
     <output data-testid="initial-popup-phase" hidden ref={initial} />
     <output data-testid="select-completions" hidden ref={completion} />
-    <Select defaultValue="apple" modal={false} open={open} onOpenChange={setOpen} onOpenChangeComplete={complete}>
+    <Select defaultValue="apple" modal={false} open={open} onOpenChange={setOpen}
+      onOpenChangeComplete={complete} actionsRef={params.has("manual-unmount") ? actions : undefined}>
       <SelectTrigger aria-label="Fruit"><SelectValue /></SelectTrigger>
-      <SelectContent ref={recordFirstPopup} sideOffset={offset} alignItemWithTrigger={params.get("align") === "true"}>
+      <SelectContent ref={recordFirstPopup} sideOffset={offset}
+        alignItemWithTrigger={params.get("align") === "true"}
+        finalFocus={params.get("final-focus") === "preserve" ? false : undefined}>
         <SelectItem value="apple">Apple</SelectItem>
         <SelectItem value="banana">Banana</SelectItem>
       </SelectContent>

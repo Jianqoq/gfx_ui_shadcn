@@ -1,0 +1,886 @@
+[
+  {
+    "style": "nova",
+    "name": "cold",
+    "warm": false,
+    "preserve": true,
+    "frames": [
+      {
+        "action": "initial",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": []
+      },
+      {
+        "action": "release",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [
+          false
+        ]
+      },
+      {
+        "action": "open",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          false,
+          true
+        ]
+      },
+      {
+        "action": "close",
+        "identity": 1,
+        "open": false,
+        "value": "apple",
+        "painted": true,
+        "pointer": "none",
+        "ending": true,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          false,
+          true
+        ]
+      },
+      {
+        "action": "open",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "action": "close-in-flight",
+        "identity": 1,
+        "open": false,
+        "value": "apple",
+        "painted": true,
+        "pointer": "none",
+        "ending": true,
+        "animating": true,
+        "focus": "select-item",
+        "complete": [
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "action": "release",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [
+          false,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "release",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [
+          false,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "action": "open",
+        "identity": 2,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "action": "release",
+        "identity": 2,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "close",
+        "identity": 2,
+        "open": false,
+        "value": "apple",
+        "painted": true,
+        "pointer": "none",
+        "ending": true,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "release",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "prewarmed",
+    "warm": true,
+    "preserve": true,
+    "frames": [
+      {
+        "action": "initial",
+        "identity": 1,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": "none",
+        "ending": false,
+        "animating": false,
+        "focus": "select-trigger",
+        "complete": []
+      },
+      {
+        "action": "release",
+        "identity": 1,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": "none",
+        "ending": false,
+        "animating": false,
+        "focus": "select-trigger",
+        "complete": [
+          false
+        ]
+      },
+      {
+        "action": "open",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          false,
+          true
+        ]
+      },
+      {
+        "action": "close",
+        "identity": 1,
+        "open": false,
+        "value": "apple",
+        "painted": true,
+        "pointer": "none",
+        "ending": true,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          false,
+          true
+        ]
+      },
+      {
+        "action": "release",
+        "identity": 1,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": "none",
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "open",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          false,
+          true,
+          false,
+          true
+        ]
+      },
+      {
+        "action": "release",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "close",
+        "identity": 1,
+        "open": false,
+        "value": "apple",
+        "painted": true,
+        "pointer": "none",
+        "ending": true,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "release",
+        "identity": 1,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": "none",
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [
+          false,
+          true,
+          false,
+          true,
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "return-focus",
+    "warm": false,
+    "preserve": false,
+    "frames": [
+      {
+        "action": "initial",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": []
+      },
+      {
+        "action": "open",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true
+        ]
+      },
+      {
+        "action": "close",
+        "identity": 1,
+        "open": false,
+        "value": "apple",
+        "painted": true,
+        "pointer": "none",
+        "ending": true,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true
+        ]
+      },
+      {
+        "action": "release",
+        "identity": 2,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": "none",
+        "ending": false,
+        "animating": false,
+        "focus": "select-trigger",
+        "complete": [
+          true,
+          false
+        ]
+      },
+      {
+        "action": "open",
+        "identity": 2,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true,
+          false,
+          true
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "cold",
+    "warm": false,
+    "preserve": true,
+    "frames": [
+      {
+        "action": "initial",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": []
+      },
+      {
+        "action": "release",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [
+          false
+        ]
+      },
+      {
+        "action": "open",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          false,
+          true
+        ]
+      },
+      {
+        "action": "close",
+        "identity": 1,
+        "open": false,
+        "value": "apple",
+        "painted": true,
+        "pointer": "none",
+        "ending": true,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          false,
+          true
+        ]
+      },
+      {
+        "action": "open",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "action": "close-in-flight",
+        "identity": 1,
+        "open": false,
+        "value": "apple",
+        "painted": true,
+        "pointer": "none",
+        "ending": true,
+        "animating": true,
+        "focus": "select-item",
+        "complete": [
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "action": "release",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [
+          false,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "release",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [
+          false,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "action": "open",
+        "identity": 2,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "action": "release",
+        "identity": 2,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "close",
+        "identity": 2,
+        "open": false,
+        "value": "apple",
+        "painted": true,
+        "pointer": "none",
+        "ending": true,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "release",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "prewarmed",
+    "warm": true,
+    "preserve": true,
+    "frames": [
+      {
+        "action": "initial",
+        "identity": 1,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": "none",
+        "ending": false,
+        "animating": false,
+        "focus": "select-trigger",
+        "complete": []
+      },
+      {
+        "action": "release",
+        "identity": 1,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": "none",
+        "ending": false,
+        "animating": false,
+        "focus": "select-trigger",
+        "complete": [
+          false
+        ]
+      },
+      {
+        "action": "open",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          false,
+          true
+        ]
+      },
+      {
+        "action": "close",
+        "identity": 1,
+        "open": false,
+        "value": "apple",
+        "painted": true,
+        "pointer": "none",
+        "ending": true,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          false,
+          true
+        ]
+      },
+      {
+        "action": "release",
+        "identity": 1,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": "none",
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "open",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          false,
+          true,
+          false,
+          true
+        ]
+      },
+      {
+        "action": "release",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "close",
+        "identity": 1,
+        "open": false,
+        "value": "apple",
+        "painted": true,
+        "pointer": "none",
+        "ending": true,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "action": "release",
+        "identity": 1,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": "none",
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [
+          false,
+          true,
+          false,
+          true,
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "return-focus",
+    "warm": false,
+    "preserve": false,
+    "frames": [
+      {
+        "action": "initial",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": []
+      },
+      {
+        "action": "open",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true
+        ]
+      },
+      {
+        "action": "close",
+        "identity": 1,
+        "open": false,
+        "value": "apple",
+        "painted": true,
+        "pointer": "none",
+        "ending": true,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true
+        ]
+      },
+      {
+        "action": "release",
+        "identity": 2,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": "none",
+        "ending": false,
+        "animating": false,
+        "focus": "select-trigger",
+        "complete": [
+          true,
+          false
+        ]
+      },
+      {
+        "action": "open",
+        "identity": 2,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true,
+          false,
+          true
+        ]
+      }
+    ]
+  }
+]
