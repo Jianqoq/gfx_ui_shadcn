@@ -4,7 +4,6 @@ mod activity;
 mod area;
 mod attributes;
 mod bar;
-mod fling;
 mod geometry;
 mod model;
 pub(crate) mod nesting;

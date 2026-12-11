@@ -1,4 +1,6 @@
-//! One retained fractional scroll state, shared by wheel input and the two native arrows.
+//! Retained popup scroll state for touch, wheel, native arrows and keyboard reveal.
+mod fling;
+
 use super::position::AlignedPlacement;
 use gfx_ui::{
     build::BuildContext, ids::ElementId, layout::LayoutTreeScope, lib::peniko::kurbo::Affine,
@@ -30,6 +32,7 @@ pub(super) struct Inner {
     pub max_height: Cell<f64>,
     pub rows: RefCell<Vec<Row>>,
     pub clear_active: RefCell<Option<Rc<dyn Fn()>>>,
+    fling: Rc<fling::Playback>,
 }
 #[derive(Clone)]
 pub(super) struct Scroll(pub Rc<Inner>);
@@ -56,6 +59,7 @@ impl Drop for Lease {
         if let Some(s) = self.0.upgrade() {
             s.alive.set(false);
             s.open.set(false);
+            s.fling.stop();
             s.up.set(false);
             s.down.set(false);
             s.rows.borrow_mut().clear();
@@ -65,7 +69,7 @@ impl Drop for Lease {
 }
 impl Scroll {
     pub fn new(ctx: &mut BuildContext, owner: ElementId) -> anyhow::Result<Self> {
-        let s = Self(Rc::new(Inner {
+        let s = Self(Rc::new_cyclic(|weak| Inner {
             alive: Cell::new(true),
             scope: ctx.tree.scope().clone(),
             open: StateCell::new(false),
@@ -81,6 +85,7 @@ impl Scroll {
             max_height: Cell::new(f64::INFINITY),
             rows: RefCell::default(),
             clear_active: RefCell::default(),
+            fling: fling::Playback::new(ctx, owner, weak.clone()),
         }));
         // A window may retire by dropping hooks without dispatching an explicit unmount event.
         let lease = Lease(Rc::downgrade(&s.0));
@@ -95,6 +100,15 @@ impl Scroll {
     }
     pub fn range(&self) -> f64 {
         (self.0.content.get() - self.0.height.get_val()).max(0.)
+    }
+    pub fn start_fling(&self, velocity: f64, window: (f32, f32)) -> anyhow::Result<()> {
+        self.0.fling.start(self, velocity, window)
+    }
+    pub fn stop_fling(&self) -> bool {
+        self.0.fling.stop()
+    }
+    pub fn flinging(&self) -> bool {
+        self.0.fling.active()
     }
     pub fn metrics(&self, content: f64, height: f64) {
         self.0.content.set(content);
@@ -161,6 +175,7 @@ impl Scroll {
         let Some(row) = row else {
             return Ok(0.);
         };
+        self.stop_fling();
         let before = self.0.offset.get_val();
         self.move_by(
             crate::scroll_geometry::nearest_scroll_offset(

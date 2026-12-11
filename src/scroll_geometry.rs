@@ -1,3 +1,5 @@
+pub(crate) mod fling;
+
 /// CSS scrollIntoView(block: nearest), with the supplied scrollport excluding scroll padding.
 pub(crate) fn nearest_scroll_offset(start: f64, extent: f64, offset: f64, height: f64) -> f64 {
     let end = start + extent;

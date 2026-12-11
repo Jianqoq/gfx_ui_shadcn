@@ -3,6 +3,7 @@ $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
 Add-Type -AssemblyName WindowsBase
+Add-Type -AssemblyName System.Windows.Forms
 if (!('WindowsTouch' -as [type])) { Add-Type -Path (Join-Path $PSScriptRoot 'windows_touch.cs') }
 [WindowsTouch]::Initialize()
 
@@ -34,6 +35,32 @@ function Assert-Owned($Process, [int]$X, [int]$Y, [switch]$Activating) {
         throw "Select fixture does not own touch point $X $Y (target=$($target.Current.ProcessId), fixture=$($Process.Id))"
     }
     $target
+}
+
+function Read-Option($Process, [string]$Key, [int]$X, [int]$Y) {
+    $row = (Assert-Owned $Process $X $Y).Current
+    if ($row.AutomationId -notlike "$Key-option-*") { throw "Missing option at $X $Y" }
+    [pscustomobject]@{
+        Index = [int]($row.AutomationId.Substring("$Key-option-".Length))
+        Height = $row.BoundingRectangle.Height
+        Label = $row.Name
+    }
+}
+
+function Start-Fling($Process, [string]$Key, [int]$X, [int]$Y) {
+    $before = Read-Option $Process $Key $X $Y
+    $step = [int][Math]::Round(24 * [WindowsTouch]::GetDpiForWindow($Process.MainWindowHandle) / 96)
+    [int[]]$xs = @($X) * 6
+    [int[]]$ys = @(0..5 | ForEach-Object { $Y - $step * $_ })
+    [WindowsTouch]::TimedTrace($xs, $ys, 14, 10)
+    $fingerReach = $before.Index + [Math]::Ceiling(5 * $step / $before.Height)
+    $deadline = [DateTime]::UtcNow.AddMilliseconds(950)
+    do {
+        $later = Read-Option $Process $Key $X $Y
+        if ($later.Index -gt $fingerReach) { return $later }
+        Start-Sleep -Milliseconds 10
+    } while ([DateTime]::UtcNow -lt $deadline)
+    throw "$Key did not keep scrolling after touch release ($($before.Index) -> $($later.Index), finger reach $fingerReach)"
 }
 
 foreach ($style in 'nova', 'vega') {
@@ -105,7 +132,36 @@ foreach ($style in 'nova', 'vega') {
                 throw "$style/$mode touch pan did not bring a new option under the stop point"
             }
 
-            $label = $item.Current.Name
+            [void](Start-Fling $process $key $x $y)
+            $brakeX = if ($style -eq 'vega' -and $mode -eq 'dark') { [int]($popup.Right + 40) } else { $x }
+            [void](Assert-Owned $process $brakeX $y)
+            [WindowsTouch]::Tap($brakeX, $y)
+            Start-Sleep -Milliseconds 80
+            $stopped = Read-Option $process $key $x $y
+            Start-Sleep -Milliseconds 200
+            if (!(Is-Open $window $key) -or (Read-Value $window $key) -ne 'Option 25' -or
+                (Read-Option $process $key $x $y).Index -ne $stopped.Index) {
+                throw "$style/$mode braking tap selected an item or did not stop scrolling"
+            }
+
+            if ($style -eq 'nova' -and $mode -eq 'light') {
+                $moving = Start-Fling $process $key $x $y
+                [WindowsTouch]::MoveMouse($x, $y)
+                [WindowsTouch]::Wheel(0, 120)
+                Start-Sleep -Milliseconds 65
+                if ((Read-Option $process $key $x $y).Index -le $moving.Index) {
+                    throw 'An opposing mouse wheel interrupted the touch fling'
+                }
+                [System.Windows.Forms.SendKeys]::SendWait('{DOWN}')
+                Start-Sleep -Milliseconds 65
+                $stopped = Read-Option $process $key $x $y
+                Start-Sleep -Milliseconds 180
+                if ((Read-Option $process $key $x $y).Index -ne $stopped.Index) {
+                    throw 'Keyboard navigation did not interrupt the touch fling'
+                }
+            }
+
+            $label = $stopped.Label
             [WindowsTouch]::Trace(@($x), @($y), 20, 4, [Action]{
                 if (!(Is-Open $window $key)) { throw "$style/$mode option selected before release" }
             })
@@ -121,7 +177,7 @@ foreach ($style in 'nova', 'vega') {
             $popup = (Find-Part $window "$key-content").Current.BoundingRectangle
             if ($popup.Top -ge $anchor.Bottom) { throw "$style/$mode mouse inherited touch placement" }
 
-            Write-Output "$style/${mode}: touch opens anchored, pan and resize keep it open, tap selects $label, mouse reopens aligned"
+            Write-Output "$style/${mode}: pan and resize keep the anchored popup open, fling stops at $label, next tap selects it, mouse reopens aligned"
         } finally {
             if (!$process.HasExited) {
                 [void]$process.CloseMainWindow()

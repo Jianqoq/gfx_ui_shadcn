@@ -267,6 +267,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             available.as_state(),
             &self.bindings,
             &self.scroll,
+            self.layout.window_size(),
         )?;
         let s = self.scroll.clone();
         self.bindings.watch(&view.open, move |open| {
@@ -295,6 +296,10 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         let s = self.scroll.clone();
         self.inner.popup.on_wheel(ctx, move |e| {
             let d = e.remaining_delta().1;
+            if s.flinging() {
+                e.consume_delta(0., d);
+                return Ok(());
+            }
             let moved = s.move_by(-f64::from(d) * 40.)?;
             e.consume_delta(0., -moved as f32 / 40.);
             Ok(())

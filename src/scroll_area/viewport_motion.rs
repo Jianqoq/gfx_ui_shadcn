@@ -1,12 +1,14 @@
 //! A viewport shares one Motion binding between keyboard scrolling and touch inertia.
 use super::{
     ScrollAreaContext, ScrollAreaSnapshot, WHEEL_PIXELS,
-    fling::Fling,
     geometry::round_scroll_offset,
     model::Model,
     scroll_timing::{SCROLL_EPSILON, keyframes, retarget_timing},
 };
-use crate::direction::Direction;
+use crate::{
+    direction::Direction,
+    scroll_geometry::fling::{Fling, step as fling_step},
+};
 use gfx_ui::{
     build::BuildContext,
     ids::ElementId,
@@ -16,7 +18,6 @@ use gfx_ui::{
 use std::{cell::Cell, rc::Weak, time::Duration};
 
 const KEYBOARD_TIME: Duration = Duration::from_millis(150);
-const MIN_FLING_DELTA: f64 = 0.1;
 
 #[derive(Clone, Copy)]
 struct Segment {
@@ -45,17 +46,10 @@ impl Segment {
             self.current = std::array::from_fn(|axis| self.origin[axis] + travel[axis] * progress);
             return true;
         }
-        let step = progress - self.last_progress;
-        if step <= 0. {
+        let Some(step) = fling_step(dominant(travel), progress, &mut self.last_progress) else {
             return false;
-        }
-        self.last_progress = progress;
+        };
         let delta = travel.map(|distance| distance * step);
-        // Chromium advances the curve before filtering subpixel updates.
-        // The expiration sample ends the fling without moving the viewport.
-        if progress >= 1. || dominant(delta).abs() <= MIN_FLING_DELTA {
-            return false;
-        }
         self.current = std::array::from_fn(|axis| self.current[axis] + delta[axis]);
         true
     }

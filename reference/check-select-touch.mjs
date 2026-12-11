@@ -20,7 +20,8 @@ try {
     executablePath: process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe",
   })
   for (const style of ["nova", "vega"]) for (const mode of ["light", "dark"]) {
-    const page = await browser.newPage({ hasTouch: true, viewport: { width: 1040, height: 520 } })
+    const page = await browser.newPage({ hasTouch: true, viewport: { width: 1040, height: 520 },
+      reducedMotion: mode === "dark" ? "reduce" : "no-preference" })
     const session = await page.context().newCDPSession(page)
     const touch = (type, x, y) => session.send("Input.dispatchTouchEvent", {
       type, touchPoints: type === "touchEnd" ? [] : [{ x, y }],
@@ -40,6 +41,19 @@ try {
         arrows: document.querySelectorAll('[data-slot^="select-scroll-"]').length,
       }
     })
+    const startFling = async () => {
+      const initial = await read()
+      const box = await popup.boundingBox()
+      const x = Math.round(box.x + box.width / 2)
+      const y = Math.round(box.y + box.height * 0.8)
+      const travel = 120
+      await touch("touchStart", x, y)
+      for (let i = 1; i <= 5; i++) await touch("touchMove", x, y - travel * i / 5)
+      await touch("touchEnd")
+      await page.waitForFunction(minimum => document.querySelector('[data-slot="select-content"]').scrollTop > minimum,
+        initial.offset + travel + 24, { timeout: 1500 })
+      return { box, x, y, initial }
+    }
     const params = new URLSearchParams({ style, mode, case: "scroll", value: "option-25" })
     await page.goto(`http://127.0.0.1:4316/${entry}?${params}`)
     await page.getByTestId(`${mode}-scroll-case`).evaluate(node => {
@@ -86,7 +100,46 @@ try {
     await settle()
     const mouse = await read()
     assert.ok(mouse.open && mouse.side === "none" && mouse.arrows > 0)
-    console.log(`${style}/${mode} Chromium ${browser.version()}: touch pan +${moved.offset - opened.offset}px, selected ${item}`)
+
+    await page.keyboard.press("Escape")
+    await popup.waitFor({ state: "hidden" })
+    await trigger.tap()
+    await popup.waitFor()
+    await settle()
+    const { box: flingBox, x: flingX, y: flingY, initial: flingStart } = await startFling()
+    const brakeX = style === "vega" && mode === "dark" ? Math.round(flingBox.x + flingBox.width + 40) : flingX
+    await touch("touchStart", brakeX, flingY)
+    await touch("touchEnd")
+    await settle()
+    const stopped = await read()
+    assert.ok(stopped.open && stopped.value === flingStart.value)
+    await new Promise(resolve => setTimeout(resolve, 180))
+    assert.deepEqual(await read(), stopped, "the first tap brakes the fling without selecting")
+    const stoppedItem = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('[role="option"]')?.textContent,
+      { x: flingX, y: flingY })
+    assert.ok(stoppedItem && stoppedItem !== stopped.value)
+    await touch("touchStart", flingX, flingY)
+    await touch("touchEnd")
+    await popup.waitFor({ state: "hidden" })
+    assert.equal((await read()).value, stoppedItem, "the second tap selects the stopped row")
+
+    if (style === "nova" && mode === "light") {
+      await trigger.tap()
+      await popup.waitFor()
+      await settle()
+      const { x, y } = await startFling()
+      const moving = await read()
+      await page.mouse.move(x, y)
+      await page.mouse.wheel(0, -180)
+      await page.waitForFunction(minimum => document.querySelector('[data-slot="select-content"]').scrollTop > minimum,
+        moving.offset + 24, { timeout: 1500 })
+      await page.keyboard.press("ArrowDown")
+      await settle()
+      const keyboardStop = await read()
+      await new Promise(resolve => setTimeout(resolve, 180))
+      assert.deepEqual(await read(), keyboardStop, "keyboard navigation brakes the fling")
+    }
+    console.log(`${style}/${mode} Chromium ${browser.version()}: pan +${moved.offset - opened.offset}px, fling stopped at +${stopped.offset - flingStart.offset}px`)
     await page.context().close()
   }
 } finally {

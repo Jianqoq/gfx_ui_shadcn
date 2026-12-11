@@ -1,4 +1,4 @@
-use crate::scroll_area::fling::VelocitySamples;
+use crate::scroll_geometry::fling::VelocitySamples;
 use gfx_ui::{interaction::TouchPoint, lib::peniko::kurbo::Vec2};
 use smallvec::SmallVec;
 use std::time::Duration;

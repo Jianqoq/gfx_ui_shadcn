@@ -89,6 +89,9 @@ impl Layout {
         }
         Ok(())
     }
+    pub fn window_size(&self) -> &StateCell<(f32, f32)> {
+        &self.viewport
+    }
     pub fn closed(&mut self) {
         self.was_open = false;
         self.placed = false;

@@ -15,7 +15,7 @@ struct Sample {
 }
 
 /// Keep hardware-timed samples in the contact, independent of rendering or dispatch latency.
-pub(super) struct VelocitySamples {
+pub(crate) struct VelocitySamples {
     samples: [Sample; CAPACITY],
     next: usize,
     len: usize,
@@ -105,7 +105,7 @@ impl VelocitySamples {
     }
 }
 
-pub(super) struct Fling {
+pub(crate) struct Fling {
     pub distance: [f64; 2],
     pub duration: Duration,
     pub easing: Ease,
@@ -134,6 +134,16 @@ impl Fling {
             easing: Ease::CubicBezier(control_x, (control_x * slope).min(1.), 0.55, 1.),
         })
     }
+}
+
+/// Consume a Motion sample before filtering out subpixel movement and the terminal sample.
+pub(crate) fn step(distance: f64, progress: f64, previous: &mut f64) -> Option<f64> {
+    let step = progress - *previous;
+    if step <= 0. {
+        return None;
+    }
+    *previous = progress;
+    (progress < 1. && (distance * step).abs() > 0.1).then_some(step)
 }
 
 #[cfg(test)]
