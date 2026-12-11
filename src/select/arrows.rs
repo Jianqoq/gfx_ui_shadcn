@@ -1,6 +1,11 @@
 //! Source scrolling arrows are pointer-only overlays with a 40ms, item-based hover cadence.
 use super::SelectScrollContext;
-use crate::{bindings::Bindings, owner::Owner, theme::Theme};
+use crate::{
+    bindings::Bindings,
+    data::{Attributes, Presence, Provider},
+    owner::Owner,
+    theme::Theme,
+};
 use gfx_ui::{
     Brush,
     build::{BuildContext, FrameCallbackTrigger, Widget},
@@ -8,6 +13,7 @@ use gfx_ui::{
     layout::StyleExt,
     macros::{WidgetTrace, component},
     prelude::*,
+    var::{State, StateCell},
 };
 use std::{
     cell::{Cell, RefCell},
@@ -27,6 +33,9 @@ pub struct SelectScrollButton<const UP: bool> {
     inner: Box<Surface>,
     owner: Owner,
     bindings: Bindings,
+    _source: Provider,
+    _presence: Presence,
+    visible: StateCell<bool>,
     measured_height: Rc<Cell<f64>>,
 }
 pub type SelectScrollUpButton = SelectScrollButton<true>;
@@ -35,12 +44,33 @@ impl<const UP: bool> SelectScrollButton<UP> {
     fn construct(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
         let inner = Surface::build(ctx)?;
         let owner = Owner::new(ctx, inner.root.as_ref(), "Select scroll arrow")?;
+        let source = Provider::new(ctx, inner.root.as_ref())?;
+        let (slot, direction) = if UP {
+            ("select-scroll-up-button", "up")
+        } else {
+            ("select-scroll-down-button", "down")
+        };
+        source.bind(
+            ctx,
+            &State::new(
+                Attributes::default()
+                    .with("slot", slot)
+                    .with("direction", direction)
+                    .with("visible", "")
+                    .with("side", "none"),
+            ),
+        )?;
+        let visible = StateCell::new(false);
+        let presence = Presence::new(ctx, inner.root.as_ref(), &visible)?;
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
         Ok(Box::new(Self {
             inner,
             owner,
             bindings,
+            _source: source,
+            _presence: presence,
+            visible,
             measured_height: Rc::new(Cell::new(0.)),
         }))
     }
@@ -73,11 +103,13 @@ impl<const UP: bool> SelectScrollButton<UP> {
         let scroll = context.state(ctx)?;
         self.inner.root.drop_events(ctx)?;
         self.bindings.clear();
-        let visible = if UP {
-            scroll.0.up.clone()
-        } else {
-            scroll.0.down.clone()
-        };
+        let visible = self.visible.clone();
+        self.bindings.watch(
+            if UP { &scroll.0.up } else { &scroll.0.down },
+            move |show| {
+                visible.set_if_changed(show);
+            },
+        );
         self.inner
             .root
             .position(absolute())
@@ -86,7 +118,7 @@ impl<const UP: bool> SelectScrollButton<UP> {
             .flex_direction(flex_row())
             .align_items(align_center())
             .justify_content(justify_center())
-            .visible(&visible);
+            .visible(&self.visible);
         if UP {
             self.inner.root.inset_top(px(0.));
         } else {
@@ -146,7 +178,7 @@ impl<const UP: bool> SelectScrollButton<UP> {
             Ok(())
         });
         let t = trigger.clone();
-        self.bindings.watch(&visible, move |show| {
+        self.bindings.watch(&self.visible, move |show| {
             if !show {
                 t.cancel();
                 armed.set(false);

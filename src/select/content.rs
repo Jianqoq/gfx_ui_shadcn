@@ -6,7 +6,12 @@ use super::{
     SelectContext, SelectScrollContext, SelectScrollDownButton, SelectScrollUpButton, model::Model,
     scroll::Scroll,
 };
-use crate::{bindings::Bindings, owner::Owner, theme::Theme};
+use crate::{
+    bindings::Bindings,
+    data::{Attributes, Provider},
+    owner::Owner,
+    theme::Theme,
+};
 use gfx_ui::{
     Color,
     build::{BuildContext, Widget, WidgetTraceNode},
@@ -20,7 +25,7 @@ use gfx_ui::{
     semantics::SemanticRole,
     var::StateCell,
 };
-use std::{rc::Rc, time::Duration};
+use std::{any::TypeId, rc::Rc, time::Duration};
 #[derive(Clone)]
 pub struct SelectContentProps {
     pub position: crate::anchored::Position,
@@ -73,6 +78,9 @@ pub struct SelectContent<
     inner: Box<Surface<W>>,
     owner: Owner,
     boundary: crate::portal_boundary::Boundary,
+    source: Provider,
+    _assembly: [Provider; 2],
+    _body_host: Option<Provider>,
     bindings: Bindings,
     model: Option<Model<T>>,
     published: bool,
@@ -90,6 +98,14 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         let owner = Owner::new(ctx, inner.root.as_ref(), "Select Content")?;
         let boundary =
             crate::portal_boundary::Boundary::new(ctx, inner.root.as_ref(), inner.popup.as_ref())?;
+        let source = Provider::slot(ctx, inner.popup.as_ref(), "select-content")?;
+        let assembly = [
+            Provider::children_host(ctx, inner.scroller.as_ref())?,
+            Provider::children_host(ctx, inner.focus_outline.as_ref())?,
+        ];
+        let body_host = (TypeId::of::<W>() == TypeId::of::<DynChildren>())
+            .then(|| Provider::children_host(ctx, inner.body.as_ref()))
+            .transpose()?;
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
         let scroll = Scroll::new(ctx, inner.id())?;
@@ -135,6 +151,9 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             inner,
             owner,
             boundary,
+            source,
+            _assembly: assembly,
+            _body_host: body_host,
             bindings,
             model: None,
             published: false,
@@ -179,6 +198,19 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         self.published = false;
         self.layout.configure(props)?;
         let view = model.view();
+        let open = view.open.clone();
+        let align = if self.layout.props.align_item_with_trigger {
+            "true"
+        } else {
+            "false"
+        };
+        let attributes = self.bindings.value([open.dependency()], move || {
+            Attributes::default()
+                .with("slot", "select-content")
+                .with("align-trigger", align)
+                .with(if open.get_val() { "open" } else { "closed" }, "")
+        });
+        self.source.bind(ctx, attributes.as_state())?;
         let list_semantics = self.inner.list.semantics_handle();
         self.bindings.watch(&view.multiple, move |multiple| {
             if multiple {

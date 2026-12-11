@@ -1,0 +1,84 @@
+import assert from "node:assert/strict"
+import path from "node:path"
+import { chromium } from "playwright-core"
+import { createServer } from "vite"
+import "./generate.mjs"
+
+const root = import.meta.dirname
+const entry = "select-source-parts.html"
+const server = await createServer({
+  root,
+  configLoader: "runner",
+  cacheDir: path.join(root, "../artifacts/.vite-select-source-parts"),
+  optimizeDeps: { entries: [entry], include: ["@base-ui/react/select"] },
+  server: { host: "127.0.0.1", port: 4315, strictPort: true, watch: null, ws: false },
+})
+
+let browser
+try {
+  await server.listen()
+  browser = await chromium.launch({
+    executablePath: process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  })
+  const page = await browser.newPage({ viewport: { width: 1040, height: 900 } })
+  const slot = suffix => page.locator(`[data-slot=select-${suffix}]`)
+  const attribute = async (node, name, value) =>
+    assert.equal(await node.getAttribute(`data-${name}`), value, name)
+  const frames = () => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+
+  for (const style of ["nova", "vega"]) for (const mode of ["light", "dark"]) {
+    const show = async (name, props = {}) => {
+      const params = new URLSearchParams({ style, mode, case: name, focus: "true", ...props })
+      await page.goto(`http://127.0.0.1:4315/${entry}?${params}`)
+      await slot("trigger").waitFor()
+    }
+    await show("small", { align: "false" })
+    await attribute(slot("trigger"), "size", "sm")
+    await attribute(slot("trigger"), "placeholder", "")
+    await attribute(slot("value"), "placeholder", "")
+    assert.equal(await slot("trigger").locator(":scope > [data-slot=select-value]").count(), 1)
+    await slot("trigger").focus()
+    await slot("content").waitFor({ state: "attached" })
+    await attribute(slot("content"), "closed", "")
+    await slot("trigger").press("ArrowDown")
+    await slot("content").waitFor()
+    await attribute(slot("trigger"), "popup-open", "")
+    await attribute(slot("trigger"), "pressed", "")
+    await attribute(slot("content"), "open", "")
+    await attribute(slot("content"), "align-trigger", "false")
+    assert.equal(await slot("content").locator('[role=listbox] > [data-slot=select-group]').count(), 1)
+    await attribute(slot("group").locator(":scope > [data-slot=select-label]"), "slot", "select-label")
+    await attribute(slot("group").locator(":scope > [data-slot=select-separator]"), "orientation", "horizontal")
+    assert.ok(await slot("group").locator(":scope > [data-slot=select-item]").count() > 1)
+    assert.equal(await slot("scroll-up-button").count(), 0)
+    assert.equal(await slot("scroll-down-button").count(), 0)
+    await page.getByTestId(`${mode}-small-apple`).press("Enter")
+    await page.waitForFunction(() => !document.querySelector("[data-slot=select-trigger]")?.hasAttribute("data-placeholder"))
+    await slot("content").waitFor({ state: "hidden" })
+    await attribute(slot("trigger"), "placeholder", null)
+    await attribute(slot("value"), "placeholder", null)
+    await attribute(slot("trigger"), "popup-open", null)
+    await attribute(slot("content"), "closed", "")
+
+    await show("scroll", { value: "option-25" })
+    await slot("trigger").press("ArrowDown")
+    await slot("content").waitFor()
+    await attribute(slot("trigger"), "size", "default")
+    await attribute(slot("content"), "align-trigger", "true")
+    for (const direction of ["up", "down"]) {
+      const arrow = slot("content").locator(`:scope > [data-slot=select-scroll-${direction}-button]`)
+      await arrow.waitFor()
+      await attribute(arrow, "direction", direction)
+      await attribute(arrow, "visible", "")
+    }
+    await show("disabled")
+    await attribute(slot("trigger"), "disabled", "")
+    await show("readonly")
+    await frames()
+    await attribute(slot("trigger"), "readonly", "")
+  }
+  console.log(`Nine Select parts and live attributes verified in four Chromium ${await browser.version()} scenes`)
+} finally {
+  await browser?.close()
+  await server.close()
+}

@@ -477,6 +477,27 @@ The HTML entry-list and constraint rules are specified in the
 
 ## Source element in compound layouts
 
+The nine installed Select slots are published on the actual Trigger, Value, Popup, Group,
+Label, Item, Separator and scroll arrow surfaces. The Popup owns `data-align-trigger`
+and its logical open or closed flag. Trigger publishes its size, placeholder, popup-open,
+pressed, disabled and readonly state. Value publishes the same placeholder state as Trigger.
+The previous implementation omitted eight source slots. Native-only paint and scrolling nodes
+also interrupted direct-child selectors. The source-element traversal now treats the
+internal Trigger surface, focus outline and scroll translation as transparent hosts, so
+selectors see the same parent-child relationships as the browser.
+
+A retained closed Popup keeps its source children available for typeahead measurement,
+matching the browser's force-mounted popup. Each scroll arrow has its own source presence
+and only participates when its retained viewport exposes that arrow. Trigger's Base
+disabled marker follows authored state independently of HTML Fieldset native disability.
+
+Run `node reference/check-select-source-parts.mjs` for the Nova and Vega browser matrix.
+The native `select_source_parts_follow_the_browser_structure_and_live_state` regression
+checks source parents, portal ownership, all nine markers, closed/open transitions, value
+changes and arrow presence.
+The Windows DX12 comparison also passed across 24 joined-trigger and rich-option windows
+in Nova and Vega, including both orientations of Button Group and both popup alignment modes.
+
 The default SelectTrigger publishes a button for source selectors while retaining its
 combobox accessibility role. The custom nonnative trigger publishes a different
 element. Disabled and CSS-hidden triggers retain their actual source type. See the

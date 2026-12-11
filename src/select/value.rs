@@ -1,6 +1,10 @@
 //! Value publishes measured world geometry even in an offscreen/native layout transaction.
 use super::SelectContext;
-use crate::{bindings::Bindings, owner::Owner};
+use crate::{
+    bindings::Bindings,
+    data::{Attributes, Provider},
+    owner::Owner,
+};
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::Text,
@@ -20,6 +24,7 @@ pub struct SelectValue {
     #[widget_trace]
     inner: Box<Surface>,
     owner: Owner,
+    source: Provider,
     bindings: Bindings,
     geometry: StateCell<Option<crate::anchored::AnchorRect>>,
     publish_geometry: Option<PublishGeometry>,
@@ -29,11 +34,13 @@ impl SelectValue {
     fn construct(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
         let inner = Surface::build(ctx)?;
         let owner = Owner::new(ctx, inner.root.as_ref(), "Select Value")?;
+        let source = Provider::slot(ctx, inner.root.as_ref(), "select-value")?;
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
         Ok(Box::new(Self {
             inner,
             owner,
+            source,
             bindings,
             geometry: StateCell::new(None),
             publish_geometry: None,
@@ -51,6 +58,16 @@ impl SelectValue {
         model.validate(ctx)?;
         self.bindings.clear();
         let view = model.view();
+        let empty = view.empty.clone();
+        let attributes = self.bindings.value([empty.dependency()], move || {
+            let attributes = Attributes::default().with("slot", "select-value");
+            if empty.get_val() {
+                attributes.with("placeholder", "")
+            } else {
+                attributes
+            }
+        });
+        self.source.bind(ctx, attributes.as_state())?;
         let (id, geometry, bindings) = (self.id(), self.geometry.clone(), self.bindings.clone());
         // Value erases T, but still publishes its typed owner's geometry only on committed traversal.
         self.publish_geometry = Some(Box::new(move |ctx| {

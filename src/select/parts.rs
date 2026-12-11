@@ -1,6 +1,7 @@
 //! Group labels and separators retain real native structure and caller-owned children.
 use crate::{
     bindings::Bindings,
+    data::{Attributes, Provider},
     owner::Owner,
     theme::{FONT_FAMILY, Theme},
 };
@@ -12,6 +13,7 @@ use gfx_ui::{
     macros::component,
     prelude::*,
     semantics::{SemanticRole, SemanticsHandle},
+    var::State,
 };
 use std::rc::Rc;
 #[derive(Clone)]
@@ -25,9 +27,12 @@ pub struct SelectGroup {
     pub root: DynChildren,
     #[default(None)]
     context: Option<SelectGroupContext>,
+    #[default(None)]
+    _source: Option<Provider>,
 }
 impl SelectGroup {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self._source = Some(Provider::slot(ctx, self.root.as_ref(), "select-group")?);
         self.context = Some(SelectGroupContext {
             owner: Rc::new(Owner::new(ctx, self.root.as_ref(), "Select Group")?),
             semantics: self.root.semantics_handle(),
@@ -52,11 +57,14 @@ pub struct SelectLabel {
     pub root: Text,
     #[default(None)]
     owner: Option<Owner>,
+    #[default(None)]
+    _source: Option<Provider>,
     #[default(Bindings::default())]
     bindings: Bindings,
 }
 impl SelectLabel {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self._source = Some(Provider::slot(ctx, self.root.as_ref(), "select-label")?);
         self.owner = Some(Owner::new(ctx, self.root.as_ref(), "Select Label")?);
         self.bindings.attach(ctx, self.id())?;
         Ok(())
@@ -122,11 +130,23 @@ pub struct SelectSeparator {
     pub root: Rect,
     #[default(None)]
     owner: Option<Owner>,
+    #[default(None)]
+    _source: Option<Provider>,
     #[default(Bindings::default())]
     bindings: Bindings,
 }
 impl SelectSeparator {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        let source = Provider::new(ctx, self.root.as_ref())?;
+        source.bind(
+            ctx,
+            &State::new(
+                Attributes::default()
+                    .with("slot", "select-separator")
+                    .with("orientation", "horizontal"),
+            ),
+        )?;
+        self._source = Some(source);
         self.owner = Some(Owner::new(ctx, self.root.as_ref(), "Select Separator")?);
         self.bindings.attach(ctx, self.id())?;
         Ok(())

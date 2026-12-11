@@ -3,7 +3,7 @@ use super::{SelectContext, SelectTriggerStyle};
 use crate::{
     bindings::Bindings,
     button_group::{ButtonGroupItem, ButtonGroupMember},
-    data::{Provider, SourceElement},
+    data::{Attributes, Provider, SourceElement},
     interaction::{ButtonAvailability, Control},
     owner::Owner,
     theme::Theme,
@@ -20,7 +20,7 @@ use gfx_ui::{
     semantics::{SemanticPopup, SemanticRole},
     var::StateCell,
 };
-use std::rc::Rc;
+use std::{any::TypeId, rc::Rc};
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum SelectSize {
     #[default]
@@ -70,6 +70,8 @@ pub struct SelectTrigger<
     owner: Owner,
     fieldset: crate::fieldset::Reading,
     data: Provider,
+    _assembly: [Provider; 2],
+    _content_host: Option<Provider>,
     bindings: Bindings,
     control: Control,
     context: Option<SelectContext<T>>,
@@ -82,13 +84,20 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
     SelectTrigger<T, W>
 {
     fn construct(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
-        let inner = Surface::build(ctx)?;
+        let inner = Surface::<W>::build(ctx)?;
         inner
             .ring
             .set_pointer_events(gfx_ui::interaction::PointerEvents::None);
         let owner = Owner::new(ctx, inner.root.as_ref(), "Select Trigger")?;
         let fieldset = crate::fieldset::Reading::new(ctx, inner.root.as_ref())?;
         let data = Provider::button(ctx, inner.root.as_ref())?;
+        let assembly = [
+            Provider::children_host(ctx, inner.surface.as_ref())?,
+            Provider::children_host(ctx, inner.ring.as_ref())?,
+        ];
+        let content_host = (TypeId::of::<W>() == TypeId::of::<DynChildren>())
+            .then(|| Provider::children_host(ctx, inner.content.as_ref()))
+            .transpose()?;
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
         let control = Control::default();
@@ -98,6 +107,8 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             owner,
             fieldset,
             data,
+            _assembly: assembly,
+            _content_host: content_host,
             bindings,
             control,
             context: None,
@@ -222,6 +233,42 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             props.native_button,
             false,
         );
+        let size = match props.size {
+            SelectSize::Default => "default",
+            SelectSize::Sm => "sm",
+        };
+        let (empty, open, read_only) = (
+            view.empty.clone(),
+            view.open.clone(),
+            view.read_only.clone(),
+        );
+        // HTML Fieldset's native disability is already carried separately from Base's data flag.
+        let attributes = self.bindings.value(
+            [
+                empty.dependency(),
+                open.dependency(),
+                read_only.dependency(),
+                base.dependency(),
+            ],
+            move || {
+                let mut attrs = Attributes::default()
+                    .with("slot", "select-trigger")
+                    .with("size", size);
+                for (name, present) in [
+                    ("placeholder", empty.get_val()),
+                    ("popup-open", open.get_val()),
+                    ("pressed", open.get_val()),
+                    ("readonly", read_only.get_val()),
+                    ("disabled", base.get_val()),
+                ] {
+                    if present {
+                        attrs = attrs.with(name, "");
+                    }
+                }
+                attrs
+            },
+        );
+        self.data.bind(ctx, attributes.as_state())?;
         // Select filters Space for typeahead before publishing keyboard pressed paint.
         self.control.install_with_keys(
             self.inner.root.as_mut(),

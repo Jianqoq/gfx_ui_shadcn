@@ -104,6 +104,7 @@ fn a_retained_normal_popup_keeps_its_placement_at_the_start_of_exit() {
 }
 
 mod dynamic;
+mod source_parts;
 
 #[test]
 fn a_truly_empty_popup_finishes_layout_and_does_not_reinitialize_on_refill() {
