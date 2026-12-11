@@ -1,0 +1,122 @@
+//! Select uses the same source phase cycle for its Popup and scroll arrows.
+use crate::data::Attributes;
+use gfx_ui::{
+    build::{BuildContext, FrameCallbackTrigger},
+    ids::ElementId,
+    var::StateCell,
+};
+
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+enum Phase {
+    #[default]
+    Resting,
+    Starting,
+    Ending,
+}
+
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+pub(super) struct Status {
+    active: bool,
+    phase: Phase,
+}
+
+impl Status {
+    pub(super) fn active(self) -> bool {
+        self.active
+    }
+
+    pub(super) fn mounted(self) -> bool {
+        self.active || self.phase == Phase::Ending
+    }
+
+    pub(super) fn apply_phase(self, attributes: Attributes) -> Attributes {
+        match self.phase {
+            Phase::Resting => attributes,
+            Phase::Starting => attributes.with("starting-style", ""),
+            Phase::Ending => attributes.with("ending-style", ""),
+        }
+    }
+}
+
+pub(super) enum ExitCompletion {
+    Motion,
+    NextFrame,
+}
+
+#[derive(Clone)]
+pub(super) struct Transition {
+    status: StateCell<Status>,
+    clear: FrameCallbackTrigger,
+}
+
+impl Transition {
+    pub(super) fn new(
+        ctx: &mut BuildContext,
+        owner: ElementId,
+        exit: ExitCompletion,
+    ) -> anyhow::Result<Self> {
+        let status = StateCell::new(Status::default());
+        let current = status.clone();
+        let clear = ctx.frame_callback(owner, move || {
+            let active = current.get_val().active;
+            if active || matches!(exit, ExitCompletion::NextFrame) {
+                current.set_if_changed(Status {
+                    active,
+                    phase: Phase::Resting,
+                });
+            }
+            Ok(())
+        })?;
+        Ok(Self { status, clear })
+    }
+
+    pub(super) fn status(&self) -> StateCell<Status> {
+        self.status.clone()
+    }
+
+    pub(super) fn initialize(&self, active: bool) {
+        self.status.set_if_changed(Status {
+            active,
+            phase: Phase::Resting,
+        });
+    }
+
+    pub(super) fn observe(&self, active: bool, mounted: bool) {
+        let old = self.status.get_val();
+        if old.active == active {
+            return;
+        }
+        self.clear.cancel();
+        let phase = if active {
+            // A still-mounted part carries its exit marker into the first reactivated frame.
+            if old.phase == Phase::Ending {
+                Phase::Ending
+            } else {
+                Phase::Starting
+            }
+        } else if mounted {
+            Phase::Ending
+        } else {
+            Phase::Resting
+        };
+        self.status.set(Status { active, phase });
+    }
+
+    pub(super) fn presented(&self) {
+        if self.status.get_val().phase != Phase::Resting {
+            self.clear.request();
+        }
+    }
+
+    pub(super) fn finish_exit(&self) {
+        let status = self.status.get_val();
+        if !status.active && status.mounted() {
+            self.reset();
+        }
+    }
+
+    pub(super) fn reset(&self) {
+        self.clear.cancel();
+        self.status.set_if_changed(Status::default());
+    }
+}

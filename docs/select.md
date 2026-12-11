@@ -504,17 +504,21 @@ ending marker through the first open frame, then clears it on the next frame cal
 Popup replacement preserves the root cycle. Only the registered Popup can complete its exit.
 
 A retained closed Popup keeps its source children available for typeahead measurement,
-matching the browser's force-mounted popup. Each scroll arrow has its own source presence
-and only participates when its retained viewport exposes that arrow. Trigger's Base
+matching the browser's force-mounted popup. Each stock scroll arrow uses the same phase
+cycle as Popup, with completion on the next native frame because its recipe has no exit
+animation. Previously the arrow disappeared from source selectors and paint as soon as
+scrolling became unavailable. It now drops `data-visible` immediately, stops its hover
+timer, and retains the same node for the exit frame. Reversing visibility during this
+frame reuses the arrow and clears the exit marker after presentation. Trigger's Base
 disabled marker follows authored state independently of HTML Fieldset native disability.
 
 Run `node reference/check-select-source-parts.mjs` for the Nova and Vega browser matrix.
 The native `select_source_parts_follow_the_browser_structure_and_live_state` regression
 checks source parents, portal ownership, all nine markers, closed/open transitions, value
 changes, arrow presence, live placement flips and the selected-alignment fallback.
-The same Chromium matrix checks the starting marker, retained exit, reversal and default
-open mounting. The native close-start regression also checks those markers on the actual
-retained Popup while sampling its existing Motion binding.
+The same Chromium matrix checks Popup and arrow transition markers, retained exit,
+reversal and default open mounting. The native Popup and arrow regressions sample their
+actual source nodes through the existing native frame boundary.
 The Windows DX12 comparison also passed across 24 joined-trigger and rich-option windows
 in Nova and Vega, including both orientations of Button Group and both popup alignment modes.
 

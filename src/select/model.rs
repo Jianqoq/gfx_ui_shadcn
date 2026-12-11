@@ -11,9 +11,11 @@ mod reconcile;
 mod selection;
 #[cfg(test)]
 mod tests;
-mod transition;
 mod typing;
-use super::{SelectChangeEvent, SelectChangeReason, SelectEvents, SelectSelection, SelectState};
+use super::{
+    SelectChangeEvent, SelectChangeReason, SelectEvents, SelectSelection, SelectState,
+    transition::{ExitCompletion, Status, Transition},
+};
 use crate::bindings::Bindings;
 use gfx_ui::{
     build::{BuildContext, Widget},
@@ -59,7 +61,7 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     epoch: Cell<u64>,
     prepared: Cell<Option<(u64, u64, u64)>>,
     pub view: View,
-    transition: transition::Transition,
+    transition: Transition,
     pub active: StateCell<Option<ElementId>>,
     active_slot: Cell<Option<usize>>,
     registrations: RefCell<Vec<Weak<node::Entry<T>>>>,
@@ -152,7 +154,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             epoch: Cell::new(0),
             prepared: Cell::new(None),
             view: View::default(),
-            transition: transition::Transition::new(ctx, root.id())?,
+            transition: Transition::new(ctx, root.id(), ExitCompletion::Motion)?,
             active: StateCell::new(None),
             active_slot: Cell::new(None),
             registrations: RefCell::default(),
@@ -314,6 +316,21 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     }
     pub fn view(&self) -> View {
         self.0.view.clone()
+    }
+    pub(super) fn popup_status(&self) -> StateCell<Status> {
+        self.0.transition.status()
+    }
+    pub(super) fn sample_popup_phase(&self, popup: ElementId, ready: bool, progress: f32) {
+        if self.0.popup.get() != Some(popup) {
+            return;
+        }
+        let active = self.0.view.open.get_val();
+        if active && ready {
+            // The root can open before its lazy Portal is ready for a native frame.
+            self.0.transition.presented();
+        } else if !active && progress == 0. {
+            self.0.transition.finish_exit();
+        }
     }
     pub fn invalidate(&self) {
         if self.0.alive.get() {

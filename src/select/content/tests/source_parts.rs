@@ -259,9 +259,12 @@ fn check_source_parts(align_item_with_trigger: bool) {
             assert!(reading.contains(ctx, id, "visible"));
             assert_eq!(reading.source_parent(ctx, id).unwrap(), Some(popup));
             visible.set(false);
-            assert!(!reading.is_mounted(ctx, id));
-            assert!(!reading.contains(ctx, id, "slot"));
+            assert!(reading.is_mounted(ctx, id));
+            assert!(!reading.contains(ctx, id, "visible"));
+            assert!(reading.contains(ctx, id, "ending-style"));
         }
+        frames::idle(host.as_mut(), ctx, (540., 360.)).unwrap();
+        assert!(!reading.is_mounted(ctx, up) && !reading.is_mounted(ctx, down));
         state.open.set(false);
         frames::idle(host.as_mut(), ctx, (540., 360.)).unwrap();
         assert!(reading.contains(ctx, popup, "closed"));

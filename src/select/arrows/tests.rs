@@ -1,6 +1,7 @@
 //! Custom arrow geometry must feed the same target calculation used by its timer.
 use super::*;
 use crate::{
+    data::Reading,
     select::{
         position::{AlignedPlacement, Edge},
         scroll::{Row, Scroll},
@@ -8,6 +9,61 @@ use crate::{
     style::Style,
     theme::Mode,
 };
+
+#[test]
+fn scroll_arrow_source_phases_follow_visibility_and_reversal() {
+    check_phases::<true>();
+    check_phases::<false>();
+}
+
+fn check_phases<const UP: bool>() {
+    gfx_ui::testing::with_build_context(|ctx| {
+        let owner = Rect::build(ctx).unwrap();
+        let scroll = Scroll::new(ctx, owner.id()).unwrap();
+        let visible = if UP { &scroll.0.up } else { &scroll.0.down };
+        let mut arrow = SelectScrollButton::<UP>::build(ctx).unwrap();
+        arrow
+            .configure(
+                ctx,
+                &Theme::new(Mode::Light, Style::Nova),
+                &scroll.context(),
+            )
+            .unwrap();
+        let id = arrow.id();
+        let source = Reading::new(ctx, Rc::downgrade(&arrow.get_base().get_redraw_signal()));
+        let frame = |arrow: &mut SelectScrollButton<UP>, ctx: &mut BuildContext| {
+            gfx_ui::testing::settled_semantic_snapshot(arrow, ctx, (100., 100.)).unwrap();
+        };
+        assert!(!source.is_mounted(ctx, id));
+        visible.set(true);
+        assert!(source.contains(ctx, id, "visible"));
+        assert!(source.contains(ctx, id, "starting-style"));
+        frame(arrow.as_mut(), ctx);
+        assert!(source.contains(ctx, id, "starting-style"));
+        frame(arrow.as_mut(), ctx);
+        assert!(!source.contains(ctx, id, "starting-style"));
+
+        visible.set(false);
+        assert!(source.is_mounted(ctx, id));
+        assert!(!source.contains(ctx, id, "visible"));
+        assert!(source.contains(ctx, id, "ending-style"));
+        visible.set(true);
+        assert!(source.contains(ctx, id, "visible"));
+        assert!(source.contains(ctx, id, "ending-style"));
+        assert!(!source.contains(ctx, id, "starting-style"));
+        frame(arrow.as_mut(), ctx);
+        frame(arrow.as_mut(), ctx);
+        assert!(!source.contains(ctx, id, "ending-style"));
+
+        visible.set(false);
+        frame(arrow.as_mut(), ctx);
+        assert!(source.contains(ctx, id, "ending-style"));
+        frame(arrow.as_mut(), ctx);
+        assert!(!source.is_mounted(ctx, id));
+        visible.set(true);
+        assert!(source.contains(ctx, id, "starting-style"));
+    });
+}
 
 #[test]
 fn scrolling_respects_a_custom_arrows_resolved_height() {

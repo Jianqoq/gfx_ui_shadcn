@@ -233,7 +233,10 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                             Align::End => "end",
                         },
                     );
-                popup_status.get_val().apply(attributes)
+                let status = popup_status.get_val();
+                status.apply_phase(
+                    attributes.with(if status.active() { "open" } else { "closed" }, ""),
+                )
             },
         );
         self.source.bind(ctx, attributes.as_state())?;

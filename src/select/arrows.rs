@@ -1,5 +1,8 @@
 //! Source scrolling arrows are pointer-only overlays with a 40ms, item-based hover cadence.
-use super::SelectScrollContext;
+use super::{
+    SelectScrollContext,
+    transition::{ExitCompletion, Transition},
+};
 use crate::{
     bindings::Bindings,
     data::{Attributes, Presence, Provider},
@@ -13,7 +16,6 @@ use gfx_ui::{
     layout::StyleExt,
     macros::{WidgetTrace, component},
     prelude::*,
-    var::{State, StateCell},
 };
 use std::{
     cell::{Cell, RefCell},
@@ -35,14 +37,15 @@ pub struct SelectScrollButton<const UP: bool> {
     bindings: Bindings,
     _source: Provider,
     _presence: Presence,
-    visible: StateCell<bool>,
+    transition: Transition,
+    configured: bool,
     measured_height: Rc<Cell<f64>>,
 }
 pub type SelectScrollUpButton = SelectScrollButton<true>;
 pub type SelectScrollDownButton = SelectScrollButton<false>;
 impl<const UP: bool> SelectScrollButton<UP> {
     fn construct(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
-        let inner = Surface::build(ctx)?;
+        let mut inner = Surface::build(ctx)?;
         let owner = Owner::new(ctx, inner.root.as_ref(), "Select scroll arrow")?;
         let source = Provider::new(ctx, inner.root.as_ref())?;
         let (slot, direction) = if UP {
@@ -50,18 +53,30 @@ impl<const UP: bool> SelectScrollButton<UP> {
         } else {
             ("select-scroll-down-button", "down")
         };
-        source.bind(
-            ctx,
-            &State::new(
-                Attributes::default()
-                    .with("slot", slot)
-                    .with("direction", direction)
-                    .with("visible", "")
-                    .with("side", "none"),
-            ),
-        )?;
-        let visible = StateCell::new(false);
-        let presence = Presence::new(ctx, inner.root.as_ref(), &visible)?;
+        let transition = Transition::new(ctx, inner.id(), ExitCompletion::NextFrame)?;
+        let appearance = Bindings::default();
+        appearance.attach(ctx, inner.id())?;
+        let status = transition.status();
+        let presence_status = status.clone();
+        let mounted = appearance.cell([status.dependency()], move || {
+            presence_status.get_val().mounted()
+        });
+        let attributes = appearance.value([status.dependency()], move || {
+            let status = status.get_val();
+            let attributes = Attributes::default()
+                .with("slot", slot)
+                .with("direction", direction)
+                .with("side", "none");
+            let attributes = if status.active() {
+                attributes.with("visible", "")
+            } else {
+                attributes
+            };
+            status.apply_phase(attributes)
+        });
+        source.bind(ctx, attributes.as_state())?;
+        let presence = Presence::new(ctx, inner.root.as_ref(), mounted.as_state())?;
+        inner.root.visible(mounted.as_state());
         let bindings = Bindings::default();
         bindings.attach(ctx, inner.id())?;
         Ok(Box::new(Self {
@@ -70,17 +85,21 @@ impl<const UP: bool> SelectScrollButton<UP> {
             bindings,
             _source: source,
             _presence: presence,
-            visible,
+            transition,
+            configured: false,
             measured_height: Rc::new(Cell::new(0.)),
         }))
     }
     fn prepare_arrow(&mut self, ctx: &mut BuildContext, v: bool) -> gfx_ui::errors::Result<bool> {
-        self.inner.before_compute_layout(ctx, v)
+        let visible = self.inner.before_compute_layout(ctx, v)?;
+        self.transition.presented();
+        Ok(visible)
     }
     fn measured(
         &mut self,
         _: &mut gfx_ui::scene::scene_ctx::SceneCtx<'_>,
     ) -> gfx_ui::errors::Result<()> {
+        self.transition.presented();
         self.measured_height
             .set(f64::from(self.inner.root.get_base().get_size().1));
         Ok(())
@@ -103,13 +122,10 @@ impl<const UP: bool> SelectScrollButton<UP> {
         let scroll = context.state(ctx)?;
         self.inner.root.drop_events(ctx)?;
         self.bindings.clear();
-        let visible = self.visible.clone();
-        self.bindings.watch(
-            if UP { &scroll.0.up } else { &scroll.0.down },
-            move |show| {
-                visible.set_if_changed(show);
-            },
-        );
+        let visible = if UP { &scroll.0.up } else { &scroll.0.down };
+        if !std::mem::replace(&mut self.configured, true) {
+            self.transition.initialize(visible.get_val());
+        }
         self.inner
             .root
             .position(absolute())
@@ -117,8 +133,7 @@ impl<const UP: bool> SelectScrollButton<UP> {
             .height(px(24.))
             .flex_direction(flex_row())
             .align_items(align_center())
-            .justify_content(justify_center())
-            .visible(&self.visible);
+            .justify_content(justify_center());
         if UP {
             self.inner.root.inset_top(px(0.));
         } else {
@@ -161,8 +176,12 @@ impl<const UP: bool> SelectScrollButton<UP> {
         let movement_scroll = scroll.clone();
         let armed = Rc::new(Cell::new(false));
         let a = armed.clone();
+        let status = self.transition.status();
         self.inner.root.on_mouse_move(ctx, move |e| {
-            if (e.event.movement_x != 0. || e.event.movement_y != 0.) && !a.replace(true) {
+            if status.get_val().active()
+                && (e.event.movement_x != 0. || e.event.movement_y != 0.)
+                && !a.replace(true)
+            {
                 // Hovered is delivered before the first move. Use immutable real movement
                 // rather than a position cache that would discard that entry event.
                 movement_scroll.clear_active();
@@ -178,7 +197,9 @@ impl<const UP: bool> SelectScrollButton<UP> {
             Ok(())
         });
         let t = trigger.clone();
-        self.bindings.watch(&self.visible, move |show| {
+        let transition = self.transition.clone();
+        self.bindings.watch(visible, move |show| {
+            transition.observe(show, true);
             if !show {
                 t.cancel();
                 armed.set(false);

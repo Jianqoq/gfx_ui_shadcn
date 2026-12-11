@@ -87,6 +87,23 @@ try {
     await attribute(slot("content"), "align", "start")
 
     await show("scroll", { value: "option-25" })
+    await page.evaluate(() => {
+      const selector = "[data-slot=select-scroll-up-button],[data-slot=select-scroll-down-button]"
+      const recordStart = element => {
+        if (element.matches(selector) && element.hasAttribute("data-starting-style")) {
+          document.body.setAttribute(`data-arrow-start-${element.getAttribute("data-direction")}`, "")
+        }
+      }
+      new MutationObserver(records => {
+        for (const record of records) {
+          for (const node of record.addedNodes) {
+            if (!(node instanceof Element)) continue
+            recordStart(node)
+            node.querySelectorAll(selector).forEach(recordStart)
+          }
+        }
+      }).observe(document.body, { childList: true, subtree: true })
+    })
     await slot("trigger").press("ArrowDown")
     await slot("content").waitFor()
     await attribute(slot("trigger"), "size", "default")
@@ -98,7 +115,32 @@ try {
       await arrow.waitFor()
       await attribute(arrow, "direction", direction)
       await attribute(arrow, "visible", "")
+      await attribute(page.locator("body"), `arrow-start-${direction}`, "")
     }
+    const up = slot("scroll-up-button")
+    const retainedUp = await up.elementHandle()
+    const list = slot("content").getByRole("listbox")
+    const scrollOffset = await list.evaluate(element => element.scrollTop)
+    const changeScroll = offset => list.evaluate((element, offset) => {
+      element.scrollTop = offset
+      element.dispatchEvent(new Event("scroll"))
+    }, offset)
+    const holdExit = await page.addStyleTag({ content: `
+      @keyframes select-fixture-hold-arrow { to { opacity: .2 } }
+      [data-slot=select-scroll-up-button][data-ending-style]:not([data-visible]) {
+        animation: select-fixture-hold-arrow 100s linear both !important;
+      }
+    ` })
+    await changeScroll(0)
+    const endingUp = up.and(page.locator("[data-ending-style]:not([data-visible])"))
+    await endingUp.waitFor({ state: "attached" })
+    await changeScroll(scrollOffset)
+    await up.and(page.locator("[data-visible]:not([data-starting-style]):not([data-ending-style])")).waitFor({ state: "attached" })
+    assert.ok(await retainedUp.evaluate(node => node === document.querySelector("[data-slot=select-scroll-up-button]")))
+    await retainedUp.dispose()
+    await holdExit.evaluate(node => node.remove())
+    await changeScroll(0)
+    await up.waitFor({ state: "detached" })
     await page.keyboard.press("Escape")
     await slot("content").waitFor({ state: "hidden" })
     await attribute(slot("content"), "side", "bottom")
