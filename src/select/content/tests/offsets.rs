@@ -141,5 +141,26 @@ fn select_offsets_update_the_retained_popup_and_recover_from_invalid_geometry() 
         assert_eq!(popup.id, id);
         assert_eq!(popup.bounds.x, trigger.x + 7.);
         assert_eq!(popup.bounds.y, trigger.y + trigger.height + 4.);
+
+        // A callback can close the Popup while layout considers an updated position.
+        let side = owner.model().unwrap().view().popup_side;
+        let published_after_close = Rc::new(Cell::new(false));
+        let published = published_after_close.clone();
+        let open = state.open.clone();
+        let _observe = side.watch(move |side| {
+            if side.is_some() && !open.get_val() {
+                published.set(true);
+            }
+        });
+        let open = state.open.clone();
+        offsets.set(PositionOffsets::default().with_side(move |_| {
+            open.set_if_changed(false);
+            4.
+        }));
+        host.trigger.inset_top(px(324.));
+        frames::idle(host.as_mut(), ctx, viewport).unwrap();
+        assert!(!state.open.get_val());
+        assert_eq!(side.get_val(), None);
+        assert!(!published_after_close.get());
     });
 }

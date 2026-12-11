@@ -47,6 +47,7 @@ pub(super) struct View {
     pub show_placeholder: StateCell<bool>,
     pub authored_value: State<Option<String>>,
     pub popup_focus_visible: StateCell<bool>,
+    pub popup_side: StateCell<Option<super::Side>>,
 }
 struct Configuration<T: Clone + PartialEq + 'static> {
     state: SelectState<T>,
@@ -360,6 +361,12 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 }
             });
         }
+        let side = self.0.view.popup_side.clone();
+        self.0.bindings.watch(&self.popup_status(), move |status| {
+            if !status.mounted() {
+                side.set_if_changed(None);
+            }
+        });
         self.invalidate();
         Ok(())
     }
@@ -500,6 +507,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.view.disabled.set(true);
         self.0.view.open.set(false);
         self.0.transition.reset();
+        self.0.view.popup_side.set_if_changed(None);
         self.0.view.text.set(String::new());
         self.0.view.empty.set(true);
         self.0.view.show_placeholder.set(true);

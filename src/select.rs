@@ -40,7 +40,10 @@ pub use value::{
 };
 
 mod trigger;
-pub use trigger::{SelectSize, SelectTrigger, SelectTriggerProps};
+pub use trigger::{
+    SelectSize, SelectTrigger, SelectTriggerProps, SelectTriggerRenderContext,
+    SelectTriggerRootProps, SelectTriggerState, SelectTriggerSurface, SelectTriggerWithRoot,
+};
 
 mod parts;
 pub use parts::{SelectGroup, SelectGroupContext, SelectLabel, SelectSeparator};

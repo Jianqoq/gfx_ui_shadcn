@@ -482,16 +482,20 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         // Touch samples the initial Positioner layout before anchor sizing publishes its width.
         let popup_width = self.inner.popup.get_base().get_size().0;
         let viewport_width = self.layout.window_size().get_val().0;
-        let ready = self.layout.measure(
+        let positioned_side = self.layout.measure(
             ctx,
             &mut self.inner,
             model,
             &self.scroll,
             self.paint_progress.get_val(),
         )?;
+        let ready = positioned_side.is_some();
         self.ready.set_if_changed(ready);
         if ready && model.view().open.get_val() {
             model.set_popup_aligned(self.scroll.0.aligned.get().is_some());
+            // Trigger receives the resolved Positioner side even during selected-item alignment.
+            // Offset callbacks can close the popup before the layout result is committed.
+            model.view().popup_side.set_if_changed(positioned_side);
         }
         let mode = self.document_scroll_mode(model, Some((popup_width, viewport_width)));
         self.document_scroll

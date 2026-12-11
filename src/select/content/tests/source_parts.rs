@@ -184,6 +184,7 @@ fn check_source_parts(align_item_with_trigger: bool) {
         assert!(reading.contains(ctx, value, "placeholder"));
         assert!(reading.contains(ctx, popup, "closed"));
         assert!(!reading.contains(ctx, trigger, "popup-open"));
+        assert!(!reading.contains(ctx, trigger, "popup-side"));
         assert!(!reading.is_mounted(ctx, up) && !reading.is_mounted(ctx, down));
 
         state
@@ -210,6 +211,7 @@ fn check_source_parts(align_item_with_trigger: bool) {
             "bottom"
         };
         assert!(reading.matches(ctx, popup, "side", open_side));
+        assert!(reading.matches(ctx, trigger, "popup-side", "bottom"));
         assert!(reading.matches(ctx, popup, "align", "end"));
         assert!(!reading.contains(ctx, popup, "closed"));
         assert!(!reading.contains(ctx, trigger, "disabled"));
@@ -240,6 +242,7 @@ fn check_source_parts(align_item_with_trigger: bool) {
         frames::idle(host.as_mut(), ctx, (540., 360.)).unwrap();
         assert_eq!(owner.model().unwrap().anchor().unwrap().x, 20.);
         assert!(reading.matches(ctx, popup, "side", "top"));
+        assert!(reading.matches(ctx, trigger, "popup-side", "top"));
         assert_eq!(reading.value(ctx, popup, "align").as_deref(), Some("start"));
 
         let authored = State::new(Attributes::default().with("slot", "authored-value"));
@@ -271,6 +274,7 @@ fn check_source_parts(align_item_with_trigger: bool) {
         assert!(reading.matches(ctx, popup, "side", "top"));
         assert!(reading.matches(ctx, popup, "align", "start"));
         assert!(!reading.contains(ctx, trigger, "popup-open"));
+        assert!(!reading.contains(ctx, trigger, "popup-side"));
         assert!(!reading.contains(ctx, trigger, "pressed"));
     });
 }

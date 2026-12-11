@@ -168,7 +168,7 @@ impl Layout {
         model: &Model<T>,
         scroll: &Scroll,
         progress: f32,
-    ) -> anyhow::Result<bool> {
+    ) -> anyhow::Result<Option<Side>> {
         let direction = self.direction.source().get_val();
         let requested = self.props.position;
         let source_position = |placement: Placement| {
@@ -194,13 +194,13 @@ impl Layout {
                 self.source_position
                     .set_if_changed(source_position(anchored.placement));
             }
-            return Ok(false);
+            return Ok(None);
         }
         if !model.value_is_measured() {
-            return Ok(false);
+            return Ok(None);
         }
         let Some(anchor) = model.anchor() else {
-            return Ok(false);
+            return Ok(None);
         };
         let width = anchor
             .device_size(ctx.scale_factor())
@@ -211,7 +211,7 @@ impl Layout {
         let actual_width = f64::from(s.popup.get_base().get_size().0);
         // Zero-height content is a valid completed empty Popup, including its focus lifecycle.
         if (actual_width - width).abs() > 0.03 {
-            return Ok(false);
+            return Ok(None);
         }
         let viewport = self
             .props
@@ -278,7 +278,7 @@ impl Layout {
                 scroll.metrics(content, anchored.height);
                 self.project(ctx, s.popup.as_ref(), anchored.placement, progress, true)?;
                 ctx.request_redraw();
-                return Ok(false);
+                return Ok(None);
             }
         }
         let row_width = s.body.get_base().get_size().0;
@@ -352,6 +352,7 @@ impl Layout {
             }
             self.placed = true;
         }
+        let positioned = source_position(anchored.placement);
         let (placement, height) = if let Some(p) = scroll.0.aligned.get() {
             self.source_position
                 .set_if_changed((None, anchored.placement.align));
@@ -366,8 +367,7 @@ impl Layout {
                 p.height.min(max_height),
             )
         } else {
-            self.source_position
-                .set_if_changed(source_position(anchored.placement));
+            self.source_position.set_if_changed(positioned);
             (anchored.placement, anchored.height)
         };
         scroll.metrics(content, height);
@@ -389,7 +389,7 @@ impl Layout {
         }
         self.placement = Some(placement);
         self.project(ctx, s.popup.as_ref(), placement, progress, true)?;
-        Ok(true)
+        Ok(positioned.0)
     }
     fn project(
         &self,

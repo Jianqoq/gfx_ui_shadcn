@@ -10,7 +10,7 @@ use crate::{
     theme::Theme,
 };
 use gfx_ui::{
-    build::{BuildContext, Widget, WidgetTraceNode},
+    build::{BuildContext, Widget, WidgetEventBindings, WidgetTraceNode},
     elements::{DynChildren, Rect, Svg},
     input::{ElementState, Key, MouseButton, NamedKey},
     interaction::{ActivationKeys, PointerDevice, component_event::ActivationSource},
@@ -19,9 +19,14 @@ use gfx_ui::{
     prelude::*,
     scene::scene_ctx::SceneCtx,
     semantics::{SemanticPopup, SemanticRole},
-    var::StateCell,
+    var::{State, StateCell},
 };
 use std::{any::TypeId, rc::Rc};
+
+mod rendered;
+pub use rendered::{
+    SelectTriggerRenderContext, SelectTriggerRootProps, SelectTriggerState, SelectTriggerSurface,
+};
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum SelectSize {
     #[default]
@@ -47,10 +52,9 @@ impl Default for SelectTriggerProps<'_> {
     }
 }
 #[component(hierarchy:root {surface {content arrow} ring})]
-pub(super) struct Surface<W: Widget + StyleExt + 'static> {
+pub(super) struct Surface<W: Widget + StyleExt + 'static, R: SelectTriggerSurface = Rect> {
     #[child]
-    #[opacity]
-    pub root: Rect,
+    pub root: R,
     #[child]
     pub surface: Rect,
     #[child]
@@ -61,13 +65,17 @@ pub(super) struct Surface<W: Widget + StyleExt + 'static> {
     #[overlay]
     pub ring: Rect,
 }
+pub type SelectTrigger<T = String, W = DynChildren> = SelectTriggerWithRoot<Rect, T, W>;
+
+/// A Select Trigger whose source, focus target and application callbacks share the authored root.
 #[derive(WidgetTrace)]
-pub struct SelectTrigger<
+pub struct SelectTriggerWithRoot<
+    R: SelectTriggerSurface,
     T: Clone + PartialEq + 'static = String,
     W: Widget + StyleExt + 'static = DynChildren,
 > {
     #[widget_trace]
-    inner: Box<Surface<W>>,
+    inner: Box<Surface<W, R>>,
     owner: Owner,
     fieldset: crate::fieldset::Reading,
     layout_direction: LayoutDirectionReading,
@@ -75,6 +83,7 @@ pub struct SelectTrigger<
     _assembly: [Provider; 2],
     _content_host: Option<Provider>,
     bindings: Bindings,
+    events: WidgetEventBindings,
     control: Control,
     context: Option<SelectContext<T>>,
     group: Option<ButtonGroupItem>,
@@ -82,11 +91,22 @@ pub struct SelectTrigger<
     geometry: StateCell<Option<crate::anchored::AnchorRect>>,
     visible: bool,
 }
-impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 'static>
-    SelectTrigger<T, W>
+impl<
+    R: SelectTriggerSurface,
+    T: Clone + PartialEq + 'static,
+    W: Widget + StyleExt + WidgetTraceNode + 'static,
+> SelectTriggerWithRoot<R, T, W>
 {
     fn construct(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
-        let inner = Surface::<W>::build(ctx)?;
+        let mut inner = Surface::<W, R>::build(ctx)?;
+        let id = inner.root.id();
+        let rect = inner.root.select_trigger_surface_mut();
+        ctx.validate_widget_owner(rect)?;
+        if rect.id() != id {
+            return Err(
+                anyhow::anyhow!("Select Trigger surface must be on its authored root").into(),
+            );
+        }
         inner
             .ring
             .set_pointer_events(gfx_ui::interaction::PointerEvents::None);
@@ -114,6 +134,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             _assembly: assembly,
             _content_host: content_host,
             bindings,
+            events: WidgetEventBindings::default(),
             control,
             context: None,
             group: None,
@@ -168,6 +189,14 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
     ) -> gfx_ui::errors::Result<bool> {
         self.inner.hit_test(out, p, clip)
     }
+    pub fn rendered_root(&self) -> &R {
+        self.inner.root.as_ref()
+    }
+
+    pub fn rendered_root_mut(&mut self) -> &mut R {
+        self.inner.root.as_mut()
+    }
+
     pub fn content(&self) -> &W {
         &self.inner.content
     }
@@ -189,7 +218,8 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         context: &SelectContext<T>,
         props: SelectTriggerProps<'_>,
     ) -> gfx_ui::errors::Result<()> {
-        self.configure_inner(ctx, theme, context, props, None)
+        self.configure_inner(ctx, theme, context, props, None, None)
+            .map(|_| ())
     }
     /// Apply an instance-local color policy after the pinned source recipe.
     /// Color dependencies retarget motion without resolving layout or changing selection behavior.
@@ -201,16 +231,42 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         props: SelectTriggerProps<'_>,
         style: S,
     ) -> gfx_ui::errors::Result<()> {
-        self.configure_inner(ctx, theme, context, props, Some(Rc::new(style)))
+        self.configure_inner(ctx, theme, context, props, None, Some(Rc::new(style)))
+            .map(|_| ())
     }
+    /// Install the Select recipe and behavior on the caller's root, then bind its authored state.
+    pub fn configure_rendered(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        context: &SelectContext<T>,
+        props: SelectTriggerProps<'_>,
+        root: SelectTriggerRootProps<'_>,
+        render: impl FnOnce(&mut R, &SelectTriggerRenderContext<'_, T>),
+    ) -> gfx_ui::errors::Result<()> {
+        let disabled = self.configure_inner(ctx, theme, context, props, Some(root), None)?;
+        let model = context.model()?;
+        render(
+            self.inner.root.as_mut(),
+            &SelectTriggerRenderContext {
+                bindings: &self.bindings,
+                value: model.value_state(),
+                disabled,
+                view: model.view(),
+            },
+        );
+        Ok(())
+    }
+
     fn configure_inner(
         &mut self,
         ctx: &mut BuildContext,
         theme: &Theme,
         context: &SelectContext<T>,
         props: SelectTriggerProps<'_>,
+        authored: Option<SelectTriggerRootProps<'_>>,
         style: Option<Rc<dyn SelectTriggerStyle>>,
-    ) -> gfx_ui::errors::Result<()> {
+    ) -> gfx_ui::errors::Result<StateCell<bool>> {
         self.owner.validate(ctx)?;
         let model = context.model()?;
         model.validate(ctx)?;
@@ -218,10 +274,21 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             super::skin::DOWN,
             theme.tokens.get_val().muted_foreground,
         )?;
-        self.inner.root.drop_events(ctx)?;
         self.bindings.clear();
         let view = model.view();
         self.data.bind_source_expanded(Some(&view.open));
+        let has_authored_root = authored.is_some();
+        let root_props = authored.unwrap_or(SelectTriggerRootProps {
+            source_element: if props.native_button {
+                SourceElement::Button
+            } else {
+                SourceElement::Other
+            },
+            attributes: None,
+        });
+        let extra = root_props.attributes.cloned();
+        self.data
+            .set_source_element(Some(root_props.source_element));
         let own = props.disabled.cloned().unwrap_or_default();
         let root_disabled = view.disabled.clone();
         let base = self
@@ -248,43 +315,45 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             view.read_only.clone(),
         );
         // HTML Fieldset's native disability is already carried separately from Base's data flag.
-        let attributes = self.bindings.value(
-            [
-                empty.dependency(),
-                open.dependency(),
-                read_only.dependency(),
-                base.dependency(),
-            ],
-            move || {
-                let mut attrs = Attributes::default()
-                    .with("slot", "select-trigger")
-                    .with("size", size);
-                for (name, present) in [
-                    ("placeholder", empty.get_val()),
-                    ("popup-open", open.get_val()),
-                    ("pressed", open.get_val()),
-                    ("readonly", read_only.get_val()),
-                    ("disabled", base.get_val()),
-                ] {
-                    if present {
-                        attrs = attrs.with(name, "");
-                    }
+        let popup_side = view.popup_side.clone();
+        let dependencies = [
+            empty.dependency(),
+            open.dependency(),
+            read_only.dependency(),
+            base.dependency(),
+            popup_side.dependency(),
+        ]
+        .into_iter()
+        .chain(extra.as_ref().map(State::dependency));
+        let source_disabled = base.clone();
+        let attributes = self.bindings.value(dependencies, move || {
+            let mut attrs = Attributes::default()
+                .with("slot", "select-trigger")
+                .with("size", size);
+            for (name, present) in [
+                ("placeholder", empty.get_val()),
+                ("popup-open", open.get_val()),
+                ("pressed", open.get_val()),
+                ("readonly", read_only.get_val()),
+                ("disabled", source_disabled.get_val()),
+            ] {
+                if present {
+                    attrs = attrs.with(name, "");
                 }
-                attrs
-            },
-        );
+            }
+            if let Some(side) = popup_side.get_val() {
+                attrs = attrs.with("popup-side", rendered::popup_side_data(side));
+            }
+            if let Some(extra) = &extra {
+                attrs.overlay(&extra.get_ref());
+            }
+            attrs
+        });
         self.data.bind(ctx, attributes.as_state())?;
-        // Select filters Space for typeahead before publishing keyboard pressed paint.
-        self.control.install_with_keys(
-            self.inner.root.as_mut(),
-            ctx,
-            &self.bindings,
-            &availability.native_disabled,
-            ActivationKeys::None,
-        );
         let native_button = props.native_button;
-        self.inner.root.activation_keys(ActivationKeys::Space);
         let interaction = self.inner.root.interaction_handle();
+        interaction.set_enter_activation_repeats(true);
+        interaction.set_descendant_click_activation(has_authored_root);
         interaction.set_space_capture_repeats(native_button);
         interaction.set_space_activation_on_focused_release(!native_button);
         let (text, placeholder, authored) = (
@@ -310,6 +379,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         );
         self.inner
             .root
+            .select_trigger_surface_mut()
             .semantic_role(SemanticRole::ComboBox)
             .semantic_expandable(&view.open)
             .semantic_has_popup(SemanticPopup::ListBox)
@@ -330,13 +400,27 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             authored_name.is_some(),
         )?;
         if let Some(name) = authored_name {
-            self.inner.root.accessible_name(name);
+            self.inner
+                .root
+                .select_trigger_surface_mut()
+                .accessible_name(name);
         } else {
             self.inner.root.semantics_handle().clear_name();
         }
         self.published = false;
+        let root = self.inner.root.select_trigger_surface_mut();
+        let mut events = ctx.replace_widget_event_bindings(root, &mut self.events)?;
+        // The component's callbacks have their own lease. Reconfiguration leaves the
+        // application handlers on the actual root in place.
+        self.control.install_with_keys(
+            root,
+            &mut events,
+            &self.bindings,
+            &availability.native_disabled,
+            ActivationKeys::None,
+        );
         let c = context.clone();
-        self.inner.root.on_focused(ctx, move |e| {
+        root.on_focused(&mut events, move |e| {
             if let Ok(m) = c.model() {
                 let event = e.event;
                 m.trigger_focused(&e.build_context()?, event)?;
@@ -344,7 +428,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             Ok(())
         });
         let c = context.clone();
-        self.inner.root.on_blurred(ctx, move |e| {
+        root.on_blurred(&mut events, move |e| {
             if let Ok(m) = c.model() {
                 let next = e.focused_element();
                 m.blur_to(&e.build_context()?, next);
@@ -353,38 +437,36 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         });
         let c = context.clone();
         let disabled = availability.disabled.clone();
-        self.inner
-            .root
-            .on_mouse_down(ctx, MouseButton::Left, move |e| {
-                // Custom aria-disabled roots still receive raw pointer input and paint hover.
-                if e.pointer().device() != PointerDevice::Touch
-                    && !disabled.get_val()
-                    && let Ok(m) = c.model()
-                {
-                    let state = m.state()?;
-                    let open = state.open.get_val();
-                    if !open && state.available() {
-                        m.schedule_opening_release(e.event.id);
-                    }
-                    let generation = m.generation();
-                    let accepted = m.toggle_pointer_trigger(
-                        ActivationSource::Pointer {
-                            x: e.event.x,
-                            y: e.event.y,
-                            button: MouseButton::Left,
-                            modifiers: e.event.modifiers,
-                        },
-                        e.pointer().device(),
-                    )?;
-                    if accepted && !open && m.generation() == generation {
-                        m.begin_pointer(None, e.event.y)?;
-                    }
+        root.on_mouse_down(&mut events, MouseButton::Left, move |e| {
+            // Custom aria-disabled roots still receive raw pointer input and paint hover.
+            if e.pointer().device() != PointerDevice::Touch
+                && !disabled.get_val()
+                && let Ok(m) = c.model()
+            {
+                let state = m.state()?;
+                let open = state.open.get_val();
+                if !open && state.available() {
+                    m.schedule_opening_release(e.event.id);
                 }
-                Ok(())
-            });
+                let generation = m.generation();
+                let accepted = m.toggle_pointer_trigger(
+                    ActivationSource::Pointer {
+                        x: e.event.x,
+                        y: e.event.y,
+                        button: MouseButton::Left,
+                        modifiers: e.event.modifiers,
+                    },
+                    e.pointer().device(),
+                )?;
+                if accepted && !open && m.generation() == generation {
+                    m.begin_pointer(None, e.event.y)?;
+                }
+            }
+            Ok(())
+        });
         let c = context.clone();
         let disabled = availability.disabled.clone();
-        self.inner.root.on_activated(ctx, move |e| {
+        events.set_component_action(move |e| {
             if !disabled.get_val()
                 && let Ok(m) = c.model()
             {
@@ -399,7 +481,9 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         let c = context.clone();
         let disabled = availability.disabled.clone();
         let control = self.control.clone();
-        self.inner.root.on_keyboard_input(ctx, move |e, modifiers| {
+        // Select owns horizontal-arrow handling while this root has focus.
+        root.on_keyboard_input(&mut events, |_, _| Ok(()));
+        events.set_keyboard_default(move |e, modifiers| {
             let space = e.event.logical_key == Key::Named(NamedKey::Space);
             if e.event.state == ElementState::Released {
                 if space && native_button {
@@ -426,6 +510,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                 return Ok(());
             }
             if let Some(c) = character {
+                e.prevent_keyboard_activation();
                 if let Some(id) = m.typeahead(c)?
                     && m.is_item_visible(e.build_context()?.tree, id)
                 {
@@ -443,14 +528,14 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                         e.request_focus(id);
                     }
                 }
-                Key::Named(NamedKey::Enter) if super::accepts_enter(native_button, modifiers) => {
-                    m.toggle_trigger(Some(ActivationSource::Keyboard))?;
+                Key::Named(NamedKey::Enter) if !super::accepts_enter(native_button, modifiers) => {
+                    e.prevent_keyboard_activation();
                 }
-
                 _ => {}
             }
             Ok(())
         });
+        drop(events);
         self.inner
             .arrow
             .document(document)
@@ -460,7 +545,19 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             .flex_shrink(0.);
         self.fieldset
             .publish_disabled(&self.bindings, &availability.native_disabled);
-        availability.install(self.inner.root.as_mut(), &self.bindings);
+        self.bindings
+            .watch(&availability.disabled, move |disabled| {
+                interaction.set_activation_keys(if disabled {
+                    ActivationKeys::None
+                } else {
+                    ActivationKeys::EnterAndSpace
+                });
+            });
+        availability.install_with_disabled_clicks(
+            self.inner.root.as_mut(),
+            &self.bindings,
+            has_authored_root && !native_button,
+        );
         let mut paint = view;
         paint.disabled = availability.disabled;
         super::skin::trigger(
@@ -482,20 +579,18 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         }
         // Select has a combobox role even when its source element is a button.
         // Structural selectors must use the authored element independently of that role.
-        self.data.set_source_element(Some(if props.native_button {
-            SourceElement::Button
-        } else {
-            SourceElement::Other
-        }));
         self.inner
             .surface
             .layout_direction(&self.layout_direction.flow(&self.bindings));
         self.context = Some(context.clone());
-        Ok(())
+        Ok(base)
     }
 }
-impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 'static>
-    ButtonGroupMember for SelectTrigger<T, W>
+impl<
+    R: SelectTriggerSurface,
+    T: Clone + PartialEq + 'static,
+    W: Widget + StyleExt + WidgetTraceNode + 'static,
+> ButtonGroupMember for SelectTriggerWithRoot<R, T, W>
 {
     fn set_button_group_item(&mut self, item: ButtonGroupItem) {
         // The source trigger has w-fit. Install the default before caller setup so an
@@ -510,7 +605,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         true
     }
 }
-crate::native_alias::native_alias!([<T:Clone+PartialEq+'static,W:Widget+StyleExt+WidgetTraceNode+'static>]SelectTrigger<T,W> => Surface<W>,build:Self::construct,before:Self::prepare_trigger,hit:Self::hit,after:Self::measured);
+crate::native_alias::native_alias!([<R:SelectTriggerSurface,T:Clone+PartialEq+'static,W:Widget+StyleExt+WidgetTraceNode+'static>]SelectTriggerWithRoot<R,T,W> => Surface<W,R>,build:Self::construct,before:Self::prepare_trigger,hit:Self::hit,after:Self::measured);
 
 #[cfg(test)]
 mod tests {
@@ -540,6 +635,97 @@ mod tests {
         select: Select<Option<&'static str>>,
         #[child]
         trigger: SelectTrigger<Option<&'static str>, crate::select::SelectValue>,
+    }
+
+    #[test]
+    fn authored_trigger_preserves_source_identity_and_live_state_on_the_actual_root() {
+        use crate::select::SelectSelection;
+
+        with_build_context(|ctx| {
+            let mut host = TriggerFixture::build(ctx).unwrap();
+            let state = SelectState::<String>::new(None);
+            host.select
+                .configure(ctx, &state, SelectEvents::default())
+                .unwrap();
+            let owner = host.select.context();
+            let theme = Theme::default();
+            let disabled = StateCell::new(false);
+            let authored = State::new(Attributes::default().with("test-id", "first"));
+            let mut projection = None;
+            host.trigger
+                .configure_rendered(
+                    ctx,
+                    &theme,
+                    &owner,
+                    SelectTriggerProps {
+                        disabled: Some(&disabled),
+                        native_button: false,
+                        ..Default::default()
+                    },
+                    SelectTriggerRootProps {
+                        source_element: SourceElement::Link,
+                        attributes: Some(&authored),
+                    },
+                    |root, state| {
+                        root.automation_id("authored");
+                        projection = Some(state.bind_value(|state| {
+                            (
+                                state.value.clone(),
+                                state.placeholder,
+                                state.disabled,
+                                state.invalid,
+                                state.required,
+                            )
+                        }));
+                    },
+                )
+                .unwrap();
+            let id = host.trigger.id();
+            assert_eq!(host.trigger.rendered_root().id(), id);
+            let read = crate::data::Reading::new(
+                ctx,
+                Rc::downgrade(&host.root.get_base().get_redraw_signal()),
+            );
+            settled_semantic_snapshot(host.as_mut(), ctx, (260., 140.)).unwrap();
+            assert!(matches!(read.element(ctx, id), Some(SourceElement::Link)));
+            assert!(read.matches(ctx, id, "test-id", "first"));
+            assert!(read.matches(ctx, id, "slot", "select-trigger"));
+            let projection = projection.unwrap();
+            assert_eq!(
+                *projection.get_ref(),
+                (SelectSelection::Single(None), true, false, false, false)
+            );
+
+            let next = SelectSelection::Single(Some("UTC".into()));
+            state.value.set(next.clone());
+            disabled.set(true);
+            state.invalid.set(true);
+            state.required.set(true);
+            authored.set(Attributes::default().with("test-id", "updated"));
+            let snapshot = settled_semantic_snapshot(host.as_mut(), ctx, (260., 140.)).unwrap();
+            assert!(read.matches(ctx, id, "test-id", "updated"));
+            assert!(read.contains(ctx, id, "disabled"));
+            assert!(!read.contains(ctx, id, "placeholder"));
+            let semantic = snapshot.unique_node_by_automation_id("authored").unwrap();
+            assert_eq!(semantic.role, SemanticRole::ComboBox);
+            assert!(semantic.disabled);
+            assert!(
+                host.trigger
+                    .rendered_root()
+                    .interaction_handle()
+                    .is_enabled()
+            );
+            assert_eq!(*projection.get_ref(), (next, false, true, true, true));
+
+            host.trigger
+                .configure(ctx, &theme, &owner, SelectTriggerProps::default())
+                .unwrap();
+            settled_semantic_snapshot(host.as_mut(), ctx, (260., 140.)).unwrap();
+            assert_eq!(host.trigger.id(), id);
+            assert!(matches!(read.element(ctx, id), Some(SourceElement::Button)));
+            assert!(!read.contains(ctx, id, "test-id"));
+            assert!(!read.contains(ctx, id, "disabled"));
+        });
     }
 
     #[test]

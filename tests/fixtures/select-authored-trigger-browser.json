@@ -1,0 +1,5773 @@
+{
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/select.tsx": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110",
+    "reference/node_modules/@base-ui/react/select/trigger/SelectTrigger.mjs": "b22befb458bdcb3fb54dad494c52ab54362938fd857d3e58b21a4775ab172ae9",
+    "reference/node_modules/@base-ui/react/internals/use-button/useButton.mjs": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533",
+    "reference/select-authored-trigger.html": "fdcde401be9ed60c29139904e7da068bcd3705ae0dffe29f1ca4215222e7509d",
+    "reference/select-authored-trigger.tsx": "4ae63d214f1c83149a72303e08691620c32b054f7cc4d5f86a38f2e662b453a4",
+    "reference/capture-select-authored-trigger.mjs": "a79ce44c571b96713c6ffce866456340b9630cf05a945cb3e911841ee3ffe3a9"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "native": true,
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "keys": [],
+          "clicks": 0,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 228
+        },
+        "blocked": {
+          "value": "a",
+          "keys": [
+            "Enter"
+          ],
+          "clicks": 0,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 228
+        },
+        "keyboard-open": {
+          "value": "a",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ],
+          "open": true,
+          "overlapping": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": true,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": "bottom",
+          "projection": "a/true/false/false/false/bottom",
+          "author": "caller",
+          "width": 228
+        },
+        "keyboard-close": {
+          "value": "a",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 228
+        },
+        "reconfigure": {
+          "value": "a",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "publish-b": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "mouse-open": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 1,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ],
+          "open": true,
+          "overlapping": false,
+          "focused": "b",
+          "selected": [
+            "b"
+          ],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": true,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": "bottom",
+          "projection": "b/true/false/false/false/bottom",
+          "author": "caller",
+          "width": 208
+        },
+        "mouse-close": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 1,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "disable": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 1,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": null,
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": true,
+          "nativeDisabled": true,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/true/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "disabled-click": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": null,
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": true,
+          "nativeDisabled": true,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/true/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "enable": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": null,
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "read-only": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": true,
+          "side": null,
+          "projection": "b/false/false/true/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "readonly-enter": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 3,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": true,
+          "side": null,
+          "projection": "b/false/false/true/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "editable": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 3,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "space-down": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter",
+            " "
+          ],
+          "clicks": 3,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "space-up": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter",
+            " "
+          ],
+          "clicks": 4,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ],
+          "open": true,
+          "overlapping": false,
+          "focused": "b",
+          "selected": [
+            "b"
+          ],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": true,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": "bottom",
+          "projection": "b/true/false/false/false/bottom",
+          "author": "caller",
+          "width": 208
+        },
+        "space-close": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter",
+            " "
+          ],
+          "clicks": 4,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "native": true,
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "keys": [],
+          "clicks": 0,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 228
+        },
+        "blocked": {
+          "value": "a",
+          "keys": [
+            "Enter"
+          ],
+          "clicks": 0,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 228
+        },
+        "keyboard-open": {
+          "value": "a",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ],
+          "open": true,
+          "overlapping": true,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": true,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": "bottom",
+          "projection": "a/true/false/false/false/bottom",
+          "author": "caller",
+          "width": 228
+        },
+        "keyboard-close": {
+          "value": "a",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 228
+        },
+        "reconfigure": {
+          "value": "a",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "publish-b": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "mouse-open": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 1,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ],
+          "open": true,
+          "overlapping": true,
+          "focused": "b",
+          "selected": [
+            "b"
+          ],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": true,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": "bottom",
+          "projection": "b/true/false/false/false/bottom",
+          "author": "caller",
+          "width": 208
+        },
+        "mouse-close": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 1,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "disable": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 1,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": null,
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": true,
+          "nativeDisabled": true,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/true/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "disabled-click": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": null,
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": true,
+          "nativeDisabled": true,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/true/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "enable": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": null,
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "read-only": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": true,
+          "side": null,
+          "projection": "b/false/false/true/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "readonly-enter": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 3,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": true,
+          "side": null,
+          "projection": "b/false/false/true/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "editable": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 3,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "space-down": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter",
+            " "
+          ],
+          "clicks": 3,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "space-up": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter",
+            " "
+          ],
+          "clicks": 4,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ],
+          "open": true,
+          "overlapping": true,
+          "focused": "b",
+          "selected": [
+            "b"
+          ],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": true,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": "bottom",
+          "projection": "b/true/false/false/false/bottom",
+          "author": "caller",
+          "width": 208
+        },
+        "space-close": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter",
+            " "
+          ],
+          "clicks": 4,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "native": false,
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "keys": [],
+          "clicks": 0,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 228
+        },
+        "blocked": {
+          "value": "a",
+          "keys": [
+            "Enter"
+          ],
+          "clicks": 0,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 228
+        },
+        "keyboard-open": {
+          "value": "a",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ],
+          "open": true,
+          "overlapping": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": true,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": "bottom",
+          "projection": "a/true/false/false/false/bottom",
+          "author": "caller",
+          "width": 228
+        },
+        "keyboard-close": {
+          "value": "a",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 228
+        },
+        "reconfigure": {
+          "value": "a",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "publish-b": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "mouse-open": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 1,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ],
+          "open": true,
+          "overlapping": false,
+          "focused": "b",
+          "selected": [
+            "b"
+          ],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": true,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": "bottom",
+          "projection": "b/true/false/false/false/bottom",
+          "author": "caller",
+          "width": 208
+        },
+        "mouse-close": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 1,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "disable": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 1,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": true,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/true/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "disabled-click": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 3,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": true,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/true/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "enable": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 3,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "read-only": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 3,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": true,
+          "side": null,
+          "projection": "b/false/false/true/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "readonly-enter": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 4,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": true,
+          "side": null,
+          "projection": "b/false/false/true/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "editable": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 4,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "space-down": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter",
+            " "
+          ],
+          "clicks": 4,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "space-up": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter",
+            " "
+          ],
+          "clicks": 5,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ],
+          "open": true,
+          "overlapping": false,
+          "focused": "b",
+          "selected": [
+            "b"
+          ],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": true,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": "bottom",
+          "projection": "b/true/false/false/false/bottom",
+          "author": "caller",
+          "width": 208
+        },
+        "space-close": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter",
+            " "
+          ],
+          "clicks": 5,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "native": false,
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "keys": [],
+          "clicks": 0,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 228
+        },
+        "blocked": {
+          "value": "a",
+          "keys": [
+            "Enter"
+          ],
+          "clicks": 0,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 228
+        },
+        "keyboard-open": {
+          "value": "a",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ],
+          "open": true,
+          "overlapping": true,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": true,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": "bottom",
+          "projection": "a/true/false/false/false/bottom",
+          "author": "caller",
+          "width": 228
+        },
+        "keyboard-close": {
+          "value": "a",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 228
+        },
+        "reconfigure": {
+          "value": "a",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "publish-b": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "mouse-open": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 1,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ],
+          "open": true,
+          "overlapping": true,
+          "focused": "b",
+          "selected": [
+            "b"
+          ],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": true,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": "bottom",
+          "projection": "b/true/false/false/false/bottom",
+          "author": "caller",
+          "width": 208
+        },
+        "mouse-close": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 1,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "disable": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 1,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": true,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/true/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "disabled-click": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 3,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": true,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/true/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "enable": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 3,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "read-only": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 3,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": true,
+          "side": null,
+          "projection": "b/false/false/true/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "readonly-enter": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 4,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": true,
+          "side": null,
+          "projection": "b/false/false/true/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "editable": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 4,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "space-down": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter",
+            " "
+          ],
+          "clicks": 4,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "space-up": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter",
+            " "
+          ],
+          "clicks": 5,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ],
+          "open": true,
+          "overlapping": true,
+          "focused": "b",
+          "selected": [
+            "b"
+          ],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": true,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": "bottom",
+          "projection": "b/true/false/false/false/bottom",
+          "author": "caller",
+          "width": 208
+        },
+        "space-close": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter",
+            " "
+          ],
+          "clicks": 5,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "native": true,
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "keys": [],
+          "clicks": 0,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 228
+        },
+        "blocked": {
+          "value": "a",
+          "keys": [
+            "Enter"
+          ],
+          "clicks": 0,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 228
+        },
+        "keyboard-open": {
+          "value": "a",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ],
+          "open": true,
+          "overlapping": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": true,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": "bottom",
+          "projection": "a/true/false/false/false/bottom",
+          "author": "caller",
+          "width": 228
+        },
+        "keyboard-close": {
+          "value": "a",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 228
+        },
+        "reconfigure": {
+          "value": "a",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "publish-b": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "mouse-open": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 1,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ],
+          "open": true,
+          "overlapping": false,
+          "focused": "b",
+          "selected": [
+            "b"
+          ],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": true,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": "bottom",
+          "projection": "b/true/false/false/false/bottom",
+          "author": "caller",
+          "width": 208
+        },
+        "mouse-close": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 1,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "disable": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 1,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": null,
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": true,
+          "nativeDisabled": true,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/true/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "disabled-click": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": null,
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": true,
+          "nativeDisabled": true,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/true/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "enable": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": null,
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "read-only": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": true,
+          "side": null,
+          "projection": "b/false/false/true/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "readonly-enter": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 3,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": true,
+          "side": null,
+          "projection": "b/false/false/true/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "editable": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 3,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "space-down": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter",
+            " "
+          ],
+          "clicks": 3,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "space-up": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter",
+            " "
+          ],
+          "clicks": 4,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ],
+          "open": true,
+          "overlapping": false,
+          "focused": "b",
+          "selected": [
+            "b"
+          ],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": true,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": "bottom",
+          "projection": "b/true/false/false/false/bottom",
+          "author": "caller",
+          "width": 208
+        },
+        "space-close": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter",
+            " "
+          ],
+          "clicks": 4,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "native": true,
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "keys": [],
+          "clicks": 0,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 228
+        },
+        "blocked": {
+          "value": "a",
+          "keys": [
+            "Enter"
+          ],
+          "clicks": 0,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 228
+        },
+        "keyboard-open": {
+          "value": "a",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ],
+          "open": true,
+          "overlapping": true,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": true,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": "bottom",
+          "projection": "a/true/false/false/false/bottom",
+          "author": "caller",
+          "width": 228
+        },
+        "keyboard-close": {
+          "value": "a",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 228
+        },
+        "reconfigure": {
+          "value": "a",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "publish-b": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "mouse-open": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 1,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ],
+          "open": true,
+          "overlapping": true,
+          "focused": "b",
+          "selected": [
+            "b"
+          ],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": true,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": "bottom",
+          "projection": "b/true/false/false/false/bottom",
+          "author": "caller",
+          "width": 208
+        },
+        "mouse-close": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 1,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "disable": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 1,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": null,
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": true,
+          "nativeDisabled": true,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/true/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "disabled-click": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": null,
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": true,
+          "nativeDisabled": true,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/true/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "enable": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": null,
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "read-only": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": true,
+          "side": null,
+          "projection": "b/false/false/true/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "readonly-enter": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 3,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": true,
+          "side": null,
+          "projection": "b/false/false/true/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "editable": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 3,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "space-down": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter",
+            " "
+          ],
+          "clicks": 3,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "space-up": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter",
+            " "
+          ],
+          "clicks": 4,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ],
+          "open": true,
+          "overlapping": true,
+          "focused": "b",
+          "selected": [
+            "b"
+          ],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": true,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": "bottom",
+          "projection": "b/true/false/false/false/bottom",
+          "author": "caller",
+          "width": 208
+        },
+        "space-close": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter",
+            " "
+          ],
+          "clicks": 4,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "native": false,
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "keys": [],
+          "clicks": 0,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 228
+        },
+        "blocked": {
+          "value": "a",
+          "keys": [
+            "Enter"
+          ],
+          "clicks": 0,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 228
+        },
+        "keyboard-open": {
+          "value": "a",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ],
+          "open": true,
+          "overlapping": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": true,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": "bottom",
+          "projection": "a/true/false/false/false/bottom",
+          "author": "caller",
+          "width": 228
+        },
+        "keyboard-close": {
+          "value": "a",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 228
+        },
+        "reconfigure": {
+          "value": "a",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "publish-b": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "mouse-open": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 1,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ],
+          "open": true,
+          "overlapping": false,
+          "focused": "b",
+          "selected": [
+            "b"
+          ],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": true,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": "bottom",
+          "projection": "b/true/false/false/false/bottom",
+          "author": "caller",
+          "width": 208
+        },
+        "mouse-close": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 1,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "disable": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 1,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": true,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/true/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "disabled-click": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 3,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": true,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/true/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "enable": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 3,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "read-only": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 3,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": true,
+          "side": null,
+          "projection": "b/false/false/true/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "readonly-enter": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 4,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": true,
+          "side": null,
+          "projection": "b/false/false/true/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "editable": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 4,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "space-down": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter",
+            " "
+          ],
+          "clicks": 4,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "space-up": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter",
+            " "
+          ],
+          "clicks": 5,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ],
+          "open": true,
+          "overlapping": false,
+          "focused": "b",
+          "selected": [
+            "b"
+          ],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": true,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": "bottom",
+          "projection": "b/true/false/false/false/bottom",
+          "author": "caller",
+          "width": 208
+        },
+        "space-close": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter",
+            " "
+          ],
+          "clicks": 5,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "native": false,
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "keys": [],
+          "clicks": 0,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 228
+        },
+        "blocked": {
+          "value": "a",
+          "keys": [
+            "Enter"
+          ],
+          "clicks": 0,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 228
+        },
+        "keyboard-open": {
+          "value": "a",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ],
+          "open": true,
+          "overlapping": true,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": true,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": "bottom",
+          "projection": "a/true/false/false/false/bottom",
+          "author": "caller",
+          "width": 228
+        },
+        "keyboard-close": {
+          "value": "a",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 228
+        },
+        "reconfigure": {
+          "value": "a",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "a"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "a/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "publish-b": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 1,
+          "presses": 0,
+          "pointerPresses": 0,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "mouse-open": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 1,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ],
+          "open": true,
+          "overlapping": true,
+          "focused": "b",
+          "selected": [
+            "b"
+          ],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": true,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": "bottom",
+          "projection": "b/true/false/false/false/bottom",
+          "author": "caller",
+          "width": 208
+        },
+        "mouse-close": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 1,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "disable": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 2,
+          "presses": 1,
+          "pointerPresses": 1,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": true,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/true/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "disabled-click": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 3,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": true,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/true/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "enable": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 3,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "read-only": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 3,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": true,
+          "side": null,
+          "projection": "b/false/false/true/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "readonly-enter": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 4,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": true,
+          "side": null,
+          "projection": "b/false/false/true/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "editable": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter"
+          ],
+          "clicks": 4,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "space-down": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter",
+            " "
+          ],
+          "clicks": 4,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        },
+        "space-up": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter",
+            " "
+          ],
+          "clicks": 5,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            }
+          ],
+          "open": true,
+          "overlapping": true,
+          "focused": "b",
+          "selected": [
+            "b"
+          ],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": true,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": "bottom",
+          "projection": "b/true/false/false/false/bottom",
+          "author": "caller",
+          "width": 208
+        },
+        "space-close": {
+          "value": "b",
+          "keys": [
+            "Enter",
+            "Enter",
+            "Enter",
+            " "
+          ],
+          "clicks": 5,
+          "presses": 1,
+          "pointerPresses": 2,
+          "changes": [
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            },
+            {
+              "open": true,
+              "reason": "trigger-press"
+            },
+            {
+              "open": false,
+              "reason": "escape-key"
+            }
+          ],
+          "open": false,
+          "overlapping": null,
+          "focused": "trigger",
+          "selected": [],
+          "submitted": [
+            "b"
+          ],
+          "name": "Choose desk",
+          "hasPopup": "listbox",
+          "controls": false,
+          "disabled": false,
+          "nativeDisabled": false,
+          "readOnly": false,
+          "side": null,
+          "projection": "b/false/false/false/false/",
+          "author": "caller",
+          "width": 208
+        }
+      }
+    }
+  ]
+}

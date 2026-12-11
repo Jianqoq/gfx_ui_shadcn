@@ -98,10 +98,11 @@ pub(super) struct TriggerPaint<'a> {
     pub group: Option<&'a ButtonGroupItem>,
 }
 pub(super) fn trigger<
+    R: super::trigger::SelectTriggerSurface,
     W: gfx_ui::build::Widget + gfx_ui::layout::StyleExt + gfx_ui::build::WidgetTraceNode + 'static,
 >(
     ctx: &mut BuildContext,
-    s: &mut super::trigger::Surface<W>,
+    s: &mut super::trigger::Surface<W, R>,
     b: &Bindings,
     theme: &Theme,
     inputs: TriggerPaint<'_>,
@@ -125,6 +126,7 @@ pub(super) fn trigger<
         })
     }));
     s.root
+        .select_trigger_surface_mut()
         .color(Color::TRANSPARENT)
         .border_widths(BorderWidths::all(0.));
     s.surface
@@ -159,7 +161,7 @@ pub(super) fn trigger<
         grouped_trigger_radius(group, base, style, size)
     });
     s.surface.border_radius(&radius);
-    s.root.border_radius(&radius);
+    s.root.select_trigger_surface_mut().border_radius(&radius);
     let t = theme.tokens.clone();
     let a = interaction.clone();
     let v = view.clone();
@@ -227,10 +229,10 @@ pub(super) fn trigger<
     s.surface
         .border_color(b.value([c.dependency()], move || Brush::Solid(c.get_val().border)));
     // Only native :disabled dims the complete surface, including the overflowing ring.
-    s.root
-        .opacity(&b.cell([native_disabled.dependency()], move || {
-            if native_disabled.get_val() { 0.5 } else { 1. }
-        }));
+    let opacity = b.cell([native_disabled.dependency()], move || {
+        if native_disabled.get_val() { 0.5 } else { 1. }
+    });
+    s.root.bind_subtree_opacity(Some(opacity.as_state()))?;
     s.ring
         .position(absolute())
         .inset_left(px(-3.))

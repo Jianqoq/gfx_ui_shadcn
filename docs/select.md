@@ -723,6 +723,41 @@ scenarios match Chromium for rendered text, selection, focus, form values and po
 The authored-root checks compare its actual child offset, gap and glyph width. Both keyboard
 selection and pointer input on authored children drive the same Trigger.
 
+### Authored Trigger roots
+
+Use `SelectTriggerWithRoot<R, T, W>` to receive a caller-authored native widget as
+the Trigger. `R` implements `SelectTriggerSurface` by exposing its own root Rect.
+That same node carries the ComboBox role, focus, source attributes, and measured
+popup anchor. The supplied `SourceElement` describes the root for source selectors.
+`native_button` selects the button's input and FieldSet behavior independently of
+the source element and accessible role.
+
+In `configure_rendered`, bind native styles or content through the typed
+`SelectTriggerRenderContext`. Its snapshot includes selection, open, disabled,
+read-only, required, invalid, placeholder and the popup side. Trigger exposes the
+collision-resolved side of the Positioner while mounted, including when the popup
+uses selected-item alignment and publishes `side=none` on its own part. Side state
+clears after the exit completes or when the committed popup is removed.
+
+The previous reconfiguration removed all event handlers from the root. Trigger now
+owns only its own handlers through a renderer event binding. Authored handlers on
+the root survive reconfiguration. Raw key handlers can cancel the component keyboard
+default, and authored activation handlers can cancel the corresponding component
+action. Select still opens on primary mouse press, can veto a pointer proposal
+through `on_open_change`, and opens from a completed touch tap.
+
+Run `node reference/capture-select-authored-trigger.mjs` to rebuild the pinned
+Chromium fixture. The Windows `select_authored_trigger` example accepts
+`SHADCN_STYLE=nova|vega`, `SHADCN_TRIGGER_ROOT=button|custom` and
+`SHADCN_SELECT_ALIGNED=0|1`. It drives the actual authored glyph and root through
+reconfiguration, Enter cancellation, Space release, focus return, typed selection
+updates and native/ARIA disabled transitions. On a custom ARIA-disabled root, the
+native raw press corresponds to Chromium pointerdown. Base prevents the subsequent
+compatibility mousedown. The authored click can still be delivered without opening
+the Select. All 136 states in eight Windows DX12 profiles match the corresponding
+Chromium behavior. The source metadata tests also verify collision flips, retired
+side state, and a popup closed by a reentrant layout-offset callback.
+
 ## Native accessibility, Field wiring and committed part ownership
 
 Trigger now declares a ListBox popup kind and exposes the current List as its controlled target

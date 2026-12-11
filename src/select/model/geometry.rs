@@ -142,7 +142,9 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         {
             self.0.popup_release.set(None);
         }
-        self.0.popup.set(Some(id));
+        if self.0.popup.replace(Some(id)) != Some(id) {
+            self.0.view.popup_side.set_if_changed(None);
+        }
         self.0.list.set(Some(list));
         self.0.redraw.set(true);
         self.set_popup_aligned(aligned && !self.opened_by_touch() && self.view().open.get_val());
@@ -153,6 +155,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             {
                 m.0.popup.set(None);
                 m.0.list.set(None);
+                m.0.view.popup_side.set_if_changed(None);
                 m.0.redraw.set(true);
                 m.set_popup_aligned(false);
                 m.cancel_pointer();
