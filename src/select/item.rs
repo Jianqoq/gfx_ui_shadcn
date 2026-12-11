@@ -11,6 +11,7 @@ use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{DynChildren, Rect, Svg, SvgDescendantDefaults, SvgDescendantStyle, Text},
     input::{ElementState, Key, NamedKey},
+    interaction::{PointerDevice, component_event::ActivationSource},
     layout::StyleExt,
     macros::component,
     prelude::*,
@@ -142,12 +143,15 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> Surface<T, 
         let n = node.clone();
         self.root.on_activated(ctx, move |e| {
             if let Ok(m) = n.model() {
-                if matches!(
-                    e.event.source,
-                    gfx_ui::interaction::component_event::ActivationSource::Pointer { .. }
-                ) && !m.take_item_click(&n)
-                {
-                    return Ok(());
+                if matches!(e.event.source, ActivationSource::Pointer { .. }) {
+                    let eligible = if e.pointer_device() == Some(PointerDevice::Touch) {
+                        m.view().open.get_val()
+                    } else {
+                        m.take_item_click(&n)
+                    };
+                    if !eligible {
+                        return Ok(());
+                    }
                 }
                 m.choose(&n, SelectChangeReason::ItemPress, Some(e.event.source))?;
             }
@@ -174,7 +178,8 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> Surface<T, 
         });
         let n = node.clone();
         self.root.on_hovered(ctx, move |e| {
-            if !n.disabled()
+            if e.pointer().device() != PointerDevice::Touch
+                && !n.disabled()
                 && let Ok(m) = n.model()
                 && m.state()?.available()
                 && m.state()?.highlight_item_on_hover.get_val()

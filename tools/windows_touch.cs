@@ -87,6 +87,16 @@ public static class WindowsTouch
         Check(SendInput(1, new[] { input }, Marshal.SizeOf(typeof(MouseInputEvent))) == 1, "Mouse wheel");
     }
 
+    public static void ClickMouse(int x, int y)
+    {
+        MoveMouse(x, y);
+        var click = new[] {
+            new MouseInputEvent { mouse = new MouseInput { flags = 0x0002 } },
+            new MouseInputEvent { mouse = new MouseInput { flags = 0x0004 } },
+        };
+        Check(SendInput((uint)click.Length, click, Marshal.SizeOf(typeof(MouseInputEvent))) == click.Length, "Mouse click");
+    }
+
     const uint Touch = 2;
     const uint NoTouchFeedback = 3;
     const uint ContactArea = 1;
@@ -122,6 +132,14 @@ public static class WindowsTouch
         const uint NoMove = 2;
         Check(SetWindowPos(window, new IntPtr(-1), 0, 0, 0, 0, NoSize | NoMove), "Raise test window");
         SetForegroundWindow(window);
+    }
+
+    public static void ResizeFixture(IntPtr window, int width, int height)
+    {
+        const uint NoMove = 2;
+        const uint NoZOrder = 4;
+        const uint NoActivate = 16;
+        Check(SetWindowPos(window, IntPtr.Zero, 0, 0, width, height, NoMove | NoZOrder | NoActivate), "Resize test window");
     }
 
     static void Check(bool success, string operation)

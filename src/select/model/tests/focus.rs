@@ -1,4 +1,44 @@
 use super::*;
+
+#[test]
+fn controlled_touch_opening_keeps_its_placement_until_the_committed_close() {
+    use gfx_ui::input::MouseButton;
+
+    with_build_context(|ctx| {
+        let host = Host::build(ctx).unwrap();
+        let m = Model::new(ctx, host.root.as_ref()).unwrap();
+        let open = StateCell::new(false);
+        let state = SelectState::new(Some("banana".to_owned())).with_controlled_open(open.clone());
+        m.configure(ctx, &state, SelectEvents::default()).unwrap();
+        let pointer = ActivationSource::Pointer {
+            x: 10.,
+            y: 20.,
+            button: MouseButton::Left,
+            modifiers: Default::default(),
+        };
+
+        assert!(m.toggle_touch_trigger(pointer).unwrap());
+        assert!(!m.view().open.get_val());
+        state.required.set(true);
+        open.set(true);
+        let bindings = Bindings::default();
+        m.register_popup(host.b.id(), host.b.id(), true, &bindings);
+        assert!(m.opened_by_touch());
+        assert!(!m.popup_aligned());
+        assert!(m.toggle_touch_trigger(pointer).unwrap());
+        assert!(
+            m.opened_by_touch(),
+            "controlled close has not been published"
+        );
+
+        open.set(false);
+        assert!(!m.opened_by_touch());
+        assert!(m.toggle_trigger(Some(ActivationSource::Keyboard)).unwrap());
+        open.set(true);
+        m.register_popup(host.c.id(), host.c.id(), true, &bindings);
+        assert!(m.popup_aligned());
+    });
+}
 #[test]
 fn focus_opening_starts_a_new_search_before_space_or_the_next_character() {
     with_build_context(|ctx| {

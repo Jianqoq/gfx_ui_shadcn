@@ -4,7 +4,8 @@ use crate::select::gesture::{Release, near_trigger};
 use gfx_ui::{
     input::MouseButton,
     interaction::{
-        PointerButtonChange, PointerButtonEvent, WindowPointer, component_event::MouseUp,
+        PointerButtonChange, PointerButtonEvent, PointerDevice, WindowPointer,
+        component_event::MouseUp,
     },
 };
 use std::time::Instant;
@@ -50,6 +51,9 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
 
     fn item_button(&self, event: PointerButtonEvent<'_>) -> anyhow::Result<()> {
         let pointer = event.pointer;
+        if event.device() == Some(PointerDevice::Touch) {
+            return Ok(());
+        }
         match event.change {
             PointerButtonChange::Pressed {
                 button: MouseButton::Left,
@@ -157,6 +161,9 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             .filter(|n| n.alive() && !n.disabled())
     }
     fn pointer_move(&self, p: WindowPointer<'_>) -> anyhow::Result<()> {
+        if p.device() == PointerDevice::Touch {
+            return Ok(());
+        }
         if !self.state()?.available() {
             self.cancel_pointer();
             return Ok(());

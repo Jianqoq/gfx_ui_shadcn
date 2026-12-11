@@ -217,7 +217,7 @@ impl Layout {
                     y: b.y - body.y0,
                     ..b
                 });
-            let aligned = if self.props.align_item_with_trigger {
+            let aligned = if self.props.align_item_with_trigger && !model.opened_by_touch() {
                 aligned(AlignedInput {
                     trigger: anchor,
                     value: model.value_geometry(),

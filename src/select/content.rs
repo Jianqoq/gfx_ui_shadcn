@@ -2,6 +2,7 @@
 mod layout;
 mod lifecycle;
 mod paint;
+mod touch;
 use super::{
     SelectContext, SelectScrollContext, SelectScrollDownButton, SelectScrollUpButton, model::Model,
     scroll::Scroll,
@@ -260,6 +261,13 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             interaction.set_enabled(available);
             semantics.set_excluded(!available);
         });
+        touch::bind(
+            ctx,
+            self.popup_id(),
+            available.as_state(),
+            &self.bindings,
+            &self.scroll,
+        )?;
         let s = self.scroll.clone();
         self.bindings.watch(&view.open, move |open| {
             s.0.open.set_if_changed(open);
@@ -305,6 +313,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                 if aligned
                     && let Ok(m) = c.model()
                     && m.view().open.get_val()
+                    && !m.opened_by_touch()
                 {
                     m.request_open(false, super::SelectChangeReason::WindowResize, None)?;
                 }

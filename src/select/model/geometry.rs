@@ -91,7 +91,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.popup.set(Some(id));
         self.0.list.set(Some(list));
         self.0.redraw.set(true);
-        self.set_popup_aligned(aligned && self.view().open.get_val());
+        self.set_popup_aligned(aligned && !self.opened_by_touch() && self.view().open.get_val());
         let c = self.context();
         bindings.on_retire(move || {
             if let Ok(m) = c.model()

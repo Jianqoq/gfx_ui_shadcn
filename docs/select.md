@@ -619,10 +619,32 @@ two corners still pass the existing one-unit tolerance.
 [Native focused rich item](screenshots/select-windows/native-rich-select.png) ·
 [Chromium focused rich item](screenshots/select-windows/browser-rich-select.png)
 
+## Touch activation and direct panning
+
+The renderer tags a promoted Win32 mouse event with its originating device. Select used to run
+the mouse opening and cross-row release policy for those events, so tapping used selected-item
+placement. The trigger now uses a completed touch activation and the popup uses normal anchored
+placement for that opening. Stock scroll arrows stay hidden, and resizing the window keeps this
+anchored popup open. The authored `data-align-trigger` value and its motion policy still apply.
+A committed close resets the opening device. A delayed controlled opening retains the accepted
+trigger device until publication.
+
+A raw contact that starts in the physical Popup can pan its existing scroll model. It clears the
+tap tolerance before moving the viewport, claims the contact at that point, and suppresses the
+promoted click even at a scroll boundary. Touch activation selects an option on release. Panning
+the anchored popup updates the clamped offset and scroll transform, using the existing cached rows.
+The mouse press, drag-to-select and item release paths remain separate.
+
+`node reference/check-select-touch.mjs` checks the pinned Base source on Chromium with genuine
+touch input. `tools/check_native_select_touch.ps1 -Executable <selects.exe>` runs the Windows DX12
+fixture with `InjectTouchInput` and checks the visible popup by UI Automation. Both cover Nova and
+Vega in light and dark mode, including the opening side, a slow pan, viewport resize, option tap
+and mouse reopening. The native regression first failed on selected-item placement before the fix.
+
 ## Further parity coverage
 
-- Touch and simultaneous multi-button pointer modality; held/captured pointer ownership during
-  live option changes and further scroll-growth/custom-arrow geometry cases. Primary mouse
+- Touch fling, multi-contact and simultaneous multi-button pointer modality; held/captured pointer
+  ownership during live option changes and further scroll-growth/custom-arrow geometry cases. Primary mouse
   delay/drag/release, authored-child cross-row release, static long-list scrolling and the live
   idle/hover/keyboard mutation matrix have separate source/native evidence; this does not prove the
   remaining modalities.

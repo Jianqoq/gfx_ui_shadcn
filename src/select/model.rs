@@ -74,6 +74,7 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     member_count: Cell<usize>,
     pub force_mount: StateCell<bool>,
     previous_open: Cell<bool>,
+    opened_by_touch: Cell<bool>,
     opening_last: Cell<bool>,
     needs_initial: Cell<bool>,
     pub trigger: Cell<Option<ElementId>>,
@@ -167,6 +168,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             member_count: Cell::new(0),
             force_mount: StateCell::new(false),
             previous_open: Cell::new(false),
+            opened_by_touch: Cell::new(false),
             opening_last: Cell::new(false),
             needs_initial: Cell::new(false),
             trigger: Cell::new(None),
@@ -266,11 +268,16 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             (&state.modal, &self.0.view.modal),
         ] {
             let target = target.clone();
+            let open = self.0.view.open.clone();
             let weak = self.context();
             self.0.bindings.watch(source, move |v| {
+                let was_open = open.get_val();
                 target.set_if_changed(v);
                 if let Ok(m) = weak.model() {
-                    let open = m.view().open.get_val();
+                    let open = open.get_val();
+                    if was_open && !open {
+                        m.0.opened_by_touch.set(false);
+                    }
                     m.0.transition.observe(open, m.0.popup.get().is_some());
                     m.sync_open(open);
                     if !m.state().is_ok_and(|s| s.available()) {
@@ -316,6 +323,9 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     }
     pub fn view(&self) -> View {
         self.0.view.clone()
+    }
+    pub fn opened_by_touch(&self) -> bool {
+        self.0.opened_by_touch.get()
     }
     pub(super) fn popup_status(&self) -> StateCell<Status> {
         self.0.transition.status()

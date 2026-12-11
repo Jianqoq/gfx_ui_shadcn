@@ -2,16 +2,27 @@ use super::*;
 use crate::select::state::Proposal;
 impl<T: Clone + PartialEq + 'static> Model<T> {
     pub fn toggle_trigger(&self, source: Option<ActivationSource>) -> anyhow::Result<bool> {
+        self.toggle_trigger_for_device(source, false)
+    }
+    pub fn toggle_touch_trigger(&self, source: ActivationSource) -> anyhow::Result<bool> {
+        self.toggle_trigger_for_device(Some(source), true)
+    }
+    fn toggle_trigger_for_device(
+        &self,
+        source: Option<ActivationSource>,
+        touch: bool,
+    ) -> anyhow::Result<bool> {
         let state = self.state()?;
         // Disabled/read-only blocks Trigger input in both directions. Dismiss/Escape and an
         // application-owned open publication still have their independent close policies.
         if !state.available() {
             return Ok(false);
         }
-        self.request_open(
+        self.request_open_for_device(
             !state.open.get_val(),
             SelectChangeReason::TriggerPress,
             source,
+            touch,
         )
     }
     pub fn request_open(
@@ -19,6 +30,15 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         next: bool,
         reason: SelectChangeReason,
         source: Option<ActivationSource>,
+    ) -> anyhow::Result<bool> {
+        self.request_open_for_device(next, reason, source, false)
+    }
+    fn request_open_for_device(
+        &self,
+        next: bool,
+        reason: SelectChangeReason,
+        source: Option<ActivationSource>,
+        touch: bool,
     ) -> anyhow::Result<bool> {
         let state = self.state()?;
         if !self.0.alive.get() || (next && !state.available()) {
@@ -46,6 +66,10 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             return Ok(false);
         }
         self.0.command.set(command.wrapping_add(1));
+        if next {
+            // Positioning belongs to the accepted opening, including delayed controlled opens.
+            self.0.opened_by_touch.set(touch);
+        }
         if !state.controlled_open && state.open.revision() == revision {
             state.open.set(next);
         }

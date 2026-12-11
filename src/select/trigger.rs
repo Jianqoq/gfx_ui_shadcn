@@ -1,4 +1,4 @@
-//! Open on primary press; owner-delivered release can select a dragged-to popup item.
+//! Mouse press opens the popup for drag selection. Touch opens after a completed tap.
 use super::{SelectContext, SelectTriggerStyle};
 use crate::{
     bindings::Bindings,
@@ -12,7 +12,7 @@ use gfx_ui::{
     build::{BuildContext, Widget, WidgetTraceNode},
     elements::{DynChildren, Rect, Svg},
     input::{ElementState, Key, MouseButton, NamedKey},
-    interaction::{ActivationKeys, component_event::ActivationSource},
+    interaction::{ActivationKeys, PointerDevice, component_event::ActivationSource},
     layout::StyleExt,
     macros::{WidgetTrace, component},
     prelude::*,
@@ -341,7 +341,8 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             .root
             .on_mouse_down(ctx, MouseButton::Left, move |e| {
                 // Custom aria-disabled roots still receive raw pointer input and paint hover.
-                if !disabled.get_val()
+                if e.pointer().device() != PointerDevice::Touch
+                    && !disabled.get_val()
                     && let Ok(m) = c.model()
                 {
                     let open = m.state()?.open.get_val();
@@ -362,7 +363,9 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         self.inner
             .root
             .on_mouse_up(ctx, MouseButton::Left, move |e| {
-                if let Ok(m) = c.model() {
+                if e.pointer().device() != PointerDevice::Touch
+                    && let Ok(m) = c.model()
+                {
                     m.release_pointer(e.pointer(), e.event)?;
                 }
                 Ok(())
@@ -371,10 +374,13 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         let disabled = availability.disabled.clone();
         self.inner.root.on_activated(ctx, move |e| {
             if !disabled.get_val()
-                && !matches!(e.event.source, ActivationSource::Pointer { .. })
                 && let Ok(m) = c.model()
             {
-                m.toggle_trigger(Some(e.event.source))?;
+                if e.pointer_device() == Some(PointerDevice::Touch) {
+                    m.toggle_touch_trigger(e.event.source)?;
+                } else if !matches!(e.event.source, ActivationSource::Pointer { .. }) {
+                    m.toggle_trigger(Some(e.event.source))?;
+                }
             }
             Ok(())
         });
