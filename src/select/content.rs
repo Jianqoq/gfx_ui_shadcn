@@ -311,14 +311,16 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             self.ready.clone(),
         )?;
         let c = context.clone();
-        let aligned = self.layout.props.align_item_with_trigger;
+        let ready = self.ready.clone();
+        let position = self.layout.source_position.clone();
         self.inner
             .root
             .on_viewport_resize_before_layout(ctx, move |_| {
-                if aligned
+                // The authored alignment can fall back to an ordinary anchored side.
+                if ready.get_val()
+                    && position.get_val().0.is_none()
                     && let Ok(m) = c.model()
                     && m.view().open.get_val()
-                    && !m.opened_by_touch()
                 {
                     m.request_open(false, super::SelectChangeReason::WindowResize, None)?;
                 }
@@ -334,6 +336,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                     0.
                 }
             });
+        let aligned = self.layout.props.align_item_with_trigger;
         let motion = theme.motion.clone();
         let policy = self.bindings.cell([motion.dependency()], move || {
             if aligned || motion.get_val() == MotionPolicy::Instant {

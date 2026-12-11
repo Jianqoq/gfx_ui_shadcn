@@ -39,12 +39,22 @@ async fn action(ui: &UiAutomation, action: &serde_json::Value) -> anyhow::Result
                 .await?;
         }
         "wait" => std::thread::sleep(Duration::from_millis(action["ms"].as_u64().unwrap())),
+        "resize" => {
+            ui.resize_logical(
+                u32::try_from(action["width"].as_u64().unwrap())?,
+                u32::try_from(action["height"].as_u64().unwrap())?,
+            )
+            .await?;
+        }
         "key" => {
             let name = action["key"].as_str().unwrap();
             let key = match name {
                 "Tab" | "Shift+Tab" => Key::Named(NamedKey::Tab),
                 "ArrowDown" => Key::Named(NamedKey::ArrowDown),
+                "ArrowUp" => Key::Named(NamedKey::ArrowUp),
+                "End" => Key::Named(NamedKey::End),
                 "Escape" => Key::Named(NamedKey::Escape),
+                "Enter" => Key::Named(NamedKey::Enter),
                 "Space" => Key::Named(NamedKey::Space),
                 _ => Key::Character(name.into()),
             };

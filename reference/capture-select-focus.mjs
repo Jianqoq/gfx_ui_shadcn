@@ -3,10 +3,17 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createServer} from 'vite';
 import {chromium} from 'playwright-core';
+import './generate.mjs';
 const root=import.meta.dirname;
-const server=await createServer({root,configFile:path.join(root,'vite.config.mjs')});
+const entry='select-source-parts.html';
+const server=await createServer({
+ root,configLoader:'runner',cacheDir:path.join(root,'../artifacts/.vite-select-focus'),
+ optimizeDeps:{entries:[entry]},
+ server:{host:'127.0.0.1',port:0,strictPort:false,watch:null,ws:false},
+});
 const focus=target=>({type:'focus',target});
 const key=key=>({type:'key',key});
+const resize=(width,height)=>({type:'resize',width,height});
 const specs=[
  {name:'closed-blur-reset',actions:[focus('trigger'),key('b'),focus('after'),focus('trigger'),key('a')],value:'long',open:false,focused:'trigger'},
  {name:'closed-timeout',actions:[focus('trigger'),key('b'),{type:'wait',ms:800},key('a')],value:'long',open:false,focused:'trigger'},
@@ -21,7 +28,13 @@ const specs=[
  {name:'aligned-trigger-continues-session',actions:[focus('trigger'),key('ArrowDown'),key('b'),focus('trigger'),key('a')],value:'banana',open:false,focused:'trigger'},
  {name:'retained-trigger-click',actions:[focus('trigger'),focus('after'),{type:'click',target:'trigger'}],value:'banana',open:true,focused:'banana'},
  {name:'normal-tab-backward',align:false,actions:[focus('trigger'),key('ArrowDown'),key('Shift+Tab')],value:'banana',open:false,focused:'trigger'},
- {name:'closed-repeated-letter',actions:[focus('trigger'),key('b'),key('b')],value:'banana',open:false,focused:'trigger'}
+ {name:'closed-repeated-letter',actions:[focus('trigger'),key('b'),key('b')],value:'banana',open:false,focused:'trigger'},
+];
+const boundaries=[
+ {name:'disabled-option-navigation',actions:[focus('trigger'),key('ArrowDown'),key('ArrowUp'),key('Enter'),key('Space'),key('ArrowUp'),key('ArrowUp'),key('End'),key('ArrowDown'),key('Shift+Tab')],value:'banana',open:false,focused:'trigger'},
+ {name:'aligned-resize',actions:[focus('trigger'),key('ArrowDown'),resize(1000,1050)],opens:[false,true,false],value:'banana',open:false,focused:'trigger'},
+ {name:'anchored-resize',align:false,actions:[focus('trigger'),key('ArrowDown'),resize(1000,1050),key('Escape')],opens:[false,true,true,false],value:'banana',open:false,focused:'trigger'},
+ {name:'fallback-resize-and-reopen',actions:[resize(1040,165),focus('trigger'),key('ArrowDown'),resize(1040,1100),focus('trigger'),key('Escape'),key('ArrowDown'),resize(1000,1050)],opens:[false,false,true,true,true,false,true,false],value:'banana',open:false,focused:'trigger'},
 ];
 const testId=name=>['before','after'].includes(name)?`focus-${name}`:`light-selected-${name}`;
 async function snapshot(page){
@@ -35,11 +48,12 @@ let browser;
 try{
  await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
  const results=[];
- for(const style of ['nova','vega'])for(const spec of specs){
+ for(const group of [specs,boundaries])for(const style of ['nova','vega'])for(const spec of group){
   const page=await browser.newPage({viewport:{width:1040,height:1100},deviceScaleFactor:1});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.clock.install();await page.clock.pauseAt(new Date(Date.now()+60000));
-  await page.goto(`http://127.0.0.1:4185/?scene=selects&case=selected&mode=light&focus=true&style=${style}&align=${spec.align!==false}`,{waitUntil:'networkidle'});
+  await page.goto(new URL(`${entry}?case=selected&mode=light&focus=true&style=${style}&align=${spec.align!==false}`,server.resolvedUrls.local[0]).href);
+  await page.getByTestId('light-selected-trigger').waitFor();
   await page.evaluate(async style=>{
    await document.fonts.ready;
    const column=document.querySelector(`.style-${style}`),computed=getComputedStyle(column);
@@ -52,12 +66,22 @@ try{
    if(action.type==='focus')await page.getByTestId(testId(action.target)).focus();
    if(action.type==='click')await page.getByTestId(testId(action.target)).click();
    if(action.type==='key')await page.keyboard.press(action.key);
+   if(action.type==='resize'){
+    await page.setViewportSize({width:action.width,height:action.height});
+    await page.evaluate(()=>document.body.offsetHeight);
+   }
    if(action.type==='wait')await page.clock.runFor(action.ms);
    // React can commit between rAF tasks. Advance distinct turns so queued initial
    // focus also runs; one large fake-clock batch can leave the post-render rAF pending.
    for(let frame=0;frame<8;frame++){
     await page.clock.runFor(16);
     await page.evaluate(()=>document.body.offsetHeight);
+   }
+   if((action.type==='resize' || action.key==='Escape') && await page.getByTestId('light-selected-trigger').getAttribute('aria-expanded')==='false'){
+    await page.getByTestId('light-selected-content').evaluateAll(popups=>{
+     for(const popup of popups)for(const animation of popup.getAnimations({subtree:true}))animation.finish();
+    });
+    await page.clock.runFor(64);
    }
    const checkpoint=await snapshot(page);
    if(spec.name==='normal-focus-trigger-retains-session' && [2,3].includes(index)){
@@ -78,6 +102,7 @@ try{
   assert.equal(result.value,spec.value,`${style} ${spec.name}: ${JSON.stringify(result)}`);
   assert.equal(result.open,spec.open,`${style} ${spec.name}: ${JSON.stringify(result)}`);
   assert.equal(result.focused,testId(spec.focused),`${style} ${spec.name}: ${JSON.stringify(result)}`);
+  if(spec.opens)assert.deepEqual(checkpoints.map(checkpoint=>checkpoint.open),spec.opens,`${style} ${spec.name}`);
   assert.deepEqual(errors,[]);
   results.push({style,name:spec.name,align:spec.align!==false,actions:spec.actions,checkpoints});
   await page.close();

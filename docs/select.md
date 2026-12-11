@@ -153,6 +153,12 @@ Returning to the trigger closes selected-item alignment, while normal positionin
 A closed retained popup withdraws active alignment before a fresh pointer press; retained exit
 geometry alone cannot turn that press's focus into an immediate close.
 
+Resize dismissal follows the popup's last committed placement. A short viewport can fall back
+to ordinary anchoring even with `align_item_with_trigger` enabled. The old resize handler used
+the authored setting and closed that popup before it could remeasure. The handler now checks
+the ready popup's effective side. Ordinary anchoring keeps its focus and can reposition on
+resize. Reopening recomputes the placement and restores resize dismissal if the item aligns.
+
 The official item recipe uses actual `:focus` for paint, independently of its active navigation
 index. Native items now keep that real focus reading, including reconfiguration and retirement.
 The pixel regression first failed with white in the browser and accent gray in the native active
@@ -175,9 +181,11 @@ focus result. Earlier closed/palette reference cases retain their themed host.
   real windows, comparing value/open state and the complete callback sequence/reasons. Two more
   native cancellation scenarios assert no commit after capture cleanup. The aggregate is
   [native pointer interactions](screenshots/native-select-pointer-interactions.json).
-- `reference/capture-select-focus.mjs` captures 28 complete default-Portal focus/typeahead/Tab
-  sequences across both styles. The native program compares every checkpoint's open state,
-  displayed value, focus owner and callback sequence/reasons. The aggregate is
+- `reference/capture-select-focus.mjs` captures 36 complete default-Portal sequences across
+  both styles, including disabled-item navigation, Enter/Space rejection, and resize with
+  selected-item alignment, ordinary anchoring and collision fallback. The native program
+  compares every checkpoint's open state, displayed value, focus owner and callback reasons.
+  The aggregate for the original 28 scenarios is
   [native focus interactions](screenshots/native-select-focus-interactions.json).
   `tools/check_select_focus_captures.py` compares 12 actual raster samples for focused versus
   active-but-unfocused options across both styles. Semantic fixtures cover independent vetoes,
