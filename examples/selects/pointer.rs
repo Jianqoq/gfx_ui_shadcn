@@ -105,5 +105,6 @@ async fn run(ui: UiAutomation, style: &'static str) -> anyhow::Result<()> {
             &serde_json::json!({"style":style,"name":name,"cancelled":cancelled,"events":actual,"all_assertions_completed":true}),
         )?,
     )?;
+    println!("{style}/{name} matched the single-button browser case");
     Ok(())
 }

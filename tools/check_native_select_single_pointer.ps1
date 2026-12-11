@@ -5,8 +5,9 @@ Add-Type -AssemblyName System.Windows.Forms
 $exe = (Resolve-Path -LiteralPath $Executable).Path
 $fixture = Join-Path $PSScriptRoot '../tests/fixtures/select-pointer-browser.json'
 $cases = Get-Content -LiteralPath $fixture -Raw | ConvertFrom-Json
-$optional = 'SHADCN_SELECT_CANCEL', 'SHADCN_SELECT_ALIGN', 'SHADCN_SELECT_VALUE'
-$variables = @('SHADCN_CAPTURE', 'SHADCN_SELECT_MODE', 'SHADCN_SELECT_CASE', 'SHADCN_STYLE', 'SHADCN_SELECT_POINTER') + $optional
+$selectVariables = @(Get-ChildItem Env:SHADCN_SELECT_* | Select-Object -ExpandProperty Name)
+$variables = @('SHADCN_CAPTURE', 'SHADCN_SELECT_MODE', 'SHADCN_SELECT_CASE', 'SHADCN_STYLE', 'SHADCN_SELECT_POINTER') + $selectVariables |
+    Sort-Object -Unique
 $saved = @{}
 foreach ($variable in $variables) { $saved[$variable] = [Environment]::GetEnvironmentVariable($variable) }
 $cursor = [Windows.Forms.Cursor]::Position
@@ -16,7 +17,8 @@ try {
     # UiAutomation moves the scene pointer. Park the OS cursor outside the fixture
     # so Windows does not insert an unrelated move as the popup appears beneath it.
     [Windows.Forms.Cursor]::Position = [Drawing.Point]::new($desktop.Right - 4, $desktop.Bottom - 4)
-    foreach ($variable in $optional) { Remove-Item -LiteralPath "Env:$variable" -ErrorAction SilentlyContinue }
+    # The examples share one executable. An inherited scenario can take precedence.
+    foreach ($variable in $selectVariables) { Remove-Item -LiteralPath "Env:$variable" }
     $env:SHADCN_CAPTURE = '1'
     $env:SHADCN_SELECT_MODE = 'light'
     $env:SHADCN_SELECT_CASE = 'selected'
@@ -24,8 +26,9 @@ try {
         $env:SHADCN_STYLE = $case.style
         $env:SHADCN_SELECT_POINTER = $case.name
         $output = & $exe 2>&1
-        if ($LASTEXITCODE) {
-            $failures.Add("$($case.style)/$($case.name)")
+        $name = "$($case.style)/$($case.name)"
+        if ($LASTEXITCODE -ne 0 -or "$name matched the single-button browser case" -notin $output) {
+            $failures.Add($name)
             Write-Output ($output | Select-Object -First 8)
         }
     }

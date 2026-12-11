@@ -354,14 +354,18 @@ async fn click_label(ui: &UiAutomation) -> anyhow::Result<()> {
     Ok(())
 }
 
-async fn drag_over_other_row(ui: &UiAutomation) -> anyhow::Result<(f32, f32)> {
+async fn drag_over_other_row(
+    ui: &UiAutomation,
+    from: &str,
+    destination: &str,
+) -> anyhow::Result<(f32, f32)> {
     let layout = snapshot(ui).await?;
     let center = |id| {
         let bounds = node(&layout, id).bounds;
         (bounds.x + bounds.width / 2., bounds.y + bounds.height / 2.)
     };
-    let from = center("green-label");
-    let to = center("banana");
+    let from = center(from);
+    let to = center(destination);
     ui.mouse_down_at(from, MouseButton::Left).await?;
     for step in 1..=8 {
         let fraction = step as f32 / 8.;
@@ -496,11 +500,11 @@ async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
     compare_state(&snapshot(&ui).await?, &expected);
 
     ui.invoke_command("disable").await?;
-    drag_over_other_row(&ui).await?;
+    drag_over_other_row(&ui, "green-label", "banana").await?;
     compare_state(&snapshot(&ui).await?, &reference["dragHeld"]);
     ui.reset_input().await?;
     compare_state(&snapshot(&ui).await?, &reference["dragHeld"]);
-    let destination = drag_over_other_row(&ui).await?;
+    let destination = drag_over_other_row(&ui, "green-label", "banana").await?;
     compare_state(&snapshot(&ui).await?, &reference["dragHeld"]);
     ui.mouse_up_at(destination, MouseButton::Left).await?;
     compare_state(&snapshot(&ui).await?, &reference["dragReleased"]);
@@ -512,6 +516,19 @@ async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
     ui.invoke_command("veto").await?;
     click_label(&ui).await?;
     compare_state(&snapshot(&ui).await?, &reference["afterVeto"]);
+
+    reopen(&ui).await?;
+    ui.press_key(Key::Named(NamedKey::Home)).await?;
+    ui.press_key(Key::Named(NamedKey::Enter)).await?;
+    reopen(&ui).await?;
+    ui.invoke_command("veto").await?;
+    let destination = drag_over_other_row(&ui, "banana", "green-label").await?;
+    ui.mouse_up_at(destination, MouseButton::Left).await?;
+    compare_state(&snapshot(&ui).await?, &reference["dragVetoed"]);
+    ui.invoke_command("veto").await?;
+    let destination = drag_over_other_row(&ui, "banana", "green-label").await?;
+    ui.mouse_up_at(destination, MouseButton::Left).await?;
+    compare_state(&snapshot(&ui).await?, &reference["dragAfterVeto"]);
 
     verify_enter_modifiers(&ui, profile.native).await?;
     println!("Rich Select item verified for {}", profile.name());

@@ -59,6 +59,14 @@ ignores and one test blocked by the previously documented Windows clipboard owne
 Formatting and all-target Release Clippy passed. App validation of this pairing is pending.
 [Nested Select input regression](select.md#nested-popup-input)
 
+Renderer `69c0b955d1f3107b567c6dbaaec48cc3a512986d` adds
+`PointerButtonEvent::request_release_click` on `codex/pointer-release-click`.
+An option reached by a qualifying Select drag release receives its own primary click,
+so its authored activation can cancel selection. Windows DX12 renderer Release tests
+passed 2,437 cases with three existing ignores. Formatting and all-target Release Clippy
+passed. App adoption of this pairing is pending.
+[Select pointer ownership](select.md#pointer-ownership-and-selection)
+
 ## Earlier App-accepted baseline — 2026-11-08
 
 The authorized App chat reported main App 8916cf27e15d1c8c15fd8538b50a1b52c2c51f68 with

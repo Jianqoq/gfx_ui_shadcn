@@ -244,7 +244,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 }
             }
             PointerButtonChange::Released { button, last } => {
-                self.release_at(pointer, button, last)?;
+                self.release_at(event, button, last)?;
             }
             PointerButtonChange::Cancelled { .. } => self.cancel_pointer(),
         }
@@ -328,7 +328,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
 
     fn release_at(
         &self,
-        p: WindowPointer<'_>,
+        event: PointerButtonEvent<'_>,
         button: MouseButton,
         last: bool,
     ) -> anyhow::Result<()> {
@@ -340,7 +340,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             self.cancel_pointer();
             return Ok(());
         }
-        let node = self.hit_item(p);
+        let node = self.hit_item(event.pointer);
         let selected = node
             .as_ref()
             .and_then(Node::value)
@@ -360,19 +360,10 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             .gesture
             .borrow_mut()
             .release(item, last, Instant::now());
-        if let Some(id) = picked
-            && let Some(row) = node.filter(|row| row.id() == id)
-        {
-            self.choose(
-                &row,
-                SelectChangeReason::ItemPress,
-                Some(ActivationSource::Pointer {
-                    x: p.position.0,
-                    y: p.position.1,
-                    button,
-                    modifiers: p.modifiers,
-                }),
-            )?;
+        if let Some(id) = picked {
+            // A synthetic click starts at the destination option, just like Item's
+            // browser click(). Authored handlers can decline the default selection.
+            event.request_release_click(id);
         }
         Ok(())
     }

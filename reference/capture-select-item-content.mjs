@@ -35,6 +35,7 @@ try {
       await page.addStyleTag({ content: "* { transition-duration: 0s !important; animation-duration: 0s !important; }" })
       await page.evaluate(() => document.fonts.ready)
       const trigger = page.getByTestId("trigger")
+      const banana = page.getByTestId("banana")
       const green = page.getByTestId("green")
       const label = page.getByTestId("green-label")
       const reopen = async () => {
@@ -48,6 +49,17 @@ try {
         open: (await trigger.getAttribute("aria-expanded")) === "true",
         counts: (await page.getByTestId("counts").textContent()).split(",").map(Number),
       })
+      const stateWithVetoes = async () => ({
+        ...await state(),
+        vetoes: Number(await page.getByTestId("vetoes").textContent()),
+      })
+      const dragBetween = async (start, end) => {
+        const source = await start.boundingBox()
+        const destination = await end.boundingBox()
+        await page.mouse.move(source.x + source.width / 2, source.y + source.height / 2)
+        await page.mouse.down()
+        await page.mouse.move(destination.x + destination.width / 2, destination.y + destination.height / 2, {steps: 8})
+      }
       const item = () => green.evaluate(el => ({
         tag: el.tagName,
         type: el.getAttribute("type"),
@@ -110,11 +122,7 @@ try {
       assert.equal(disabled.nativeDisabled, false)
       assert.equal(disabled.ariaDisabled, "true")
       await page.getByTestId("disable").evaluate(node => node.click())
-      const source = await label.boundingBox()
-      const destination = await page.getByTestId("banana").boundingBox()
-      await page.mouse.move(source.x + source.width / 2, source.y + source.height / 2)
-      await page.mouse.down()
-      await page.mouse.move(destination.x + destination.width / 2, destination.y + destination.height / 2, {steps: 8})
+      await dragBetween(label, banana)
       const dragHeld = await state()
       assert.deepEqual(dragHeld, {...picked, open:true})
       await page.mouse.up()
@@ -123,14 +131,29 @@ try {
       await reopen()
       await page.getByTestId("veto").evaluate(node => node.click())
       await label.click()
-      const vetoed = {...await state(), vetoes:Number(await page.getByTestId("vetoes").textContent())}
+      const vetoed = await stateWithVetoes()
       assert.deepEqual(vetoed, {value:"Banana", open:true, counts:[4,3], vetoes:1})
       await page.getByTestId("veto").evaluate(node => node.click())
       await label.click()
-      const afterVeto = {...await state(), vetoes:vetoed.vetoes}
+      const afterVeto = await stateWithVetoes()
       assert.deepEqual(afterVeto, {value:"Green Apple", open:false, counts:[5,4], vetoes:1})
+      await reopen()
+      await page.keyboard.press("Home")
+      await page.keyboard.press("Enter")
+      await reopen()
+      await page.getByTestId("veto").evaluate(node => node.click())
+      await dragBetween(banana, label)
+      await page.mouse.up()
+      const dragVetoed = await stateWithVetoes()
+      assert.deepEqual(dragVetoed, {value:"Banana", open:true, counts:[6,4], vetoes:2})
+      await page.getByTestId("veto").evaluate(node => node.click())
+      await dragBetween(banana, label)
+      await page.mouse.up()
+      const dragAfterVeto = await stateWithVetoes()
+      assert.deepEqual(dragAfterVeto, {value:"Green Apple", open:false, counts:[7,4], vetoes:2})
       assert.deepEqual(errors, [])
-      reports.push({style, mode, native, aligned, layout, initial, focused, selected, disabled, alignment, down, stopped, picked, dragHeld, dragReleased, vetoed, afterVeto})
+      reports.push({style, mode, native, aligned, layout, initial, focused, selected, disabled, alignment,
+        down, stopped, picked, dragHeld, dragReleased, vetoed, afterVeto, dragVetoed, dragAfterVeto})
       await page.close()
     }
   const files = [

@@ -158,9 +158,11 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> Surface<T, 
         events.set_component_action(move |e| {
             if let Ok(m) = n.model() {
                 if let ActivationSource::Pointer { button, .. } = e.event.source {
-                    let eligible = e.pointer_device() == Some(PointerDevice::Touch)
-                        || m.accepts_native_item_click(&n);
-                    if button != MouseButton::Left || !eligible || !m.view().open.get_val() {
+                    let eligible = e.is_pointer_release_click()
+                        || (button == MouseButton::Left
+                            && (e.pointer_device() == Some(PointerDevice::Touch)
+                                || m.accepts_native_item_click(&n)));
+                    if !eligible || !m.view().open.get_val() {
                         return Ok(());
                     }
                 }

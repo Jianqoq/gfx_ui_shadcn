@@ -325,9 +325,11 @@ state after every action. The separate `tools/check_native_select_pointer_chords
 requires foreground access and permission to inject input through Windows.
 
 All 30 original single-button cases pass. Run `tools/check_native_select_single_pointer.ps1
--Executable <selects.exe>` to replay them. The runner parks and restores the desktop cursor because the
-automation moves the scene pointer separately. A real Windows move into the newly opened popup
-can otherwise inflate the measured movement in the synthetic two-pixel drag.
+-Executable <selects.exe>` to replay them. The runner isolates the single-button scenario and
+checks a completion line for each case. Inherited scenario variables could otherwise cause the
+same executable to replay a different case successfully. The runner parks and restores the
+desktop cursor because automation moves the scene pointer separately. A real Windows move into
+the newly opened popup can otherwise inflate the measured movement in the synthetic two-pixel drag.
 
 The actual window regression first failed because opening a modal invalidated even its explicitly
 permitted trigger's held press. On the first move, core canceled the press before the collection
@@ -823,12 +825,14 @@ retired row or a replacement at the same native ID cannot consume its press.
 
 A regression made every mouse release commit from the physical observer, bypassing the
 ordinary click route. A matched physical click now respects stop propagation on the child.
-The option's component action runs after authored activation handlers, which can call
-`prevent_component_action` to keep the popup open without selecting. Reconfiguration replaces
-only the component-owned bindings. Releasing over a different row uses the current hit and
-commits at release. Capture cancellation discards the press. The browser captures and DX12
-scenes cover the child stopping propagation, a veto on the option itself, and the subsequent
-successful click, as well as cross-row release and disabled keyboard focus.
+A qualifying cross-row release requests a synthetic primary click on the destination option,
+matching Base UI's call to its item element's `click()`. The renderer starts this click at the
+option itself and carries the original release input through activation. The option's component
+action runs after authored activation handlers, which can call `prevent_component_action` to
+keep the popup open without selecting. Reconfiguration replaces only the component-owned
+bindings. Capture cancellation discards the press. The browser captures and DX12 scenes cover
+the child stopping propagation, a veto on the option itself, and the subsequent successful
+ordinary click or cross-row release, as well as disabled keyboard focus.
 
 ## Windows desktop acceptance
 
@@ -945,8 +949,7 @@ listener.
   further reentrant callbacks, removed/nested
   surfaces and intermediate native raster/DPR captures under animation reversal. Basic 100ms
   entry/exit paint and close-start retained placement have source-frame and real-widget evidence.
-- Arbitrary item render roots, authored root handlers on synthetic release clicks,
-  nullable/object values in actual windows, custom-equality
+- Arbitrary item render roots, nullable/object values in actual windows, custom-equality
   interaction and transformed/DPR layout captures. Ordinary
   single/multiple selected-value removal, controlled/canceled fallback and truly empty/unavailable
   collection geometry/focus have the separate matrix above; this does not prove arbitrary rich
