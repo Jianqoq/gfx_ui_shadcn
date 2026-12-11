@@ -1,0 +1,176 @@
+[
+  {
+    "style": "nova",
+    "name": "normal-nonmodal",
+    "align": false,
+    "modal": false,
+    "locked": false,
+    "side": "bottom"
+  },
+  {
+    "style": "nova",
+    "name": "aligned-nonmodal",
+    "align": true,
+    "modal": false,
+    "locked": true,
+    "side": "none"
+  },
+  {
+    "style": "nova",
+    "name": "fallback-nonmodal",
+    "align": true,
+    "modal": false,
+    "locked": false,
+    "top": 8,
+    "side": "bottom"
+  },
+  {
+    "style": "nova",
+    "name": "normal-modal",
+    "align": false,
+    "modal": true,
+    "locked": true,
+    "side": "bottom"
+  },
+  {
+    "style": "nova",
+    "name": "touch-narrow-modal",
+    "align": true,
+    "modal": true,
+    "touch": true,
+    "locked": false,
+    "side": "bottom"
+  },
+  {
+    "style": "nova",
+    "name": "touch-trigger-width-only",
+    "align": true,
+    "modal": true,
+    "touch": true,
+    "width": 740,
+    "locked": false,
+    "side": "bottom"
+  },
+  {
+    "style": "nova",
+    "name": "touch-20-gutter",
+    "align": true,
+    "modal": true,
+    "touch": true,
+    "width": 740,
+    "popupMinWidth": 740,
+    "locked": true,
+    "resize": 800,
+    "side": "bottom"
+  },
+  {
+    "style": "nova",
+    "name": "touch-21-gutter",
+    "align": true,
+    "modal": true,
+    "touch": true,
+    "width": 739,
+    "popupMinWidth": 739,
+    "locked": false,
+    "resize": 759,
+    "side": "bottom"
+  },
+  {
+    "style": "nova",
+    "name": "touch-wide-nonmodal",
+    "align": true,
+    "modal": false,
+    "touch": true,
+    "width": 740,
+    "popupMinWidth": 740,
+    "locked": false,
+    "side": "bottom"
+  },
+  {
+    "style": "vega",
+    "name": "normal-nonmodal",
+    "align": false,
+    "modal": false,
+    "locked": false,
+    "side": "bottom"
+  },
+  {
+    "style": "vega",
+    "name": "aligned-nonmodal",
+    "align": true,
+    "modal": false,
+    "locked": true,
+    "side": "none"
+  },
+  {
+    "style": "vega",
+    "name": "fallback-nonmodal",
+    "align": true,
+    "modal": false,
+    "locked": false,
+    "top": 8,
+    "side": "bottom"
+  },
+  {
+    "style": "vega",
+    "name": "normal-modal",
+    "align": false,
+    "modal": true,
+    "locked": true,
+    "side": "bottom"
+  },
+  {
+    "style": "vega",
+    "name": "touch-narrow-modal",
+    "align": true,
+    "modal": true,
+    "touch": true,
+    "locked": false,
+    "side": "bottom"
+  },
+  {
+    "style": "vega",
+    "name": "touch-trigger-width-only",
+    "align": true,
+    "modal": true,
+    "touch": true,
+    "width": 740,
+    "locked": false,
+    "side": "bottom"
+  },
+  {
+    "style": "vega",
+    "name": "touch-20-gutter",
+    "align": true,
+    "modal": true,
+    "touch": true,
+    "width": 740,
+    "popupMinWidth": 740,
+    "locked": true,
+    "resize": 800,
+    "side": "bottom"
+  },
+  {
+    "style": "vega",
+    "name": "touch-21-gutter",
+    "align": true,
+    "modal": true,
+    "touch": true,
+    "width": 739,
+    "popupMinWidth": 739,
+    "locked": false,
+    "resize": 759,
+    "side": "bottom"
+  },
+  {
+    "style": "vega",
+    "name": "touch-wide-nonmodal",
+    "align": true,
+    "modal": false,
+    "touch": true,
+    "width": 740,
+    "popupMinWidth": 740,
+    "locked": false,
+    "side": "bottom"
+  }
+]

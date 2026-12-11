@@ -53,6 +53,7 @@ function Case({ spec, mode, directPortal = false }) {
     };
   }
   const side = query.get("position-side") as React.ComponentProps<typeof SelectContent>["side"] | null;
+  const popupMinWidth = query.has("popup-min-width") ? Number(query.get("popup-min-width")) : undefined;
   const calculateOffsets = query.get("position-offsets") === "calculated";
   type Offset = Exclude<React.ComponentProps<typeof SelectContent>["sideOffset"], number | undefined>;
   const sideOffset: Offset = ({side, anchor, positioner}) =>
@@ -65,13 +66,14 @@ function Case({ spec, mode, directPortal = false }) {
     sideOffset={calculateOffsets ? sideOffset : undefined}
     align={query.get("position-align") === "end" ? "end" : undefined}
     alignOffset={calculateOffsets ? alignOffset : Number(query.get("align-offset"))}
-    finalFocus={finalFocus}>
+    finalFocus={finalFocus}
+    style={popupMinWidth === undefined ? undefined : {minWidth: popupMinWidth}}>
         <SelectGroup data-testid={`${id}-group`}><SelectLabel data-testid={`${id}-label`}>Fruits</SelectLabel>{items.map(item => <SelectItem key={item.value} value={item.value} disabled={item.disabled} style={item.height === undefined ? undefined : { height: item.height }} data-testid={`${id}-${item.value}`}>{item.label}</SelectItem>)}<SelectSeparator data-testid={`${id}-separator`} /></SelectGroup>
       </SelectContent>;
   return <section data-testid={`${id}-case`} style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 8 }}>
     {!directPortal && <div ref={setPortal} style={{position:"absolute",width:0,height:0}} />}
     <label style={{ fontSize: 12, lineHeight: "16px" }}>{spec.id}</label>
-    <Select {...props} items={items} multiple={spec.multiple} disabled={spec.disabled} readOnly={spec.readOnly} onValueChange={(v, d) => { report("value", v, d); if (!spec.controlled && !spec.cancelValue) setValue(v); }} onOpenChange={(v, d) => report("open", v, d)}>
+    <Select {...props} items={items} multiple={spec.multiple} modal={query.get("modal") !== "false"} disabled={spec.disabled} readOnly={spec.readOnly} onValueChange={(v, d) => { report("value", v, d); if (!spec.controlled && !spec.cancelValue) setValue(v); }} onOpenChange={(v, d) => report("open", v, d)}>
       <SelectTrigger data-testid={`${id}-trigger`} aria-label={spec.id} aria-invalid={spec.invalid || undefined} size={spec.size || "default"} style={{ width: 220 }}><SelectValue data-testid={`${id}-value`} placeholder="Choose fruit" /></SelectTrigger>
       {directPortal ? content : portal && <BaseSelect.Portal container={portal}>{content}</BaseSelect.Portal>}
     </Select>

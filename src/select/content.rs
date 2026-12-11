@@ -1,4 +1,5 @@
 //! Retained native popup: the closed collection remains measurable, but paint/input/AX are inert.
+mod document_scroll;
 mod layout;
 mod lifecycle;
 mod paint;
@@ -23,7 +24,7 @@ use gfx_ui::{
     macros::{WidgetTrace, component},
     motion::MotionPolicy,
     prelude::*,
-    scene::scene_ctx::SceneCtx,
+    scene::{scene_ctx::SceneCtx, scroll::ScrollParent},
     semantics::SemanticRole,
     var::{State, StateCell},
 };
@@ -89,6 +90,7 @@ pub struct SelectContent<
     layout: layout::Layout,
     scroll: Scroll,
     lifecycle: Option<Rc<lifecycle::Lifecycle<T>>>,
+    document_scroll: document_scroll::Lock,
     final_focus: SelectFinalFocus,
     progress: StateCell<f32>,
     ready: StateCell<bool>,
@@ -101,6 +103,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         let owner = Owner::new(ctx, inner.root.as_ref(), "Select Content")?;
         let boundary =
             crate::portal_boundary::Boundary::new(ctx, inner.root.as_ref(), inner.popup.as_ref())?;
+        ctx.set_scroll_parent(inner.popup.id(), ScrollParent::WindowRoot)?;
         let source = Provider::slot(ctx, inner.popup.as_ref(), "select-content")?;
         let assembly = [
             Provider::children_host(ctx, inner.scroller.as_ref())?,
@@ -163,6 +166,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             layout,
             scroll,
             lifecycle: None,
+            document_scroll: document_scroll::Lock::default(),
             final_focus: SelectFinalFocus::default(),
             progress: StateCell::new(0.),
             ready: StateCell::new(false),
@@ -410,6 +414,13 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         if let Some(l) = &self.lifecycle {
             l.sync(ctx, self.progress.get_val(), &self.final_focus)?;
         }
+        let mode = self
+            .model
+            .as_ref()
+            .map_or(document_scroll::Mode::Unlocked, |model| {
+                self.document_scroll_mode(model, None)
+            });
+        self.document_scroll.sync(ctx, self.inner.root.id(), mode)?;
         let changed = self.inner.before_compute_layout(ctx, visible)?;
         // Descendant preparation commits reactive styles and queued membership changes.
         // Preserve this invalidation before Taffy clears it; paint-only transforms do not dirty it.
@@ -425,6 +436,9 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         model.prepare(&ctx.build_context())?;
         let old = self.layout.matrix.get_val();
         let old_scroll = self.scroll.0.matrix.get_val();
+        // Touch samples the initial Positioner layout before anchor sizing publishes its width.
+        let popup_width = self.inner.popup.get_base().get_size().0;
+        let viewport_width = self.layout.window_size().get_val().0;
         let ready = self.layout.measure(
             ctx,
             &mut self.inner,
@@ -436,6 +450,9 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         if ready && model.view().open.get_val() {
             model.set_popup_aligned(self.scroll.0.aligned.get().is_some());
         }
+        let mode = self.document_scroll_mode(model, Some((popup_width, viewport_width)));
+        self.document_scroll
+            .sync(&mut ctx.build_context(), self.inner.root.id(), mode)?;
         if let Some(l) = &self.lifecycle {
             l.sync(
                 &mut ctx.build_context(),
@@ -454,6 +471,29 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         // Finalize that geometry again before publishing semantic/hit bounds, just as
         // when popup placement itself changes; the item/glyph caches remain retained.
         Ok(old != self.layout.matrix.get_val() || old_scroll != self.scroll.0.matrix.get_val())
+    }
+    fn document_scroll_mode(
+        &self,
+        model: &Model<T>,
+        measurement: Option<(f32, f32)>,
+    ) -> document_scroll::Mode {
+        use document_scroll::Mode;
+        let view = model.view();
+        if !view.open.get_val() {
+            return Mode::Unlocked;
+        }
+        let modal = view.modal.get_val();
+        if model.opened_by_touch() {
+            if modal {
+                Mode::Touch { measurement }
+            } else {
+                Mode::Unlocked
+            }
+        } else if modal || self.ready.get_val() && model.popup_aligned() {
+            Mode::Locked
+        } else {
+            Mode::Unlocked
+        }
     }
     fn hit(
         &self,

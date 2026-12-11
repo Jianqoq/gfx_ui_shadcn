@@ -21,6 +21,7 @@ use gfx_ui::{
     var::{State, StateCell},
 };
 use std::rc::Rc;
+const MIN_POPUP_WIDTH: f64 = 144.;
 pub(super) struct Layout {
     pub props: SelectContentProps,
     pub matrix: StateCell<Affine>,
@@ -76,7 +77,7 @@ impl Layout {
             geometry: None,
             direction,
             viewport,
-            width: StateCell::new(Dimension::length(144.)),
+            width: StateCell::new(Dimension::length(MIN_POPUP_WIDTH as f32)),
             height,
             _bindings: bindings,
             was_open: false,
@@ -122,20 +123,6 @@ impl Layout {
         scroll: &Scroll,
         progress: f32,
     ) -> anyhow::Result<bool> {
-        if !model.value_is_measured() {
-            return Ok(false);
-        }
-        let Some(anchor) = model.anchor() else {
-            return Ok(false);
-        };
-        let width = anchor.device_size(ctx.scale_factor()).0.max(144.);
-        self.width.set_if_changed(Dimension::length(width as f32));
-        let content = f64::from(s.body.get_base().get_size().1);
-        let actual_width = f64::from(s.popup.get_base().get_size().0);
-        // Zero-height content is a valid completed empty Popup, including its focus lifecycle.
-        if (actual_width - width).abs() > 0.03 {
-            return Ok(false);
-        }
         let direction = self.direction.source().get_val();
         let requested = self.props.position;
         let source_position = |placement: Placement| {
@@ -145,6 +132,11 @@ impl Layout {
             )
         };
         if !model.view().open.get_val() {
+            if progress == 0. {
+                // The browser Positioner starts without the previous opening's anchor width.
+                self.width
+                    .set_if_changed(Dimension::length(MIN_POPUP_WIDTH as f32));
+            }
             // The exit keeps its accepted paint, even if callbacks or anchor geometry change.
             if let Some(p) = self.placement {
                 self.project(ctx, s.popup.as_ref(), p, progress, false)?;
@@ -156,6 +148,23 @@ impl Layout {
                 self.source_position
                     .set_if_changed(source_position(anchored.placement));
             }
+            return Ok(false);
+        }
+        if !model.value_is_measured() {
+            return Ok(false);
+        }
+        let Some(anchor) = model.anchor() else {
+            return Ok(false);
+        };
+        let width = anchor
+            .device_size(ctx.scale_factor())
+            .0
+            .max(MIN_POPUP_WIDTH);
+        self.width.set_if_changed(Dimension::length(width as f32));
+        let content = f64::from(s.body.get_base().get_size().1);
+        let actual_width = f64::from(s.popup.get_base().get_size().0);
+        // Zero-height content is a valid completed empty Popup, including its focus lifecycle.
+        if (actual_width - width).abs() > 0.03 {
             return Ok(false);
         }
         let viewport = self

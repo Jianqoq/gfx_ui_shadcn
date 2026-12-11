@@ -134,6 +134,26 @@ with the same geometry and offset revision reuse their accepted result. The brow
 covers callbacks on vertical and horizontal flips, including a case whose callback changes its
 offset after the first height cap and a case with fractional trigger edges at 125% scale.
 
+### Document scroll lock
+
+Base locks document scrolling during a modal open or active selected-item alignment.
+A nonmodal popup that falls back to ordinary anchoring leaves the document scrollable.
+Select registers its lock with the renderer for the mounted content owner and releases it
+when logical open ends. A portaled popup's remaining scroll delta goes to the window root,
+with the document lock applied there. Scrolling the list itself remains available.
+
+Touch bypasses selected-item alignment. For a touch-opened modal popup, Base samples the
+Positioner's layout width when it becomes active. A total horizontal gutter of 20 logical
+pixels or less locks document scrolling. The sample precedes the later anchor-width update
+in the stock recipe, and resizing does not resample it during the same enabled opening.
+An authored minimum width can therefore change the initial sample. The retained native popup
+restores its unpositioned sizing when its exit finishes so the next opening takes a fresh sample.
+
+`node reference/check-select-scroll-lock.mjs` captures Nova and Vega cases for modal, nonmodal,
+selected-item alignment and fallback, release on close, and the touch width and resize rules.
+Run the Release DX12 `select_scroll_lock` example with `SHADCN_SELECT_SCROLL_LOCK` set to a
+keyboard case name from the fixture to check the same document wheel behavior in a native window.
+
 ## Pointer ownership and selection
 
 A window-owned move observer runs during an active mouse sequence and uses the frontmost native

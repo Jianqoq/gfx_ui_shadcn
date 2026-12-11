@@ -92,6 +92,7 @@ impl Case {
             state = SelectState::controlled_with(state.value.clone(), |v: &String| label(v));
         }
         state.disabled.set(spec["disabled"] == true);
+        state.modal.set(spec["modal"].as_bool().unwrap_or(true));
         state.read_only.set(spec["readOnly"] == true);
         state.invalid.set(spec["invalid"] == true);
         let cancel_value = spec["cancelValue"] == true;
