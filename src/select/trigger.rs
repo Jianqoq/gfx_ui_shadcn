@@ -287,16 +287,27 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         let interaction = self.inner.root.interaction_handle();
         interaction.set_space_capture_repeats(native_button);
         interaction.set_space_activation_on_focused_release(!native_button);
-        let (text, placeholder) = (view.text.clone(), view.show_placeholder.clone());
-        let semantic_value =
-            self.bindings
-                .value([text.dependency(), placeholder.dependency()], move || {
-                    if placeholder.get_val() {
-                        String::new()
-                    } else {
-                        text.get_ref().clone()
-                    }
-                });
+        let (text, placeholder, authored) = (
+            view.text.clone(),
+            view.show_placeholder.clone(),
+            view.authored_value.clone(),
+        );
+        let semantic_value = self.bindings.value(
+            [
+                text.dependency(),
+                placeholder.dependency(),
+                authored.dependency(),
+            ],
+            move || {
+                if let Some(value) = authored.get_ref().as_ref() {
+                    value.clone()
+                } else if placeholder.get_val() {
+                    String::new()
+                } else {
+                    text.get_ref().clone()
+                }
+            },
+        );
         self.inner
             .root
             .semantic_role(SemanticRole::ComboBox)

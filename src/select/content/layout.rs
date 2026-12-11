@@ -281,7 +281,6 @@ impl Layout {
                 return Ok(false);
             }
         }
-        let initial_entry = model.finish_initial_layout(ctx.tree);
         let row_width = s.body.get_base().get_size().0;
         if self.rows_dirty || !self.placed || self.row_width != row_width {
             // Equal total height does not imply equal row geometry or membership. Capture
@@ -372,6 +371,7 @@ impl Layout {
             (anchored.placement, anchored.height)
         };
         scroll.metrics(content, height);
+        let initial_entry = model.finish_initial_layout(ctx.tree, scroll.0.aligned.get().is_some());
         // Native focus does not run the browser's implicit scrollIntoView. Initial
         // selection and keyboard-visible focus request it explicitly; pointer hover
         // and an unchanged focus during wheel/arrow scrolling must not pull it back.

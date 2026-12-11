@@ -72,6 +72,13 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 .show_placeholder
                 .set_if_changed(empty && !state.has_null_label());
             self.0.view.text.set_if_changed(text);
+            let value_state = self.0.value_state.borrow().clone();
+            if let Some(value_state) = value_state {
+                value_state.set_if_changed(crate::select::SelectValueState {
+                    value: selected,
+                    placeholder: empty,
+                });
+            }
             let open = state.open.get_val();
             let retained = !open && self.manual_exit_retains_popup();
             if open {

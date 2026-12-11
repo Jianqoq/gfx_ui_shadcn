@@ -688,6 +688,41 @@ validation, ordered entries and callbacks. The scenarios include ordinary and al
 controlled updates, reordering and option removal. A separate component regression checks both
 source placeholder attributes as the declared label changes.
 
+### Authored Value content
+
+`SelectValue::configure_with` formats the typed `SelectValueState` into text. The formatter is
+called for an empty selection too. It can supply different empty text while the Root, Trigger
+and Value retain their normal placeholder metadata. `SelectValue::configure_optional` keeps
+stock label resolution and permits omitting the placeholder entirely. With no placeholder, a
+label can still be shown for a selection that serializes to the empty string.
+
+`SelectValueWithRoot<W>` uses the application widget itself as the Value. In `configure_rendered`
+the caller binds children or styles to the live selection and placeholder state through
+`SelectValueContext`. The source slot and attributes and the popup's measured Value reference
+belong to that same root. The optional semantic text is reflected in the owning native ComboBox.
+
+Previously Value always used the library's Text widget, and popup alignment only consumed
+that widget's measured bounds. The authored path uses the same committed geometry lease and
+retains the caller's child tree when values change. Its reactive snapshot remains attached
+through Root reconfiguration. Candidates rejected by their container cannot acquire the
+committed Value's geometry or accessibility lease. A retained binding receives the empty
+selection when its Root retires.
+
+The authored-child pointer regression also exposed an ordinary Select entry discrepancy. A
+pointer opening with no selected item now focuses the ordinary Popup itself. Selected-text
+placement can still highlight the first row when hover highlighting is enabled. The entry
+decision uses the actual placement after measurement, so an aligned request that falls back
+to normal placement follows the normal focus behavior. Existing selected items and keyboard
+opening retain their navigation policy.
+
+Run `node reference/capture-select-authored-value.mjs` for the official Chromium fixture.
+Run the Windows `select_authored_value` example with `SHADCN_STYLE=nova|vega`,
+`SHADCN_SELECT_ALIGNED=0|1` and
+`SHADCN_VALUE_MODE=static|text|rich|multiple|optional`. All 204 states in 20 Windows DX12
+scenarios match Chromium for rendered text, selection, focus, form values and popup placement.
+The authored-root checks compare its actual child offset, gap and glyph width. Both keyboard
+selection and pointer input on authored children drive the same Trigger.
+
 ## Native accessibility, Field wiring and committed part ownership
 
 Trigger now declares a ListBox popup kind and exposes the current List as its controlled target
@@ -1075,8 +1110,8 @@ listener.
   further reentrant callbacks, removed/nested
   surfaces and intermediate native raster/DPR captures under animation reversal. Basic 100ms
   entry/exit paint and close-start retained placement have source-frame and real-widget evidence.
-- Further typed-object label projections, custom Value rendering and transformed/DPR layout
-  captures. Nullable options and structured selection with directional comparison have the separate
+- Further typed-object label projections, authored Value subtree replacement and transformed/DPR
+  layout captures. Nullable options and structured selection with directional comparison have the separate
   window matrices above. Ordinary
   single/multiple selected-value removal, controlled/canceled fallback and truly empty/unavailable
   collection geometry/focus have the separate matrix above; this does not prove arbitrary rich

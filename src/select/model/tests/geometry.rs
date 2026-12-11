@@ -69,19 +69,80 @@ fn a_rejected_trigger_cannot_steal_committed_trigger_or_pointer_ownership() {
     });
 }
 #[test]
-fn a_rejected_value_cannot_clear_the_committed_values_measured_geometry() {
+fn a_rejected_authored_value_cannot_replace_committed_geometry_or_accessible_value() {
     with_committed(|host, ctx, model, _| {
+        let owner = host.select.context();
+        host.trigger
+            .content_mut()
+            .configure_with(ctx, &owner, |_| "Committed".into())
+            .unwrap();
+        settled_semantic_snapshot(host, ctx, (300., 200.)).unwrap();
         let original = model.value_geometry();
         assert!(original.is_some());
-        let owner = host.select.context();
+
         host.root
             .handle()
             .push_with::<SelectValue, _>(move |value, ctx| {
-                value.configure(ctx, &owner, "Candidate")?;
+                value.configure_with(ctx, &owner, |_| "Rejected".into())?;
                 Err(anyhow::anyhow!("reject the configured Value candidate").into())
             })
             .unwrap();
         assert!(settled_semantic_snapshot(host, ctx, (300., 200.)).is_err());
         assert_eq!(model.value_geometry(), original);
+        assert_eq!(
+            model.view().authored_value.get_ref().as_deref(),
+            Some("Committed")
+        );
+    });
+}
+
+#[test]
+fn a_committed_formatter_tracks_root_reconfiguration_and_retires_its_projection() {
+    with_committed(|host, ctx, model, _| {
+        let original = model.state().unwrap().value;
+        let owner = host.select.context();
+        host.trigger
+            .content_mut()
+            .configure_with(ctx, &owner, |state| {
+                if state.placeholder {
+                    "No desk".into()
+                } else {
+                    state.value.values().join(", ")
+                }
+            })
+            .unwrap();
+        settled_semantic_snapshot(host, ctx, (300., 200.)).unwrap();
+        assert_eq!(
+            model.view().authored_value.get_ref().as_deref(),
+            Some("banana")
+        );
+
+        let next = SelectState::multiple(vec!["bravo".to_owned(), "alpha".to_owned()]);
+        host.select
+            .configure(ctx, &next, SelectEvents::default())
+            .unwrap();
+        original.set(SelectSelection::Single(Some("retired".into())));
+        settled_semantic_snapshot(host, ctx, (300., 200.)).unwrap();
+        assert_eq!(
+            model.view().authored_value.get_ref().as_deref(),
+            Some("bravo, alpha")
+        );
+
+        next.value.set(SelectSelection::Multiple(vec![]));
+        settled_semantic_snapshot(host, ctx, (300., 200.)).unwrap();
+        assert_eq!(
+            model.view().authored_value.get_ref().as_deref(),
+            Some("No desk")
+        );
+
+        host.trigger
+            .content_mut()
+            .configure(ctx, &owner, "Choose")
+            .unwrap();
+        next.value
+            .set(SelectSelection::Single(Some("ordinary".into())));
+        settled_semantic_snapshot(host, ctx, (300., 200.)).unwrap();
+        assert!(model.view().authored_value.get_ref().is_none());
+        assert_eq!(model.view().text.get_ref().as_str(), "ordinary");
     });
 }

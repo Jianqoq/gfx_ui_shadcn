@@ -45,6 +45,7 @@ pub(super) struct View {
     pub text: State<String>,
     pub empty: StateCell<bool>,
     pub show_placeholder: StateCell<bool>,
+    pub authored_value: State<Option<String>>,
     pub popup_focus_visible: StateCell<bool>,
 }
 struct Configuration<T: Clone + PartialEq + 'static> {
@@ -101,7 +102,7 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     member_count: Cell<usize>,
     pub force_mount: StateCell<bool>,
     previous_open: Cell<bool>,
-    opened_by_touch: Cell<bool>,
+    opening_pointer: Cell<Option<gfx_ui::interaction::PointerDevice>>,
     close_focus: Cell<CloseFocus>,
     opening_last: Cell<bool>,
     needs_initial: Cell<bool>,
@@ -109,6 +110,7 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     anchor: StateCell<Option<crate::anchored::AnchorRect>>,
     value_text: StateCell<Option<crate::anchored::AnchorRect>>,
     value_owner: Cell<Option<ElementId>>,
+    value_state: RefCell<Option<State<super::SelectValueState<T>>>>,
     bindings: Bindings,
     fieldset: crate::fieldset::Reading,
     redraw: Rc<Cell<bool>>,
@@ -210,7 +212,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             member_count: Cell::new(0),
             force_mount: StateCell::new(false),
             previous_open: Cell::new(false),
-            opened_by_touch: Cell::new(false),
+            opening_pointer: Cell::new(None),
             close_focus: Cell::default(),
             opening_last: Cell::new(false),
             needs_initial: Cell::new(false),
@@ -218,6 +220,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             anchor: StateCell::new(None),
             value_text: StateCell::new(None),
             value_owner: Cell::new(None),
+            value_state: RefCell::new(None),
             bindings: Bindings::default(),
             fieldset: crate::fieldset::Reading::new(ctx, root)?,
             redraw,
@@ -341,7 +344,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 if let Ok(m) = weak.model() {
                     let open = open.get_val();
                     if was_open && !open {
-                        m.0.opened_by_touch.set(false);
+                        m.0.opening_pointer.set(None);
                     } else if !was_open && open {
                         m.0.close_focus.set(CloseFocus::default());
                         m.0.popup_release.set(None);
@@ -395,7 +398,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.view.clone()
     }
     pub fn opened_by_touch(&self) -> bool {
-        self.0.opened_by_touch.get()
+        self.0.opening_pointer.get() == Some(gfx_ui::interaction::PointerDevice::Touch)
     }
     pub fn close_focus(&self) -> CloseFocus {
         self.0.close_focus.get()
@@ -500,6 +503,11 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.view.text.set(String::new());
         self.0.view.empty.set(true);
         self.0.view.show_placeholder.set(true);
+        self.0.view.authored_value.set(None);
+        let value_state = self.0.value_state.borrow_mut().take();
+        if let Some(value_state) = value_state {
+            value_state.set_if_changed(super::SelectValueState::default());
+        }
         self.0.view.popup_focus_visible.set(false);
         self.0.view.multiple.set(false);
         self.0.list.set(None);

@@ -34,7 +34,12 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         }
         Ok(None)
     }
-    pub(super) fn initial_target(&self, tree: &LayoutTree, last: bool) -> Option<ElementId> {
+    pub(super) fn initial_target(
+        &self,
+        tree: &LayoutTree,
+        last: bool,
+        aligned: bool,
+    ) -> Option<ElementId> {
         let nodes = self.members();
         let state = self.state().ok()?;
         if !state.available() {
@@ -42,6 +47,16 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         }
         if let Some(index) = self.0.selected_index.get() {
             return nodes.get(index).map(Node::id);
+        }
+        if self.0.opening_pointer.get().is_some() {
+            // The source's list navigation leaves an unselected pointer opening on the Popup.
+            // Selected-text placement explicitly highlights the first row after measuring it.
+            return nodes
+                .first()
+                .filter(|node| {
+                    aligned && state.highlight_item_on_hover.get_val() && node.visible(tree)
+                })
+                .map(Node::id);
         }
         let mut eligible = nodes
             .iter()

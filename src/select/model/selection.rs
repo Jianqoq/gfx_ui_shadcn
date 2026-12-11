@@ -96,12 +96,12 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             self.0.command.set(command.wrapping_add(1));
             if next {
                 // Positioning belongs to the accepted opening, including delayed controlled opens.
-                self.0
-                    .opened_by_touch
-                    .set(floating_focus.is_some_and(|focus| {
-                        focus.interaction
-                            == Some(SelectFocusInteraction::Pointer(PointerDevice::Touch))
-                    }));
+                self.0.opening_pointer.set(
+                    match floating_focus.and_then(|focus| focus.interaction) {
+                        Some(SelectFocusInteraction::Pointer(device)) => Some(device),
+                        _ => None,
+                    },
+                );
             }
             if !state.controlled_open && state.open.revision() == revision {
                 state.open.set(next);
@@ -205,7 +205,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 .close_callback_release
                 .set(CloseCallbackRelease::Requested);
         }
-        self.0.opened_by_touch.set(false);
+        self.0.opening_pointer.set(None);
         self.0.reveal.set(None);
         self.0.focus_request.set(None);
         self.clear_highlight();

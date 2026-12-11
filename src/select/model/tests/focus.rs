@@ -111,7 +111,7 @@ fn focus_only_the_open_highlighted_item_joins_the_tab_order_including_disabled_n
         m.configure(ctx, &state, SelectEvents::default()).unwrap();
         let nodes = members(ctx, &mut host, &m);
         m.prepare(ctx).unwrap();
-        m.finish_initial_layout(ctx.tree);
+        m.finish_initial_layout(ctx.tree, false);
         m.prepare(ctx).unwrap();
         assert!(host.c.interaction_handle().is_tab_stop());
         assert!(!host.a.interaction_handle().is_tab_stop());

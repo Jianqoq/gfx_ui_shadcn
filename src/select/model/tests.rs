@@ -111,7 +111,7 @@ fn display_none_keeps_registration_and_typeahead_but_skips_arrow_navigation() {
         model.prepare(ctx).unwrap();
         state.open.set(true);
         model.prepare(ctx).unwrap();
-        model.finish_initial_layout(ctx.tree);
+        model.finish_initial_layout(ctx.tree, false);
         assert_eq!(model.active().get_val(), Some(nodes[2].id()));
         assert_eq!(
             model.navigate(ctx.tree, Some(nodes[2].id()), NamedKey::ArrowUp),
@@ -139,7 +139,7 @@ fn hidden_typeahead_moves_the_navigation_cursor_without_moving_actual_focus() {
         semantic_snapshot(host.as_mut(), ctx, (300., 200.)).unwrap();
         state.open.set(true);
         model.prepare(ctx).unwrap();
-        model.finish_initial_layout(ctx.tree);
+        model.finish_initial_layout(ctx.tree, false);
 
         assert_eq!(model.typeahead('b').unwrap(), Some(nodes[2].id()));
         assert_eq!(model.active().get_val(), Some(nodes[2].id()));
@@ -167,7 +167,7 @@ fn first_entry_without_a_selection_skips_both_hidden_and_disabled_options() {
         model.navigate_trigger(ctx.tree, NamedKey::ArrowUp).unwrap();
         model.prepare(ctx).unwrap();
         semantic_snapshot(host.as_mut(), ctx, (300., 200.)).unwrap();
-        model.finish_initial_layout(ctx.tree);
+        model.finish_initial_layout(ctx.tree, false);
 
         assert_eq!(model.active().get_val(), Some(nodes[0].id()));
     });
@@ -368,6 +368,26 @@ fn an_externally_retained_trigger_view_is_disabled_when_its_root_window_retires(
 }
 
 #[test]
+fn a_retained_value_binding_releases_the_selection_when_the_root_window_retires() {
+    let value = with_build_context(|ctx| {
+        let host = Host::build(ctx).unwrap();
+        let model = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state = SelectState::new(Some("apple".to_owned()));
+        model
+            .configure(ctx, &state, SelectEvents::default())
+            .unwrap();
+        let value = model.value_state();
+        assert!(!value.get_ref().placeholder);
+        assert_eq!(
+            value.get_ref().value,
+            SelectSelection::Single(Some("apple".into()))
+        );
+        value
+    });
+    assert_eq!(*value.get_ref(), crate::select::SelectValueState::default());
+}
+
+#[test]
 fn real_option_row_heights_match_the_frozen_official_style_matrix() {
     use crate::{
         select::{SelectItem, SelectItemProps},
@@ -447,7 +467,7 @@ fn closed_home_end_are_inert_and_arrow_up_enters_the_last_item_without_a_selecti
         assert!(!state.open.get_val());
         m.navigate_trigger(ctx.tree, NamedKey::ArrowUp).unwrap();
         m.prepare(ctx).unwrap();
-        m.finish_initial_layout(ctx.tree);
+        m.finish_initial_layout(ctx.tree, false);
         assert_eq!(m.active().get_val(), Some(nodes[3].id()));
         state.open.set(false);
         state
@@ -456,7 +476,7 @@ fn closed_home_end_are_inert_and_arrow_up_enters_the_last_item_without_a_selecti
         m.prepare(ctx).unwrap();
         m.navigate_trigger(ctx.tree, NamedKey::ArrowUp).unwrap();
         m.prepare(ctx).unwrap();
-        m.finish_initial_layout(ctx.tree);
+        m.finish_initial_layout(ctx.tree, false);
         assert_eq!(m.active().get_val(), Some(nodes[2].id()));
     });
 }
@@ -473,7 +493,7 @@ fn an_open_collection_resolves_initial_highlight_when_lazy_items_arrive() {
         assert_eq!(m.active().get_val(), None);
         let nodes = members(ctx, &mut host, &m);
         m.prepare(ctx).unwrap();
-        m.finish_initial_layout(ctx.tree);
+        m.finish_initial_layout(ctx.tree, false);
         assert_eq!(m.active().get_val(), Some(nodes[2].id()));
         m.clear_highlight();
         m.prepare(ctx).unwrap();

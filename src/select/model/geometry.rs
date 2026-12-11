@@ -46,15 +46,59 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     pub fn value_geometry(&self) -> Option<crate::anchored::AnchorRect> {
         self.0.value_text.get_val()
     }
+    pub fn value_state(&self) -> State<crate::select::SelectValueState<T>> {
+        if let Some(state) = self.0.value_state.borrow().as_ref() {
+            return state.clone();
+        }
+        let initial = self.state().ok().map(|state| {
+            let value = state.value.get_ref().clone();
+            crate::select::SelectValueState {
+                placeholder: !state.has_selected_value(&value),
+                value,
+            }
+        });
+        self.0
+            .value_state
+            .borrow_mut()
+            .get_or_insert_with(|| State::new(initial.unwrap_or_default()))
+            .clone()
+    }
     pub fn register_value(
         &self,
         ctx: &BuildContext,
         id: ElementId,
         geometry: &StateCell<Option<crate::anchored::AnchorRect>>,
+        semantic_value: Option<State<String>>,
         bindings: &Bindings,
     ) -> anyhow::Result<()> {
         self.validate(ctx)?;
         self.0.value_owner.set(Some(id));
+        self.0
+            .view
+            .authored_value
+            .set_if_changed(semantic_value.as_ref().map(|value| value.get_ref().clone()));
+        if let Some(value) = semantic_value {
+            let context = self.context();
+            let source = value.clone();
+            let active = Rc::new(Cell::new(true));
+            let live = active.clone();
+            let watch = value.watch(move || {
+                if live.get()
+                    && let Ok(model) = context.model()
+                    && model.0.value_owner.get() == Some(id)
+                {
+                    model
+                        .0
+                        .view
+                        .authored_value
+                        .set_if_changed(Some(source.get_ref().clone()));
+                }
+            });
+            bindings.on_retire(move || {
+                active.set(false);
+                drop(watch);
+            });
+        }
         let c = self.context();
         bindings.watch(geometry, move |rect| {
             if let Ok(m) = c.model()
@@ -72,6 +116,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             {
                 m.0.value_owner.set(None);
                 m.0.value_text.set(None);
+                m.0.view.authored_value.set_if_changed(None);
             }
         });
         Ok(())

@@ -1,0 +1,4229 @@
+{
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/select.tsx": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110",
+    "reference/node_modules/@base-ui/react/select/value/SelectValue.mjs": "c445ce579265c15b1082fd54428649c3d64aa8246d22652d1b3bce9d7deef096",
+    "reference/node_modules/@base-ui/react/select/popup/SelectPopup.mjs": "172c4ae37b0480fae78910a8e22bf96060cc6cf25e5f93addb1ec7ee9a84b282",
+    "reference/select-authored-value.html": "5ede7375ebc3682f96877e1c850723bb019ac907b26c01c34eed4275945b9bd5",
+    "reference/select-authored-value.tsx": "e91e138ff85c25d404dbf1c5b70b34d6059b07548db0d9e7a81202f384e5dc9b",
+    "reference/capture-select-authored-value.mjs": "2cd8304c8c33f77da3816a48e00397c8d8d2e226365ffbdf4caadc869bf4a540"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "static",
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": null,
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "publish-a": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": null
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "display": "Trading desk",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": false,
+          "authored": null
+        },
+        "publish-b": {
+          "value": "b",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "b"
+          ],
+          "display": "Trading desk",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": false,
+          "authored": null
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": null
+        },
+        "clear": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "reopen": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": false,
+          "authored": null
+        },
+        "dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "pointer-open": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "popup",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": false,
+          "authored": null
+        },
+        "pointer-dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "static",
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": null,
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "publish-a": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": null
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "display": "Trading desk",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": true,
+          "authored": null
+        },
+        "publish-b": {
+          "value": "b",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "b"
+          ],
+          "display": "Trading desk",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": true,
+          "authored": null
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": null
+        },
+        "clear": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "reopen": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": true,
+          "authored": null
+        },
+        "dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "pointer-open": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": true,
+          "authored": null
+        },
+        "pointer-dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "text",
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": null,
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "publish-a": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": null
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "display": "Desk A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": false,
+          "authored": null
+        },
+        "publish-b": {
+          "value": "b",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "b"
+          ],
+          "display": "Desk B",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": false,
+          "authored": null
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk B",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": null
+        },
+        "clear": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "reopen": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": false,
+          "authored": null
+        },
+        "dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "pointer-open": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "popup",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": false,
+          "authored": null
+        },
+        "pointer-dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "text",
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": null,
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "publish-a": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": null
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "display": "Desk A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": true,
+          "authored": null
+        },
+        "publish-b": {
+          "value": "b",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "b"
+          ],
+          "display": "Desk B",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": true,
+          "authored": null
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk B",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": null
+        },
+        "clear": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "reopen": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": true,
+          "authored": null
+        },
+        "dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "pointer-open": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": true,
+          "authored": null
+        },
+        "pointer-dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "rich",
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": null,
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "publish-a": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "display": "Desk A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": false,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "publish-b": {
+          "value": "b",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "b"
+          ],
+          "display": "Desk B",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": false,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk B",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "clear": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "reopen": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": false,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "pointer-open": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "popup",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": false,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "pointer-dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "rich",
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": null,
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "publish-a": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "display": "Desk A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": true,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "publish-b": {
+          "value": "b",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "b"
+          ],
+          "display": "Desk B",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": true,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk B",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "clear": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "reopen": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": true,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "pointer-open": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": true,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "pointer-dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "multiple",
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": [],
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "publish-a": {
+          "value": [
+            "b",
+            "a"
+          ],
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk count 2",
+          "submitted": [
+            "b",
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "open": {
+          "value": [
+            "b",
+            "a"
+          ],
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a",
+            "b"
+          ],
+          "display": "Desk count 2",
+          "submitted": [
+            "b",
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": false,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "publish-b": {
+          "value": [
+            "b"
+          ],
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "b"
+          ],
+          "display": "Desk count 1",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": false,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "choose-b": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "b",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": false,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "close": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "clear": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "reopen": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": false,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "dismiss": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "pointer-open": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "popup",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": false,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "pointer-dismiss": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "multiple",
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": [],
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "publish-a": {
+          "value": [
+            "b",
+            "a"
+          ],
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk count 2",
+          "submitted": [
+            "b",
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "open": {
+          "value": [
+            "b",
+            "a"
+          ],
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a",
+            "b"
+          ],
+          "display": "Desk count 2",
+          "submitted": [
+            "b",
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": true,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "publish-b": {
+          "value": [
+            "b"
+          ],
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "b"
+          ],
+          "display": "Desk count 1",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": true,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "choose-b": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "b",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": true,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "close": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "clear": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "reopen": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": true,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "dismiss": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "pointer-open": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": true,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "pointer-dismiss": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "optional",
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": null,
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "publish-a": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Alpha",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": null
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "display": "Alpha",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": false,
+          "authored": null
+        },
+        "publish-b": {
+          "value": "b",
+          "events": [],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [
+            "b"
+          ],
+          "display": "Bravo",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": false,
+          "authored": null
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Bravo",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "clear": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "reopen": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": false,
+          "authored": null
+        },
+        "dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "pointer-open": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "popup",
+          "selected": [],
+          "display": "",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": false,
+          "authored": null
+        },
+        "pointer-dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "optional",
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": null,
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "publish-a": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Alpha",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": null
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "display": "Alpha",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": true,
+          "authored": null
+        },
+        "publish-b": {
+          "value": "b",
+          "events": [],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [
+            "b"
+          ],
+          "display": "Bravo",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": true,
+          "authored": null
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Bravo",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "clear": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "reopen": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": true,
+          "authored": null
+        },
+        "dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "pointer-open": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": true,
+          "authored": null
+        },
+        "pointer-dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "static",
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": null,
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "publish-a": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": null
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "display": "Trading desk",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": false,
+          "authored": null
+        },
+        "publish-b": {
+          "value": "b",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "b"
+          ],
+          "display": "Trading desk",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": false,
+          "authored": null
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": null
+        },
+        "clear": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "reopen": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": false,
+          "authored": null
+        },
+        "dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "pointer-open": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "popup",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": false,
+          "authored": null
+        },
+        "pointer-dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "static",
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": null,
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "publish-a": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": null
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "display": "Trading desk",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": true,
+          "authored": null
+        },
+        "publish-b": {
+          "value": "b",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "b"
+          ],
+          "display": "Trading desk",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": true,
+          "authored": null
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": null
+        },
+        "clear": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "reopen": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": true,
+          "authored": null
+        },
+        "dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "pointer-open": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": true,
+          "authored": null
+        },
+        "pointer-dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Trading desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "text",
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": null,
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "publish-a": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": null
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "display": "Desk A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": false,
+          "authored": null
+        },
+        "publish-b": {
+          "value": "b",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "b"
+          ],
+          "display": "Desk B",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": false,
+          "authored": null
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk B",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": null
+        },
+        "clear": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "reopen": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": false,
+          "authored": null
+        },
+        "dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "pointer-open": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "popup",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": false,
+          "authored": null
+        },
+        "pointer-dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "text",
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": null,
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "publish-a": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": null
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "display": "Desk A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": true,
+          "authored": null
+        },
+        "publish-b": {
+          "value": "b",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "b"
+          ],
+          "display": "Desk B",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": true,
+          "authored": null
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk B",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": null
+        },
+        "clear": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "reopen": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": true,
+          "authored": null
+        },
+        "dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "pointer-open": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": true,
+          "authored": null
+        },
+        "pointer-dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "rich",
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": null,
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "publish-a": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "display": "Desk A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": false,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "publish-b": {
+          "value": "b",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "b"
+          ],
+          "display": "Desk B",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": false,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk B",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "clear": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "reopen": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": false,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "pointer-open": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "popup",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": false,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "pointer-dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "rich",
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": null,
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "publish-a": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "display": "Desk A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": true,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "publish-b": {
+          "value": "b",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "b"
+          ],
+          "display": "Desk B",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": true,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk B",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "clear": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "reopen": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": true,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "pointer-open": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": true,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "pointer-dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Pick a desk",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "multiple",
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": [],
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "publish-a": {
+          "value": [
+            "b",
+            "a"
+          ],
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk count 2",
+          "submitted": [
+            "b",
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "open": {
+          "value": [
+            "b",
+            "a"
+          ],
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a",
+            "b"
+          ],
+          "display": "Desk count 2",
+          "submitted": [
+            "b",
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": false,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "publish-b": {
+          "value": [
+            "b"
+          ],
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "b"
+          ],
+          "display": "Desk count 1",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": false,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "choose-b": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "b",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": false,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "close": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "clear": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "reopen": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": false,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "dismiss": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "pointer-open": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "popup",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": false,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "pointer-dismiss": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "multiple",
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": [],
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "publish-a": {
+          "value": [
+            "b",
+            "a"
+          ],
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk count 2",
+          "submitted": [
+            "b",
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "open": {
+          "value": [
+            "b",
+            "a"
+          ],
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a",
+            "b"
+          ],
+          "display": "Desk count 2",
+          "submitted": [
+            "b",
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": true,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "publish-b": {
+          "value": [
+            "b"
+          ],
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "b"
+          ],
+          "display": "Desk count 1",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false,
+          "overlapping": true,
+          "authored": {
+            "inset": 11,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "choose-b": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "b",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": true,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "close": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "clear": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "reopen": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": true,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "dismiss": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "pointer-open": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": true,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        },
+        "pointer-dismiss": {
+          "value": [],
+          "events": [
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Desk count 0",
+          "submitted": [],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": {
+            "inset": 7,
+            "gap": 6,
+            "glyphWidth": 12
+          }
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "optional",
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": null,
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "publish-a": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Alpha",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": null
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "display": "Alpha",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": false,
+          "authored": null
+        },
+        "publish-b": {
+          "value": "b",
+          "events": [],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [
+            "b"
+          ],
+          "display": "Bravo",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": false,
+          "authored": null
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Bravo",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "clear": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "reopen": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": false,
+          "authored": null
+        },
+        "dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "pointer-open": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "popup",
+          "selected": [],
+          "display": "",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": false,
+          "authored": null
+        },
+        "pointer-dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "optional",
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": null,
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "publish-a": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Alpha",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": null,
+          "authored": null
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "display": "Alpha",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false,
+          "overlapping": true,
+          "authored": null
+        },
+        "publish-b": {
+          "value": "b",
+          "events": [],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [
+            "b"
+          ],
+          "display": "Bravo",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": true,
+          "authored": null
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "Bravo",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "clear": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "reopen": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": true,
+          "authored": null
+        },
+        "dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        },
+        "pointer-open": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": true,
+          "focused": "a",
+          "selected": [],
+          "display": "",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": true,
+          "authored": null
+        },
+        "pointer-dismiss": {
+          "value": null,
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": true,
+          "focused": "trigger",
+          "selected": [],
+          "display": "",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true,
+          "overlapping": null,
+          "authored": null
+        }
+      }
+    }
+  ]
+}

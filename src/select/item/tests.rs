@@ -232,7 +232,7 @@ fn authored_option_rebinds_its_source_and_live_collection_flags_on_the_same_root
             assert!(!read.contains(ctx, id, "disabled"));
             state.open.set(true);
             model.prepare(ctx).unwrap();
-            model.finish_initial_layout(ctx.tree);
+            model.finish_initial_layout(ctx.tree, false);
             model.prepare(ctx).unwrap();
             assert!(read.contains(ctx, id, "highlighted"));
             disabled.set(true);

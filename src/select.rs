@@ -35,7 +35,9 @@ pub use item::{
 };
 pub use model::SelectContext;
 pub use root::Select;
-pub use value::SelectValue;
+pub use value::{
+    SelectValue, SelectValueContext, SelectValueRootProps, SelectValueState, SelectValueWithRoot,
+};
 
 mod trigger;
 pub use trigger::{SelectSize, SelectTrigger, SelectTriggerProps};
