@@ -2,13 +2,21 @@
 use anyhow::Context;
 use gfx_ui_shadcn::{
     gfx_ui::{
-        Command, automation::AutomationScenario, build::Widget, elements::DynChildren,
-        layout::StyleExt, macros::component, motion::MotionPolicy, prelude::*,
-        semantics::AutomationValue, var::State,
+        Command,
+        automation::AutomationScenario,
+        build::Widget,
+        elements::DynChildren,
+        input::{Key, NamedKey},
+        layout::StyleExt,
+        macros::component,
+        motion::MotionPolicy,
+        prelude::*,
+        semantics::AutomationValue,
+        var::State,
     },
     select::{
-        Select, SelectContentProps, SelectEvents, SelectFinalFocus, SelectItem, SelectItemProps,
-        SelectState, SelectTrigger, SelectTriggerProps, SelectValue,
+        Select, SelectChangeReason, SelectContentProps, SelectEvents, SelectFinalFocus, SelectItem,
+        SelectItemProps, SelectState, SelectTrigger, SelectTriggerProps, SelectValue,
     },
     style::Style,
     theme::{Mode, Theme},
@@ -34,6 +42,7 @@ struct Record {
     mounted: usize,
     identity: Option<usize>,
     complete: Vec<bool>,
+    requests: Vec<&'static str>,
 }
 
 impl Record {
@@ -41,6 +50,7 @@ impl Record {
         output.set(serde_json::to_string(&serde_json::json!({
             "identity": self.identity,
             "complete": self.complete,
+            "requests": self.requests,
         }))?);
         Ok(())
     }
@@ -63,7 +73,11 @@ fn case(style: Style) -> anyhow::Result<serde_json::Value> {
 }
 
 pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui_shadcn::gfx_ui::errors::Result<()> {
-    let preserve = case(style)?["preserve"] == true;
+    let spec = case(style)?;
+    let preserve = spec["preserve"] == true;
+    let controlled = matches!(spec["callback"].as_str(), Some("accept" | "defer"))
+        && spec["name"] != "callback-cold";
+    let callback = spec["callback"].as_str().map(str::to_owned);
     root.width(px(760.)).height(px(640.));
     let theme = Theme::new(Mode::Light, style);
     theme.motion.set(MotionPolicy::Instant);
@@ -73,7 +87,15 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui_shadcn::gfx_ui::
         .push_with::<Host, _>(move |host, ctx| {
             let state = SelectState::single_with(Some("apple".to_owned()), Clone::clone)
                 .with_manual_unmount();
+            let open = state.open.clone();
+            let state = if controlled {
+                state.with_controlled_open(open.clone())
+            } else {
+                state
+            };
             state.modal.set(false);
+            let owner = host.select.context();
+            let release = owner.clone();
             let records = Rc::new(RefCell::new(Record::default()));
             let output = State::new(String::new());
             records.borrow().publish(&output)?;
@@ -82,10 +104,29 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui_shadcn::gfx_ui::
                 .semantic_value(&output);
             let completed = records.clone();
             let report = output.clone();
+            let requests = records.clone();
+            let request_report = output.clone();
             host.select.configure(
                 ctx,
                 &state,
                 SelectEvents {
+                    on_open_change: Some(Rc::new(move |next, event| {
+                        if !next && let Some(callback) = callback.as_deref() {
+                            anyhow::ensure!(event.reason == SelectChangeReason::EscapeKey);
+                            {
+                                let mut record = requests.borrow_mut();
+                                record.requests.push("escape-key");
+                                record.publish(&request_report)?;
+                            }
+                            release.unmount()?;
+                            if callback == "cancel" {
+                                event.cancel();
+                            } else if callback == "accept" && controlled {
+                                open.set(false);
+                            }
+                        }
+                        Ok(())
+                    })),
                     on_open_change_complete: Some(Rc::new(move |open| {
                         let mut record = completed.borrow_mut();
                         record.complete.push(open);
@@ -94,7 +135,6 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui_shadcn::gfx_ui::
                     ..Default::default()
                 },
             )?;
-            let owner = host.select.context();
             host.trigger
                 .configure(ctx, &theme, &owner, SelectTriggerProps::default())?;
             host.trigger
@@ -189,7 +229,7 @@ pub fn scenario(style: &str) -> AutomationScenario {
             for (step, expected) in spec["frames"].as_array().unwrap().iter().enumerate() {
                 let action = expected["action"].as_str().unwrap();
                 let command = match action {
-                    "initial" => None,
+                    "initial" | "escape" => None,
                     "open" => Some("manual-open"),
                     "close" | "close-in-flight" => Some("manual-close"),
                     "release" => Some("manual-release"),
@@ -197,6 +237,8 @@ pub fn scenario(style: &str) -> AutomationScenario {
                 };
                 if let Some(command) = command {
                     ui.invoke_command(command).await?;
+                } else if action == "escape" {
+                    ui.press_key(Key::Named(NamedKey::Escape)).await?;
                 }
                 ui.wait_until_idle(Duration::from_secs(3)).await?;
                 let snapshot = ui.semantics_snapshot().await?;
@@ -210,6 +252,14 @@ pub fn scenario(style: &str) -> AutomationScenario {
                     anyhow::bail!("missing manual Select observations");
                 };
                 let record: serde_json::Value = serde_json::from_str(value)?;
+                if expected.get("requests").is_some() {
+                    anyhow::ensure!(
+                        record["requests"] == expected["requests"],
+                        "{:?}/{} step {step}: close requests differ",
+                        style,
+                        spec["name"]
+                    );
+                }
                 let focus = snapshot
                     .nodes
                     .iter()

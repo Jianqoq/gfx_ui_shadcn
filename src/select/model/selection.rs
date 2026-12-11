@@ -72,37 +72,60 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             self.0.close_focus.set(focus);
         }
         let mut event = SelectChangeEvent::new(reason, source);
-        if let Some(f) = callback {
-            f(next, &mut event)?;
-        }
-        if event.is_canceled()
-            || !self.0.alive.get()
-            || self.0.generation.get() != generation
-            || self.0.command.get() != command
-            || (next && !state.available())
-        {
-            return Ok(false);
-        }
-        self.0.command.set(command.wrapping_add(1));
-        if next {
-            // Positioning belongs to the accepted opening, including delayed controlled opens.
-            self.0
-                .opened_by_touch
-                .set(floating_focus.is_some_and(|focus| {
-                    focus.interaction == Some(SelectFocusInteraction::Pointer(PointerDevice::Touch))
-                }));
-        }
-        if !state.controlled_open && state.open.revision() == revision {
-            state.open.set(next);
-        }
-        if next {
-            self.0.opening_last.set(false);
-            if !state.manual_unmount {
-                self.force_mount();
+        let (callback_result, release_requested) = if let Some(callback) = callback {
+            let previous = self.0.close_callback_release.replace(
+                if !next && state.manual_unmount && state.open.get_val() {
+                    CloseCallbackRelease::AwaitingRequest
+                } else {
+                    CloseCallbackRelease::Inactive
+                },
+            );
+            let result = callback(next, &mut event);
+            let release = self.0.close_callback_release.replace(previous);
+            (result, release == CloseCallbackRelease::Requested)
+        } else {
+            (Ok(()), false)
+        };
+        let accepted = callback_result.is_ok()
+            && !event.is_canceled()
+            && self.0.alive.get()
+            && self.generation() == generation
+            && self.0.command.get() == command
+            && (!next || state.available());
+        if accepted {
+            self.0.command.set(command.wrapping_add(1));
+            if next {
+                // Positioning belongs to the accepted opening, including delayed controlled opens.
+                self.0
+                    .opened_by_touch
+                    .set(floating_focus.is_some_and(|focus| {
+                        focus.interaction
+                            == Some(SelectFocusInteraction::Pointer(PointerDevice::Touch))
+                    }));
+            }
+            if !state.controlled_open && state.open.revision() == revision {
+                state.open.set(next);
+            }
+            if next {
+                self.0.opening_last.set(false);
+                if !state.manual_unmount {
+                    self.force_mount();
+                }
             }
         }
-        self.invalidate();
-        Ok(true)
+        // A release inside onOpenChange can precede the open-state publication. It belongs
+        // to this dispatch only, and only the same root's committed close can consume it.
+        let release = release_requested
+            && self.0.alive.get()
+            && self.generation() == generation
+            && !state.open.get_val();
+        if release {
+            self.release_closed_popup();
+        }
+        if accepted || release {
+            self.invalidate();
+        }
+        callback_result.map(|()| accepted)
     }
     pub(super) fn propose_value(
         &self,
@@ -176,15 +199,11 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     pub(super) fn unmount_popup(&self) -> anyhow::Result<()> {
         self.state()?;
         if !self.0.view.open.get_val() {
-            if !self.0.force_mount.get_val()
-                && self.0.popup_release.get().is_none()
-                && let Some(popup) = self.0.popup.get()
-            {
-                self.0
-                    .popup_release
-                    .set(Some(PopupRelease::ReturnFocus(popup)));
-            }
-            self.0.transition.finish_exit();
+            self.release_closed_popup();
+        } else if self.0.close_callback_release.get() == CloseCallbackRelease::AwaitingRequest {
+            self.0
+                .close_callback_release
+                .set(CloseCallbackRelease::Requested);
         }
         self.0.opened_by_touch.set(false);
         self.0.reveal.set(None);
@@ -192,6 +211,18 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.clear_highlight();
         self.invalidate();
         self.notify_completion(false)
+    }
+
+    fn release_closed_popup(&self) {
+        if !self.0.force_mount.get_val()
+            && self.0.popup_release.get().is_none()
+            && let Some(popup) = self.0.popup.get()
+        {
+            self.0
+                .popup_release
+                .set(Some(PopupRelease::ReturnFocus(popup)));
+        }
+        self.0.transition.finish_exit();
     }
 
     pub fn complete(&self, open: bool) -> anyhow::Result<()> {

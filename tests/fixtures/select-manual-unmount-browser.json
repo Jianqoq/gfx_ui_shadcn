@@ -442,6 +442,433 @@
     ]
   },
   {
+    "style": "nova",
+    "name": "callback-cold",
+    "warm": false,
+    "preserve": true,
+    "callback": "accept",
+    "frames": [
+      {
+        "action": "initial",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [],
+        "requests": []
+      },
+      {
+        "action": "open",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true
+        ],
+        "requests": []
+      },
+      {
+        "action": "escape",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [
+          true,
+          false
+        ],
+        "requests": [
+          "escape-key"
+        ]
+      },
+      {
+        "action": "open",
+        "identity": 2,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true,
+          false,
+          true
+        ],
+        "requests": [
+          "escape-key"
+        ]
+      },
+      {
+        "action": "escape",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "requests": [
+          "escape-key",
+          "escape-key"
+        ]
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "callback-return-focus",
+    "warm": false,
+    "preserve": false,
+    "callback": "accept",
+    "frames": [
+      {
+        "action": "initial",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [],
+        "requests": []
+      },
+      {
+        "action": "open",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true
+        ],
+        "requests": []
+      },
+      {
+        "action": "escape",
+        "identity": 2,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": "none",
+        "ending": false,
+        "animating": false,
+        "focus": "select-trigger",
+        "complete": [
+          true,
+          false
+        ],
+        "requests": [
+          "escape-key"
+        ]
+      },
+      {
+        "action": "open",
+        "identity": 2,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true,
+          false,
+          true
+        ],
+        "requests": [
+          "escape-key"
+        ]
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "callback-warm",
+    "warm": true,
+    "preserve": false,
+    "callback": "accept",
+    "frames": [
+      {
+        "action": "initial",
+        "identity": 1,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": "none",
+        "ending": false,
+        "animating": false,
+        "focus": "select-trigger",
+        "complete": [],
+        "requests": []
+      },
+      {
+        "action": "open",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true
+        ],
+        "requests": []
+      },
+      {
+        "action": "escape",
+        "identity": 1,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": "none",
+        "ending": false,
+        "animating": false,
+        "focus": "select-trigger",
+        "complete": [
+          true,
+          false
+        ],
+        "requests": [
+          "escape-key"
+        ]
+      },
+      {
+        "action": "open",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true,
+          false,
+          true
+        ],
+        "requests": [
+          "escape-key"
+        ]
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "callback-canceled",
+    "warm": false,
+    "preserve": true,
+    "callback": "cancel",
+    "frames": [
+      {
+        "action": "initial",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [],
+        "requests": []
+      },
+      {
+        "action": "open",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true
+        ],
+        "requests": []
+      },
+      {
+        "action": "escape",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true,
+          false
+        ],
+        "requests": [
+          "escape-key"
+        ]
+      },
+      {
+        "action": "close",
+        "identity": 1,
+        "open": false,
+        "value": "apple",
+        "painted": true,
+        "pointer": "none",
+        "ending": true,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true,
+          false
+        ],
+        "requests": [
+          "escape-key"
+        ]
+      },
+      {
+        "action": "release",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [
+          true,
+          false,
+          false
+        ],
+        "requests": [
+          "escape-key"
+        ]
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "callback-deferred",
+    "warm": false,
+    "preserve": true,
+    "callback": "defer",
+    "frames": [
+      {
+        "action": "initial",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [],
+        "requests": []
+      },
+      {
+        "action": "open",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true
+        ],
+        "requests": []
+      },
+      {
+        "action": "escape",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true,
+          false
+        ],
+        "requests": [
+          "escape-key"
+        ]
+      },
+      {
+        "action": "close",
+        "identity": 1,
+        "open": false,
+        "value": "apple",
+        "painted": true,
+        "pointer": "none",
+        "ending": true,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true,
+          false
+        ],
+        "requests": [
+          "escape-key"
+        ]
+      },
+      {
+        "action": "release",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [
+          true,
+          false,
+          false
+        ],
+        "requests": [
+          "escape-key"
+        ]
+      }
+    ]
+  },
+  {
     "style": "vega",
     "name": "cold",
     "warm": false,
@@ -879,6 +1306,433 @@
           true,
           false,
           true
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "callback-cold",
+    "warm": false,
+    "preserve": true,
+    "callback": "accept",
+    "frames": [
+      {
+        "action": "initial",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [],
+        "requests": []
+      },
+      {
+        "action": "open",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true
+        ],
+        "requests": []
+      },
+      {
+        "action": "escape",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [
+          true,
+          false
+        ],
+        "requests": [
+          "escape-key"
+        ]
+      },
+      {
+        "action": "open",
+        "identity": 2,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true,
+          false,
+          true
+        ],
+        "requests": [
+          "escape-key"
+        ]
+      },
+      {
+        "action": "escape",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "requests": [
+          "escape-key",
+          "escape-key"
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "callback-return-focus",
+    "warm": false,
+    "preserve": false,
+    "callback": "accept",
+    "frames": [
+      {
+        "action": "initial",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [],
+        "requests": []
+      },
+      {
+        "action": "open",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true
+        ],
+        "requests": []
+      },
+      {
+        "action": "escape",
+        "identity": 2,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": "none",
+        "ending": false,
+        "animating": false,
+        "focus": "select-trigger",
+        "complete": [
+          true,
+          false
+        ],
+        "requests": [
+          "escape-key"
+        ]
+      },
+      {
+        "action": "open",
+        "identity": 2,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true,
+          false,
+          true
+        ],
+        "requests": [
+          "escape-key"
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "callback-warm",
+    "warm": true,
+    "preserve": false,
+    "callback": "accept",
+    "frames": [
+      {
+        "action": "initial",
+        "identity": 1,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": "none",
+        "ending": false,
+        "animating": false,
+        "focus": "select-trigger",
+        "complete": [],
+        "requests": []
+      },
+      {
+        "action": "open",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true
+        ],
+        "requests": []
+      },
+      {
+        "action": "escape",
+        "identity": 1,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": "none",
+        "ending": false,
+        "animating": false,
+        "focus": "select-trigger",
+        "complete": [
+          true,
+          false
+        ],
+        "requests": [
+          "escape-key"
+        ]
+      },
+      {
+        "action": "open",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true,
+          false,
+          true
+        ],
+        "requests": [
+          "escape-key"
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "callback-canceled",
+    "warm": false,
+    "preserve": true,
+    "callback": "cancel",
+    "frames": [
+      {
+        "action": "initial",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [],
+        "requests": []
+      },
+      {
+        "action": "open",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true
+        ],
+        "requests": []
+      },
+      {
+        "action": "escape",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true,
+          false
+        ],
+        "requests": [
+          "escape-key"
+        ]
+      },
+      {
+        "action": "close",
+        "identity": 1,
+        "open": false,
+        "value": "apple",
+        "painted": true,
+        "pointer": "none",
+        "ending": true,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true,
+          false
+        ],
+        "requests": [
+          "escape-key"
+        ]
+      },
+      {
+        "action": "release",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [
+          true,
+          false,
+          false
+        ],
+        "requests": [
+          "escape-key"
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "callback-deferred",
+    "warm": false,
+    "preserve": true,
+    "callback": "defer",
+    "frames": [
+      {
+        "action": "initial",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [],
+        "requests": []
+      },
+      {
+        "action": "open",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true
+        ],
+        "requests": []
+      },
+      {
+        "action": "escape",
+        "identity": 1,
+        "open": true,
+        "value": "apple",
+        "painted": true,
+        "pointer": "auto",
+        "ending": false,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true,
+          false
+        ],
+        "requests": [
+          "escape-key"
+        ]
+      },
+      {
+        "action": "close",
+        "identity": 1,
+        "open": false,
+        "value": "apple",
+        "painted": true,
+        "pointer": "none",
+        "ending": true,
+        "animating": false,
+        "focus": "select-item",
+        "complete": [
+          true,
+          false
+        ],
+        "requests": [
+          "escape-key"
+        ]
+      },
+      {
+        "action": "release",
+        "identity": null,
+        "open": false,
+        "value": "apple",
+        "painted": false,
+        "pointer": null,
+        "ending": false,
+        "animating": false,
+        "focus": null,
+        "complete": [
+          true,
+          false,
+          false
+        ],
+        "requests": [
+          "escape-key"
         ]
       }
     ]

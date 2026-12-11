@@ -19,7 +19,7 @@ use super::{
 };
 use crate::bindings::Bindings;
 use gfx_ui::{
-    build::{BuildContext, Widget},
+    build::{BuildContext, FrameCallbackTrigger, Widget},
     ids::ElementId,
     interaction::component_event::ActivationSource,
     layout::LayoutTreeScope,
@@ -50,6 +50,13 @@ struct Configuration<T: Clone + PartialEq + 'static> {
     state: SelectState<T>,
     events: SelectEvents<T>,
 }
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+enum CloseCallbackRelease {
+    #[default]
+    Inactive,
+    AwaitingRequest,
+    Requested,
+}
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum PopupRelease {
     ReturnFocus(ElementId),
@@ -78,6 +85,8 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     pub view: View,
     transition: Transition,
     popup_release: Cell<Option<PopupRelease>>,
+    release_frame: FrameCallbackTrigger,
+    close_callback_release: Cell<CloseCallbackRelease>,
     completed_popup: Cell<Option<(ElementId, u64)>>,
     pub active: StateCell<Option<ElementId>>,
     active_slot: Cell<Option<usize>>,
@@ -163,6 +172,12 @@ impl<T: Clone + PartialEq + 'static> SelectContext<T> {
 }
 impl<T: Clone + PartialEq + 'static> Model<T> {
     pub fn new(ctx: &mut BuildContext, root: &impl Widget) -> gfx_ui::errors::Result<Self> {
+        let redraw = root.get_base().get_redraw_signal();
+        let release_redraw = redraw.clone();
+        let release_frame = ctx.frame_callback(root.id(), move || {
+            release_redraw.set(true);
+            Ok(())
+        })?;
         let model = Self(Rc::new(Inner {
             alive: Cell::new(true),
             owner: root.id(),
@@ -179,6 +194,8 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             view: View::default(),
             transition: Transition::new(ctx, root.id(), ExitCompletion::Motion)?,
             popup_release: Cell::new(None),
+            release_frame,
+            close_callback_release: Cell::default(),
             completed_popup: Cell::new(None),
             active: StateCell::new(None),
             active_slot: Cell::new(None),
@@ -202,7 +219,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             value_owner: Cell::new(None),
             bindings: Bindings::default(),
             fieldset: crate::fieldset::Reading::new(ctx, root)?,
-            redraw: root.get_base().get_redraw_signal(),
+            redraw,
             typing: RefCell::default(),
             gesture: RefCell::default(),
             pointer_observer: RefCell::default(),
@@ -317,6 +334,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                     } else if !was_open && open {
                         m.0.close_focus.set(CloseFocus::default());
                         m.0.popup_release.set(None);
+                        m.0.release_frame.cancel();
                     }
                     m.0.transition.observe(open, m.0.popup.get().is_some());
                     m.sync_open(open);
@@ -434,7 +452,9 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     pub(super) fn finish_release_focus(&self, popup: ElementId) {
         if self.0.popup_release.get() == Some(PopupRelease::ReturnFocus(popup)) {
             self.0.popup_release.set(Some(PopupRelease::Remove(popup)));
-            self.invalidate();
+            // Focus can finish after the owning slot has already prepared this frame.
+            // Reserve its next prepare even when Preserve leaves no subsequent focus event.
+            self.0.release_frame.request();
         }
     }
     pub(super) fn take_content_release(&self) -> bool {
@@ -442,6 +462,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             return false;
         };
         self.0.popup_release.set(None);
+        self.0.release_frame.cancel();
         !self.0.view.open.get_val() && self.0.popup.get() == Some(popup)
     }
     pub(super) fn retire_content_members(&self) {

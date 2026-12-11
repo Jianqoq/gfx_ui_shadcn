@@ -24,6 +24,16 @@ const cases = [
     "initial", "release", "open", "close", "release", "open", "release", "close", "release",
   ] },
   { name: "return-focus", actions: ["initial", "open", "close", "release", "open"] },
+  { name: "callback-cold", callback: "accept", preserve: true,
+    actions: ["initial", "open", "escape", "open", "escape"] },
+  { name: "callback-return-focus", callback: "accept",
+    actions: ["initial", "open", "escape", "open"] },
+  { name: "callback-warm", callback: "accept", warm: true,
+    actions: ["initial", "open", "escape", "open"] },
+  { name: "callback-canceled", callback: "cancel", preserve: true,
+    actions: ["initial", "open", "escape", "close", "release"] },
+  { name: "callback-deferred", callback: "defer", preserve: true,
+    actions: ["initial", "open", "escape", "close", "release"] },
 ]
 
 let browser
@@ -42,6 +52,7 @@ try {
         "popup-phases": "", "manual-unmount": "", style,
         "final-focus": spec.preserve ? "preserve" : "default",
       })
+      if (spec.callback) query.set("release-on-close", spec.callback)
       await page.goto(new URL(`${entry}?${query}`, server.resolvedUrls.local[0]).href)
       const trigger = page.getByRole("combobox")
       await trigger.waitFor()
@@ -57,17 +68,18 @@ try {
         [data-slot=select-content] { animation-duration: 3000ms !important; }
       ` })
       if (spec.warm) await trigger.focus()
-      const frames = await page.evaluate(async actions => {
-        const frames = []
-        const slots = new Map()
-        const popup = () => document.querySelector("[data-slot=select-content]")
-        const waitFrames = async () => {
-          for (let frame = 0; frame < 4; frame++) await new Promise(requestAnimationFrame)
-        }
-        for (const action of actions) {
+      const slots = await page.evaluateHandle(() => new Map())
+      const frames = []
+      for (const action of spec.actions) {
+        if (action === "escape") await page.keyboard.press("Escape")
+        frames.push(await page.evaluate(async ({ action, slots }) => {
+          const popup = () => document.querySelector("[data-slot=select-content]")
+          const waitFrames = async () => {
+            for (let frame = 0; frame < 4; frame++) await new Promise(requestAnimationFrame)
+          }
           if (action === "release") {
             document.dispatchEvent(new CustomEvent("select-fixture-unmount"))
-          } else if (action !== "initial") {
+          } else if (action !== "initial" && action !== "escape") {
             document.dispatchEvent(new CustomEvent("select-fixture-open", { detail: action === "open" }))
           }
           await waitFrames()
@@ -77,7 +89,8 @@ try {
           }
           const element = popup()
           if (element && !slots.has(element)) slots.set(element, slots.size + 1)
-          frames.push({
+          const requests = document.querySelector('[data-testid="select-close-requests"]')
+          return {
             action,
             identity: slots.get(element) ?? null,
             open: document.querySelector('[role="combobox"]').getAttribute("aria-expanded") === "true",
@@ -88,13 +101,17 @@ try {
             animating: element?.getAnimations().some(animation => animation.playState === "running") ?? false,
             focus: document.activeElement?.getAttribute("data-slot") ?? null,
             complete: JSON.parse(document.querySelector('[data-testid="select-completions"]').value || "[]"),
-          })
-        }
-        return frames
-      }, spec.actions)
+            ...(requests && { requests: JSON.parse(requests.value || "[]") }),
+          }
+        }, { action, slots }))
+      }
+      await slots.dispose()
       assert.deepEqual(errors, [])
       assert.ok(frames.filter(frame => frame.action === "close-in-flight").every(frame => frame.animating))
-      records.push({ style, name: spec.name, warm: Boolean(spec.warm), preserve: Boolean(spec.preserve), frames })
+      records.push({
+        style, name: spec.name, warm: Boolean(spec.warm), preserve: Boolean(spec.preserve),
+        ...(spec.callback && { callback: spec.callback }), frames,
+      })
       console.log(`${style}/${spec.name}: ${frames.map(frame => `${frame.action}:${frame.identity ?? "-"}:${frame.focus ?? "-"}:${frame.complete.map(Number).join("")}`).join(" ")}`)
       await page.close()
     }

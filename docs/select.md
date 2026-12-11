@@ -56,10 +56,20 @@ is mounted. Trigger focus can arrive during the queued retirement, so the slot r
 mount demand once the clear commits. Whole-Popup retirement preserves the chosen value independently
 of item-removal reconciliation.
 
+The close callback can call `unmount()` before it publishes the closed state. The release then
+applies to the close committed by that callback dispatch, including a caller-owned open state
+updated synchronously. Previously, the release only saw the still-open Popup and the accepted close
+incorrectly held it. An explicit release still emits its completion immediately. If the callback
+vetoes closing or leaves a controlled Select open, a later close retains its own exit.
+Cold retirement reserves a frame after focus resolution so the owning slot can commit removal even
+when the close policy leaves focus outside the Popup or clears it.
+
 `node reference/check-select-manual-unmount.mjs` records the cold, prewarmed and return-focus
-cases for Nova and Vega. The Release regression seeks the real Motion binding to 40ms to exercise
-early release and compares completion order, Popup identity, retained paint and value. Windows DX12
-matched focus, mounted identity, visibility and completion at all 52 checkpoints across six windows.
+cases for Nova and Vega, including accepted, vetoed and delayed closes after a callback releases
+the Popup. The Release regression seeks the real Motion binding to 40ms to exercise early release
+and compares completion order, Popup identity, retained paint and value. Windows DX12 matched focus,
+mounted identity, visibility and completion at all 98 checkpoints across 16 windows. The new callback
+cases include synchronous controlled publication and native uncontrolled closing.
 The `selects` example replays them with `SHADCN_CAPTURE=1` and `SHADCN_SELECT_MANUAL_UNMOUNT` set
 to a case name. The separate default-exit replay passed all 50 Windows focus scenarios.
 

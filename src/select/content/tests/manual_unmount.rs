@@ -1,4 +1,5 @@
 use super::*;
+use crate::select::{SelectChangeReason, SelectFocusInteraction, final_focus::CloseFocus};
 use crate::style::Style;
 use crate::theme::Mode;
 use gfx_ui::{hit_test::result::BoxHitTestResult, ids::ElementId};
@@ -34,7 +35,19 @@ fn manual_release_keeps_warm_rows_and_retires_cold_rows_as_in_chromium() {
             theme.motion.set(MotionPolicy::Instant);
             let state = SelectState::single_with(Some("apple".to_owned()), Clone::clone)
                 .with_manual_unmount();
+            let callback = case["callback"].as_str().map(str::to_owned);
+            let controlled = callback.is_some() && case["name"] != "callback-cold";
+            let open = state.open.clone();
+            let state = if controlled {
+                state.with_controlled_open(open.clone())
+            } else {
+                state
+            };
             state.modal.set(false);
+            let owner = host.select.context();
+            let requests = Rc::new(RefCell::new(Vec::new()));
+            let observed_requests = requests.clone();
+            let release = owner.clone();
             let completions = Rc::new(RefCell::new(Vec::new()));
             let output = completions.clone();
             host.select
@@ -42,6 +55,19 @@ fn manual_release_keeps_warm_rows_and_retires_cold_rows_as_in_chromium() {
                     ctx,
                     &state,
                     SelectEvents {
+                        on_open_change: Some(Rc::new(move |next, event| {
+                            if !next && let Some(callback) = callback.as_deref() {
+                                assert_eq!(event.reason, SelectChangeReason::EscapeKey);
+                                observed_requests.borrow_mut().push("escape-key");
+                                release.unmount()?;
+                                if callback == "cancel" {
+                                    event.cancel();
+                                } else if callback == "accept" && controlled {
+                                    open.set(false);
+                                }
+                            }
+                            Ok(())
+                        })),
                         on_open_change_complete: Some(Rc::new(move |open| {
                             output.borrow_mut().push(open);
                             Ok(())
@@ -50,7 +76,6 @@ fn manual_release_keeps_warm_rows_and_retires_cold_rows_as_in_chromium() {
                     },
                 )
                 .unwrap();
-            let owner = host.select.context();
             host.trigger
                 .configure(ctx, &theme, &owner, SelectTriggerProps::default())
                 .unwrap();
@@ -122,6 +147,19 @@ fn manual_release_keeps_warm_rows_and_retires_cold_rows_as_in_chromium() {
                         assert!(progress > 0. && progress < 1.);
                     }
                     "release" => owner.unmount().unwrap(),
+                    "escape" => {
+                        owner
+                            .model()
+                            .unwrap()
+                            .request_open_with_focus(
+                                false,
+                                SelectChangeReason::EscapeKey,
+                                None,
+                                Some(CloseFocus::new(Some(SelectFocusInteraction::Keyboard))),
+                            )
+                            .unwrap();
+                        assert_eq!(serde_json::json!(*requests.borrow()), expected["requests"]);
+                    }
                     _ => unreachable!(),
                 }
                 let snapshot = frames::idle(host.as_mut(), ctx, viewport).unwrap();

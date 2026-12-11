@@ -19,6 +19,8 @@ function PopupPhases() {
   const initial = useRef<HTMLOutputElement>(null)
   const actions = useRef<SelectPrimitive.Root.Actions | null>(null)
   const completion = useRef<HTMLOutputElement>(null)
+  const closeRequests = useRef<HTMLOutputElement>(null)
+  const releaseOnClose = params.get("release-on-close")
   const complete = useCallback((value: boolean) => {
     if (completion.current) {
       const events = JSON.parse(completion.current.value || "[]")
@@ -49,7 +51,20 @@ function PopupPhases() {
   return <main className={`style-${style}${dark ? " dark" : ""}`} style={{...theme(dark ? "dark" : "light"), padding: 48}}>
     <output data-testid="initial-popup-phase" hidden ref={initial} />
     <output data-testid="select-completions" hidden ref={completion} />
-    <Select defaultValue="apple" modal={false} open={open} onOpenChange={setOpen}
+    {releaseOnClose && <output data-testid="select-close-requests" hidden ref={closeRequests} />}
+    <Select defaultValue="apple" modal={false} open={open} onOpenChange={(next, details) => {
+      if (!next && releaseOnClose && closeRequests.current) {
+        const reasons = JSON.parse(closeRequests.current.value || "[]")
+        closeRequests.current.value = JSON.stringify([...reasons, details.reason])
+        actions.current?.unmount()
+        if (releaseOnClose === "cancel") {
+          details.cancel()
+          return
+        }
+        if (releaseOnClose === "defer") return
+      }
+      setOpen(next)
+    }}
       onOpenChangeComplete={complete} actionsRef={params.has("manual-unmount") ? actions : undefined}>
       <SelectTrigger aria-label="Fruit"><SelectValue /></SelectTrigger>
       <SelectContent ref={recordFirstPopup} sideOffset={offset}
