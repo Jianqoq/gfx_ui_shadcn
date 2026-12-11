@@ -225,14 +225,22 @@ fn switching_selection_mode_updates_the_mounted_lists_multi_selection_semantics(
 }
 #[test]
 fn field_context_updates_real_trigger_availability_and_validation_without_replacing_the_value() {
-    use gfx_ui_shadcn::gfx_ui::semantics::{AutomationValue, SemanticPopup};
+    use gfx_ui_shadcn::gfx_ui::{
+        semantics::{AutomationValue, SemanticPopup},
+        var::State,
+    };
     use gfx_ui_shadcn::{
         field::FieldContext,
-        select::{SelectEvents, SelectState},
+        select::{SelectEvents, SelectItemLabel, SelectState},
     };
     with_case(|case, ctx, _, _| {
         let field = FieldContext::default();
-        let state = SelectState::new(Some("banana".to_owned())).with_field(&field);
+        let state = SelectState::new(Some("banana".to_owned()))
+            .with_items(State::new(vec![SelectItemLabel::new(
+                "banana".to_owned(),
+                "Banana",
+            )]))
+            .with_field(&field);
         state.required.set(true);
         case.select
             .configure(ctx, &state, SelectEvents::default())

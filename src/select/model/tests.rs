@@ -43,6 +43,24 @@ fn members(ctx: &mut BuildContext, host: &mut Host, m: &Model<String>) -> Vec<No
     .collect()
 }
 #[test]
+fn mounted_option_text_without_declared_items_does_not_replace_the_selected_value() {
+    with_build_context(|ctx| {
+        let mut host = Host::build(ctx).unwrap();
+        let model = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state = SelectState::new(Some("apple".to_owned()));
+        model
+            .configure(ctx, &state, SelectEvents::default())
+            .unwrap();
+        model.prepare(ctx).unwrap();
+        assert_eq!(model.view().text.get_ref().as_str(), "apple");
+
+        let _nodes = members(ctx, &mut host, &model);
+        model.prepare(ctx).unwrap();
+        assert_eq!(model.view().text.get_ref().as_str(), "apple");
+    });
+}
+
+#[test]
 fn arrows_include_disabled_items_typeahead_skips_them_and_closed_multiple_does_nothing() {
     with_build_context(|ctx| {
         let mut host = Host::build(ctx).unwrap();

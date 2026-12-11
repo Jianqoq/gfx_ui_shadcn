@@ -8,7 +8,8 @@ mod form;
 pub use form::SelectFormSnapshot;
 mod state;
 pub use state::{
-    SelectChangeEvent, SelectChangeReason, SelectEvents, SelectSelection, SelectState, SelectText,
+    SelectChangeEvent, SelectChangeReason, SelectEvents, SelectItemLabel, SelectSelection,
+    SelectState, SelectText,
 };
 
 mod content;

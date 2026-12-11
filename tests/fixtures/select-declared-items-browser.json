@@ -1,0 +1,3790 @@
+{
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/select.tsx": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110",
+    "reference/node_modules/@base-ui/react/internals/resolveValueLabel.mjs": "2bb4b52522246809ec97a073b5282bd04d6b237321fbb91bb2d9f223a8a324bc",
+    "reference/node_modules/@base-ui/react/select/root/SelectRoot.mjs": "429df16cc1e048dd6192c41abc0fb09623d376a02a0d92ef48fea08d2370a37d",
+    "reference/node_modules/@base-ui/react/select/value/SelectValue.mjs": "c445ce579265c15b1082fd54428649c3d64aa8246d22652d1b3bce9d7deef096",
+    "reference/select-declared-items.html": "d6005e2b0ac6994787c7d40fdde2ec33c96ed3d148c8ecf53867957d11044434",
+    "reference/select-declared-items.tsx": "24c82625844b10ee06c2e985c8302ddb3662160079303d3860a4550e6cda8273",
+    "reference/capture-select-declared-items.mjs": "7d51ca07b3b621113c72a35aff0ad176c0226cbad5fc1e1fbfb0a388610e776f"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "bare",
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "b",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "b",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "bare",
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "b",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "b",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "flat",
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Catalog alpha",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "flat",
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Catalog alpha",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "record",
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Catalog alpha",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "record",
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Catalog alpha",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "grouped",
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Catalog alpha",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "grouped",
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Catalog alpha",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "comparison",
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": "A",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "A",
+          "submitted": [
+            "A"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": "A",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "A",
+          "submitted": [
+            "A"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": "A",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "A",
+          "submitted": [
+            "A"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": "A",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "A",
+          "submitted": [
+            "A"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "comparison",
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": "A",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "A",
+          "submitted": [
+            "A"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": "A",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "A",
+          "submitted": [
+            "A"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": "A",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "A",
+          "submitted": [
+            "A"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": "A",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "A",
+          "submitted": [
+            "A"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "formatter",
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Formatted A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Formatted A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "Formatted A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "Formatted A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Formatted B",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Formatted B",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "formatter",
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Formatted A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Formatted A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "Formatted A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "Formatted A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Formatted B",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Formatted B",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "multiple",
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": [
+            "b",
+            "a"
+          ],
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo, Catalog alpha",
+          "submitted": [
+            "b",
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": [
+            "b",
+            "a"
+          ],
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Renamed bravo, ",
+          "submitted": [
+            "b",
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": [
+            "b",
+            "a"
+          ],
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a",
+            "b"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "Renamed bravo, ",
+          "submitted": [
+            "b",
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": [
+            "b",
+            "a"
+          ],
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a",
+            "b"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "Catalog bravo, a",
+          "submitted": [
+            "b",
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": [
+            "a"
+          ],
+          "events": [
+            {
+              "value": [
+                "a"
+              ],
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": false,
+          "focused": "b",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "close": {
+          "value": [
+            "a"
+          ],
+          "events": [
+            {
+              "value": [
+                "a"
+              ],
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": [
+            "a"
+          ],
+          "events": [
+            {
+              "value": [
+                "a"
+              ],
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog alpha",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "multiple",
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": [
+            "b",
+            "a"
+          ],
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo, Catalog alpha",
+          "submitted": [
+            "b",
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": [
+            "b",
+            "a"
+          ],
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Renamed bravo, ",
+          "submitted": [
+            "b",
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": [
+            "b",
+            "a"
+          ],
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a",
+            "b"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "Renamed bravo, ",
+          "submitted": [
+            "b",
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": [
+            "b",
+            "a"
+          ],
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a",
+            "b"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "Catalog bravo, a",
+          "submitted": [
+            "b",
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": [
+            "a"
+          ],
+          "events": [
+            {
+              "value": [
+                "a"
+              ],
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": false,
+          "focused": "b",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "close": {
+          "value": [
+            "a"
+          ],
+          "events": [
+            {
+              "value": [
+                "a"
+              ],
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": [
+            "a"
+          ],
+          "events": [
+            {
+              "value": [
+                "a"
+              ],
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog alpha",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "nullable",
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": null,
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "No preference",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true
+        },
+        "rename-closed": {
+          "value": null,
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Automatic",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true
+        },
+        "open": {
+          "value": null,
+          "events": [],
+          "open": true,
+          "placeholder": true,
+          "focused": "null",
+          "selected": [
+            "null"
+          ],
+          "order": [
+            "a",
+            "null",
+            "b"
+          ],
+          "display": "Automatic",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true
+        },
+        "remove-label": {
+          "value": null,
+          "events": [],
+          "open": true,
+          "placeholder": true,
+          "focused": "null",
+          "selected": [
+            "null"
+          ],
+          "order": [
+            "a",
+            "null",
+            "b"
+          ],
+          "display": "Choose",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "nullable",
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": null,
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "No preference",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true
+        },
+        "rename-closed": {
+          "value": null,
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Automatic",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true
+        },
+        "open": {
+          "value": null,
+          "events": [],
+          "open": true,
+          "placeholder": true,
+          "focused": "null",
+          "selected": [
+            "null"
+          ],
+          "order": [
+            "a",
+            "null",
+            "b"
+          ],
+          "display": "Automatic",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true
+        },
+        "remove-label": {
+          "value": null,
+          "events": [],
+          "open": true,
+          "placeholder": true,
+          "focused": "null",
+          "selected": [
+            "null"
+          ],
+          "order": [
+            "a",
+            "null",
+            "b"
+          ],
+          "display": "Choose",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "bare",
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "b",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "b",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "bare",
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "b",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "b",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "flat",
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Catalog alpha",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "flat",
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Catalog alpha",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "record",
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Catalog alpha",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "record",
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Catalog alpha",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "grouped",
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Catalog alpha",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "grouped",
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Catalog alpha",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "comparison",
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": "A",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "A",
+          "submitted": [
+            "A"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": "A",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "A",
+          "submitted": [
+            "A"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": "A",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "A",
+          "submitted": [
+            "A"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": "A",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "A",
+          "submitted": [
+            "A"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "comparison",
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": "A",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "A",
+          "submitted": [
+            "A"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": "A",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "A",
+          "submitted": [
+            "A"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": "A",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "A",
+          "submitted": [
+            "A"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": "A",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "A",
+          "submitted": [
+            "A"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "formatter",
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Formatted A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Formatted A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "Formatted A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "Formatted A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Formatted B",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Formatted B",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "formatter",
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Formatted A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": "a",
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Formatted A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "Formatted A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": "a",
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "Formatted A",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Formatted B",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Formatted B",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "multiple",
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": [
+            "b",
+            "a"
+          ],
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo, Catalog alpha",
+          "submitted": [
+            "b",
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": [
+            "b",
+            "a"
+          ],
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Renamed bravo, ",
+          "submitted": [
+            "b",
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": [
+            "b",
+            "a"
+          ],
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a",
+            "b"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "Renamed bravo, ",
+          "submitted": [
+            "b",
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": [
+            "b",
+            "a"
+          ],
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a",
+            "b"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "Catalog bravo, a",
+          "submitted": [
+            "b",
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": [
+            "a"
+          ],
+          "events": [
+            {
+              "value": [
+                "a"
+              ],
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": false,
+          "focused": "b",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "close": {
+          "value": [
+            "a"
+          ],
+          "events": [
+            {
+              "value": [
+                "a"
+              ],
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": [
+            "a"
+          ],
+          "events": [
+            {
+              "value": [
+                "a"
+              ],
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog alpha",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "multiple",
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": [
+            "b",
+            "a"
+          ],
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo, Catalog alpha",
+          "submitted": [
+            "b",
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "rename-closed": {
+          "value": [
+            "b",
+            "a"
+          ],
+          "events": [],
+          "open": false,
+          "placeholder": false,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Renamed bravo, ",
+          "submitted": [
+            "b",
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "open": {
+          "value": [
+            "b",
+            "a"
+          ],
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a",
+            "b"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "Renamed bravo, ",
+          "submitted": [
+            "b",
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "remove-label": {
+          "value": [
+            "b",
+            "a"
+          ],
+          "events": [],
+          "open": true,
+          "placeholder": false,
+          "focused": "a",
+          "selected": [
+            "a",
+            "b"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "Catalog bravo, a",
+          "submitted": [
+            "b",
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "choose-b": {
+          "value": [
+            "a"
+          ],
+          "events": [
+            {
+              "value": [
+                "a"
+              ],
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "placeholder": false,
+          "focused": "b",
+          "selected": [
+            "a"
+          ],
+          "order": [
+            "a",
+            "b"
+          ],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "close": {
+          "value": [
+            "a"
+          ],
+          "events": [
+            {
+              "value": [
+                "a"
+              ],
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "a",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": [
+            "a"
+          ],
+          "events": [
+            {
+              "value": [
+                "a"
+              ],
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog alpha",
+          "submitted": [
+            "a"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "nullable",
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": null,
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "No preference",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true
+        },
+        "rename-closed": {
+          "value": null,
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Automatic",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true
+        },
+        "open": {
+          "value": null,
+          "events": [],
+          "open": true,
+          "placeholder": true,
+          "focused": "null",
+          "selected": [
+            "null"
+          ],
+          "order": [
+            "a",
+            "null",
+            "b"
+          ],
+          "display": "Automatic",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true
+        },
+        "remove-label": {
+          "value": null,
+          "events": [],
+          "open": true,
+          "placeholder": true,
+          "focused": "null",
+          "selected": [
+            "null"
+          ],
+          "order": [
+            "a",
+            "null",
+            "b"
+          ],
+          "display": "Choose",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "nullable",
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": null,
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "No preference",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true
+        },
+        "rename-closed": {
+          "value": null,
+          "events": [],
+          "open": false,
+          "placeholder": true,
+          "focused": null,
+          "selected": [],
+          "order": [],
+          "display": "Automatic",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true
+        },
+        "open": {
+          "value": null,
+          "events": [],
+          "open": true,
+          "placeholder": true,
+          "focused": "null",
+          "selected": [
+            "null"
+          ],
+          "order": [
+            "a",
+            "null",
+            "b"
+          ],
+          "display": "Automatic",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true
+        },
+        "remove-label": {
+          "value": null,
+          "events": [],
+          "open": true,
+          "placeholder": true,
+          "focused": "null",
+          "selected": [
+            "null"
+          ],
+          "order": [
+            "a",
+            "null",
+            "b"
+          ],
+          "display": "Choose",
+          "submitted": [
+            ""
+          ],
+          "valueMissing": true
+        },
+        "choose-b": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        },
+        "restore-labels": {
+          "value": "b",
+          "events": [
+            {
+              "value": "b",
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "placeholder": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Catalog bravo",
+          "submitted": [
+            "b"
+          ],
+          "valueMissing": false
+        }
+      }
+    }
+  ]
+}

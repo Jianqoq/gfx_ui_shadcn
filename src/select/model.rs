@@ -313,6 +313,17 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             }
         });
         self.0.bindings.on_retire(move || drop(watch));
+        if let Some(items) = &state.items {
+            let context = self.context();
+            let watch = items.watch(move || {
+                if let Ok(model) = context.model()
+                    && model.generation() == generation
+                {
+                    model.invalidate();
+                }
+            });
+            self.0.bindings.on_retire(move || drop(watch));
+        }
         for (source, target) in [
             (&state.open, &self.0.view.open),
             (&state.disabled, &self.0.view.disabled),

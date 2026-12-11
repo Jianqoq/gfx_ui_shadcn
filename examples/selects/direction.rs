@@ -13,12 +13,12 @@ use gfx_ui_shadcn::{
         motion::MotionPolicy,
         prelude::*,
         semantics::SemanticRole,
-        var::StateCell,
+        var::{State, StateCell},
     },
     layout_direction::{LayoutDirection, LayoutDirectionProvider},
     select::{
-        Align, Select, SelectContentProps, SelectItem, SelectItemProps, SelectState, SelectTrigger,
-        SelectValue, Side,
+        Align, Select, SelectContentProps, SelectItem, SelectItemLabel, SelectItemProps,
+        SelectState, SelectTrigger, SelectValue, Side,
     },
     style::Style,
     theme::{Mode, Theme},
@@ -113,7 +113,24 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui_shadcn::gfx_ui::
                 .height(px(400.))
                 .color(theme.tokens.get_val().background);
             let long = expected["long"] == true;
-            let state = SelectState::new(Some(if long { "15" } else { "apple" }.to_owned()));
+            let items: Vec<_> = if long {
+                (0..30)
+                    .map(|i| (i.to_string(), format!("Option {i}")))
+                    .collect()
+            } else {
+                [("apple", "Apple"), ("banana", "Banana")]
+                    .into_iter()
+                    .map(|(value, label)| (value.to_owned(), label.to_owned()))
+                    .collect()
+            };
+            let state = SelectState::new(Some(if long { "15" } else { "apple" }.to_owned()))
+                .with_items(State::new(
+                    items
+                        .iter()
+                        .cloned()
+                        .map(|(v, label)| SelectItemLabel::new(v, label))
+                        .collect(),
+                ));
             state.modal.set(false);
             fixture.select.configure(ctx, &state, Default::default())?;
             let context = fixture.select.context();
@@ -156,17 +173,7 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui_shadcn::gfx_ui::
                 },
                 move |content, _, context| {
                     content.popup_mut().automation_id("direction-popup");
-                    let items: Vec<_> = if long {
-                        (0..30)
-                            .map(|i| (i.to_string(), format!("Option {i}")))
-                            .collect()
-                    } else {
-                        [("apple", "Apple"), ("banana", "Banana")]
-                            .into_iter()
-                            .map(|(value, label)| (value.to_owned(), label.to_owned()))
-                            .collect()
-                    };
-                    for (value, label) in items {
+                    for (value, label) in items.iter().cloned() {
                         let context = context.clone();
                         let theme = item_theme.clone();
                         content

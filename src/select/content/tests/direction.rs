@@ -3,6 +3,7 @@ use crate::{
     anchored::{Align, Position},
     direction::{Direction, DirectionProvider},
     layout_direction::{LayoutDirection, LayoutDirectionProvider},
+    select::SelectItemLabel,
     test_frames as frames,
 };
 use gfx_ui::testing::with_build_context;
@@ -70,7 +71,9 @@ fn native_trigger_and_portaled_placement_read_independent_css_directions() {
         let portal = StateCell::new(LayoutDirection::Ltr);
         let behavior = StateCell::new(Direction::Ltr);
         let theme = Theme::default();
-        let state = SelectState::new(Some("apple".to_owned()));
+        let state = SelectState::new(Some("apple".to_owned())).with_items(State::new(vec![
+            SelectItemLabel::new("apple".to_owned(), "Apple"),
+        ]));
         let mut scene = DirectedSelect::fixture(ctx, &layout, &behavior, &theme, &state);
         let palette = theme.clone();
         let item_id = Rc::new(Cell::new(None));
@@ -221,7 +224,25 @@ fn check_aligned_direction(ctx: &mut BuildContext, profile: &serde_json::Value) 
     };
     let theme = Theme::new(crate::theme::Mode::Light, style);
     let long = profile["long"] == true;
-    let state = SelectState::new(Some(if long { "15" } else { "apple" }.to_owned()));
+    let items: Vec<_> = if long {
+        (0..30)
+            .map(|i| (i.to_string(), format!("Option {i}")))
+            .collect()
+    } else {
+        [("apple", "Apple"), ("banana", "Banana")]
+            .into_iter()
+            .map(|(value, label)| (value.to_owned(), label.to_owned()))
+            .collect()
+    };
+    let state = SelectState::new(Some(if long { "15" } else { "apple" }.to_owned())).with_items(
+        State::new(
+            items
+                .iter()
+                .cloned()
+                .map(|(v, label)| SelectItemLabel::new(v, label))
+                .collect(),
+        ),
+    );
     let mut scene = DirectedSelect::fixture(ctx, &css, &behavior, &theme, &state);
     scene
         .trigger
@@ -245,17 +266,7 @@ fn check_aligned_direction(ctx: &mut BuildContext, profile: &serde_json::Value) 
             move |content, _, context| {
                 content.popup_mut().automation_id("direction-popup");
                 scroll.replace(Some(content.scroll.clone()));
-                let items: Vec<_> = if long {
-                    (0..30)
-                        .map(|i| (i.to_string(), format!("Option {i}")))
-                        .collect()
-                } else {
-                    [("apple", "Apple"), ("banana", "Banana")]
-                        .into_iter()
-                        .map(|(value, label)| (value.to_owned(), label.to_owned()))
-                        .collect()
-                };
-                for (value, label) in items {
+                for (value, label) in items.iter().cloned() {
                     let theme = palette.clone();
                     let context = context.clone();
                     content

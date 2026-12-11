@@ -62,17 +62,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             self.sync_typing(&state);
             let selected = state.value.get_ref().clone();
             self.0.view.multiple.set_if_changed(selected.multiple());
-            let text = state.display_selection(&selected, |value| {
-                if state.custom_label {
-                    (state.label)(value)
-                } else {
-                    nodes
-                        .iter()
-                        .find(|node| node.matches(value, &state))
-                        .map(|node| node.label())
-                        .unwrap_or_else(|| (state.label)(value))
-                }
-            });
+            let text = state.display_selection(&selected);
             let empty = !state.has_selected_value(&selected);
             self.0.view.empty.set_if_changed(empty);
             // A declared null label suppresses the default placeholder text while leaving the
@@ -80,7 +70,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             self.0
                 .view
                 .show_placeholder
-                .set_if_changed(empty && state.null_label().is_none());
+                .set_if_changed(empty && !state.has_null_label());
             self.0.view.text.set_if_changed(text);
             let open = state.open.get_val();
             let retained = !open && self.manual_exit_retains_popup();

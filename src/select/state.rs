@@ -5,6 +5,9 @@ use gfx_ui::{
     var::{State, StateCell},
 };
 use std::rc::Rc;
+
+mod labels;
+pub use labels::SelectItemLabel;
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) enum Proposal {
     Input,
@@ -32,10 +35,11 @@ pub struct SelectState<T: Clone + PartialEq + 'static = String> {
     pub(super) controlled_open: bool,
     pub(super) manual_unmount: bool,
     pub(super) equal: Equality<T>,
-    pub(super) label: SelectText<T>,
-    pub(super) custom_label: bool,
+    label: SelectText<T>,
+    custom_label: bool,
     pub(super) submission: SelectText<T>,
     null_item: Option<Rc<NullItem<T>>>,
+    pub(super) items: Option<State<Vec<SelectItemLabel<T>>>>,
 }
 impl<T: Clone + PartialEq + 'static> SelectState<T> {
     fn make(
@@ -61,6 +65,7 @@ impl<T: Clone + PartialEq + 'static> SelectState<T> {
             label,
             custom_label: true,
             null_item: None,
+            items: None,
         }
     }
     /// Arbitrary typed values provide independent label and wire-value projections.
@@ -142,16 +147,8 @@ impl<T: Clone + PartialEq + 'static> SelectState<T> {
         self.submission = Rc::new(serialize);
         self
     }
-    pub fn display_value(&self) -> String {
-        self.display_selection(&self.value.get_ref(), |value| (self.label)(value))
-    }
     pub(super) fn null_value(&self) -> Option<&T> {
         self.null_item.as_ref().map(|item| &item.value)
-    }
-    pub(super) fn null_label(&self) -> Option<&str> {
-        self.null_item
-            .as_ref()
-            .and_then(|item| item.label.as_deref())
     }
     pub(super) fn is_null(&self, value: &T) -> bool {
         self.null_value() == Some(value)
@@ -179,27 +176,6 @@ impl<T: Clone + PartialEq + 'static> SelectState<T> {
                 .is_some_and(|value| !self.serialize_value(value).is_empty()),
             SelectSelection::Multiple(values) => !values.is_empty(),
         }
-    }
-    pub(super) fn display_selection(
-        &self,
-        selection: &SelectSelection<T>,
-        label: impl Fn(&T) -> String,
-    ) -> String {
-        if matches!(selection, SelectSelection::Single(None)) {
-            return self.null_label().unwrap_or_default().to_owned();
-        }
-        selection
-            .values()
-            .iter()
-            .map(|value| {
-                if self.is_null(value) {
-                    self.null_label().unwrap_or_default().to_owned()
-                } else {
-                    label(value)
-                }
-            })
-            .collect::<Vec<_>>()
-            .join(", ")
     }
     pub(super) fn available(&self) -> bool {
         !self.disabled.get_val() && !self.read_only.get_val()

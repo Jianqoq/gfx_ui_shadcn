@@ -80,8 +80,9 @@ array. Selection and pointer activation reject disabled items; typeahead skips t
 session, repeated-character cycling, double-letter exceptions, empty-label handling and UTF-16
 key-length guard follow the pinned hook. Ctrl/Alt/Meta shortcuts do not typeahead. Space continues
 an active session. Closed Home/End are inert; opening ArrowUp enters the last item when no value
-is selected. Custom label formatting precedes mounted labels. An empty serialized single value
-uses the placeholder, while an empty multiple collection is the empty multiple state.
+is selected. An explicit formatter takes precedence over a declared item label. The trigger uses
+the raw value when neither supplies a label. An empty serialized single value uses the placeholder
+unless a declared null label overrides its text.
 
 Live display and visibility changes preserve the item's registration, selected value and
 typeahead label. Arrow and Home/End navigation skip hidden options. Open typeahead can still
@@ -635,6 +636,29 @@ selected flags, actual keyboard focus, custom text and ordered named form entrie
 updates, option removal and reordering, and keyboard activation or clearing the selection. Native
 accessibility exposes an empty selection value when the Trigger paints its placeholder.
 
+### Declared item labels
+
+Use `SelectState::with_items` with a `State<Vec<SelectItemLabel<T>>>` to publish the labels that
+Select Value can use before its list mounts. The array is an ordered label lookup and has no effect
+on which rows are registered. Match labels using the typed value, independently of the selection
+comparator. The first declaration for a value wins. A missing label falls back to the value and
+an empty string is rendered as empty text. Keep the declarations in one ordered state even when
+the popup renders the items in groups.
+
+The old default used mounted option labels, which changed the Trigger's value text when lazy rows
+registered. It now keeps the raw value in that case, matching Base UI with no `items` or explicit
+formatter. Supply the label state to show the option's friendly text in the Trigger. An explicit
+formatter still takes precedence for non-null values. Label updates work with the popup closed or
+open and preserve keyboard focus, selected values, callback history and form submission order.
+
+Run `node reference/capture-select-declared-items.mjs` to regenerate the official Chromium fixture.
+The Windows `select_declared_items` example uses `SHADCN_STYLE=nova|vega`,
+`SHADCN_SELECT_ALIGNED=0|1` and
+`SHADCN_ITEMS_MODE=bare|flat|record|grouped|comparison|formatter|multiple|nullable`.
+The record, flat-list and grouped source forms use the same ordered typed label state in Rust.
+All 196 states across 32 native Windows DX12 scenarios match Chromium for text, actual focus,
+selection, values, form entries and callbacks.
+
 ### Null-valued options
 
 `SelectState::with_null_item` declares the typed value used by a null option and its optional
@@ -1051,8 +1075,9 @@ listener.
   further reentrant callbacks, removed/nested
   surfaces and intermediate native raster/DPR captures under animation reversal. Basic 100ms
   entry/exit paint and close-start retained placement have source-frame and real-widget evidence.
-- Nullable/object values in actual windows, custom-equality
-  interaction and transformed/DPR layout captures. Ordinary
+- Further typed-object label projections, custom Value rendering and transformed/DPR layout
+  captures. Nullable options and structured selection with directional comparison have the separate
+  window matrices above. Ordinary
   single/multiple selected-value removal, controlled/canceled fallback and truly empty/unavailable
   collection geometry/focus have the separate matrix above; this does not prove arbitrary rich
   focus removal or every unavailable-item input route.
