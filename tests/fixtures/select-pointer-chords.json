@@ -1,0 +1,23 @@
+[
+  {"id":"right-first-left-up","start":"blueberry","actions":["right+","left+","left-","right-"],"states":["open","open","blueberry","blueberry"]},
+  {"id":"right-first-right-up","start":"blueberry","actions":["right+","left+","right-","left-"],"states":["open","open","open","open"]},
+  {"id":"left-first-left-up","start":"blueberry","actions":["left+","right+","left-","right-"],"states":["open","open","blueberry","blueberry"]},
+  {"id":"left-first-right-up","start":"blueberry","actions":["left+","right+","right-","left-"],"states":["open","open","open","open"]},
+  {"id":"middle-first-left-up","start":"blueberry","actions":["middle+","left+","left-","middle-"],"states":["open","open","open","open"]},
+  {"id":"left-first-middle-held","start":"blueberry","actions":["left+","middle+","left-","middle-"],"states":["open","open","open","open"]},
+  {"id":"right-repressed-before-left-up","start":"blueberry","actions":["left+","right+","right-","right+","left-","right-"],"states":["open","open","open","open","blueberry","blueberry"]},
+  {"id":"latest-down-on-other-row","start":"blueberry","actions":["left+","banana","right+","blueberry","left-","right-"],"states":["open","open","open","open","open","open"]},
+  {"id":"latest-right-down-rearms-original-row","start":"blueberry","actions":["right+","banana","left+","blueberry","right-","right+","left-","right-"],"states":["open","open","open","open","open","open","blueberry","blueberry"]},
+  {"id":"left-drag-after-right-up","start":"banana","actions":["right+","left+","right-","blueberry","left-"],"states":["open","open","open","open","blueberry"]},
+  {"id":"right-click-same-row","start":"blueberry","actions":["right+","right-"],"states":["open","open"]},
+  {"id":"right-drag-quick","start":"banana","actions":["right+","blueberry","right-"],"states":["open","open","open"]},
+  {"id":"right-drag-after-guard","start":"banana","actions":["right+","hold","blueberry","right-"],"states":["open","open","open","blueberry"]},
+  {"id":"right-starts-on-other-row","start":"banana","actions":["right+","blueberry","left+","left-","right-"],"states":["open","open","open","open","open"]},
+  {"id":"right-up-after-left-drag","start":"banana","actions":["left+","blueberry","right+","right-","left-"],"states":["open","open","open","blueberry","blueberry"]},
+  {"id":"opening-short-drag","start":"trigger-edge","actions":["left+","trigger-nudge","left-"],"states":["open","open","open"]},
+  {"id":"opening-right-up-outside","start":"trigger","actions":["left+","right+","outside","right-","left-"],"states":["open","open","open","closed","closed"]},
+  {"id":"opening-right-up-inside","start":"trigger","actions":["left+","right+","right-","outside","left-"],"states":["open","open","open","open","open"]},
+  {"id":"opening-drag-after-right-up","start":"trigger","actions":["left+","right+","right-","hold","blueberry","left-"],"states":["open","open","open","open","open","blueberry"]},
+  {"id":"opening-right-up-after-left-drag","start":"trigger","actions":["left+","blueberry","right+","right-","left-"],"states":["open","open","open","blueberry","blueberry"]},
+  {"id":"opening-right-first-with-chord-drag","start":"trigger","actions":["right+","left+","blueberry","left-","right-"],"states":["closed","open","open","open","open"]}
+]

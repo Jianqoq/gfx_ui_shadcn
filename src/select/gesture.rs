@@ -1,15 +1,11 @@
 //! The 400ms guard belongs to opening, while the 8px signed drag latch belongs to the open session.
 use gfx_ui::ids::ElementId;
 use std::time::{Duration, Instant};
-#[derive(Clone, Copy)]
-struct Press {
-    owner: ElementId,
-    opening: bool,
-}
 #[derive(Default)]
 pub(super) struct Gesture {
     opened: Option<Instant>,
-    press: Option<Press>,
+    pressed: bool,
+    opening_release: bool,
     previous_y: f32,
     drag_y: f32,
     unselected: bool,
@@ -20,6 +16,12 @@ pub(super) enum Release {
     Choose(ElementId),
     CancelOpen,
 }
+pub(super) struct ReleasedItem {
+    pub id: ElementId,
+    pub selected: bool,
+    pub origin: bool,
+    pub primary_click: bool,
+}
 impl Gesture {
     pub fn sync_open(&mut self, open: bool, now: Instant) {
         if open {
@@ -28,22 +30,24 @@ impl Gesture {
             *self = Self::default();
         }
     }
-    pub fn begin(&mut self, owner: ElementId, opening: bool, y: f32) {
+    pub fn begin(&mut self, opening: bool, y: f32) {
         self.cancel();
         if self.opened.is_some() {
-            self.press = Some(Press { owner, opening });
+            self.pressed = true;
+            self.opening_release = opening;
             self.previous_y = y;
         }
     }
     pub fn cancel(&mut self) {
-        self.press = None;
+        self.pressed = false;
+        self.opening_release = false;
         self.drag_y = 0.;
     }
     pub fn needs_movement(&self) -> bool {
-        self.press.is_some() && !self.unselected
+        self.pressed && !self.unselected
     }
     pub fn moving(&mut self, y: f32, over_item: bool) {
-        if self.press.is_none() {
+        if !self.pressed {
             return;
         }
         let dy = y - self.previous_y;
@@ -56,33 +60,32 @@ impl Gesture {
     }
     pub fn release(
         &mut self,
-        owner: ElementId,
-        item: Option<(ElementId, bool)>,
+        item: Option<ReleasedItem>,
         outside: bool,
-        cancelled: bool,
+        last: bool,
         now: Instant,
     ) -> Release {
-        let Some(press) = self.press.filter(|p| p.owner == owner) else {
+        if !self.pressed {
             return Release::None;
-        };
-        self.cancel();
+        }
         let Some(opened) = self.opened else {
             return Release::None;
         };
-        if cancelled {
-            return Release::None;
+        // Base's document mouseup listener is one-shot, even when the first release is inside.
+        let cancel_open = std::mem::take(&mut self.opening_release) && outside;
+        if last {
+            self.cancel();
         }
-        if let Some((id, selected)) = item {
-            if !press.opening && id == press.owner {
-                // The matched renderer click owns this same-row activation.
-                return Release::None;
-            }
+        if let Some(item) = item {
+            self.drag_y = 0.;
             let elapsed = now.saturating_duration_since(opened) >= Duration::from_millis(400);
-            if elapsed || (!selected && self.unselected) {
-                return Release::Choose(id);
+            if item.primary_click
+                || (!item.origin && (elapsed || (!item.selected && self.unselected)))
+            {
+                return Release::Choose(item.id);
             }
         }
-        if press.opening && outside {
+        if cancel_open {
             Release::CancelOpen
         } else {
             Release::None

@@ -143,15 +143,12 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> Surface<T, 
         let n = node.clone();
         self.root.on_activated(ctx, move |e| {
             if let Ok(m) = n.model() {
-                if matches!(e.event.source, ActivationSource::Pointer { .. }) {
-                    let eligible = if e.pointer_device() == Some(PointerDevice::Touch) {
-                        m.view().open.get_val()
-                    } else {
-                        m.take_item_click(&n)
-                    };
-                    if !eligible {
-                        return Ok(());
-                    }
+                // Mouse gestures are resolved once by the window's physical button observer.
+                if matches!(e.event.source, ActivationSource::Pointer { .. })
+                    && (e.pointer_device() != Some(PointerDevice::Touch)
+                        || !m.view().open.get_val())
+                {
+                    return Ok(());
                 }
                 m.choose(&n, SelectChangeReason::ItemPress, Some(e.event.source))?;
             }

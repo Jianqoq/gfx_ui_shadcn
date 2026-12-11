@@ -2,7 +2,7 @@ use super::*;
 use gfx_ui::{elements::Rect, testing::with_build_context};
 
 #[test]
-fn only_the_original_live_option_can_consume_an_item_press() {
+fn a_primary_release_requires_both_the_original_live_row_and_the_latest_down_target() {
     with_build_context(|ctx| {
         let root = Rect::build(ctx).unwrap();
         let mut first = Rect::build(ctx).unwrap();
@@ -26,33 +26,64 @@ fn only_the_original_live_option_can_consume_an_item_press() {
         };
         let original = add(ctx, first.as_mut(), "first");
         let other = add(ctx, second.as_mut(), "second");
-        model.begin_item_pointer(&original, 20.).unwrap();
-        assert!(!model.take_item_click(&other));
-        assert!(model.take_item_click(&original));
-        assert!(!model.take_item_click(&original));
-        model.begin_item_pointer(&original, 20.).unwrap();
+        use MouseButton::{Left, Middle, Right};
+
+        let mut press = MousePress::new(Some(&original));
+        press.down(Right, Some(&original));
+        press.down(Left, Some(&other));
+        assert!(
+            !press
+                .release(Some(&original), Left, true)
+                .unwrap()
+                .primary_click
+        );
+        press.down(Left, Some(&original));
+        assert!(
+            !press
+                .release(Some(&other), Left, false)
+                .unwrap()
+                .primary_click
+        );
+
+        press.down(Left, Some(&original));
+        press.down(Right, Some(&original));
+        assert!(
+            !press
+                .release(Some(&original), Right, true)
+                .unwrap()
+                .primary_click
+        );
+        assert!(
+            !press
+                .release(Some(&original), Left, true)
+                .unwrap()
+                .primary_click
+        );
+        press.down(Right, Some(&original));
+        assert!(
+            press
+                .release(Some(&original), Left, true)
+                .unwrap()
+                .primary_click
+        );
+        press.down(Left, Some(&original));
+        assert!(!press.release(Some(&original), Left, true).unwrap().origin);
+
+        let mut press = MousePress::new(Some(&original));
+        press.down(Middle, Some(&original));
+        press.down(Left, Some(&original));
+        let item = press.release(Some(&original), Left, true).unwrap();
+        assert!(item.origin);
+        assert!(!item.primary_click);
+
+        model.begin_pointer(false, Some(&original), 20.).unwrap();
         original.retire();
+        assert!(model.0.mouse_press.borrow().is_none());
         let replacement = add(ctx, first.as_mut(), "replacement");
         assert_eq!(replacement.id(), original.id());
-        assert!(!model.take_item_click(&replacement));
-        model.begin_item_pointer(&replacement, 20.).unwrap();
-        state.open.set(false);
-        state.open.set(true);
-        assert!(!model.take_item_click(&replacement));
-
-        model.begin_item_pointer(&replacement, 20.).unwrap();
-        state.read_only.set(true);
-        state.read_only.set(false);
-        assert!(!model.take_item_click(&replacement));
-
-        model.begin_item_pointer(&replacement, 20.).unwrap();
-        model
-            .configure(ctx, &state, SelectEvents::default())
-            .unwrap();
-        assert!(!model.take_item_click(&replacement));
-
-        model.begin_item_pointer(&replacement, 20.).unwrap();
-        model.retire();
-        assert!(!model.take_item_click(&replacement));
+        press.down(Left, Some(&replacement));
+        let item = press.release(Some(&replacement), Left, false).unwrap();
+        assert!(!item.origin);
+        assert!(!item.primary_click);
     });
 }

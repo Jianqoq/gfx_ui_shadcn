@@ -28,7 +28,6 @@ fn actual_official_pointer_outcomes_match_the_native_guard_and_drag_policy() {
             .map(|name| id(if name == "banana" { 2 } else { 3 }))
             .unwrap_or(id(1));
         g.begin(
-            origin,
             case["origin"].is_null(),
             case["start"]["y"].as_f64().unwrap() as f32,
         );
@@ -55,18 +54,17 @@ fn actual_official_pointer_outcomes_match_the_native_guard_and_drag_policy() {
         let outside = hit["inTrigger"] != true
             && hit["inPopup"] != true
             && !near_trigger(Some(bounds), position);
-        let mut result = g.release(
-            origin,
-            item(hit),
+        let result = g.release(
+            item(hit).map(|(id, selected)| ReleasedItem {
+                id,
+                selected,
+                origin: id == origin,
+                primary_click: id == origin,
+            }),
             outside,
-            false,
+            true,
             now + Duration::from_millis(case["hold"].as_u64().unwrap() + 16),
         );
-        // A matching click from the renderer commits a same-row press separately.
-        if case["origin"].is_string() && item(hit).is_some_and(|(id, _)| id == origin) {
-            assert_eq!(result, Release::None);
-            result = Release::Choose(origin);
-        }
         let expected = if case["result"]["open"] == true {
             Release::None
         } else if case["result"]["events"]
@@ -83,84 +81,99 @@ fn actual_official_pointer_outcomes_match_the_native_guard_and_drag_policy() {
     }
 }
 #[test]
-fn release_on_the_pressed_item_is_left_to_the_click_dispatch() {
+fn same_row_requires_the_primary_click_even_after_the_guard_expires() {
     let now = Instant::now();
-    for cancelled in [false, true] {
+    for click in [false, true] {
         let mut g = Gesture::default();
         g.sync_open(true, now);
-        g.begin(id(2), false, 20.);
+        g.begin(false, 20.);
+        let item = ReleasedItem {
+            id: id(2),
+            selected: false,
+            origin: true,
+            primary_click: click,
+        };
         assert_eq!(
-            g.release(id(2), Some((id(2), true)), false, cancelled, now),
-            Release::None
-        );
-        assert_eq!(
-            g.release(
-                id(2),
-                Some((id(3), false)),
-                false,
-                false,
-                now + Duration::from_secs(1)
-            ),
-            Release::None
+            g.release(Some(item), false, true, now + Duration::from_secs(1)),
+            if click {
+                Release::Choose(id(2))
+            } else {
+                Release::None
+            }
         );
     }
 }
+
+#[test]
+fn the_first_release_consumes_the_opening_listener_and_preserves_drag_until_all_buttons_are_up() {
+    let now = Instant::now();
+    let mut g = Gesture::default();
+    g.sync_open(true, now);
+    g.begin(true, 0.);
+    assert_eq!(g.release(None, false, false, now), Release::None);
+    assert!(g.needs_movement());
+    assert_eq!(g.release(None, true, true, now), Release::None);
+    assert!(!g.needs_movement());
+
+    g.begin(true, 0.);
+    assert_eq!(g.release(None, true, false, now), Release::CancelOpen);
+    assert_eq!(g.release(None, true, true, now), Release::None);
+}
+
+fn moved_item(n: u64, selected: bool) -> Option<ReleasedItem> {
+    Some(ReleasedItem {
+        id: id(n),
+        selected,
+        origin: false,
+        primary_click: false,
+    })
+}
+
 #[test]
 fn signed_item_only_movement_latches_until_close_and_never_unlocks_selected_items() {
     let now = Instant::now();
     let mut g = Gesture::default();
     g.sync_open(true, now);
-    g.begin(id(1), true, 0.);
+    g.begin(true, 0.);
     g.moving(100., false);
     g.moving(104., true);
     g.moving(100., true);
     assert_eq!(
-        g.release(id(1), Some((id(3), false)), false, false, now),
+        g.release(moved_item(3, false), false, true, now),
         Release::None
     );
-    g.begin(id(1), true, 0.);
+    g.begin(true, 0.);
     g.moving(8., true);
     g.moving(0., true);
     assert_eq!(
-        g.release(id(1), Some((id(2), true)), false, false, now),
+        g.release(moved_item(2, true), false, true, now),
         Release::None
     );
-    g.begin(id(2), false, 0.);
+    g.begin(false, 0.);
     assert_eq!(
-        g.release(id(2), Some((id(3), false)), false, false, now),
+        g.release(moved_item(3, false), false, true, now),
         Release::Choose(id(3))
     );
     g.sync_open(false, now);
     g.sync_open(true, now);
-    g.begin(id(1), true, 0.);
+    g.begin(true, 0.);
     assert_eq!(
-        g.release(id(1), Some((id(3), false)), false, false, now),
+        g.release(moved_item(3, false), false, true, now),
         Release::None
     );
 }
 #[test]
-fn the_guard_expires_at_400ms_and_canceled_or_foreign_releases_do_not_activate() {
+fn the_guard_expires_at_400ms_and_cancellation_retires_the_release() {
     let now = Instant::now();
     for (delay, expected) in [(399, Release::None), (400, Release::Choose(id(2)))] {
         let mut g = Gesture::default();
         g.sync_open(true, now);
-        g.begin(id(1), true, 0.);
+        g.begin(true, 0.);
         assert_eq!(
             g.release(
-                id(9),
-                Some((id(2), true)),
+                moved_item(2, true),
                 false,
-                false,
-                now + Duration::from_secs(1)
-            ),
-            Release::None
-        );
-        assert_eq!(
-            g.release(
-                id(1),
-                Some((id(2), true)),
-                false,
-                false,
+                true,
                 now + Duration::from_millis(delay)
             ),
             expected
@@ -168,11 +181,11 @@ fn the_guard_expires_at_400ms_and_canceled_or_foreign_releases_do_not_activate()
     }
     let mut g = Gesture::default();
     g.sync_open(true, now);
-    g.begin(id(1), true, 0.);
+    g.begin(true, 0.);
+    g.cancel();
     assert_eq!(
         g.release(
-            id(1),
-            Some((id(2), true)),
+            moved_item(2, true),
             true,
             true,
             now + Duration::from_secs(1)

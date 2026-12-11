@@ -97,6 +97,20 @@ public static class WindowsTouch
         Check(SendInput((uint)click.Length, click, Marshal.SizeOf(typeof(MouseInputEvent))) == click.Length, "Mouse click");
     }
 
+    public static void MouseButton(string button, bool pressed)
+    {
+        uint down;
+        switch (button)
+        {
+            case "left": down = 0x0002; break;
+            case "right": down = 0x0008; break;
+            case "middle": down = 0x0020; break;
+            default: throw new ArgumentException("Unknown mouse button", nameof(button));
+        }
+        var input = new MouseInputEvent { mouse = new MouseInput { flags = pressed ? down : down << 1 } };
+        Check(SendInput(1, new[] { input }, Marshal.SizeOf(typeof(MouseInputEvent))) == 1, "Mouse button");
+    }
+
     const uint Touch = 2;
     const uint NoTouchFeedback = 3;
     const uint ContactArea = 1;

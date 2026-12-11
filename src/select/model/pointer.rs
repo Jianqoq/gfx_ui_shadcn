@@ -1,14 +1,66 @@
-//! Native trigger capture and shared option gestures use the same release policy.
+//! Resolve Select mouse gestures from physical window transitions across Trigger and Popup.
 use super::*;
-use crate::select::gesture::{Release, near_trigger};
+use crate::select::gesture::{Release, ReleasedItem, near_trigger};
 use gfx_ui::{
     input::MouseButton,
-    interaction::{
-        PointerButtonChange, PointerButtonEvent, PointerDevice, WindowPointer,
-        component_event::MouseUp,
-    },
+    interaction::{PointerButtonChange, PointerButtonEvent, PointerDevice, WindowPointer},
 };
 use std::time::Instant;
+
+pub(super) struct MousePress<T: Clone + PartialEq + 'static> {
+    origin: Option<Weak<super::node::Entry<T>>>,
+    down: Option<Weak<super::node::Entry<T>>>,
+    middle_autoscroll: bool,
+}
+
+impl<T: Clone + PartialEq + 'static> MousePress<T> {
+    fn new(origin: Option<&Node<T>>) -> Self {
+        Self {
+            origin: origin.map(|node| Rc::downgrade(&node.0)),
+            down: None,
+            middle_autoscroll: false,
+        }
+    }
+
+    fn matches(node: &Node<T>, candidate: &Option<Weak<super::node::Entry<T>>>) -> bool {
+        node.alive()
+            && candidate
+                .as_ref()
+                .is_some_and(|entry| entry.as_ptr() == Rc::as_ptr(&node.0))
+    }
+
+    fn down(&mut self, button: MouseButton, item: Option<&Node<T>>) {
+        // The browser's middle-button autoscroll consumes the next mouse down.
+        let consumed = std::mem::take(&mut self.middle_autoscroll);
+        self.middle_autoscroll = !consumed && button == MouseButton::Middle;
+        self.down = item
+            .filter(|_| !consumed && !self.middle_autoscroll)
+            .map(|node| Rc::downgrade(&node.0));
+    }
+
+    fn release(
+        &mut self,
+        item: Option<&Node<T>>,
+        button: MouseButton,
+        selected: bool,
+    ) -> Option<ReleasedItem> {
+        // The native renderer captures each button separately. Chromium computes a click
+        // from the most recent mouse down, and *each* mouse up retires that candidate.
+        let down = self.down.take();
+        let node = item?;
+        let origin = Self::matches(node, &self.origin);
+        let primary_click = origin && button == MouseButton::Left && Self::matches(node, &down);
+        if primary_click {
+            self.origin = None;
+        }
+        Some(ReleasedItem {
+            id: node.id(),
+            selected,
+            origin,
+            primary_click,
+        })
+    }
+}
 impl<T: Clone + PartialEq + 'static> Model<T> {
     pub fn register_pointer(&self, ctx: &mut BuildContext, id: ElementId) -> anyhow::Result<()> {
         if self
@@ -31,6 +83,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.pointer_observer.replace(Some((id, observer)));
         Ok(())
     }
+
     pub(super) fn register_item_buttons(&self, ctx: &mut BuildContext) -> anyhow::Result<()> {
         let context = self.context();
         let observer = ctx.pointer_button_observer(self.0.owner, move |event| {
@@ -50,70 +103,36 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     }
 
     fn item_button(&self, event: PointerButtonEvent<'_>) -> anyhow::Result<()> {
-        let pointer = event.pointer;
         if event.device() == Some(PointerDevice::Touch) {
             return Ok(());
         }
+        let pointer = event.pointer;
         match event.change {
-            PointerButtonChange::Pressed {
-                button: MouseButton::Left,
-                first: true,
-            } => {
-                if let Some(item) = self.hit_item(pointer) {
-                    self.begin_item_pointer(&item, pointer.position.1)?;
+            PointerButtonChange::Pressed { button, first } => {
+                let item = self.hit_item(pointer);
+                if first && item.is_some() {
+                    self.begin_pointer(false, item.as_ref(), pointer.position.1)?;
+                }
+                if let Some(press) = self.0.mouse_press.borrow_mut().as_mut() {
+                    press.down(button, item.as_ref());
                 }
             }
-            PointerButtonChange::Released {
-                button: MouseButton::Left,
-                ..
-            } => {
-                let item = self
-                    .0
-                    .item_press
-                    .take()
-                    .and_then(|item| item.upgrade())
-                    .map(Node);
-                if let Some(item) = item.filter(Node::alive) {
-                    self.release_at(
-                        pointer,
-                        item.id(),
-                        false,
-                        ActivationSource::Pointer {
-                            x: pointer.position.0,
-                            y: pointer.position.1,
-                            button: MouseButton::Left,
-                            modifiers: pointer.modifiers,
-                        },
-                    )?;
-                }
+            PointerButtonChange::Released { button, last } => {
+                self.release_at(pointer, button, last)?;
             }
-            PointerButtonChange::Cancelled {
-                button: None | Some(MouseButton::Left),
-            } => {
-                self.cancel_pointer();
-            }
-            _ => {}
+            PointerButtonChange::Cancelled { .. } => self.cancel_pointer(),
         }
         Ok(())
-    }
-
-    fn begin_item_pointer(&self, item: &Node<T>, y: f32) -> anyhow::Result<()> {
-        if self.begin_pointer(item.id(), false, y)? {
-            self.0.item_press.replace(Some(Rc::downgrade(&item.0)));
-        }
-        Ok(())
-    }
-
-    fn is_item_press(&self, item: &Node<T>) -> bool {
-        self.0
-            .item_press
-            .borrow()
-            .as_ref()
-            .is_some_and(|pressed| pressed.ptr_eq(&Rc::downgrade(&item.0)))
     }
 
     pub(super) fn cancel_item_pointer(&self, item: &Node<T>) {
-        if self.is_item_press(item) {
+        let owns_press = self.0.mouse_press.borrow().as_ref().is_some_and(|press| {
+            press
+                .origin
+                .as_ref()
+                .is_some_and(|entry| entry.as_ptr() == Rc::as_ptr(&item.0))
+        });
+        if owns_press {
             self.cancel_pointer();
         }
     }
@@ -123,22 +142,29 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             h.set_enabled(enabled);
         }
     }
+
     pub fn cancel_pointer(&self) {
-        self.0.item_press.take();
+        self.0.mouse_press.take();
         self.0.gesture.borrow_mut().cancel();
         self.observe_pointer(false);
     }
-    pub fn begin_pointer(&self, owner: ElementId, opening: bool, y: f32) -> anyhow::Result<bool> {
+
+    pub fn begin_pointer(
+        &self,
+        opening: bool,
+        origin: Option<&Node<T>>,
+        y: f32,
+    ) -> anyhow::Result<()> {
         let state = self.state()?;
-        if !state.available() || !state.open.get_val() {
-            return Ok(false);
+        if state.available() && state.open.get_val() {
+            self.sync_open(true);
+            self.0.mouse_press.replace(Some(MousePress::new(origin)));
+            self.0.gesture.borrow_mut().begin(opening, y);
+            self.observe_pointer(true);
         }
-        self.0.item_press.take();
-        self.sync_open(true);
-        self.0.gesture.borrow_mut().begin(owner, opening, y);
-        self.observe_pointer(true);
-        Ok(true)
+        Ok(())
     }
+
     fn hit_item(&self, p: WindowPointer<'_>) -> Option<Node<T>> {
         let popup = self.0.popup.get()?;
         if !p.is_within(popup) {
@@ -160,6 +186,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             })
             .filter(|n| n.alive() && !n.disabled())
     }
+
     fn pointer_move(&self, p: WindowPointer<'_>) -> anyhow::Result<()> {
         if p.device() == PointerDevice::Touch {
             return Ok(());
@@ -177,50 +204,50 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         }
         Ok(())
     }
-    pub fn release_pointer(&self, p: WindowPointer<'_>, event: MouseUp) -> anyhow::Result<()> {
-        if event.button != MouseButton::Left {
-            return Ok(());
-        }
-        self.release_at(
-            p,
-            event.id,
-            event.cancelled,
-            ActivationSource::Pointer {
-                x: event.x,
-                y: event.y,
-                button: event.button,
-                modifiers: event.modifiers,
-            },
-        )
-    }
 
     fn release_at(
         &self,
         p: WindowPointer<'_>,
-        owner: ElementId,
-        cancelled: bool,
-        source: ActivationSource,
+        button: MouseButton,
+        last: bool,
     ) -> anyhow::Result<()> {
-        self.observe_pointer(false);
+        if self.0.mouse_press.borrow().is_none() {
+            return Ok(());
+        }
         let state = self.state()?;
         if !state.available() {
             self.cancel_pointer();
             return Ok(());
         }
         let node = self.hit_item(p);
-        let item = node
+        let selected = node
             .as_ref()
-            .map(|n| (n.id(), n.value().is_some_and(|v| state.selected(&v))));
+            .and_then(Node::value)
+            .is_some_and(|v| state.selected(&v));
+        let item = self
+            .0
+            .mouse_press
+            .borrow_mut()
+            .as_mut()
+            .and_then(|press| press.release(node.as_ref(), button, selected));
+        if last {
+            self.0.mouse_press.take();
+            self.observe_pointer(false);
+        }
         let inside = self.trigger_id().is_some_and(|id| p.is_within(id))
             || self.0.popup.get().is_some_and(|id| p.is_within(id));
         let action = self.0.gesture.borrow_mut().release(
-            owner,
             item,
             !inside && !near_trigger(self.anchor(), p.position),
-            cancelled,
+            last,
             Instant::now(),
         );
-        let source = Some(source);
+        let source = Some(ActivationSource::Pointer {
+            x: p.position.0,
+            y: p.position.1,
+            button,
+            modifiers: p.modifiers,
+        });
         match action {
             Release::Choose(id) => {
                 if let Some(n) = node.filter(|n| n.id() == id) {
@@ -233,16 +260,6 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             Release::None => {}
         }
         Ok(())
-    }
-    pub fn take_item_click(&self, item: &Node<T>) -> bool {
-        // Normal dispatched and delegated clicks run before the window release observer.
-        // Only a click routed to the same live row may consume this press.
-        if item.alive() && self.is_item_press(item) {
-            self.cancel_pointer();
-            true
-        } else {
-            false
-        }
     }
 }
 

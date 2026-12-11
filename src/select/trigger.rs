@@ -354,19 +354,8 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                         modifiers: e.event.modifiers,
                     }))?;
                     if accepted && !open && m.generation() == generation {
-                        m.begin_pointer(e.event.id, true, e.event.y)?;
+                        m.begin_pointer(true, None, e.event.y)?;
                     }
-                }
-                Ok(())
-            });
-        let c = context.clone();
-        self.inner
-            .root
-            .on_mouse_up(ctx, MouseButton::Left, move |e| {
-                if e.pointer().device() != PointerDevice::Touch
-                    && let Ok(m) = c.model()
-                {
-                    m.release_pointer(e.pointer(), e.event)?;
                 }
                 Ok(())
             });

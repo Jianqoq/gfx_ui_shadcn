@@ -393,36 +393,35 @@ fn changing_configuration_disabling_closing_and_retiring_cancel_the_owned_pointe
         )
         .unwrap();
         let observer = m.0.pointer_observer.borrow().as_ref().unwrap().1.clone();
-        let id = host.a.id();
-        m.begin_pointer(id, false, 0.).unwrap();
+        m.begin_pointer(false, None, 0.).unwrap();
         assert!(observer.is_enabled());
         state.read_only.set(true);
         assert!(!observer.is_enabled());
         assert_eq!(
             m.0.gesture
                 .borrow_mut()
-                .release(id, Some((id, true)), false, false, Instant::now()),
+                .release(None, true, true, Instant::now()),
             super::super::gesture::Release::None
         );
         state.read_only.set(false);
-        m.begin_pointer(id, false, 0.).unwrap();
+        m.begin_pointer(false, None, 0.).unwrap();
         state.open.set(false);
         assert!(!observer.is_enabled());
         state.open.set(true);
-        m.begin_pointer(id, false, 0.).unwrap();
+        m.begin_pointer(false, None, 0.).unwrap();
         m.configure(ctx, &state, SelectEvents::default()).unwrap();
         assert!(!observer.is_enabled());
-        assert!(m.0.item_press.borrow().is_none());
-        m.begin_pointer(id, false, 0.).unwrap();
+        assert!(m.0.mouse_press.borrow().is_none());
+        m.begin_pointer(true, None, 0.).unwrap();
+        m.configure(ctx, &state, SelectEvents::default()).unwrap();
         assert_eq!(
             m.0.gesture
                 .borrow_mut()
-                .release(id, Some((id, true)), false, false, Instant::now()),
+                .release(None, true, true, Instant::now()),
             super::super::gesture::Release::None
         );
-        m.configure(ctx, &state, SelectEvents::default()).unwrap();
-        assert!(m.0.item_press.borrow().is_none());
-        m.begin_pointer(id, false, 0.).unwrap();
+        assert!(m.0.mouse_press.borrow().is_none());
+        m.begin_pointer(false, None, 0.).unwrap();
         m.retire();
         assert!(!observer.is_enabled());
     });

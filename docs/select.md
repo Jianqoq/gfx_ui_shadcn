@@ -91,20 +91,33 @@ required; the existence of these boundaries is not evidence that every source ed
 
 ## Pointer ownership and selection
 
-A single window-owned move observer runs only during a live primary press. It uses the actual
-frontmost native hit and logical ancestry, not item rectangles or stationary layout-hover events.
-Direct item hits use the collection map without allocating or rebuilding labels. Release ends
-observation before application callbacks; reconfiguration, disabled/read-only changes, close,
-owner removal and native input cancellation retire the transaction. Ordinary item clicks consume
-one matching release permit, so their subsequent native activation cannot duplicate a commit or
-activate a replacement configuration using an older press.
+A window-owned move observer runs during an active mouse sequence and uses the frontmost native
+hit and logical ancestry. Movement contributes only while the left button is held alone. Direct
+item hits use the collection map without allocating or rebuilding labels. The final release
+ends observation before application callbacks. Reconfiguration, disabled/read-only changes,
+close, owner removal and native input cancellation retire the sequence.
 
 Opening starts the pinned 400ms accidental-release guard. Real signed vertical movement over
 items latches unselected release at 8px; reversing direction does not un-latch it, and that latch
 does not unlock the selected item early. Regular item-origin clicks remain immediate. Trigger
 opening releases outside the trigger and popup close with `CancelOpen`, retaining the source's
 inclusive 2px trigger allowance. Disabled items are pointer-inert. Release-time modifiers belong
-to the resulting proposal; capture loss has an explicit cancellation bit and never chooses.
+to the resulting proposal. Capture loss cancels the gesture without selecting an item.
+
+The renderer tracks capture separately for each physical mouse button. Base receives one
+pointerdown for the sequence and Chromium resolves a click from the latest mousedown target,
+discarding that target on each mouseup. Select now follows those transitions through the
+window observer. A primary click requires the same live option at the first pointerdown,
+the latest mousedown and the release. It is consumed once, including when a popup remains open. A
+different option can use the normal drag-release rules on any button's release. The first
+mouseup after opening consumes the outside-release listener, and drag tracking can continue
+while another button stays down. Touch and keyboard activation keep their existing routes.
+
+The shared [mouse chord fixture](../tests/fixtures/select-pointer-chords.json) checks each
+intermediate open state and value. It includes the two-pixel drag beside the trigger boundary.
+Run `node reference/check-select-pointer-chords.mjs` for Chromium and
+`tools/check_native_select_pointer_chords.ps1 -Executable <selects.exe>` for Windows. The Windows
+runner uses real input inside the Select example window.
 
 The actual window regression first failed because opening a modal invalidated even its explicitly
 permitted trigger's held press. On the first move, core canceled the press before the collection
@@ -664,7 +677,7 @@ in Nova and Vega, in light and dark mode.
 
 ## Further parity coverage
 
-- Simultaneous multi-button pointer modality; held/captured pointer ownership
+- Interaction with additional mouse buttons and cross-platform held/captured pointer ownership
   during live option changes and further scroll-growth/custom-arrow geometry cases. Primary mouse
   delay/drag/release, authored-child cross-row release, static long-list scrolling and the live
   idle/hover/keyboard mutation matrix have separate source/native evidence.
