@@ -39,6 +39,17 @@ the existing native keyboard scroll route. A nested Scroll Area can hand a page 
 its outer viewport at a boundary. Focused controls retain activation and its repeat policy.
 [Scroll Area keyboard regression](scroll-area-keyboard.md)
 
+Renderer `18b3b5cba484645afe40c6a1a361545be20ea183` adds
+`Widget::paint_visibility` on `codex/paint-visibility`. It retains layout geometry
+when a box stops painting, and resolves descendant overrides in each physical
+layout tree. Select uses the committed visibility for keyboard navigation and
+the retained label geometry for alignment. The Windows regression verifies
+paint, structure and Tab focus. The renderer Release run passed 2,433 tests,
+with three existing ignores and one clipboard test blocked by Windows clipboard
+ownership. The latter reproduces on the earlier renderer binary. Formatting
+and all-target Release Clippy passed.
+[Select visibility regression](select.md#navigation-geometry-and-presentation)
+
 ## Earlier App-accepted baseline — 2026-11-08
 
 The authorized App chat reported main App 8916cf27e15d1c8c15fd8538b50a1b52c2c51f68 with

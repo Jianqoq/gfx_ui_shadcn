@@ -242,7 +242,6 @@ fn assert_select_placement(fixture: &str) {
         if c["portal"]
             .as_str()
             .is_some_and(|portal| portal != "viewport")
-            || c["hide"][1] == "visibility"
         {
             continue;
         }
@@ -258,8 +257,8 @@ fn assert_select_placement(fixture: &str) {
         let selection = c["selection"].as_str().unwrap();
         let mut hides = vec![c["hide"].clone()];
         if c["hide"][1] == "display" {
-            // Both native visibility mechanisms remove the layout box.
-            hides.push(serde_json::json!([c["hide"][0], "visibility"]));
+            // The native layout visibility switch also removes the box.
+            hides.push(serde_json::json!([c["hide"][0], "native"]));
         }
         for hide in hides {
             let spec = serde_json::json!({

@@ -52,15 +52,18 @@ typeahead keep the same registrations. No-layout items contribute no reveal targ
 In the Release DX12 `selects` example, set `SHADCN_CAPTURE=1` and
 `SHADCN_SELECT_HIDDEN_ITEMS` to a case from `tests/fixtures/select-hidden-items-browser.json`.
 The native scenario replays the visibility changes on mounted options and compares focus,
-selection and open state. The Windows DX12 run matched all 90 steps across 14 windows. Model
+selection and open state. The Windows DX12 run matched all 104 steps across 16 windows. Model
 tests cover the active slot and first entry without a selection. The existing focus and collection
 removal comparisons passed all 50 and 40 cases respectively.
 
 Initial trigger alignment uses the selected label's rendered bounds when it has a layout box.
 A connected label under `display:none` has a zero viewport rectangle, expressed relative
 to the popup's unpositioned layout origin. Previously native alignment treated the boxless
-label as absent and defaulted to the trigger edge. The current renderer collapses native
-`visible(false)` and `Display::None` into the same layout behavior.
+label as absent and defaulted to the trigger edge. Native `visible(false)` and
+`Display::None` both remove the layout box. When a selected option or its group inherits
+`PaintVisibility::Hidden`, the label still participates in popup alignment. The option's
+committed scene visibility is used for focus and arrow navigation, and hiding it keeps
+the selected value and label.
 
 Run `node reference/capture-select-positioning.mjs --hidden` to capture the two styles.
 The browser's viewport-root host matches the native window layout root. The separate
@@ -70,7 +73,9 @@ so Base uses the naturally sized scroller when choosing its alignment edge.
 `SHADCN_SELECT_HIDDEN_PLACEMENT` in the Release DX12 `selects` example compares window-root
 popup bounds and initial focus against this fixture. Set `SHADCN_SELECT_NATIVE_VISIBILITY=1`
 to exercise the native visibility property with the same layout-removal cases.
-All 16 Windows DX12 placements and initial focus owners matched across the two mechanisms.
+All 20 Windows DX12 comparisons matched popup bounds and initial focus, including
+four cases that hide paint while preserving layout. The owner and document portal
+cases use the geometry test because the native popup opens in the window layout root.
 
 The trigger opens on primary mousedown with actual press modifiers. Enter opens on keydown.
 For native-button triggers and options, Chromium dispatches the Enter click with no modifiers

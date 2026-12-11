@@ -122,7 +122,7 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui_shadcn::gfx_ui::
                 };
                 spec["hideBeforeOpen"] = placement["hide"].clone();
                 if std::env::var_os("SHADCN_SELECT_NATIVE_VISIBILITY").is_some() {
-                    spec["hideBeforeOpen"][1] = "visibility".into();
+                    spec["hideBeforeOpen"][1] = "native".into();
                 }
                 spec["alignItemWithTrigger"] = true.into();
                 spec["modal"] = true.into();

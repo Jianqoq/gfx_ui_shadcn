@@ -227,16 +227,9 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> Surface<T, 
         Ok(fg)
     }
 
-    fn prepare(&mut self, ctx: &mut BuildContext, visible: bool) -> gfx_ui::errors::Result<bool> {
-        let visible = self.before_compute_layout(ctx, visible)?;
-        if let Some(node) = &self.node {
-            node.set_visibility(visible);
-        }
-        Ok(visible)
-    }
-
     fn measured(&self) {
         if let Some(node) = &self.node {
+            node.set_visibility(self.root.is_visible() && self.root.get_base().is_paint_visible());
             let bounds = self.label.get_base().world_bounds();
             node.text_measured(
                 self.label.id(),
@@ -290,8 +283,12 @@ impl<T: Clone + PartialEq + 'static> SelectItem<T> {
             inner: Surface::build(ctx)?,
         }))
     }
-    fn prepare_item(&mut self, ctx: &mut BuildContext, v: bool) -> gfx_ui::errors::Result<bool> {
-        self.inner.prepare(ctx, v)
+    fn prepare_item(
+        &mut self,
+        ctx: &mut BuildContext,
+        visible: bool,
+    ) -> gfx_ui::errors::Result<bool> {
+        self.inner.before_compute_layout(ctx, visible)
     }
     fn measured(
         &mut self,
@@ -385,7 +382,7 @@ impl<T: Clone + PartialEq + 'static> SelectItemContent<T> {
         ctx: &mut BuildContext,
         visible: bool,
     ) -> gfx_ui::errors::Result<bool> {
-        self.inner.prepare(ctx, visible)
+        self.inner.before_compute_layout(ctx, visible)
     }
 
     fn measured(

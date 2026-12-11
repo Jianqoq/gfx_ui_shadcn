@@ -27,7 +27,8 @@ pub fn placement_case(style: Style) -> anyhow::Result<Option<serde_json::Value>>
             case["name"] == name
                 && case["style"] == style
                 && case["portal"] == "viewport"
-                && case["hide"][1] == "display"
+                && (std::env::var_os("SHADCN_SELECT_NATIVE_VISIBILITY").is_none()
+                    || case["hide"][1] == "display")
         })
         .map(Some)
         .context("missing window-root hidden Select placement case")

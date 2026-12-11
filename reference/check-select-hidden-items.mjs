@@ -24,6 +24,7 @@ const cases = [
   { name: 'open-typeahead-hidden', actions: [...open, hide('cherry'), key('c'), key('ArrowDown')] },
   { name: 'closed-typeahead-hidden', actions: [focus('trigger'), hide('cherry'), key('c'), key('ArrowDown'), key('ArrowDown')] },
   { name: 'visibility-hidden', actions: [...open, hide('blueberry', 'visibility'), key('ArrowDown'), show('blueberry', 'visibility'), key('ArrowDown')] },
+  { name: 'focused-visibility-hidden', actions: [...open, hide('banana', 'visibility'), key('ArrowDown'), show('banana', 'visibility'), focus('content'), key('ArrowDown')] },
   { name: 'hidden-group', actions: [...open, hide('group'), show('group'), focus('content'), key('End'), key('Enter')] },
   { name: 'hidden-group-empty-navigation', actions: [...open, hide('group', 'visibility'), key('ArrowDown'), key('End'), show('group', 'visibility'), key('Home'), key('Enter')] },
 ];
