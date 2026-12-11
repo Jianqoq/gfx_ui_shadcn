@@ -3,6 +3,7 @@ use super::{SelectContentProps, Surface, paint};
 mod geometry;
 mod rows;
 use crate::select::{
+    SelectScrollButtonSurface,
     model::{Model, has_layout},
     position::{AlignedInput, aligned},
     scroll::Scroll,
@@ -94,7 +95,7 @@ impl Layout {
         Ok(Self {
             props: SelectContentProps::default(),
             matrix: StateCell::new(Affine::IDENTITY),
-            source_position: StateCell::new((Some(Side::Bottom), Align::Center)),
+            source_position: scroll.0.source_position.clone(),
             offsets,
             geometry: None,
             direction,
@@ -111,7 +112,14 @@ impl Layout {
             row_width: 0.,
         })
     }
-    pub fn bind<W: Widget + StyleExt + 'static>(&self, surface: &mut Surface<W>) {
+    pub fn bind<
+        W: Widget + StyleExt + 'static,
+        U: SelectScrollButtonSurface,
+        D: SelectScrollButtonSurface,
+    >(
+        &self,
+        surface: &mut Surface<W, U, D>,
+    ) {
         let authored = self.css_direction.value();
         let flow = self.bindings.cell([authored.dependency()], move || {
             authored.get_val().unwrap_or_default()
@@ -161,10 +169,12 @@ impl Layout {
     pub fn measure<
         T: Clone + PartialEq + 'static,
         W: Widget + StyleExt + WidgetTraceNode + 'static,
+        U: SelectScrollButtonSurface,
+        D: SelectScrollButtonSurface,
     >(
         &mut self,
         ctx: &mut SceneCtx,
-        s: &mut Surface<W>,
+        s: &mut Surface<W, U, D>,
         model: &Model<T>,
         scroll: &Scroll,
         progress: f32,

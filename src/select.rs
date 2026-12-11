@@ -24,7 +24,11 @@ mod transition;
 pub use content::{SelectContent, SelectContentProps};
 mod arrows;
 mod scroll;
-pub use arrows::{SelectScrollButton, SelectScrollDownButton, SelectScrollUpButton};
+pub use arrows::{
+    SelectScrollButton, SelectScrollButtonRootProps, SelectScrollButtonState,
+    SelectScrollButtonSurface, SelectScrollButtonWithRoot, SelectScrollDownButton,
+    SelectScrollUpButton,
+};
 pub use scroll::SelectScrollContext;
 mod root;
 mod skin;

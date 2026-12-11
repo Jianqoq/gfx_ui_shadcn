@@ -1,0 +1,1026 @@
+{
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/select.tsx": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/node_modules/@base-ui/react/select/scroll-arrow/SelectScrollArrow.mjs": "baacd68f6cf064ca951ab2d06c964fba214548be4881ed1ae6dd73e44f43bca0",
+    "reference/select-authored-scroll-arrow.html": "802c8a3a21b08539ae141498febb1f199ffbbfa4771a32ff98b00154f00f3fc2",
+    "reference/select-authored-scroll-arrow.tsx": "ead228514707876df42baa8f6162fda23b926e31cfdba45ece8182ab876688bb",
+    "reference/capture-select-authored-scroll-arrow.mjs": "fe958f82134cb22ee1e878b58963041b9a81418607a5318df08ebe4893309732"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "aligned": true,
+      "states": {
+        "initial": {
+          "scroll": 0,
+          "up": {
+            "top": 0,
+            "bottom": 199,
+            "height": 28,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-up-button",
+            "side": "none",
+            "direction": "up",
+            "state": "false",
+            "visible": false,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "down": {
+            "top": 185,
+            "bottom": 0,
+            "height": 42,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-down-button",
+            "side": "none",
+            "direction": "down",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "counts": {
+            "up": 0,
+            "down": 0,
+            "leaveUp": 0,
+            "leaveDown": 0
+          }
+        },
+        "entered": {
+          "scroll": 0,
+          "up": {
+            "top": 0,
+            "bottom": 199,
+            "height": 28,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-up-button",
+            "side": "none",
+            "direction": "up",
+            "state": "false",
+            "visible": false,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "down": {
+            "top": 185,
+            "bottom": 0,
+            "height": 42,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-down-button",
+            "side": "none",
+            "direction": "down",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "counts": {
+            "up": 0,
+            "down": 1,
+            "leaveUp": 0,
+            "leaveDown": 0
+          }
+        },
+        "first": {
+          "scroll": 11,
+          "up": {
+            "top": 0,
+            "bottom": 199,
+            "height": 28,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-up-button",
+            "side": "none",
+            "direction": "up",
+            "state": "false",
+            "visible": false,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "down": {
+            "top": 185,
+            "bottom": 0,
+            "height": 42,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-down-button",
+            "side": "none",
+            "direction": "down",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "counts": {
+            "up": 0,
+            "down": 1,
+            "leaveUp": 0,
+            "leaveDown": 0
+          }
+        },
+        "left": {
+          "scroll": 179,
+          "up": {
+            "top": 0,
+            "bottom": 199,
+            "height": 28,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-up-button",
+            "side": "none",
+            "direction": "up",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "down": {
+            "top": 185,
+            "bottom": 0,
+            "height": 42,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-down-button",
+            "side": "none",
+            "direction": "down",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "counts": {
+            "up": 0,
+            "down": 1,
+            "leaveUp": 0,
+            "leaveDown": 1
+          }
+        },
+        "back": {
+          "scroll": 28,
+          "up": {
+            "top": 0,
+            "bottom": 199,
+            "height": 28,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-up-button",
+            "side": "none",
+            "direction": "up",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "down": {
+            "top": 185,
+            "bottom": 0,
+            "height": 42,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-down-button",
+            "side": "none",
+            "direction": "down",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "counts": {
+            "up": 1,
+            "down": 1,
+            "leaveUp": 1,
+            "leaveDown": 1
+          }
+        },
+        "trajectory": {
+          "down": [
+            11,
+            39,
+            67,
+            95,
+            123,
+            151,
+            179
+          ],
+          "up": [
+            168,
+            140,
+            112,
+            84,
+            56,
+            28
+          ]
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "aligned": false,
+      "states": {
+        "initial": {
+          "scroll": 0,
+          "up": {
+            "top": 0,
+            "bottom": 199,
+            "height": 28,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-up-button",
+            "side": "bottom",
+            "direction": "up",
+            "state": "false",
+            "visible": false,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "down": null,
+          "counts": {
+            "up": 0,
+            "down": 0,
+            "leaveUp": 0,
+            "leaveDown": 0
+          }
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "aligned": true,
+      "states": {
+        "initial": {
+          "scroll": 0,
+          "up": {
+            "top": 0,
+            "bottom": 199,
+            "height": 28,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-up-button",
+            "side": "none",
+            "direction": "up",
+            "state": "false",
+            "visible": false,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "down": {
+            "top": 185,
+            "bottom": 0,
+            "height": 42,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-down-button",
+            "side": "none",
+            "direction": "down",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "counts": {
+            "up": 0,
+            "down": 0,
+            "leaveUp": 0,
+            "leaveDown": 0
+          }
+        },
+        "entered": {
+          "scroll": 0,
+          "up": {
+            "top": 0,
+            "bottom": 199,
+            "height": 28,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-up-button",
+            "side": "none",
+            "direction": "up",
+            "state": "false",
+            "visible": false,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "down": {
+            "top": 185,
+            "bottom": 0,
+            "height": 42,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-down-button",
+            "side": "none",
+            "direction": "down",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "counts": {
+            "up": 0,
+            "down": 1,
+            "leaveUp": 0,
+            "leaveDown": 0
+          }
+        },
+        "first": {
+          "scroll": 11,
+          "up": {
+            "top": 0,
+            "bottom": 199,
+            "height": 28,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-up-button",
+            "side": "none",
+            "direction": "up",
+            "state": "false",
+            "visible": false,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "down": {
+            "top": 185,
+            "bottom": 0,
+            "height": 42,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-down-button",
+            "side": "none",
+            "direction": "down",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "counts": {
+            "up": 0,
+            "down": 1,
+            "leaveUp": 0,
+            "leaveDown": 0
+          }
+        },
+        "left": {
+          "scroll": 179,
+          "up": {
+            "top": 0,
+            "bottom": 199,
+            "height": 28,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-up-button",
+            "side": "none",
+            "direction": "up",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "down": {
+            "top": 185,
+            "bottom": 0,
+            "height": 42,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-down-button",
+            "side": "none",
+            "direction": "down",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "counts": {
+            "up": 0,
+            "down": 1,
+            "leaveUp": 0,
+            "leaveDown": 1
+          }
+        },
+        "back": {
+          "scroll": 28,
+          "up": {
+            "top": 0,
+            "bottom": 199,
+            "height": 28,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-up-button",
+            "side": "none",
+            "direction": "up",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "down": {
+            "top": 185,
+            "bottom": 0,
+            "height": 42,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-down-button",
+            "side": "none",
+            "direction": "down",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "counts": {
+            "up": 1,
+            "down": 1,
+            "leaveUp": 1,
+            "leaveDown": 1
+          }
+        },
+        "trajectory": {
+          "down": [
+            11,
+            39,
+            67,
+            95,
+            123,
+            151,
+            179
+          ],
+          "up": [
+            168,
+            140,
+            112,
+            84,
+            56,
+            28
+          ]
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "aligned": false,
+      "states": {
+        "initial": {
+          "scroll": 0,
+          "up": {
+            "top": 0,
+            "bottom": 199,
+            "height": 28,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-up-button",
+            "side": "bottom",
+            "direction": "up",
+            "state": "false",
+            "visible": false,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "down": null,
+          "counts": {
+            "up": 0,
+            "down": 0,
+            "leaveUp": 0,
+            "leaveDown": 0
+          }
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "aligned": true,
+      "states": {
+        "initial": {
+          "scroll": 0,
+          "up": {
+            "top": 0,
+            "bottom": 195,
+            "height": 28,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-up-button",
+            "side": "none",
+            "direction": "up",
+            "state": "false",
+            "visible": false,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "down": {
+            "top": 181,
+            "bottom": 0,
+            "height": 42,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-down-button",
+            "side": "none",
+            "direction": "down",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "counts": {
+            "up": 0,
+            "down": 0,
+            "leaveUp": 0,
+            "leaveDown": 0
+          }
+        },
+        "entered": {
+          "scroll": 0,
+          "up": {
+            "top": 0,
+            "bottom": 195,
+            "height": 28,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-up-button",
+            "side": "none",
+            "direction": "up",
+            "state": "false",
+            "visible": false,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "down": {
+            "top": 181,
+            "bottom": 0,
+            "height": 42,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-down-button",
+            "side": "none",
+            "direction": "down",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "counts": {
+            "up": 0,
+            "down": 1,
+            "leaveUp": 0,
+            "leaveDown": 0
+          }
+        },
+        "first": {
+          "scroll": 11,
+          "up": {
+            "top": 0,
+            "bottom": 195,
+            "height": 28,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-up-button",
+            "side": "none",
+            "direction": "up",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "down": {
+            "top": 181,
+            "bottom": 0,
+            "height": 42,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-down-button",
+            "side": "none",
+            "direction": "down",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "counts": {
+            "up": 0,
+            "down": 1,
+            "leaveUp": 0,
+            "leaveDown": 0
+          }
+        },
+        "left": {
+          "scroll": 203,
+          "up": {
+            "top": 0,
+            "bottom": 195,
+            "height": 28,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-up-button",
+            "side": "none",
+            "direction": "up",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "down": {
+            "top": 181,
+            "bottom": 0,
+            "height": 42,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-down-button",
+            "side": "none",
+            "direction": "down",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "counts": {
+            "up": 0,
+            "down": 1,
+            "leaveUp": 0,
+            "leaveDown": 1
+          }
+        },
+        "back": {
+          "scroll": 36,
+          "up": {
+            "top": 0,
+            "bottom": 195,
+            "height": 28,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-up-button",
+            "side": "none",
+            "direction": "up",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "down": {
+            "top": 181,
+            "bottom": 0,
+            "height": 42,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-down-button",
+            "side": "none",
+            "direction": "down",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "counts": {
+            "up": 1,
+            "down": 1,
+            "leaveUp": 1,
+            "leaveDown": 1
+          }
+        },
+        "trajectory": {
+          "down": [
+            11,
+            43,
+            75,
+            107,
+            139,
+            171,
+            203
+          ],
+          "up": [
+            196,
+            164,
+            132,
+            100,
+            68,
+            36
+          ]
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "aligned": false,
+      "states": {
+        "initial": {
+          "scroll": 0,
+          "up": {
+            "top": 0,
+            "bottom": 195,
+            "height": 28,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-up-button",
+            "side": "bottom",
+            "direction": "up",
+            "state": "false",
+            "visible": false,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "down": null,
+          "counts": {
+            "up": 0,
+            "down": 0,
+            "leaveUp": 0,
+            "leaveDown": 0
+          }
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "aligned": true,
+      "states": {
+        "initial": {
+          "scroll": 0,
+          "up": {
+            "top": 0,
+            "bottom": 195,
+            "height": 28,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-up-button",
+            "side": "none",
+            "direction": "up",
+            "state": "false",
+            "visible": false,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "down": {
+            "top": 181,
+            "bottom": 0,
+            "height": 42,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-down-button",
+            "side": "none",
+            "direction": "down",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "counts": {
+            "up": 0,
+            "down": 0,
+            "leaveUp": 0,
+            "leaveDown": 0
+          }
+        },
+        "entered": {
+          "scroll": 0,
+          "up": {
+            "top": 0,
+            "bottom": 195,
+            "height": 28,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-up-button",
+            "side": "none",
+            "direction": "up",
+            "state": "false",
+            "visible": false,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "down": {
+            "top": 181,
+            "bottom": 0,
+            "height": 42,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-down-button",
+            "side": "none",
+            "direction": "down",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "counts": {
+            "up": 0,
+            "down": 1,
+            "leaveUp": 0,
+            "leaveDown": 0
+          }
+        },
+        "first": {
+          "scroll": 11,
+          "up": {
+            "top": 0,
+            "bottom": 195,
+            "height": 28,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-up-button",
+            "side": "none",
+            "direction": "up",
+            "state": "false",
+            "visible": false,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "down": {
+            "top": 181,
+            "bottom": 0,
+            "height": 42,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-down-button",
+            "side": "none",
+            "direction": "down",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "counts": {
+            "up": 0,
+            "down": 1,
+            "leaveUp": 0,
+            "leaveDown": 0
+          }
+        },
+        "left": {
+          "scroll": 203,
+          "up": {
+            "top": 0,
+            "bottom": 195,
+            "height": 28,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-up-button",
+            "side": "none",
+            "direction": "up",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "down": {
+            "top": 181,
+            "bottom": 0,
+            "height": 42,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-down-button",
+            "side": "none",
+            "direction": "down",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "counts": {
+            "up": 0,
+            "down": 1,
+            "leaveUp": 0,
+            "leaveDown": 1
+          }
+        },
+        "back": {
+          "scroll": 36,
+          "up": {
+            "top": 0,
+            "bottom": 195,
+            "height": 28,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-up-button",
+            "side": "none",
+            "direction": "up",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "down": {
+            "top": 181,
+            "bottom": 0,
+            "height": 42,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-down-button",
+            "side": "none",
+            "direction": "down",
+            "state": "true",
+            "visible": true,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "counts": {
+            "up": 1,
+            "down": 1,
+            "leaveUp": 1,
+            "leaveDown": 1
+          }
+        },
+        "trajectory": {
+          "down": [
+            11,
+            43,
+            75,
+            107,
+            139,
+            171,
+            203
+          ],
+          "up": [
+            196,
+            164,
+            132,
+            100,
+            68,
+            36
+          ]
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "aligned": false,
+      "states": {
+        "initial": {
+          "scroll": 0,
+          "up": {
+            "top": 0,
+            "bottom": 195,
+            "height": 28,
+            "width": 192,
+            "tag": "SECTION",
+            "author": "caller",
+            "slot": "select-scroll-up-button",
+            "side": "bottom",
+            "direction": "up",
+            "state": "false",
+            "visible": false,
+            "ariaHidden": "true",
+            "child": "SPAN"
+          },
+          "down": null,
+          "counts": {
+            "up": 0,
+            "down": 0,
+            "leaveUp": 0,
+            "leaveDown": 0
+          }
+        }
+      }
+    }
+  ]
+}

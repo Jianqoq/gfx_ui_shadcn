@@ -489,6 +489,25 @@ Arrow targets use the native arrow's resolved height, including caller overrides
 hard-coded recipe size. The final captures compare 16 arrow presence/glyph bounds and eight popup/
 option paint samples. Evidence: [completed native sequences](screenshots/native-select-scroll-interactions.json).
 
+`Select::set_content_with_arrows` accepts a native root type for each overlay.
+`SelectContent::scroll_up_mut` and `scroll_down_mut` expose the retained parts inside the
+factory. Use `render_root` to apply caller data attributes, size and content after the
+recipe. The default `Rect` uses the shadcn chevron. A custom root supplies its own
+children. The published state provides direction, visibility and the Positioner's
+effective side, including live placement flips.
+
+The physical overlay root owns painting, pointer handlers and height measurement.
+`keep_mounted` retains that root and its source metadata after `data-visible` clears.
+A retained inactive arrow does not arm the scroll timer. Previously reconfiguration
+cleared every handler on the surface and allocated another frame callback. The part now
+owns only its hover handlers and reuses one callback for its lifetime. Rebinding,
+leaving the overlay, hiding it and teardown cancel the pending step.
+
+`node reference/capture-select-authored-scroll-arrow.mjs` records retained presence,
+source state and both hover trajectories for 28 px and 42 px custom overlays. Run the
+DX12 `select_authored_scroll_arrow` example with `SHADCN_CAPTURE=1` to compare native
+hover, leave and accessible exclusion against these captures.
+
 The first native hover regression failed because Hovered was delivered before MouseMove: storing
 its position made the first real move appear unchanged and never armed the timer. Core `5040b6e1`
 retains immutable logical movement across hover entry, capture and bubbling; layout-only hover
@@ -1198,6 +1217,9 @@ listener.
   during live option changes and further scroll-growth/custom-arrow geometry cases. Primary mouse
   delay/drag/release, authored-child cross-row release, static long-list scrolling and the live
   idle/hover/keyboard mutation matrix have separate source/native evidence.
+- Authored scroll-arrow event veto and Base UI's hover handling on an inactive
+  force-mounted arrow. The native inactive part dispatches authored events without
+  arming its component timer.
 - Extended Tab/outside/Escape boundaries with removed, nested, empty and unavailable focus targets;
   resize-close and focus removal policies;
   further reentrant callbacks, removed/nested

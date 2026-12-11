@@ -44,7 +44,7 @@ impl Default for SelectTriggerRootProps<'_> {
     }
 }
 
-pub(super) fn popup_side_data(side: Side) -> &'static str {
+pub(in crate::select) fn popup_side_data(side: Side) -> &'static str {
     match side {
         Side::Top => "top",
         Side::Right => "right",

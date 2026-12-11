@@ -5,11 +5,11 @@ mod lifecycle;
 mod paint;
 mod touch;
 use super::{
-    SelectContext, SelectFinalFocus, SelectScrollContext, SelectScrollDownButton,
-    SelectScrollUpButton, model::Model, scroll::Scroll,
+    SelectContext, SelectFinalFocus, SelectScrollButtonSurface, SelectScrollButtonWithRoot,
+    SelectScrollContext, model::Model, scroll::Scroll, trigger::popup_side_data,
 };
 use crate::{
-    anchored::{Align, PositionOffsets, Side},
+    anchored::{Align, PositionOffsets},
     bindings::Bindings,
     data::{Attributes, Provider},
     layout_direction::LayoutDirection,
@@ -51,7 +51,11 @@ impl Default for SelectContentProps {
     }
 }
 #[component(hierarchy:root {popup {list {scroller {body}} up down focus_outline}})]
-pub(super) struct Surface<W: Widget + StyleExt + 'static> {
+pub(super) struct Surface<
+    W: Widget + StyleExt + 'static,
+    U: SelectScrollButtonSurface,
+    D: SelectScrollButtonSurface,
+> {
     #[child]
     pub root: Rect,
     #[child]
@@ -68,10 +72,10 @@ pub(super) struct Surface<W: Widget + StyleExt + 'static> {
     pub body: W,
     #[child]
     #[overlay]
-    pub up: SelectScrollUpButton,
+    pub up: SelectScrollButtonWithRoot<U, true>,
     #[child]
     #[overlay]
-    pub down: SelectScrollDownButton,
+    pub down: SelectScrollButtonWithRoot<D, false>,
     #[child]
     #[overlay]
     pub focus_outline: Rect,
@@ -80,9 +84,11 @@ pub(super) struct Surface<W: Widget + StyleExt + 'static> {
 pub struct SelectContent<
     T: Clone + PartialEq + 'static = String,
     W: Widget + StyleExt + 'static = DynChildren,
+    U: SelectScrollButtonSurface = Rect,
+    D: SelectScrollButtonSurface = Rect,
 > {
     #[widget_trace]
-    inner: Box<Surface<W>>,
+    inner: Box<Surface<W, U, D>>,
     owner: Owner,
     boundary: crate::portal_boundary::Boundary,
     source: Provider,
@@ -100,11 +106,15 @@ pub struct SelectContent<
     paint_progress: StateCell<f32>,
     ready: StateCell<bool>,
 }
-impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 'static>
-    SelectContent<T, W>
+impl<
+    T: Clone + PartialEq + 'static,
+    W: Widget + StyleExt + WidgetTraceNode + 'static,
+    U: SelectScrollButtonSurface,
+    D: SelectScrollButtonSurface,
+> SelectContent<T, W, U, D>
 {
     fn construct(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
-        let mut inner = Surface::<W>::build(ctx)?;
+        let mut inner = Surface::<W, U, D>::build(ctx)?;
         let owner = Owner::new(ctx, inner.root.as_ref(), "Select Content")?;
         let boundary =
             crate::portal_boundary::Boundary::new(ctx, inner.root.as_ref(), inner.popup.as_ref())?;
@@ -193,6 +203,14 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
     pub fn scroll_context(&self) -> SelectScrollContext {
         self.scroll.context()
     }
+    /// The up overlay shares this content's placement and scroll model.
+    pub fn scroll_up_mut(&mut self) -> &mut SelectScrollButtonWithRoot<U, true> {
+        &mut self.inner.up
+    }
+    /// The down overlay shares this content's placement and scroll model.
+    pub fn scroll_down_mut(&mut self) -> &mut SelectScrollButtonWithRoot<D, false> {
+        &mut self.inner.down
+    }
     /// Publish geometry callbacks for the retained popup. Empty offsets restore the numeric
     /// values in `SelectContentProps::position`. Each callback overrides only its own axis.
     pub fn position_offsets(&self) -> State<PositionOffsets> {
@@ -236,18 +254,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                 let attributes = Attributes::default()
                     .with("slot", "select-content")
                     .with("align-trigger", align_trigger)
-                    .with(
-                        "side",
-                        match side {
-                            None => "none",
-                            Some(Side::Top) => "top",
-                            Some(Side::Right) => "right",
-                            Some(Side::Bottom) => "bottom",
-                            Some(Side::Left) => "left",
-                            Some(Side::InlineStart) => "inline-start",
-                            Some(Side::InlineEnd) => "inline-end",
-                        },
-                    )
+                    .with("side", side.map_or("none", popup_side_data))
                     .with(
                         "align",
                         match align {
@@ -567,7 +574,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         self.inner.hit_test_portals(out, p)
     }
 }
-crate::native_alias::native_alias!([<T:Clone+PartialEq+'static,W:Widget+StyleExt+WidgetTraceNode+'static>] SelectContent<T,W> => Surface<W>,build:Self::construct,before:Self::before,hit:Self::hit,after:Self::measured,portal_hit:Self::portal_hit);
+crate::native_alias::native_alias!([<T:Clone+PartialEq+'static,W:Widget+StyleExt+WidgetTraceNode+'static,U:SelectScrollButtonSurface,D:SelectScrollButtonSurface>] SelectContent<T,W,U,D> => Surface<W,U,D>,build:Self::construct,before:Self::before,hit:Self::hit,after:Self::measured,portal_hit:Self::portal_hit);
 
 #[cfg(test)]
 mod tests;

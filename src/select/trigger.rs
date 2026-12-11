@@ -24,6 +24,7 @@ use gfx_ui::{
 use std::{any::TypeId, rc::Rc};
 
 mod rendered;
+pub(super) use rendered::popup_side_data;
 pub use rendered::{
     SelectTriggerRenderContext, SelectTriggerRootProps, SelectTriggerState, SelectTriggerSurface,
 };

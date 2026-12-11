@@ -1,7 +1,7 @@
 //! Retained popup scroll state for touch, wheel, native arrows and keyboard reveal.
 mod fling;
 
-use super::position::AlignedPlacement;
+use super::{Align, Side, position::AlignedPlacement};
 use gfx_ui::{
     build::BuildContext, ids::ElementId, layout::LayoutTreeScope, lib::peniko::kurbo::Affine,
     var::StateCell,
@@ -22,6 +22,8 @@ pub(super) struct Inner {
     pub open: StateCell<bool>,
     pub up: StateCell<bool>,
     pub down: StateCell<bool>,
+    /// The Positioner's rendered side and alignment. No side means selected-item alignment.
+    pub source_position: StateCell<(Option<Side>, Align)>,
     pub offset: StateCell<f64>,
     pub height: StateCell<f64>,
     pub content: Cell<f64>,
@@ -75,6 +77,7 @@ impl Scroll {
             open: StateCell::new(false),
             up: StateCell::new(false),
             down: StateCell::new(false),
+            source_position: StateCell::new((Some(Side::Bottom), Align::Center)),
             offset: StateCell::new(0.),
             height: StateCell::new(0.),
             content: Cell::new(0.),
