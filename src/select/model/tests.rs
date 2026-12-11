@@ -2,8 +2,10 @@ use super::*;
 use gfx_ui::{
     elements::{DynChildren, Rect},
     input::NamedKey,
+    layout::StyleExt,
+    lib::taffy::Display,
     macros::component,
-    testing::with_build_context,
+    testing::{semantic_snapshot, with_build_context},
 };
 use std::time::{Duration, Instant};
 #[component(hierarchy:root {a b c d})]
@@ -50,7 +52,7 @@ fn arrows_include_disabled_items_typeahead_skips_them_and_closed_multiple_does_n
         let nodes = members(ctx, &mut host, &m);
         m.prepare(ctx).unwrap();
         assert_eq!(
-            m.target(Some(nodes[0].id()), NamedKey::ArrowDown),
+            m.target(ctx.tree, Some(nodes[0].id()), NamedKey::ArrowDown),
             Some(nodes[1].id())
         );
         let now = Instant::now();
@@ -69,6 +71,87 @@ fn arrows_include_disabled_items_typeahead_skips_them_and_closed_multiple_does_n
             !m.choose(&nodes[1], SelectChangeReason::ItemPress, None)
                 .unwrap()
         );
+    });
+}
+#[test]
+fn display_none_keeps_registration_and_typeahead_but_skips_arrow_navigation() {
+    with_build_context(|ctx| {
+        let mut host = Host::build(ctx).unwrap();
+        let model = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state = SelectState::new(Some("apple".to_owned()));
+        model
+            .configure(ctx, &state, SelectEvents::default())
+            .unwrap();
+        let nodes = members(ctx, &mut host, &model);
+        host.c.display(Display::None);
+        semantic_snapshot(host.as_mut(), ctx, (300., 200.)).unwrap();
+        model.prepare(ctx).unwrap();
+
+        model.typeahead('b').unwrap();
+        assert!(state.selected(&"banana".into()));
+        assert_eq!(model.members().len(), 4);
+        model.prepare(ctx).unwrap();
+        state.open.set(true);
+        model.prepare(ctx).unwrap();
+        model.finish_initial_layout(ctx.tree);
+        assert_eq!(model.active().get_val(), Some(nodes[2].id()));
+        assert_eq!(
+            model.navigate(ctx.tree, Some(nodes[2].id()), NamedKey::ArrowUp),
+            Some(nodes[1].id()),
+            "a visible disabled option remains eligible"
+        );
+        assert_eq!(
+            model.navigate(ctx.tree, Some(nodes[1].id()), NamedKey::ArrowDown),
+            Some(nodes[3].id()),
+            "layout-hidden options retain their slots and are skipped by arrows"
+        );
+    });
+}
+#[test]
+fn hidden_typeahead_moves_the_navigation_cursor_without_moving_actual_focus() {
+    with_build_context(|ctx| {
+        let mut host = Host::build(ctx).unwrap();
+        let model = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state = SelectState::new(Some("apple".to_owned()));
+        model
+            .configure(ctx, &state, SelectEvents::default())
+            .unwrap();
+        let nodes = members(ctx, &mut host, &model);
+        host.c.display(Display::None);
+        semantic_snapshot(host.as_mut(), ctx, (300., 200.)).unwrap();
+        state.open.set(true);
+        model.prepare(ctx).unwrap();
+        model.finish_initial_layout(ctx.tree);
+
+        assert_eq!(model.typeahead('b').unwrap(), Some(nodes[2].id()));
+        assert_eq!(model.active().get_val(), Some(nodes[2].id()));
+        assert!(!model.is_item_visible(ctx.tree, nodes[2].id()));
+        assert_eq!(
+            model.navigate(ctx.tree, Some(nodes[0].id()), NamedKey::ArrowDown),
+            Some(nodes[3].id())
+        );
+        assert!(state.selected(&"apple".into()));
+    });
+}
+#[test]
+fn first_entry_without_a_selection_skips_both_hidden_and_disabled_options() {
+    with_build_context(|ctx| {
+        let mut host = Host::build(ctx).unwrap();
+        let model = Model::new(ctx, host.root.as_ref()).unwrap();
+        let state = SelectState::new(None::<String>);
+        model
+            .configure(ctx, &state, SelectEvents::default())
+            .unwrap();
+        let nodes = members(ctx, &mut host, &model);
+        host.c.display(Display::None);
+        host.d.display(Display::None);
+        model.prepare(ctx).unwrap();
+        model.navigate_trigger(ctx.tree, NamedKey::ArrowUp).unwrap();
+        model.prepare(ctx).unwrap();
+        semantic_snapshot(host.as_mut(), ctx, (300., 200.)).unwrap();
+        model.finish_initial_layout(ctx.tree);
+
+        assert_eq!(model.active().get_val(), Some(nodes[0].id()));
     });
 }
 #[test]
@@ -341,19 +424,21 @@ fn closed_home_end_are_inert_and_arrow_up_enters_the_last_item_without_a_selecti
         m.configure(ctx, &state, SelectEvents::default()).unwrap();
         let nodes = members(ctx, &mut host, &m);
         m.prepare(ctx).unwrap();
-        m.navigate_trigger(NamedKey::Home).unwrap();
-        m.navigate_trigger(NamedKey::End).unwrap();
+        m.navigate_trigger(ctx.tree, NamedKey::Home).unwrap();
+        m.navigate_trigger(ctx.tree, NamedKey::End).unwrap();
         assert!(!state.open.get_val());
-        m.navigate_trigger(NamedKey::ArrowUp).unwrap();
+        m.navigate_trigger(ctx.tree, NamedKey::ArrowUp).unwrap();
         m.prepare(ctx).unwrap();
+        m.finish_initial_layout(ctx.tree);
         assert_eq!(m.active().get_val(), Some(nodes[3].id()));
         state.open.set(false);
         state
             .value
             .set(SelectSelection::Single(Some("banana".into())));
         m.prepare(ctx).unwrap();
-        m.navigate_trigger(NamedKey::ArrowUp).unwrap();
+        m.navigate_trigger(ctx.tree, NamedKey::ArrowUp).unwrap();
         m.prepare(ctx).unwrap();
+        m.finish_initial_layout(ctx.tree);
         assert_eq!(m.active().get_val(), Some(nodes[2].id()));
     });
 }
@@ -370,6 +455,7 @@ fn an_open_collection_resolves_initial_highlight_when_lazy_items_arrive() {
         assert_eq!(m.active().get_val(), None);
         let nodes = members(ctx, &mut host, &m);
         m.prepare(ctx).unwrap();
+        m.finish_initial_layout(ctx.tree);
         assert_eq!(m.active().get_val(), Some(nodes[2].id()));
         m.clear_highlight();
         m.prepare(ctx).unwrap();

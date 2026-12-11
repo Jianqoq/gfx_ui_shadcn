@@ -1,6 +1,8 @@
 //! The same closed trigger cases as the pinned browser fixture; popup acceptance is separate.
 #[path = "select_dynamic_fixture.rs"]
 mod dynamic;
+#[path = "select_hidden_items_fixture.rs"]
+pub(crate) mod hidden_items;
 use gfx_ui_shadcn::{
     gfx_ui::{
         build::{BuildContext, Widget},
@@ -14,6 +16,7 @@ use gfx_ui_shadcn::{
     style::Style,
     theme::{Mode, Theme},
 };
+const FRUITS: [&str; 6] = ["apple", "apricot", "banana", "blueberry", "cherry", "long"];
 #[component(hierarchy:root {description select trigger})]
 pub struct Case {
     #[child]
@@ -150,6 +153,9 @@ impl Case {
             Some("left") => Side::Left,
             _ => Side::Bottom,
         };
+        let visibility = (spec["hiddenItems"] == true)
+            .then(|| hidden_items::Controls::register(ctx, self.root.id(), &id, FRUITS))
+            .transpose()?;
         self.select
             .set_content::<Menu, _>(ctx, theme, props, move |content, ctx, context| {
                 content.set_final_focus(final_focus.clone());
@@ -174,9 +180,14 @@ impl Case {
                 content
                     .popup_mut()
                     .automation_id(format!("{menu_id}-content"));
-                content
-                    .body_mut()
-                    .configure(ctx, &theme_for_menu, context, &menu_id, long)
+                content.body_mut().configure(
+                    ctx,
+                    &theme_for_menu,
+                    context,
+                    &menu_id,
+                    long,
+                    visibility.as_ref(),
+                )
             })?;
         let context = self.select.context();
         self.trigger.configure(
@@ -276,13 +287,14 @@ pub struct Menu {
     separator: SelectSeparator,
 }
 impl Menu {
-    pub fn configure(
+    pub(crate) fn configure(
         &mut self,
         ctx: &mut BuildContext,
         theme: &Theme,
         context: &SelectContext<String>,
         id: &str,
         long: bool,
+        visibility: Option<&hidden_items::Controls>,
     ) -> gfx_ui_shadcn::gfx_ui::errors::Result<()> {
         self.root
             .width(pct(100.))
@@ -292,6 +304,9 @@ impl Menu {
             .width(pct(100.))
             .flex_shrink(0.)
             .automation_id(format!("{id}-group"));
+        if let Some(visibility) = visibility {
+            visibility.bind(self.group.as_mut(), "group");
+        }
         self.heading
             .configure(ctx, theme, &self.group.context(), "Fruits")?;
         self.heading.automation_id(format!("{id}-label"));
@@ -307,10 +322,7 @@ impl Menu {
         let values: Vec<String> = if long {
             (0..60).map(|i| format!("option-{i}")).collect()
         } else {
-            ["apple", "apricot", "banana", "blueberry", "cherry", "long"]
-                .into_iter()
-                .map(str::to_owned)
-                .collect()
+            FRUITS.into_iter().map(str::to_owned).collect()
         };
         for value in values {
             let label = if long {
@@ -321,9 +333,13 @@ impl Menu {
             let theme = theme.clone();
             let context = context.clone();
             let id = format!("{id}-{value}");
+            let visibility = visibility.cloned();
             self.items
                 .handle()
                 .push_with::<SelectItem<String>, _>(move |item, ctx| {
+                    if let Some(visibility) = visibility {
+                        visibility.bind(item.as_mut(), &value);
+                    }
                     let disabled = gfx_ui_shadcn::gfx_ui::var::StateCell::new(value == "apricot");
                     item.configure(
                         ctx,

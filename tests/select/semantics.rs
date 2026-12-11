@@ -145,7 +145,7 @@ fn a_successful_replacement_publishes_the_new_list_and_old_retirement_cannot_cle
                     content.popup_mut().automation_id("replacement-content");
                     content
                         .body_mut()
-                        .configure(ctx, &palette, owner, "replacement", false)
+                        .configure(ctx, &palette, owner, "replacement", false, None)
                 },
             )
             .unwrap();

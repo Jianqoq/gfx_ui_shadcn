@@ -1,5 +1,6 @@
 //! Numeric registration and navigation slots are independent of the actual native focus owner.
 use super::*;
+use gfx_ui::layout::LayoutTree;
 impl<T: Clone + PartialEq + 'static> Model<T> {
     pub(super) fn sync_value_index(&self, nodes: &[Node<T>], state: &SelectState<T>) {
         let snapshot = (
@@ -77,10 +78,14 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             }
         }
     }
-    pub(in crate::select) fn finish_initial_layout(&self) {
-        // A genuinely empty mounted list completes its one-shot entry policy. Lazy descendants
-        // still get their first registration before this after-layout boundary.
-        self.0.needs_initial.set(false);
+    pub(in crate::select) fn finish_initial_layout(&self, tree: &LayoutTree) {
+        // Lazy items and inherited visibility must both be committed before one-shot entry.
+        // An empty or entirely hidden list still completes entry at this same boundary.
+        if self.0.needs_initial.replace(false)
+            && let Some(id) = self.initial_target(tree, self.0.opening_last.get())
+        {
+            self.activate(id, false);
+        }
     }
     pub(super) fn selected_index(
         &self,

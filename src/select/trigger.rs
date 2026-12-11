@@ -406,7 +406,9 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                 return Ok(());
             }
             if let Some(c) = character {
-                if let Some(id) = m.typeahead(c)? {
+                if let Some(id) = m.typeahead(c)?
+                    && m.is_item_visible(e.build_context()?.tree, id)
+                {
                     e.request_focus(id);
                 }
                 return Ok(());
@@ -416,7 +418,8 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                     key
                     @ (NamedKey::ArrowUp | NamedKey::ArrowDown | NamedKey::Home | NamedKey::End),
                 ) => {
-                    if let Some(id) = m.navigate_trigger(*key)? {
+                    let key = *key;
+                    if let Some(id) = m.navigate_trigger(e.build_context()?.tree, key)? {
                         e.request_focus(id);
                     }
                 }

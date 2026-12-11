@@ -91,14 +91,6 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 if !self.0.previous_open.replace(true) {
                     self.0.needs_initial.set(true);
                 }
-                // Lazy portal children can commit after open=true was first prepared. Resolve
-                // entry once a real item exists; intentional later highlight clearing stays clear.
-                if self.0.needs_initial.get()
-                    && let Some(id) = self.initial_target(self.0.opening_last.get())
-                {
-                    self.activate(id, false);
-                    self.0.needs_initial.set(false);
-                }
             } else {
                 self.0.active_slot.set(None);
                 self.0.active.set_if_changed(None);

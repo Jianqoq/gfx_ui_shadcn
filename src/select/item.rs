@@ -193,23 +193,10 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> Surface<T, 
                 return Ok(());
             }
             if let Ok(m) = n.model() {
-                if let Some(c) = m.character(&e.event.logical_key, modifiers) {
-                    if let Some(id) = m.typeahead(c)? {
-                        e.request_focus(id);
-                    }
+                if m.handle_list_key(e, modifiers, Some(n.id()))? {
                     return Ok(());
                 }
                 match &e.event.logical_key {
-                    Key::Named(
-                        key @ (NamedKey::ArrowUp
-                        | NamedKey::ArrowDown
-                        | NamedKey::Home
-                        | NamedKey::End),
-                    ) => {
-                        if let Some(id) = m.navigate(Some(n.id()), *key) {
-                            e.request_focus(id);
-                        }
-                    }
                     Key::Named(key @ (NamedKey::Enter | NamedKey::Space))
                         if *key == NamedKey::Space
                             || super::accepts_enter(native_button, modifiers) =>
@@ -238,6 +225,14 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> Surface<T, 
         )?;
         self.node = Some(node);
         Ok(fg)
+    }
+
+    fn prepare(&mut self, ctx: &mut BuildContext, visible: bool) -> gfx_ui::errors::Result<bool> {
+        let visible = self.before_compute_layout(ctx, visible)?;
+        if let Some(node) = &self.node {
+            node.set_visibility(visible);
+        }
+        Ok(visible)
     }
 
     fn measured(&self) {
@@ -293,7 +288,7 @@ impl<T: Clone + PartialEq + 'static> SelectItem<T> {
         }))
     }
     fn prepare_item(&mut self, ctx: &mut BuildContext, v: bool) -> gfx_ui::errors::Result<bool> {
-        self.inner.before_compute_layout(ctx, v)
+        self.inner.prepare(ctx, v)
     }
     fn measured(
         &mut self,
@@ -387,7 +382,7 @@ impl<T: Clone + PartialEq + 'static> SelectItemContent<T> {
         ctx: &mut BuildContext,
         visible: bool,
     ) -> gfx_ui::errors::Result<bool> {
-        self.inner.before_compute_layout(ctx, visible)
+        self.inner.prepare(ctx, visible)
     }
 
     fn measured(

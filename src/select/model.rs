@@ -25,6 +25,7 @@ use gfx_ui::{
     layout::LayoutTreeScope,
     var::{State, StateCell},
 };
+pub(super) use navigation::has_layout;
 pub(super) use node::Node;
 use std::{
     cell::{Cell, RefCell},

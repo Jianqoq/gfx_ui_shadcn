@@ -1,8 +1,9 @@
 //! Window/reconfiguration leases prevent old members from erasing replacement registrations.
 use super::*;
-use gfx_ui::{build::InteractionHandle, semantics::SemanticsHandle};
+use gfx_ui::{build::InteractionHandle, layout::LayoutTree, semantics::SemanticsHandle};
 pub(super) struct Entry<T: Clone + PartialEq + 'static> {
     pub alive: Cell<bool>,
+    visible: Cell<bool>,
     pub text: Cell<Option<crate::anchored::AnchorRect>>,
     context: SelectContext<T>,
     id: ElementId,
@@ -42,6 +43,7 @@ impl<T: Clone + PartialEq + 'static> Node<T> {
         model.validate(ctx)?;
         let node = Self(Rc::new(Entry {
             alive: Cell::new(true),
+            visible: Cell::new(true),
             text: Cell::new(None),
             context: model.context(),
             id: root.id(),
@@ -84,6 +86,15 @@ impl<T: Clone + PartialEq + 'static> Node<T> {
     }
     pub fn id(&self) -> ElementId {
         self.0.id
+    }
+    pub fn set_visibility(&self, visible: bool) {
+        self.0.visible.set(visible);
+    }
+    pub fn visible(&self, tree: &LayoutTree) -> bool {
+        self.0.visible.get() && has_layout(tree, self.id())
+    }
+    pub fn set_tab_stop(&self, visible: bool) {
+        self.0.handle.set_tab_stop(visible);
     }
     pub fn text_measured(&self, text: crate::anchored::AnchorRect) {
         self.0.text.set(Some(text));

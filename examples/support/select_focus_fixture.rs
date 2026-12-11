@@ -107,8 +107,14 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui_shadcn::gfx_ui::
                 .iter()
                 .find(|s| s["id"] == "selected")
                 .unwrap();
+            let mut spec = spec.clone();
+            if std::env::var_os("SHADCN_SELECT_HIDDEN_ITEMS").is_some() {
+                spec["hiddenItems"] = true.into();
+                spec["alignItemWithTrigger"] = false.into();
+                spec["modal"] = false.into();
+            }
             h.case
-                .configure_with_final_focus(ctx, &theme, spec, "light", final_focus)
+                .configure_with_final_focus(ctx, &theme, &spec, "light", final_focus)
         })
         .map_err(anyhow::Error::from)?;
     Ok(())

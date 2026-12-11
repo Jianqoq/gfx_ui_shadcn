@@ -23,6 +23,8 @@ mod form;
 mod form_fixture;
 #[path = "../tests/support/frames.rs"]
 mod frames;
+#[path = "selects/hidden_items.rs"]
+mod hidden_items;
 #[path = "selects/pointer.rs"]
 mod pointer;
 #[path = "selects/popup.rs"]
@@ -64,7 +66,7 @@ impl WidgetInit for Scene {
             accessibility_fixture::populate
         } else if std::env::var_os("SHADCN_SELECT_REMOVAL").is_some() {
             removal_fixture::populate
-        } else if std::env::var_os("SHADCN_SELECT_FOCUS").is_some() {
+        } else if hidden_items::enabled() || std::env::var_os("SHADCN_SELECT_FOCUS").is_some() {
             focus_fixture::populate
         } else {
             fixture::populate
@@ -137,6 +139,8 @@ fn main() -> anyhow::Result<()> {
                 accessibility::scenario(style)
             } else if std::env::var_os("SHADCN_SELECT_REMOVAL").is_some() {
                 removal::scenario(style)
+            } else if hidden_items::enabled() {
+                hidden_items::scenario(style)
             } else if std::env::var_os("SHADCN_SELECT_FOCUS").is_some() {
                 focus::scenario(style)
             } else if std::env::var_os("SHADCN_SELECT_DYNAMIC").is_some() {

@@ -111,6 +111,8 @@ fn focus_only_the_open_highlighted_item_joins_the_tab_order_including_disabled_n
         m.configure(ctx, &state, SelectEvents::default()).unwrap();
         let nodes = members(ctx, &mut host, &m);
         m.prepare(ctx).unwrap();
+        m.finish_initial_layout(ctx.tree);
+        m.prepare(ctx).unwrap();
         assert!(host.c.interaction_handle().is_tab_stop());
         assert!(!host.a.interaction_handle().is_tab_stop());
         m.highlight(&nodes[1]);
@@ -350,7 +352,7 @@ fn keyboard_navigation_reveals_even_when_the_dom_focus_owner_would_not_change() 
         m.prepare(ctx).unwrap();
         m.clear_highlight();
         assert_eq!(
-            m.navigate(Some(nodes[0].id()), NamedKey::Home),
+            m.navigate(ctx.tree, Some(nodes[0].id()), NamedKey::Home),
             Some(nodes[0].id())
         );
         assert_eq!(m.active().get_val(), Some(nodes[0].id()));

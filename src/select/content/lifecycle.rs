@@ -7,6 +7,7 @@ use gfx_ui::{
     build::{BuildContext, Widget},
     elements::Rect,
     ids::ElementId,
+    input::ElementState,
     interaction::component_event::{DismissSource, FocusOrigin},
     scene::{
         event_ctx::DismissScopeOptions,
@@ -104,6 +105,17 @@ impl<T: Clone + PartialEq + 'static> Lifecycle<T> {
             }
             Ok(())
         });
+        let c = result.context.clone();
+        let popup_id = popup.id();
+        popup.on_keyboard_input(ctx, move |e, modifiers| {
+            if e.event.state == ElementState::Pressed
+                && e.focused_element() == Some(popup_id)
+                && let Ok(model) = c.model()
+            {
+                model.handle_list_key(e, modifiers, None)?;
+            }
+            Ok(())
+        });
         let l = Rc::downgrade(&result);
         ctx.on_unmount(popup.id(), move |ctx| {
             if let Some(l) = l.upgrade() {
@@ -134,6 +146,7 @@ impl<T: Clone + PartialEq + 'static> Lifecycle<T> {
                 isolate_semantics: false,
                 initial_focus: m
                     .entry_target()
+                    .filter(|&id| m.is_item_visible(ctx.tree, id))
                     .map(FocusScopeInitialFocus::Target)
                     .unwrap_or(FocusScopeInitialFocus::FirstTabbable),
                 tab_anchor: trigger,
@@ -245,11 +258,16 @@ impl<T: Clone + PartialEq + 'static> Lifecycle<T> {
                 .is_ok_and(|node| node.ancestors().any(|node| node.id() == self.popup))
         });
         let previous = self.last_focus.replace(inside);
-        // FloatingFocusManager restoreFocus=true handles an actually removed focus owner.
-        // Refill/remapping alone never replays initial focus or takes focus from a live outside owner.
-        if current.is_none() && previous.is_some_and(|id| !ctx.tree.has_node(id)) {
+        // A focused node can lose browser focus when hidden without leaving the collection.
+        // Never seize focus from a live outside owner or replay entry on a visibility change.
+        let lost = inside.is_some_and(|id| !model.is_item_visible(ctx.tree, id))
+            || current.is_none() && previous.is_some_and(|id| !model.is_item_visible(ctx.tree, id));
+        if lost {
             Some((
-                model.entry_target().unwrap_or(self.popup),
+                model
+                    .entry_target()
+                    .filter(|&id| model.is_item_visible(ctx.tree, id))
+                    .unwrap_or(self.popup),
                 model.focus_visibility(),
             ))
         } else {

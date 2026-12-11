@@ -453,6 +453,9 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
         let mode = self.document_scroll_mode(model, Some((popup_width, viewport_width)));
         self.document_scroll
             .sync(&mut ctx.build_context(), self.inner.root.id(), mode)?;
+        if ready {
+            model.sync_active_tab_stop(ctx.tree);
+        }
         if let Some(l) = &self.lifecycle {
             l.sync(
                 &mut ctx.build_context(),
@@ -464,7 +467,10 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                 ctx.request_focus(id, visible);
             }
         }
-        if ready && let Some(id) = model.take_focus() {
+        if ready
+            && let Some(id) = model.take_focus()
+            && model.is_item_visible(ctx.tree, id)
+        {
             ctx.request_focus(id, true);
         }
         // Revealing a focused row can change only the descendant scroller transform.

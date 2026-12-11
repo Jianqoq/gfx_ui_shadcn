@@ -3,7 +3,7 @@ use super::{SelectContentProps, Surface, paint};
 mod geometry;
 mod rows;
 use crate::select::{
-    model::Model,
+    model::{Model, has_layout},
     position::{AlignedInput, aligned},
     scroll::Scroll,
 };
@@ -206,7 +206,7 @@ impl Layout {
         };
         let max_height = anchored.max_height;
         scroll.0.max_height.set(max_height);
-        model.finish_initial_layout();
+        model.finish_initial_layout(ctx.tree);
         if first_open {
             self.was_open = true;
             self.placed = false;
@@ -240,6 +240,7 @@ impl Layout {
             scroll.0.auto_height.set(false);
             let text = model
                 .alignment_node()
+                .filter(|node| has_layout(ctx.tree, node.id()))
                 .and_then(|n| n.text())
                 .map(|b| AnchorRect {
                     x: b.x - body.x0,
@@ -296,7 +297,9 @@ impl Layout {
                 None
             }
         });
-        if let Some(id) = reveal {
+        if let Some(id) = reveal
+            && has_layout(ctx.tree, id)
+        {
             scroll.reveal(id)?;
         }
         self.placement = Some(placement);

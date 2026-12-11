@@ -158,6 +158,8 @@ fn a_missing_controlled_selection_keeps_its_registered_numeric_slot_for_opening(
         model.prepare(ctx).unwrap();
         state.open.set(true);
         model.prepare(ctx).unwrap();
+        model.finish_initial_layout(ctx.tree);
+        model.prepare(ctx).unwrap();
         assert_eq!(
             model.active().get_val(),
             Some(host.d.id()),

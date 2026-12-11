@@ -23,8 +23,8 @@ a retained scroll context becomes inert even when teardown only drops native eve
 Stable root preparation reuses collection/display readings until state, membership or structure
 changes. The geometry pass refreshes this cached collection after queued descendants commit, so
 initial selected text never uses a stale member map. It does not rebuild the list or reshape its
-labels on every animation frame. Initial highlight waits for lazy items once; later intentional
-highlight clearing is preserved.
+labels on every animation frame. Initial highlight waits for the first committed content layout,
+including lazy items and inherited visibility. Later intentional highlight clearing is preserved.
 
 ## Navigation, geometry and presentation
 
@@ -35,6 +35,26 @@ key-length guard follow the pinned hook. Ctrl/Alt/Meta shortcuts do not typeahea
 an active session. Closed Home/End are inert; opening ArrowUp enters the last item when no value
 is selected. Custom label formatting precedes mounted labels. An empty serialized single value
 uses the placeholder, while an empty multiple collection is the empty multiple state.
+
+Live display and visibility changes preserve the item's registration, selected value and
+typeahead label. Arrow and Home/End navigation skip hidden options. Open typeahead can still
+highlight a hidden match while focus stays on the previous visible option. The next arrow starts
+from the highlighted slot. When the focused option is hidden, focus returns to the popup or to
+its visible active option. With focus on the popup itself, arrows start at the corresponding
+visible edge and an unchanged active slot leaves focus in place.
+
+Previously arrow navigation traversed every registration and used the physical focus owner as
+its cursor. The popup itself had no list key handler, and focus recovery only considered removed
+nodes. Eligibility now uses committed layout and inherited visibility while selection and
+typeahead keep the same registrations. No-layout items contribute no reveal target.
+
+`node reference/check-select-hidden-items.mjs` records the Nova and Vega browser cases.
+In the Release DX12 `selects` example, set `SHADCN_CAPTURE=1` and
+`SHADCN_SELECT_HIDDEN_ITEMS` to a case from `tests/fixtures/select-hidden-items-browser.json`.
+The native scenario replays the visibility changes on mounted options and compares focus,
+selection and open state. The Windows DX12 run matched all 90 steps across 14 windows. Model
+tests cover the active slot and first entry without a selection. The existing focus and collection
+removal comparisons passed all 50 and 40 cases respectively.
 
 The trigger opens on primary mousedown with actual press modifiers. Enter opens on keydown.
 For native-button triggers and options, Chromium dispatches the Enter click with no modifiers
@@ -776,8 +796,10 @@ in Nova and Vega, in light and dark mode.
   event completion/reentrancy, interrupted/reversed normal-positioning animations, removed/nested
   surfaces and actual intermediate native raster/DPR captures. Basic 100ms entry/exit paint and
   close-start retained placement now have source-frame and real-widget regression evidence.
-- Runtime hidden items, arbitrary item render roots, nullable/object values in actual windows,
-  custom-equality interaction, RTL and transformed/DPR layout/interaction captures. Ordinary
+- Trigger-aligned geometry when a selected item is already hidden at opening. The browser
+  still measures its connected text element and receives a zero rectangle for `display:none`.
+- Arbitrary item render roots, nullable/object values in actual windows, custom-equality
+  interaction, RTL and transformed/DPR layout/interaction captures. Ordinary
   single/multiple selected-value removal, controlled/canceled fallback and truly empty/unavailable
   collection geometry/focus have the separate matrix above; this does not prove arbitrary rich
   focus removal or every unavailable-item input route.
