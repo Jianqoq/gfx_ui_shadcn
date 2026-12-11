@@ -1,10 +1,10 @@
 //! Physical key phases and native pressed paint, compared with the pinned browser.
-use super::{expanded, snapshot};
+use super::{expanded, focused, snapshot};
 use gfx_ui_shadcn::{
     gfx_ui::{
         Color,
         automation::UiAutomation,
-        input::{Key, KeyInput, NamedKey},
+        input::{Key, KeyInput, ModifiersState, NamedKey},
     },
     select::{ControlColors, SelectTriggerStyle, SelectTriggerVisualState},
     theme::Tokens,
@@ -13,6 +13,38 @@ use serde_json::Value;
 use std::time::Duration;
 
 pub(super) struct PressPaint;
+
+pub(super) async fn verify_enter_modifiers(ui: &UiAutomation, native: bool) -> anyhow::Result<()> {
+    let key = KeyInput::pressed(Key::Named(NamedKey::Enter));
+    for (modifiers, browser_native_opens) in super::enter_modifiers::CASES {
+        ui.find_by_id("before").await?.focus().await?;
+        ui.invoke_command("reset").await?;
+        ui.find_by_id("subject").await?.focus().await?;
+        snapshot(ui).await?;
+        ui.set_modifiers(modifiers).await?;
+        ui.key(key.clone()).await?;
+        let down = snapshot(ui).await?;
+        ui.key(key.released_version()).await?;
+        ui.set_modifiers(ModifiersState::empty()).await?;
+        let up = snapshot(ui).await?;
+
+        let opens = !native || browser_native_opens;
+        anyhow::ensure!(
+            expanded(&down) == opens && expanded(&up) == opens,
+            "Enter with {modifiers:?} on native={native}: expected expanded={opens} on both phases, got {}/{}",
+            expanded(&down),
+            expanded(&up),
+        );
+        if !opens {
+            anyhow::ensure!(
+                focused(&down) == "subject" && focused(&up) == "subject",
+                "Enter with {modifiers:?} moved focus on a native trigger",
+            );
+        }
+    }
+    println!("SelectTrigger Enter modifier cases passed for native={native}");
+    Ok(())
+}
 
 impl SelectTriggerStyle for PressPaint {
     fn colors(

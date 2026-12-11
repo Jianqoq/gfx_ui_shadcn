@@ -1,4 +1,6 @@
 //! Real-window SelectTrigger input, focus and render-element acceptance.
+#[path = "support/select_enter_modifiers.rs"]
+mod enter_modifiers;
 #[path = "select_trigger_availability/space.rs"]
 mod space;
 use gfx_ui_shadcn::{
@@ -230,6 +232,7 @@ async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
         .filter(matches_theme)
         .find(|report| report["native"] == native)
         .unwrap();
+    space::verify_enter_modifiers(&ui, native).await?;
     space::verify(&ui, expected).await
 }
 

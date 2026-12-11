@@ -1,4 +1,6 @@
 //! Native typed Select state and parts, translated against the immutable Base source.
+use gfx_ui::input::ModifiersState;
+
 mod appearance;
 pub use appearance::{ControlColors, SelectTriggerStyle, SelectTriggerVisualState};
 mod form;
@@ -32,3 +34,15 @@ pub use trigger::{SelectSize, SelectTrigger, SelectTriggerProps};
 
 mod parts;
 pub use parts::{SelectGroup, SelectGroupContext, SelectLabel, SelectSeparator};
+
+fn accepts_enter(native_button: bool, modifiers: ModifiersState) -> bool {
+    // Native button clicks follow the browser's default action. A custom source element
+    // uses Base UI's explicit Enter handler, which also accepts modified presses.
+    !native_button
+        || !modifiers.intersects(
+            ModifiersState::CONTROL
+                | ModifiersState::ALT
+                | ModifiersState::SUPER
+                | ModifiersState::ALT_GRAPH,
+        )
+}

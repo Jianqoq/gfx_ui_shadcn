@@ -375,7 +375,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                         e.request_focus(id);
                     }
                 }
-                Key::Named(NamedKey::Enter) => {
+                Key::Named(NamedKey::Enter) if super::accepts_enter(native_button, modifiers) => {
                     m.toggle_trigger(Some(ActivationSource::Keyboard))?;
                 }
 

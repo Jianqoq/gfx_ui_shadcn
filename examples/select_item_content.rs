@@ -1,4 +1,7 @@
 //! Compares rich Select option layout and input with the pinned official Chromium scene.
+#[path = "support/select_enter_modifiers.rs"]
+mod enter_modifiers;
+
 use gfx_ui_shadcn::{
     gfx_ui::{
         app::{AppRunner, Window, WindowConfig, WindowFlags},
@@ -6,7 +9,7 @@ use gfx_ui_shadcn::{
         build::{BuildContext, Widget, WidgetInit},
         command::Command,
         elements::{DynChildren, Rect, Svg, Text},
-        input::{Key, KeyInput, MouseButton, NamedKey},
+        input::{Key, KeyInput, ModifiersState, MouseButton, NamedKey},
         layout::StyleExt,
         macros::{app, component},
         motion::MotionPolicy,
@@ -356,6 +359,52 @@ async fn drag_over_other_row(ui: &UiAutomation) -> anyhow::Result<(f32, f32)> {
     Ok(to)
 }
 
+async fn verify_enter_modifiers(ui: &UiAutomation, native: bool) -> anyhow::Result<()> {
+    let enter = KeyInput::pressed(Key::Named(NamedKey::Enter));
+    for (modifiers, browser_native_chooses) in enter_modifiers::CASES {
+        reopen(ui).await?;
+        ui.press_key(Key::Named(NamedKey::Home)).await?;
+        ui.press_key(Key::Named(NamedKey::Enter)).await?;
+        reopen(ui).await?;
+        ui.press_key(Key::Named(NamedKey::End)).await?;
+        let initial = snapshot(ui).await?;
+        assert!(node(&initial, "green").focused);
+        let Some(AutomationValue::Number(calls)) = node(&initial, "scene").value else {
+            anyhow::bail!("Select fixture did not publish its activation count");
+        };
+
+        ui.set_modifiers(modifiers).await?;
+        ui.key(enter.clone()).await?;
+        let down = snapshot(ui).await?;
+        ui.key(enter.released_version()).await?;
+        ui.set_modifiers(ModifiersState::empty()).await?;
+        let up = snapshot(ui).await?;
+
+        let chooses = !native || browser_native_chooses;
+        let expected_value =
+            AutomationValue::Text(if chooses { "Green Apple" } else { "Banana" }.into());
+        let expected_calls = AutomationValue::Number(if chooses { calls + 10. } else { calls });
+        for frame in [&down, &up] {
+            let trigger = node(frame, "trigger");
+            anyhow::ensure!(
+                trigger.expanded == Some(!chooses)
+                    && trigger.value.as_ref() == Some(&expected_value)
+                    && node(frame, "scene").value.as_ref() == Some(&expected_calls),
+                "Enter with {modifiers:?} on native option={native}: expected selection={chooses}, value={:?}, expanded={:?}",
+                trigger.value,
+                trigger.expanded,
+            );
+            if !chooses {
+                assert!(node(frame, "green").focused);
+            }
+        }
+        if !chooses {
+            ui.press_key(Key::Named(NamedKey::Escape)).await?;
+        }
+    }
+    Ok(())
+}
+
 async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
     let profile = Profile::read();
     let fixture: Value = serde_json::from_str(include_str!(
@@ -441,6 +490,7 @@ async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
     ui.mouse_up_at(destination, MouseButton::Left).await?;
     compare_state(&snapshot(&ui).await?, &reference["dragReleased"]);
 
+    verify_enter_modifiers(&ui, profile.native).await?;
     println!("Rich Select item verified for {}", profile.name());
     Ok(())
 }

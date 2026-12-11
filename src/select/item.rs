@@ -185,6 +185,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> Surface<T, 
             Ok(())
         });
         let n = node.clone();
+        let native_button = content.render == SelectItemRender::Button;
         self.root.on_keyboard_input(ctx, move |e, modifiers| {
             if e.event.state != ElementState::Pressed {
                 return Ok(());
@@ -207,7 +208,10 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> Surface<T, 
                             e.request_focus(id);
                         }
                     }
-                    Key::Named(NamedKey::Enter | NamedKey::Space) => {
+                    Key::Named(key @ (NamedKey::Enter | NamedKey::Space))
+                        if *key == NamedKey::Space
+                            || super::accepts_enter(native_button, modifiers) =>
+                    {
                         m.choose(
                             &n,
                             SelectChangeReason::ItemPress,

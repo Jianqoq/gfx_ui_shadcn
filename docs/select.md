@@ -37,6 +37,20 @@ is selected. Custom label formatting precedes mounted labels. An empty serialize
 uses the placeholder, while an empty multiple collection is the empty multiple state.
 
 The trigger opens on primary mousedown with actual press modifiers. Enter opens on keydown.
+For native-button triggers and options, Chromium dispatches the Enter click with no modifiers
+or with Shift. Control, Alt and Meta keep their shortcut semantics. Custom triggers and default
+option elements follow Base UI's explicit key handler, which activates on those chords too.
+Previously both native and custom surfaces activated directly on every Enter press because they
+shared an unconditional raw handler. Both now apply the source button's keyboard policy before
+toggling the popup or committing a value.
+
+Run `node reference/check-select-enter-modifiers.mjs` for the pinned Chromium comparison and the
+Release DX12 `select_trigger_availability` and `select_item_content` examples to check native
+activation. The cases check Enter down and up, popup state, focus on ignored shortcuts, and
+whether an option changes the value and reports one selection.
+The Chromium comparison passed 128 cases. Windows DX12 passed 192 cases across 24 windows,
+including normal and trigger-aligned option lists.
+
 The old raw Space handler also opened on keydown, bypassing the native release transaction.
 A native Trigger now lets gfx_ui own the Space press and release, including capture on a repeated
 down if the previous press was canceled. Typeahead can consume a Space down without undoing an
