@@ -56,6 +56,22 @@ selection and open state. The Windows DX12 run matched all 90 steps across 14 wi
 tests cover the active slot and first entry without a selection. The existing focus and collection
 removal comparisons passed all 50 and 40 cases respectively.
 
+Initial trigger alignment uses the selected label's rendered bounds when it has a layout box.
+A connected label under `display:none` has a zero viewport rectangle, expressed relative
+to the popup's unpositioned layout origin. Previously native alignment treated the boxless
+label as absent and defaulted to the trigger edge. The current renderer collapses native
+`visible(false)` and `Display::None` into the same layout behavior.
+
+Run `node reference/capture-select-positioning.mjs --hidden` to capture the two styles.
+The browser's viewport-root host matches the native window layout root. The separate
+offset-owner and default-document cases exercise the shared geometry with their measured
+static origins. In the document case the browser discards a negative initial CSS height,
+so Base uses the naturally sized scroller when choosing its alignment edge.
+`SHADCN_SELECT_HIDDEN_PLACEMENT` in the Release DX12 `selects` example compares window-root
+popup bounds and initial focus against this fixture. Set `SHADCN_SELECT_NATIVE_VISIBILITY=1`
+to exercise the native visibility property with the same layout-removal cases.
+All 16 Windows DX12 placements and initial focus owners matched across the two mechanisms.
+
 The trigger opens on primary mousedown with actual press modifiers. Enter opens on keydown.
 For native-button triggers and options, Chromium dispatches the Enter click with no modifiers
 or with Shift. Control, Alt and Meta keep their shortcut semantics. Custom triggers and default
@@ -796,8 +812,9 @@ in Nova and Vega, in light and dark mode.
   event completion/reentrancy, interrupted/reversed normal-positioning animations, removed/nested
   surfaces and actual intermediate native raster/DPR captures. Basic 100ms entry/exit paint and
   close-start retained placement now have source-frame and real-widget regression evidence.
-- Trigger-aligned geometry when a selected item is already hidden at opening. The browser
-  still measures its connected text element and receives a zero rectangle for `display:none`.
+- CSS `visibility:hidden` preserves the layout box while suppressing paint and interaction.
+  The shared geometry test covers its measured rectangles. Native parity requires a
+  renderer visibility mode that retains layout.
 - Arbitrary item render roots, nullable/object values in actual windows, custom-equality
   interaction, RTL and transformed/DPR layout/interaction captures. Ordinary
   single/multiple selected-value removal, controlled/canceled fallback and truly empty/unavailable

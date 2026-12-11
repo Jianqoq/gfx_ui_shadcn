@@ -69,7 +69,14 @@ pub(super) fn aligned(i: AlignedInput) -> anyhow::Result<Option<AlignedPlacement
     // The popup's CSS available-height can cap its scroller independently of the positioner.
     // Keep both extents: collapsing them misplaces a selected item in long lists.
     let initial_height = i.natural_height.min(i.max_height);
-    let maximum = (i.natural_height - height.min(i.max_height)).max(0.);
+    // CSS rejects a negative inline height. Base then measures the still naturally sized
+    // scroller when choosing between its top and bottom placement branches.
+    let sized_height = if height < 0. {
+        initial_height
+    } else {
+        height.min(i.max_height)
+    };
+    let maximum = (i.natural_height - sized_height).max(0.);
     let top = scroll >= maximum - 1.;
     if top {
         height = available.min(initial_height) - (scroll - maximum);
@@ -177,11 +184,14 @@ mod tests {
     }
     #[test]
     fn selected_alignment_and_collision_fallback_match_actual_pinned_browser_geometry() {
-        let cases: serde_json::Value = serde_json::from_str(include_str!(
-            "../../tests/fixtures/select-positioning-browser.json"
-        ))
-        .unwrap();
-        for c in cases.as_array().unwrap() {
+        let fixtures = [
+            include_str!("../../tests/fixtures/select-positioning-browser.json"),
+            include_str!("../../tests/fixtures/select-hidden-placement-browser.json"),
+        ];
+        for c in fixtures
+            .into_iter()
+            .flat_map(|fixture| serde_json::from_str::<Vec<serde_json::Value>>(fixture).unwrap())
+        {
             let actual = aligned(AlignedInput {
                 trigger: rect(&c["trigger"]),
                 value: Some(rect(&c["value"])),

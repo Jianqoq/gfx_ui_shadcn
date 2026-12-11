@@ -5,17 +5,94 @@ use gfx_ui_shadcn::gfx_ui::{
     input::{Key, NamedKey},
     semantics::AutomationValue,
 };
+use gfx_ui_shadcn::style::Style;
 use std::time::Duration;
 
 pub fn enabled() -> bool {
     std::env::var_os("SHADCN_SELECT_HIDDEN_ITEMS").is_some()
+        || std::env::var_os("SHADCN_SELECT_HIDDEN_PLACEMENT").is_some()
+}
+
+pub fn placement_case(style: Style) -> anyhow::Result<Option<serde_json::Value>> {
+    let Ok(name) = std::env::var("SHADCN_SELECT_HIDDEN_PLACEMENT") else {
+        return Ok(None);
+    };
+    let style = if style == Style::Vega { "vega" } else { "nova" };
+    let cases: Vec<serde_json::Value> = serde_json::from_str(include_str!(
+        "../../tests/fixtures/select-hidden-placement-browser.json"
+    ))?;
+    cases
+        .into_iter()
+        .find(|case| {
+            case["name"] == name
+                && case["style"] == style
+                && case["portal"] == "viewport"
+                && case["hide"][1] == "display"
+        })
+        .map(Some)
+        .context("missing window-root hidden Select placement case")
 }
 
 pub fn scenario(style: &'static str) -> AutomationScenario {
+    if std::env::var_os("SHADCN_SELECT_HIDDEN_PLACEMENT").is_some() {
+        return AutomationScenario::new("native-select-hidden-placement").step(
+            "browser placement and initial focus with hidden options",
+            move |ui| run_placement(ui, style),
+        );
+    }
     AutomationScenario::new("native-select-hidden-items")
         .step("browser focus and value with hidden options", move |ui| {
             run(ui, style)
         })
+}
+
+async fn run_placement(ui: UiAutomation, style: &str) -> anyhow::Result<()> {
+    let spec = placement_case(if style == "vega" {
+        Style::Vega
+    } else {
+        Style::Nova
+    })?
+    .context("missing Select placement scenario")?;
+    let viewport = |index: usize| -> anyhow::Result<u32> {
+        let value = spec["viewport"][index]
+            .as_u64()
+            .context("invalid viewport")?;
+        Ok(u32::try_from(value)?)
+    };
+    ui.resize_logical(viewport(0)?, viewport(1)?).await?;
+    ui.move_mouse((700., 450.)).await?;
+    ui.find_by_id("light-selected-trigger")
+        .await?
+        .focus()
+        .await?;
+    ui.press_key(Key::Named(NamedKey::ArrowDown)).await?;
+    ui.wait_until_idle(Duration::from_secs(3)).await?;
+    let snapshot = ui.semantics_snapshot().await?;
+    let popup = snapshot
+        .unique_node_by_automation_id("light-selected-content")
+        .context("missing native Select popup")?;
+    let bounds = popup.bounds;
+    let name = spec["name"].as_str().unwrap();
+    for (axis, actual) in [
+        ("x", bounds.x),
+        ("y", bounds.y),
+        ("width", bounds.width),
+        ("height", bounds.height),
+    ] {
+        let expected = spec["popup"][axis].as_f64().unwrap();
+        anyhow::ensure!(
+            (f64::from(actual) - expected).abs() < 0.03,
+            "{style}/{name} {axis}: {actual} != {expected}"
+        );
+    }
+    let focus = snapshot
+        .nodes
+        .iter()
+        .find(|node| node.focused)
+        .and_then(|node| node.automation_id.as_deref());
+    assert_eq!(focus, spec["focused"].as_str(), "{style}/{name} focus");
+    println!("{style}/{name} matched popup bounds and initial focus");
+    Ok(())
 }
 
 async fn run(ui: UiAutomation, style: &str) -> anyhow::Result<()> {

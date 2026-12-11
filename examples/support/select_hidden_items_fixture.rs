@@ -53,4 +53,17 @@ impl Controls {
         let state = &self.0[target];
         widget.display(&state.display).visible(&state.visible);
     }
+
+    pub fn hide(&self, target: &str, property: &str) -> anyhow::Result<()> {
+        let state = self
+            .0
+            .get(target)
+            .ok_or_else(|| anyhow::anyhow!("unknown Select visibility target {target}"))?;
+        match property {
+            "display" => state.display.set(Display::None),
+            "visibility" => state.visible.set(false),
+            _ => anyhow::bail!("unknown Select visibility property {property}"),
+        }
+        Ok(())
+    }
 }

@@ -8,7 +8,7 @@ use crate::select::{
     scroll::Scroll,
 };
 use crate::{
-    anchored::{Align, AnchorRect, Placement, PositionOffsets, Side},
+    anchored::{Align, Placement, PositionOffsets, Side},
     bindings::Bindings,
     direction::{DirectionReading, use_direction},
 };
@@ -212,7 +212,6 @@ impl Layout {
             self.placed = false;
             scroll.0.aligned.set(None);
         }
-        let body = s.body.get_base().world_bounds();
         let row_width = s.body.get_base().get_size().0;
         if self.rows_dirty || !self.placed || self.row_width != row_width {
             // Equal total height does not imply equal row geometry or membership. Capture
@@ -238,16 +237,14 @@ impl Layout {
         }
         if !self.placed {
             scroll.0.auto_height.set(false);
-            let text = model
-                .alignment_node()
-                .filter(|node| has_layout(ctx.tree, node.id()))
-                .and_then(|n| n.text())
-                .map(|b| AnchorRect {
-                    x: b.x - body.x0,
-                    y: b.y - body.y0,
-                    ..b
-                });
             let aligned = if self.props.align_item_with_trigger && !model.opened_by_touch() {
+                let origin = geometry::popup_layout_origin(ctx.tree, s.popup.as_ref())?;
+                let text = model
+                    .alignment_node()
+                    .and_then(|node| node.text())
+                    .and_then(|(label, painted)| {
+                        geometry::alignment_text(ctx.tree, s.body.as_ref(), label, painted, origin)
+                    });
                 aligned(AlignedInput {
                     trigger: anchor,
                     value: model.value_geometry(),
@@ -314,11 +311,9 @@ impl Layout {
         progress: f32,
         entering: bool,
     ) -> anyhow::Result<()> {
-        let parent = popup.get_base().get_parent_pos();
-        let local = ctx.tree.layout(popup.id())?.location;
         self.matrix.set_if_changed(paint::matrix(paint::Paint {
             placement,
-            owner: (f64::from(parent.0 + local.x), f64::from(parent.1 + local.y)),
+            owner: geometry::popup_layout_origin(ctx.tree, popup)?,
             scale: f64::from(ctx.scale_factor()),
             progress,
             align_item: self.props.align_item_with_trigger,

@@ -220,13 +220,32 @@ fn retained_popup_matches_real_browser_alignment_and_becomes_inert_after_close()
 
 #[test]
 fn actual_native_long_lists_and_viewport_collisions_match_the_browser_matrix() {
+    assert_select_placement(include_str!("fixtures/select-positioning-browser.json"));
+}
+
+#[test]
+fn actual_native_placement_preserves_hidden_selected_text_geometry() {
+    assert_select_placement(include_str!(
+        "fixtures/select-hidden-placement-browser.json"
+    ));
+}
+
+fn assert_select_placement(fixture: &str) {
     use gfx_ui_shadcn::{
         gfx_ui::{layout::StyleExt, prelude::*},
         theme::{Mode, Theme},
     };
-    let cases: serde_json::Value =
-        serde_json::from_str(include_str!("fixtures/select-positioning-browser.json")).unwrap();
+    let cases: serde_json::Value = serde_json::from_str(fixture).unwrap();
     for c in cases.as_array().unwrap() {
+        // The native popup is an independent window layout root. The pure solver test
+        // separately covers the offset HTML owner and document flow origins.
+        if c["portal"]
+            .as_str()
+            .is_some_and(|portal| portal != "viewport")
+            || c["hide"][1] == "visibility"
+        {
+            continue;
+        }
         let style = if c["style"] == "nova" {
             Style::Nova
         } else {
@@ -237,42 +256,54 @@ fn actual_native_long_lists_and_viewport_collisions_match_the_browser_matrix() {
         let x = c["trigger"]["x"].as_f64().unwrap() as f32;
         let y = c["trigger"]["y"].as_f64().unwrap() as f32 - 24.;
         let selection = c["selection"].as_str().unwrap();
-        let spec = serde_json::json!({"id":"matrix","value":if selection.is_empty(){None}else{Some(selection)},"longList":c["longList"]});
-        with_build_context(|ctx| {
-            ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
-            let mut root = DynChildren::build(ctx).unwrap();
-            root.width(px(width)).height(px(height));
-            root.handle()
-                .push_with::<fixture::Case, _>(move |case, ctx| {
-                    let theme = Theme::new(Mode::Light, style);
-                    theme
-                        .motion
-                        .set(gfx_ui_shadcn::gfx_ui::motion::MotionPolicy::Instant);
-                    case.configure(ctx, &theme, &spec, "light")?;
-                    case.position(absolute()).inset_left(px(x)).inset_top(px(y));
-                    case.select.context().open()?;
-                    Ok(())
-                })
-                .unwrap();
-            let snapshot = frames::idle(root.as_mut(), ctx, (width, height)).unwrap();
-            let popup = snapshot
-                .unique_node_by_automation_id("light-matrix-content")
-                .unwrap();
-            for (axis, value) in [
-                ("x", popup.bounds.x),
-                ("y", popup.bounds.y),
-                ("width", popup.bounds.width),
-                ("height", popup.bounds.height),
-            ] {
-                let expected = c["popup"][axis].as_f64().unwrap();
-                assert!(
-                    (f64::from(value) - expected).abs() < 0.03,
-                    "{} {} {axis}: {value} != {expected}",
-                    c["style"],
-                    c["name"]
-                );
-            }
-        });
+        let mut hides = vec![c["hide"].clone()];
+        if c["hide"][1] == "display" {
+            // Both native visibility mechanisms remove the layout box.
+            hides.push(serde_json::json!([c["hide"][0], "visibility"]));
+        }
+        for hide in hides {
+            let spec = serde_json::json!({
+                "id": "matrix",
+                "value": (!selection.is_empty()).then_some(selection),
+                "longList": c["longList"],
+                "hideBeforeOpen": hide,
+            });
+            with_build_context(|ctx| {
+                ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+                let mut root = DynChildren::build(ctx).unwrap();
+                root.width(px(width)).height(px(height));
+                root.handle()
+                    .push_with::<fixture::Case, _>(move |case, ctx| {
+                        let theme = Theme::new(Mode::Light, style);
+                        theme
+                            .motion
+                            .set(gfx_ui_shadcn::gfx_ui::motion::MotionPolicy::Instant);
+                        case.configure(ctx, &theme, &spec, "light")?;
+                        case.position(absolute()).inset_left(px(x)).inset_top(px(y));
+                        case.select.context().open()?;
+                        Ok(())
+                    })
+                    .unwrap();
+                let snapshot = frames::idle(root.as_mut(), ctx, (width, height)).unwrap();
+                let popup = snapshot
+                    .unique_node_by_automation_id("light-matrix-content")
+                    .unwrap();
+                for (axis, value) in [
+                    ("x", popup.bounds.x),
+                    ("y", popup.bounds.y),
+                    ("width", popup.bounds.width),
+                    ("height", popup.bounds.height),
+                ] {
+                    let expected = c["popup"][axis].as_f64().unwrap();
+                    assert!(
+                        (f64::from(value) - expected).abs() < 0.03,
+                        "{} {} {hide} {axis}: {value} != {expected}",
+                        c["style"],
+                        c["name"]
+                    );
+                }
+            });
+        }
     }
 }
 

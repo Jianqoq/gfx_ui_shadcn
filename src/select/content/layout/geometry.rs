@@ -5,6 +5,44 @@ use crate::{
     },
     direction::Direction,
 };
+use gfx_ui::{
+    build::Widget,
+    ids::ElementId,
+    layout::{LayoutNode, LayoutTree},
+};
+
+pub(super) fn popup_layout_origin(
+    tree: &LayoutTree,
+    popup: &impl Widget,
+) -> anyhow::Result<(f64, f64)> {
+    let parent = popup.get_base().get_parent_pos();
+    let local = tree.layout(popup.id())?.location;
+    Ok((f64::from(parent.0 + local.x), f64::from(parent.1 + local.y)))
+}
+
+pub(super) fn alignment_text(
+    tree: &LayoutTree,
+    body: &impl Widget,
+    label: ElementId,
+    painted: AnchorRect,
+    popup_origin: (f64, f64),
+) -> Option<AnchorRect> {
+    let label = tree.node(label).ok()?;
+    if !label.ancestors().all(LayoutNode::is_visible) {
+        // A connected boxless label measures as a zero viewport rectangle in Base.
+        return Some(AnchorRect {
+            x: -popup_origin.0,
+            y: -popup_origin.1,
+            ..AnchorRect::default()
+        });
+    }
+    let origin = body.get_base().world_bounds();
+    Some(AnchorRect {
+        x: painted.x - origin.x0,
+        y: painted.y - origin.y0,
+        ..painted
+    })
+}
 
 #[derive(Clone, Copy, PartialEq)]
 pub(super) struct Inputs {

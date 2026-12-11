@@ -236,14 +236,17 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> Surface<T, 
     }
 
     fn measured(&self) {
-        let bounds = self.label.get_base().world_bounds();
         if let Some(node) = &self.node {
-            node.text_measured(crate::anchored::AnchorRect {
-                x: bounds.x0,
-                y: bounds.y0,
-                width: bounds.width(),
-                height: bounds.height(),
-            });
+            let bounds = self.label.get_base().world_bounds();
+            node.text_measured(
+                self.label.id(),
+                crate::anchored::AnchorRect {
+                    x: bounds.x0,
+                    y: bounds.y0,
+                    width: bounds.width(),
+                    height: bounds.height(),
+                },
+            );
         }
     }
 

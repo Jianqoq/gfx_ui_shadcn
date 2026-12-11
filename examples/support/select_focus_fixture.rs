@@ -113,6 +113,26 @@ pub fn populate(root: &mut DynChildren, style: Style) -> gfx_ui_shadcn::gfx_ui::
                 spec["alignItemWithTrigger"] = false.into();
                 spec["modal"] = false.into();
             }
+            if let Some(placement) = crate::hidden_items::placement_case(style)? {
+                let value = placement["selection"].as_str().unwrap();
+                spec["value"] = if value.is_empty() {
+                    serde_json::Value::Null
+                } else {
+                    value.into()
+                };
+                spec["hideBeforeOpen"] = placement["hide"].clone();
+                if std::env::var_os("SHADCN_SELECT_NATIVE_VISIBILITY").is_some() {
+                    spec["hideBeforeOpen"][1] = "visibility".into();
+                }
+                spec["alignItemWithTrigger"] = true.into();
+                spec["modal"] = true.into();
+                let x = placement["trigger"]["x"].as_f64().unwrap() as f32;
+                let y = placement["trigger"]["y"].as_f64().unwrap() as f32 - 24.;
+                h.case
+                    .position(absolute())
+                    .inset_left(px(x))
+                    .inset_top(px(y));
+            }
             h.case
                 .configure_with_final_focus(ctx, &theme, &spec, "light", final_focus)
         })

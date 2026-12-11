@@ -4,7 +4,7 @@ use gfx_ui::{build::InteractionHandle, layout::LayoutTree, semantics::SemanticsH
 pub(super) struct Entry<T: Clone + PartialEq + 'static> {
     pub alive: Cell<bool>,
     visible: Cell<bool>,
-    pub text: Cell<Option<crate::anchored::AnchorRect>>,
+    text: Cell<Option<(ElementId, crate::anchored::AnchorRect)>>,
     context: SelectContext<T>,
     id: ElementId,
     value: RefCell<Option<T>>,
@@ -96,10 +96,10 @@ impl<T: Clone + PartialEq + 'static> Node<T> {
     pub fn set_tab_stop(&self, visible: bool) {
         self.0.handle.set_tab_stop(visible);
     }
-    pub fn text_measured(&self, text: crate::anchored::AnchorRect) {
-        self.0.text.set(Some(text));
+    pub fn text_measured(&self, label: ElementId, painted_bounds: crate::anchored::AnchorRect) {
+        self.0.text.set(Some((label, painted_bounds)));
     }
-    pub fn text(&self) -> Option<crate::anchored::AnchorRect> {
+    pub fn text(&self) -> Option<(ElementId, crate::anchored::AnchorRect)> {
         self.0.text.get()
     }
     pub fn alive(&self) -> bool {

@@ -153,9 +153,15 @@ impl Case {
             Some("left") => Side::Left,
             _ => Side::Bottom,
         };
-        let visibility = (spec["hiddenItems"] == true)
+        let hide = &spec["hideBeforeOpen"];
+        let visibility = (spec["hiddenItems"] == true || hide.is_array())
             .then(|| hidden_items::Controls::register(ctx, self.root.id(), &id, FRUITS))
             .transpose()?;
+        if let Some(visibility) = &visibility
+            && let (Some(target), Some(property)) = (hide[0].as_str(), hide[1].as_str())
+        {
+            visibility.hide(target, property)?;
+        }
         self.select
             .set_content::<Menu, _>(ctx, theme, props, move |content, ctx, context| {
                 content.set_final_focus(final_focus.clone());
