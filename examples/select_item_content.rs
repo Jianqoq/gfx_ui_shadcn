@@ -58,6 +58,7 @@ impl Profile {
 struct Sources {
     disabled: StateCell<bool>,
     stopped: StateCell<bool>,
+    veto: StateCell<bool>,
     counts: StateCell<u32>,
 }
 
@@ -227,6 +228,14 @@ impl WidgetInit for Scene {
                 let owner = owner.clone();
                 host.push_with::<SelectItemContent, _>(move |item, ctx| {
                     item.automation_id("green");
+                    let sources = item_sources.clone();
+                    item.on_activated(ctx, move |event| {
+                        if sources.veto.get_val() {
+                            sources.counts.set(sources.counts.get_val() + 100);
+                            event.prevent_component_action();
+                        }
+                        Ok(())
+                    });
                     item.configure(
                         ctx,
                         &item_theme,
@@ -244,7 +253,11 @@ impl WidgetInit for Scene {
                 Ok(())
             },
         )?;
-        for (id, cell) in [("stop", sources.stopped), ("disable", sources.disabled)] {
+        for (id, cell) in [
+            ("stop", sources.stopped),
+            ("disable", sources.disabled),
+            ("veto", sources.veto),
+        ] {
             ctx.register_command(
                 self.id(),
                 &Command::new(id, id, move |_| {
@@ -276,7 +289,9 @@ fn compare_state(snapshot: &AutomationSnapshot, expected: &Value) {
         ))
     );
     let counts = expected["counts"].as_array().unwrap();
-    let count = counts[0].as_f64().unwrap() * 10. + counts[1].as_f64().unwrap();
+    let count = counts[0].as_f64().unwrap() * 10.
+        + counts[1].as_f64().unwrap()
+        + expected["vetoes"].as_f64().unwrap_or_default() * 100.;
     assert_eq!(
         node(snapshot, "scene").value,
         Some(AutomationValue::Number(count))
@@ -489,6 +504,14 @@ async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
     compare_state(&snapshot(&ui).await?, &reference["dragHeld"]);
     ui.mouse_up_at(destination, MouseButton::Left).await?;
     compare_state(&snapshot(&ui).await?, &reference["dragReleased"]);
+
+    reopen(&ui).await?;
+    ui.invoke_command("veto").await?;
+    click_label(&ui).await?;
+    compare_state(&snapshot(&ui).await?, &reference["vetoed"]);
+    ui.invoke_command("veto").await?;
+    click_label(&ui).await?;
+    compare_state(&snapshot(&ui).await?, &reference["afterVeto"]);
 
     verify_enter_modifiers(&ui, profile.native).await?;
     println!("Rich Select item verified for {}", profile.name());

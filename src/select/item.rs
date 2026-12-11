@@ -9,9 +9,9 @@ use crate::{
 };
 use gfx_ui::{
     Brush,
-    build::{BuildContext, Widget},
+    build::{BuildContext, Widget, WidgetEventBindings},
     elements::{DynChildren, Rect, Svg, SvgDescendantDefaults, SvgDescendantStyle, Text},
-    input::{ElementState, Key, NamedKey},
+    input::{ElementState, Key, MouseButton, NamedKey},
     interaction::{PointerDevice, component_event::ActivationSource},
     layout::StyleExt,
     macros::component,
@@ -50,6 +50,8 @@ struct Surface<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> {
     node: Option<Node<T>>,
     #[default(Bindings::default())]
     bindings: Bindings,
+    #[default(WidgetEventBindings::default())]
+    events: WidgetEventBindings,
     #[default(None)]
     data: Option<Provider>,
     #[default(None)]
@@ -77,7 +79,6 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> Surface<T, 
         self.owner.as_ref().unwrap().validate(ctx)?;
         let model = context.model()?;
         model.validate(ctx)?;
-        self.root.drop_events(ctx)?;
         self.bindings.clear();
         let flow = self.layout_direction.as_ref().unwrap().flow(&self.bindings);
         self.root.layout_direction(&flow);
@@ -111,6 +112,8 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> Surface<T, 
             .pad_left(px(6.))
             .pad_right(px(32.));
         let interaction = self.root.interaction_handle();
+        interaction.set_focus_target(true);
+        interaction.set_activation_target(true);
         interaction.set_descendant_click_activation(content.authored);
         let data = self.data.as_ref().unwrap();
         data.set_source_element(Some(match content.render {
@@ -150,22 +153,23 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> Surface<T, 
             .visible(&node.selected());
         self.indicator
             .set_pointer_events(gfx_ui::interaction::PointerEvents::None);
+        let mut events = ctx.replace_widget_event_bindings(self.root.as_ref(), &mut self.events)?;
         let n = node.clone();
-        self.root.on_activated(ctx, move |e| {
+        events.set_component_action(move |e| {
             if let Ok(m) = n.model() {
-                // Mouse gestures are resolved once by the window's physical button observer.
-                if matches!(e.event.source, ActivationSource::Pointer { .. })
-                    && (e.pointer_device() != Some(PointerDevice::Touch)
-                        || !m.view().open.get_val())
-                {
-                    return Ok(());
+                if let ActivationSource::Pointer { button, .. } = e.event.source {
+                    let eligible = e.pointer_device() == Some(PointerDevice::Touch)
+                        || m.accepts_native_item_click(&n);
+                    if button != MouseButton::Left || !eligible || !m.view().open.get_val() {
+                        return Ok(());
+                    }
                 }
                 m.choose(&n, SelectChangeReason::ItemPress, Some(e.event.source))?;
             }
             Ok(())
         });
         let n = node.clone();
-        self.root.on_focused(ctx, move |e| {
+        self.root.on_focused(&mut events, move |e| {
             n.focused().set_if_changed(true);
             if let Ok(m) = n.model()
                 && e.event.related_target != Some(e.event.id)
@@ -175,7 +179,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> Surface<T, 
             Ok(())
         });
         let n = node.clone();
-        self.root.on_blurred(ctx, move |e| {
+        self.root.on_blurred(&mut events, move |e| {
             n.focused().set_if_changed(false);
             if let Ok(m) = n.model() {
                 let next = e.focused_element();
@@ -184,7 +188,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> Surface<T, 
             Ok(())
         });
         let n = node.clone();
-        self.root.on_hovered(ctx, move |e| {
+        self.root.on_hovered(&mut events, move |e| {
             if e.pointer().device() != PointerDevice::Touch
                 && !n.disabled()
                 && let Ok(m) = n.model()
@@ -198,30 +202,32 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + 'static> Surface<T, 
         });
         let n = node.clone();
         let native_button = content.render == SelectItemRender::Button;
-        self.root.on_keyboard_input(ctx, move |e, modifiers| {
-            if e.event.state != ElementState::Pressed {
-                return Ok(());
-            }
-            if let Ok(m) = n.model() {
-                if m.handle_list_key(e, modifiers, Some(n.id()))? {
+        self.root
+            .on_keyboard_input(&mut events, move |e, modifiers| {
+                if e.event.state != ElementState::Pressed {
                     return Ok(());
                 }
-                match &e.event.logical_key {
-                    Key::Named(key @ (NamedKey::Enter | NamedKey::Space))
-                        if *key == NamedKey::Space
-                            || super::accepts_enter(native_button, modifiers) =>
-                    {
-                        m.choose(
-                            &n,
-                            SelectChangeReason::ItemPress,
-                            Some(gfx_ui::interaction::component_event::ActivationSource::Keyboard),
-                        )?;
+                if let Ok(m) = n.model() {
+                    if m.handle_list_key(e, modifiers, Some(n.id()))? {
+                        return Ok(());
                     }
-                    _ => {}
+                    match &e.event.logical_key {
+                        Key::Named(key @ (NamedKey::Enter | NamedKey::Space))
+                            if *key == NamedKey::Space
+                                || super::accepts_enter(native_button, modifiers) =>
+                        {
+                            m.choose(
+                                &n,
+                                SelectChangeReason::ItemPress,
+                                Some(ActivationSource::Keyboard),
+                            )?;
+                        }
+                        _ => {}
+                    }
                 }
-            }
-            Ok(())
-        });
+                Ok(())
+            });
+        drop(events);
         let fg = super::skin::item(
             ctx,
             self.root.as_mut(),

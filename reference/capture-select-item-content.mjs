@@ -120,8 +120,17 @@ try {
       await page.mouse.up()
       const dragReleased = await state()
       assert.deepEqual(dragReleased, {value:"Banana", open:false, counts:[4,2]})
+      await reopen()
+      await page.getByTestId("veto").evaluate(node => node.click())
+      await label.click()
+      const vetoed = {...await state(), vetoes:Number(await page.getByTestId("vetoes").textContent())}
+      assert.deepEqual(vetoed, {value:"Banana", open:true, counts:[4,3], vetoes:1})
+      await page.getByTestId("veto").evaluate(node => node.click())
+      await label.click()
+      const afterVeto = {...await state(), vetoes:vetoed.vetoes}
+      assert.deepEqual(afterVeto, {value:"Green Apple", open:false, counts:[5,4], vetoes:1})
       assert.deepEqual(errors, [])
-      reports.push({style, mode, native, aligned, layout, initial, focused, selected, disabled, alignment, down, stopped, picked, dragHeld, dragReleased})
+      reports.push({style, mode, native, aligned, layout, initial, focused, selected, disabled, alignment, down, stopped, picked, dragHeld, dragReleased, vetoed, afterVeto})
       await page.close()
     }
   const files = [

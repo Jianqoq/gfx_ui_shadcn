@@ -8,8 +8,8 @@
     "reference/node_modules/@base-ui/react/select/item-text/SelectItemText.mjs": "2665186ef3e80a0f508a1ce48f663f5af97350acf559cd410fab8e907280c331",
     "reference/node_modules/@base-ui/react/internals/use-button/useButton.mjs": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533",
     "reference/select-item-content.html": "637295c7808ec316b86d9ce13254af5a469a9a8b78249e177e4a31625576e388",
-    "reference/select-item-content.tsx": "ac360538af2aeb1393aba6b7de91c909b4f2df48ee4720783186a6a0de90b06e",
-    "reference/capture-select-item-content.mjs": "9c9e572ce024f27f12156e21337d6dede4755f19aa5c127428218c1c1584462c"
+    "reference/select-item-content.tsx": "15c7cc1fba7f01f461f5ba81e755c2d396789950c15b7da290ad369d9ac327dc",
+    "reference/capture-select-item-content.mjs": "f69bbb749f22d209f14982cd49f03ae7f1797736992153f399dacb75c9579dbe"
   },
   "reports": [
     {
@@ -151,6 +151,24 @@
           4,
           2
         ]
+      },
+      "vetoed": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          4,
+          3
+        ],
+        "vetoes": 1
+      },
+      "afterVeto": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          5,
+          4
+        ],
+        "vetoes": 1
       }
     },
     {
@@ -292,6 +310,24 @@
           4,
           2
         ]
+      },
+      "vetoed": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          4,
+          3
+        ],
+        "vetoes": 1
+      },
+      "afterVeto": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          5,
+          4
+        ],
+        "vetoes": 1
       }
     },
     {
@@ -433,6 +469,24 @@
           4,
           2
         ]
+      },
+      "vetoed": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          4,
+          3
+        ],
+        "vetoes": 1
+      },
+      "afterVeto": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          5,
+          4
+        ],
+        "vetoes": 1
       }
     },
     {
@@ -574,6 +628,24 @@
           4,
           2
         ]
+      },
+      "vetoed": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          4,
+          3
+        ],
+        "vetoes": 1
+      },
+      "afterVeto": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          5,
+          4
+        ],
+        "vetoes": 1
       }
     },
     {
@@ -715,6 +787,24 @@
           4,
           2
         ]
+      },
+      "vetoed": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          4,
+          3
+        ],
+        "vetoes": 1
+      },
+      "afterVeto": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          5,
+          4
+        ],
+        "vetoes": 1
       }
     },
     {
@@ -856,6 +946,24 @@
           4,
           2
         ]
+      },
+      "vetoed": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          4,
+          3
+        ],
+        "vetoes": 1
+      },
+      "afterVeto": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          5,
+          4
+        ],
+        "vetoes": 1
       }
     },
     {
@@ -997,6 +1105,24 @@
           4,
           2
         ]
+      },
+      "vetoed": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          4,
+          3
+        ],
+        "vetoes": 1
+      },
+      "afterVeto": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          5,
+          4
+        ],
+        "vetoes": 1
       }
     },
     {
@@ -1138,6 +1264,24 @@
           4,
           2
         ]
+      },
+      "vetoed": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          4,
+          3
+        ],
+        "vetoes": 1
+      },
+      "afterVeto": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          5,
+          4
+        ],
+        "vetoes": 1
       }
     },
     {
@@ -1279,6 +1423,24 @@
           4,
           2
         ]
+      },
+      "vetoed": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          4,
+          3
+        ],
+        "vetoes": 1
+      },
+      "afterVeto": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          5,
+          4
+        ],
+        "vetoes": 1
       }
     },
     {
@@ -1420,6 +1582,24 @@
           4,
           2
         ]
+      },
+      "vetoed": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          4,
+          3
+        ],
+        "vetoes": 1
+      },
+      "afterVeto": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          5,
+          4
+        ],
+        "vetoes": 1
       }
     },
     {
@@ -1561,6 +1741,24 @@
           4,
           2
         ]
+      },
+      "vetoed": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          4,
+          3
+        ],
+        "vetoes": 1
+      },
+      "afterVeto": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          5,
+          4
+        ],
+        "vetoes": 1
       }
     },
     {
@@ -1702,6 +1900,24 @@
           4,
           2
         ]
+      },
+      "vetoed": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          4,
+          3
+        ],
+        "vetoes": 1
+      },
+      "afterVeto": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          5,
+          4
+        ],
+        "vetoes": 1
       }
     },
     {
@@ -1843,6 +2059,24 @@
           4,
           2
         ]
+      },
+      "vetoed": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          4,
+          3
+        ],
+        "vetoes": 1
+      },
+      "afterVeto": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          5,
+          4
+        ],
+        "vetoes": 1
       }
     },
     {
@@ -1984,6 +2218,24 @@
           4,
           2
         ]
+      },
+      "vetoed": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          4,
+          3
+        ],
+        "vetoes": 1
+      },
+      "afterVeto": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          5,
+          4
+        ],
+        "vetoes": 1
       }
     },
     {
@@ -2125,6 +2377,24 @@
           4,
           2
         ]
+      },
+      "vetoed": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          4,
+          3
+        ],
+        "vetoes": 1
+      },
+      "afterVeto": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          5,
+          4
+        ],
+        "vetoes": 1
       }
     },
     {
@@ -2266,6 +2536,24 @@
           4,
           2
         ]
+      },
+      "vetoed": {
+        "value": "Banana",
+        "open": true,
+        "counts": [
+          4,
+          3
+        ],
+        "vetoes": 1
+      },
+      "afterVeto": {
+        "value": "Green Apple",
+        "open": false,
+        "counts": [
+          5,
+          4
+        ],
+        "vetoes": 1
       }
     }
   ]

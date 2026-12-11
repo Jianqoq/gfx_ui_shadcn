@@ -14,6 +14,7 @@ use std::time::Instant;
 pub(super) struct MousePress<T: Clone + PartialEq + 'static> {
     origin: Option<Weak<super::node::Entry<T>>>,
     down: Option<Weak<super::node::Entry<T>>>,
+    left_down_on_origin: bool,
     middle_autoscroll: bool,
 }
 
@@ -38,6 +39,7 @@ impl<T: Clone + PartialEq + 'static> MousePress<T> {
         Self {
             origin: origin.map(|node| Rc::downgrade(&node.0)),
             down: None,
+            left_down_on_origin: false,
             middle_autoscroll: false,
         }
     }
@@ -50,12 +52,21 @@ impl<T: Clone + PartialEq + 'static> MousePress<T> {
     }
 
     fn down(&mut self, button: MouseButton, item: Option<&Node<T>>) {
+        if button == MouseButton::Left {
+            self.left_down_on_origin = item.is_some_and(|node| Self::matches(node, &self.origin));
+        }
         // The browser's middle-button autoscroll consumes the next mouse down.
         let consumed = std::mem::take(&mut self.middle_autoscroll);
         self.middle_autoscroll = !consumed && button == MouseButton::Middle;
         self.down = item
             .filter(|_| !consumed && !self.middle_autoscroll)
             .map(|node| Rc::downgrade(&node.0));
+    }
+
+    fn accepts_native_click(&self, node: &Node<T>) -> bool {
+        self.left_down_on_origin
+            && Self::matches(node, &self.origin)
+            && Self::matches(node, &self.down)
     }
 
     fn release(
@@ -67,6 +78,8 @@ impl<T: Clone + PartialEq + 'static> MousePress<T> {
         // The native renderer captures each button separately. Chromium computes a click
         // from the most recent mouse down, and *each* mouse up retires that candidate.
         let down = self.down.take();
+        let native_route =
+            button == MouseButton::Left && std::mem::take(&mut self.left_down_on_origin);
         let node = item?;
         let origin = Self::matches(node, &self.origin);
         let primary_click = origin && button == MouseButton::Left && Self::matches(node, &down);
@@ -77,11 +90,21 @@ impl<T: Clone + PartialEq + 'static> MousePress<T> {
             id: node.id(),
             selected,
             origin,
-            primary_click,
+            // A matching captured left press already had a native click route. Even
+            // when its child stopped propagation, the raw observer must not replay it.
+            primary_click: primary_click && !native_route,
         })
     }
 }
 impl<T: Clone + PartialEq + 'static> Model<T> {
+    pub(in crate::select) fn accepts_native_item_click(&self, node: &Node<T>) -> bool {
+        self.0
+            .mouse_press
+            .borrow()
+            .as_ref()
+            .is_some_and(|press| press.accepts_native_click(node))
+    }
+
     pub fn register_pointer(&self, ctx: &mut BuildContext, id: ElementId) -> anyhow::Result<()> {
         if self
             .0

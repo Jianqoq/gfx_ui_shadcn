@@ -29,6 +29,18 @@ fn a_primary_release_requires_both_the_original_live_row_and_the_latest_down_tar
         use MouseButton::{Left, Middle, Right};
 
         let mut press = MousePress::new(Some(&original));
+        press.down(Left, Some(&original));
+        assert!(press.accepts_native_click(&original));
+        assert!(!press.accepts_native_click(&other));
+        let item = press.release(Some(&original), Left, false).unwrap();
+        assert!(item.origin);
+        assert!(
+            !item.primary_click,
+            "a stopped native click must not be replayed"
+        );
+        assert!(!press.accepts_native_click(&original));
+
+        let mut press = MousePress::new(Some(&original));
         press.down(Right, Some(&original));
         press.down(Left, Some(&other));
         assert!(
@@ -59,15 +71,30 @@ fn a_primary_release_requires_both_the_original_live_row_and_the_latest_down_tar
                 .unwrap()
                 .primary_click
         );
+        press.down(Left, Some(&original));
         press.down(Right, Some(&original));
+        assert!(press.accepts_native_click(&original));
         assert!(
-            press
+            !press
                 .release(Some(&original), Left, true)
                 .unwrap()
                 .primary_click
         );
         press.down(Left, Some(&original));
         assert!(!press.release(Some(&original), Left, true).unwrap().origin);
+
+        let mut press = MousePress::new(Some(&original));
+        press.down(Right, Some(&original));
+        press.down(Left, Some(&other));
+        press.release(Some(&original), Right, false);
+        press.down(Right, Some(&original));
+        assert!(!press.accepts_native_click(&original));
+        assert!(
+            press
+                .release(Some(&original), Left, false)
+                .unwrap()
+                .primary_click
+        );
 
         let mut press = MousePress::new(Some(&original));
         press.down(Middle, Some(&original));

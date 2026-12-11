@@ -290,7 +290,7 @@ popup rectangles and scroll offsets. Windows also checks popup identity and keyb
 A window-owned move observer runs during an active mouse sequence and uses the frontmost native
 hit and logical ancestry. Movement contributes only while the left button is held alone. Direct
 item hits use the collection map without allocating or rebuilding labels. The final release
-ends observation before application callbacks. Reconfiguration, disabled/read-only changes,
+ends observation before committing a drag selection. Reconfiguration, disabled/read-only changes,
 close, owner removal and native input cancellation retire the sequence.
 
 Opening starts the pinned 400ms accidental-release guard. Real signed vertical movement over
@@ -303,7 +303,11 @@ The renderer tracks capture separately for each physical mouse button. Base rece
 pointerdown for the sequence and Chromium resolves a click from the latest mousedown target,
 discarding that target on each mouseup. Select now follows those transitions through the
 window observer. A primary click requires the same live option at the first pointerdown,
-the latest mousedown and the release. It is consumed once, including when a popup remains open. A
+the latest mousedown and the release. When the physical left press started on that option,
+selection runs through the native click route. The observer retires the candidate once, even
+when a child stops the click and the popup stays open. The physical model still covers the
+mouse chord where Chromium's latest mousedown rearms the original option but the renderer's
+left button is captured by a different row. A
 different option can use the normal drag-release rules on any button's release. Drag tracking can
 continue while another button stays down. The trigger's separate one-shot release listener arms
 on the next frame and consumes the first eligible release after arming. When that release lands
@@ -817,11 +821,14 @@ selection gesture and its existing threshold. The trigger keeps the same
 opening capture. The pressed row is checked by registration identity, so a
 retired row or a replacement at the same native ID cannot consume its press.
 
-A matched click still follows normal child propagation. Releasing over a
-different row uses the current hit and commits only at release; capture
-cancellation discards the press. The browser captures and the sixteen DX12
-scenes exercise cross-row release from a clickable label while also retaining
-same-row propagation, cancellation, and disabled keyboard checks.
+A regression made every mouse release commit from the physical observer, bypassing the
+ordinary click route. A matched physical click now respects stop propagation on the child.
+The option's component action runs after authored activation handlers, which can call
+`prevent_component_action` to keep the popup open without selecting. Reconfiguration replaces
+only the component-owned bindings. Releasing over a different row uses the current hit and
+commits at release. Capture cancellation discards the press. The browser captures and DX12
+scenes cover the child stopping propagation, a veto on the option itself, and the subsequent
+successful click, as well as cross-row release and disabled keyboard focus.
 
 ## Windows desktop acceptance
 
@@ -938,7 +945,8 @@ listener.
   further reentrant callbacks, removed/nested
   surfaces and intermediate native raster/DPR captures under animation reversal. Basic 100ms
   entry/exit paint and close-start retained placement have source-frame and real-widget evidence.
-- Arbitrary item render roots, nullable/object values in actual windows, custom-equality
+- Arbitrary item render roots, authored root handlers on synthetic release clicks,
+  nullable/object values in actual windows, custom-equality
   interaction and transformed/DPR layout captures. Ordinary
   single/multiple selected-value removal, controlled/canceled fallback and truly empty/unavailable
   collection geometry/focus have the separate matrix above; this does not prove arbitrary rich

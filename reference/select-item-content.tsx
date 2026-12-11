@@ -22,6 +22,8 @@ function Icon({ compact = false }: { compact?: boolean }) {
 function Scene() {
   const [disabled, setDisabled] = useState(false)
   const [stopped, setStopped] = useState(false)
+  const [veto, setVeto] = useState(false)
+  const [vetoes, setVetoes] = useState(0)
   const [changes, setChanges] = useState(0)
   const [hits, setHits] = useState(0)
   const render = query.has("native") ? { nativeButton: true, render: <button /> } : {}
@@ -36,7 +38,12 @@ function Scene() {
         style={tokens}>
         <SelectItem data-testid="banana" value="b">Banana</SelectItem>
         <SelectItem data-testid="green" value="g" label="Green Apple" aria-label="Green Apple"
-          disabled={disabled} {...render}>
+          disabled={disabled} {...render} onClick={event => {
+            if (veto) {
+              setVetoes(value => value + 1)
+              event.preventBaseUIHandler()
+            }
+          }}>
           <Icon />
           <span data-testid="green-label" onClick={event => {
             setHits(value => value + 1)
@@ -49,8 +56,10 @@ function Scene() {
       </SelectContent>
     </Select>
     <button hidden data-testid="stop" onClick={() => flushSync(() => setStopped(value => !value))}>Toggle stop</button>
+    <button hidden data-testid="veto" onClick={() => flushSync(() => setVeto(value => !value))}>Toggle veto</button>
     <button hidden data-testid="disable" onClick={() => flushSync(() => setDisabled(value => !value))}>Toggle disabled</button>
     <output hidden data-testid="counts">{changes},{hits}</output>
+    <output hidden data-testid="vetoes">{vetoes}</output>
   </main>
 }
 createRoot(document.getElementById("root")!).render(<Scene />)
