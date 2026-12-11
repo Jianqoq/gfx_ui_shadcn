@@ -1,0 +1,252 @@
+[
+  {
+    "style": "nova",
+    "name": "initially-open",
+    "initialOpen": true,
+    "checkpoints": [
+      {
+        "open": null,
+        "settle": true,
+        "animating": false,
+        "popup": true,
+        "completions": [
+          true
+        ]
+      },
+      {
+        "open": false,
+        "settle": true,
+        "animating": false,
+        "popup": true,
+        "completions": [
+          true,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "reverse-close",
+    "initialOpen": false,
+    "checkpoints": [
+      {
+        "open": true,
+        "settle": true,
+        "animating": false,
+        "popup": true,
+        "completions": [
+          true
+        ]
+      },
+      {
+        "open": null,
+        "offset": 12,
+        "settle": true,
+        "animating": false,
+        "popup": true,
+        "completions": [
+          true
+        ]
+      },
+      {
+        "open": false,
+        "settle": false,
+        "animating": true,
+        "popup": true,
+        "completions": [
+          true
+        ]
+      },
+      {
+        "open": true,
+        "settle": true,
+        "animating": false,
+        "popup": true,
+        "completions": [
+          true,
+          true
+        ]
+      },
+      {
+        "open": true,
+        "settle": true,
+        "animating": false,
+        "popup": true,
+        "completions": [
+          true,
+          true
+        ]
+      },
+      {
+        "open": false,
+        "settle": true,
+        "animating": false,
+        "popup": true,
+        "completions": [
+          true,
+          true,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "reverse-open",
+    "initialOpen": false,
+    "checkpoints": [
+      {
+        "open": true,
+        "settle": false,
+        "animating": true,
+        "popup": true,
+        "completions": []
+      },
+      {
+        "open": false,
+        "settle": true,
+        "animating": false,
+        "popup": true,
+        "completions": [
+          false
+        ]
+      },
+      {
+        "open": true,
+        "settle": true,
+        "animating": false,
+        "popup": true,
+        "completions": [
+          false,
+          true
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "initially-open",
+    "initialOpen": true,
+    "checkpoints": [
+      {
+        "open": null,
+        "settle": true,
+        "animating": false,
+        "popup": true,
+        "completions": [
+          true
+        ]
+      },
+      {
+        "open": false,
+        "settle": true,
+        "animating": false,
+        "popup": true,
+        "completions": [
+          true,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "reverse-close",
+    "initialOpen": false,
+    "checkpoints": [
+      {
+        "open": true,
+        "settle": true,
+        "animating": false,
+        "popup": true,
+        "completions": [
+          true
+        ]
+      },
+      {
+        "open": null,
+        "offset": 12,
+        "settle": true,
+        "animating": false,
+        "popup": true,
+        "completions": [
+          true
+        ]
+      },
+      {
+        "open": false,
+        "settle": false,
+        "animating": true,
+        "popup": true,
+        "completions": [
+          true
+        ]
+      },
+      {
+        "open": true,
+        "settle": true,
+        "animating": false,
+        "popup": true,
+        "completions": [
+          true,
+          true
+        ]
+      },
+      {
+        "open": true,
+        "settle": true,
+        "animating": false,
+        "popup": true,
+        "completions": [
+          true,
+          true
+        ]
+      },
+      {
+        "open": false,
+        "settle": true,
+        "animating": false,
+        "popup": true,
+        "completions": [
+          true,
+          true,
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "reverse-open",
+    "initialOpen": false,
+    "checkpoints": [
+      {
+        "open": true,
+        "settle": false,
+        "animating": true,
+        "popup": true,
+        "completions": []
+      },
+      {
+        "open": false,
+        "settle": true,
+        "animating": false,
+        "popup": true,
+        "completions": [
+          false
+        ]
+      },
+      {
+        "open": true,
+        "settle": true,
+        "animating": false,
+        "popup": true,
+        "completions": [
+          false,
+          true
+        ]
+      }
+    ]
+  }
+]

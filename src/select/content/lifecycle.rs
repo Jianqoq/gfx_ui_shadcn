@@ -23,9 +23,7 @@ pub(super) struct Lifecycle<T: Clone + PartialEq + 'static> {
     scope: Cell<Option<FocusScopeOptions>>,
     suspended: Cell<bool>,
     dismiss: Cell<Option<DismissScopeOptions>>,
-    had_open: Cell<bool>,
     last_focus: Cell<Option<ElementId>>,
-    reported: Cell<Option<bool>>,
     reporter: gfx_ui::errors::FrameErrorReporter,
 }
 impl<T: Clone + PartialEq + 'static> Lifecycle<T> {
@@ -44,9 +42,7 @@ impl<T: Clone + PartialEq + 'static> Lifecycle<T> {
             scope: Cell::new(None),
             suspended: Cell::new(false),
             dismiss: Cell::new(None),
-            had_open: Cell::new(false),
             last_focus: Cell::new(None),
-            reported: Cell::new(None),
             reporter: ctx.error_reporter(),
         });
         let l = Rc::downgrade(&result);
@@ -177,7 +173,6 @@ impl<T: Clone + PartialEq + 'static> Lifecycle<T> {
                 ctx.set_dismiss_scope_pointer_targets(self.popup, trigger);
                 self.dismiss.set(Some(dismiss));
             }
-            self.had_open.set(true);
         } else {
             if self.dismiss.take().is_some() {
                 ctx.deactivate_dismiss_scope(self.popup);
@@ -278,15 +273,7 @@ impl<T: Clone + PartialEq + 'static> Lifecycle<T> {
         let Ok(model) = self.context.model() else {
             return;
         };
-        let open = model.view().open.get_val();
-        let ready = self.ready.get_val();
-        model.sample_popup_phase(self.popup, ready, progress);
-        let completed =
-            (open && ready && progress == 1.) || (!open && self.had_open.get() && progress == 0.);
-        if completed
-            && self.reported.replace(Some(open)) != Some(open)
-            && let Err(error) = model.complete(open)
-        {
+        if let Err(error) = model.sample_popup_phase(self.popup, self.ready.get_val(), progress) {
             self.reporter.report(error);
         }
     }

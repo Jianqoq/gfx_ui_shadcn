@@ -26,6 +26,20 @@ initial selected text never uses a stale member map. It does not rebuild the lis
 labels on every animation frame. Initial highlight waits for the first committed content layout,
 including lazy items and inherited visibility. Later intentional highlight clearing is preserved.
 
+### Open-change completion
+
+The existing Motion progress drives completion for each committed open-state revision of the
+mounted Popup. Previously the lifecycle compared the completed boolean with the last reported
+boolean, so reopening during an unfinished exit dropped a valid second opening completion.
+Changing the positioning properties of the same mounted Popup preserves its reported revision.
+An interrupted phase never reports the endpoint it did not reach.
+
+`node reference/check-select-completion.mjs` records initially open, reversed entry and reversed
+exit cases in both recipes. The browser runner lengthens CSS durations to hold each interrupted
+phase and finishes its running animations for settled checkpoints. The native Release regression
+replays the recorded state publications, including a repeated open value and a live offset
+reconfiguration. The 50 real Windows focus scenarios also pass with the revised completion handling.
+
 ## Navigation, geometry and presentation
 
 Arrow navigation includes disabled items, matching the pinned source's empty disabled-indices
@@ -814,12 +828,9 @@ in Nova and Vega, in light and dark mode.
   idle/hover/keyboard mutation matrix have separate source/native evidence.
 - Extended Tab/outside/Escape boundaries with removed, nested, empty and unavailable focus targets;
   resize-close and focus removal policies;
-  event completion/reentrancy, interrupted/reversed normal-positioning animations, removed/nested
-  surfaces and actual intermediate native raster/DPR captures. Basic 100ms entry/exit paint and
-  close-start retained placement now have source-frame and real-widget regression evidence.
-- CSS `visibility:hidden` preserves the layout box while suppressing paint and interaction.
-  The shared geometry test covers its measured rectangles. Native parity requires a
-  renderer visibility mode that retains layout.
+  application-controlled exit retention and unmount, further reentrant callbacks, removed/nested
+  surfaces and intermediate native raster/DPR captures under animation reversal. Basic 100ms
+  entry/exit paint and close-start retained placement have source-frame and real-widget evidence.
 - Arbitrary item render roots, nullable/object values in actual windows, custom-equality
   interaction, RTL and transformed/DPR layout/interaction captures. Ordinary
   single/multiple selected-value removal, controlled/canceled fallback and truly empty/unavailable

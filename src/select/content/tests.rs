@@ -154,6 +154,7 @@ fn check_popup_open_close_and_reversal(initially_open: bool) {
     });
 }
 
+mod completion;
 mod document_scroll;
 mod dynamic;
 mod offsets;

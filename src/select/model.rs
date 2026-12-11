@@ -64,6 +64,7 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     prepared: Cell<Option<(u64, u64, u64)>>,
     pub view: View,
     transition: Transition,
+    completed_popup: Cell<Option<(ElementId, u64)>>,
     pub active: StateCell<Option<ElementId>>,
     active_slot: Cell<Option<usize>>,
     registrations: RefCell<Vec<Weak<node::Entry<T>>>>,
@@ -159,6 +160,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             prepared: Cell::new(None),
             view: View::default(),
             transition: Transition::new(ctx, root.id(), ExitCompletion::Motion)?,
+            completed_popup: Cell::new(None),
             active: StateCell::new(None),
             active_slot: Cell::new(None),
             registrations: RefCell::default(),
@@ -340,17 +342,41 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
     pub(super) fn popup_status(&self) -> StateCell<Status> {
         self.0.transition.status()
     }
-    pub(super) fn sample_popup_phase(&self, popup: ElementId, ready: bool, progress: f32) {
-        if self.0.popup.get() != Some(popup) {
-            return;
+    pub(super) fn sample_popup_phase(
+        &self,
+        popup: ElementId,
+        ready: bool,
+        progress: f32,
+    ) -> anyhow::Result<()> {
+        let open = &self.0.view.open;
+        let active = open.get_val();
+        let revision = open.revision();
+        let status = self.0.transition.status().get_val();
+        if self.0.popup.get() != Some(popup) || status.active() != active {
+            // A Motion sample can run synchronously before the corresponding phase is published.
+            return Ok(());
         }
-        let active = self.0.view.open.get_val();
         if active && ready {
             // The root can open before its lazy Portal is ready for a native frame.
             self.0.transition.presented();
-        } else if !active && progress == 0. {
+            if progress != 1. {
+                return Ok(());
+            }
+        } else if !active && status.mounted() && progress == 0. {
             self.0.transition.finish_exit();
+        } else {
+            return Ok(());
         }
+        // One completion belongs to the mounted popup and its committed open-state revision.
+        // Reversal creates a new revision even if the value matches the last completed phase.
+        let completion = Some((popup, revision));
+        if open.revision() == revision
+            && self.0.popup.get() == Some(popup)
+            && self.0.completed_popup.replace(completion) != completion
+        {
+            self.complete(active)?;
+        }
+        Ok(())
     }
     pub fn invalidate(&self) {
         if self.0.alive.get() {

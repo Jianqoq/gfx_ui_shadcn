@@ -14,7 +14,15 @@ const theme = (mode: "light" | "dark") =>
 
 function PopupPhases() {
   const [open, setOpen] = useState(params.get("initial-open") === "true")
+  const [offset, setOffset] = useState(4)
   const initial = useRef<HTMLOutputElement>(null)
+  const completion = useRef<HTMLOutputElement>(null)
+  const complete = useCallback((value: boolean) => {
+    if (completion.current) {
+      const events = JSON.parse(completion.current.value || "[]")
+      completion.current.value = JSON.stringify([...events, value])
+    }
+  }, [])
   const dark = params.get("mode") === "dark"
   const recordFirstPopup = useCallback((popup: HTMLDivElement | null) => {
     if (popup && initial.current && !initial.current.value) {
@@ -25,14 +33,20 @@ function PopupPhases() {
   }, [])
   useLayoutEffect(() => {
     const change = (event: Event) => flushSync(() => setOpen((event as CustomEvent<boolean>).detail))
+    const reposition = (event: Event) => flushSync(() => setOffset((event as CustomEvent<number>).detail))
     document.addEventListener("select-fixture-open", change)
-    return () => document.removeEventListener("select-fixture-open", change)
+    document.addEventListener("select-fixture-offset", reposition)
+    return () => {
+      document.removeEventListener("select-fixture-open", change)
+      document.removeEventListener("select-fixture-offset", reposition)
+    }
   }, [])
   return <main className={`style-${style}${dark ? " dark" : ""}`} style={{...theme(dark ? "dark" : "light"), padding: 48}}>
     <output data-testid="initial-popup-phase" hidden ref={initial} />
-    <Select defaultValue="apple" modal={false} open={open} onOpenChange={setOpen}>
+    <output data-testid="select-completions" hidden ref={completion} />
+    <Select defaultValue="apple" modal={false} open={open} onOpenChange={setOpen} onOpenChangeComplete={complete}>
       <SelectTrigger aria-label="Fruit"><SelectValue /></SelectTrigger>
-      <SelectContent ref={recordFirstPopup} alignItemWithTrigger={params.get("align") === "true"}>
+      <SelectContent ref={recordFirstPopup} sideOffset={offset} alignItemWithTrigger={params.get("align") === "true"}>
         <SelectItem value="apple">Apple</SelectItem>
         <SelectItem value="banana">Banana</SelectItem>
       </SelectContent>
