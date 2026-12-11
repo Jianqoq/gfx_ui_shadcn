@@ -614,6 +614,27 @@ Run the browser capture, native `selects` example with `SHADCN_CAPTURE=1`,
 `SHADCN_SELECT_REMOVAL=<case>`, `SHADCN_STYLE=nova|vega` and
 `SHADCN_SELECT_ALIGN=true|false`, then `python tools/check_select_removal_captures.py`.
 
+### Custom comparison and structured values
+
+`SelectState::with_comparison` supplies the registered option first and the selected value second.
+Previously the selection marker and multi-select toggle reversed those arguments while navigation
+used the source order. A directional comparator could focus the matching option without marking it
+selected, and activating it once more could append it alongside the stored value. Selecting or
+clearing one option now preserves unrelated selections and their submission order.
+
+On a change in the size of a previously populated registry, the multi-select maintenance check
+also compares each retained value against the previous selection in the source argument order.
+With a directional comparison this can emit one `None` callback with the same retained values.
+The proposal still respects the existing controlled and cancelable transaction.
+
+Run `node reference/capture-select-value-comparison.mjs` to regenerate the official Chromium
+fixture. Run the Windows `select_value_comparison` example with `SHADCN_STYLE=nova|vega`,
+`SHADCN_SELECT_MULTIPLE=0|1` and `SHADCN_SELECT_ALIGNED=0|1` to compare the native control.
+All 56 states in the eight Chromium profiles matched native Windows DX12. The scenarios cover
+selected flags, actual keyboard focus, custom text and ordered named form entries after controlled
+updates, option removal and reordering, and keyboard activation or clearing the selection. Native
+accessibility exposes an empty selection value when the Trigger paints its placeholder.
+
 ## Native accessibility, Field wiring and committed part ownership
 
 Trigger now declares a ListBox popup kind and exposes the current List as its controlled target

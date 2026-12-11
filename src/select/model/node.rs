@@ -122,7 +122,7 @@ impl<T: Clone + PartialEq + 'static> Node<T> {
             .value
             .borrow()
             .as_ref()
-            .is_some_and(|v| (state.equal)(v, value))
+            .is_some_and(|item| state.matches_value(item, value))
     }
     pub fn model(&self) -> anyhow::Result<Model<T>> {
         self.0.context.model()

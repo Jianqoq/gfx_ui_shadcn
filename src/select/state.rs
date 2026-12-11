@@ -113,6 +113,7 @@ impl<T: Clone + PartialEq + 'static> SelectState<T> {
         self.manual_unmount = true;
         self
     }
+    /// Compare the registered item first and the selected value second, as in Base UI.
     pub fn with_comparison(mut self, equal: impl Fn(&T, &T) -> bool + 'static) -> Self {
         self.equal = Rc::new(equal);
         self
@@ -133,20 +134,23 @@ impl<T: Clone + PartialEq + 'static> SelectState<T> {
     pub(super) fn available(&self) -> bool {
         !self.disabled.get_val() && !self.read_only.get_val()
     }
-    pub(super) fn selected(&self, value: &T) -> bool {
+    pub(super) fn matches_value(&self, item: &T, selected: &T) -> bool {
+        (self.equal)(item, selected)
+    }
+    pub(super) fn selected(&self, item: &T) -> bool {
         self.value
             .get_ref()
             .values()
             .iter()
-            .any(|v| (self.equal)(v, value))
+            .any(|selected| self.matches_value(item, selected))
     }
     pub(super) fn choosing(&self, value: T) -> SelectSelection<T> {
         match self.value.get_ref().clone() {
             SelectSelection::Single(_) => SelectSelection::Single(Some(value)),
             SelectSelection::Multiple(mut values) => {
-                if values.iter().any(|v| (self.equal)(v, &value)) {
-                    values.retain(|v| !(self.equal)(v, &value));
-                } else {
+                let previous_len = values.len();
+                values.retain(|selected| !self.matches_value(&value, selected));
+                if values.len() == previous_len {
                     values.push(value);
                 }
                 SelectSelection::Multiple(values)
@@ -301,6 +305,46 @@ mod tests {
                 "a".to_owned(),
                 "c".to_owned()
             ])
+        );
+    }
+    #[test]
+    fn custom_comparison_receives_the_registered_item_before_the_selected_projection() {
+        #[derive(Clone, Debug, PartialEq)]
+        struct Value {
+            item: bool,
+            key: &'static str,
+        }
+        let item = Value {
+            item: true,
+            key: "b",
+        };
+        let projected = Value {
+            item: false,
+            key: "b",
+        };
+        let other = Value {
+            item: false,
+            key: "a",
+        };
+        let comparison = |item: &Value, selected: &Value| item.item && item.key == selected.key;
+        let label = |value: &Value| value.key.to_owned();
+        let single = SelectState::with_serializers(
+            SelectSelection::Single(Some(projected.clone())),
+            label,
+            label,
+        )
+        .with_comparison(comparison);
+        assert!(single.selected(&item));
+        let multiple = SelectState::with_serializers(
+            SelectSelection::Multiple(vec![projected.clone(), other.clone(), projected]),
+            label,
+            label,
+        )
+        .with_comparison(comparison);
+        assert!(multiple.selected(&item));
+        assert_eq!(
+            multiple.choosing(item),
+            SelectSelection::Multiple(vec![other])
         );
     }
     #[test]

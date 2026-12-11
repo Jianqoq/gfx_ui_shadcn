@@ -1,0 +1,1739 @@
+{
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/select.tsx": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110",
+    "reference/node_modules/@base-ui/react/internals/itemEquality.mjs": "984cd7ad7645de5ee4e264efba1e38f0542cd77f4ae0235c85064ad6c598554c",
+    "reference/node_modules/@base-ui/react/select/root/SelectRoot.mjs": "429df16cc1e048dd6192c41abc0fb09623d376a02a0d92ef48fea08d2370a37d",
+    "reference/node_modules/@base-ui/react/select/item/SelectItem.mjs": "b15df0bdb48ce1b88ffa8e7e41dfd389c5c28f6fd61c3af6018254abf71b722a",
+    "reference/node_modules/@base-ui/react/select/positioner/SelectPositioner.mjs": "1035560d45471f05d42029a54ff27ad965b1bb7ff328ec7b4cc5ddcbb9245036",
+    "reference/select-value-comparison.html": "551b1d48968718707ce93255e887bedf473b238006b2bdc0340e837f8bf2cee2",
+    "reference/select-value-comparison.tsx": "ac90e4cabfe2e792bb1511707b640c4567d41c884790ca06f05710a194939d7b",
+    "reference/capture-select-value-comparison.mjs": "a3af53be0ca98f5dd0ac2e4afcaed165e485974c0ce2ca93e277d95d573154a5"
+  },
+  "reports": [
+    {
+      "style": "nova",
+      "multiple": false,
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": {
+            "key": "b",
+            "item": false
+          },
+          "events": [],
+          "open": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Stored B",
+          "submitted": [
+            "stored:b"
+          ]
+        },
+        "open": {
+          "value": {
+            "key": "b",
+            "item": false
+          },
+          "events": [],
+          "open": true,
+          "focused": "b",
+          "selected": [
+            "b"
+          ],
+          "order": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "display": "Stored B",
+          "submitted": [
+            "stored:b"
+          ]
+        },
+        "publish": {
+          "value": {
+            "key": "c",
+            "item": false
+          },
+          "events": [],
+          "open": true,
+          "focused": "b",
+          "selected": [
+            "c"
+          ],
+          "order": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "display": "Stored C",
+          "submitted": [
+            "stored:c"
+          ]
+        },
+        "reorder": {
+          "value": {
+            "key": "c",
+            "item": false
+          },
+          "events": [],
+          "open": true,
+          "focused": "c",
+          "selected": [
+            "c"
+          ],
+          "order": [
+            "c",
+            "a",
+            "b",
+            "d"
+          ],
+          "display": "Stored C",
+          "submitted": [
+            "stored:c"
+          ]
+        },
+        "choose-b": {
+          "value": {
+            "key": "b",
+            "item": true
+          },
+          "events": [
+            {
+              "value": {
+                "key": "b",
+                "item": true
+              },
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Option B",
+          "submitted": [
+            "option:b"
+          ]
+        },
+        "clear": {
+          "value": null,
+          "events": [
+            {
+              "value": {
+                "key": "b",
+                "item": true
+              },
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Choose",
+          "submitted": [
+            ""
+          ]
+        },
+        "open-empty": {
+          "value": null,
+          "events": [
+            {
+              "value": {
+                "key": "b",
+                "item": true
+              },
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "focused": "c",
+          "selected": [],
+          "order": [
+            "c",
+            "a",
+            "b",
+            "d"
+          ],
+          "display": "Choose",
+          "submitted": [
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "multiple": false,
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": {
+            "key": "b",
+            "item": false
+          },
+          "events": [],
+          "open": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Stored B",
+          "submitted": [
+            "stored:b"
+          ]
+        },
+        "open": {
+          "value": {
+            "key": "b",
+            "item": false
+          },
+          "events": [],
+          "open": true,
+          "focused": "b",
+          "selected": [
+            "b"
+          ],
+          "order": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "display": "Stored B",
+          "submitted": [
+            "stored:b"
+          ]
+        },
+        "publish": {
+          "value": {
+            "key": "c",
+            "item": false
+          },
+          "events": [],
+          "open": true,
+          "focused": "b",
+          "selected": [
+            "c"
+          ],
+          "order": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "display": "Stored C",
+          "submitted": [
+            "stored:c"
+          ]
+        },
+        "reorder": {
+          "value": {
+            "key": "c",
+            "item": false
+          },
+          "events": [],
+          "open": true,
+          "focused": "c",
+          "selected": [
+            "c"
+          ],
+          "order": [
+            "c",
+            "a",
+            "b",
+            "d"
+          ],
+          "display": "Stored C",
+          "submitted": [
+            "stored:c"
+          ]
+        },
+        "choose-b": {
+          "value": {
+            "key": "b",
+            "item": true
+          },
+          "events": [
+            {
+              "value": {
+                "key": "b",
+                "item": true
+              },
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Option B",
+          "submitted": [
+            "option:b"
+          ]
+        },
+        "clear": {
+          "value": null,
+          "events": [
+            {
+              "value": {
+                "key": "b",
+                "item": true
+              },
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Choose",
+          "submitted": [
+            ""
+          ]
+        },
+        "open-empty": {
+          "value": null,
+          "events": [
+            {
+              "value": {
+                "key": "b",
+                "item": true
+              },
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "focused": "c",
+          "selected": [],
+          "order": [
+            "c",
+            "a",
+            "b",
+            "d"
+          ],
+          "display": "Choose",
+          "submitted": [
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "multiple": true,
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": [
+            {
+              "key": "a",
+              "item": false
+            },
+            {
+              "key": "b",
+              "item": false
+            }
+          ],
+          "events": [],
+          "open": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Stored A, Stored B",
+          "submitted": [
+            "stored:a",
+            "stored:b"
+          ]
+        },
+        "open": {
+          "value": [
+            {
+              "key": "a",
+              "item": false
+            },
+            {
+              "key": "b",
+              "item": false
+            }
+          ],
+          "events": [],
+          "open": true,
+          "focused": "b",
+          "selected": [
+            "a",
+            "b"
+          ],
+          "order": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "display": "Stored A, Stored B",
+          "submitted": [
+            "stored:a",
+            "stored:b"
+          ]
+        },
+        "remove-unselected": {
+          "value": [
+            {
+              "key": "a",
+              "item": false
+            },
+            {
+              "key": "b",
+              "item": false
+            }
+          ],
+          "events": [
+            {
+              "value": [
+                {
+                  "key": "a",
+                  "item": false
+                },
+                {
+                  "key": "b",
+                  "item": false
+                }
+              ],
+              "reason": "none"
+            }
+          ],
+          "open": true,
+          "focused": "b",
+          "selected": [
+            "a",
+            "b"
+          ],
+          "order": [
+            "a",
+            "b",
+            "c"
+          ],
+          "display": "Stored A, Stored B",
+          "submitted": [
+            "stored:a",
+            "stored:b"
+          ]
+        },
+        "publish": {
+          "value": [
+            {
+              "key": "b",
+              "item": false
+            },
+            {
+              "key": "c",
+              "item": false
+            }
+          ],
+          "events": [
+            {
+              "value": [
+                {
+                  "key": "a",
+                  "item": false
+                },
+                {
+                  "key": "b",
+                  "item": false
+                }
+              ],
+              "reason": "none"
+            }
+          ],
+          "open": true,
+          "focused": "b",
+          "selected": [
+            "b",
+            "c"
+          ],
+          "order": [
+            "a",
+            "b",
+            "c"
+          ],
+          "display": "Stored B, Stored C",
+          "submitted": [
+            "stored:b",
+            "stored:c"
+          ]
+        },
+        "reorder": {
+          "value": [
+            {
+              "key": "b",
+              "item": false
+            },
+            {
+              "key": "c",
+              "item": false
+            }
+          ],
+          "events": [
+            {
+              "value": [
+                {
+                  "key": "a",
+                  "item": false
+                },
+                {
+                  "key": "b",
+                  "item": false
+                }
+              ],
+              "reason": "none"
+            }
+          ],
+          "open": true,
+          "focused": "c",
+          "selected": [
+            "c",
+            "b"
+          ],
+          "order": [
+            "c",
+            "a",
+            "b"
+          ],
+          "display": "Stored B, Stored C",
+          "submitted": [
+            "stored:b",
+            "stored:c"
+          ]
+        },
+        "choose-b": {
+          "value": [
+            {
+              "key": "c",
+              "item": false
+            }
+          ],
+          "events": [
+            {
+              "value": [
+                {
+                  "key": "a",
+                  "item": false
+                },
+                {
+                  "key": "b",
+                  "item": false
+                }
+              ],
+              "reason": "none"
+            },
+            {
+              "value": [
+                {
+                  "key": "c",
+                  "item": false
+                }
+              ],
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "focused": "b",
+          "selected": [
+            "c"
+          ],
+          "order": [
+            "c",
+            "a",
+            "b"
+          ],
+          "display": "Stored C",
+          "submitted": [
+            "stored:c"
+          ]
+        },
+        "choose-c": {
+          "value": [],
+          "events": [
+            {
+              "value": [
+                {
+                  "key": "a",
+                  "item": false
+                },
+                {
+                  "key": "b",
+                  "item": false
+                }
+              ],
+              "reason": "none"
+            },
+            {
+              "value": [
+                {
+                  "key": "c",
+                  "item": false
+                }
+              ],
+              "reason": "item-press"
+            },
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "focused": "c",
+          "selected": [],
+          "order": [
+            "c",
+            "a",
+            "b"
+          ],
+          "display": "Choose",
+          "submitted": []
+        }
+      }
+    },
+    {
+      "style": "nova",
+      "multiple": true,
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": [
+            {
+              "key": "a",
+              "item": false
+            },
+            {
+              "key": "b",
+              "item": false
+            }
+          ],
+          "events": [],
+          "open": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Stored A, Stored B",
+          "submitted": [
+            "stored:a",
+            "stored:b"
+          ]
+        },
+        "open": {
+          "value": [
+            {
+              "key": "a",
+              "item": false
+            },
+            {
+              "key": "b",
+              "item": false
+            }
+          ],
+          "events": [],
+          "open": true,
+          "focused": "b",
+          "selected": [
+            "a",
+            "b"
+          ],
+          "order": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "display": "Stored A, Stored B",
+          "submitted": [
+            "stored:a",
+            "stored:b"
+          ]
+        },
+        "remove-unselected": {
+          "value": [
+            {
+              "key": "a",
+              "item": false
+            },
+            {
+              "key": "b",
+              "item": false
+            }
+          ],
+          "events": [
+            {
+              "value": [
+                {
+                  "key": "a",
+                  "item": false
+                },
+                {
+                  "key": "b",
+                  "item": false
+                }
+              ],
+              "reason": "none"
+            }
+          ],
+          "open": true,
+          "focused": "b",
+          "selected": [
+            "a",
+            "b"
+          ],
+          "order": [
+            "a",
+            "b",
+            "c"
+          ],
+          "display": "Stored A, Stored B",
+          "submitted": [
+            "stored:a",
+            "stored:b"
+          ]
+        },
+        "publish": {
+          "value": [
+            {
+              "key": "b",
+              "item": false
+            },
+            {
+              "key": "c",
+              "item": false
+            }
+          ],
+          "events": [
+            {
+              "value": [
+                {
+                  "key": "a",
+                  "item": false
+                },
+                {
+                  "key": "b",
+                  "item": false
+                }
+              ],
+              "reason": "none"
+            }
+          ],
+          "open": true,
+          "focused": "b",
+          "selected": [
+            "b",
+            "c"
+          ],
+          "order": [
+            "a",
+            "b",
+            "c"
+          ],
+          "display": "Stored B, Stored C",
+          "submitted": [
+            "stored:b",
+            "stored:c"
+          ]
+        },
+        "reorder": {
+          "value": [
+            {
+              "key": "b",
+              "item": false
+            },
+            {
+              "key": "c",
+              "item": false
+            }
+          ],
+          "events": [
+            {
+              "value": [
+                {
+                  "key": "a",
+                  "item": false
+                },
+                {
+                  "key": "b",
+                  "item": false
+                }
+              ],
+              "reason": "none"
+            }
+          ],
+          "open": true,
+          "focused": "c",
+          "selected": [
+            "c",
+            "b"
+          ],
+          "order": [
+            "c",
+            "a",
+            "b"
+          ],
+          "display": "Stored B, Stored C",
+          "submitted": [
+            "stored:b",
+            "stored:c"
+          ]
+        },
+        "choose-b": {
+          "value": [
+            {
+              "key": "c",
+              "item": false
+            }
+          ],
+          "events": [
+            {
+              "value": [
+                {
+                  "key": "a",
+                  "item": false
+                },
+                {
+                  "key": "b",
+                  "item": false
+                }
+              ],
+              "reason": "none"
+            },
+            {
+              "value": [
+                {
+                  "key": "c",
+                  "item": false
+                }
+              ],
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "focused": "b",
+          "selected": [
+            "c"
+          ],
+          "order": [
+            "c",
+            "a",
+            "b"
+          ],
+          "display": "Stored C",
+          "submitted": [
+            "stored:c"
+          ]
+        },
+        "choose-c": {
+          "value": [],
+          "events": [
+            {
+              "value": [
+                {
+                  "key": "a",
+                  "item": false
+                },
+                {
+                  "key": "b",
+                  "item": false
+                }
+              ],
+              "reason": "none"
+            },
+            {
+              "value": [
+                {
+                  "key": "c",
+                  "item": false
+                }
+              ],
+              "reason": "item-press"
+            },
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "focused": "c",
+          "selected": [],
+          "order": [
+            "c",
+            "a",
+            "b"
+          ],
+          "display": "Choose",
+          "submitted": []
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "multiple": false,
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": {
+            "key": "b",
+            "item": false
+          },
+          "events": [],
+          "open": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Stored B",
+          "submitted": [
+            "stored:b"
+          ]
+        },
+        "open": {
+          "value": {
+            "key": "b",
+            "item": false
+          },
+          "events": [],
+          "open": true,
+          "focused": "b",
+          "selected": [
+            "b"
+          ],
+          "order": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "display": "Stored B",
+          "submitted": [
+            "stored:b"
+          ]
+        },
+        "publish": {
+          "value": {
+            "key": "c",
+            "item": false
+          },
+          "events": [],
+          "open": true,
+          "focused": "b",
+          "selected": [
+            "c"
+          ],
+          "order": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "display": "Stored C",
+          "submitted": [
+            "stored:c"
+          ]
+        },
+        "reorder": {
+          "value": {
+            "key": "c",
+            "item": false
+          },
+          "events": [],
+          "open": true,
+          "focused": "c",
+          "selected": [
+            "c"
+          ],
+          "order": [
+            "c",
+            "a",
+            "b",
+            "d"
+          ],
+          "display": "Stored C",
+          "submitted": [
+            "stored:c"
+          ]
+        },
+        "choose-b": {
+          "value": {
+            "key": "b",
+            "item": true
+          },
+          "events": [
+            {
+              "value": {
+                "key": "b",
+                "item": true
+              },
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Option B",
+          "submitted": [
+            "option:b"
+          ]
+        },
+        "clear": {
+          "value": null,
+          "events": [
+            {
+              "value": {
+                "key": "b",
+                "item": true
+              },
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Choose",
+          "submitted": [
+            ""
+          ]
+        },
+        "open-empty": {
+          "value": null,
+          "events": [
+            {
+              "value": {
+                "key": "b",
+                "item": true
+              },
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "focused": "c",
+          "selected": [],
+          "order": [
+            "c",
+            "a",
+            "b",
+            "d"
+          ],
+          "display": "Choose",
+          "submitted": [
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "multiple": false,
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": {
+            "key": "b",
+            "item": false
+          },
+          "events": [],
+          "open": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Stored B",
+          "submitted": [
+            "stored:b"
+          ]
+        },
+        "open": {
+          "value": {
+            "key": "b",
+            "item": false
+          },
+          "events": [],
+          "open": true,
+          "focused": "b",
+          "selected": [
+            "b"
+          ],
+          "order": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "display": "Stored B",
+          "submitted": [
+            "stored:b"
+          ]
+        },
+        "publish": {
+          "value": {
+            "key": "c",
+            "item": false
+          },
+          "events": [],
+          "open": true,
+          "focused": "b",
+          "selected": [
+            "c"
+          ],
+          "order": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "display": "Stored C",
+          "submitted": [
+            "stored:c"
+          ]
+        },
+        "reorder": {
+          "value": {
+            "key": "c",
+            "item": false
+          },
+          "events": [],
+          "open": true,
+          "focused": "c",
+          "selected": [
+            "c"
+          ],
+          "order": [
+            "c",
+            "a",
+            "b",
+            "d"
+          ],
+          "display": "Stored C",
+          "submitted": [
+            "stored:c"
+          ]
+        },
+        "choose-b": {
+          "value": {
+            "key": "b",
+            "item": true
+          },
+          "events": [
+            {
+              "value": {
+                "key": "b",
+                "item": true
+              },
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Option B",
+          "submitted": [
+            "option:b"
+          ]
+        },
+        "clear": {
+          "value": null,
+          "events": [
+            {
+              "value": {
+                "key": "b",
+                "item": true
+              },
+              "reason": "item-press"
+            }
+          ],
+          "open": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Choose",
+          "submitted": [
+            ""
+          ]
+        },
+        "open-empty": {
+          "value": null,
+          "events": [
+            {
+              "value": {
+                "key": "b",
+                "item": true
+              },
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "focused": "c",
+          "selected": [],
+          "order": [
+            "c",
+            "a",
+            "b",
+            "d"
+          ],
+          "display": "Choose",
+          "submitted": [
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "multiple": true,
+      "aligned": false,
+      "phases": {
+        "initial": {
+          "value": [
+            {
+              "key": "a",
+              "item": false
+            },
+            {
+              "key": "b",
+              "item": false
+            }
+          ],
+          "events": [],
+          "open": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Stored A, Stored B",
+          "submitted": [
+            "stored:a",
+            "stored:b"
+          ]
+        },
+        "open": {
+          "value": [
+            {
+              "key": "a",
+              "item": false
+            },
+            {
+              "key": "b",
+              "item": false
+            }
+          ],
+          "events": [],
+          "open": true,
+          "focused": "b",
+          "selected": [
+            "a",
+            "b"
+          ],
+          "order": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "display": "Stored A, Stored B",
+          "submitted": [
+            "stored:a",
+            "stored:b"
+          ]
+        },
+        "remove-unselected": {
+          "value": [
+            {
+              "key": "a",
+              "item": false
+            },
+            {
+              "key": "b",
+              "item": false
+            }
+          ],
+          "events": [
+            {
+              "value": [
+                {
+                  "key": "a",
+                  "item": false
+                },
+                {
+                  "key": "b",
+                  "item": false
+                }
+              ],
+              "reason": "none"
+            }
+          ],
+          "open": true,
+          "focused": "b",
+          "selected": [
+            "a",
+            "b"
+          ],
+          "order": [
+            "a",
+            "b",
+            "c"
+          ],
+          "display": "Stored A, Stored B",
+          "submitted": [
+            "stored:a",
+            "stored:b"
+          ]
+        },
+        "publish": {
+          "value": [
+            {
+              "key": "b",
+              "item": false
+            },
+            {
+              "key": "c",
+              "item": false
+            }
+          ],
+          "events": [
+            {
+              "value": [
+                {
+                  "key": "a",
+                  "item": false
+                },
+                {
+                  "key": "b",
+                  "item": false
+                }
+              ],
+              "reason": "none"
+            }
+          ],
+          "open": true,
+          "focused": "b",
+          "selected": [
+            "b",
+            "c"
+          ],
+          "order": [
+            "a",
+            "b",
+            "c"
+          ],
+          "display": "Stored B, Stored C",
+          "submitted": [
+            "stored:b",
+            "stored:c"
+          ]
+        },
+        "reorder": {
+          "value": [
+            {
+              "key": "b",
+              "item": false
+            },
+            {
+              "key": "c",
+              "item": false
+            }
+          ],
+          "events": [
+            {
+              "value": [
+                {
+                  "key": "a",
+                  "item": false
+                },
+                {
+                  "key": "b",
+                  "item": false
+                }
+              ],
+              "reason": "none"
+            }
+          ],
+          "open": true,
+          "focused": "c",
+          "selected": [
+            "c",
+            "b"
+          ],
+          "order": [
+            "c",
+            "a",
+            "b"
+          ],
+          "display": "Stored B, Stored C",
+          "submitted": [
+            "stored:b",
+            "stored:c"
+          ]
+        },
+        "choose-b": {
+          "value": [
+            {
+              "key": "c",
+              "item": false
+            }
+          ],
+          "events": [
+            {
+              "value": [
+                {
+                  "key": "a",
+                  "item": false
+                },
+                {
+                  "key": "b",
+                  "item": false
+                }
+              ],
+              "reason": "none"
+            },
+            {
+              "value": [
+                {
+                  "key": "c",
+                  "item": false
+                }
+              ],
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "focused": "b",
+          "selected": [
+            "c"
+          ],
+          "order": [
+            "c",
+            "a",
+            "b"
+          ],
+          "display": "Stored C",
+          "submitted": [
+            "stored:c"
+          ]
+        },
+        "choose-c": {
+          "value": [],
+          "events": [
+            {
+              "value": [
+                {
+                  "key": "a",
+                  "item": false
+                },
+                {
+                  "key": "b",
+                  "item": false
+                }
+              ],
+              "reason": "none"
+            },
+            {
+              "value": [
+                {
+                  "key": "c",
+                  "item": false
+                }
+              ],
+              "reason": "item-press"
+            },
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "focused": "c",
+          "selected": [],
+          "order": [
+            "c",
+            "a",
+            "b"
+          ],
+          "display": "Choose",
+          "submitted": []
+        }
+      }
+    },
+    {
+      "style": "vega",
+      "multiple": true,
+      "aligned": true,
+      "phases": {
+        "initial": {
+          "value": [
+            {
+              "key": "a",
+              "item": false
+            },
+            {
+              "key": "b",
+              "item": false
+            }
+          ],
+          "events": [],
+          "open": false,
+          "focused": "trigger",
+          "selected": [],
+          "order": [],
+          "display": "Stored A, Stored B",
+          "submitted": [
+            "stored:a",
+            "stored:b"
+          ]
+        },
+        "open": {
+          "value": [
+            {
+              "key": "a",
+              "item": false
+            },
+            {
+              "key": "b",
+              "item": false
+            }
+          ],
+          "events": [],
+          "open": true,
+          "focused": "b",
+          "selected": [
+            "a",
+            "b"
+          ],
+          "order": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "display": "Stored A, Stored B",
+          "submitted": [
+            "stored:a",
+            "stored:b"
+          ]
+        },
+        "remove-unselected": {
+          "value": [
+            {
+              "key": "a",
+              "item": false
+            },
+            {
+              "key": "b",
+              "item": false
+            }
+          ],
+          "events": [
+            {
+              "value": [
+                {
+                  "key": "a",
+                  "item": false
+                },
+                {
+                  "key": "b",
+                  "item": false
+                }
+              ],
+              "reason": "none"
+            }
+          ],
+          "open": true,
+          "focused": "b",
+          "selected": [
+            "a",
+            "b"
+          ],
+          "order": [
+            "a",
+            "b",
+            "c"
+          ],
+          "display": "Stored A, Stored B",
+          "submitted": [
+            "stored:a",
+            "stored:b"
+          ]
+        },
+        "publish": {
+          "value": [
+            {
+              "key": "b",
+              "item": false
+            },
+            {
+              "key": "c",
+              "item": false
+            }
+          ],
+          "events": [
+            {
+              "value": [
+                {
+                  "key": "a",
+                  "item": false
+                },
+                {
+                  "key": "b",
+                  "item": false
+                }
+              ],
+              "reason": "none"
+            }
+          ],
+          "open": true,
+          "focused": "b",
+          "selected": [
+            "b",
+            "c"
+          ],
+          "order": [
+            "a",
+            "b",
+            "c"
+          ],
+          "display": "Stored B, Stored C",
+          "submitted": [
+            "stored:b",
+            "stored:c"
+          ]
+        },
+        "reorder": {
+          "value": [
+            {
+              "key": "b",
+              "item": false
+            },
+            {
+              "key": "c",
+              "item": false
+            }
+          ],
+          "events": [
+            {
+              "value": [
+                {
+                  "key": "a",
+                  "item": false
+                },
+                {
+                  "key": "b",
+                  "item": false
+                }
+              ],
+              "reason": "none"
+            }
+          ],
+          "open": true,
+          "focused": "c",
+          "selected": [
+            "c",
+            "b"
+          ],
+          "order": [
+            "c",
+            "a",
+            "b"
+          ],
+          "display": "Stored B, Stored C",
+          "submitted": [
+            "stored:b",
+            "stored:c"
+          ]
+        },
+        "choose-b": {
+          "value": [
+            {
+              "key": "c",
+              "item": false
+            }
+          ],
+          "events": [
+            {
+              "value": [
+                {
+                  "key": "a",
+                  "item": false
+                },
+                {
+                  "key": "b",
+                  "item": false
+                }
+              ],
+              "reason": "none"
+            },
+            {
+              "value": [
+                {
+                  "key": "c",
+                  "item": false
+                }
+              ],
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "focused": "b",
+          "selected": [
+            "c"
+          ],
+          "order": [
+            "c",
+            "a",
+            "b"
+          ],
+          "display": "Stored C",
+          "submitted": [
+            "stored:c"
+          ]
+        },
+        "choose-c": {
+          "value": [],
+          "events": [
+            {
+              "value": [
+                {
+                  "key": "a",
+                  "item": false
+                },
+                {
+                  "key": "b",
+                  "item": false
+                }
+              ],
+              "reason": "none"
+            },
+            {
+              "value": [
+                {
+                  "key": "c",
+                  "item": false
+                }
+              ],
+              "reason": "item-press"
+            },
+            {
+              "value": [],
+              "reason": "item-press"
+            }
+          ],
+          "open": true,
+          "focused": "c",
+          "selected": [],
+          "order": [
+            "c",
+            "a",
+            "b"
+          ],
+          "display": "Choose",
+          "submitted": []
+        }
+      }
+    }
+  ]
+}

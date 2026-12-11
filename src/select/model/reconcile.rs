@@ -17,7 +17,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         let contains = |value: &T| {
             values
                 .iter()
-                .any(|candidate| (state.equal)(candidate, value))
+                .any(|candidate| state.matches_value(candidate, value))
         };
         let next = match current {
             SelectSelection::Single(Some(value)) if !contains(&value) => {
@@ -33,7 +33,15 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                     .filter(|value| contains(value))
                     .cloned()
                     .collect();
-                (kept.len() != values.len()).then_some(SelectSelection::Multiple(kept))
+                // Base UI also checks retained projections against the old selection. A
+                // directional comparison can require a proposal even when no entries were removed.
+                let changed = kept.len() != values.len()
+                    || kept.iter().any(|item| {
+                        !values
+                            .iter()
+                            .any(|selected| state.matches_value(item, selected))
+                    });
+                changed.then_some(SelectSelection::Multiple(kept))
             }
             _ => None,
         };

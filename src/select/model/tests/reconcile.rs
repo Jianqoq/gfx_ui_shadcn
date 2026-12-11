@@ -73,6 +73,41 @@ fn multiple_reconciliation_filters_missing_values_and_clears_the_last_values() {
     });
 }
 #[test]
+fn directional_comparison_proposes_retained_projections_once_after_a_registry_size_change() {
+    with_build_context(|ctx| {
+        let selection = SelectSelection::<String>::Multiple(vec![
+            "stored-apple".into(),
+            "stored-banana".into(),
+        ]);
+        let state = SelectState::controlled(State::new(selection.clone())).with_comparison(
+            |item, selected| selected.strip_prefix("stored-") == Some(item.as_str()),
+        );
+        let events = Rc::new(RefCell::new(Vec::new()));
+        let output = events.clone();
+        let (host, model, _nodes) = setup(
+            ctx,
+            &state,
+            SelectEvents {
+                on_value_change: Some(Rc::new(move |value, event| {
+                    output.borrow_mut().push((value.clone(), event.reason));
+                    Ok(())
+                })),
+                ..Default::default()
+            },
+        );
+        assert!(events.borrow().is_empty());
+        ctx.tree.remove_child(host.root.id(), host.d.id()).unwrap();
+        model.prepare(ctx).unwrap();
+        model.prepare(ctx).unwrap();
+        assert_eq!(*state.value.get_ref(), selection);
+        assert_eq!(
+            *events.borrow(),
+            vec![(selection, SelectChangeReason::None)]
+        );
+    });
+}
+
+#[test]
 fn controlled_and_canceled_reconciliation_propose_once_per_size_change_without_forcing_values() {
     for controlled in [false, true] {
         with_build_context(|ctx| {
