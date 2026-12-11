@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client"
 import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { THEMES } from "../upstream/themes"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./generated/components/select"
+import { NestedSelect } from "./select-nested"
 import { Selects } from "./selects"
 import "./generated/reference.css"
 
@@ -78,5 +79,6 @@ function PopupPhases() {
 }
 
 createRoot(document.getElementById("root")!).render(
-  params.has("popup-phases") ? <PopupPhases /> : <Selects style={style} theme={theme} />
+  params.has("nested") ? <NestedSelect style={style} colors={theme("light")} /> :
+    params.has("popup-phases") ? <PopupPhases /> : <Selects style={style} theme={theme} />
 )

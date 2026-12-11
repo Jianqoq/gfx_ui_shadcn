@@ -853,6 +853,33 @@ together movement, one stationary finger, contact lifting and movement by the re
 Chromium 158 and Windows DX12 both measure deltas of 45, 0, 60, 20, 0 and 36 logical pixels
 in Nova and Vega, in light and dark mode.
 
+## Nested popup input
+
+`node reference/check-select-nested.mjs` records an anchored Select in a modal Dialog and in another
+Select. The Windows `selects` example replays the same sequence with `SHADCN_CAPTURE=1`
+and `SHADCN_SELECT_NESTED` set to the named case. It compares the visible popups, expansion,
+focus, dismissal reasons and activations behind the Dialog.
+
+Nova and Vega match all 72 checkpoints in 14 Windows DX12 runs. Escape closes the top open
+layer first. A closed Select retained by its manual exit policy can still hold focus while
+Escape closes the Dialog. Explicit release instead returns focus to the inner trigger. Forward
+Tab reaches the next Dialog control and the next Tab wraps inside the Dialog. A backdrop press
+closes both layers when the inner Select permits that pointer input.
+
+The additional `dialog-quick-outside` runs reproduce one missing native callback in both styles.
+Base UI registers its one-shot document mouseup listener from a zero-delay timer in
+`SelectTrigger.onMouseDown`. If the opening release happens before registration, the next
+outside release sends `cancel-open` after the inner `outside-press` and before the Dialog's
+backdrop click. When registration precedes the opening release, that first release consumes the
+listener and the extra callback is absent. The recorder controls both orderings, and the native
+comparison keeps the fast case's original expected event sequence. Its two native runs match the
+visible state, focus and outside activation. The callback order remains a parity requirement.
+
+The native gesture currently consumes its opening-release state with the physical press. Its
+window-wide pointer-button observers deliver after scene clicks, so a later callback added there
+would arrive after the enclosing backdrop dismisses. The missing callback requires both the
+source listener lifetime and delivery before the subsequent click.
+
 ## Further parity coverage
 
 - Interaction with additional mouse buttons and cross-platform held/captured pointer ownership

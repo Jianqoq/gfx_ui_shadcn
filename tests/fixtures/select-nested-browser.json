@@ -1,0 +1,2070 @@
+[
+  {
+    "style": "nova",
+    "name": "dialog-escape",
+    "nested": "dialog",
+    "actions": [
+      {
+        "type": "click",
+        "target": "outer-trigger"
+      },
+      {
+        "type": "click",
+        "target": "inner-trigger"
+      },
+      {
+        "type": "key",
+        "key": "Escape"
+      },
+      {
+        "type": "key",
+        "key": "Escape"
+      }
+    ],
+    "checkpoints": [
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": null,
+        "events": [],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "before",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": true,
+        "outerVisible": true,
+        "innerVisible": true,
+        "focus": "inner-apple",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "inner-trigger",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": "outer-trigger",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "layer": "outer",
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "outside": 0
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "dialog-modal-select",
+    "nested": "dialog",
+    "innerModal": true,
+    "actions": [
+      {
+        "type": "click",
+        "target": "outer-trigger"
+      },
+      {
+        "type": "click",
+        "target": "inner-trigger"
+      },
+      {
+        "type": "key",
+        "key": "Escape"
+      },
+      {
+        "type": "key",
+        "key": "Escape"
+      }
+    ],
+    "checkpoints": [
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": null,
+        "events": [],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "before",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": true,
+        "outerVisible": true,
+        "innerVisible": true,
+        "focus": "inner-apple",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "inner-trigger",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": "outer-trigger",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "layer": "outer",
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "outside": 0
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "dialog-tab",
+    "nested": "dialog",
+    "actions": [
+      {
+        "type": "click",
+        "target": "outer-trigger"
+      },
+      {
+        "type": "click",
+        "target": "inner-trigger"
+      },
+      {
+        "type": "key",
+        "key": "Tab"
+      },
+      {
+        "type": "key",
+        "key": "Tab"
+      }
+    ],
+    "checkpoints": [
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": null,
+        "events": [],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "before",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": true,
+        "outerVisible": true,
+        "innerVisible": true,
+        "focus": "inner-apple",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "after",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "focus-out"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "before",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "focus-out"
+          }
+        ],
+        "outside": 0
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "dialog-outside",
+    "nested": "dialog",
+    "actions": [
+      {
+        "type": "click",
+        "target": "outer-trigger"
+      },
+      {
+        "type": "held-click",
+        "target": "inner-trigger"
+      },
+      {
+        "type": "outside"
+      },
+      {
+        "type": "outside"
+      }
+    ],
+    "checkpoints": [
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": null,
+        "events": [],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "before",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": true,
+        "outerVisible": true,
+        "innerVisible": true,
+        "focus": "inner-apple",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": "outer-trigger",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "outside-press"
+          },
+          {
+            "layer": "outer",
+            "open": false,
+            "reason": "outside-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": "outside",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "outside-press"
+          },
+          {
+            "layer": "outer",
+            "open": false,
+            "reason": "outside-press"
+          }
+        ],
+        "outside": 1
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "dialog-quick-outside",
+    "nested": "dialog",
+    "actions": [
+      {
+        "type": "click",
+        "target": "outer-trigger"
+      },
+      {
+        "type": "quick-click",
+        "target": "inner-trigger"
+      },
+      {
+        "type": "outside"
+      },
+      {
+        "type": "outside"
+      }
+    ],
+    "checkpoints": [
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": null,
+        "events": [],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "before",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": true,
+        "outerVisible": true,
+        "innerVisible": true,
+        "focus": "inner-apple",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": "outer-trigger",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "outside-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "cancel-open"
+          },
+          {
+            "layer": "outer",
+            "open": false,
+            "reason": "outside-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": "outside",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "outside-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "cancel-open"
+          },
+          {
+            "layer": "outer",
+            "open": false,
+            "reason": "outside-press"
+          }
+        ],
+        "outside": 1
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "dialog-held-escape",
+    "nested": "dialog",
+    "held": true,
+    "actions": [
+      {
+        "type": "click",
+        "target": "outer-trigger"
+      },
+      {
+        "type": "click",
+        "target": "inner-trigger"
+      },
+      {
+        "type": "key",
+        "key": "Escape"
+      },
+      {
+        "type": "key",
+        "key": "Escape"
+      }
+    ],
+    "checkpoints": [
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": null,
+        "events": [],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "before",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": true,
+        "outerVisible": true,
+        "innerVisible": true,
+        "focus": "inner-apple",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": true,
+        "focus": "inner-apple",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": "outer-trigger",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "layer": "outer",
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "outside": 0
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "dialog-held-release",
+    "nested": "dialog",
+    "held": true,
+    "actions": [
+      {
+        "type": "click",
+        "target": "outer-trigger"
+      },
+      {
+        "type": "click",
+        "target": "inner-trigger"
+      },
+      {
+        "type": "key",
+        "key": "Escape"
+      },
+      {
+        "type": "release"
+      },
+      {
+        "type": "key",
+        "key": "Escape"
+      }
+    ],
+    "checkpoints": [
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": null,
+        "events": [],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "before",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": true,
+        "outerVisible": true,
+        "innerVisible": true,
+        "focus": "inner-apple",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": true,
+        "focus": "inner-apple",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "inner-trigger",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": "outer-trigger",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "layer": "outer",
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "outside": 0
+      }
+    ]
+  },
+  {
+    "style": "nova",
+    "name": "select-escape",
+    "nested": "select",
+    "actions": [
+      {
+        "type": "click",
+        "target": "outer-trigger"
+      },
+      {
+        "type": "click",
+        "target": "inner-trigger"
+      },
+      {
+        "type": "key",
+        "key": "Escape"
+      },
+      {
+        "type": "key",
+        "key": "Escape"
+      }
+    ],
+    "checkpoints": [
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": null,
+        "events": [],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "outer-apple",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": true,
+        "outerVisible": true,
+        "innerVisible": true,
+        "focus": "inner-apple",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "inner-trigger",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": "outer-trigger",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "layer": "outer",
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "outside": 0
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "dialog-escape",
+    "nested": "dialog",
+    "actions": [
+      {
+        "type": "click",
+        "target": "outer-trigger"
+      },
+      {
+        "type": "click",
+        "target": "inner-trigger"
+      },
+      {
+        "type": "key",
+        "key": "Escape"
+      },
+      {
+        "type": "key",
+        "key": "Escape"
+      }
+    ],
+    "checkpoints": [
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": null,
+        "events": [],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "before",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": true,
+        "outerVisible": true,
+        "innerVisible": true,
+        "focus": "inner-apple",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "inner-trigger",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": "outer-trigger",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "layer": "outer",
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "outside": 0
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "dialog-modal-select",
+    "nested": "dialog",
+    "innerModal": true,
+    "actions": [
+      {
+        "type": "click",
+        "target": "outer-trigger"
+      },
+      {
+        "type": "click",
+        "target": "inner-trigger"
+      },
+      {
+        "type": "key",
+        "key": "Escape"
+      },
+      {
+        "type": "key",
+        "key": "Escape"
+      }
+    ],
+    "checkpoints": [
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": null,
+        "events": [],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "before",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": true,
+        "outerVisible": true,
+        "innerVisible": true,
+        "focus": "inner-apple",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "inner-trigger",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": "outer-trigger",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "layer": "outer",
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "outside": 0
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "dialog-tab",
+    "nested": "dialog",
+    "actions": [
+      {
+        "type": "click",
+        "target": "outer-trigger"
+      },
+      {
+        "type": "click",
+        "target": "inner-trigger"
+      },
+      {
+        "type": "key",
+        "key": "Tab"
+      },
+      {
+        "type": "key",
+        "key": "Tab"
+      }
+    ],
+    "checkpoints": [
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": null,
+        "events": [],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "before",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": true,
+        "outerVisible": true,
+        "innerVisible": true,
+        "focus": "inner-apple",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "after",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "focus-out"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "before",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "focus-out"
+          }
+        ],
+        "outside": 0
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "dialog-outside",
+    "nested": "dialog",
+    "actions": [
+      {
+        "type": "click",
+        "target": "outer-trigger"
+      },
+      {
+        "type": "held-click",
+        "target": "inner-trigger"
+      },
+      {
+        "type": "outside"
+      },
+      {
+        "type": "outside"
+      }
+    ],
+    "checkpoints": [
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": null,
+        "events": [],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "before",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": true,
+        "outerVisible": true,
+        "innerVisible": true,
+        "focus": "inner-apple",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": "outer-trigger",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "outside-press"
+          },
+          {
+            "layer": "outer",
+            "open": false,
+            "reason": "outside-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": "outside",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "outside-press"
+          },
+          {
+            "layer": "outer",
+            "open": false,
+            "reason": "outside-press"
+          }
+        ],
+        "outside": 1
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "dialog-quick-outside",
+    "nested": "dialog",
+    "actions": [
+      {
+        "type": "click",
+        "target": "outer-trigger"
+      },
+      {
+        "type": "quick-click",
+        "target": "inner-trigger"
+      },
+      {
+        "type": "outside"
+      },
+      {
+        "type": "outside"
+      }
+    ],
+    "checkpoints": [
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": null,
+        "events": [],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "before",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": true,
+        "outerVisible": true,
+        "innerVisible": true,
+        "focus": "inner-apple",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": "outer-trigger",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "outside-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "cancel-open"
+          },
+          {
+            "layer": "outer",
+            "open": false,
+            "reason": "outside-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": "outside",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "outside-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "cancel-open"
+          },
+          {
+            "layer": "outer",
+            "open": false,
+            "reason": "outside-press"
+          }
+        ],
+        "outside": 1
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "dialog-held-escape",
+    "nested": "dialog",
+    "held": true,
+    "actions": [
+      {
+        "type": "click",
+        "target": "outer-trigger"
+      },
+      {
+        "type": "click",
+        "target": "inner-trigger"
+      },
+      {
+        "type": "key",
+        "key": "Escape"
+      },
+      {
+        "type": "key",
+        "key": "Escape"
+      }
+    ],
+    "checkpoints": [
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": null,
+        "events": [],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "before",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": true,
+        "outerVisible": true,
+        "innerVisible": true,
+        "focus": "inner-apple",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": true,
+        "focus": "inner-apple",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": "outer-trigger",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "layer": "outer",
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "outside": 0
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "dialog-held-release",
+    "nested": "dialog",
+    "held": true,
+    "actions": [
+      {
+        "type": "click",
+        "target": "outer-trigger"
+      },
+      {
+        "type": "click",
+        "target": "inner-trigger"
+      },
+      {
+        "type": "key",
+        "key": "Escape"
+      },
+      {
+        "type": "release"
+      },
+      {
+        "type": "key",
+        "key": "Escape"
+      }
+    ],
+    "checkpoints": [
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": null,
+        "events": [],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "before",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": true,
+        "outerVisible": true,
+        "innerVisible": true,
+        "focus": "inner-apple",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": true,
+        "focus": "inner-apple",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "inner-trigger",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": "outer-trigger",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "layer": "outer",
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "outside": 0
+      }
+    ]
+  },
+  {
+    "style": "vega",
+    "name": "select-escape",
+    "nested": "select",
+    "actions": [
+      {
+        "type": "click",
+        "target": "outer-trigger"
+      },
+      {
+        "type": "click",
+        "target": "inner-trigger"
+      },
+      {
+        "type": "key",
+        "key": "Escape"
+      },
+      {
+        "type": "key",
+        "key": "Escape"
+      }
+    ],
+    "checkpoints": [
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": null,
+        "events": [],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "outer-apple",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": true,
+        "outerVisible": true,
+        "innerVisible": true,
+        "focus": "inner-apple",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": true,
+        "innerExpanded": false,
+        "outerVisible": true,
+        "innerVisible": false,
+        "focus": "inner-trigger",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "outside": 0
+      },
+      {
+        "outerExpanded": false,
+        "innerExpanded": null,
+        "outerVisible": false,
+        "innerVisible": false,
+        "focus": "outer-trigger",
+        "events": [
+          {
+            "layer": "outer",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": true,
+            "reason": "trigger-press"
+          },
+          {
+            "layer": "inner",
+            "open": false,
+            "reason": "escape-key"
+          },
+          {
+            "layer": "outer",
+            "open": false,
+            "reason": "escape-key"
+          }
+        ],
+        "outside": 0
+      }
+    ]
+  }
+]

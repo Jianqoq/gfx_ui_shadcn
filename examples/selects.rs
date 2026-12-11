@@ -27,6 +27,8 @@ mod frames;
 mod hidden_items;
 #[path = "selects/manual_unmount.rs"]
 mod manual_unmount;
+#[path = "selects/nested.rs"]
+mod nested;
 #[path = "selects/pointer.rs"]
 mod pointer;
 #[path = "selects/popup.rs"]
@@ -64,6 +66,8 @@ impl WidgetInit for Scene {
         }
         let populate = if manual_unmount::enabled() {
             manual_unmount::populate
+        } else if nested::enabled() {
+            nested::populate
         } else if std::env::var_os("SHADCN_SELECT_FORM").is_some() {
             form_fixture::populate
         } else if std::env::var_os("SHADCN_SELECT_ACCESSIBILITY").is_some() {
@@ -137,6 +141,8 @@ fn main() -> anyhow::Result<()> {
             1,
             if manual_unmount::enabled() {
                 manual_unmount::scenario(style)
+            } else if nested::enabled() {
+                nested::scenario(style)
             } else if anchor_capture::enabled() {
                 anchor_capture::scenario(style)
             } else if std::env::var_os("SHADCN_SELECT_FORM").is_some() {
