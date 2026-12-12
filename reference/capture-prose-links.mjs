@@ -22,10 +22,15 @@ try {
   await page.keyboard.press("Enter");assert.equal(await status.textContent(),"#docs · 1");
   await page.keyboard.press("Tab");assert.equal(await next.evaluate(n=>n===document.activeElement),true);
   await page.keyboard.press("Enter");assert.equal(await status.textContent(),"../next · 2");
-  const original=await doc.elementHandle();await page.getByTestId("light-toggle").click();assert.equal(await doc.getAttribute("href"),null);
+  const original=await doc.elementHandle();
+  await original.evaluate(node=>node.addEventListener("click", event=>event.preventDefault(), {once:true}));
+  await page.getByTestId("light-toggle").click();assert.equal(await doc.getAttribute("href"),null);
   assert.equal(await original.evaluate(n=>n.isConnected),true);
   await page.getByTestId("light-trigger").focus();await page.keyboard.press("Tab");assert.equal(await next.evaluate(n=>n===document.activeElement),true);
   await page.getByTestId("light-toggle").click();assert.equal(await doc.getAttribute("href"),"#docs");
+  await doc.focus();
+  await page.keyboard.press("Enter");assert.equal(await status.textContent(),"../next · 2");
+  await page.keyboard.press("Enter");assert.equal(await status.textContent(),"#docs · 3");
   await page.getByTestId("light-trigger").click();await page.waitForTimeout(260);assert.equal(await doc.count(),0);
   await page.getByTestId("light-trigger").click();await page.waitForTimeout(260);assert.equal(await status.textContent(),"Ready");
   assert.equal(await original.evaluate(n=>n.isConnected),false);

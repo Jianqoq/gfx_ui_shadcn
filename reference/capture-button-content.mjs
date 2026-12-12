@@ -188,9 +188,27 @@ try {
     assert.deepEqual([blur.translate, outside.translate, releasedOutside.translate],
       ["0px 1px", "0px 1px", "none"])
     assert.deepEqual([blur.focused, outside.clicks, releasedOutside.clicks], [false, 2, 2])
+    // A buttonVariants anchor keeps link defaults. A canceled click is still
+    // observable, but must leave the document at the original destination.
+    const navigation = []
+    for (const gesture of ["Enter", "click"]) {
+      await anchor.focus()
+      await anchor.evaluate(node => {
+        history.replaceState(null, "", location.pathname + location.search)
+        node.addEventListener("click", event => event.preventDefault(), { once: true })
+      })
+      for (const prevented of [true, false]) {
+        if (gesture === "Enter") await page.keyboard.press(gesture)
+        else await anchor.click()
+        const { clicks, hash } = await anchorState()
+        assert.equal(clicks, navigation.length + 3)
+        assert.equal(hash, prevented ? "" : "#destination")
+        navigation.push({ gesture, prevented, hash })
+      }
+    }
     assert.deepEqual(errors, [])
     const link = { tab, spaceDown, spaceUp, enterDown, enterUp, pointerDown, pointerUp,
-      blur, outside, releasedOutside, idleBorder, focusedBorder, idleOuterShadow }
+      blur, outside, releasedOutside, idleBorder, focusedBorder, idleOuterShadow, navigation }
     reports.push({ style, mode, initial, live, pointer, stopped, link, keys: { click, down, up, disabled, focused, disabledHeld } })
     await page.close()
   }

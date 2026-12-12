@@ -109,6 +109,29 @@ fn configure_button(
     button.automation_id(name);
     if name == "link" {
         let link_clicks = sources.link_clicks.clone();
+        let cancel = StateCell::new(false);
+        let once = cancel.clone();
+        ctx.register_command(
+            button.id(),
+            &Command::new(
+                "cancel-next-navigation",
+                "Cancel next navigation",
+                move |_| {
+                    once.set(true);
+                    Ok(())
+                },
+            ),
+        )?;
+        button.on_activated(ctx, move |event| {
+            if cancel.get_val() {
+                cancel.set(false);
+                event.prevent_default();
+            } else {
+                // A plain anchor has no component action. Its default still runs.
+                event.prevent_component_action();
+            }
+            Ok(())
+        });
         button.configure_link(
             ctx,
             theme,
@@ -496,6 +519,27 @@ async fn verify_link(ui: &UiAutomation, reference: &Value) -> anyhow::Result<()>
     check(&snapshot(ui).await?, "outside");
     ui.mouse_up_at(outside, MouseButton::Left).await?;
     check(&snapshot(ui).await?, "releasedOutside");
+    let mut navigations = reference["releasedOutside"]["clicks"].as_f64().unwrap();
+    for step in reference["navigation"].as_array().unwrap() {
+        ui.find_by_id("link").await?.focus().await?;
+        if step["prevented"] == true {
+            ui.invoke_command("cancel-next-navigation").await?;
+        }
+        if step["gesture"] == "Enter" {
+            ui.press_key(Key::Named(NamedKey::Enter)).await?;
+        } else {
+            ui.click(center, MouseButton::Left).await?;
+        }
+        if step["hash"] == "#destination" {
+            navigations += 1.;
+        }
+        let link = ui.find_by_id("link").await?.snapshot().await?;
+        assert_eq!(
+            link.value,
+            Some(AutomationValue::Number(navigations)),
+            "{step}"
+        );
+    }
     Ok(())
 }
 

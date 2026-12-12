@@ -4,7 +4,12 @@ import {Button} from "./generated/components/button";
 function Body({mode}) {
   const [active,setActive]=React.useState(true);
   const [status,setStatus]=React.useState("Ready");const count=React.useRef(0);
-  const navigate=(event)=>{event.preventDefault();count.current++;setStatus(`${event.currentTarget.getAttribute("href")} · ${count.current}`)};
+  const navigate=(event)=>{
+    if (event.defaultPrevented) return;
+    event.preventDefault();
+    count.current++;
+    setStatus(`${event.currentTarget.getAttribute("href")} · ${count.current}`);
+  };
   return <div style={{display:"flex",flexDirection:"column",alignItems:"flex-start",gap:12,color:"var(--muted-foreground)"}}>
     <a data-testid={`${mode}-doc`} href={active?"#docs":undefined} onClick={active?navigate:undefined}>Read documentation</a>
     <a data-testid={`${mode}-placeholder`}>Placeholder anchor</a>

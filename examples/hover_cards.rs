@@ -216,6 +216,27 @@ fn scenario() -> AutomationScenario {
                     expected
                 );
             }
+            if matches!(kind, "default" | "placeholder") {
+                let before = ui.semantics_snapshot().await?;
+                let count = value(&before, "navigation").unwrap().parse::<u32>()?;
+                let trigger = ui.find_by_id("trigger").await?;
+                if kind == "default" {
+                    trigger.focus().await?;
+                }
+                ui.invoke_command("veto-trigger").await?;
+                for expected in [count, count + 1] {
+                    if kind == "placeholder" {
+                        trigger.click().await?;
+                    } else {
+                        ui.press_key(Key::Named(NamedKey::Enter)).await?;
+                    }
+                    let tree = ui.semantics_snapshot().await?;
+                    assert_eq!(
+                        value(&tree, "navigation").unwrap().parse::<u32>()?,
+                        expected
+                    );
+                }
+            }
             Ok(())
         }
     })

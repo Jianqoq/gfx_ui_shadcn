@@ -9,17 +9,17 @@ use crate::{
     theme::Theme,
 };
 use gfx_ui::{
-    build::{BuildContext, Widget},
+    build::{BuildContext, Widget, WidgetEventBindings, WidgetEventWriter},
     elements::{GeometryHandle, Rect, Text},
     input::CursorIcon,
-    interaction::{ActivationKeys, component_event::Activated},
+    interaction::component_event::Activated,
     layout::LayoutTreeScope,
     macros::component,
     scene::event_ctx::EventCtx,
     semantics::SemanticRole,
     var::StateCell,
 };
-use std::{cell::Cell, rc::Rc};
+use std::rc::Rc;
 
 #[derive(Clone, Copy, Default)]
 pub struct TextLinkProps<'a> {
@@ -59,6 +59,8 @@ pub struct TextLink {
     geometry: Option<GeometryHandle>,
     #[default(Bindings::default())]
     bindings: Bindings,
+    #[default(WidgetEventBindings::default())]
+    events: WidgetEventBindings,
     #[default(Control::default())]
     control: Control,
     #[default(StateCell::new(false))]
@@ -108,31 +110,39 @@ impl TextLink {
         props: TextLinkProps<'_>,
         events: TextLinkEvents,
     ) -> gfx_ui::errors::Result<()> {
-        self.validate(ctx)?;
-        if let Some(context) = context {
-            context.validate(ctx)?;
-        }
         if props.href.is_some() != events.on_activate.is_some() {
             return Err(anyhow::anyhow!(
                 "TextLink needs both a destination and navigation handler, or neither"
             )
             .into());
         }
-        ctx.validate_owner(self.id())?;
+        let mut registration =
+            self.configure_anchor(ctx, theme, context, props, &StateCell::new(false))?;
+        if let (Some(href), Some(navigate)) = (props.href, events.on_activate) {
+            let href = href.to_owned();
+            registration.set_activation_default(move |event| navigate(&href, event));
+        }
+        Ok(())
+    }
+
+    // A composed popup owns a component action, whereas a standalone link owns navigation.
+    // Replace only the anchor's bindings so the caller's handlers can veto either phase.
+    pub(crate) fn configure_anchor<'a>(
+        &mut self,
+        ctx: &'a mut BuildContext,
+        theme: &Theme,
+        context: Option<&ProseContext>,
+        props: TextLinkProps<'_>,
+        disabled: &StateCell<bool>,
+    ) -> gfx_ui::errors::Result<WidgetEventWriter<'a>> {
+        self.validate(ctx)?;
+        if let Some(context) = context {
+            context.validate(ctx)?;
+        }
+        ctx.validate_widget_owner(self.root.as_ref())?;
         self.bindings.clear();
-        self.root.drop_events(ctx)?;
         self.context = context.cloned();
         self.prepared = None;
-        let current = Rc::new(Cell::new(true));
-        let retire = current.clone();
-        self.bindings.on_retire(move || retire.set(false));
-        self.control.install_with_keys(
-            self.root.as_mut(),
-            ctx,
-            &self.bindings,
-            &StateCell::new(false),
-            ActivationKeys::Enter,
-        );
         self.label.text(props.label.to_owned());
         let actionable = props.href.is_some();
         self.bind_skin(ctx, theme, actionable)?;
@@ -140,37 +150,35 @@ impl TextLink {
         // default name explicitly so its visible label is never an unnamed native Link.
         self.root
             .accessible_name(props.accessible_name.unwrap_or(props.label));
-        match (props.href, events.on_activate) {
-            (Some(href), Some(handler)) => {
-                self.root
-                    .semantic_role(SemanticRole::Link)
-                    .semantic_url(href);
-                self.root.cursor_icon(CursorIcon::Pointer);
-                let href = href.to_owned();
-                self.root.on_activated(ctx, move |event| {
-                    if current.get() {
-                        handler(&href, event)?;
-                    }
-                    Ok(())
-                });
-            }
-            _ => {
-                self.root.semantic_role(SemanticRole::Label);
-                self.root.semantics_handle().clear_url();
-                self.root.clear_cursor_icon();
-            }
+        if let Some(href) = props.href {
+            self.root
+                .semantic_role(SemanticRole::Link)
+                .semantic_url(href)
+                .cursor_icon(CursorIcon::Pointer);
+        } else {
+            self.root.semantic_role(SemanticRole::Label);
+            self.root.semantics_handle().clear_url();
+            self.root.clear_cursor_icon();
         }
+        ctx.provide_text_selection_host(
+            self.id(),
+            actionable.then_some(gfx_ui::elements::TextSelectionHost::Link),
+        )?;
+        let mut registration =
+            ctx.replace_widget_event_bindings(self.root.as_ref(), &mut self.events)?;
+        self.control.install_link(
+            self.root.as_mut(),
+            &mut registration,
+            &self.bindings,
+            disabled,
+        );
         // Focus handlers and a former configuration can install capabilities. Reset both policies
         // explicitly so a placeholder still hovers but has no stale Tab/native/default action.
         self.root
             .interaction_handle()
             .set_activation_target(actionable);
         self.root.interaction_handle().set_focus_target(actionable);
-        ctx.provide_text_selection_host(
-            self.id(),
-            actionable.then_some(gfx_ui::elements::TextSelectionHost::Link),
-        )?;
-        Ok(())
+        Ok(registration)
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.validate(ctx)?;

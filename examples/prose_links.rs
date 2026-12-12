@@ -10,6 +10,7 @@ use gfx_ui_shadcn::{
         self,
         app::{AppRunner, Window, WindowConfig, WindowFlags},
         build::{BuildContext, Widget, WidgetInit},
+        command::Command,
         elements::{Rect, Text},
         input::{Key, NamedKey},
         layout::StyleExt,
@@ -92,6 +93,28 @@ impl Body {
             }),
         )?;
         self.doc.root.automation_id(format!("{prefix}-doc"));
+        let veto = StateCell::new(false);
+        let cancel = veto.clone();
+        ctx.register_command(
+            self.id(),
+            &Command::new(
+                format!("{prefix}-veto"),
+                "Cancel next navigation",
+                move |_| {
+                    cancel.set(true);
+                    Ok(())
+                },
+            ),
+        )?;
+        self.doc.on_activated(ctx, move |event| {
+            if veto.get_val() {
+                veto.set(false);
+                event.prevent_default();
+            } else {
+                event.prevent_component_action();
+            }
+            Ok(())
+        });
         self.placeholder
             .root
             .automation_id(format!("{prefix}-placeholder"));
@@ -394,6 +417,7 @@ fn main() -> anyhow::Result<()> {
                             .as_deref(),
                         Some("../next · 2")
                     );
+                    ui.invoke_command("light-veto").await?;
                     ui.find_by_id("light-toggle").await?.click().await?;
                     ui.wait_until_idle(Duration::from_secs(2)).await?;
                     let snapshot = ui.semantics_snapshot().await?;
@@ -417,6 +441,20 @@ fn main() -> anyhow::Result<()> {
                             .id,
                         original
                     );
+                    ui.find_by_id("light-doc").await?.focus().await?;
+                    for expected in ["../next · 2", "#docs · 3"] {
+                        ui.press_key(Key::Named(NamedKey::Enter)).await?;
+                        ui.wait_until_idle(Duration::from_secs(2)).await?;
+                        assert_eq!(
+                            ui.find_by_id("light-status")
+                                .await?
+                                .snapshot()
+                                .await?
+                                .name
+                                .as_deref(),
+                            Some(expected)
+                        );
+                    }
                     ui.find_by_id("light-trigger").await?.click().await?;
                     ui.wait_until_idle(Duration::from_secs(2)).await?;
                     assert!(

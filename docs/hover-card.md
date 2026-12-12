@@ -28,6 +28,12 @@ href still forwards pointer clicks while remaining outside keyboard focus order.
 focus observer must not promote that placeholder into a focus target. A failed actual-window
 comparison and public regression exposed both the lost click and unwanted focus before repair.
 
+The trigger callback is a component action. The [shared TextLink binding](prose.md#retained-link-activation)
+preserves handlers the application installs before configuring a trigger. The Windows
+`hover_cards` example checks a veto followed by an accepted Enter on a link and the
+same pair of pointer actions on a placeholder. Canceling the native navigation default
+alone leaves the trigger callback available.
+
 PreviewCard uses a 600ms entry delay, not a hover rest timer: pointer movement inside the link must
 not restart opening. Close delay defaults to 300ms. Re-entering a hover close or switching active
 triggers can open immediately, retaining the same child/body state. Clicking a reference follows

@@ -5,7 +5,7 @@
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
     "reference/node_modules/@base-ui/react/internals/use-button/useButton.mjs": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533",
-    "reference/capture-button-content.mjs": "ffe6912ea1abebed694935b2e4677aee16ecd70fef57e778b7595d4deb170358",
+    "reference/capture-button-content.mjs": "35fd0926feaa9e0d864bfe1620616a4b977a764879933483ece84723804d4d05",
     "reference/button-content.html": "15a738c40fb4bc3f0ca98540bffbe6ad7dc8b7e11192e3cfeddc5a59c069c2fa",
     "reference/button-content.tsx": "3301fe506c3ac15b89a303bae81aed3f079626e712dd013a8916fa532c506414"
   },
@@ -621,6 +621,28 @@
           255,
           255,
           255
+        ],
+        "navigation": [
+          {
+            "gesture": "Enter",
+            "prevented": true,
+            "hash": ""
+          },
+          {
+            "gesture": "Enter",
+            "prevented": false,
+            "hash": "#destination"
+          },
+          {
+            "gesture": "click",
+            "prevented": true,
+            "hash": ""
+          },
+          {
+            "gesture": "click",
+            "prevented": false,
+            "hash": "#destination"
+          }
         ]
       },
       "keys": {
@@ -1243,6 +1265,28 @@
           10,
           10,
           255
+        ],
+        "navigation": [
+          {
+            "gesture": "Enter",
+            "prevented": true,
+            "hash": ""
+          },
+          {
+            "gesture": "Enter",
+            "prevented": false,
+            "hash": "#destination"
+          },
+          {
+            "gesture": "click",
+            "prevented": true,
+            "hash": ""
+          },
+          {
+            "gesture": "click",
+            "prevented": false,
+            "hash": "#destination"
+          }
         ]
       },
       "keys": {
@@ -1865,6 +1909,28 @@
           254,
           254,
           255
+        ],
+        "navigation": [
+          {
+            "gesture": "Enter",
+            "prevented": true,
+            "hash": ""
+          },
+          {
+            "gesture": "Enter",
+            "prevented": false,
+            "hash": "#destination"
+          },
+          {
+            "gesture": "click",
+            "prevented": true,
+            "hash": ""
+          },
+          {
+            "gesture": "click",
+            "prevented": false,
+            "hash": "#destination"
+          }
         ]
       },
       "keys": {
@@ -2487,6 +2553,28 @@
           10,
           10,
           255
+        ],
+        "navigation": [
+          {
+            "gesture": "Enter",
+            "prevented": true,
+            "hash": ""
+          },
+          {
+            "gesture": "Enter",
+            "prevented": false,
+            "hash": "#destination"
+          },
+          {
+            "gesture": "click",
+            "prevented": true,
+            "hash": ""
+          },
+          {
+            "gesture": "click",
+            "prevented": false,
+            "hash": "#destination"
+          }
         ]
       },
       "keys": {

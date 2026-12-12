@@ -1,7 +1,7 @@
 //! Direct authored children on the Button's painted flex surface.
 use super::{
-    Appearance, ButtonEvents, ButtonProps, ButtonSize, ButtonStyle, ButtonStyleHandle,
-    ButtonVariant, skin,
+    Appearance, ButtonEvents, ButtonProps, ButtonRenderLink, ButtonSize, ButtonStyle,
+    ButtonStyleHandle, ButtonVariant, skin,
 };
 use crate::{
     button_group::{ButtonGroupItem, ButtonGroupMember},
@@ -131,7 +131,7 @@ impl<W: ButtonContentSurface> ButtonContent<W> {
         props: ButtonLinkProps<'_>,
         navigate: impl Fn(&str, &mut EventCtx<Activated>) -> anyhow::Result<()> + 'static,
     ) -> gfx_ui::errors::Result<()> {
-        let destination = props.href.to_owned();
+        let link = ButtonRenderLink::new(props.href, navigate);
         self.configure_action(
             ctx,
             theme,
@@ -144,10 +144,7 @@ impl<W: ButtonContentSurface> ButtonContent<W> {
                 native_button: false,
                 ..Default::default()
             },
-            skin::Action::Link {
-                href: props.href,
-                events: ButtonEvents::new(move |event| navigate(&destination, event)),
-            },
+            skin::Action::Link(&link),
         )
     }
 
@@ -163,7 +160,7 @@ impl<W: ButtonContentSurface> ButtonContent<W> {
         }
         let group = match &action {
             skin::Action::Button(_) => self.group.as_ref(),
-            skin::Action::Link { .. } | skin::Action::RenderLink { .. } => None,
+            skin::Action::Link(_) | skin::Action::RenderLink { .. } => None,
         };
         let skin = self.skin.as_mut().unwrap();
         let authored = self.authored.as_mut().unwrap();

@@ -75,11 +75,8 @@ impl Handlers<'_> {
         let interaction = root.interaction_handle();
         interaction.set_focus_target(true);
         interaction.set_activation_target(true);
-        registration.set_component_action(move |event| {
-            if let Some(callback) = &self.events.on_activate {
-                callback(event)?;
-            }
-            Ok(())
-        });
+        if let Some(callback) = self.events.on_activate {
+            registration.set_component_action(move |event| callback(event));
+        }
     }
 }

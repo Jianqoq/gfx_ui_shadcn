@@ -9,6 +9,7 @@ use gfx_ui::{
     macros::component,
     testing::{settled_semantic_snapshot, with_build_context},
 };
+use std::cell::Cell;
 #[component(hierarchy:root {link})]
 struct Surface {
     #[child]
@@ -149,6 +150,38 @@ fn destinations_and_placeholders_reconfigure_the_same_native_node_without_stale_
         assert!(restored.focusable && restored.invokable);
     });
 }
+#[test]
+fn retargeting_a_text_link_preserves_authored_handlers_on_the_same_root() {
+    with_build_context(|ctx| {
+        let mut link = TextLink::build(ctx).unwrap();
+        let theme = Theme::default();
+        let retained = Rc::new(());
+        let owner = retained.clone();
+        link.on_activated(ctx, move |_| {
+            let _ = &owner;
+            Ok(())
+        });
+        link.on_hovered(ctx, |_| Ok(()));
+        let hover = ctx.hovered_scope(link.id());
+        for href in [Some("#one"), None, Some(""), Some("#two")] {
+            link.configure(
+                ctx,
+                &theme,
+                None,
+                props(href),
+                href.map(|_| events()).unwrap_or_default(),
+            )
+            .unwrap();
+            assert_eq!(
+                Rc::strong_count(&retained),
+                2,
+                "lost authored activation at {href:?}"
+            );
+            assert!(hover.is_alive(), "lost authored hover at {href:?}");
+        }
+    });
+}
+
 #[test]
 fn a_failed_configuration_preserves_the_current_route_and_callback_resources() {
     struct Resource(Rc<Cell<bool>>);

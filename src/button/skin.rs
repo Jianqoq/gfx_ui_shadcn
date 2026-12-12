@@ -52,10 +52,7 @@ pub(super) struct Setup<'a> {
 
 pub(super) enum Action<'a> {
     Button(ButtonEvents),
-    Link {
-        href: &'a str,
-        events: ButtonEvents,
-    },
+    Link(&'a ButtonRenderLink<'a>),
     RenderLink {
         link: &'a ButtonRenderLink<'a>,
         events: ButtonEvents,
@@ -186,12 +183,12 @@ impl Skin {
             .map(|s| s.metrics_dependencies())
             .unwrap_or_default();
         let color_style = style.clone();
-        let bare_link = matches!(action, Action::Link { .. });
-        let rendered_link = match &action {
-            Action::RenderLink { link, .. } => Some(*link),
-            _ => None,
+        let bare_link = matches!(action, Action::Link(_));
+        let destination = match &action {
+            Action::Link(link) | Action::RenderLink { link, .. } => Some(*link),
+            Action::Button(_) => None,
         };
-        let link = bare_link || rendered_link.is_some();
+        let link = destination.is_some();
         let form =
             (!link && props.native_button && props.form.button_type != super::ButtonType::Button)
                 .then_some(props.form);
@@ -344,31 +341,28 @@ impl Skin {
             },
         );
         part.bind_scope_source(scope.as_state());
+        root.semantic_role(if bare_link {
+            SemanticRole::Link
+        } else {
+            SemanticRole::Button
+        });
+        if let Some(target) = destination {
+            root.semantic_url(target.href);
+            let semantics = root.semantics_handle();
+            self.bindings.on_retire(move || semantics.clear_url());
+        }
+        // buttonVariants on an anchor supplies only CSS. Navigation belongs to the
+        // same cancelable default as a rendered anchor, independent of Button actions.
         let events = match action {
-            Action::Button(events) => {
-                root.semantic_role(SemanticRole::Button);
-                events
-            }
-            Action::Link { href, events } => {
-                root.semantic_role(SemanticRole::Link).semantic_url(href);
-                let semantics = root.semantics_handle();
-                self.bindings.on_retire(move || semantics.clear_url());
-                events
-            }
-            Action::RenderLink { link, events } => {
-                root.semantic_role(SemanticRole::Button)
-                    .semantic_url(link.href);
-                let semantics = root.semantics_handle();
-                self.bindings.on_retire(move || semantics.clear_url());
-                events
-            }
+            Action::Link(_) => ButtonEvents::default(),
+            Action::Button(events) | Action::RenderLink { events, .. } => events,
         };
         let handlers = events::Handlers {
             control: &self.control,
             bindings: &self.bindings,
             availability: &availability,
             bare_link,
-            rendered_link: rendered_link.is_some(),
+            rendered_link: link && !bare_link,
             composite: toolbar_focusable.is_some(),
             keys: props.activation_keys,
             focus: actual_focus.clone(),
@@ -379,7 +373,7 @@ impl Skin {
         {
             let mut writer = ctx.replace_widget_event_bindings(root, &mut self.events)?;
             handlers.install(root, &mut writer);
-            if let Some(link) = rendered_link {
+            if let Some(link) = destination {
                 let href = link.href.to_owned();
                 let navigate = link.navigate.clone();
                 writer.set_activation_default(move |event| {

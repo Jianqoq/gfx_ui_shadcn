@@ -6,6 +6,7 @@ use gfx_ui_shadcn::{
     gfx_ui::{
         self,
         build::{BuildContext, Widget},
+        command::Command,
         elements::{Rect, Text},
         layout::StyleExt,
         macros::component,
@@ -164,6 +165,29 @@ impl Scene {
             },
         )?;
         let navigation = Rc::new(Cell::new(0));
+        // The application can cancel the popup action on an ordinary link or
+        // a placeholder. Canceling just the link default leaves the action intact.
+        let veto = StateCell::new(false);
+        let arm = veto.clone();
+        ctx.register_command(
+            self.id(),
+            &Command::new(
+                "veto-trigger",
+                "Suppress the next trigger action",
+                move |_| {
+                    arm.set(true);
+                    Ok(())
+                },
+            ),
+        )?;
+        self.trigger.on_activated(ctx, move |event| {
+            event.prevent_default();
+            if veto.get_val() {
+                veto.set(false);
+                event.prevent_component_action();
+            }
+            Ok(())
+        });
         for (trigger, id, label, x, y) in [
             (&mut self.trigger, "trigger", "Preview A", 100.0, 80.0),
             (&mut self.second, "second", "Preview B", 700.0, 520.0),

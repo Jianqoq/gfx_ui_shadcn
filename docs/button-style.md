@@ -280,6 +280,14 @@ link. Link roots publish their source anchor identity without the data-slot
 declaration added by Button. Input Group add-ons use that source tag for their
 direct-child selector, so an anchor does not receive a button's negative margin.
 
+The plain anchor originally ran navigation as a Button callback. That allowed
+`prevent_component_action()` to block the destination and bypassed
+`prevent_default()`. Both plain and Button-rendered anchors now register
+navigation as a native default. A caller can cancel that default in
+`on_activated` without suppressing observation of the click. The paired
+`button_content` example checks canceled and accepted Enter and pointer
+activations against the resulting Chromium fragment.
+
 The Chromium reference applies the pinned buttonVariants helper to a literal
 anchor. The DX12 example checks its layout, Tab order, link role, URL, Enter,
 Space, pointer translation and callback dispatch in both styles and modes. The

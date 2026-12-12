@@ -6,6 +6,57 @@ use crate::{
 use gfx_ui::{props::RectShadow, testing::with_build_context};
 
 #[test]
+fn a_retained_anchor_replaces_only_the_current_popup_action() {
+    use crate::prose::{TextLink, TextLinkProps};
+    use gfx_ui::testing::settled_semantic_snapshot;
+
+    with_build_context(|ctx| {
+        let mut link = TextLink::build(ctx).unwrap();
+        let theme = Theme::default();
+        let disabled = StateCell::new(false);
+        link.automation_id("anchor");
+        let authored = Rc::new(());
+        let keep = authored.clone();
+        link.on_activated(ctx, move |_| {
+            let _ = &keep;
+            Ok(())
+        });
+        let mut previous = std::rc::Weak::new();
+        for href in [None, Some("#archive"), None, Some("")] {
+            let current = Rc::new(());
+            let active = Rc::downgrade(&current);
+            link.configure_action(
+                ctx,
+                &theme,
+                TextLinkProps {
+                    label: "Archive",
+                    href,
+                    ..Default::default()
+                },
+                DialogActionState {
+                    disabled: &disabled,
+                    expanded: None,
+                    has_popup: false,
+                },
+                ButtonEvents::new(move |_| {
+                    let _ = &current;
+                    Ok(())
+                }),
+            )
+            .unwrap();
+            assert!(previous.upgrade().is_none(), "old popup callback survived");
+            assert!(active.upgrade().is_some());
+            assert_eq!(Rc::strong_count(&authored), 2, "lost caller's callback");
+            previous = active;
+            let tree = settled_semantic_snapshot(link.as_mut(), ctx, (240., 80.)).unwrap();
+            let node = tree.unique_node_by_automation_id("anchor").unwrap();
+            assert_eq!(node.focusable, href.is_some());
+            assert_eq!(node.url.as_deref(), href);
+        }
+    });
+}
+
+#[test]
 fn authored_content_keeps_dialog_state_on_the_button_across_reconfiguration() {
     use crate::dialog::{Dialog, DialogTrigger};
     use gfx_ui::testing::settled_semantic_snapshot;

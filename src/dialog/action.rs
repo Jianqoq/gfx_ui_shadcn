@@ -375,29 +375,11 @@ impl DialogAction for crate::prose::TextLink {
         state: DialogActionState<'_>,
         events: ButtonEvents,
     ) -> gfx_ui::errors::Result<()> {
-        let callback = events.on_activate;
-        let placeholder = callback.clone();
-        let navigation = if props.href.is_some() {
-            crate::prose::TextLinkEvents::new(move |_, e| {
-                if let Some(callback) = &callback {
-                    callback(e)?;
-                }
-                Ok(())
-            })
-        } else {
-            crate::prose::TextLinkEvents::default()
-        };
-        self.configure(ctx, theme, None, props, navigation)?;
-        if props.href.is_none() {
-            // An <a> placeholder still receives ordinary clicks, but is neither a link nor a
-            // keyboard focus target. Keep that distinction when adapting semantic activation.
-            self.root.on_activated(ctx, move |e| {
-                if let Some(callback) = &placeholder {
-                    callback(e)?;
-                }
-                Ok(())
-            });
-            self.root.interaction_handle().set_focus_target(false);
+        let mut registration = self.configure_anchor(ctx, theme, None, props, state.disabled)?;
+        if let Some(callback) = events.on_activate {
+            // An anchor without href can take a pointer action without becoming a Tab stop.
+            self.root.interaction_handle().set_activation_target(true);
+            registration.set_component_action(move |event| callback(event));
         }
         if let Some(expanded) = state.expanded {
             self.root.semantic_expanded(expanded);

@@ -67,13 +67,27 @@ Only Enter activates a link; Space does not. Pointer and native/programmatic act
 same host handler and propagate errors. The native auto-focus cue uses a device-fitted 2px stroke
 around the source 1px offset path, while layout/Text remain fractional. A failed-first actual
 pixel comparison caught an incorrectly thin, antialiased 1px cue. The fix changes the cue paint
-policy, not Taffy coordinates or the link's measured box. Old configuration callbacks carry an
-owned retirement guard and cannot navigate after replacement/removal/window teardown.
+policy, not Taffy coordinates or the link's measured box.
+
+### Retained link activation
+
+Reconfiguring a standalone `TextLink` used to drop every event on its root. This removed
+application callbacks even on first setup and let a later navigation bypass the caller's
+veto. The anchor now replaces only its own scoped handlers. An authored `on_activated`
+handler can call `prevent_default()` to suppress host navigation for one activation.
+`prevent_component_action()` leaves the navigation default available.
+
+Dialog and passive popup actions use the same anchor setup and register their action in
+the component phase. An authored handler can veto that action with
+`prevent_component_action()`. An anchor without a destination can still receive the
+popup's pointer action while staying outside the Tab order. Rebinding to a new action
+releases the prior callback, including when switching between a placeholder and an empty
+destination. The widget keeps its identity and its independently registered observers.
 
 `reference/prose-links.tsx` composes the pinned official Accordion and Button with native browser
 anchors, including a non-navigable placeholder and descender-heavy text. Browser and native
-scenarios verify Enter/Space, Tab skipping, href/placeholder changes without remounting and a
-fresh local counter after Accordion close/reopen. `compare_prose_links.py` compares 28 actual
+scenarios verify Enter/Space, Tab skipping, cancellation after an href/placeholder round trip
+and a fresh local counter after Accordion close/reopen. `compare_prose_links.py` compares 28 actual
 boxes, 16 underline bars, hover colors and the source auto-focus bands across light/dark Nova/Vega.
 The default-name regression failed first: raw native Text does not imply browser name-from-content.
 The component now publishes its name explicitly; the scene's output also declares its native Status.
