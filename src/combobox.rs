@@ -26,7 +26,10 @@ pub use content::{
     Position, PositionOffsets, Side,
 };
 pub use input::{ComboboxInput, ComboboxInputProps};
-pub use item::{ComboboxItem, ComboboxItemProps};
+pub use item::{
+    ComboboxItem, ComboboxItemContent, ComboboxItemProps, ComboboxItemRootProps, ComboboxItemState,
+    ComboboxItemStyleContext, ComboboxItemSurface, ComboboxItemWithRoot,
+};
 pub use root::Combobox;
 pub use row::ComboboxRow;
 mod groups;

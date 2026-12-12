@@ -71,6 +71,30 @@ were reviewed visually; this is not a full per-pixel raster comparison.
 
 ![Official browser final state](screenshots/browser-combobox-nova-light-selected.png)
 
+## Authored option roots
+
+`ComboboxItemWithRoot<R, T>` uses a caller-owned widget as the actual option.
+`ComboboxItemContent<T>` provides the same retained content with a Rect root.
+Both use the stock option recipe and the existing registered collection.
+`configure_rendered` exposes the option's live disabled, selected and highlighted
+state for bound styles and lets the caller supply native children. The option
+publishes source data on its own root. Caller attributes can override these
+values without changing selection or accessibility state.
+
+Reconfiguring an option used to erase every event handler on its root. The option
+now replaces only its own handlers. Authored pointer activation runs before the
+selection action and can decline it. The editor keeps focus. Keyboard activation
+remains a parity gap. Base UI invokes the active option's click handler on Enter.
+The native editor still commits that option directly, bypassing the authored handler.
+The authored paint surface must share the root's native identity. A mismatched
+surface rolls back construction.
+
+Run `node reference/capture-combobox-item.mjs` to capture the pinned browser
+comparison. The DX12 `combobox_item` example uses `SHADCN_CAPTURE=1` to replay
+hover, a vetoed pointer press and a succeeding selection in both styles and
+palettes. It checks the actual option's role, retained identity, marker geometry,
+render state, callback count and editor focus.
+
 ## Search data
 
 Base's default filter uses `Intl.Collator` search/primary sensitivity with punctuation
@@ -345,6 +369,12 @@ reference and exact native executable hashes are retained in
 [the comparison witness](combobox-trigger-comparison.json). This is reduced-motion acceptance;
 full form integration, arbitrary render composition, broader modal/inline behavior, fractional DPI,
 raster/system colors and native platform assistive operations still require verification.
+
+Replaying the 184 native states on `82591f87` and with authored option roots produced
+identical states. Both builds differed from Chromium when clearing after disabling an
+external-editor Combobox, tabbing out, and resuming closed typeahead after Escape in
+the popup-editor Combobox. Recapturing with Chromium 158 reproduced the reference
+interaction states.
 
 ![Native popup input](screenshots/native-combobox-trigger-nova-light-popup-keyboard-open.png)
 
