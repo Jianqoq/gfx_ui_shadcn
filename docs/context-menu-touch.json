@@ -1,5 +1,5 @@
 {
-  "executable": "1dd062cb2b966640d4b785207e97d25c098fc7ce7fa848c9ecc3dd6187bbd8ed",
+  "executable": "0e67d21caf17059911261881bbc321d74476c5ecaa807a826d0be1519389a00f",
   "scenes": [
     {
       "profile": "nova-light-ltr",
@@ -171,16 +171,17 @@
     }
   ],
   "sources": {
-    "Cargo.lock": "27cce7e39bdec16d35e614728860094724d4d17728539e6a55836e84127fb7d1",
-    "Cargo.toml": "9c7a72c6bc1ecb86ad73685ee155a3e5ea042a39900a3c2a075523e5954a2250",
+    "Cargo.lock": "ef67150c4c0999980d439b6e1c1f1b82aed3fa0008b920d70c81c50a0babc8b9",
+    "Cargo.toml": "b540ee04ec7490a2083f6ab2992e9f63a81d42407fb9e70328972eb6b7674eb5",
     "examples/context_menu.rs": "3e0575d9a5faeb3f2a66ffd3c23ebe9c72a830710e11095d85f5063d5d7ae837",
-    "examples/context_menu/scene.rs": "4d6e665c686fb47a80a12fbccbcccd24a5f36cc78e830003609a7d775e31b33f",
-    "reference/capture-context-menu.mjs": "fdbf4a29b3651f9436dd4807160a8b5b7d3f8e7d844730e2db9ae97efd806cbc",
-    "src/context_menu.rs": "f7fe6928917433d22d8f2cb689cdb8a3bd2e0e901ce0659469ff38d5a9c9ff93",
-    "src/context_menu/trigger.rs": "3a74fa4f9a0b988f2ca6c247ebcb70bdfcb30b3e6ec6712efcfee1775d3f7a9f",
+    "examples/context_menu/scene.rs": "02da0dc5afd497cb7239d74b137b54e6f22b6cb965fca013d93c49cd0bbd10fd",
+    "reference/capture-context-menu.mjs": "8d5f97ba13a67f8e9b3a87bf5f92859044ebe416e7dfce978e69a60a0b4771df",
+    "src/context_menu.rs": "a35017ad1acd61f84d7a32d16036c0a8b7d3725b617dbca0ff4ebd811b023809",
+    "src/context_menu/trigger.rs": "baa04cdfaf4fd1c9ff5744008f4dea0163538ceb49f4d4e649c56933464e1b66",
+    "src/context_menu/trigger/keyboard.rs": "b03f4bb6b40dd5180afa53360c76c8d2d1708eba96464c449ee60dc3cb1a93db",
     "src/context_menu/trigger/touch.rs": "9348f7e51267f4a012a28a00e7253c7ca083700b3ef1fed47925b2edb4e23615",
-    "tools/capture_context_menu_touch.ps1": "c63f5d279b499646aa45ee0dca1445aff70341e9449da17e4f11c08d6cf10c87",
-    "tools/windows_touch.cs": "6bc968ab47d2f794deb84a1603de94e0363dc428fc7b2c40a558d6e2760dea43",
+    "tools/capture_context_menu_touch.ps1": "ad5ef37e367c0a9bb97dd9583650964e70110a36f9090651e082690b8ace2fa4",
+    "tools/windows_touch.cs": "82822c77c3dac837ff3c6556b9e541292727bd70336a5fb05ea7436564c259a9",
     "upstream/base/context-menu.tsx": "e4359306eb2242681388aa1b3a541de49dce46c375db1593f8d3362f6bb023ca"
   }
 }

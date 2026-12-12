@@ -16,6 +16,12 @@ async fn key(ui: &UiAutomation, name: NamedKey) -> anyhow::Result<()> {
     ui.press_key(Key::Named(name)).await?;
     Ok(())
 }
+async fn chord(ui: &UiAutomation, name: NamedKey, modifiers: ModifiersState) -> anyhow::Result<()> {
+    ui.set_modifiers(modifiers).await?;
+    let result = key(ui, name).await;
+    ui.set_modifiers(ModifiersState::empty()).await?;
+    result
+}
 async fn record(
     ui: &UiAutomation,
     phases: &mut Vec<Value>,
@@ -45,7 +51,12 @@ async fn record(
         "phase": phase, "focus": focus, "nodes": nodes,
         "events": &*EVENTS.lock().expect("context menu journal"),
     }));
-    if case.direction == Direction::Ltr && matches!(phase, "right-open" | "submenu" | "edge-open") {
+    if case.direction == Direction::Ltr
+        && matches!(
+            phase,
+            "right-open" | "submenu" | "edge-open" | "child-shift-f10"
+        )
+    {
         ui.screenshot_full().await?.save(format!(
             "artifacts/native-context-menu-{}-{}-{phase}.png",
             case.style, case.mode
@@ -110,23 +121,66 @@ async fn exercise(ui: &UiAutomation, case: &Case, phases: &mut Vec<Value>) -> an
     key(ui, NamedKey::Escape).await?;
     record(ui, phases, case, "edge-escape").await?;
     zone.focus().await?;
-    ui.set_modifiers(ModifiersState::SHIFT).await?;
-    let shift_f10 = key(ui, NamedKey::F10).await;
-    ui.set_modifiers(ModifiersState::empty()).await?;
-    shift_f10?;
+    chord(ui, NamedKey::F10, ModifiersState::SHIFT).await?;
+    ui.wait_for_id("menu").focused(true).await?;
     record(ui, phases, case, "keyboard").await?;
     key(ui, NamedKey::Escape).await?;
     ui.wait_for_id_absent("menu").await?;
     zone.focus().await?;
     key(ui, NamedKey::ContextMenu).await?;
+    ui.wait_for_id("menu").focused(true).await?;
     record(ui, phases, case, "context-key").await?;
     key(ui, NamedKey::Escape).await?;
     ui.wait_for_id_absent("menu").await?;
+    for (target, phase) in [
+        ((440., 350.), "drag-outside"),
+        (EDGE, "drag-between-regions"),
+    ] {
+        ui.mouse_down_at(POINT, MouseButton::Right).await?;
+        ui.move_mouse(target).await?;
+        ui.mouse_up(MouseButton::Right).await?;
+        record(ui, phases, case, phase).await?;
+    }
+    let copy = ui.wait_for_id("copy").visible().await?;
+    copy.hover().await?;
+    ui.mouse_down_at(
+        copy.snapshot().await?.bounds.center().unwrap(),
+        MouseButton::Right,
+    )
+    .await?;
+    ui.find_by_id("delete").await?.hover().await?;
+    ui.mouse_up(MouseButton::Right).await?;
+    record(ui, phases, case, "right-drag-across-rows").await?;
+    key(ui, NamedKey::Escape).await?;
+    record(ui, phases, case, "drag-return").await?;
     ui.click((192.0, 114.0), MouseButton::Right).await?;
     ui.wait_for_id("menu").visible().await?;
     record(ui, phases, case, "child-right").await?;
     key(ui, NamedKey::Escape).await?;
     record(ui, phases, case, "child-return").await?;
+    ui.invoke_command("context.move-child").await?;
+    chord(
+        ui,
+        NamedKey::F10,
+        ModifiersState::CONTROL | ModifiersState::SHIFT,
+    )
+    .await?;
+    record(ui, phases, case, "child-unmatched-chord").await?;
+    for (shortcut, modifiers, phase) in [
+        (NamedKey::F10, ModifiersState::SHIFT, "child-shift-f10"),
+        (
+            NamedKey::ContextMenu,
+            ModifiersState::empty(),
+            "child-menu-key",
+        ),
+    ] {
+        ui.wait_for_id("zone-content").focused(true).await?;
+        chord(ui, shortcut, modifiers).await?;
+        ui.wait_for_id("menu").focused(true).await?;
+        record(ui, phases, case, phase).await?;
+        key(ui, NamedKey::Escape).await?;
+        record(ui, phases, case, &format!("{phase}-return")).await?;
+    }
     ui.click(POINT, MouseButton::Right).await?;
     ui.wait_for_id("menu").visible().await?;
     ui.click(outside, MouseButton::Left).await?;
@@ -143,6 +197,9 @@ async fn exercise(ui: &UiAutomation, case: &Case, phases: &mut Vec<Value>) -> an
         ui.wait_for_id_absent("menu").await?;
     }
     ui.invoke_command("context.disable").await?;
+    ui.find_by_id("zone-content").await?.focus().await?;
+    chord(ui, NamedKey::F10, ModifiersState::SHIFT).await?;
+    record(ui, phases, case, "disabled-child-key").await?;
     ui.click(POINT, MouseButton::Right).await?;
     record(ui, phases, case, "root-disabled").await?;
     ui.invoke_command("context.enable").await?;
@@ -157,7 +214,20 @@ async fn exercise(ui: &UiAutomation, case: &Case, phases: &mut Vec<Value>) -> an
 
 pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     if std::env::var_os("SHADCN_MENU_ACTIONS").is_some() {
-        ui.wait_for_id("zone").visible().await?;
+        let child = ui.wait_for_id("zone-content").visible().await?;
+        child.focus().await?;
+        chord(&ui, NamedKey::F10, ModifiersState::SHIFT).await?;
+        ui.wait_until_idle(Duration::from_secs(4)).await?;
+        anyhow::ensure!(
+            *EVENTS.lock().unwrap() == ["child-command"],
+            "the region intercepted an authored shortcut"
+        );
+        // This region has no tab stop. The focused descendant still has
+        // the independent context-menu key available.
+        key(&ui, NamedKey::ContextMenu).await?;
+        ui.wait_for_id("menu").focused(true).await?;
+        key(&ui, NamedKey::Escape).await?;
+        ui.wait_for_id("zone-content").focused(true).await?;
         ui.click(POINT, MouseButton::Right).await?;
         ui.wait_for_id("menu").visible().await?;
         ui.find_by_id("copy").await?.hover().await?;

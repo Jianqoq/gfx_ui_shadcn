@@ -10,7 +10,7 @@ from png_pixels import read_png
 
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACTS = ROOT / "artifacts"
-CAPTURES = ("submenu", "edge-open")
+CAPTURES = ("submenu", "edge-open", "child-shift-f10")
 
 
 def effective_events(events):
@@ -133,6 +133,7 @@ def compare(freeze):
         sources = [p.relative_to(ROOT).as_posix() for p in (ROOT / "src/dropdown_menu").rglob("*.rs")]
         sources += [
             "src/context_menu.rs", "src/context_menu/trigger.rs", "src/context_menu/trigger/touch.rs",
+            "src/context_menu/trigger/keyboard.rs",
             "src/anchored_view.rs",
             "src/anchored/placement.rs", "src/dialog/dismiss.rs", "src/dialog/lifecycle.rs",
             "src/dialog/model.rs", "src/dialog/root.rs", "examples/context_menu.rs",

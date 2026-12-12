@@ -1,18 +1,18 @@
+mod keyboard;
 mod touch;
 
 use super::{AnchorRect, ContextMenuContext};
 use crate::{bindings::Bindings, native_alias::native_alias, owner::Owner};
 use gfx_ui::{
     Color,
-    build::{BuildContext, Widget},
+    build::{BuildContext, SceneInfo, Widget},
     elements::{DynChildren, DynChildrenHandle, Rect},
     ids::ElementId,
-    input::{ElementState, Key, ModifiersState, MouseButton, NamedKey},
+    input::{ModifiersState, MouseButton},
     interaction::{
         PointerButtonChange, PointerButtonEvent, PointerDevice, component_event::ActivationSource,
     },
     layout::StyleExt,
-    lib::peniko::kurbo::Rect as Bounds,
     macros::{WidgetTrace, component},
     scene::scene_ctx::SceneCtx,
 };
@@ -24,8 +24,8 @@ use std::{
 
 #[derive(Clone, Copy, Default)]
 pub struct ContextMenuTriggerProps<'a> {
-    /// An ordinary source region has no tab stop. Enable keyboard focus for a named region
-    /// whose menu should also open using the platform's Context Menu key or Shift+F10.
+    /// Give the region itself a tab stop. Focusable descendants can invoke
+    /// the context menu with either keyboard shortcut regardless of this flag.
     pub focusable: bool,
     pub accessible_name: Option<&'a str>,
 }
@@ -36,14 +36,15 @@ struct Registration {
 struct Region {
     id: ElementId,
     registration: RefCell<Option<Registration>>,
-    bounds: Cell<Option<Bounds>>,
+    presented: Cell<bool>,
+    keyboard: keyboard::Keyboard,
     depth: Cell<usize>,
     right_modifiers: Cell<ModifiersState>,
     touch: OnceCell<touch::TouchHold>,
 }
 impl Region {
     fn enabled(&self) -> bool {
-        self.bounds.get().is_some()
+        self.presented.get()
             && self
                 .registration
                 .borrow()
@@ -120,10 +121,6 @@ impl Region {
             .get()
             .expect("context menu touch observer is registered")
     }
-    fn keyboard_point(&self) -> Option<(f32, f32)> {
-        let center = self.bounds.get()?.center();
-        Some((center.x.floor() as f32, center.y.floor() as f32))
-    }
 }
 #[derive(Default)]
 struct Regions(RefCell<HashMap<ElementId, Weak<Region>>>);
@@ -168,7 +165,8 @@ impl<W: Widget + StyleExt + 'static> ContextMenuTrigger<W> {
         let region = Rc::new(Region {
             id,
             registration: RefCell::default(),
-            bounds: Cell::new(None),
+            presented: Cell::new(false),
+            keyboard: keyboard::Keyboard::register(ctx, id)?,
             depth: Cell::new(0),
             right_modifiers: Cell::new(ModifiersState::empty()),
             touch: OnceCell::new(),
@@ -221,21 +219,6 @@ impl<W: Widget + StyleExt + 'static> ContextMenuTrigger<W> {
                 }
                 Ok(())
             });
-        let active = Rc::downgrade(&region);
-        inner.root.on_keyboard_input(ctx, move |event, modifiers| {
-            let context_key = event.event.logical_key == Key::Named(NamedKey::ContextMenu)
-                || (event.event.logical_key == Key::Named(NamedKey::F10) && modifiers.shift_key());
-            if context_key
-                && event.event.state == ElementState::Pressed
-                && !event.event.repeat
-                && event.is_focused(id)
-                && let Some(region) = active.upgrade()
-                && let Some(point) = region.keyboard_point()
-            {
-                region.open_at(point, 0.0, ActivationSource::Keyboard)?;
-            }
-            Ok(())
-        });
         let owner = Owner::new(ctx, inner.root.as_ref(), "Context menu trigger")?;
         let bindings = Bindings::default();
         bindings.attach(ctx, id)?;
@@ -263,17 +246,17 @@ impl<W: Widget + StyleExt + 'static> ContextMenuTrigger<W> {
         }
         self.visible = self.inner.before_compute_layout(ctx, parent_visible)?;
         if !self.visible {
-            self.region.bounds.set(None);
+            self.region.presented.set(false);
+            self.region.keyboard.cancel();
             self.region.touch().cancel();
         }
         Ok(self.visible)
     }
-    fn projected(&mut self, _: &mut SceneCtx) -> gfx_ui::errors::Result<()> {
-        self.region.bounds.set(
-            self.visible
-                .then(|| self.inner.root.get_base().world_bounds()),
-        );
-        Ok(())
+    fn scene(&mut self, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<SceneInfo> {
+        self.region.presented.set(self.visible);
+        self.region
+            .keyboard
+            .layout(ctx, &self.region, self.inner.as_mut())
     }
     fn hit(
         &self,
@@ -290,8 +273,9 @@ impl<W: Widget + StyleExt + 'static> ContextMenuTrigger<W> {
         props: ContextMenuTriggerProps<'_>,
     ) -> gfx_ui::errors::Result<()> {
         self.owner.validate(ctx)?;
-        menu.validate_context_trigger(ctx)?;
+        let disabled = menu.context_trigger_disabled(ctx)?;
         self.bindings.clear();
+        self.region.keyboard.bind(&self.bindings, &disabled);
         self.region.registration.replace(Some(Registration {
             menu: menu.clone(),
             focusable: props.focusable,
@@ -330,7 +314,7 @@ impl<W: Widget + StyleExt + 'static> ContextMenuTrigger<W> {
     }
 }
 native_alias!([<W:Widget+StyleExt+'static>] ContextMenuTrigger<W> => Surface<W>,
-    build:Self::construct, before:Self::before, hit:Self::hit, projected:Self::projected);
+    build:Self::construct, before:Self::before, hit:Self::hit, scene:Self::scene);
 
 impl ContextMenuTrigger<DynChildren> {
     pub fn body(&self) -> DynChildrenHandle {

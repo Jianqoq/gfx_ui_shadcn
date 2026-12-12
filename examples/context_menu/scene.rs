@@ -4,12 +4,13 @@ use gfx_ui_shadcn::{
     context_menu::*,
     direction::{Direction, DirectionProvider},
     gfx_ui::{
-        Command,
+        Command, Shortcut,
         build::{BuildContext, Widget},
         elements::{Rect, Text},
         errors::Result,
-        input::MouseButton,
+        input::{Key, MouseButton, NamedKey},
         layout::StyleExt,
+        lib::peniko::kurbo::Affine,
         macros::component,
         prelude::*,
         props::{BorderRadius, BorderWidths},
@@ -86,7 +87,7 @@ fn region(
         ctx,
         menu,
         ContextMenuTriggerProps {
-            focusable: true,
+            focusable: std::env::var_os("SHADCN_MENU_ACTIONS").is_none(),
             accessible_name: Some(spec.label),
         },
     )?;
@@ -121,6 +122,16 @@ fn region(
         let id = child.id();
         child.interaction_handle().set_focus_target(true);
         child.interaction_handle().set_tab_stop(false);
+        if std::env::var_os("SHADCN_MENU_ACTIONS").is_some() {
+            child.register_command(
+                ctx,
+                &Command::new("child.command", "Child action", |_| {
+                    note("child-command");
+                    Ok(())
+                })
+                .shortcut(Shortcut::new(Key::Named(NamedKey::F10)).shift()),
+            )?;
+        }
         child.on_activated(ctx, |_| {
             note("child");
             Ok(())
@@ -191,6 +202,17 @@ impl Scene {
                 rect: (520.0, 332.0, 96.0, 64.0),
             },
         )?;
+        if std::env::var_os("SHADCN_CAPTURE").is_some() {
+            let offset = StateCell::new(Affine::IDENTITY);
+            page.zone.body_mut().bind_interaction_transform(&offset);
+            page.root.register_command(
+                ctx,
+                &Command::new("context.move-child", "Offset focused button", move |_| {
+                    offset.set(Affine::translate((-41., -22.25)));
+                    Ok(())
+                }),
+            )?;
+        }
         page.outside.configure(
             ctx,
             theme,

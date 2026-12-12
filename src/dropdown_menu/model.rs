@@ -123,13 +123,16 @@ impl DropdownMenuContext {
         model.dialog.validate_window(ctx)?;
         Ok(model)
     }
-    pub(crate) fn validate_context_trigger(&self, ctx: &BuildContext) -> anyhow::Result<()> {
+    pub(crate) fn context_trigger_disabled(
+        &self,
+        ctx: &BuildContext,
+    ) -> anyhow::Result<StateCell<bool>> {
         let model = self.validate(ctx)?;
         anyhow::ensure!(
             model.dialog.is_context_menu_root(),
             "ContextMenuTrigger requires a configured ContextMenu root"
         );
-        Ok(())
+        Ok(model.disabled.clone())
     }
     pub(crate) fn context_trigger_enabled(&self) -> bool {
         self.model()

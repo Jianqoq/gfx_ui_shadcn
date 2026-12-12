@@ -10,8 +10,9 @@ behavior. Windows also uses the native primary touch observer. The reference use
 Configure ContextMenu with a theme, ContextMenuState and a typed content factory. The root
 and one or more ContextMenuTrigger regions may be mounted anywhere in the same window.
 Place the actual right-click target inside ContextMenuTrigger<W>, or use DynChildren for
-runtime composition. Enable focusable on an appropriately named region to give it a tab
-stop and support the Context Menu key and Shift+F10. ContextMenuTrigger::open_at accepts
+runtime composition. Enable `focusable` to give a named region its own tab stop.
+The Context Menu key and Shift+F10 also work on its focusable descendants when
+the region has no tab stop. ContextMenuTrigger::open_at accepts
 a programmatic point in logical window coordinates. The logical open value can be controlled
 by the caller, and a change handler can cancel proposals.
 
@@ -25,8 +26,23 @@ also apply to this menu. Use `ContextMenuRadioState::disabled` for a whole radio
 
 ## Invariants
 
+- The keyboard shortcut belongs to the nearest enabled region on the focus route.
+  The earlier raw keyboard handler ran only when the region itself had focus,
+  so a button inside it could open the menu with a mouse but neither keyboard
+  shortcut reached the region. The scoped fallback command preserves authored
+  shortcuts. Disabling, rebinding or retiring the menu clears pending input.
+  An independently retained region could keep a dead root's shortcut enabled
+  and intercept the outer region's key. Both widget drop and native unmount
+  now detach the old state subscription and disable that shortcut. The caller's
+  disabled value stays unchanged.
+- Keyboard invocation uses the focused control's visible border box. The native
+  scene supplies the transformed position on demand, including scroll offsets.
+  Round the edges, then take the integer midpoint. Escape returns focus to
+  the original child. Focus changes before placement invalidate the request.
 - The secondary release uses the nearest enabled region in the native hit ancestry. A real
   interactive child can still handle its normal click and retain its own keyboard focus.
+  On Windows a right drag between regions opens at the release point. A right
+  drag across already open rows moves focus without activating a command.
 - The root owns the virtual anchor independently of the source region's lifetime. Mouse
   and keyboard use a point. Touch uses a 10 × 10 px anchor at the initial contact. The
   default placement is Right, Start, with a +4 px alignment offset at both levels. The root
@@ -57,15 +73,23 @@ the native example with SHADCN_CAPTURE=1. Set SHADCN_STYLE to nova or vega, SHAD
 to light or dark and SHADCN_DIRECTION to ltr or rtl. Use SHADCN_ANIMATE=1 for a native
 run with normal Motion enabled. Run python tools/compare_context_menu.py to compare the
 settled focus sequence, effective change events, roles, states, bounds and shortcut ink.
-Use --freeze to retain the summary and screenshots for the submenu and window edge states.
+Use `--freeze` to retain the summary and screenshots for submenus, window edges
+and keyboard invocation from a child.
+Run the same native example with `SHADCN_MENU_ACTIONS=1` to check a descendant's own
+Shift+F10 binding and the menu key inside a region without its own tab stop.
 
 ## Windows desktop path
 
-The Nova and Vega matrix covers light and dark, LTR and RTL, with 208 desktop states,
-1,720 measured bounds and 16 screenshots. It compares focus trapping and return, keyboard
-and right-click entry, checked state, nested menus and edge collision. The browser can
+The Nova and Vega matrix covers light and dark, LTR and RTL, with 288 desktop states,
+2,232 measured bounds and 24 screenshots. It compares focus trapping and return,
+keyboard invocation on a translated child, disabled menus, cross-region right drags,
+checked state, nested menus and edge collision. The browser can
 emit a stale cancel-open callback after Escape. The comparison omits that callback once
 its menu has already closed. [Native and browser evidence](context-menu-native.json)
+
+Shift+F10 on the translated child in Nova light mode
+([Windows](screenshots/native-context-menu-nova-light-child-shift-f10.png),
+[Chromium](screenshots/browser-context-menu-nova-light-child-shift-f10.png)).
 
 Build the example and run `pwsh -File tools/capture_context_menu_touch.ps1 -Executable`
 with the path to the executable. The eight Windows profiles use Win32 touch input and
@@ -86,7 +110,7 @@ owner callback, and the menu continues using its existing Motion binding.
 The browser can open while two fingers are held. The Windows primary-touch observer
 cancels a pending hold when a second finger joins. Chromium can release document focus
 after touch-up. The Windows modal keeps its native focus scope for menu navigation.
-Non-default style recipes, scrollbar appearance, right-button drag selection, other
+Non-default style recipes, scrollbar appearance, macOS right-button drag selection, other
 platforms and frame-by-frame motion remain outside this desktop comparison.
 
 ## Calculated positioning

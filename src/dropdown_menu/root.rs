@@ -87,6 +87,13 @@ pub struct DropdownMenu {
     #[default(Bindings::default())]
     bindings: Bindings,
 }
+impl Drop for DropdownMenu {
+    fn drop(&mut self) {
+        // The window can retain its unmount hook after the widget is dropped.
+        // Stop publishing from the old root to independent triggers immediately.
+        self.bindings.clear();
+    }
+}
 impl DropdownMenu {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())?;
@@ -383,6 +390,13 @@ impl DropdownMenu {
             let output = model.disabled.clone();
             self.bindings
                 .watch(&disabled, move |value| output.set_if_changed(value));
+            if matches!(owner, MenuOwner::Context(_)) {
+                // Remove detached regions from shortcut resolution so an outer
+                // menu can handle the same key. The caller's state is untouched.
+                let disabled = model.disabled.clone();
+                self.bindings
+                    .on_retire(move || disabled.set_if_changed(true));
+            }
         } else {
             model.disabled.set_if_changed(false);
         }

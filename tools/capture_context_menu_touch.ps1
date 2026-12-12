@@ -193,7 +193,8 @@ if ((Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash -ine $exeHash) {
 $paths = @(
     'Cargo.lock', 'Cargo.toml', 'examples/context_menu.rs', 'examples/context_menu/scene.rs',
     'reference/capture-context-menu.mjs', 'src/context_menu.rs', 'src/context_menu/trigger.rs',
-    'src/context_menu/trigger/touch.rs', 'tools/capture_context_menu_touch.ps1',
+    'src/context_menu/trigger/keyboard.rs', 'src/context_menu/trigger/touch.rs',
+    'tools/capture_context_menu_touch.ps1',
     'tools/windows_touch.cs', 'upstream/base/context-menu.tsx'
 )
 $sources = [ordered]@{}
