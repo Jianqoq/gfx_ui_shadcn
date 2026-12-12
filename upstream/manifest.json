@@ -4319,7 +4319,10 @@
         "src/scroll_area/area.rs",
         "src/scroll_area/area/focus.rs",
         "examples/scroll_area_focus.rs",
-        "examples/scroll_area_hover.rs"
+        "examples/scroll_area_hover.rs",
+        "examples/support/scroll_area_keyboard_wheel.rs",
+        "tests/fixtures/scroll-area-wheel-routing.json",
+        "reference/capture-scroll-area-wheel-routing.mjs"
       ],
       "visual_captures": [
         "docs/screenshots/scroll-area-native-nova-light.png",
@@ -4358,7 +4361,8 @@
         "docs/screenshots/scroll-area-focus/browser-scroll-area-vega-dark-focus-nested-resize-focused.png",
         "docs/screenshots/scroll-area-windows-acceptance/evidence.json",
         "docs/screenshots/scroll-area-windows-acceptance/native-stationary-hover.png",
-        "docs/screenshots/scroll-area-windows-acceptance/browser-stationary-hover.png"
+        "docs/screenshots/scroll-area-windows-acceptance/browser-stationary-hover.png",
+        "docs/screenshots/scroll-area-keyboard/wheel-routing.json"
       ],
       "status": "verified",
       "recipe_exports": []

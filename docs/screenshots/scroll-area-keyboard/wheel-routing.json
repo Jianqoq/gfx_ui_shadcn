@@ -1,0 +1,59 @@
+{
+  "browser": "158.0.8127.108",
+  "renderer": "a97cdef47e3af00b98ba6874ff6b0699f02f2b9a",
+  "profiles": [
+    {
+      "style": "nova",
+      "mode": "light",
+      "cases": 14
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "cases": 14
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "cases": 14
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "cases": 14
+    }
+  ],
+  "matched": [
+    "viewport-shift",
+    "viewport-shift-reversed",
+    "viewport-shift-at-edge",
+    "viewport-shift-diagonal",
+    "vertical-rail-shift",
+    "horizontal-rail-shift",
+    "nested-shift-partial",
+    "nested-shift-edge",
+    "nested-shift-start",
+    "nested-vertical-partial",
+    "nested-vertical-edge",
+    "nested-diagonal-partial",
+    "nested-diagonal-edge",
+    "unmodified"
+  ],
+  "sources": {
+    "tests/fixtures/scroll-area-wheel-routing.json": "0c7314229319681f5629ef44f936fbec4be817599f2b997f7dd1e26fee7fcd1d",
+    "tests/fixtures/scroll-area-focus-cases.json": "7e623da3d0778021251dc0ca414f00f22fb2336524c94c7afa690bba72b8ae15",
+    "Cargo.lock": "ef67150c4c0999980d439b6e1c1f1b82aed3fa0008b920d70c81c50a0babc8b9",
+    "upstream/base/scroll-area.tsx": "7e49845827447091a6493473779a05ba45cb8302e3703a6f9e4225dd6315cce2",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "reference/generate-scroll-area.mjs": "477d93effe18b7f4f5f857605d78e3c9794d69f487657345750670e12ede8862",
+    "reference/capture-scroll-area-wheel-routing.mjs": "7a5f074a9450764e6d057b96f08074a8315b5ea62cac786320f6022acf405fed",
+    "reference/scroll-area-focus.tsx": "47bde23e0e00d1884685b0ca97786915761fc8e5de8d5bf99de3c43233b77bc8",
+    "examples/scroll_area_focus.rs": "47543e4ee67ff7328a1ff9a8187dc4d386cd57c51f626c831c2a1a5f4ffef7d3",
+    "examples/support/scroll_area_keyboard_wheel.rs": "851ea97a771b33b708152bfbd9da4d9b125ba1475d0f29b4069708a4fde0fa39",
+    "src/scroll_area.rs": "84e309ef5e7843f7f385ffeab4dffce0a07cba4fab39c2b13ed8fd1a1c0423c5",
+    "src/scroll_area/area/input.rs": "b5d32eae1e6997edb6c8e256c1d3c53b1fa397df573dcf35d4fa3ca8988bbbee",
+    "src/scroll_area/model.rs": "2e9ec3c8f4d7ee644495b468ebb5fc3b4b63ac0401112d98cb5a3dc002483dfe",
+    "src/scroll_area/rails/wheel.rs": "09bfffd34a40df6ea22875e87534aa0890a57211b10677e6b5ae8375375def03"
+  },
+  "executable": "8f4f88797679f19f87db63e573ac1423e54e7e5c9777b62d8cd857b2abf067b2"
+}

@@ -4,6 +4,7 @@ use gfx_ui_shadcn::scroll_area::ScrollAreaContext;
 use std::time::Instant;
 
 const CASES: &str = include_str!("../../tests/fixtures/scroll-area-keyboard-wheel-cases.json");
+const ROUTING: &str = include_str!("../../tests/fixtures/scroll-area-wheel-routing.json");
 
 pub(super) fn fixture(case: &Value) -> &str {
     case["fixture"].as_str().unwrap_or("covers-viewport")
@@ -15,6 +16,7 @@ pub(super) fn selected_case() -> anyhow::Result<Option<Value>> {
     };
     serde_json::from_str::<Vec<Value>>(CASES)?
         .into_iter()
+        .chain(serde_json::from_str::<Vec<Value>>(ROUTING)?)
         .find(|case| case["id"] == id)
         .map(Some)
         .ok_or_else(|| anyhow::anyhow!("Unknown keyboard and wheel case: {id}"))
@@ -86,6 +88,29 @@ pub(super) async fn capture(
     ui.move_mouse((mouse_x, mouse_y)).await?;
     ui.wait_until_idle(Duration::from_secs(3)).await?;
     let initial = offsets(&ui.semantics_snapshot().await?)?;
+    if let Some(settled) = case.get("settled") {
+        let expected_start: Vec<[f32; 2]> = ["outer", "inner"]
+            .into_iter()
+            .filter_map(|key| case.get(key).map(dimensions))
+            .collect();
+        anyhow::ensure!(initial == expected_start, "{id} started at {initial:?}");
+        if case["shift"] == true {
+            ui.set_modifiers(gfx_ui::input::ModifiersState::SHIFT)
+                .await?;
+        }
+        ui.scroll(-wheel_x / 40., -wheel_y / 40.).await?;
+        ui.wait_until_idle(Duration::from_secs(3)).await?;
+        let snapshot = ui.semantics_snapshot().await?;
+        let actual = offsets(&snapshot)?;
+        let expected = serde_json::from_value::<Vec<[f32; 2]>>(settled.clone())?;
+        anyhow::ensure!(node(&snapshot, focus)?.focused, "{id} lost focus");
+        anyhow::ensure!(
+            actual == expected,
+            "{id} reached {actual:?}, expected {expected:?}"
+        );
+        println!("{id} reached {actual:?}");
+        return Ok(());
+    }
     let mut samples = vec![(0, initial.clone())];
     let mut wheel = None;
     let start = Instant::now();

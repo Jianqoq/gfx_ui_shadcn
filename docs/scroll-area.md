@@ -32,9 +32,12 @@ scrollbars and Sidebar's barless viewport, uses live metrics because those viewp
 depend on the Scroll Area observer.
 
 Space scrolls a directly focused viewport. Arrows, page navigation, Home and End can also reach
-the viewport from a descendant after the focused control has handled its own keys. Wheel and
-semantic handlers consume actual movement and leave unused deltas for enclosing scroll regions.
-The native wheel adapter uses gfx_ui's device units; semantic scrolling is in exact content pixels.
+the viewport from a descendant after the focused control has handled its own keys.
+A viewport that can move on either axis consumes the full wheel event. If neither axis
+can move, an enclosing viewport receives the event. Shift redirects vertical-only wheel input
+to the horizontal axis over content. Explicit scrollbar listeners retain their own axis.
+Semantic scrolling uses exact content pixels and leaves unused deltas for enclosing regions.
+[Wheel routing tests](scroll-area-keyboard.md#wheel-routing-at-viewport-edges)
 
 Each viewport registers a weak, window-local geometry reader for captured selection reveal.
 It participates only while it accepts user scrolling and supplies committed geometry. The

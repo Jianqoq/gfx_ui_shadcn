@@ -76,21 +76,9 @@ pub(super) fn install(
             return Ok(());
         }
         let (x, y) = e.remaining_delta();
-        let s = c.snapshot()?;
-        let sign = if s.direction == Direction::Rtl {
-            -1.
-        } else {
-            1.
-        };
-        // gfx_ui wheel events are native wheel units; semantic scrolling remains exact pixels.
-        let d = c.viewport_wheel_by(
-            -x * super::super::WHEEL_PIXELS * sign,
-            -y * super::super::WHEEL_PIXELS,
-        )?;
-        e.consume_delta(
-            -d.0 * sign / super::super::WHEEL_PIXELS,
-            -d.1 / super::super::WHEEL_PIXELS,
-        );
+        if c.viewport_wheel(x, y, e.event.modifiers.shift_key())? {
+            e.consume_delta(x, y);
+        }
         Ok(())
     });
     let c = context.clone();

@@ -5,6 +5,32 @@ use gfx_ui::{
 };
 
 #[test]
+fn viewport_wheel_claims_a_whole_tick_even_when_motion_stops_at_an_edge() {
+    with_build_context(|ctx| {
+        let mut area = ScrollArea::<Rect>::build(ctx).unwrap();
+        area.width(px(200.)).height(px(100.));
+        area.content_mut().width(px(400.)).height(px(500.));
+        area.configure(ctx, &Theme::default(), ScrollAreaProps::default())
+            .unwrap();
+        crate::test_frames::idle(area.as_mut(), ctx, (200., 100.)).unwrap();
+        let view = area.context();
+        view.scroll_to(190., 395.).unwrap();
+        // The ten pixels still available on X must not leak a Y move to the parent.
+        assert!(view.viewport_wheel(0., -1., true).unwrap());
+        assert_eq!(view.snapshot().unwrap().offset, (200., 395.));
+        assert!(!view.viewport_wheel(0., -1., true).unwrap());
+        assert!(view.viewport_wheel(0., -1., false).unwrap());
+        assert_eq!(view.snapshot().unwrap().offset, (200., 400.));
+        assert!(!view.viewport_wheel(0., -1., false).unwrap());
+        // A physical two-axis wheel retains both axes even with Shift held.
+        assert!(view.viewport_wheel(0.5, 1., true).unwrap());
+        assert_eq!(view.snapshot().unwrap().offset, (180., 360.));
+        // Programmatic deltas report the actual displacement in content pixels.
+        assert_eq!(view.scroll_by(50., 60.).unwrap(), (20., 40.));
+    });
+}
+
+#[test]
 fn official_slots_and_overflow_attributes_follow_the_rendered_parts_and_boundaries() {
     with_build_context(|ctx| {
         let mut area = ScrollArea::<Rect>::build(ctx).unwrap();

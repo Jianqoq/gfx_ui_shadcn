@@ -1,0 +1,16 @@
+[
+  {"id":"viewport-shift","point":[190,100],"wheel":[0,40],"shift":true,"outer":[50,100],"settled":[[90,100]]},
+  {"id":"viewport-shift-reversed","point":[190,100],"wheel":[0,-40],"shift":true,"outer":[50,100],"settled":[[10,100]]},
+  {"id":"viewport-shift-at-edge","outer":[122,100],"point":[190,100],"wheel":[0,40],"shift":true,"settled":[[122,100]]},
+  {"id":"viewport-shift-diagonal","point":[190,100],"wheel":[20,40],"shift":true,"outer":[50,100],"settled":[[70,140]]},
+  {"id":"vertical-rail-shift","target":"vertical","point":[258,80],"wheel":[0,40],"shift":true,"outer":[50,100],"settled":[[50,140]]},
+  {"id":"horizontal-rail-shift","target":"horizontal","point":[190,178],"wheel":[0,40],"shift":true,"outer":[50,100],"settled":[[50,100]]},
+  {"id":"nested-shift-partial","fixture":"nested","outer":[50,200],"inner":[150,70],"point":[180,65],"wheel":[0,40],"shift":true,"target":"inner","settled":[[50,200],[162,70]]},
+  {"id":"nested-shift-edge","fixture":"nested","outer":[50,200],"inner":[162,70],"point":[180,65],"wheel":[0,40],"shift":true,"target":"inner","settled":[[90,200],[162,70]]},
+  {"id":"nested-shift-start","fixture":"nested","outer":[50,200],"inner":[0,70],"point":[180,65],"wheel":[0,-40],"shift":true,"target":"inner","settled":[[10,200],[0,70]]},
+  {"id":"nested-vertical-partial","fixture":"nested","outer":[50,200],"inner":[20,250],"point":[180,65],"wheel":[0,40],"target":"inner","settled":[[50,200],[20,258]]},
+  {"id":"nested-vertical-edge","fixture":"nested","outer":[50,200],"inner":[20,258],"point":[180,65],"wheel":[0,40],"target":"inner","settled":[[50,240],[20,258]]},
+  {"id":"nested-diagonal-partial","fixture":"nested","outer":[50,200],"inner":[162,250],"point":[180,65],"wheel":[20,40],"target":"inner","settled":[[50,200],[162,258]]},
+  {"id":"nested-diagonal-edge","fixture":"nested","outer":[50,200],"inner":[162,258],"point":[180,65],"wheel":[20,40],"target":"inner","settled":[[70,240],[162,258]]},
+  {"id":"unmodified","point":[190,100],"wheel":[0,40],"outer":[50,100],"settled":[[50,140]]}
+]

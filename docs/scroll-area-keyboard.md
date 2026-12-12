@@ -92,7 +92,8 @@ that adjust an active scroll animation.
 
 The viewport still accounts for the wheel delta that fits in its current range and reports
 per-axis scrolling activity. During its own keyboard animation, the viewport continues to
-present the keyboard path on both axes. Unused deltas can reach an enclosing viewport.
+present the keyboard path on both axes. A viewport that accepts no movement leaves
+the wheel event available to an enclosing viewport.
 A wheel over the scrollbar applies the source's explicit position assignment and shifts
 the curve. A wheel in a different viewport or after keyboard completion scrolls normally.
 [Base UI 1.6.0 scrollbar wheel handler](https://github.com/mui/base-ui/blob/v1.6.0/packages/react/src/scroll-area/scrollbar/ScrollAreaScrollbar.tsx#L103-L139)
@@ -118,3 +119,33 @@ cargo build --release --locked --features dx12 --example scroll_area_focus
 # SHADCN_SCROLL_KEYBOARD_WHEEL is the id from each case.
 python tools/compare_scroll_area_keyboard_wheel.py
 ```
+
+## Wheel routing at viewport edges
+
+Two assumptions in the content wheel handler caused visible jumps. It mapped native
+wheel axes directly even with Shift held, and forwarded the unused portion of a clamped
+step to the parent. In one nested example the child had 8 px of room. A 40 px step
+moved the child those 8 px and also moved the parent by 32 px. The browser moved
+only the child. The next step at the limit could move the parent.
+
+The viewport now redirects a vertical-only Shift wheel to the horizontal axis.
+It keeps both physical axes when both are present. If the viewport accepts any
+movement, it consumes the original wheel event on both axes. Otherwise the next
+viewport can handle that event with the original modifiers. The explicit Base UI
+rail listeners still use their own axis. Semantic and programmatic scrolling
+continue to report exact pixel displacement.
+
+The [routing cases](../tests/fixtures/scroll-area-wheel-routing.json) cover both
+Shift directions, each explicit rail, horizontal and vertical limits, and diagonal
+input. Before the change, eight of fourteen Nova light scenarios differed from
+the browser. After the change all 56 Windows DX12 runs across Nova and Vega
+in light and dark mode matched the Chromium offsets and retained focus.
+The same build also passed the 40 mixed keyboard and wheel paths above.
+Run the following after building the Release DX12 focus example. Omit the
+executable to check just the browser fixture.
+
+```shell
+node reference/capture-scroll-area-wheel-routing.mjs target/release/examples/scroll_area_focus.exe
+```
+
+[Windows and Chromium results](screenshots/scroll-area-keyboard/wheel-routing.json)

@@ -1,4 +1,5 @@
 use super::{
+    WHEEL_PIXELS,
     activity::{Activity, ScrollActivity},
     rails::Rails,
     viewport_motion::ViewportMotion,
@@ -267,9 +268,18 @@ impl ScrollAreaContext {
         self.scroll_by_delta(x, y, false)
     }
 
-    /// Return the default wheel delta this viewport accepts before chaining to ancestors.
-    pub(super) fn viewport_wheel_by(&self, x: f32, y: f32) -> anyhow::Result<(f32, f32)> {
-        self.scroll_by_delta(x, y, true)
+    /// Route native wheel units. Explicit scrollbar listeners keep their own axis.
+    pub(super) fn viewport_wheel(&self, x: f32, y: f32, shift: bool) -> anyhow::Result<bool> {
+        let (x, y) = if shift && x == 0. { (y, 0.) } else { (x, y) };
+        let sign = if self.0.snapshot.get_val().direction == Direction::Rtl {
+            -1.
+        } else {
+            1.
+        };
+        let moved = self.scroll_by_delta(-x * WHEEL_PIXELS * sign, -y * WHEEL_PIXELS, true)?;
+        // Passing a clamped remainder to the parent moved two viewports in one
+        // tick. Chromium chains the original event only when neither axis moved.
+        Ok(moved != (0., 0.))
     }
 
     fn scroll_by_delta(&self, x: f32, y: f32, viewport_wheel: bool) -> anyhow::Result<(f32, f32)> {
