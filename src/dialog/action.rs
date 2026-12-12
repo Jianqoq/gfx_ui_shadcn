@@ -81,6 +81,12 @@ impl<W: ButtonContentSurface> DialogAction for ButtonRender<W> {
         Button::disabled(&props.button)
     }
 
+    fn rendered_attributes(
+        props: &ButtonRenderProps<'_>,
+    ) -> Option<gfx_ui::var::State<crate::data::Attributes>> {
+        props.attributes.cloned()
+    }
+
     fn configure_action(
         self: &mut Box<Self>,
         ctx: &mut BuildContext,
@@ -291,12 +297,25 @@ impl DialogActionEvents {
 pub struct DialogClose<W: DialogAction = DialogButton> {
     #[child]
     pub root: W,
+    #[default(None)]
+    source: Option<super::action_source::ActionSource>,
     #[default(Bindings::default())]
     bindings: Bindings,
 }
 impl<W: DialogAction> DialogClose<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.source = Some(super::action_source::ActionSource::new(
+            ctx,
+            self.root.as_ref(),
+        )?);
         self.bindings.attach(ctx, self.id())
+    }
+    pub(crate) fn set_action_part(
+        &mut self,
+        ctx: &BuildContext,
+        part: super::ActionPart,
+    ) -> anyhow::Result<()> {
+        self.source.as_mut().unwrap().set_part(ctx, part)
     }
     pub fn configure<P: Clone + 'static>(
         self: &mut Box<Self>,
@@ -308,6 +327,7 @@ impl<W: DialogAction> DialogClose<W> {
     ) -> gfx_ui::errors::Result<()> {
         let model = context.validate(ctx)?;
         let disabled = W::disabled(&props);
+        let authored = W::rendered_attributes(&props);
         let guard = disabled.clone();
         let weak = context.clone();
         self.root.configure_action(
@@ -342,6 +362,14 @@ impl<W: DialogAction> DialogClose<W> {
             }),
         )?;
         self.bindings.clear();
+        self.source.as_ref().unwrap().bind(
+            ctx,
+            &self.bindings,
+            &model,
+            &disabled,
+            None,
+            authored,
+        )?;
         model.register_close(ctx, self.id(), &self.bindings);
         Ok(())
     }

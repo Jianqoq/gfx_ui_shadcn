@@ -98,10 +98,16 @@ pub struct DialogContent<W: Widget + StyleExt + 'static = DynChildren> {
     popup_size: StateCell<(f32, f32)>,
     #[default(None)]
     structural: Option<crate::popup_parts::Part>,
+    #[default(None)]
+    close_source: Option<crate::data::Provider>,
 }
 impl<W: Widget + StyleExt + 'static> DialogContent<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())?;
+        self.close_source = Some(crate::data::Provider::new(
+            ctx,
+            self.root.content.close.as_ref(),
+        )?);
         self.structural = Some(crate::popup_parts::Part::new(
             ctx,
             self.root.content.popup.as_ref(),
@@ -205,6 +211,22 @@ impl<W: Widget + StyleExt + 'static> DialogContent<W> {
             },
             close,
         )?;
+        // The built-in X is itself a Close on Dialog and Sheet. Alert Dialog and
+        // Drawer only render explicitly authored actions, never this fallback.
+        let recipe = presentation.get_val();
+        let mut attributes = crate::data::Attributes::default();
+        if recipe.is_sheet() {
+            attributes = attributes.with("slot", super::ActionFamily::Sheet.close_slot());
+        } else if matches!(
+            recipe,
+            super::Presentation::Dialog | super::Presentation::Command
+        ) {
+            attributes = attributes.with("slot", super::ActionFamily::Dialog.close_slot());
+        }
+        self.close_source
+            .as_ref()
+            .unwrap()
+            .bind(ctx, &gfx_ui::var::State::new(attributes))?;
         if let Some(visible) = props.show_close_button_source {
             surface.close.visible(visible);
         } else {

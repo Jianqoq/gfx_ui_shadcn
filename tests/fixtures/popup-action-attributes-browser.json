@@ -1,0 +1,304 @@
+{
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
+    "upstream/base/dialog.tsx": "aba6df6cbf51a1edcc22e415a3a46a666fc8cb66729e47b3ed2ecd97f166adff",
+    "upstream/base/alert-dialog.tsx": "86a20c2cae7d8a686dded2ca61b84f8c0bb4c9e56cd5f423eddac87827469caf",
+    "upstream/base/sheet.tsx": "5816119da5f3468b0b91d2c65bcf6befe1d769b7867e236b9f18db83908581cb",
+    "upstream/base/drawer.tsx": "7180299dff3cc1659ab75130f0521ba485e18b38625b904e1da4049f23479060",
+    "upstream/base/popover.tsx": "935bab728b60fd867384ebc6097d6a46c937423e015503e0251999b686f38bb7",
+    "upstream/base/dropdown-menu.tsx": "18c1829679694a9b9850afcabf1158a80ec3624fb5e03d0d4b13339b729e0503",
+    "reference/popup-action-attributes.html": "d7f01c5cbf8fad0b920473cce3d16b7f1e1fa8a33c1943565be7e66aa560edd2",
+    "reference/popup-action-attributes.tsx": "cf15abd32b5c4ed0205a003d34c88be14d49e2fd9638a10bcc91dce84954e171",
+    "reference/capture-popup-action-attributes.mjs": "96bfe7de3771634611015686d7eb710daace860fde445b2390a2f21b3082e4f8",
+    "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
+    "reference/node_modules/@base-ui/react/dialog/trigger/DialogTrigger.mjs": "73f34b0011e71f1efb520137ec9eb2c8a2dc27b91c5f2e3b5f38c7ea3e4e070a",
+    "reference/node_modules/@base-ui/react/dialog/close/DialogClose.mjs": "931e33828609afb28ffe516d25b6f7b30901b928a5989024ac068fb806ae6b48",
+    "reference/node_modules/@base-ui/react/popover/trigger/PopoverTrigger.mjs": "2bbdce8809dec557d6e3d2f39bd91e76b18b161cb47c92a73e02bfd3254f9315",
+    "reference/node_modules/@base-ui/react/drawer/trigger/DrawerTrigger.mjs": "76e406adef8e6ac180256062b8e16bf5bdf0d3c6240cffe745909d2dc0eb6248",
+    "reference/node_modules/@base-ui/react/drawer/close/DrawerClose.mjs": "9b38f603a6423506fa5d039657659daf5b205ba9f4f528e069059b0a86352149",
+    "reference/node_modules/@base-ui/react/menu/trigger/MenuTrigger.mjs": "a788b6d8d127dcd326f8ff5bbd80b6a4980799000a3bd39cba320829b5d445b5",
+    "reference/node_modules/@base-ui/react/utils/popupStateMapping.mjs": "2b0e46ba1a7fdc88d04ac06ed416cfdedb40e28d6bacfd5d45be55a58fad27de",
+    "reference/node_modules/@base-ui/react/internals/useRenderElement.mjs": "ee1c011a03d9e936aaf2e0b14362d3a16c789d71840da0dc9f30543f877c7e1c",
+    "reference/node_modules/@base-ui/react/merge-props/mergeProps.mjs": "aaf724d170a81782264b4ecbe174c99f0b3be4ec4da5f4727e8fa42250e07209"
+  },
+  "profiles": [
+    "nova/light",
+    "nova/dark",
+    "vega/light",
+    "vega/dark"
+  ],
+  "reports": {
+    "dialog": {
+      "closed": {
+        "first": {
+          "slot": "dialog-trigger"
+        },
+        "second": {
+          "slot": "dialog-trigger"
+        },
+        "disabled": {
+          "slot": "dialog-trigger",
+          "disabled": ""
+        },
+        "custom": {
+          "slot": "app-trigger"
+        },
+        "removed": {}
+      },
+      "opened": {
+        "first": {
+          "slot": "dialog-trigger"
+        },
+        "second": {
+          "slot": "dialog-trigger",
+          "popup-open": ""
+        },
+        "disabled": {
+          "slot": "dialog-trigger",
+          "disabled": ""
+        },
+        "custom": {
+          "slot": "app-trigger"
+        },
+        "removed": {},
+        "close": {
+          "slot": "dialog-close"
+        },
+        "blocked": {
+          "slot": "dialog-close",
+          "disabled": ""
+        },
+        "override": {
+          "slot": "app-close"
+        },
+        "builtin": {
+          "slot": "dialog-close"
+        }
+      }
+    },
+    "sheet": {
+      "closed": {
+        "first": {
+          "slot": "sheet-trigger"
+        },
+        "second": {
+          "slot": "sheet-trigger"
+        },
+        "disabled": {
+          "slot": "sheet-trigger",
+          "disabled": ""
+        },
+        "custom": {
+          "slot": "app-trigger"
+        },
+        "removed": {}
+      },
+      "opened": {
+        "first": {
+          "slot": "sheet-trigger"
+        },
+        "second": {
+          "slot": "sheet-trigger",
+          "popup-open": ""
+        },
+        "disabled": {
+          "slot": "sheet-trigger",
+          "disabled": ""
+        },
+        "custom": {
+          "slot": "app-trigger"
+        },
+        "removed": {},
+        "close": {
+          "slot": "sheet-close"
+        },
+        "blocked": {
+          "slot": "sheet-close",
+          "disabled": ""
+        },
+        "override": {
+          "slot": "app-close"
+        },
+        "builtin": {
+          "slot": "sheet-close"
+        }
+      }
+    },
+    "alert": {
+      "closed": {
+        "first": {
+          "slot": "alert-dialog-trigger"
+        },
+        "second": {
+          "slot": "alert-dialog-trigger"
+        },
+        "disabled": {
+          "slot": "alert-dialog-trigger",
+          "disabled": ""
+        },
+        "custom": {
+          "slot": "app-trigger"
+        },
+        "removed": {}
+      },
+      "opened": {
+        "first": {
+          "slot": "alert-dialog-trigger"
+        },
+        "second": {
+          "slot": "alert-dialog-trigger",
+          "popup-open": ""
+        },
+        "disabled": {
+          "slot": "alert-dialog-trigger",
+          "disabled": ""
+        },
+        "custom": {
+          "slot": "app-trigger"
+        },
+        "removed": {},
+        "close": {
+          "slot": "alert-dialog-cancel"
+        },
+        "blocked": {
+          "slot": "alert-dialog-cancel",
+          "disabled": ""
+        },
+        "override": {
+          "slot": "app-close"
+        },
+        "action": {
+          "slot": "alert-dialog-action"
+        }
+      }
+    },
+    "drawer": {
+      "closed": {
+        "first": {
+          "slot": "drawer-trigger"
+        },
+        "second": {
+          "slot": "drawer-trigger"
+        },
+        "disabled": {
+          "slot": "drawer-trigger",
+          "disabled": ""
+        },
+        "custom": {
+          "slot": "app-trigger"
+        },
+        "removed": {}
+      },
+      "opened": {
+        "first": {
+          "slot": "drawer-trigger"
+        },
+        "second": {
+          "slot": "drawer-trigger",
+          "popup-open": ""
+        },
+        "disabled": {
+          "slot": "drawer-trigger",
+          "disabled": ""
+        },
+        "custom": {
+          "slot": "app-trigger"
+        },
+        "removed": {},
+        "close": {
+          "slot": "drawer-close"
+        },
+        "blocked": {
+          "slot": "drawer-close",
+          "disabled": ""
+        },
+        "override": {
+          "slot": "app-close"
+        }
+      }
+    },
+    "popover": {
+      "closed": {
+        "first": {
+          "slot": "popover-trigger"
+        },
+        "second": {
+          "slot": "popover-trigger"
+        },
+        "disabled": {
+          "slot": "popover-trigger",
+          "disabled": ""
+        },
+        "custom": {
+          "slot": "app-trigger"
+        },
+        "removed": {},
+        "hover": {
+          "slot": "popover-trigger"
+        }
+      },
+      "opened": {
+        "first": {
+          "slot": "popover-trigger"
+        },
+        "second": {
+          "slot": "popover-trigger",
+          "popup-open": "",
+          "pressed": ""
+        },
+        "disabled": {
+          "slot": "popover-trigger",
+          "disabled": ""
+        },
+        "custom": {
+          "slot": "app-trigger"
+        },
+        "removed": {},
+        "hover": {
+          "slot": "popover-trigger"
+        }
+      },
+      "hover": {
+        "slot": "popover-trigger",
+        "popup-open": ""
+      }
+    },
+    "menu": {
+      "closed": {
+        "first": {
+          "slot": "dropdown-menu-trigger"
+        },
+        "second": {
+          "slot": "dropdown-menu-trigger"
+        },
+        "disabled": {
+          "slot": "dropdown-menu-trigger",
+          "disabled": ""
+        },
+        "custom": {
+          "slot": "app-trigger"
+        },
+        "removed": {}
+      },
+      "opened": {
+        "first": {
+          "slot": "dropdown-menu-trigger"
+        },
+        "second": {
+          "slot": "dropdown-menu-trigger",
+          "popup-open": "",
+          "pressed": ""
+        },
+        "disabled": {
+          "slot": "dropdown-menu-trigger",
+          "disabled": ""
+        },
+        "custom": {
+          "slot": "app-trigger"
+        },
+        "removed": {}
+      }
+    }
+  }
+}

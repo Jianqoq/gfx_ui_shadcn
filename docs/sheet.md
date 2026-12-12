@@ -10,6 +10,13 @@ Sheet import of `@base-ui/react/dialog`. There is no legacy component dependency
 proposal, modal-scroll-lock, dismiss or mount controller. `SheetState`, `SheetContext`, Trigger,
 Close and Description reuse those exact native primitive contracts. Trigger and Close accept
 unstyled native buttons or the same one-root native render adapter as Dialog.
+The root identifies itself as a Sheet before a trigger can bind. The
+[action attributes](dialog.md#action-attributes) keep the Sheet slot names across
+side changes, including the built-in close icon.
+The family name is independent of the active edge. Setting the presentation to
+Right just to name the trigger made the first configuration appear to reuse an
+existing Sheet and skipped its motion tracks. Only configuration installs the edge.
+This also preserves the first mobile Sheet mount inside Sidebar.
 
 Configure Root with theme, state, `SheetProps`, cancelable events and a typed body factory.
 Side defaults to Right; `side_source` supports live Top/Right/Bottom/Left replacement without

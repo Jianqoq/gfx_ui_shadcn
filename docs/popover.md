@@ -15,6 +15,11 @@ allow a caller-supplied root and inherit source typography. Title/Description re
 accessible relationships. DialogClose can compose into the shared context; focus trapping and
 isolation for modal/trap-focus Popover follow live Close parts inside Popup, as Base 1.6 does.
 
+The active trigger exposes `data-popup-open`. A press that takes over a hover-open
+popup also sets `data-pressed` even when expansion stays true. The
+[action attribute binding](dialog.md#action-attributes) observes the accepted
+opening reason for this case.
+
 The shared internal PopupSurface seam reuses mount/proposal/focus/exit ownership for centered
 Dialog/Sheet/AlertDialog and anchored Popover. It does not reuse any retired component crate.
 Separate host adapters provide their actual surfaces. Policy updates and multiple-trigger

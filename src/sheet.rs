@@ -70,6 +70,8 @@ pub struct Sheet<P: Clone + 'static = ()> {
 }
 impl<P: Clone + 'static> Sheet<P> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.root
+            .set_action_family(crate::dialog::ActionFamily::Sheet);
         self.bindings.attach(ctx, self.id())
     }
     pub fn context(&self) -> SheetContext<P> {

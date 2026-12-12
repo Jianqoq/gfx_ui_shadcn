@@ -21,14 +21,24 @@ pub struct DialogTrigger<W: DialogAction = DialogButton, P: Clone + 'static = ()
     #[default(Bindings::default())]
     bindings: Bindings,
     #[default(None)]
-    source: Option<crate::data::Provider>,
+    source: Option<super::action_source::ActionSource>,
     #[default(std::marker::PhantomData)]
     payload_type: std::marker::PhantomData<P>,
 }
 impl<W: DialogAction, P: Clone + 'static> DialogTrigger<W, P> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.source = Some(crate::data::Provider::new(ctx, self.root.as_ref())?);
+        self.source = Some(super::action_source::ActionSource::new(
+            ctx,
+            self.root.as_ref(),
+        )?);
         self.bindings.attach(ctx, self.id())
+    }
+    pub(crate) fn set_action_part(
+        &mut self,
+        ctx: &BuildContext,
+        part: super::ActionPart,
+    ) -> anyhow::Result<()> {
+        self.source.as_mut().unwrap().set_part(ctx, part)
     }
     pub fn configure(
         self: &mut Box<Self>,
@@ -44,6 +54,7 @@ impl<W: DialogAction, P: Clone + 'static> DialogTrigger<W, P> {
         // Validate the window before evaluating arbitrary render-action props, as the
         // original transaction did. Both visual paths must preserve that guard ordering.
         let disabled = W::disabled(&props);
+        let authored = W::rendered_attributes(&props);
         let guard = disabled.clone();
         let expanded = StateCell::new(false);
         let weak = context.clone();
@@ -86,10 +97,14 @@ impl<W: DialogAction, P: Clone + 'static> DialogTrigger<W, P> {
                 .collect()
         }));
         self.bindings.clear();
-        self.source
-            .as_ref()
-            .unwrap()
-            .bind_source_expanded(Some(&expanded));
+        self.source.as_ref().unwrap().bind(
+            ctx,
+            &self.bindings,
+            &model,
+            &disabled,
+            Some(&expanded),
+            authored,
+        )?;
         model.register_trigger(ctx, id, payload, disabled, &self.bindings, expanded);
         Ok(())
     }

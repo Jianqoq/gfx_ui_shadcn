@@ -209,6 +209,9 @@ impl<P: Clone + 'static> Dialog<P> {
             factory,
         )
     }
+    pub(crate) fn set_action_family(&mut self, family: super::ActionFamily) {
+        self.model.0.action_family.set(family);
+    }
     pub(crate) fn presentation_source(&self) -> gfx_ui::var::StateCell<super::Presentation> {
         self.model.0.presentation.clone()
     }

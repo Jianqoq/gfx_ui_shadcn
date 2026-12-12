@@ -44,7 +44,7 @@ impl<P: Clone + 'static> Model<P> {
     pub(in crate::dialog) fn is_hover_open(&self) -> bool {
         self.0.kind.get() == PopupKind::Popover
             && self.effective_open()
-            && self.0.lifecycle.reason.get() == DialogChangeReason::TriggerHover
+            && self.0.lifecycle.reason.get_val() == DialogChangeReason::TriggerHover
     }
     pub(in crate::dialog) fn cancel_hover_open(&self) {
         let mut hover = self.0.hover.borrow_mut();
@@ -322,7 +322,7 @@ impl<P: Clone + 'static> Model<P> {
         let open = self.state().open.get_val();
         let other = self.state().trigger.get_val() != Some(id);
         let reenter = matches!(self.0.lifecycle.phase.get(), DialogStatus::Exiting)
-            && self.0.lifecycle.reason.get() == DialogChangeReason::TriggerHover;
+            && self.0.lifecycle.reason.get_val() == DialogChangeReason::TriggerHover;
         if (open && other) || (!open && (reenter || options.delay.is_zero())) {
             self.request_hover_open(id, Some(pointer.position))?;
         }

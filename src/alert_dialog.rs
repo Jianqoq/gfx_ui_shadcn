@@ -1,8 +1,8 @@
 //! Native Base Alert Dialog. The shared modal controller enforces its confirmation policies.
+mod action;
 mod content;
 mod parts;
 mod skin;
-pub use crate::button::Button as AlertDialogAction;
 pub use crate::dialog::{
     DialogActionEvents as AlertDialogActionEvents, DialogChangeReason as AlertDialogChangeReason,
     DialogContext as AlertDialogContext, DialogEvents as AlertDialogEvents,
@@ -15,6 +15,7 @@ use crate::{
     dialog::{Dialog, DialogProps, Presentation},
     theme::Theme,
 };
+pub use action::AlertDialogAction;
 pub use content::{AlertDialogContent, AlertDialogContentProps};
 use gfx_ui::{
     build::{BuildContext, Widget, WidgetTraceNode},
@@ -55,6 +56,8 @@ pub struct AlertDialog<P: Clone + 'static = ()> {
 }
 impl<P: Clone + 'static> AlertDialog<P> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.root
+            .set_action_family(crate::dialog::ActionFamily::AlertDialog);
         self.bindings.attach(ctx, self.id())
     }
     pub fn context(&self) -> AlertDialogContext<P> {

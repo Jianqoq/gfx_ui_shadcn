@@ -13,7 +13,7 @@ use gfx_ui::{
 };
 
 /// Uses the caller's native action root, including its existing stateful style and children.
-#[component(hierarchy:root)]
+#[component(hierarchy:root,initialize:initialize)]
 pub struct DropdownMenuTrigger<W: DialogAction = DialogButton> {
     #[child]
     pub root: PopoverTrigger<W>,
@@ -31,6 +31,13 @@ impl<W: DialogAction + ButtonGroupMember> ButtonGroupMember for DropdownMenuTrig
 }
 
 impl<W: DialogAction> DropdownMenuTrigger<W> {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.root
+            .inner
+            .set_action_part(ctx, crate::dialog::ActionPart::DropdownMenuTrigger)?;
+        Ok(())
+    }
+
     pub fn configure(
         self: &mut Box<Self>,
         ctx: &mut BuildContext,

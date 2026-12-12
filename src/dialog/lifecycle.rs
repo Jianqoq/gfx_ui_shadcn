@@ -65,7 +65,7 @@ pub(super) struct Lifecycle {
     pub keep_mounted: Rc<Cell<bool>>,
     open_completed: Cell<bool>,
     opened: Cell<bool>,
-    pub reason: Cell<DialogChangeReason>,
+    pub reason: StateCell<DialogChangeReason>,
     pub source: Cell<Option<ActivationSource>>,
     pub opening_device: Cell<Option<PointerDevice>>,
     pub(super) scope_options: Cell<Option<gfx_ui::scene::focus_scope::FocusScopeOptions>>,
@@ -102,7 +102,7 @@ impl Default for Lifecycle {
             keep_mounted: Rc::new(Cell::new(false)),
             open_completed: Cell::new(false),
             opened: Cell::new(false),
-            reason: Cell::new(DialogChangeReason::None),
+            reason: StateCell::new(DialogChangeReason::None),
             source: Cell::new(None),
             opening_device: Cell::new(None),
             scope_options: Cell::new(None),
@@ -301,7 +301,7 @@ impl<P: Clone + 'static> Model<P> {
                 .is_some_and(StateCell::get_val)
             || (self.0.kind.get() == super::PopupKind::Tooltip
                 && (self.0.passive.instant.get()
-                    || (!open && l.reason.get() == DialogChangeReason::None)))
+                    || (!open && l.reason.get_val() == DialogChangeReason::None)))
     }
     fn transition(&self, open: bool) {
         let l = &self.0.lifecycle;

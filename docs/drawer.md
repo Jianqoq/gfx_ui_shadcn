@@ -11,6 +11,8 @@ Configure a Drawer root with a native content factory and a DrawerState. The sam
 wires a DrawerTrigger or DrawerClose to a custom native action host, for example
 `DrawerTrigger<Button>`. A DrawerHeader, DrawerFooter and DrawerContent accept typed native
 children. DrawerContent also supports a retained dynamic child list.
+DrawerTrigger and DrawerClose share the [action attribute binding](dialog.md#action-attributes)
+so the Drawer slot, disabled state, and explicit render overrides resolve on one root.
 
 ```rust
 use gfx_ui_shadcn::drawer::{

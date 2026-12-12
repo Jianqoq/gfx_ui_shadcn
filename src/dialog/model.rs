@@ -54,6 +54,7 @@ pub(super) struct Inner<P: Clone + 'static> {
     pub events: RefCell<DialogEvents<P>>,
     pub theme: Theme,
     pub lifecycle: Lifecycle,
+    pub action_family: Cell<super::ActionFamily>,
     pub presentation: StateCell<super::Presentation>,
     pub factory: RefCell<Option<Factory<P>>>,
     pub triggers: RefCell<HashMap<ElementId, Trigger<P>>>,
@@ -90,6 +91,7 @@ impl<P: Clone + 'static> Default for Model<P> {
             events: RefCell::new(DialogEvents::default()),
             theme: Theme::default(),
             lifecycle: Lifecycle::default(),
+            action_family: Cell::default(),
             presentation: StateCell::default(),
             factory: RefCell::default(),
             triggers: RefCell::default(),
@@ -185,7 +187,7 @@ impl<P: Clone + 'static> DialogContext<P> {
     }
     pub(crate) fn change_reason(&self) -> DialogChangeReason {
         self.model().map_or(DialogChangeReason::None, |model| {
-            model.0.lifecycle.reason.get()
+            model.0.lifecycle.reason.get_val()
         })
     }
     pub(crate) fn is_context_menu_root(&self) -> bool {
@@ -546,7 +548,7 @@ impl<P: Clone + 'static> Model<P> {
             popup,
             focused,
             trigger: self.state().trigger.get_val(),
-            reason: self.0.lifecycle.reason.get(),
+            reason: self.0.lifecycle.reason.get_val(),
             source: self.0.lifecycle.source.get(),
         }
     }

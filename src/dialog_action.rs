@@ -17,6 +17,13 @@ pub struct DialogActionState<'a> {
 pub trait DialogAction: Widget + StyleExt + 'static {
     type Props<'a>;
     fn disabled(props: &Self::Props<'_>) -> StateCell<bool>;
+    /// Explicit data attributes supplied on the render element take precedence over
+    /// popup defaults. This affects source selectors only, never the activation guards.
+    fn rendered_attributes(
+        _props: &Self::Props<'_>,
+    ) -> Option<gfx_ui::var::State<crate::data::Attributes>> {
+        None
+    }
     /// Opt an inline Hover Card action into placement and pointer hits on its prepared
     /// text fragments. Supply the source range of the actual link, independent of selection.
     fn inline_anchor_source(&self) -> Option<(&Text, TextSelection)> {

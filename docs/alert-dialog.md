@@ -31,10 +31,13 @@ Title registers an h2 label; Description registers the described-by relation. Ro
 close icon. Cancel defaults to an Outline Button rendered through the existing Close activation
 boundary, and supports ordinary Button overrides.
 
-Action is an ordinary styled Button, as in the pinned shadcn source. **Action does not implicitly
-close the popup**. An application may close after its action succeeds. This differs from Cancel,
-which proposes close with close-press. Default focus is first-tabbable, not a hardcoded Cancel
-policy; the typical Cancel-then-Action authored order makes Cancel first.
+`AlertDialogAction` wraps a styled Button on its existing native root. A plain type alias
+could only expose the Button slot. The dedicated type publishes `alert-dialog-action`
+and forwards Button configuration and grouping. Code that needs to own a concrete
+`Box<Button>` can access the public `button` field. **Action does not implicitly close
+the popup**. An application may close after its action succeeds. Cancel proposes
+close with close-press. Default focus follows the first tabbable element, usually Cancel.
+See [action attributes](dialog.md#action-attributes) for trigger and cancel slots.
 
 Alert presentation forces modal focus/document policy and disables outside-pointer dismissal,
 even if the raw shared state says NonModal or allows pointer dismissal. It does not mutate those

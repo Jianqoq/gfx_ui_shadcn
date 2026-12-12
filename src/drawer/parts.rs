@@ -59,12 +59,11 @@ impl DrawerPortal<DynChildren> {
 pub struct DrawerTrigger<W: DialogAction = DialogButton, P: Clone + 'static = ()> {
     #[child]
     pub root: DialogTrigger<W, P>,
-    #[default(None)]
-    data: Option<Provider>,
 }
 impl<W: DialogAction, P: Clone + 'static> DrawerTrigger<W, P> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.data = Some(tag(ctx, self.root.as_ref(), "drawer-trigger")?);
+        self.root
+            .set_action_part(ctx, crate::dialog::ActionPart::DrawerTrigger)?;
         swipe::exclude(ctx, self.id())
     }
     pub fn configure(
@@ -85,12 +84,11 @@ impl<W: DialogAction, P: Clone + 'static> DrawerTrigger<W, P> {
 pub struct DrawerClose<W: DialogAction = DialogButton> {
     #[child]
     pub root: DialogClose<W>,
-    #[default(None)]
-    data: Option<Provider>,
 }
 impl<W: DialogAction> DrawerClose<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.data = Some(tag(ctx, self.root.as_ref(), "drawer-close")?);
+        self.root
+            .set_action_part(ctx, crate::dialog::ActionPart::DrawerClose)?;
         swipe::exclude(ctx, self.id())
     }
     pub fn configure<P: Clone + 'static>(

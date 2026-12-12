@@ -15,6 +15,11 @@ DropdownMenuGroup or DropdownMenuRadioGroup. Use `label_by` to provide an explic
 name source. Use DropdownMenuShortcut for trailing shortcut text. Place a
 DropdownMenuSub inside its parent popup and bind a DropdownMenuSubTrigger to its context.
 Use DropdownMenuProps::submenu() for the source's Right, Start and -3px alignment defaults.
+
+DropdownMenuTrigger uses Popover's positioning and supplies its own
+[action attributes](dialog.md#action-attributes). The active open trigger exposes
+`data-slot="dropdown-menu-trigger"`, `data-popup-open`, and `data-pressed`
+regardless of the opening method.
 DropdownMenuPortal is also available for explicitly portaled native composition.
 
 Checkbox and typed radio selections can be controlled by application state. The ordinary row

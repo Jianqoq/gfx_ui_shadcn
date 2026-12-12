@@ -50,6 +50,39 @@ DialogAction. Trigger payload and expanded state are associated with the actual 
 replacing/removing a registration retires only that registration. `close_events()` connects an
 optional generated Footer close action.
 
+### Action attributes
+
+The action wrapper used to forward expansion to accessibility and the Button recipe
+while leaving source selectors with the inner `button` slot or no slot. The fix binds
+the part name and its live attributes on the same native root as the activation.
+Only the active trigger exposes `data-popup-open`. Trigger and Close publish
+`data-disabled` from their own disabled source. Rebinding retires the previous
+controller and attribute observers. No frame callback or extra layout node is needed.
+
+| Family | Trigger slot | Close or cancel slot | When the open trigger has `data-pressed` |
+| --- | --- | --- | --- |
+| Dialog | `dialog-trigger` | `dialog-close` | Never |
+| Sheet | `sheet-trigger` | `sheet-close` | Never |
+| Alert Dialog | `alert-dialog-trigger` | `alert-dialog-cancel` | Never |
+| Drawer | `drawer-trigger` | `drawer-close` | Never |
+| Popover | `popover-trigger` | No exported close part | Opened by press |
+| Dropdown Menu | `dropdown-menu-trigger` | No exported close part | Always |
+
+Dialog and Sheet also name their built-in X buttons. The optional Dialog Footer
+button uses the primitive Close directly and retains its Button slot. Alert Dialog's
+confirmation action has the separate `alert-dialog-action` slot.
+
+`ButtonRenderProps::attributes` wins over these defaults. Other action adapters can
+return their own live attribute source from `DialogAction::rendered_attributes`.
+`Attributes::without("slot")` suppresses all lower slot declarations. Removing that
+override restores the part name. These selector overrides leave focus, activation,
+and the controller's actual open state intact.
+
+`node reference/capture-popup-action-attributes.mjs` captures the pinned browser parts
+under Nova and Vega in both color modes. The native regressions in
+`src/dialog/action/tests/attributes.rs` read the same fixture and also test changing
+the active trigger, moving an action between roots, and replacing render attributes.
+
 All four built-in actions run the Dialog action after caller activation handlers,
 regardless of registration order. A caller can suppress that action with
 `prevent_component_action()`. `prevent_default()` independently governs a native form or link

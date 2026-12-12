@@ -62,7 +62,7 @@ impl<P: Clone + 'static> DialogContext<P> {
             .ok()
             .filter(|model| !model.effective_open())
             .map_or(DialogChangeReason::None, |model| {
-                model.0.lifecycle.reason.get()
+                model.0.lifecycle.reason.get_val()
             })
     }
 }
