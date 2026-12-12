@@ -22,7 +22,6 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     model: RefCell<Option<Weak<GroupInner<T>>>>,
     own: RefCell<RadioGroupItemState>,
     handle: RefCell<Option<InteractionHandle>>,
-    hit_handle: RefCell<Option<InteractionHandle>>,
     visible: RefCell<Option<Rc<dyn Fn() -> bool>>>,
     native_button: Cell<bool>,
     fieldset: OnceCell<crate::fieldset::Reading>,
@@ -86,7 +85,6 @@ impl<T: Clone + PartialEq + 'static> Default for Member<T> {
             model: RefCell::default(),
             own: RefCell::default(),
             handle: RefCell::default(),
-            hit_handle: RefCell::default(),
             visible: RefCell::default(),
             native_button: Cell::default(),
             fieldset: OnceCell::new(),
@@ -186,6 +184,9 @@ impl<T: Clone + PartialEq + 'static> Member<T> {
             flags.disabled || self.0.fieldset.get().is_some_and(|s| s.is_disabled());
         flags
     }
+    pub fn native_disabled(&self) -> bool {
+        self.0.native_button.get() && self.0.flags.get_val().input_disabled
+    }
     pub fn disabled_for_activation(&self) -> bool {
         let flags = self.flags();
         flags.disabled || (self.0.native_button.get() && flags.input_disabled)
@@ -214,7 +215,6 @@ impl<T: Clone + PartialEq + 'static> Member<T> {
         state: &RadioGroupItemState,
         native_button: bool,
         root: &Rect,
-        hit: &Rect,
     ) {
         if let Some(old) = self.model() {
             old.unregister(self)
@@ -226,7 +226,6 @@ impl<T: Clone + PartialEq + 'static> Member<T> {
         *self.0.value.borrow_mut() = Some(value);
         *self.0.own.borrow_mut() = state.clone();
         *self.0.handle.borrow_mut() = Some(root.interaction_handle());
-        *self.0.hit_handle.borrow_mut() = Some(hit.interaction_handle());
         self.0.native_button.set(native_button);
         let visible = root.get_visible();
         *self.0.visible.borrow_mut() = Some(Rc::new(move || visible.is_visible()));
@@ -260,11 +259,8 @@ impl<T: Clone + PartialEq + 'static> Member<T> {
         self.0.flags.set_if_changed(flags);
         self.0.checked.set_if_changed(checked);
         if let Some(handle) = self.0.handle.borrow().as_ref() {
-            handle.set_enabled(!(self.0.native_button.get() && flags.input_disabled));
+            handle.set_enabled(!self.native_disabled());
             handle.set_tab_stop(tab_stop);
-        }
-        if let Some(handle) = self.0.hit_handle.borrow().as_ref() {
-            handle.set_enabled(!(self.0.native_button.get() && flags.input_disabled));
         }
     }
     pub fn retire(&self) {
@@ -284,7 +280,6 @@ impl<T: Clone + PartialEq + 'static> Member<T> {
             self.0.own.replace(RadioGroupItemState::default());
             self.0.visible.take();
             self.0.handle.take();
-            self.0.hit_handle.take();
         }
     }
 }

@@ -99,15 +99,21 @@ if (process.argv[1] === import.meta.filename) {
   const { chromium } = await import("playwright-core");
   const artifacts = path.resolve(import.meta.dirname, "../artifacts");
   await fs.mkdir(artifacts, { recursive: true });
-  const server = await createServer({ root: import.meta.dirname, configFile: path.join(import.meta.dirname, "vite.config.mjs") });
+  const server = await createServer({ root: import.meta.dirname, configFile: path.join(import.meta.dirname, "vite.config.mjs"),
+    optimizeDeps: { entries: ["index.html"] } });
   let browser;
   try {
     await server.listen();
     browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: true });
     const page = await browser.newPage({ deviceScaleFactor: 1 });
     const errors = []; page.on("pageerror", e => errors.push(e.message));
-    await captureRadioGroups(page, artifacts);
+    if (process.argv[2] === "--targets") {
+      const { captureRadioTargets } = await import("./radio-targets.mjs");
+      await captureRadioTargets(page, artifacts, process.argv[3]);
+    } else {
+      await captureRadioGroups(page, artifacts);
+      console.log("Official RadioGroup values, navigation, readonly, controlled and veto behavior verified");
+    }
     assert.deepEqual(errors, []);
-    console.log("Official RadioGroup values, navigation, readonly, controlled and veto behavior verified");
   } finally { await browser?.close(); await server.close(); }
 }

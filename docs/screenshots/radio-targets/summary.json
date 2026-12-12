@@ -1,0 +1,288 @@
+{
+  "upstream": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "chromium": "158.0.8127.108",
+  "nativeSha256": "b6eca118ab55b41a884fda2a8cb3d83dbf10fbd0cc2c48907ac5b86ce6b05a0e",
+  "sources": {
+    "tests/fixtures/radio-targets.json": "c9aa7fbafe149b0ab336eba21c7561f64c88e4036d14bbc4c1416ecbf3a2fb93",
+    "upstream/base/radio-group.tsx": "c27fecb49f924d324d8c3d1354434508be0b59f202878d9713b8c1af1ebf5afa",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "reference/radio-groups.tsx": "a7d010ece32462c7ade0e859aeef679c74ff94b6b057971332e555f3de16497f",
+    "reference/capture-radio-groups.mjs": "f1cb3e78b47d948a8664f04f311aebcf17b2ab9a43aa05d7e66f201e02c3d64e",
+    "reference/radio-targets.mjs": "305709a518dc2c367d1028172c7509081bb84311e8b039838ffbec7feac35ee9",
+    "src/checkable/hit_area.rs": "2f0f1556bbb346d423438924ed8e52b1c2e0d2d9a8ca13b7a8d2ed96bc5c6577",
+    "src/radio_group/item.rs": "0efb15606f10c6e3ef7553969227b443a0a8e037527f94ff3f95a83c11b14b3d",
+    "src/radio_group/member.rs": "3a28c08cda67aa9f0c0884ce34505f68ffadee1eeaac4c751ad0a2d12afce52c",
+    "src/radio_group/source.rs": "979ffbe65680789ec371bba8d725caa37f019d3ca2a7ba93185550a4a9e429af",
+    "examples/radio_targets.rs": "cdd0a5e6fa92c8f9749ec9a52ca2ef789d52fc2408d5ce545b245cfbec5821cc",
+    "Cargo.lock": "ef67150c4c0999980d439b6e1c1f1b82aed3fa0008b920d70c81c50a0babc8b9"
+  },
+  "profiles": {
+    "nova-light": {
+      "bounds": [
+        [
+          32,
+          32,
+          32,
+          32
+        ],
+        [
+          32,
+          72,
+          12,
+          12
+        ],
+        [
+          32,
+          92,
+          30,
+          18
+        ],
+        [
+          32,
+          118,
+          16,
+          16
+        ],
+        [
+          32,
+          142,
+          16,
+          16
+        ],
+        [
+          32,
+          166,
+          16,
+          16
+        ]
+      ],
+      "states": 22,
+      "images": {
+        "initial": {
+          "browser": "8987a4e5aa4ebda15a4ac8cb17b49b3df47aa45dca099423e2488ad8e6b12168",
+          "native": "5cbfdbe4418c338033c33f8fbc586235f86d534f9efa19bcb1a5d4ac868fed24",
+          "mismatches": 0
+        },
+        "large-right-in": {
+          "browser": "9288336ae31f222b95b770e233114ee995c857b5ccc7dae24025ca9fd04545f4",
+          "native": "6eac2627a912aadc5ed9848faf8eef7ba3f9e556e3e701f51e60a44311dd7144",
+          "mismatches": 0
+        },
+        "wide-right-in": {
+          "browser": "185ff5ff7070a3fec3fea3c71330e3d9598eafb072bbab804a04e6b9ed983dd0",
+          "native": "511a57cf69e34c8779d6521a3acbf0499f3e2e045c2e1a9392b95894ff1d2ba8",
+          "mismatches": 0
+        }
+      },
+      "browserSha256": "0ebd708846963d06c1e926115ec2b1dc1b089f737b082480d4b4afa4af98be9f",
+      "nativeSha256": "978a18ef89d8a5a32c91237ad4ea9b98aab6e837bce40e6f392ad028421385f0"
+    },
+    "nova-dark": {
+      "bounds": [
+        [
+          32,
+          32,
+          32,
+          32
+        ],
+        [
+          32,
+          72,
+          12,
+          12
+        ],
+        [
+          32,
+          92,
+          30,
+          18
+        ],
+        [
+          32,
+          118,
+          16,
+          16
+        ],
+        [
+          32,
+          142,
+          16,
+          16
+        ],
+        [
+          32,
+          166,
+          16,
+          16
+        ]
+      ],
+      "states": 22,
+      "images": {
+        "initial": {
+          "browser": "2b23f037709e3b36fe24cf9a778c82e4880c788dc9944aae07ca226d96a5db7d",
+          "native": "31f9a60b4915d300f643111567fded1a64a65aca7a56cb468eeaaa5194beb15b",
+          "mismatches": 0
+        },
+        "large-right-in": {
+          "browser": "a9b14e8704689fdde43e3c1a8fdb40b78e61576089ec526049597288e036343c",
+          "native": "aaa22e5671a4af0433ca7a975b80984c21a7b850b3d139b6f85e049c6963cb51",
+          "mismatches": 0
+        },
+        "wide-right-in": {
+          "browser": "a61917c11128fb4d9099d74051f2b534ec12b002c3c9c9eb66e04ce20a6554a3",
+          "native": "7e5ae39c78e624954811417a7f1bbcfcaa76df669d9b536434be44f16d597818",
+          "mismatches": 0
+        }
+      },
+      "browserSha256": "0ebd708846963d06c1e926115ec2b1dc1b089f737b082480d4b4afa4af98be9f",
+      "nativeSha256": "978a18ef89d8a5a32c91237ad4ea9b98aab6e837bce40e6f392ad028421385f0"
+    },
+    "vega-light": {
+      "bounds": [
+        [
+          32,
+          32,
+          32,
+          32
+        ],
+        [
+          32,
+          76,
+          12,
+          12
+        ],
+        [
+          32,
+          100,
+          30,
+          18
+        ],
+        [
+          32,
+          130,
+          16,
+          16
+        ],
+        [
+          32,
+          158,
+          16,
+          16
+        ],
+        [
+          32,
+          186,
+          16,
+          16
+        ]
+      ],
+      "states": 22,
+      "images": {
+        "initial": {
+          "browser": "a1b6f8669c145bbabadc5b8a11ec04015b322cdd5bc13dc2172596dd38cff07d",
+          "native": "b1640ffc3d6e6ff53f1b03dfdcbcdf3391dd93f50128c26b4b9996fbb1c9d93f",
+          "mismatches": 0
+        },
+        "large-right-in": {
+          "browser": "899a5cf901904c8c1d62d1309acea974b4fa70c53f16118867650de4e273264f",
+          "native": "c376b9cbc09bd9569d9223956a4322b46bd0432c80ed706e7e582bf9705f26d0",
+          "mismatches": 0
+        },
+        "wide-right-in": {
+          "browser": "83f0acfc825ae7a9d150741fa6ebc0ce04b4b64e9b3a9529ae4e9b9fa69f846c",
+          "native": "a2d261b8828a1998588dcf8f4da2d0ae77f89a7e35df05090b2ba06c17be8474",
+          "mismatches": 0
+        }
+      },
+      "browserSha256": "ba7694147613b9a413d9ddf2c231e558543e4f47e0a9c0754c3a52d73d24a209",
+      "nativeSha256": "af96be36cdb4da99744342f0408d9a547a19d45e11bd0052ba85929189a412cc"
+    },
+    "vega-dark": {
+      "bounds": [
+        [
+          32,
+          32,
+          32,
+          32
+        ],
+        [
+          32,
+          76,
+          12,
+          12
+        ],
+        [
+          32,
+          100,
+          30,
+          18
+        ],
+        [
+          32,
+          130,
+          16,
+          16
+        ],
+        [
+          32,
+          158,
+          16,
+          16
+        ],
+        [
+          32,
+          186,
+          16,
+          16
+        ]
+      ],
+      "states": 22,
+      "images": {
+        "initial": {
+          "browser": "794479bc1c66c24e2cd387f80a03b8202f63e1dcf29d603827180c480276c6a0",
+          "native": "bb784ec4dc72eafebe74d2f6ec16b9b6cb33b1936d866449e915b317761849df",
+          "mismatches": 0
+        },
+        "large-right-in": {
+          "browser": "c9b6e914b842181f3fdc7f5c35c9c302d2a665bf845b92198827501a8c724d95",
+          "native": "4705b1e94c052cf173f06ea298224307bd6fae76dcc0471070b52756af261ed5",
+          "mismatches": 0
+        },
+        "wide-right-in": {
+          "browser": "50776168f8dfba07ceb6041f4f6b8b21077579421240a1f37aea19cee4e03e3f",
+          "native": "9594e1b7ae4db58e456b2ae3e95ea50e35249b6ebc8934352cc390844976c974",
+          "mismatches": 0
+        }
+      },
+      "browserSha256": "ba7694147613b9a413d9ddf2c231e558543e4f47e0a9c0754c3a52d73d24a209",
+      "nativeSha256": "af96be36cdb4da99744342f0408d9a547a19d45e11bd0052ba85929189a412cc"
+    }
+  },
+  "steps": [
+    "initial",
+    "large-right-out",
+    "large-right-in",
+    "small-left-in",
+    "small-right-out",
+    "large-left-out",
+    "large-top-out",
+    "large-corner",
+    "small-right-in",
+    "large-bottom-in",
+    "large-bottom-out",
+    "overlap-later",
+    "overlap-earlier",
+    "wide-right-in",
+    "wide-right-out",
+    "read-only",
+    "disabled-span",
+    "disabled-button",
+    "large-center",
+    "repeat",
+    "small-center",
+    "wide-corner"
+  ],
+  "differences": []
+}

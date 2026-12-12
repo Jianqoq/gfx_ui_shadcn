@@ -1,0 +1,34 @@
+{
+  "items": [
+    { "id": "large", "width": 32, "height": 32 },
+    { "id": "small", "width": 12, "height": 12 },
+    { "id": "wide", "width": 30, "height": 18 },
+    { "id": "readonly", "width": 16, "height": 16 },
+    { "id": "disabled", "width": 16, "height": 16 },
+    { "id": "button", "width": 16, "height": 16 }
+  ],
+  "steps": [
+    ["initial"],
+    ["large-right-out", "large", 43, 15],
+    ["large-right-in", "large", 42, 15],
+    ["small-left-in", "small", -11, 6],
+    ["small-right-out", "small", 23, 6],
+    ["large-left-out", "large", -12, 12],
+    ["large-top-out", "large", 12, -8],
+    ["large-corner", "large", -11, -7],
+    ["small-right-in", "small", 22, 6],
+    ["large-bottom-in", "large", 35, 38],
+    ["large-bottom-out", "large", 35, 39],
+    ["overlap-later", "small", 5, -7],
+    ["overlap-earlier", "small", 5, -8],
+    ["wide-right-in", "wide", 40, 6],
+    ["wide-right-out", "wide", 41, 6],
+    ["read-only", "readonly", -10, 5],
+    ["disabled-span", "disabled", 22, 6],
+    ["disabled-button", "button", 23, 6],
+    ["large-center", "large", 16, 16],
+    ["repeat", "large", 32, 16],
+    ["small-center", "small", 6, 6],
+    ["wide-corner", "wide", 40, 24]
+  ]
+}

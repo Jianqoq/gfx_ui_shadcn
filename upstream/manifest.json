@@ -4207,7 +4207,10 @@
         "examples/radio_fieldset.rs",
         "examples/radio_reset.rs",
         "tools/compare_radio_reset.py",
-        "reference/capture-radio-groups.mjs"
+        "reference/capture-radio-groups.mjs",
+        "examples/radio_targets.rs",
+        "reference/radio-targets.mjs",
+        "tests/fixtures/radio-targets.json"
       ],
       "visual_captures": [
         "docs/screenshots/label-specialized-controls.json",
@@ -4221,7 +4224,12 @@
         "docs/screenshots/native-radio-groups-vega.png",
         "docs/screenshots/native-radio-groups-vega-disabled-focus.png",
         "docs/screenshots/browser-radio-groups-vega.png",
-        "docs/screenshots/radio-group-windows/evidence.json"
+        "docs/screenshots/radio-group-windows/evidence.json",
+        "docs/screenshots/radio-targets/summary.json",
+        "docs/screenshots/radio-targets/nova-light/browser-large-right-in.png",
+        "docs/screenshots/radio-targets/nova-light/native-large-right-in.png",
+        "docs/screenshots/radio-targets/vega-dark/browser-wide-right-in.png",
+        "docs/screenshots/radio-targets/vega-dark/native-wide-right-in.png"
       ],
       "status": "verified",
       "recipe_exports": []

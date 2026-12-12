@@ -2,7 +2,7 @@
 use super::{RadioGroupContext, RadioGroupItemState, member::Member, source::ItemSource};
 use crate::{
     bindings::Bindings,
-    checkable,
+    checkable::{self, HitArea},
     label::LabelLink,
     style::{ControlColors, Interaction},
     theme::Theme,
@@ -11,7 +11,7 @@ use gfx_ui::{
     Brush, Color,
     build::{BuildContext, Widget},
     elements::Rect,
-    input::{ElementState, Key, ModifiersState, MouseButton, NamedKey},
+    input::{CursorIcon, ElementState, Key, ModifiersState, MouseButton, NamedKey},
     layout::StyleExt,
     lib::taffy::Position,
     macros::component,
@@ -57,7 +57,9 @@ pub struct RadioGroupItem<T: Clone + PartialEq + 'static = String> {
     #[overlay]
     ring: Rect,
     #[child]
-    hit: Rect,
+    // The four padding-edge insets must track the live size. A fixed box also
+    // included the right and bottom edges because it used ordinary shape hits.
+    hit: HitArea,
     #[default(Member::default())]
     member: Member<T>,
     #[default(None)]
@@ -96,13 +98,23 @@ impl<T: Clone + PartialEq + 'static> RadioGroupItem<T> {
             ctx,
             self.root.as_ref(),
             self.indicator.as_ref(),
-            [self.surface.as_ref(), self.ring.as_ref(), self.hit.as_ref()],
+            self.surface.as_ref(),
+            self.ring.as_ref(),
+            self.hit.as_ref(),
             &self.member.0.checked,
         )?);
         Ok(())
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.member.prepare(ctx)
+        self.member.prepare(ctx)?;
+        // The source disabled:cursor-not-allowed applies to a disabled native button.
+        // An aria-disabled span and its hidden input have different pointer semantics.
+        if self.member.native_disabled() {
+            self.hit.cursor_icon(CursorIcon::NotAllowed);
+        } else {
+            self.hit.clear_cursor_icon();
+        }
+        Ok(())
     }
     /// Retained native input availability and root selection, analogous to Base's input ref.
     pub fn context(&self) -> super::RadioGroupItemContext<T> {
@@ -123,12 +135,19 @@ impl<T: Clone + PartialEq + 'static> RadioGroupItem<T> {
         }
         self.drop_events(ctx)?;
         self.bindings.clear();
+        // Removing the whole disabled hit path blurred the current owner as if the
+        // click landed on empty space. Keep the geometry, with input blocked by the root.
+        let interaction = self.root.interaction_handle();
+        interaction.set_pointer_tracking(props.native_button);
+        interaction.set_hover_when_disabled(props.native_button);
+        // rounded-full must follow the live size on the artwork and the focus ring.
+        let round = BorderRadius::all(9999.);
         self.root
             .color(Color::TRANSPARENT)
             .default_width(px(16.0))
             .height(px(16.0))
             .flex_shrink(0.0)
-            .border_radius(BorderRadius::all(8.0))
+            .border_radius(round)
             .semantic_role(SemanticRole::RadioButton)
             .accessible_name(props.accessible_name.unwrap_or(""))
             .activation_keys(gfx_ui::interaction::ActivationKeys::Space);
@@ -139,17 +158,11 @@ impl<T: Clone + PartialEq + 'static> RadioGroupItem<T> {
             .width(pct(100.0))
             .height(pct(100.0))
             .border_widths(BorderWidths::all(1.0))
-            .border_radius(BorderRadius::all(8.0))
+            .border_radius(round)
             .flex_direction(flex_row())
             .align_items(align_start());
-        self.member.configure(
-            model,
-            props.value,
-            state,
-            props.native_button,
-            &self.root,
-            &self.hit,
-        );
+        self.member
+            .configure(model, props.value, state, props.native_button, &self.root);
         for flag in [
             &state.disabled,
             &state.read_only,
@@ -261,19 +274,9 @@ impl<T: Clone + PartialEq + 'static> RadioGroupItem<T> {
             .inset_top(px(-3.0))
             .inset_right(px(-3.0))
             .inset_bottom(px(-3.0))
-            .border_radius(BorderRadius::all(11.0))
+            .border_radius(round)
             .border_widths(BorderWidths::all(3.0))
             .border_color(paint(|p| p.ring));
-        // The absolute ::after containing block excludes the 1px border: 14+24 by 14+16.
-        // Keep the 16px semantic bounds while matching that actual overflow target.
-        self.hit
-            .color(Color::TRANSPARENT)
-            .position(absolute())
-            .inset_left(px(-11.0))
-            .inset_top(px(-7.0))
-            .width(px(38.0))
-            .height(px(30.0));
-        self.hit.semantics_handle().set_excluded(true);
         self.install_events(ctx);
         self.member.refresh();
         Ok(())
@@ -360,7 +363,9 @@ mod tests {
     use super::*;
     use gfx_ui::testing::{semantic_snapshot, with_build_context};
     #[test]
-    fn circle_dot_and_pseudo_target_use_the_border_box_without_a_one_pixel_bias() {
+    fn expanded_pointer_target_tracks_the_live_radio_border_box() {
+        use gfx_ui::hit_test::result::BoxHitTestResult;
+
         with_build_context(|ctx| {
             let mut item = RadioGroupItem::<String>::build(ctx).unwrap();
             item.configure(
@@ -370,11 +375,62 @@ mod tests {
                 RadioGroupItemProps::new(String::new()),
             )
             .unwrap();
-            semantic_snapshot(item.as_mut(), ctx, (100.0, 100.0)).unwrap();
-            assert_eq!(item.dot.get_taffy_pos(), (4.0, 4.0));
-            assert_eq!(item.dot.get_size(), (8.0, 8.0));
-            assert_eq!(item.hit.get_taffy_pos(), (-11.0, -7.0));
-            assert_eq!(item.hit.get_size(), (38.0, 30.0));
+            for (width, height) in [(16., 16.), (32., 32.), (12., 12.), (24., 18.), (16., 16.)] {
+                item.root.width(px(width)).height(px(height));
+                semantic_snapshot(item.as_mut(), ctx, (100., 100.)).unwrap();
+                let target = ctx.tree.layout(item.hit.id()).unwrap();
+                assert_eq!((target.location.x, target.location.y), (-11., -7.));
+                assert_eq!(
+                    (target.size.width, target.size.height),
+                    (width + 22., height + 14.)
+                );
+                let bounds = item.root.get_base().world_bounds();
+                let hit = |x, y| {
+                    item.hit
+                        .hit_test(
+                            &mut BoxHitTestResult::new(),
+                            (bounds.x0 as f32 + x, bounds.y0 as f32 + y),
+                            None,
+                        )
+                        .unwrap()
+                };
+                assert!(hit(-11., -7.));
+                assert!(hit(width + 10., height + 6.));
+                assert!(!hit(-12., 0.) && !hit(0., -8.));
+                assert!(!hit(width + 11., 0.) && !hit(0., height + 7.));
+            }
+        });
+    }
+
+    #[test]
+    fn disabled_button_keeps_pointer_geometry_while_the_root_blocks_input() {
+        with_build_context(|ctx| {
+            let mut item = RadioGroupItem::<String>::build(ctx).unwrap();
+            let state = RadioGroupItemState::default();
+            for native_button in [false, true, false] {
+                item.configure(
+                    ctx,
+                    &Theme::default(),
+                    &state,
+                    RadioGroupItemProps {
+                        native_button,
+                        ..RadioGroupItemProps::new("option".to_owned())
+                    },
+                )
+                .unwrap();
+                for disabled in [true, false, true] {
+                    state.disabled.set(disabled);
+                    semantic_snapshot(item.as_mut(), ctx, (100., 100.)).unwrap();
+                    assert_eq!(
+                        item.interaction_handle().is_enabled(),
+                        !(native_button && disabled)
+                    );
+                    assert_eq!(
+                        item.hit.get_base().get_cursor(),
+                        (native_button && disabled).then_some(CursorIcon::NotAllowed)
+                    );
+                }
+            }
         });
     }
 

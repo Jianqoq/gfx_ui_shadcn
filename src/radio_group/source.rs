@@ -4,7 +4,11 @@ use crate::{
     bindings::Bindings,
     data::{Attributes, Presence, Provider, SourceElement},
 };
-use gfx_ui::{build::BuildContext, elements::Rect, var::StateCell};
+use gfx_ui::{
+    build::{BuildContext, Widget},
+    elements::Rect,
+    var::StateCell,
+};
 
 pub(super) fn availability(
     slot: &str,
@@ -37,7 +41,9 @@ impl ItemSource {
         ctx: &mut BuildContext,
         root: &Rect,
         indicator: &Rect,
-        [surface, ring, hit]: [&Rect; 3],
+        surface: &Rect,
+        ring: &Rect,
+        hit: &impl Widget,
         checked: &StateCell<bool>,
     ) -> anyhow::Result<Self> {
         Ok(Self {

@@ -112,6 +112,42 @@ exercises Shift+Down, the reserved modifiers (including Ctrl+Shift), and
 Shift+Right in RTL. With the old handler, Shift+Down left focus on the original
 radio and the new regression failed.
 
+## Pointer bounds and custom sizes
+
+The source adds a rectangular `::after` target 12 px past the horizontal padding edges and
+8 px past the vertical ones. With the stock 1 px border that adds 11 px per side and 7 px
+above and below the border box. As in Chromium, the leading edges count and the trailing
+edges are exclusive. The radio's semantic bounds still match its visible size. In the
+overlap between adjacent controls the later item in paint order receives the click.
+
+The old fixed 38 × 30 px child matched the default dimensions only. It could miss the right
+or bottom of an enlarged item, capture clicks past a reduced item, and include a trailing
+edge through shape-based hit testing. Radio now uses the same four-inset, transform-aware
+pointer box as Checkbox and Switch. The radio face and focus ring also follow the source's
+`rounded-full` at every size. A fixed 8 px corner had turned larger circles into rounded squares.
+
+A disabled native button keeps its root interaction handle disabled. It retains pointer
+geometry and the forbidden cursor so pressing its expanded area leaves focus on the previous
+control. Removing that geometry previously treated the press as a click on the background.
+The default disabled span keeps the ordinary cursor. Neither route changes the selection.
+
+The [pointer comparison](screenshots/radio-targets/summary.json) covers 22 states per style
+and color mode. It checks the six item rectangles, focus, checked items and callback sequence.
+Three captures per profile compare the selected shape and center dot at a one-pixel edge
+tolerance. The unit regression also resizes one retained item through five layouts.
+
+[Large radio in Chrome](screenshots/radio-targets/nova-light/browser-large-right-in.png) ·
+[Large native radio](screenshots/radio-targets/nova-light/native-large-right-in.png) ·
+[Wide radio in Chrome](screenshots/radio-targets/vega-dark/browser-wide-right-in.png) ·
+[Wide native radio](screenshots/radio-targets/vega-dark/native-wide-right-in.png)
+
+Run from the repository root, adjusting the executable location if using a shared target directory.
+
+```powershell
+cargo build --release --locked --features dx12 --example radio_targets
+node reference/capture-radio-groups.mjs --targets target/release/examples/radio_targets.exe
+```
+
 ## Label association
 
 Default items associate with their generated input and use its disabled scope.

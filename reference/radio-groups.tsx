@@ -1,6 +1,7 @@
 import * as React from "react";
 import { RadioGroup, RadioGroupItem } from "./generated/components/radio-group";
 import { DirectionProvider, useDirection } from "./generated/components/direction";
+import targets from "../tests/fixtures/radio-targets.json";
 
 function Selection({ id, kind, log }) {
   const [value, setValue] = React.useState("b");
@@ -44,7 +45,24 @@ function ResetForm({ id, defaultValue }: { id: string; defaultValue?: string }) 
     </RadioGroup>
   </form>;
 }
+function PointerTargets({ style, theme, mode }) {
+  const [changes, setChanges] = React.useState<string[]>([]);
+  return <main className={`style-${style} ${mode === "dark" ? "dark" : ""}`}
+    style={{ ...theme(mode), padding: 32, height: "100vh", background: "var(--background)" }}>
+    <RadioGroup defaultValue="small" name="target" onValueChange={(value: string) => setChanges(old => [...old, value])}>
+      {targets.items.map(({ id, width, height }) =>
+        <RadioGroupItem key={id} data-testid={id} aria-label={id} value={id}
+          disabled={id === "disabled" || id === "button"} readOnly={id === "readonly"}
+          {...(id === "button" ? { render: <button type="button" />, nativeButton: true } : {})}
+          style={{ width, height }} />)}
+    </RadioGroup>
+    <output data-testid="changes" hidden>{JSON.stringify(changes)}</output>
+  </main>;
+}
+
 export function RadioGroups({ style, theme }) {
+  const mode = new URLSearchParams(location.search).get("targets");
+  if (mode) return <PointerTargets style={style} theme={theme} mode={mode} />;
   return <div style={{ display: "flex", width: 1120, minHeight: 1000 }}>
     {["light", "dark"].map(mode => <section key={mode}
       className={`style-${style} ${mode === "dark" ? "dark" : ""}`}

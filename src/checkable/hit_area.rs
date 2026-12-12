@@ -1,4 +1,4 @@
-//! Pointer-only box for the expanded Checkbox and Switch source pseudo-element.
+//! Pointer-only box for the expanded Checkbox, Switch and RadioGroupItem pseudo-element.
 use crate::native_alias::native_alias;
 use gfx_ui::{
     build::{BuildContext, Widget},
