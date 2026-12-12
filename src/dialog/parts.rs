@@ -1,6 +1,7 @@
 use crate::{
     bindings::Bindings,
     button::{Button, ButtonEvents, ButtonProps, ButtonVariant},
+    data::Provider,
     style::Style,
     theme::{FONT_FAMILY, Theme, alpha},
 };
@@ -21,6 +22,8 @@ use gfx_ui::{
 pub struct DialogTitle {
     #[child]
     pub root: Text,
+    #[default(None)]
+    slot: Option<Provider>,
     #[default(Bindings::default())]
     bindings: Bindings,
 }
@@ -38,6 +41,7 @@ impl DialogTitle {
         Ok(())
     }
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.slot = Some(Provider::slot(ctx, self.root.as_ref(), "dialog-title")?);
         self.bindings.attach(ctx, self.id())
     }
     pub fn configure(&mut self, theme: &Theme, text: &str) {
@@ -67,13 +71,16 @@ impl DialogTitle {
 }
 
 #[component(hierarchy:root,initialize:initialize)]
-pub struct DialogDescription {
+pub struct PopupDescription<const SHEET: bool> {
     #[child]
     pub root: Text,
+    #[default(None)]
+    slot: Option<Provider>,
     #[default(Bindings::default())]
     bindings: Bindings,
 }
-impl DialogDescription {
+pub type DialogDescription = PopupDescription<false>;
+impl<const SHEET: bool> PopupDescription<SHEET> {
     pub fn configure_in<P: Clone + 'static>(
         &mut self,
         ctx: &BuildContext,
@@ -87,6 +94,12 @@ impl DialogDescription {
         Ok(())
     }
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        let slot = if SHEET {
+            "sheet-description"
+        } else {
+            "dialog-description"
+        };
+        self.slot = Some(Provider::slot(ctx, self.root.as_ref(), slot)?);
         self.bindings.attach(ctx, self.id())
     }
     pub fn configure(&mut self, theme: &Theme, text: &str) {
@@ -105,12 +118,18 @@ impl DialogDescription {
     }
 }
 
-#[component(hierarchy:root)]
+#[component(hierarchy:root,initialize:initialize)]
 pub struct DialogHeader<W: Widget + StyleExt + 'static = DynChildren> {
     #[child]
     pub root: W,
+    #[default(None)]
+    slot: Option<Provider>,
 }
 impl<W: Widget + StyleExt + 'static> DialogHeader<W> {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.slot = Some(Provider::slot(ctx, self.root.as_ref(), "dialog-header")?);
+        Ok(())
+    }
     pub fn configure(&mut self) {
         self.root
             .width(pct(100.0))
@@ -141,6 +160,8 @@ impl DialogFooterBody for DynChildren {
 pub struct DialogFooter<W: DialogFooterBody = DynChildren> {
     #[child]
     pub root: Rect,
+    #[default(None)]
+    slot: Option<Provider>,
     #[child]
     pub body: W,
     #[child]
@@ -152,6 +173,7 @@ pub struct DialogFooter<W: DialogFooterBody = DynChildren> {
 }
 impl<W: DialogFooterBody> DialogFooter<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.slot = Some(Provider::slot(ctx, self.root.as_ref(), "dialog-footer")?);
         self.bindings.attach(ctx, self.id())?;
         let viewport = self.viewport.clone();
         self.root.on_mounted(ctx, move |e| {

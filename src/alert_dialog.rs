@@ -6,8 +6,7 @@ mod skin;
 pub use crate::dialog::{
     DialogActionEvents as AlertDialogActionEvents, DialogChangeReason as AlertDialogChangeReason,
     DialogContext as AlertDialogContext, DialogEvents as AlertDialogEvents,
-    DialogFocus as AlertDialogFocus, DialogOverlay as AlertDialogOverlay,
-    DialogPortal as AlertDialogPortal, DialogState as AlertDialogState,
+    DialogFocus as AlertDialogFocus, DialogState as AlertDialogState,
     DialogTrigger as AlertDialogTrigger,
 };
 use crate::{
@@ -16,6 +15,12 @@ use crate::{
     theme::Theme,
 };
 pub use action::AlertDialogAction;
+pub type AlertDialogOverlay = crate::dialog::PopupOverlay<true>;
+pub type AlertDialogPortal<W = gfx_ui::elements::DynChildren> =
+    crate::dialog::DialogPortal<W, AlertDialog>;
+impl crate::dialog::PortalSlot for AlertDialog {
+    const SLOT: Option<&'static str> = Some("alert-dialog-portal");
+}
 pub use content::{AlertDialogContent, AlertDialogContentProps};
 use gfx_ui::{
     build::{BuildContext, Widget, WidgetTraceNode},

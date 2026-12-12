@@ -1,4 +1,5 @@
 use super::*;
+mod structure;
 use gfx_ui::{elements::Rect, layout::StyleExt, testing::with_build_context};
 fn part(ctx: &mut BuildContext, kind: Kind) -> (Box<Rect>, Part) {
     let root = Rect::build(ctx).unwrap();
@@ -94,4 +95,36 @@ fn ungrouped_parts_follow_their_own_viewport_without_inventing_a_content_size() 
         p.prepare(ctx).unwrap();
         assert!(!p.facts().get_val().wide);
     });
+}
+
+#[test]
+fn control_state_does_not_invalidate_the_popup_slot_index() {
+    use crate::data::{Attributes, DataAttributes};
+    use gfx_ui::var::State;
+
+    with_build_context(|ctx| {
+        let (header, part) = part(ctx, Kind::Header);
+        let child = DataAttributes::<Rect>::build(ctx).unwrap();
+        ctx.tree.set_children(header.id(), &[child.id()]).unwrap();
+        let source = State::new(Attributes::default());
+        child.configure(ctx, &source).unwrap();
+        part.prepare(ctx).unwrap();
+        let index = part.reading();
+        let original = index.prepared_revision().unwrap();
+        source.set(Attributes::default().with("pressed", ""));
+        part.prepare(ctx).unwrap();
+        assert!(index.prepared_revision() == Some(original));
+        source.set(Attributes::default().with("slot", "alert-dialog-media"));
+        part.prepare(ctx).unwrap();
+        assert!(index.prepared_revision() != Some(original));
+        assert!(part.facts().get_val().media);
+        let marked = index.prepared_revision();
+        source.set(
+            Attributes::default()
+                .with("slot", "alert-dialog-media")
+                .with("disabled", ""),
+        );
+        part.prepare(ctx).unwrap();
+        assert!(index.prepared_revision() == marked);
+    })
 }

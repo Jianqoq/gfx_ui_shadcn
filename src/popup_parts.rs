@@ -1,5 +1,6 @@
-//! Structural popup groups: content size/breakpoint and real Media descendants, not fixture flags.
+//! Structural popup groups follow physical ancestry and the winning media slot.
 use crate::{
+    data::{Provider, Reading},
     dialog::Presentation,
     part_index::{Entries, Family as IndexFamily},
 };
@@ -33,66 +34,99 @@ pub(crate) struct Facts {
     pub content_media: bool,
 }
 pub(crate) struct Family;
-pub(crate) type Part = crate::part_index::Part<Family>;
+const MEDIA_SLOT: &str = "alert-dialog-media";
+
+pub(crate) struct Part {
+    indexed: crate::part_index::Part<Family>,
+    _slot: Option<Provider>,
+}
+impl std::ops::Deref for Part {
+    type Target = crate::part_index::Part<Family>;
+    fn deref(&self) -> &Self::Target {
+        &self.indexed
+    }
+}
+impl Part {
+    pub(crate) fn new(
+        ctx: &mut BuildContext,
+        root: &impl Widget,
+        kind: Kind,
+    ) -> gfx_ui::errors::Result<Self> {
+        let mut indexed = crate::part_index::Part::<Family>::new(ctx, root, kind)?;
+        // A descendant can publish its slot after the parent has prepared this pass.
+        if matches!(kind, Kind::Header | Kind::Title) {
+            indexed.verify_layout_inputs(ctx)?;
+        }
+        let name = match kind {
+            Kind::Content => None, // Configured by DialogContent for the selected recipe.
+            Kind::Header => Some("alert-dialog-header"),
+            Kind::Footer => Some("alert-dialog-footer"),
+            Kind::Title => Some("alert-dialog-title"),
+            Kind::Description => Some("alert-dialog-description"),
+            Kind::Media => Some(MEDIA_SLOT),
+        };
+        let slot = name.map(|s| Provider::slot(ctx, root, s)).transpose()?;
+        Ok(Self {
+            indexed,
+            _slot: slot,
+        })
+    }
+}
 impl IndexFamily for Family {
     const NAME: &'static str = "Popup";
+    const SLOT_SELECTORS: bool = true;
     type Kind = Kind;
     type Scope = Scope;
     type Facts = Facts;
     fn compute(
         ctx: &BuildContext,
         live: &Entries<Self>,
-        _data: &crate::data::Reading,
+        data: &Reading,
     ) -> gfx_ui::errors::Result<HashMap<ElementId, Facts>> {
         let mut facts: HashMap<_, _> = live.keys().map(|&id| (id, Facts::default())).collect();
+        // :has() matches arbitrary authored elements and explicit removals. Looking only
+        // for typed Media parts missed both cases and leaked through physical portals.
+        if live
+            .values()
+            .any(|p| p.kind == Kind::Header || p.scope.get().is_some_and(|s| s.alert))
+        {
+            for (id, _) in data.matching_values(ctx, "slot", &[MEDIA_SLOT]) {
+                for ancestor in data.source_ancestors(ctx, id)?.skip(1) {
+                    let Some(parent) = live.get(&ancestor) else {
+                        continue;
+                    };
+                    match parent.kind {
+                        Kind::Header => facts.get_mut(&ancestor).unwrap().media = true,
+                        Kind::Content => {
+                            facts.get_mut(&ancestor).unwrap().content_media = true;
+                            break;
+                        }
+                        _ => {}
+                    }
+                }
+            }
+        }
         for (&id, entry) in live {
-            let mut group = None;
             if entry.kind == Kind::Content {
                 continue;
             }
-            for ancestor in ctx.tree.node(id)?.ancestors().skip(1) {
-                let Some(parent) = live.get(&ancestor.id()) else {
-                    continue;
-                };
-                if entry.kind == Kind::Media {
-                    if parent.kind == Kind::Header {
-                        facts.get_mut(&parent.id).unwrap().media = true;
-                    }
-                    if parent.kind == Kind::Content {
-                        facts.get_mut(&parent.id).unwrap().content_media = true;
-                    }
-                }
-                if parent.kind == Kind::Content {
-                    group = parent
-                        .scope
+            let group = data
+                .source_ancestors(ctx, id)?
+                .skip(1)
+                .filter_map(|ancestor| live.get(&ancestor))
+                .find(|p| p.kind == Kind::Content)
+                .and_then(|p| {
+                    p.scope
                         .get()
                         .filter(|s| s.alert)
-                        .map(|scope| (parent.id, scope));
-                    break; // Each popup is a separate physical portal, even if logically nested.
-                }
-            }
+                        .map(|s| (s, facts[&p.id].content_media))
+                });
             let own = entry.scope.get();
             let fact = facts.get_mut(&id).unwrap();
-            fact.wide = group.map_or_else(|| own.is_some_and(|s| s.wide), |(_, s)| s.wide);
+            fact.wide = group.map_or_else(|| own.is_some_and(|s| s.wide), |(s, _)| s.wide);
             fact.grouped = group.is_some();
-            fact.small = group.is_some_and(|(_, s)| s.small);
-        }
-        // Content-wide :has(media) applies even when the media is nested below another wrapper.
-        for (&id, entry) in live {
-            if entry.kind == Kind::Content {
-                continue;
-            }
-            for ancestor in ctx.tree.node(id)?.ancestors().skip(1) {
-                if let Some(parent) = live.get(&ancestor.id())
-                    && parent.kind == Kind::Content
-                {
-                    if parent.scope.get().is_some_and(|s| s.alert) {
-                        let has = facts[&parent.id].content_media;
-                        facts.get_mut(&entry.id).unwrap().content_media = has;
-                    }
-                    break;
-                }
-            }
+            fact.small = group.is_some_and(|(s, _)| s.small);
+            fact.content_media = group.is_some_and(|(_, has)| has);
         }
         Ok(facts)
     }

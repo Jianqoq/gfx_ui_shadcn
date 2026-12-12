@@ -74,10 +74,7 @@ impl ActionSource {
     // Use the same provider so a second wrapper cannot mask explicit render attributes.
     pub(super) fn set_part(&mut self, ctx: &BuildContext, part: ActionPart) -> anyhow::Result<()> {
         self.part = Some(part);
-        self.provider.bind(
-            ctx,
-            &State::new(Attributes::default().with("slot", part.slot())),
-        )
+        self.provider.bind_slot(ctx, part.slot())
     }
 
     pub(super) fn bind<P: Clone + 'static>(

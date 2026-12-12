@@ -16,8 +16,7 @@ pub use crate::dialog::{
     DialogButtonProps as DropdownMenuButtonProps, DialogChangeEvent as DropdownMenuChangeEvent,
     DialogChangeReason as DropdownMenuChangeReason, DialogEvents as DropdownMenuEvents,
     DialogFocus as DropdownMenuFocus, DialogModal as DropdownMenuModal,
-    DialogPortal as DropdownMenuPortal, DialogState as DropdownMenuState,
-    DialogStatus as DropdownMenuStatus,
+    DialogState as DropdownMenuState, DialogStatus as DropdownMenuStatus,
 };
 pub use model::DropdownMenuContext;
 pub use parts::{
@@ -32,3 +31,8 @@ pub use row::{
 };
 pub use surface::{DropdownMenuContent, DropdownMenuSubContent};
 pub use trigger::DropdownMenuTrigger;
+pub type DropdownMenuPortal<W = gfx_ui::elements::DynChildren> =
+    crate::dialog::DialogPortal<W, DropdownMenu>;
+impl crate::dialog::PortalSlot for DropdownMenu {
+    const SLOT: Option<&'static str> = Some("dropdown-menu-portal");
+}

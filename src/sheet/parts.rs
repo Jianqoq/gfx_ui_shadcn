@@ -1,5 +1,6 @@
 use crate::{
     bindings::Bindings,
+    data::Provider,
     dialog::DialogContext,
     style::Style,
     theme::{FONT_FAMILY, Theme},
@@ -18,11 +19,14 @@ use gfx_ui::{
 pub struct SheetTitle {
     #[child]
     pub root: Text,
+    #[default(None)]
+    slot: Option<Provider>,
     #[default(Bindings::default())]
     bindings: Bindings,
 }
 impl SheetTitle {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.slot = Some(Provider::slot(ctx, self.root.as_ref(), "sheet-title")?);
         self.bindings.attach(ctx, self.id())
     }
     pub fn configure_in<P: Clone + 'static>(
@@ -73,11 +77,14 @@ impl SheetTitle {
 pub struct SheetHeader<W: Widget + StyleExt + 'static = DynChildren> {
     #[child]
     pub root: W,
+    #[default(None)]
+    slot: Option<Provider>,
     #[default(Bindings::default())]
     bindings: Bindings,
 }
 impl<W: Widget + StyleExt + 'static> SheetHeader<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.slot = Some(Provider::slot(ctx, self.root.as_ref(), "sheet-header")?);
         self.bindings.attach(ctx, self.id())
     }
     pub fn configure(&mut self, theme: &Theme) {
@@ -95,12 +102,18 @@ impl<W: Widget + StyleExt + 'static> SheetHeader<W> {
             }));
     }
 }
-#[component(hierarchy:root)]
+#[component(hierarchy:root,initialize:initialize)]
 pub struct SheetFooter<W: Widget + StyleExt + 'static = DynChildren> {
     #[child]
     pub root: W,
+    #[default(None)]
+    slot: Option<Provider>,
 }
 impl<W: Widget + StyleExt + 'static> SheetFooter<W> {
+    fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.slot = Some(Provider::slot(ctx, self.root.as_ref(), "sheet-footer")?);
+        Ok(())
+    }
     pub fn configure(&mut self) {
         self.root
             .flex_direction(flex_column())

@@ -10,13 +10,25 @@ use gfx_ui::{
 };
 
 #[component(hierarchy:root,initialize:initialize)]
-pub struct DialogOverlay {
+pub struct PopupOverlay<const ALERT: bool> {
     #[child]
     #[opacity]
     pub root: Rect,
+    #[default(None)]
+    slot: Option<crate::data::Provider>,
 }
-impl DialogOverlay {
+pub type DialogOverlay = PopupOverlay<false>;
+impl<const ALERT: bool> PopupOverlay<ALERT> {
+    pub(crate) fn set_slot(&self, ctx: &BuildContext, slot: &str) -> anyhow::Result<()> {
+        self.slot.as_ref().unwrap().bind_slot(ctx, slot)
+    }
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        let slot = if ALERT {
+            "alert-dialog-overlay"
+        } else {
+            "dialog-overlay"
+        };
+        self.slot = Some(crate::data::Provider::slot(ctx, self.root.as_ref(), slot)?);
         self.root.exclude_from_semantics();
         // A transparent phase still owns its pointer surface until the exit lifecycle unmounts
         // it. Never allow a background button to receive the eventual matching release.

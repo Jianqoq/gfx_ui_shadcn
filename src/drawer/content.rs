@@ -70,16 +70,8 @@ pub struct DrawerSurface<W: Widget + StyleExt + 'static> {
 impl<W: Widget + StyleExt + 'static> DrawerSurface<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.popup_data = Some(Provider::new(ctx, self.popup.inner.as_ref())?);
-        self.viewport_data = Some(super::parts::tag(
-            ctx,
-            self.root.as_ref(),
-            "drawer-viewport",
-        )?);
-        self.body_data = Some(super::parts::tag(
-            ctx,
-            self.body.as_ref(),
-            "drawer-content",
-        )?);
+        self.viewport_data = Some(Provider::slot(ctx, self.root.as_ref(), "drawer-viewport")?);
+        self.body_data = Some(Provider::slot(ctx, self.body.as_ref(), "drawer-content")?);
         self.root
             .color(Color::TRANSPARENT)
             .set_pointer_events(PointerEvents::None);

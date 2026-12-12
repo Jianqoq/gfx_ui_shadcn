@@ -2,10 +2,10 @@
 use super::{DrawerContext, DrawerDirection, model::Geometry, swipe};
 use crate::{
     bindings::Bindings,
-    data::{Attributes, Provider},
+    data::Provider,
     dialog::{
-        DialogAction, DialogActionEvents, DialogButton, DialogClose, DialogOverlay, DialogPortal,
-        DialogTrigger,
+        DialogAction, DialogActionEvents, DialogButton, DialogClose, DialogOverlay, DialogTrigger,
+        WindowPortal,
     },
     style::Style,
     theme::{FONT_FAMILY, Theme},
@@ -23,29 +23,23 @@ use gfx_ui::{
     props::BorderRadius,
     semantics::SemanticRole,
     text::{TextAlign, TextStyle, TextWeight, TextWrapStyle},
-    var::{State, StateCell},
+    var::StateCell,
 };
-
-pub(super) fn tag(
-    ctx: &mut BuildContext,
-    node: &impl Widget,
-    slot: &str,
-) -> gfx_ui::errors::Result<Provider> {
-    let provider = Provider::new(ctx, node)?;
-    provider.bind(ctx, &State::new(Attributes::default().with("slot", slot)))?;
-    Ok(provider)
-}
 
 #[component(hierarchy:root,initialize:initialize)]
 pub struct DrawerPortal<W: Widget + StyleExt + 'static = DynChildren> {
     #[child]
-    pub root: DialogPortal<W>,
+    pub root: WindowPortal<W>,
     #[default(None)]
     data: Option<Provider>,
 }
 impl<W: Widget + StyleExt + 'static> DrawerPortal<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.data = Some(tag(ctx, self.root.surface.as_ref(), "drawer-portal")?);
+        self.data = Some(Provider::slot(
+            ctx,
+            self.root.surface.as_ref(),
+            "drawer-portal",
+        )?);
         Ok(())
     }
 }
@@ -107,12 +101,10 @@ impl<W: DialogAction> DrawerClose<W> {
 pub struct DrawerOverlay {
     #[child]
     pub root: DialogOverlay,
-    #[default(None)]
-    data: Option<Provider>,
 }
 impl DrawerOverlay {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.data = Some(tag(ctx, self.root.as_ref(), "drawer-overlay")?);
+        self.root.set_slot(ctx, "drawer-overlay")?;
         self.root.root.set_pointer_events(PointerEvents::Auto);
         Ok(())
     }
@@ -139,7 +131,11 @@ pub struct DrawerSwipeHandle {
 }
 impl DrawerSwipeHandle {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.data = Some(tag(ctx, self.root.as_ref(), "drawer-swipe-handle")?);
+        self.data = Some(Provider::slot(
+            ctx,
+            self.root.as_ref(),
+            "drawer-swipe-handle",
+        )?);
         self.bindings.attach(ctx, self.id())?;
         self.root.exclude_from_semantics();
         self.pill.exclude_from_semantics();
@@ -243,7 +239,7 @@ pub struct DrawerHeader<W: Widget + StyleExt + 'static = DynChildren> {
 }
 impl<W: Widget + StyleExt + 'static> DrawerHeader<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.data = Some(tag(ctx, self.root.as_ref(), "drawer-header")?);
+        self.data = Some(Provider::slot(ctx, self.root.as_ref(), "drawer-header")?);
         self.bindings.attach(ctx, self.id())
     }
     pub fn configure<P: Clone + 'static>(
@@ -301,7 +297,7 @@ pub struct DrawerFooter<W: Widget + StyleExt + 'static = DynChildren> {
 }
 impl<W: Widget + StyleExt + 'static> DrawerFooter<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.data = Some(tag(ctx, self.root.as_ref(), "drawer-footer")?);
+        self.data = Some(Provider::slot(ctx, self.root.as_ref(), "drawer-footer")?);
         self.root
             .flex_direction(flex_column())
             .flex_shrink(0.0)
@@ -328,7 +324,7 @@ pub type DrawerDescription = DrawerText<false>;
 
 impl<const TITLE: bool> DrawerText<TITLE> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.data = Some(tag(
+        self.data = Some(Provider::slot(
             ctx,
             self.root.as_ref(),
             if TITLE {

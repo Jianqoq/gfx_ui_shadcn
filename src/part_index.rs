@@ -14,6 +14,9 @@ use std::{
 pub(crate) trait Family: Sized + 'static {
     const NAME: &'static str;
     const ATTRIBUTE_SELECTORS: bool = false;
+    /// Families whose only attribute dependency is data-slot can ignore high-frequency
+    /// changes to unrelated control state. Presence is tracked independently below.
+    const SLOT_SELECTORS: bool = false;
     const SOURCE_ARIA_SELECTORS: bool = false;
     type Kind: Copy + 'static;
     type Scope: Copy + PartialEq + 'static;
@@ -70,6 +73,8 @@ impl<F: Family> Index<F> {
             presence: self.data.presence_revision(),
             data: if F::ATTRIBUTE_SELECTORS {
                 self.data.revision()
+            } else if F::SLOT_SELECTORS {
+                self.data.slot_revision().0
             } else {
                 0
             },

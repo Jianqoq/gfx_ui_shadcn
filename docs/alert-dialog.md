@@ -25,7 +25,8 @@ Rust formatting, strict all-target Release Clippy and the 64-component, 387-expo
 ## Composition and confirmation policies
 
 Root exposes the shared weak, window-local context/state/event/focus APIs and a typed body factory.
-Trigger, Portal and Overlay reuse the exact shared primitives, matching Base UI's shared exports.
+Trigger, Portal and Overlay reuse the shared primitives and publish Alert Dialog's own slots.
+The popup publishes `data-size` as `default` or `sm` and tracks changes to the size source.
 Content, Header, Footer, Media, Title and Description are independently composable native parts.
 Title registers an h2 label; Description registers the described-by relation. Root never creates a
 close icon. Cancel defaults to an Outline Button rendered through the existing Close activation
@@ -56,10 +57,18 @@ One existing gfx_ui timeline drives the source 100ms ease fade/scale. Fractional
 pixel fitting in its presentation scope; completion restores the normal crisp resting paint.
 Changing progress does not change Taffy dimensions or rebuild the authored body.
 
-Header grid/media rules follow actual native descendants through arbitrary wrappers. Hidden Media
-still matches the structural selector. Each Content is a physical-portal boundary, including a
-nested ordinary Dialog, so outer Alert groups cannot style an inner popup. Default wide content
-with Media uses left/start placement and a two-row Media span. Other headers remain centered.
+Header layout follows the effective `data-slot="alert-dialog-media"` on any physical descendant.
+Checking only the Rust Media type missed custom icons and kept a gap after a slot was removed.
+A hidden descendant still counts. An absent subtree or an icon in another portal does not.
+To opt a custom element into this layout, give its `DataAttributes` the value
+`Attributes::default().with("slot", "alert-dialog-media")`. The caller retains control of
+the element's own appearance. Use `without("slot")` to suppress the marker on a typed Media.
+
+The header's column gap increases from 6px to 16px in Nova or 24px in Vega for a match
+inside that header. In wide default content the title also checks the whole content for
+a match, so even a sibling outside the header can move the title to column two without
+changing the header gap. Small content keeps automatic title placement. A wide default
+header with Media uses start alignment and Media spans two rows.
 Media is 40px Nova / 64px Vega, with the source muted surface, rounding and bottom margin.
 An unsized SVG directly inside it takes the source default of 24px Nova / 32px Vega. Explicit
 SVG sizing remains authoritative, and nested SVGs keep their own sizing. SVGs using current color

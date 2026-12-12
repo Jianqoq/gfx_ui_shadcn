@@ -12,10 +12,13 @@ mod portal;
 mod presentation;
 pub use content::{DialogContent, DialogContentProps, DialogLayout};
 pub use overlay::DialogOverlay;
+pub(crate) use overlay::PopupOverlay;
+pub(crate) use parts::PopupDescription;
 pub use parts::{
     DialogDescription, DialogFooter, DialogFooterBody, DialogFooterProps, DialogHeader, DialogTitle,
 };
 pub use portal::DialogPortal;
+pub(crate) use portal::{PortalSlot, WindowPortal};
 pub(crate) use presentation::Presentation;
 
 mod focus;

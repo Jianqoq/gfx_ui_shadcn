@@ -1,5 +1,10 @@
 //! Native Base Context Menu. Pointer regions supply a virtual anchor to the shared menu parts.
 mod trigger;
+pub type ContextMenuPortal<W = gfx_ui::elements::DynChildren> =
+    crate::dialog::DialogPortal<W, ContextMenu>;
+impl crate::dialog::PortalSlot for ContextMenu {
+    const SLOT: Option<&'static str> = Some("context-menu-portal");
+}
 
 pub use crate::dropdown_menu::{
     Align, AnchorRect, DropdownMenuChangeEvent as ContextMenuChangeEvent,
@@ -11,7 +16,7 @@ pub use crate::dropdown_menu::{
     DropdownMenuGroup as ContextMenuGroup, DropdownMenuItem as ContextMenuItem,
     DropdownMenuItemEvents as ContextMenuItemEvents, DropdownMenuItemProps as ContextMenuItemProps,
     DropdownMenuItemVariant as ContextMenuItemVariant, DropdownMenuLabel as ContextMenuLabel,
-    DropdownMenuPortal as ContextMenuPortal, DropdownMenuRadioContext as ContextMenuRadioContext,
+    DropdownMenuRadioContext as ContextMenuRadioContext,
     DropdownMenuRadioEvents as ContextMenuRadioEvents,
     DropdownMenuRadioGroup as ContextMenuRadioGroup, DropdownMenuRadioItem as ContextMenuRadioItem,
     DropdownMenuRadioState as ContextMenuRadioState, DropdownMenuSeparator as ContextMenuSeparator,

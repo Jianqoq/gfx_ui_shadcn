@@ -83,28 +83,50 @@ impl<W: Widget + StyleExt + 'static> DialogPortalView<W> {
             }));
     }
 }
+/// The physical portal is shared by several recipes and unnamed window layers.
+/// Its source name belongs to the caller, never to the logical attachment node.
+pub trait PortalSlot: 'static {
+    const SLOT: Option<&'static str>;
+}
+impl PortalSlot for () {
+    const SLOT: Option<&'static str> = None;
+}
+impl PortalSlot for super::Dialog {
+    const SLOT: Option<&'static str> = Some("dialog-portal");
+}
+pub(crate) type WindowPortal<W> = DialogPortal<W, ()>;
+
 /// Window-level painting with pointer targeting restricted to actual content. The viewport
 /// carrier only establishes coordinates; it must not cover unrelated page controls.
 #[derive(WidgetTrace)]
-pub struct DialogPortal<W: Widget + StyleExt + 'static = DynChildren> {
+pub struct DialogPortal<W: Widget + StyleExt + 'static = DynChildren, S: PortalSlot = super::Dialog>
+{
     #[widget_trace]
     inner: Box<DialogPortalView<W>>,
+    pub(super) slot: Option<crate::data::Provider>,
+    source: std::marker::PhantomData<fn() -> S>,
 }
-impl<W: Widget + StyleExt + 'static> std::ops::Deref for DialogPortal<W> {
+impl<W: Widget + StyleExt + 'static, S: PortalSlot> std::ops::Deref for DialogPortal<W, S> {
     type Target = DialogPortalView<W>;
     fn deref(&self) -> &Self::Target {
         &self.inner
     }
 }
-impl<W: Widget + StyleExt + 'static> std::ops::DerefMut for DialogPortal<W> {
+impl<W: Widget + StyleExt + 'static, S: PortalSlot> std::ops::DerefMut for DialogPortal<W, S> {
     fn deref_mut(&mut self) -> &mut Self::Target {
         &mut self.inner
     }
 }
-impl<W: Widget + StyleExt + 'static> DialogPortal<W> {
+impl<W: Widget + StyleExt + 'static, S: PortalSlot> DialogPortal<W, S> {
     fn construct(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<Self>> {
+        let inner = DialogPortalView::build(ctx)?;
+        let slot = S::SLOT
+            .map(|s| crate::data::Provider::slot(ctx, inner.surface.as_ref(), s))
+            .transpose()?;
         Ok(Box::new(Self {
-            inner: DialogPortalView::build(ctx)?,
+            inner,
+            slot,
+            source: std::marker::PhantomData,
         }))
     }
     fn before(&mut self, ctx: &mut BuildContext, visible: bool) -> gfx_ui::errors::Result<bool> {
@@ -151,8 +173,8 @@ impl<W: Widget + StyleExt + 'static> DialogPortal<W> {
         self.inner.viewport.clone()
     }
 }
-native_alias!([<W:Widget+StyleExt+'static>] DialogPortal<W> => DialogPortalView<W>,build:Self::construct,before:Self::before,hit:Self::hit,portal_hit:Self::hit_portals);
-impl DialogPortal<DynChildren> {
+native_alias!([<W:Widget+StyleExt+'static,S:PortalSlot>] DialogPortal<W,S> => DialogPortalView<W>,build:Self::construct,before:Self::before,hit:Self::hit,portal_hit:Self::hit_portals);
+impl<S: PortalSlot> DialogPortal<DynChildren, S> {
     pub fn handle(&self) -> DynChildrenHandle {
         self.content.handle()
     }

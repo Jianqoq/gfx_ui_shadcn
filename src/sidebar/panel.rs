@@ -6,10 +6,10 @@ use super::{
 use crate::{
     bindings::Bindings,
     data,
-    dialog::{DialogDescription, DialogPortal},
+    dialog::WindowPortal,
     motion,
     owner::Owner,
-    sheet::{Sheet, SheetEvents, SheetProps, SheetSide, SheetState, SheetTitle},
+    sheet::{Sheet, SheetDescription, SheetEvents, SheetProps, SheetSide, SheetState, SheetTitle},
     theme::{FONT_FAMILY, Theme},
 };
 use gfx_ui::{
@@ -244,7 +244,7 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> Sidebar<W> {
                 body.configure(ctx, &theme, &panel)?;
                 factory(&mut body.content, ctx, &panel)
             }),
-            Branch::Desktop => slot.set_with::<DialogPortal<Desktop<W>>, _>(move |portal, ctx| {
+            Branch::Desktop => slot.set_with::<WindowPortal<Desktop<W>>, _>(move |portal, ctx| {
                 let layout = panel.validate(ctx)?;
                 portal.configure_viewport(Some(&layout.viewport));
                 portal.content.configure(ctx, &theme, &layout)?;
@@ -667,7 +667,7 @@ struct MobileBody<W: Widget + StyleExt + 'static> {
     #[child]
     title: SheetTitle,
     #[child]
-    description: DialogDescription,
+    description: SheetDescription,
     #[child]
     content: W,
     #[default(Bindings::default())]

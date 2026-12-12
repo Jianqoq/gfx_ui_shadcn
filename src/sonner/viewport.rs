@@ -2,7 +2,7 @@
 use super::{
     Position, SonnerEntry, SonnerManager, ToasterProps, model::Model, row::SonnerRow, toast,
 };
-use crate::{bindings::Bindings, dialog::DialogPortal, native_alias::native_alias, theme::Theme};
+use crate::{bindings::Bindings, dialog::WindowPortal, native_alias::native_alias, theme::Theme};
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{DynChildId, DynChildren, DynMutationOutcome, DynMutationTicket, Rect},
@@ -26,7 +26,7 @@ pub struct Toaster<W: Widget + StyleExt + 'static = DynChildren> {
     #[child]
     pub content: W,
     #[child]
-    portal: DialogPortal<SonnerViewport>,
+    portal: WindowPortal<SonnerViewport>,
     #[default(Bindings::default())]
     bindings: Bindings,
 }

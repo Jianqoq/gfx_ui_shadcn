@@ -273,8 +273,12 @@ impl Provider {
         slot: &str,
     ) -> anyhow::Result<Self> {
         let provider = Self::new(ctx, root)?;
-        provider.bind(ctx, &State::new(Attributes::default().with("slot", slot)))?;
+        provider.bind_slot(ctx, slot)?;
         Ok(provider)
+    }
+
+    pub(crate) fn bind_slot(&self, ctx: &BuildContext, slot: &str) -> anyhow::Result<()> {
+        self.bind(ctx, &State::new(Attributes::default().with("slot", slot)))
     }
 
     pub fn new(ctx: &mut BuildContext, root: &impl Widget) -> anyhow::Result<Self> {

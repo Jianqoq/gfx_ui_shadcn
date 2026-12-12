@@ -12,7 +12,10 @@ Close and Description reuse those exact native primitive contracts. Trigger and 
 unstyled native buttons or the same one-root native render adapter as Dialog.
 The root identifies itself as a Sheet before a trigger can bind. The
 [action attributes](dialog.md#action-attributes) keep the Sheet slot names across
-side changes, including the built-in close icon.
+side changes, including the built-in close icon. The panel publishes `sheet-content`
+and its live `data-side` value. Reconfiguring with a different source detaches the
+old edge observer. Use `SheetDescription` for the `sheet-description` slot even
+when composing outside a Sheet. See [structural attributes](dialog.md#structural-attributes).
 The family name is independent of the active edge. Setting the presentation to
 Right just to name the trigger made the first configuration appear to reuse an
 existing Sheet and skipped its motion tracks. Only configuration installs the edge.

@@ -1,5 +1,6 @@
 mod shadows;
 mod skin;
+mod slots;
 #[cfg(test)]
 mod tests;
 use super::{DialogOverlay, DialogPortal, movement::Movement};
@@ -99,15 +100,12 @@ pub struct DialogContent<W: Widget + StyleExt + 'static = DynChildren> {
     #[default(None)]
     structural: Option<crate::popup_parts::Part>,
     #[default(None)]
-    close_source: Option<crate::data::Provider>,
+    slots: Option<slots::Slots>,
 }
 impl<W: Widget + StyleExt + 'static> DialogContent<W> {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.bindings.attach(ctx, self.id())?;
-        self.close_source = Some(crate::data::Provider::new(
-            ctx,
-            self.root.content.close.as_ref(),
-        )?);
+        self.slots = Some(slots::Slots::new(ctx, &self.root.content)?);
         self.structural = Some(crate::popup_parts::Part::new(
             ctx,
             self.root.content.popup.as_ref(),
@@ -186,6 +184,10 @@ impl<W: Widget + StyleExt + 'static> DialogContent<W> {
         let structural = self.structural.as_ref().unwrap();
         structural.bindings.clear();
         crate::popup_parts::bind_content(structural, presentation, &viewport);
+        self.slots
+            .as_ref()
+            .unwrap()
+            .bind(ctx, &self.root, &self.bindings, presentation)?;
         let surface = &mut self.root.content;
         ctx.set_scroll_parent(
             surface.root.id(),
@@ -211,22 +213,6 @@ impl<W: Widget + StyleExt + 'static> DialogContent<W> {
             },
             close,
         )?;
-        // The built-in X is itself a Close on Dialog and Sheet. Alert Dialog and
-        // Drawer only render explicitly authored actions, never this fallback.
-        let recipe = presentation.get_val();
-        let mut attributes = crate::data::Attributes::default();
-        if recipe.is_sheet() {
-            attributes = attributes.with("slot", super::ActionFamily::Sheet.close_slot());
-        } else if matches!(
-            recipe,
-            super::Presentation::Dialog | super::Presentation::Command
-        ) {
-            attributes = attributes.with("slot", super::ActionFamily::Dialog.close_slot());
-        }
-        self.close_source
-            .as_ref()
-            .unwrap()
-            .bind(ctx, &gfx_ui::var::State::new(attributes))?;
         if let Some(visible) = props.show_close_button_source {
             surface.close.visible(visible);
         } else {

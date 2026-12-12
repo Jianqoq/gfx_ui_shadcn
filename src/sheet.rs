@@ -5,10 +5,9 @@ pub use crate::dialog::{
     DialogAction as SheetAction, DialogActionEvents as SheetActionEvents,
     DialogButton as SheetButton, DialogButtonProps as SheetButtonProps,
     DialogChangeEvent as SheetChangeEvent, DialogChangeReason as SheetChangeReason,
-    DialogClose as SheetClose, DialogContext as SheetContext,
-    DialogDescription as SheetDescription, DialogEvents as SheetEvents, DialogFocus as SheetFocus,
-    DialogModal as SheetModal, DialogState as SheetState, DialogStatus as SheetStatus,
-    DialogTrigger as SheetTrigger,
+    DialogClose as SheetClose, DialogContext as SheetContext, DialogEvents as SheetEvents,
+    DialogFocus as SheetFocus, DialogModal as SheetModal, DialogState as SheetState,
+    DialogStatus as SheetStatus, DialogTrigger as SheetTrigger,
 };
 use crate::{
     bindings::Bindings,
@@ -23,6 +22,7 @@ use gfx_ui::{
     var::StateCell,
 };
 pub use parts::{SheetFooter, SheetHeader, SheetTitle};
+pub type SheetDescription = crate::dialog::PopupDescription<true>;
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum SheetSide {
     Top,

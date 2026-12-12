@@ -91,6 +91,26 @@ configurations. The Button skin cleared earlier caller handlers and ran the acti
 later handlers could cancel. Each configuration now replaces its own scoped action on the
 same widget. This fixes both callback lifetime and cancellation order.
 
+### Structural attributes
+
+The panel, backdrop, header, footer, title and description publish the slot names of
+their respective Dialog, Sheet or Alert Dialog recipe. Portal attributes belong to
+the physical window surface. The logical attachment only controls placement and
+has no portal slot. This prevents shared window layers from appearing as Dialogs
+in structural selectors. Menu and Toast portals keep their own names, and internal
+layers such as the Sidebar rail expose no extra slot.
+
+Use the exported part names when declaring widget fields. Portal aliases, Alert Dialog's
+overlay and Sheet's description now have distinct Rust specializations so their slots
+are correct even when built independently. A function taking a concrete `DialogOverlay`,
+for example, can no longer take an `AlertDialogOverlay` interchangeably.
+
+`node reference/capture-popup-structure.mjs` records the pinned browser cases for Nova
+and Vega in light and dark mode. The native checks in `src/popup_parts/tests/structure.rs`
+cover live side and size changes and [Alert Dialog media placement](alert-dialog.md#authored-geometry-and-motion).
+The structural index tracks changes to slots, presence, topology and group inputs.
+Changes to unrelated attributes such as pressed or disabled leave the index valid.
+
 ## State and lifetime
 
 DialogState::new sets managed initial open state. DialogState::controlled shares an application

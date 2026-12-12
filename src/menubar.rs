@@ -12,18 +12,22 @@ pub use crate::dropdown_menu::{
     DropdownMenuFocus as MenubarFocus, DropdownMenuGroup as MenubarGroup,
     DropdownMenuItem as MenubarItem, DropdownMenuItemEvents as MenubarItemEvents,
     DropdownMenuItemProps as MenubarItemProps, DropdownMenuItemVariant as MenubarItemVariant,
-    DropdownMenuPortal as MenubarPortal, DropdownMenuRadioContext as MenubarRadioContext,
-    DropdownMenuRadioEvents as MenubarRadioEvents, DropdownMenuRadioGroup as MenubarRadioGroup,
-    DropdownMenuRadioItem as MenubarRadioItem, DropdownMenuRadioState as MenubarRadioState,
-    DropdownMenuShortcut as MenubarShortcut, DropdownMenuState as MenubarMenuState,
-    DropdownMenuStatus as MenubarStatus, DropdownMenuSub as MenubarSub,
-    DropdownMenuSubContent as MenubarSubContent, DropdownMenuSubTrigger as MenubarSubTrigger,
+    DropdownMenuRadioContext as MenubarRadioContext, DropdownMenuRadioEvents as MenubarRadioEvents,
+    DropdownMenuRadioGroup as MenubarRadioGroup, DropdownMenuRadioItem as MenubarRadioItem,
+    DropdownMenuRadioState as MenubarRadioState, DropdownMenuShortcut as MenubarShortcut,
+    DropdownMenuState as MenubarMenuState, DropdownMenuStatus as MenubarStatus,
+    DropdownMenuSub as MenubarSub, DropdownMenuSubContent as MenubarSubContent,
+    DropdownMenuSubTrigger as MenubarSubTrigger,
     DropdownMenuSubTriggerOptions as MenubarSubTriggerOptions,
     DropdownMenuTriggerEvents as MenubarTriggerEvents, OffsetContext, OffsetSize, Placement,
     Position, PositionOffsets, Side,
     bar::{MenubarContext, MenubarState},
 };
 pub use crate::separator::Orientation;
+pub type MenubarPortal<W = gfx_ui::elements::DynChildren> = crate::dialog::DialogPortal<W, Menubar>;
+impl crate::dialog::PortalSlot for Menubar {
+    const SLOT: Option<&'static str> = Some("menubar-portal");
+}
 pub use trigger::{MenubarButton, MenubarTrigger, MenubarTriggerOptions};
 
 use crate::{

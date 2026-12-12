@@ -5,7 +5,7 @@ use super::super::{
 use crate::{
     bindings::Bindings,
     button::{Button, ButtonEvents, ButtonProps, ButtonSize, ButtonVariant},
-    dialog::DialogPortal,
+    dialog::WindowPortal,
     direction::{Direction, DirectionReading, use_direction},
     interaction::Control,
     label::LabelLink,
@@ -99,7 +99,7 @@ impl SidebarTrigger {
 #[component(hierarchy:root,initialize:initialize)]
 pub struct SidebarRail {
     #[child]
-    root: DialogPortal<RailView>,
+    root: WindowPortal<RailView>,
     #[default(Bindings::default())]
     bindings: Bindings,
     #[default(None)]

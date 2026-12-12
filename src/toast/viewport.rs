@@ -17,7 +17,10 @@ use gfx_ui::{
 };
 use std::{cell::Cell, collections::HashMap, rc::Rc};
 
-pub type ToastPortal<W = DynChildren> = crate::dialog::DialogPortal<W>;
+pub type ToastPortal<W = DynChildren> = crate::dialog::DialogPortal<W, super::ToastProvider>;
+impl crate::dialog::PortalSlot for super::ToastProvider {
+    const SLOT: Option<&'static str> = Some("toast-portal");
+}
 
 type ChildMap = HashMap<u64, DynChildId>;
 struct Mounted {
