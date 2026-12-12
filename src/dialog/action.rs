@@ -2,7 +2,9 @@
 use super::{DialogChangeReason, DialogContext};
 use crate::{
     bindings::Bindings,
-    button::{Button, ButtonEvents, ButtonProps},
+    button::{
+        Button, ButtonContentSurface, ButtonEvents, ButtonProps, ButtonRender, ButtonRenderProps,
+    },
     button_group::{ButtonGroupItem, ButtonGroupMember},
     checkable::ChangeDecision,
     dialog_action::{DialogAction, DialogActionState},
@@ -11,9 +13,9 @@ use crate::{
 };
 use gfx_ui::{
     Color,
-    build::{BuildContext, Widget},
+    build::{BuildContext, Widget, WidgetEventBindings},
     elements::{Rect, Text},
-    interaction::component_event::Activated,
+    interaction::{ActivationKeys, component_event::Activated},
     layout::StyleExt,
     macros::component,
     prelude::*,
@@ -55,6 +57,33 @@ pub(super) fn button_props<'a>(
     }
 }
 
+impl<W: ButtonContentSurface> DialogAction for ButtonRender<W> {
+    type Props<'a> = ButtonRenderProps<'a>;
+
+    fn disabled(props: &ButtonRenderProps<'_>) -> StateCell<bool> {
+        props.button.disabled.cloned().unwrap_or_default()
+    }
+
+    fn configure_action(
+        self: &mut Box<Self>,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        props: ButtonRenderProps<'_>,
+        state: DialogActionState<'_>,
+        events: ButtonEvents,
+    ) -> gfx_ui::errors::Result<()> {
+        self.configure(
+            ctx,
+            theme,
+            ButtonRenderProps {
+                button: button_props(props.button, state),
+                ..props
+            },
+            events,
+        )
+    }
+}
+
 #[derive(Clone, Copy, Default)]
 pub struct DialogButtonProps<'a> {
     pub label: &'a str,
@@ -70,6 +99,8 @@ pub struct DialogButton {
     pub label: Text,
     #[default(Bindings::default())]
     bindings: Bindings,
+    #[default(WidgetEventBindings::default())]
+    events: WidgetEventBindings,
     #[default(Control::default())]
     control: Control,
     #[default(None)]
@@ -161,7 +192,25 @@ impl DialogAction for DialogButton {
             .as_ref()
             .unwrap()
             .bind_control_disabled(&bindings, state.disabled);
-        control.install(self.as_mut(), ctx, &bindings, &disabled);
+        // Keep author-owned handlers and retire the earlier popup action on reconfiguration.
+        let mut registration =
+            ctx.replace_widget_event_bindings(self.root.as_ref(), &mut self.events)?;
+        let interaction = self.root.interaction_handle();
+        interaction.set_focus_target(true);
+        interaction.set_activation_target(true);
+        control.install_with_keys(
+            self.root.as_mut(),
+            &mut registration,
+            &bindings,
+            &disabled,
+            ActivationKeys::EnterAndSpace,
+        );
+        registration.set_component_action(move |event| {
+            if let Some(callback) = &events.on_activate {
+                callback(event)?;
+            }
+            Ok(())
+        });
         if let Some(group) = &self.group {
             // The default source button has no shadcn border. Joining still gives its
             // trailing slot the group's radius and projects its own visible focus.
@@ -203,12 +252,6 @@ impl DialogAction for DialogButton {
             },
         ));
 
-        self.on_activated(ctx, move |e| {
-            if let Some(f) = &events.on_activate {
-                f(e)?;
-            }
-            Ok(())
-        });
         Ok(())
     }
 }

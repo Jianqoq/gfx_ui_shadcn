@@ -364,6 +364,7 @@ impl Skin {
             availability: &availability,
             bare_link,
             rendered_link: rendered_link.is_some(),
+            authored_root: authored.is_some(),
             composite: toolbar_focusable.is_some(),
             keys: props.activation_keys,
             focus: actual_focus.clone(),

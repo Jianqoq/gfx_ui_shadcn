@@ -42,11 +42,21 @@ use context.theme(), context.state() and configure_in on Title/Description for n
 The default Content has a dynamic `body()` handle; typed bodies remain ordinary native fields.
 
 `DialogTrigger<Button>` and `DialogClose<Button>` are the native equivalent of rendering a
-shadcn Button. Their adapter reuses one root, merges a cancelable activation boundary, and keeps
-pointer/keyboard/accessibility activation together. The default render is DialogButton, a native
-unstyled button. Custom native views may implement DialogAction. Trigger payload and expanded
-state are associated with the actual active trigger; replacing/removing a registration retires
-only that registration. `close_events()` connects an optional generated Footer close action.
+shadcn Button. Use `DialogTrigger<ButtonRender<W>>` or `DialogClose<ButtonRender<W>>` to use a
+caller-owned Button surface and its children. The widget `W` is the focus, hit-test, and
+accessibility target. Dialog supplies live disabled and expanded state to its Button recipe.
+The default render is DialogButton, a native unstyled button. Custom native views may implement
+DialogAction. Trigger payload and expanded state are associated with the actual active trigger;
+replacing/removing a registration retires only that registration. `close_events()` connects an
+optional generated Footer close action.
+
+DialogButton and ButtonRender install the accepted action after caller activation handlers,
+regardless of registration order. A caller can suppress that action with
+`prevent_component_action()`. `prevent_default()` independently governs a native form or link
+default when the authored root has one. DialogButton previously registered every configuration
+as another ordinary activation handler. Both the old and new actions could then run before a
+caller handler got the chance to cancel. Replacing the owned event scope fixes both the stale
+callback and its ordering while retaining the caller's handlers on the same widget.
 
 ## State and lifetime
 
@@ -133,6 +143,20 @@ release clippy pass. The original 24 behavior scenarios and all eight layout cap
 
 ## Windows desktop verification
 
+`node reference/capture-dialog-action-parity.mjs` records the default button and a non-native
+`render` root styled with the official Button recipe. The native `dialog_action_parity` example
+replays the same input with `SHADCN_CAPTURE=1` and `SHADCN_DIALOG_ACTION_KIND=stock|rendered`.
+Each profile verifies pointer and keyboard vetoes, Enter opening, Space key-down before
+activation, activation on release, focus return, accessible button roles and the controlled
+popup relation. The native example deliberately replaces each configuration and registers
+the caller's handler last. For the rendered case it also activates through the authored text
+child on the retained root.
+
+The browser fixture applies `buttonVariants` to a DOM render root. Rendering a second interactive
+Base Button on the same non-native element adds another keyboard adapter. The pinned browser
+emitted a duplicate trigger proposal during the keyboard sequence. That composition is outside
+this acceptance, which checks one keyboard owner on each root.
+
 `examples/dialogs.rs` is the real native Root/Trigger/Close acceptance window. Its eight Nova/Vega,
 light/dark, wide/narrow cases exercise first-tabbable entry without a fixture focus override,
 Tab wrapping, nested Escape and trigger restoration, input editing, actual unmount, fresh input
@@ -182,9 +206,9 @@ The five scrolling cases matched 25 actual offset pairs and equal open Popup bou
 ## Remaining differences
 
 Advanced mode and focus-policy replacement, focused-target removal, rapid reopening, broader
-controlled-trigger and payload matrices, pre-Root handles, authored nativeButton/render and
-empty-content combinations, inherited rich content, touch gestures beyond the covered paths,
-other platforms and cross-platform font rasterization remain outside this desktop acceptance.
+controlled-trigger and payload matrices, pre-Root handles, additional combinations of custom
+render elements and empty content, inherited rich content, touch gestures beyond the covered
+paths, other platforms and cross-platform font rasterization remain outside this desktop acceptance.
 
 
 Sheet reuses this native controller rather than duplicating its focus, proposal or mount state.
