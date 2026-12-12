@@ -190,6 +190,9 @@ impl<W: Widget + StyleExt + WidgetTraceNode + 'static> NativeSelect<W> {
         } else {
             false
         };
+        let list = &mut self.inner.list;
+        list.cursor
+            .locate(ctx, list.content.id(), self.model.outlined_option())?;
         if viewport_ready || !open || multiple {
             self.rail.update(
                 &mut self.inner.list.rail,

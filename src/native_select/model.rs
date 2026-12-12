@@ -4,6 +4,7 @@ mod availability;
 mod availability_tests;
 mod collection;
 mod group;
+mod listbox;
 mod navigation;
 mod node;
 mod notifications;
@@ -74,8 +75,7 @@ struct Inner {
     fieldset: crate::fieldset::Reading,
     bindings: Bindings,
     redraw: Rc<Cell<bool>>,
-    cursor: Cell<Option<ElementId>>,
-    anchor: Cell<Option<ElementId>>,
+    listbox: listbox::Listbox,
     typing: RefCell<navigation::Typeahead>,
     notification_selection: RefCell<Vec<bool>>,
     popup: popup::Popup,
@@ -155,8 +155,7 @@ impl Model {
             fieldset: crate::fieldset::Reading::new(ctx, root)?,
             bindings: Bindings::default(),
             redraw: root.get_base().get_redraw_signal(),
-            cursor: Cell::new(None),
-            anchor: Cell::new(None),
+            listbox: listbox::Listbox::default(),
             typing: RefCell::default(),
             notification_selection: RefCell::default(),
             popup: popup::Popup::default(),
@@ -259,6 +258,7 @@ impl Model {
             let s = c.state;
             if self.0.selection.borrow().multiple != s.multiple.get_val() {
                 self.clear_notification_selection();
+                self.0.listbox.reset();
             }
             self.0
                 .selection

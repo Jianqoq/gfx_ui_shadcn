@@ -6,6 +6,7 @@ const CONTROL_PADDING_LEFT: f32 = 10.;
 const CONTROL_PADDING_RIGHT: f32 = 32.;
 const PICKER_BORDER: f32 = 1.;
 const OPTION_INLINE_PADDING: f32 = 2.;
+const GROUPED_INLINE_INDENT: f32 = 20.;
 const GROUP_LABEL_PADDING: f32 = 2.;
 
 mod selection;

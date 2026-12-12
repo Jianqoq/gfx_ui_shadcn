@@ -3,6 +3,8 @@
 mod direction;
 #[path = "support/native_select_fixture.rs"]
 mod fixture;
+#[path = "support/native_select_listbox.rs"]
+mod listbox;
 #[path = "support/native_select_long.rs"]
 mod long;
 #[path = "support/native_select_placement.rs"]
@@ -45,8 +47,10 @@ impl WidgetInit for Scene {
         let cases: Value =
             serde_json::from_str(include_str!("../tests/fixtures/native-select-cases.json"))?;
         let popup = popup::scene()?;
+        let listbox = listbox::scene()?;
         let spec = popup
             .as_ref()
+            .or(listbox.as_ref())
             .map(|r| &r["spec"])
             .or_else(|| cases.as_array().unwrap().iter().find(|c| c["name"] == name))
             .ok_or_else(|| anyhow::anyhow!("Unknown native select case {name}"))?;
@@ -185,6 +189,9 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     }
     if let Some(scene) = popup::scene()? {
         return popup::capture(&ui, &scene).await;
+    }
+    if let Some(scene) = listbox::scene()? {
+        return listbox::capture(&ui, &scene).await;
     }
     let (style, mode, name) = selection();
     let prefix = format!("artifacts/native-html-select-{style}-{mode}-{name}");

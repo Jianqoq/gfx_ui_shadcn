@@ -21,13 +21,26 @@ Sixty actual native popup scenarios match 541 browser input states across select
 commits, controlled restoration, disabled and hidden options, and live mutations.
 [Final popup protocol run](native-select-popup-final.json)
 
-The final native binary passed all 83 standard UI Automation states across 18 scenarios.
+Windows UI Automation passed all 83 standard states across 18 scenarios, including on the
+listbox follow-up binary. The separate Invoke aliases are excluded from this count.
 These cover selection, removal, owner and option focus, disabled rows, and actual popup expansion
 and collapse. [Windows UI Automation evidence](native-select-uia-windows.json)
 
-The current workspace passes 1,930 Release tests with eight existing ignores.
+The initial registry acceptance passed 1,930 Release tests with eight existing ignores.
 The independent source consumer built and ran the copied components. A direct `add native-select`
 installation also resolved the shared Windows scrollbar source.
+
+The Windows listbox follow-up compared 100 keyboard states in 18 DX12 windows against
+Chrome 158.0.8127.108, plus 102 existing states in six inline scenes. All 18 final frame
+pairs passed the selection and cursor checks. The 60 single-select popup scenarios also
+passed again, including 541 recorded states and 11 default border and palette comparisons.
+The native example SHA-256 for this run is
+`aadc87b17f35160942a84ee50c09ffd593fe33249c88d264e9734d9d5c7d6782`.
+
+| Inline listbox | Native | Chrome |
+| --- | --- | --- |
+| Group with keyboard cursor | [DX12](screenshots/native-listbox-group.png) | [Browser](screenshots/browser-native-listbox-group.png) |
+| Disabled selection and cursor | [DX12](screenshots/native-listbox-disabled-start.png) | [Browser](screenshots/browser-native-listbox-disabled-start.png) |
 
 ## Inherited layout direction
 
@@ -39,8 +52,9 @@ and [option layout](https://raw.githubusercontent.com/chromium/chromium/fb096c00
 
 The retained options and group label use the live direction of the control. Previously the
 option layout and group indent were bound to the left, so the closed caption could follow an RTL
-scope while popup and inline rows still started on the left. The inline listbox retains its 2px
-option padding. Its group indent follows inline start. The regression flips a mounted control
+scope while popup and inline rows still started on the left. In the inline listbox, the pinned
+reset removes ordinary option padding. Grouped options indent text 20px from inline start while
+keeping the entire selection and focus rectangle. The regression flips a mounted control
 from LTR to RTL and back through closed, popup and inline modes, checking actual text positions,
 selected value and option identity.
 
@@ -119,6 +133,54 @@ layout's flags. It does not rebuild option nodes, measure labels or reshape text
 Native text lookup considers hidden options in both modes; arrows, range selection and physical
 activation exclude them. All paths reject currently disabled options and disabled groups. A
 retired registration cannot authorize a copied activation or a successful form entry.
+
+### Windows keyboard selection in an inline listbox
+
+The old keyboard path treated both Enter and Space as option clicks, skipped Ctrl+A and
+did not establish a range anchor until a prior click or ordinary movement. With Apple and
+Cherry initially selected, pressing Enter silently lost Cherry. The first Shift+Down selected
+Banana alone. The root fix separates the listbox cursor, range anchor, retained selection and
+Space behavior. These are independent of the single-select popup preview and of the event
+history used to decide whether to notify the host.
+
+- Enter and ordinary Space preserve the initial selection. Successful Ctrl navigation moves
+  the cursor without committing. Space can then toggle that item after Ctrl is released, until
+  ordinary navigation. Ctrl+Space can also toggle directly. A preselected disabled cursor
+  can be deselected by Ctrl+Space but cannot be selected again. Hidden targets are skipped.
+- Shift starts from the first selected option or the initial destination in an empty selection.
+  A range keeps its origin across direction changes. An additive toggle or Ctrl+A remembers
+  prior options by identity, including duplicate values, when later contracting the range.
+- Ctrl+A selects visible enabled options, preserves unavailable selections, and reveals the
+  last available row. It publishes once through the regular post-selection notification path.
+  Repeating it without a selection change sends no additional events. Controlled restoration
+  also runs when an input handler fails.
+
+The [browser traces](../tests/fixtures/native-select-listbox-browser.json) record selected
+index, ordered values, successful form entries, required validity, focus, open state and each
+key's input/change payloads. The [native replay](../examples/support/native_select_listbox.rs)
+checks the capture, source, case and host hashes and sends the chords through a real window.
+Keyboard automation covers the Windows DX12 path with Nova light at scale 1. Touch, physical
+keyboard layouts and cross-platform input are separate checks.
+
+Inline options had reused the popup palette. The pinned option and group styles set Canvas and
+CanvasText, including the unfocused listbox and unselected disabled labels. A focused selected
+option uses white text. Its background is the system selection blue for available rows and
+RGB (200, 200, 200) for disabled rows on the default Windows palette. Popup paint stays separate.
+
+Ctrl navigation also needs its own visible target because it need not change selectedness.
+One non-interactive outline uses the current option's committed box inside the scrolling,
+clipped list. It reuses the shared auto-outline renderer with the browser's -1px offset and
+theme ring. It takes no layout space, tab stop or accessibility role. The
+[window check](../tools/check_native_select_listbox.py) compares horizontal bands for the
+outline and disabled fill, both inline edges of the selection and cursor, and CanvasText ink.
+It allows one pixel of edge coverage. This does not assert byte-identical font rasterization.
+
+The grouped fixture previously started selection at x=51 instead of Chrome's x=35. The
+16px inset belonged to the popup group. Applying it on the inline group body narrowed its
+actual option boxes, including the keyboard cursor. The inline indent now belongs to the option
+content and follows live group membership. The same edge check caught a hidden Banana adding
+nearly 4px to the list width. Hidden options no longer participate in inline intrinsic sizing,
+while they retain selectedness and form identity. Neither change alters the single-select picker.
 
 ## Retained paint and intrinsic sizing
 
@@ -500,6 +562,7 @@ and group raster comparisons, and intermediate native wheel easing remain outsid
 
 ```shell
 node reference/capture-native-selects.mjs
+node reference/capture-native-select-listbox.mjs
 node reference/capture-native-select-dynamic.mjs
 node reference/capture-native-select-availability.mjs
 node reference/capture-native-select-metrics.mjs
@@ -512,7 +575,9 @@ node reference/capture-native-select-accessibility.mjs
 node reference/capture-native-select-uia.mjs
 cargo test --release --locked --features dx12 --test native_select --test native_select_dynamic --test native_select_metrics --test native_select_accessibility
 cargo build --release --locked --features dx12 --example native_selects
+python tools/check_native_select_listbox.py --exe <release-native_selects.exe>
 # SHADCN_CAPTURE=1, SHADCN_NATIVE_SELECT=<case>, SHADCN_STYLE=nova|vega,
+# SHADCN_NATIVE_LISTBOX=<name from native-select-listbox-browser.json> replays one listbox trace.
 # SHADCN_MODE=light|dark; SHADCN_NATIVE_KEYS=1 captures the keyboard sequence.
 # SHADCN_NATIVE_POINTER=1 additionally checks open / choose / reopen / Escape on single-default.
 # SHADCN_NATIVE_SCROLL=1 checks element/edge-area wheel routing on nova/light/multiple.

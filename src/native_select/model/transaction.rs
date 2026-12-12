@@ -3,6 +3,7 @@ use super::*;
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) enum CommitSource {
     User,
+    Space,
     Typeahead,
     Popup,
     Accessibility,
@@ -85,6 +86,22 @@ impl Model {
     pub fn choose_accessibility(&self, id: ElementId) -> anyhow::Result<()> {
         self.commit(Some(id), true, false, CommitSource::Accessibility)
     }
+    // Ctrl+A selects the entire available range before publishing one native input/change
+    // transaction. Committing each row would restore controlled values between options.
+    pub(super) fn select_all(&self) -> anyhow::Result<()> {
+        let c = self.configuration()?;
+        let generation = self.0.generation.get();
+        self.remember_notification_selection();
+        let Some(last) = self
+            .0
+            .listbox
+            .select_all(&mut self.0.selection.borrow_mut())
+        else {
+            return Ok(());
+        };
+        self.request_reveal(Some(last));
+        self.finish_commit(c, generation, CommitSource::User, false)
+    }
     pub(super) fn commit(
         &self,
         id: Option<ElementId>,
@@ -113,24 +130,23 @@ impl Model {
         }
         let c = self.configuration()?;
         let generation = self.0.generation.get();
-        let before = {
-            let s = self.0.selection.borrow();
-            s.options
-                .iter()
-                .filter(|o| o.selected)
-                .map(|o| o.key)
-                .collect::<Vec<_>>()
-        };
         let index = self.0.selection.borrow().options.iter().position(|o| {
             Some(o.key) == id
-                && (source == CommitSource::Popup || !o.disabled())
-                && (!matches!(source, CommitSource::User | CommitSource::Accessibility)
-                    || !o.hidden)
+                && match source {
+                    CommitSource::Popup => true,
+                    CommitSource::Typeahead => !o.disabled(),
+                    // Blink permits removing a preselected disabled cursor with Ctrl+Space.
+                    // It cannot select it again or toggle a hidden row.
+                    CommitSource::Space => !o.hidden && (!o.disabled() || o.selected),
+                    CommitSource::User | CommitSource::Accessibility => !o.hidden && !o.disabled(),
+                }
         });
         if id.is_some() && index.is_none() {
             return Ok(());
         }
-        if source == CommitSource::User && self.0.selection.borrow().multiple {
+        if matches!(source, CommitSource::User | CommitSource::Space)
+            && self.0.selection.borrow().multiple
+        {
             self.remember_notification_selection();
         }
         let closing_popup = source != CommitSource::Accessibility
@@ -144,45 +160,42 @@ impl Model {
         {
             return Ok(());
         }
-        {
+        let changed = {
             let mut s = self.0.selection.borrow_mut();
+            // Listboxes compare their notification history, single selects compare identity.
+            let changed = !s.multiple && s.index() != index;
+            let listbox = &self.0.listbox;
             if let Some(i) = index {
                 if s.multiple && extend {
-                    let anchor = self
-                        .0
-                        .anchor
-                        .get()
-                        .and_then(|id| s.options.iter().position(|o| o.key == id))
-                        .unwrap_or(i);
-                    for (n, o) in s.options.iter_mut().enumerate() {
-                        if !o.disabled() && !o.hidden {
-                            o.selected = (anchor.min(i)..=anchor.max(i)).contains(&n);
-                            o.dirty = true;
-                        }
-                    }
+                    listbox.extend(&mut s, i);
                 } else if s.multiple && toggle {
+                    listbox.additive_range(&s, s.options[i].key);
                     let selected = s.options[i].selected;
                     s.set_selected(i, !selected);
-                    self.0.anchor.set(id);
                 } else {
                     s.set_index(Some(i));
-                    self.0.anchor.set(id);
+                    if s.multiple {
+                        listbox.start_range(id);
+                    }
                 }
             } else {
                 s.set_index(None);
-                self.0.anchor.set(None);
             }
-        }
-        self.0.cursor.set(id);
-        let after = {
-            let s = self.0.selection.borrow();
-            s.options
-                .iter()
-                .filter(|o| o.selected)
-                .map(|o| o.key)
-                .collect::<Vec<_>>()
+            if s.multiple {
+                listbox.cursor.set(id);
+            }
+            changed
         };
-        let (notify_input, notify_change) = self.notification_flags(before != after);
+        self.finish_commit(c, generation, source, changed)
+    }
+    fn finish_commit(
+        &self,
+        c: Configuration,
+        generation: u64,
+        source: CommitSource,
+        single_changed: bool,
+    ) -> anyhow::Result<()> {
+        let (notify_input, notify_change) = self.notification_flags(single_changed);
         // HTML selection is committed before input/change; notifications cannot cancel it.
         // Controlled restoration is still guaranteed if a host notification returns an error.
         self.publish(true);

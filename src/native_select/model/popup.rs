@@ -163,7 +163,7 @@ impl Model {
                 node.alive.get()
                     && !node.disabled.get_val()
                     && !node.hidden.get_val()
-                    && node.group_id.get().is_none_or(|id| {
+                    && node.group_id.get_val().is_none_or(|id| {
                         self.0
                             .groups
                             .borrow()

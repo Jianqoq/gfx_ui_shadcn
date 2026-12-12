@@ -11,7 +11,7 @@ pub(super) struct Entry {
     pub data: RefCell<OptionData<ElementId>>,
     pub disabled: StateCell<bool>,
     pub hidden: StateCell<bool>,
-    pub group_id: Cell<Option<ElementId>>,
+    pub group_id: StateCell<Option<ElementId>>,
     pub selected: StateCell<bool>,
     pub highlighted: StateCell<bool>,
     pub effective_disabled: StateCell<bool>,
@@ -63,7 +63,7 @@ impl Node {
             }),
             disabled,
             hidden,
-            group_id: Cell::new(None),
+            group_id: StateCell::new(None),
             selected: StateCell::new(false),
             highlighted: StateCell::new(false),
             effective_disabled: StateCell::new(false),
@@ -168,6 +168,9 @@ impl Node {
     }
     pub fn selected(&self) -> StateCell<bool> {
         self.0.selected.clone()
+    }
+    pub fn group_id(&self) -> StateCell<Option<ElementId>> {
+        self.0.group_id.clone()
     }
     pub fn disabled(&self) -> StateCell<bool> {
         self.0.effective_disabled.clone()

@@ -270,17 +270,21 @@ fn native_select_text_follows_live_inline_direction_in_each_display_mode() {
         frames::idle(scene.as_mut(), ctx, size).unwrap();
         let rows = scene.select.body_mut();
         let bounds = rows.a.root.get_base().world_bounds();
-        assert!((line_extent(&rows.a.text, 5).1 - (bounds.x1 - 2.) as f32).abs() < 0.03);
+        assert!((line_extent(&rows.a.text, 5).1 - bounds.x1 as f32).abs() < 0.03);
         let group_right = rows.group.root.get_base().world_bounds().x1 as f32;
         assert!((line_extent(&rows.group.heading, 6).1 - (group_right - 2.)).abs() < 0.03);
-        let grouped = &rows.group.body_mut().option.text;
-        assert!((line_extent(grouped, 5).1 - (group_right - 18.)).abs() < 0.03);
+        let grouped = &rows.group.body_mut().option;
+        assert_eq!(grouped.root.get_base().world_bounds().x1, bounds.x1);
+        assert!((line_extent(&grouped.text, 5).1 - (group_right - 20.)).abs() < 0.03);
         assert_eq!(owner.snapshot().unwrap().value, "b");
 
         direction.set(LayoutDirection::Ltr);
         frames::idle(scene.as_mut(), ctx, size).unwrap();
         let rows = scene.select.body_mut();
-        assert!((line_extent(&rows.a.text, 5).0 - (bounds.x0 + 2.) as f32).abs() < 0.03);
+        assert!((line_extent(&rows.a.text, 5).0 - bounds.x0 as f32).abs() < 0.03);
+        let grouped = &rows.group.body_mut().option;
+        assert_eq!(grouped.root.get_base().world_bounds().x0, bounds.x0);
+        assert!((line_extent(&grouped.text, 5).0 - (bounds.x0 + 20.) as f32).abs() < 0.03);
         assert_eq!(rows.a.id(), option_id);
     });
 }
@@ -331,6 +335,37 @@ fn an_open_popup_follows_its_anchor_to_the_side_with_room() {
         }
         assert_eq!(context.snapshot().unwrap().value, "c");
         assert!(!context.is_open().unwrap());
+    });
+}
+
+#[test]
+fn inline_width_tracks_visible_options_without_dropping_hidden_selected_values() {
+    with_build_context(|ctx| {
+        let mut scene = test_scene::setup(ctx, &NativeSelectState::multiple(vec!["b".into()]));
+        let owner = scene.select.context();
+        let hidden = StateCell::new(false);
+        let row = &mut scene.select.body_mut().b;
+        let id = row.id();
+        row.configure(
+            ctx,
+            &owner,
+            NativeSelectOptionProps {
+                hidden: Some(&hidden),
+                ..NativeSelectOptionProps::new("b", "The longest option in the list")
+            },
+        )
+        .unwrap();
+        let mut width = || {
+            frames::idle(scene.as_mut(), ctx, (760., 540.)).unwrap();
+            assert_eq!(scene.select.body_mut().b.id(), id);
+            assert_eq!(owner.snapshot().unwrap().selected_values, ["b"]);
+            scene.select.get_base().get_size().0
+        };
+        let full = width();
+        hidden.set(true);
+        assert!(width() < full - 40.);
+        hidden.set(false);
+        assert!((width() - full).abs() < 0.03);
     });
 }
 

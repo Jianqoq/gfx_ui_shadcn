@@ -12,7 +12,7 @@ impl Model {
             if !inner.view.focused.get_val() {
                 return None;
             }
-            inner.cursor.get().or_else(|| {
+            inner.listbox.cursor.get().or_else(|| {
                 let selection = inner.selection.borrow();
                 selection.index().map(|i| selection.options[i].key)
             })

@@ -1,4 +1,5 @@
 //! One retained option tree paints inline for multiple select and in the popup pass for single.
+mod cursor;
 mod layout;
 mod rail;
 mod scroll_events;
@@ -42,7 +43,7 @@ pub struct NativeSelectProps<'a> {
     pub size: NativeSelectSize,
     pub accessible_name: Option<&'a str>,
 }
-#[component(hierarchy:root {content {body} rail_track {rail}})]
+#[component(hierarchy:root {content {body cursor} rail_track {rail}})]
 struct List<W: Widget + StyleExt + 'static> {
     #[child]
     #[view_transform]
@@ -53,6 +54,8 @@ struct List<W: Widget + StyleExt + 'static> {
     pub content: Rect,
     #[child]
     pub body: W,
+    #[child]
+    pub cursor: cursor::CursorOutline,
     #[child]
     pub rail_track: Rect,
     #[child]

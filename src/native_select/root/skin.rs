@@ -1,7 +1,8 @@
 //! Official recipe paint is independent of native selection and popup lifecycle.
 use super::*;
 use crate::native_select::{
-    CONTROL_PADDING_LEFT, CONTROL_PADDING_RIGHT, GROUP_LABEL_PADDING, PICKER_BORDER,
+    CONTROL_PADDING_LEFT, CONTROL_PADDING_RIGHT, GROUP_LABEL_PADDING, GROUPED_INLINE_INDENT,
+    PICKER_BORDER,
 };
 pub(super) fn apply<W: Widget + StyleExt + WidgetTraceNode + 'static>(
     s: &mut NativeSelect<W>,
@@ -95,7 +96,7 @@ pub(super) fn apply<W: Widget + StyleExt + WidgetTraceNode + 'static>(
         .grouped_measurement
         .width(Dimension::max_content())
         .flex_shrink(0.)
-        .pad_left(px(20.));
+        .pad_left(px(GROUPED_INLINE_INDENT));
     s.inner.grouped_measurement.exclude_from_semantics();
     s.inner.value.text(&view.text).wrap(TextWrap::None);
     s.inner
@@ -251,6 +252,13 @@ pub(super) fn apply<W: Widget + StyleExt + WidgetTraceNode + 'static>(
             move || v.multiple.get_val() || v.open.get_val()
         }),
     );
+    let tokens = theme.tokens.clone();
+    s.inner.list.cursor.ring = b
+        .cell([tokens.dependency()], move || {
+            crate::theme::alpha(tokens.get_val().ring, 0.5)
+        })
+        .as_state()
+        .clone();
     let style = theme.style.clone();
     let multiple = view.multiple.clone();
     let padding = b.cell([style.dependency(), multiple.dependency()], move || {

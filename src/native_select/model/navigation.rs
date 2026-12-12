@@ -73,15 +73,34 @@ impl Model {
                     return Ok(());
                 }
             }
-            if multiple && matches!(key, Key::Named(NamedKey::Enter | NamedKey::Space)) {
-                let id = self.0.cursor.get().or_else(|| {
-                    let s = self.0.selection.borrow();
-                    s.index().map(|i| s.options[i].key)
-                });
-                if let Some(id) = id {
-                    self.choose(id, modifiers.control_key(), modifiers.shift_key())?;
+            if multiple {
+                match key {
+                    Key::Character(c)
+                        if modifiers == ModifiersState::CONTROL && c.eq_ignore_ascii_case("a") =>
+                    {
+                        return self.select_all();
+                    }
+                    Key::Named(NamedKey::Enter) => return Ok(()),
+                    Key::Named(NamedKey::Space) => {
+                        let listbox = &self.0.listbox;
+                        if modifiers.control_key() || listbox.toggle_on_space.get() {
+                            let id = listbox.cursor.get().or_else(|| {
+                                let s = self.0.selection.borrow();
+                                s.index().map(|i| s.options[i].key)
+                            });
+                            if let Some(id) = id {
+                                return self.commit(
+                                    Some(id),
+                                    true,
+                                    false,
+                                    super::transaction::CommitSource::Space,
+                                );
+                            }
+                        }
+                        return Ok(());
+                    }
+                    _ => {}
                 }
-                return Ok(());
             }
         }
         let target = {
@@ -100,6 +119,7 @@ impl Model {
                     .and_then(|id| s.options.iter().position(|o| o.key == id))
             } else if s.multiple {
                 self.0
+                    .listbox
                     .cursor
                     .get()
                     .and_then(|id| s.options.iter().position(|o| o.key == id))
@@ -191,15 +211,17 @@ impl Model {
         };
         if let Some(id) = target {
             self.request_reveal(Some(id));
+            // Ctrl navigation moves the cursor independently. Releasing Ctrl does not
+            // end this mode, but the next ordinary navigation does. Typeahead is separate.
+            if multiple && typing_text.is_none() {
+                self.0.listbox.toggle_on_space.set(modifiers.control_key());
+            }
             if open {
                 self.preview_option(id);
-            } else if self.0.view.multiple.get_val()
-                && modifiers.control_key()
-                && !modifiers.shift_key()
-            {
+            } else if multiple && modifiers.control_key() && !modifiers.shift_key() {
                 self.remember_notification_selection();
-                self.0.cursor.set(Some(id));
-                self.0.redraw.set(true);
+                self.0.listbox.ensure_anchor(&self.0.selection.borrow(), id);
+                self.0.listbox.cursor.set(Some(id));
             } else {
                 self.commit(
                     Some(id),

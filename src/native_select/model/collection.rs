@@ -53,7 +53,7 @@ impl Model {
                 group_measurement.push(g.label.borrow().clone());
             }
             if let Some(node) = live.get(&id) {
-                node.group_id.set(group.as_ref().map(|g| g.id));
+                node.group_id.set_if_changed(group.as_ref().map(|g| g.id));
                 let mut data = node.data.borrow().clone();
                 data.grouped = group.is_some();
                 data.group_disabled = group.as_ref().is_some_and(|g| g.disabled.get_val());
@@ -106,7 +106,12 @@ impl Model {
                 popup_measurement = Some(Vec::new());
             }
             for option in &selection.options {
-                if option.grouped && (selection.multiple || !option.hidden) {
+                // A hidden option keeps its selection and form identity but contributes no
+                // inline box. The single-select caption has its own measurement contract.
+                if selection.multiple && option.hidden {
+                    continue;
+                }
+                if option.grouped && !option.hidden {
                     grouped_measurement.push(option.display());
                 }
                 if !option.grouped || !selection.multiple {
@@ -159,6 +164,7 @@ impl Model {
 impl Model {
     pub(super) fn withdraw_option(&self, id: ElementId) {
         self.clear_notification_selection();
+        self.0.listbox.withdraw(id);
         self.0.nodes.borrow_mut().remove(&id);
         let index = self
             .0

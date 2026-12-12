@@ -97,6 +97,69 @@ mod tests {
         });
     }
     #[test]
+    fn listbox_select_all_is_one_transaction_with_the_cursor_at_the_end() {
+        with_multiple(|model, ids, log| {
+            let select_all = Key::Character("a".into());
+            model.key(&select_all, ModifiersState::CONTROL).unwrap();
+            assert_eq!(model.snapshot().selected_values, ["a", "b", "c"]);
+            assert_eq!(model.0.listbox.cursor.get(), Some(ids[2]));
+            model.key(&select_all, ModifiersState::CONTROL).unwrap();
+            assert_eq!(&*log.borrow(), &["input", "change"]);
+            model
+                .key(&Key::Named(NamedKey::ArrowUp), ModifiersState::empty())
+                .unwrap();
+            assert_eq!(model.snapshot().selected_values, ["b"]);
+        });
+    }
+    #[test]
+    fn listbox_enter_and_plain_space_do_not_collapse_an_initial_selection() {
+        for key in [NamedKey::Enter, NamedKey::Space] {
+            with_multiple(|model, _, log| {
+                model
+                    .key(&Key::Named(key), ModifiersState::empty())
+                    .unwrap();
+                assert_eq!(model.snapshot().selected_values, ["a", "c"]);
+                assert!(log.borrow().is_empty());
+            });
+        }
+    }
+    #[test]
+    fn listbox_space_toggles_only_the_control_navigation_cursor_until_normal_navigation() {
+        with_multiple(|model, _, log| {
+            model
+                .key(&Key::Named(NamedKey::ArrowDown), ModifiersState::CONTROL)
+                .unwrap();
+            assert!(log.borrow().is_empty());
+            let plain = |key| {
+                model
+                    .key(&Key::Named(key), ModifiersState::empty())
+                    .unwrap()
+            };
+            plain(NamedKey::Space);
+            assert_eq!(model.snapshot().selected_values, ["a", "b", "c"]);
+            plain(NamedKey::Space);
+            assert_eq!(model.snapshot().selected_values, ["a", "c"]);
+            plain(NamedKey::ArrowUp);
+            plain(NamedKey::Space);
+            assert_eq!(model.snapshot().selected_values, ["a"]);
+            assert_eq!(&*log.borrow(), &["input", "change"].repeat(3));
+        });
+    }
+    #[test]
+    fn listbox_first_shift_uses_the_initial_selected_option_as_the_range_anchor() {
+        with_multiple(|model, _, log| {
+            for (key, expected) in [
+                (NamedKey::ArrowDown, vec!["a", "b"]),
+                (NamedKey::End, vec!["a", "b", "c"]),
+                (NamedKey::Home, vec!["a"]),
+            ] {
+                model.key(&Key::Named(key), ModifiersState::SHIFT).unwrap();
+                assert_eq!(model.snapshot().selected_values, expected);
+            }
+            assert_eq!(&*log.borrow(), &["input", "change"].repeat(3));
+        });
+    }
+    #[test]
     fn listbox_history_is_armed_by_user_selection_not_by_focus_and_cleared_on_blur() {
         with_multiple(|model, ids, log| {
             model.view().focused.set(true);

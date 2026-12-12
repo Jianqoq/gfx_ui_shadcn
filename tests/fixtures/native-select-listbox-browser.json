@@ -1,0 +1,3579 @@
+{
+  "browser": "158.0.8127.108",
+  "source_sha256": "a96068a0bf403eac169f8b1e605f314dd268dde7ee2841ed72ff2b41cd944875",
+  "host_sha256": "3f31f66fde14d75bcacb09aff43c3b837d07dff347549ce30cedea2181038164",
+  "case_sha256": "14a9f80b2155a62c2dda89e5a417d9ad876a0a983b7681d8925213e465d3e4cb",
+  "capture_sha256": "7c37bbae19f4573237f130c1f76659835c0597c11bea9b5b8f11b2b89432f789",
+  "reports": [
+    {
+      "name": "select-all",
+      "spec": {
+        "name": "multiple",
+        "nodes": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b"
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c"
+          }
+        ],
+        "multiple": true,
+        "defaultValue": [
+          "a",
+          "c"
+        ]
+      },
+      "phases": [
+        {
+          "op": "Tab",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Control+a",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "b"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Control+a",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "b"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Shift+ArrowUp",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "b"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Shift+Home",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "b"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Shift+End",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "b"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "ArrowUp",
+          "state": {
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "b"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "b",
+                "index": 1,
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "b",
+                "index": 1,
+                "values": [
+                  "b"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "modifiers",
+      "spec": {
+        "name": "multiple",
+        "nodes": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b"
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c"
+          }
+        ],
+        "multiple": true,
+        "defaultValue": [
+          "a",
+          "c"
+        ]
+      },
+      "phases": [
+        {
+          "op": "Tab",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Control+Shift+a",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Control+Alt+a",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Control+a",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "b"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Control+Space",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "b"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Space",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "b"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "retained",
+      "spec": {
+        "name": "multiple",
+        "nodes": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b"
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c"
+          }
+        ],
+        "multiple": true,
+        "defaultValue": [
+          "a",
+          "c"
+        ]
+      },
+      "phases": [
+        {
+          "op": "Tab",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Enter",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Space",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Shift+Space",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Control+Space",
+          "state": {
+            "index": 2,
+            "values": [
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "c",
+                "index": 2,
+                "values": [
+                  "c"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "c",
+                "index": 2,
+                "values": [
+                  "c"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Space",
+          "state": {
+            "index": 2,
+            "values": [
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Control+Space",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "c"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "c"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "cursor",
+      "spec": {
+        "name": "multiple",
+        "nodes": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b"
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c"
+          }
+        ],
+        "multiple": true,
+        "defaultValue": [
+          "a",
+          "c"
+        ]
+      },
+      "phases": [
+        {
+          "op": "Tab",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Control+ArrowDown",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Enter",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Space",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "b"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Space",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "c"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "c"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Control+Space",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "b"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "ArrowUp",
+          "state": {
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Space",
+          "state": {
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "range",
+      "spec": {
+        "name": "multiple",
+        "nodes": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b"
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c"
+          }
+        ],
+        "multiple": true,
+        "defaultValue": [
+          "a",
+          "c"
+        ]
+      },
+      "phases": [
+        {
+          "op": "Tab",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Shift+ArrowDown",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "b"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Shift+End",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "b"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Shift+Home",
+          "state": {
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Shift+ArrowDown",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "b"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Shift+ArrowUp",
+          "state": {
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "move-range",
+      "spec": {
+        "name": "multiple",
+        "nodes": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b"
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c"
+          }
+        ],
+        "multiple": true,
+        "defaultValue": [
+          "a",
+          "c"
+        ]
+      },
+      "phases": [
+        {
+          "op": "Tab",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Control+ArrowDown",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Shift+ArrowDown",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "b"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Shift+Home",
+          "state": {
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Space",
+          "state": {
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "toggle-range",
+      "spec": {
+        "name": "multiple",
+        "nodes": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b"
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c"
+          }
+        ],
+        "multiple": true,
+        "defaultValue": [
+          "a",
+          "c"
+        ]
+      },
+      "phases": [
+        {
+          "op": "Tab",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Control+ArrowDown",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Space",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "b"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Shift+Home",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "b"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Shift+End",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "b"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "spec": {
+        "name": "multiple-required",
+        "nodes": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b"
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c"
+          }
+        ],
+        "multiple": true,
+        "required": true,
+        "defaultValue": []
+      },
+      "phases": [
+        {
+          "op": "Tab",
+          "state": {
+            "index": -1,
+            "values": [],
+            "entries": [],
+            "valueMissing": true,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Space",
+          "state": {
+            "index": -1,
+            "values": [],
+            "entries": [],
+            "valueMissing": true,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Enter",
+          "state": {
+            "index": -1,
+            "values": [],
+            "entries": [],
+            "valueMissing": true,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Control+Space",
+          "state": {
+            "index": -1,
+            "values": [],
+            "entries": [],
+            "valueMissing": true,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Control+ArrowDown",
+          "state": {
+            "index": -1,
+            "values": [],
+            "entries": [],
+            "valueMissing": true,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Space",
+          "state": {
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Space",
+          "state": {
+            "index": -1,
+            "values": [],
+            "entries": [],
+            "valueMissing": true,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "",
+                "index": -1,
+                "values": []
+              },
+              {
+                "kind": "change",
+                "value": "",
+                "index": -1,
+                "values": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "empty-range",
+      "spec": {
+        "name": "multiple-required",
+        "nodes": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b"
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c"
+          }
+        ],
+        "multiple": true,
+        "required": true,
+        "defaultValue": []
+      },
+      "phases": [
+        {
+          "op": "Tab",
+          "state": {
+            "index": -1,
+            "values": [],
+            "entries": [],
+            "valueMissing": true,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Shift+End",
+          "state": {
+            "index": 2,
+            "values": [
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "c",
+                "index": 2,
+                "values": [
+                  "c"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "c",
+                "index": 2,
+                "values": [
+                  "c"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Shift+Home",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "b"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Shift+ArrowDown",
+          "state": {
+            "index": 1,
+            "values": [
+              "b",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "b"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "b",
+                "index": 1,
+                "values": [
+                  "b",
+                  "c"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "b",
+                "index": 1,
+                "values": [
+                  "b",
+                  "c"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Shift+ArrowUp",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "b"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "empty-all",
+      "spec": {
+        "name": "multiple-required",
+        "nodes": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b"
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c"
+          }
+        ],
+        "multiple": true,
+        "required": true,
+        "defaultValue": []
+      },
+      "phases": [
+        {
+          "op": "Tab",
+          "state": {
+            "index": -1,
+            "values": [],
+            "entries": [],
+            "valueMissing": true,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Control+a",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "b"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Shift+ArrowUp",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "b"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Shift+Home",
+          "state": {
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Shift+ArrowDown",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "b"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "duplicates",
+      "spec": {
+        "name": "multiple-duplicates",
+        "nodes": [
+          {
+            "id": "a",
+            "text": "First X",
+            "value": "x"
+          },
+          {
+            "id": "b",
+            "text": "Second X",
+            "value": "x"
+          },
+          {
+            "id": "c",
+            "text": "Y",
+            "value": "y"
+          }
+        ],
+        "multiple": true,
+        "defaultValue": [
+          "x"
+        ]
+      },
+      "phases": [
+        {
+          "op": "Tab",
+          "state": {
+            "index": 0,
+            "values": [
+              "x",
+              "x"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "x"
+              ],
+              [
+                "fruit",
+                "x"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Control+a",
+          "state": {
+            "index": 0,
+            "values": [
+              "x",
+              "x",
+              "y"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "x"
+              ],
+              [
+                "fruit",
+                "x"
+              ],
+              [
+                "fruit",
+                "y"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "x",
+                "index": 0,
+                "values": [
+                  "x",
+                  "x",
+                  "y"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "x",
+                "index": 0,
+                "values": [
+                  "x",
+                  "x",
+                  "y"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Control+a",
+          "state": {
+            "index": 0,
+            "values": [
+              "x",
+              "x",
+              "y"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "x"
+              ],
+              [
+                "fruit",
+                "x"
+              ],
+              [
+                "fruit",
+                "y"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Control+ArrowUp",
+          "state": {
+            "index": 0,
+            "values": [
+              "x",
+              "x",
+              "y"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "x"
+              ],
+              [
+                "fruit",
+                "x"
+              ],
+              [
+                "fruit",
+                "y"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Space",
+          "state": {
+            "index": 0,
+            "values": [
+              "x",
+              "y"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "x"
+              ],
+              [
+                "fruit",
+                "y"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "x",
+                "index": 0,
+                "values": [
+                  "x",
+                  "y"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "x",
+                "index": 0,
+                "values": [
+                  "x",
+                  "y"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Space",
+          "state": {
+            "index": 0,
+            "values": [
+              "x",
+              "x",
+              "y"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "x"
+              ],
+              [
+                "fruit",
+                "x"
+              ],
+              [
+                "fruit",
+                "y"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "x",
+                "index": 0,
+                "values": [
+                  "x",
+                  "x",
+                  "y"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "x",
+                "index": 0,
+                "values": [
+                  "x",
+                  "x",
+                  "y"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "group",
+      "spec": {
+        "name": "long-group-multiple",
+        "multiple": true,
+        "nodes": [
+          {
+            "id": "g",
+            "label": "A very long group heading",
+            "options": [
+              {
+                "id": "a",
+                "text": "Apple",
+                "value": "a"
+              },
+              {
+                "id": "b",
+                "text": "Banana",
+                "value": "b"
+              },
+              {
+                "id": "c",
+                "text": "Cherry",
+                "value": "c"
+              }
+            ]
+          }
+        ]
+      },
+      "phases": [
+        {
+          "op": "Tab",
+          "state": {
+            "index": -1,
+            "values": [],
+            "entries": [],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Control+End",
+          "state": {
+            "index": -1,
+            "values": [],
+            "entries": [],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Space",
+          "state": {
+            "index": 2,
+            "values": [
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "c",
+                "index": 2,
+                "values": [
+                  "c"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "c",
+                "index": 2,
+                "values": [
+                  "c"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Space",
+          "state": {
+            "index": -1,
+            "values": [],
+            "entries": [],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "",
+                "index": -1,
+                "values": []
+              },
+              {
+                "kind": "change",
+                "value": "",
+                "index": -1,
+                "values": []
+              }
+            ]
+          }
+        },
+        {
+          "op": "Control+Home",
+          "state": {
+            "index": -1,
+            "values": [],
+            "entries": [],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Space",
+          "state": {
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Control+a",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "b"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "disabled",
+      "spec": {
+        "name": "multiple-disabled",
+        "nodes": [
+          {
+            "id": "g",
+            "label": "Disabled group",
+            "disabled": true,
+            "options": [
+              {
+                "id": "a",
+                "text": "Apple",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b",
+            "disabled": true
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c"
+          }
+        ],
+        "multiple": true,
+        "required": true,
+        "defaultValue": [
+          "a",
+          "b"
+        ]
+      },
+      "phases": [
+        {
+          "op": "Tab",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b"
+            ],
+            "entries": [],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Control+a",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Control+a",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Control+Space",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b"
+            ],
+            "entries": [],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Control+Space",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "disabled-start",
+      "spec": {
+        "name": "multiple-disabled",
+        "nodes": [
+          {
+            "id": "g",
+            "label": "Disabled group",
+            "disabled": true,
+            "options": [
+              {
+                "id": "a",
+                "text": "Apple",
+                "value": "a"
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b",
+            "disabled": true
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c"
+          }
+        ],
+        "multiple": true,
+        "required": true,
+        "defaultValue": [
+          "a",
+          "b"
+        ]
+      },
+      "phases": [
+        {
+          "op": "Tab",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b"
+            ],
+            "entries": [],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Control+Space",
+          "state": {
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "entries": [],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "b",
+                "index": 1,
+                "values": [
+                  "b"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "b",
+                "index": 1,
+                "values": [
+                  "b"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Control+Space",
+          "state": {
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "entries": [],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Control+ArrowDown",
+          "state": {
+            "index": 1,
+            "values": [
+              "b"
+            ],
+            "entries": [],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Space",
+          "state": {
+            "index": 1,
+            "values": [
+              "b",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "b",
+                "index": 1,
+                "values": [
+                  "b",
+                  "c"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "b",
+                "index": 1,
+                "values": [
+                  "b",
+                  "c"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "hidden",
+      "spec": {
+        "name": "multiple-required",
+        "nodes": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b",
+            "hidden": true
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c"
+          }
+        ],
+        "multiple": true,
+        "required": true,
+        "defaultValue": []
+      },
+      "phases": [
+        {
+          "op": "Tab",
+          "state": {
+            "index": -1,
+            "values": [],
+            "entries": [],
+            "valueMissing": true,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Control+a",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "c"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "c"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Control+a",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "ArrowUp",
+          "state": {
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "hidden-selection",
+      "spec": {
+        "name": "multiple",
+        "nodes": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b"
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c",
+            "hidden": true
+          }
+        ],
+        "multiple": true,
+        "defaultValue": [
+          "a",
+          "c"
+        ]
+      },
+      "phases": [
+        {
+          "op": "Tab",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Control+a",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "b",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "b"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "b",
+                  "c"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Control+Space",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "c"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "c"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "ArrowUp",
+          "state": {
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "unavailable",
+      "spec": {
+        "name": "multiple-required",
+        "nodes": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a",
+            "disabled": true
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b",
+            "disabled": true
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c",
+            "disabled": true
+          }
+        ],
+        "multiple": true,
+        "required": true,
+        "defaultValue": []
+      },
+      "phases": [
+        {
+          "op": "Tab",
+          "state": {
+            "index": -1,
+            "values": [],
+            "entries": [],
+            "valueMissing": true,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Control+a",
+          "state": {
+            "index": -1,
+            "values": [],
+            "entries": [],
+            "valueMissing": true,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Control+Space",
+          "state": {
+            "index": -1,
+            "values": [],
+            "entries": [],
+            "valueMissing": true,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Space",
+          "state": {
+            "index": -1,
+            "values": [],
+            "entries": [],
+            "valueMissing": true,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "mixed",
+      "spec": {
+        "name": "multiple-required",
+        "nodes": [
+          {
+            "id": "a",
+            "text": "Apple",
+            "value": "a"
+          },
+          {
+            "id": "b",
+            "text": "Banana",
+            "value": "b",
+            "disabled": true
+          },
+          {
+            "id": "c",
+            "text": "Cherry",
+            "value": "c"
+          }
+        ],
+        "multiple": true,
+        "required": true,
+        "defaultValue": []
+      },
+      "phases": [
+        {
+          "op": "Tab",
+          "state": {
+            "index": -1,
+            "values": [],
+            "entries": [],
+            "valueMissing": true,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        },
+        {
+          "op": "Control+a",
+          "state": {
+            "index": 0,
+            "values": [
+              "a",
+              "c"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ],
+              [
+                "fruit",
+                "c"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "c"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a",
+                  "c"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Shift+ArrowUp",
+          "state": {
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": [
+              {
+                "kind": "input",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a"
+                ]
+              },
+              {
+                "kind": "change",
+                "value": "a",
+                "index": 0,
+                "values": [
+                  "a"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "Shift+Home",
+          "state": {
+            "index": 0,
+            "values": [
+              "a"
+            ],
+            "entries": [
+              [
+                "fruit",
+                "a"
+              ]
+            ],
+            "valueMissing": false,
+            "focused": true,
+            "open": false,
+            "events": []
+          }
+        }
+      ]
+    }
+  ]
+}

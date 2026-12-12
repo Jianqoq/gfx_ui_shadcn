@@ -19,7 +19,7 @@ impl Model {
             {
                 option.disabled = node.disabled.get_val();
                 option.hidden = node.hidden.get_val();
-                option.group_disabled = node.group_id.get().is_some_and(|id| {
+                option.group_disabled = node.group_id.get_val().is_some_and(|id| {
                     groups
                         .get(&id)
                         .and_then(Weak::upgrade)

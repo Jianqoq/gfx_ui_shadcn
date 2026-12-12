@@ -1,7 +1,7 @@
 //! The option and optgroup are real retained native parts, with native system Canvas colors.
 use super::{
-    CONTROL_PADDING_LEFT, CONTROL_PADDING_RIGHT, GROUP_LABEL_PADDING, NativeSelectContext,
-    OPTION_INLINE_PADDING,
+    CONTROL_PADDING_LEFT, CONTROL_PADDING_RIGHT, GROUP_LABEL_PADDING, GROUPED_INLINE_INDENT,
+    NativeSelectContext, OPTION_INLINE_PADDING,
     model::{Group, Node},
 };
 use crate::{bindings::Bindings, owner::Owner};
@@ -140,28 +140,39 @@ impl NativeSelectOption {
             }
         });
         self.root.pad_top(&block).pad_bottom(&block);
-        // The browser picker takes its inline-start padding from the owner's physical
-        // start side. The inline multiple listbox uses symmetric 2px option padding.
-        let input = [multiple.dependency(), direction.dependency()];
-        let left = self.bindings.cell(input.clone(), {
+        // Inline options occupy the full listbox width. Only the text of a grouped row
+        // is indented. Padding the group itself cut both selection and cursor paint short.
+        let group = node.group_id();
+        let inset = |right: bool| {
             let multiple = multiple.clone();
             let direction = direction.clone();
-            move || {
-                LengthPercentage::length(if multiple.get_val() || direction.get_val().is_rtl() {
-                    OPTION_INLINE_PADDING
-                } else {
-                    CONTROL_PADDING_LEFT
-                })
-            }
-        });
-        let right = self.bindings.cell(input, move || {
-            LengthPercentage::length(if !multiple.get_val() && direction.get_val().is_rtl() {
-                CONTROL_PADDING_RIGHT
-            } else {
-                OPTION_INLINE_PADDING
-            })
-        });
-        self.root.pad_left(&left).pad_right(&right);
+            let group = group.clone();
+            self.bindings.cell(
+                [
+                    multiple.dependency(),
+                    direction.dependency(),
+                    group.dependency(),
+                ],
+                move || {
+                    let start = direction.get_val().is_rtl() == right;
+                    let padding = if multiple.get_val() {
+                        if start && group.get_val().is_some() {
+                            GROUPED_INLINE_INDENT
+                        } else {
+                            0.
+                        }
+                    } else if !start {
+                        OPTION_INLINE_PADDING
+                    } else if right {
+                        CONTROL_PADDING_RIGHT
+                    } else {
+                        CONTROL_PADDING_LEFT
+                    };
+                    LengthPercentage::length(padding)
+                },
+            )
+        };
+        self.root.pad_left(&inset(false)).pad_right(&inset(true));
         self.text.visible(!text.is_empty());
         self.text
             .text(text)
@@ -169,64 +180,70 @@ impl NativeSelectOption {
             .wrap(TextWrap::None);
         self.text.min_width(px(0.));
         let selected = node.selected();
-        self.root.semantic_selected(&selected);
         let disabled = node.disabled();
+        self.root.semantic_selected(&selected);
         self.root.semantic_disabled(&disabled);
-        let selected = node.selected();
         let highlighted = node.highlighted();
-        let multiple = model.view().multiple;
-        let selected = self.bindings.cell(
+        let view = model.view();
+        let colors = self.bindings.cell(
             [
                 selected.dependency(),
                 highlighted.dependency(),
-                multiple.dependency(),
+                view.multiple.dependency(),
+                view.focused.dependency(),
+                disabled.dependency(),
             ],
             move || {
-                if multiple.get_val() {
-                    selected.get_val()
-                } else {
-                    highlighted.get_val()
-                }
-            },
-        );
-        let paint_selected = selected.clone();
-        let focused = model.view().focused;
-        self.root.color(self.bindings.value(
-            [selected.dependency(), focused.dependency()],
-            move || {
-                Brush::Solid(if selected.get_val() {
-                    if focused.get_val() {
-                        Color::rgb(25, 103, 210)
+                // Inline Canvas/CanvasText overrides the popup's inactive and disabled
+                // palette. Only focused selected rows take the Windows selection colors.
+                let focused = view.focused.get_val();
+                let disabled = disabled.get_val();
+                let highlight = Color::rgb(25, 103, 210);
+                if view.multiple.get_val() {
+                    if focused && selected.get_val() {
+                        (
+                            if disabled {
+                                Color::rgb(200, 200, 200)
+                            } else {
+                                highlight
+                            },
+                            Color::WHITE,
+                        )
                     } else {
-                        Color::rgb(206, 206, 206)
+                        (Color::WHITE, Color::BLACK)
                     }
                 } else {
-                    Color::WHITE
-                })
-            },
-        ));
-        let selected = paint_selected;
-        let disabled = node.disabled();
-        let focused = model.view().focused;
-        ctx.provide_default_text_style(
-            self.id(),
-            self.bindings.value(
-                [
-                    selected.dependency(),
-                    disabled.dependency(),
-                    focused.dependency(),
-                ],
-                move || TextStyle {
-                    color: Some(Brush::Solid(if disabled.get_val() {
+                    let active = highlighted.get_val();
+                    let background = if !active {
+                        Color::WHITE
+                    } else if focused {
+                        highlight
+                    } else {
+                        Color::rgb(206, 206, 206)
+                    };
+                    let text = if disabled {
                         Color::rgb(128, 128, 128)
-                    } else if selected.get_val() && focused.get_val() {
+                    } else if active && focused {
                         Color::WHITE
                     } else {
                         Color::BLACK
-                    })),
+                    };
+                    (background, text)
+                }
+            },
+        );
+        let background = colors.clone();
+        self.root
+            .color(self.bindings.value([background.dependency()], move || {
+                Brush::Solid(background.get_val().0)
+            }));
+        ctx.provide_default_text_style(
+            self.id(),
+            self.bindings
+                .value([colors.dependency()], move || TextStyle {
+                    color: Some(Brush::Solid(colors.get_val().1)),
                     ..Default::default()
-                },
-            ),
+                }),
         )?;
         self.root
             .visible(&self.bindings.cell([node.hidden().dependency()], {
@@ -384,37 +401,42 @@ impl<W: Widget + StyleExt + 'static> NativeSelectOptGroup<W> {
             .width(pct(100.))
             .flex_direction(flex_column())
             .gap(px(0.));
-        let left = self.bindings.cell([direction.dependency()], {
+        let multiple = model.view().multiple;
+        let inset = |right: bool| {
+            let multiple = multiple.clone();
             let direction = direction.clone();
-            move || {
-                LengthPercentage::length(if direction.get_val().is_rtl() {
-                    0.
-                } else {
-                    16.
+            self.bindings
+                .cell([multiple.dependency(), direction.dependency()], move || {
+                    LengthPercentage::length(
+                        if !multiple.get_val() && direction.get_val().is_rtl() == right {
+                            16.
+                        } else {
+                            0.
+                        },
+                    )
                 })
-            }
-        });
-        let right = self.bindings.cell([direction.dependency()], move || {
-            LengthPercentage::length(if direction.get_val().is_rtl() {
-                16.
-            } else {
-                0.
-            })
-        });
-        self.body.pad_left(&left).pad_right(&right);
+        };
+        self.body.pad_left(&inset(false)).pad_right(&inset(true));
         ctx.provide_default_text_style(
             self.id(),
-            self.bindings.value([group.disabled().dependency()], {
-                let disabled = group.disabled();
-                move || TextStyle {
-                    color: Some(Brush::Solid(if disabled.get_val() {
-                        Color::rgb(128, 128, 128)
-                    } else {
-                        Color::BLACK
-                    })),
-                    ..Default::default()
-                }
-            }),
+            self.bindings.value(
+                [
+                    group.disabled().dependency(),
+                    model.view().multiple.dependency(),
+                ],
+                {
+                    let disabled = group.disabled();
+                    let multiple = model.view().multiple;
+                    move || TextStyle {
+                        color: Some(Brush::Solid(if disabled.get_val() && !multiple.get_val() {
+                            Color::rgb(128, 128, 128)
+                        } else {
+                            Color::BLACK
+                        })),
+                        ..Default::default()
+                    }
+                },
+            ),
         )?;
         self.group = Some(group);
         Ok(())
