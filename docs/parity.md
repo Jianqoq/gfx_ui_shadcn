@@ -4,9 +4,10 @@ The pinned inventory has 64 native components and 387 public exports. Each entry
 below has Windows desktop acceptance evidence. The registry audit checks these references against
 the pinned source, and the individual component notes describe their tested interactions and
 platform differences. The architecture, milestones and older counts below describe earlier
-checkpoints. Use the inventory table or `python tools/audit.py --complete` for current status.
+checkpoints. Use the [Windows desktop inventory](#windows-desktop-inventory) or
+`python tools/audit.py --complete` for current status.
 
-The last desktop acceptance covered Scroll Area. Its locked DX12 run compared 1,428 interaction
+Scroll Area completed the initial desktop acceptance pass. Its locked DX12 run compared 1,428 interaction
 states across 160 windows, including the stationary pointer cases. The acceptance used Nova and
 Vega in light and dark mode and backed-surface scales from 100% to 200%.
 [Scroll Area acceptance and platform scope](scroll-area.md#windows-desktop-acceptance)
@@ -29,9 +30,9 @@ Other component families retain their own parity gates.
 ## Native checkable controls and progress
 
 Checkbox, Switch and every exported Progress part now have native implementations, release
-semantic/edge tests and a real light/dark window acceptance scene. Checkbox passed
-[Windows desktop acceptance](checkbox.md#windows-desktop-acceptance). Switch and Progress remain
-`in_progress`. The native scenario checks pointer/Space/Enter activation, disabled Tab skipping,
+semantic/edge tests and a real light/dark window acceptance scene. See the
+[Checkbox desktop checks](checkbox.md#windows-desktop-acceptance) and [Switch comparison](switch.md).
+The native scenario checks pointer/Space/Enter activation, disabled Tab skipping,
 read-only state, mixed semantics, progress independence, group opacity and the uncropped outer
 validation ring. The [Checkbox pointer surface](checkbox.md) covers the expansion from the
 padding edge, clipping, disabled focus preservation and a single change notification.
@@ -39,6 +40,7 @@ The standalone [Switch comparison](switch.md) covers the extended pointer surfac
 native Motion, Vega shadow and actual Form reset in Nova and Vega across light and dark modes.
 The [FieldLabel comparison](field-label.md#descendant-focus-and-layout) covers keyboard focus across
 wrapped and bare labels, unassociated descendants, and the Switch validation ring.
+Switch retains its size inside Field and accepts an explicit width after configuration.
 The [Switch direction comparison](switch.md#inline-direction) covers live LTR and RTL scope
 changes, keyboard and pointer input, and retained thumb animation.
 The [authored Switch root comparison](switch.md#authored-roots) covers native-button and
@@ -511,13 +513,12 @@ part of the full native/browser parity review.
 5. Verify every exported part/variant and real interactions against the pinned official source.
 6. Complete the replacement/retirement review and verify the whole manifest with tools/audit.py --complete.
 
-The following current inventory mirrors `upstream/manifest.json`; detailed gaps below remain
-part of the full completion target. Test references identify Rust test functions or files
-containing semantic/edge regressions; evidence counts include image and metric/interaction files.
-The inventory regression checks also compare the real module paths and this table to the
-manifest: previously five implemented entries had no module reference and Attachment remained
-listed as pending here. This fixes missing bookkeeping validation, without promoting any
-component to verified parity.
+## Windows desktop inventory
+
+This table mirrors `upstream/manifest.json`. Test references identify Rust test functions,
+test files and native acceptance examples. Evidence files include screenshots, measurements
+and interaction records. The inventory tests check module paths and compare every row with
+the manifest. The later sections preserve the results of earlier development stages.
 
 | Component | Native status | Native module | Test references | Evidence files |
 | --- | --- | --- | --- | --- |
@@ -576,7 +577,7 @@ component to verified parity.
 | slider | verified | src/slider.rs | 17 | 29 |
 | sonner | verified | src/sonner.rs | 14 | 59 |
 | spinner | verified | src/spinner.rs | 6 | 6 |
-| switch | verified | src/switch.rs | 16 | 70 |
+| switch | verified | src/switch.rs | 17 | 70 |
 | table | verified | src/table.rs | 92 | 75 |
 | tabs | verified | src/tabs.rs | 6 | 24 |
 | textarea | verified | src/textarea.rs | 6 | 8 |

@@ -5043,6 +5043,7 @@
       "native_module": "src/switch.rs",
       "semantic_tests": [
         "switch_has_real_role_and_both_official_sizes_without_remounting",
+        "field_child_width_does_not_override_switch_size_or_authored_width",
         "rebinding_checkable_retires_old_disabled_and_validation_sources",
         "unavailable_roots_never_toggle_and_cancel_or_error_restores_native_checkedness",
         "tests/checkable_label_names.rs",

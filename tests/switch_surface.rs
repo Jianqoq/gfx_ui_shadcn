@@ -15,6 +15,60 @@ use gfx_ui_shadcn::{
 };
 use std::time::Duration;
 
+#[test]
+fn field_child_width_does_not_override_switch_size_or_authored_width() {
+    use gfx_ui_shadcn::field::{Field, FieldProps, FieldState, Orientation};
+
+    #[component(hierarchy:field {control})]
+    struct FieldScene {
+        #[child]
+        field: Field,
+        #[child]
+        control: Switch,
+    }
+
+    with_build_context(|ctx| {
+        let mut scene = FieldScene::build(ctx).unwrap();
+        let theme = Theme::default();
+        let state = CheckableState::default();
+        let id = scene.control.id();
+        for (size, width) in [(SwitchSize::Default, 32.), (SwitchSize::Sm, 24.)] {
+            scene
+                .control
+                .configure(
+                    ctx,
+                    &theme,
+                    &state,
+                    SwitchProps {
+                        size,
+                        accessible_name: "Updates",
+                    },
+                    Default::default(),
+                )
+                .unwrap();
+            for orientation in [
+                Orientation::Vertical,
+                Orientation::Horizontal,
+                Orientation::Responsive,
+            ] {
+                scene.field.configure(
+                    &theme,
+                    &FieldState::default(),
+                    FieldProps {
+                        orientation,
+                        ..Default::default()
+                    },
+                );
+                settled_semantic_snapshot(scene.as_mut(), ctx, (244., 64.)).unwrap();
+                assert_eq!(ctx.tree.layout(id).unwrap().size.width, width);
+            }
+        }
+        scene.control.width(px(48.));
+        settled_semantic_snapshot(scene.as_mut(), ctx, (244., 64.)).unwrap();
+        assert_eq!(ctx.tree.layout(id).unwrap().size.width, 48.);
+    });
+}
+
 #[component(hierarchy:root {switch})]
 struct Scene {
     #[child]

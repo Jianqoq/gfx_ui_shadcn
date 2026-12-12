@@ -40,6 +40,14 @@ unrelated native button. Both the wrapped label and a keyboard-focused
 Switch draw their own rings. Invalid Switches retain their destructive
 ring throughout the sequence.
 
+The size selector on Switch takes precedence over the general child width
+on Field. Treating the track width as a fallback let a vertical Field stretch
+the track, focus ring and hit area across the row. The Switch now declares
+its size directly. This fixes the width at its source without clipping the
+ring or changing Field sizing for other controls. A caller can still set a
+custom width after configuration. The regression in `tests/switch_surface.rs`
+checks both sizes across all three Field orientations and an explicit width.
+
 ## Inline direction
 
 The former thumb always began at the left inset and translated toward the
