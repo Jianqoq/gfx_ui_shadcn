@@ -372,7 +372,7 @@ impl Scene {
             ));
         }
         let serial = Rc::new(Cell::new(9));
-        for name in ["prepend", "append", "append-anchor"] {
+        for name in ["prepend", "append", "append-anchor", "repeat-first-id"] {
             let (rows, serial) = (rows.clone(), serial.clone());
             commands.push(gfx_ui::Command::new(
                 format!("scroller.{name}"),
@@ -380,6 +380,8 @@ impl Scene {
                 move |_| {
                     let (index, id, size) = if name == "prepend" {
                         (Some(0), "older".to_owned(), 48.)
+                    } else if name == "repeat-first-id" {
+                        (None, "m1".to_owned(), 64.)
                     } else {
                         let n = serial.get();
                         serial.set(n + 1);

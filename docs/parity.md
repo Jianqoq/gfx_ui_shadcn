@@ -1900,9 +1900,10 @@ and remaining platform coverage are documented in [Message](message.md).
 
 Message Scroller passed Windows desktop acceptance for all six parts, commands and subscriptions.
 Four native windows compare measured gutters, signed offsets, two-axis visibility, keyboard,
-wheel and rail input with the pinned browser. Duplicate IDs use the registered native element's
-visibility and appear in source order. A separate Release test exercises steady scroll with up to
-2,000 retained rows and a live visibility reader.
+wheel and rail input with the pinned browser. Repeated IDs appear in source order. During a live
+subscription, threshold crossings on earlier registrations can change their shared visibility.
+A separate Release test exercises steady scroll with up to 2,000 retained rows and a live
+visibility reader.
 [Message Scroller evidence and remaining differences](message-scroller.md)
 
 ## Input OTP

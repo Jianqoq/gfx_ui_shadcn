@@ -1,16 +1,16 @@
 //! Project registered targets through the measured scrollport using browser observer edges.
 use crate::message_scroller::{
     controller::Controller,
-    geometry::{Row, Visibility},
+    geometry::Visibility,
+    observation::{Intersection, Observer},
 };
 use gfx_ui::{
     elements::ElementGeometry,
     ids::ElementId,
     layout::LayoutNode,
-    lib::peniko::kurbo::{Affine, Rect},
+    lib::peniko::kurbo::{Affine, Rect, Vec2},
     scene::scene_ctx::PresentationFrame,
 };
-use std::collections::{HashMap, HashSet};
 
 pub(super) struct ClipProjection<'a> {
     pub frame: &'a PresentationFrame,
@@ -61,23 +61,61 @@ impl ClipProjection<'_> {
     }
 }
 
-pub(super) struct Observed {
-    pub direct: Vec<Option<Rect>>,
-    pub nested: Vec<(ElementId, Rect)>,
+struct Sample {
+    key: ElementId,
+    bounds: Rect,
+    area: f64,
 }
+
+impl Sample {
+    fn intersection(&self, client: Rect) -> Option<Intersection> {
+        let b = self.bounds;
+        if b.x1 < client.x0 || b.x0 > client.x1 || b.y1 < client.y0 || b.y0 > client.y1 {
+            return None;
+        }
+        // The observer compares the clipped area with the original border box.
+        // Edge contact intersects at ratio zero. An intersecting empty target counts as full.
+        let clipped = b.intersect(client);
+        let area = clipped.width() * clipped.height();
+        Some(if area >= self.area {
+            Intersection::Full
+        } else if area >= self.area * 0.5 {
+            Intersection::Half
+        } else if area >= self.area * 0.01 {
+            Intersection::Partial
+        } else {
+            Intersection::Contact
+        })
+    }
+}
+
+pub(super) struct Observed(Vec<Sample>);
 
 impl Observed {
     pub fn new(direct_count: usize) -> Self {
-        Self {
-            direct: Vec::with_capacity(direct_count),
-            nested: Vec::new(),
+        Self(Vec::with_capacity(direct_count))
+    }
+
+    pub fn record(
+        &mut self,
+        key: ElementId,
+        original: Option<Rect>,
+        clipped: Option<Rect>,
+        offset: Vec2,
+    ) {
+        if let (Some(original), Some(bounds)) = (original, clipped) {
+            self.0.push(Sample {
+                key,
+                bounds: bounds + offset,
+                area: original.width() * original.height(),
+            });
         }
     }
 
     pub fn project(
         &self,
         model: &Controller<ElementId>,
-        targets: &HashMap<ElementId, Row<ElementId>>,
+        observer: &mut Observer,
         client: Rect,
         horizontal: f64,
     ) -> Visibility {
@@ -85,41 +123,29 @@ impl Observed {
             .layout()
             .expect("the viewport has reconciled its rows");
         let options = model.options();
-        let left = client.x0 + horizontal;
-        let right = client.x1 + horizontal;
         let top =
             client.y0 + layout.scroll_top + options.scroll_margin + options.previous_item_peek;
         // Chromium collapses a client consumed by rootMargin at the reading line.
-        let bottom = (client.y1 + layout.scroll_top).max(top);
-        let intersects =
-            |row: Rect| row.x1 >= left && row.x0 <= right && row.y1 >= top && row.y0 <= bottom;
-        debug_assert_eq!(layout.rows.len(), self.direct.len());
-        let direct = layout
-            .rows
-            .iter()
-            .zip(&self.direct)
-            .filter_map(|(row, rect)| rect.is_some_and(intersects).then_some(row));
-        let nested = self
-            .nested
-            .iter()
-            .filter(|(_, rect)| intersects(*rect))
-            .filter_map(|(key, _)| targets.get(key));
-        // The source observes the registered element and publishes the visible message IDs in
-        // direct-child order. A duplicate reads the winner's visibility, even outside the client.
-        let visible: HashSet<_> = direct
-            .chain(nested)
-            .filter_map(|row| {
-                let id = row.message_id.as_deref()?;
-                (model.registered_key(id) == Some(&row.key)).then_some(id)
-            })
-            .collect();
+        let port = Rect::new(
+            client.x0 + horizontal,
+            top,
+            client.x1 + horizontal,
+            (client.y1 + layout.scroll_top).max(top),
+        );
+        observer.intersections.clear();
+        for sample in &self.0 {
+            if let Some(band) = sample.intersection(port) {
+                observer.intersections.insert(sample.key, band);
+            }
+        }
+        observer.commit();
         layout.visibility_with(
             options.scroll_margin,
             options.previous_item_peek,
             |_, row| {
                 row.message_id
                     .as_deref()
-                    .is_some_and(|id| visible.contains(id))
+                    .is_some_and(|id| observer.visible(model, id))
             },
         )
     }

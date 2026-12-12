@@ -7,6 +7,7 @@ pub mod geometry;
 mod types;
 pub use types::*;
 
+mod observation;
 mod parts;
 mod provider;
 pub use parts::{

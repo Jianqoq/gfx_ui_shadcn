@@ -168,6 +168,26 @@ async fn shift_wheel(ui: &UiAutomation, point: (f32, f32), delta: f32) -> anyhow
     Ok(())
 }
 
+async fn repeated_registration(ui: &UiAutomation) -> anyhow::Result<Vec<Value>> {
+    let mut states = Vec::new();
+    // The original m1 is fully visible at Start. A wheel step moves it across the
+    // reading line while the newly registered m1 stays below the scrollport.
+    for action in ["start", "repeat-first-id", "wheel", "end"] {
+        if action == "wheel" {
+            ui.move_mouse((190., 130.)).await?;
+            ui.scroll(0., -1.).await?;
+        } else {
+            ui.invoke_command(format!("scroller.{action}")).await?;
+        }
+        let snapshot = read(ui).await?;
+        states.push(json!({
+            "action": action, "position": snapshot["scrollTop"],
+            "visible": snapshot["visibility"]["visibleMessageIds"],
+        }));
+    }
+    Ok(states)
+}
+
 pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     let (style, mode) = super::choice();
     ui.wait_for_id("scroller-scene").visible().await?;
@@ -277,10 +297,12 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     phase(&ui, "thumb-interrupted", 0., &mut phases).await?;
     ui.invoke_command("scroller.smooth-end").await?;
     phase(&ui, "smooth-end", 480., &mut phases).await?;
+    let registration = repeated_registration(&ui).await?;
     std::fs::write(
         format!("artifacts/native-message-scroller-{style}-{mode}.json"),
         serde_json::to_string_pretty(&json!({
             "style":style,"mode":mode,"phases":phases,"interrupted_at":progress,"capture_completed":true,"full_component_parity":false,
+            "registration":registration,
             "binary_sha256":format!("{:x}",Sha256::digest(std::fs::read(std::env::current_exe()?)?))
         }))?,
     )?;

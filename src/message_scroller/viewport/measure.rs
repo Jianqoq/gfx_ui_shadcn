@@ -201,11 +201,8 @@ pub(super) fn update<C: Widget + StyleExt + 'static>(
                 let (item, bounds) = row(v, &build, id, geometries.get(&id), inverse, rendered.y)?;
                 rows.push(item);
                 if let (Some(observed), Some(projection)) = (&mut observed, &projection) {
-                    observed.direct.push(
-                        projection
-                            .bounds(id, bounds, direct_clips.iter().copied())
-                            .map(|bounds| bounds + rendered),
-                    );
+                    let clipped = projection.bounds(id, bounds, direct_clips.iter().copied());
+                    observed.record(id, bounds, clipped, rendered);
                 }
             }
         }
@@ -223,11 +220,10 @@ pub(super) fn update<C: Widget + StyleExt + 'static>(
             {
                 let (item, bounds) = row(v, &build, id, Some(source), inverse, rendered.y)?;
                 targets.insert(id, item);
-                if let (Some(observed), Some(projection)) = (&mut observed, &projection)
-                    && let Some(bounds) =
-                        projection.bounds(id, bounds, projection.clips(node.ancestors().skip(1)))
-                {
-                    observed.nested.push((id, bounds + rendered));
+                if let (Some(observed), Some(projection)) = (&mut observed, &projection) {
+                    let clips = projection.clips(node.ancestors().skip(1));
+                    let clipped = projection.bounds(id, bounds, clips);
+                    observed.record(id, bounds, clipped, rendered);
                 }
             }
         }
@@ -297,7 +293,9 @@ pub(super) fn update<C: Widget + StyleExt + 'static>(
             _ => None,
         }
     };
-    provider.0.active_viewport.set(Some(v.id()));
+    if provider.0.active_viewport.replace(Some(v.id())) != Some(v.id()) {
+        provider.0.observer.take();
+    }
     let request = {
         let targets = provider.0.targets.borrow();
         let mut model = provider.0.model.borrow_mut();
@@ -338,16 +336,18 @@ pub(super) fn update<C: Widget + StyleExt + 'static>(
             provider.0.autoscrolling.get_val(),
         )?;
     }
-    let visibility = observed.map(|observed| {
-        let model = provider.0.model.borrow();
-        let horizontal = inline.position(horizontal.logical_offset());
-        observed.project(
-            &model,
-            &provider.0.targets.borrow(),
-            rect,
-            f64::from(horizontal),
-        )
-    });
+    let visibility = observed
+        .filter(|_| provider.0.visibility_readers.get() > 0)
+        .map(|observed| {
+            let model = provider.0.model.borrow();
+            let horizontal = inline.position(horizontal.logical_offset());
+            observed.project(
+                &model,
+                provider.0.observer.borrow_mut().get_or_insert_default(),
+                rect,
+                f64::from(horizontal),
+            )
+        });
     provider.publish_viewport(visibility);
     Ok(metrics_changed
         || vertical_placed

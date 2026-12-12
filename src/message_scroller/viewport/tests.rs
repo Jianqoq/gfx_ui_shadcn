@@ -1,10 +1,12 @@
 //! Real native layout acceptance, independent of the controller's browser-oracle replay.
 mod clips;
+mod registration;
 
 use super::*;
 use crate::message_scroller::geometry::Scrollable;
 use crate::message_scroller::{MessageScrollerItem, MessageScrollerItemProps};
 use gfx_ui::{
+    elements::DynChildrenHandle,
     macros::component,
     testing::{settled_semantic_snapshot, with_build_context},
 };
@@ -116,95 +118,29 @@ fn initial_end_position_uses_real_native_overflow_in_the_first_settled_frame() {
     });
 }
 
-#[test]
-fn duplicate_rows_use_the_registered_messages_visibility_in_source_order() {
-    let oracle: serde_json::Value = serde_json::from_str(include_str!(
-        "../../../tests/fixtures/message-scroller-registration-browser.json"
-    ))
-    .unwrap();
-
-    with_build_context(|ctx| {
-        let mut case = Case::build(ctx).unwrap();
-        let viewport_size = (260., 100.);
-        case.root
-            .width(px(viewport_size.0))
-            .height(px(viewport_size.1));
-        let provider = MessageScrollerProvider::new(
-            ctx,
-            case.root.as_ref(),
-            Options {
-                opening: Opening::Start,
-                previous_item_peek: 0.,
-                ..Default::default()
-            },
-        )
-        .unwrap();
-        case.viewport
-            .apply(ctx, &Theme::default(), &provider)
-            .unwrap();
-        let content = case.viewport.content_mut();
-        content.apply(ctx, &provider).unwrap();
-        content.root.pad(px(0.)).gap(px(0.));
-        for (id, height) in [("shared", 56.), ("middle", 216.), ("shared", 56.)] {
-            let provider = provider.clone();
-            content
-                .root
-                .handle()
-                .push_with::<MessageScrollerItem, _>(move |item, ctx| {
-                    item.apply(
-                        ctx,
-                        &provider,
-                        MessageScrollerItemProps {
-                            message_id: Some(id.to_owned()),
-                            scroll_anchor: false,
-                        },
-                    )?;
-                    item.root.height(px(height));
-                    Ok(())
-                })
-                .unwrap();
-        }
-        let reading = provider.visibility().unwrap();
-        let states = oracle["states"].as_array().unwrap();
-        assert_eq!(states.len(), 4);
-        for state in states {
-            let phase = state["phase"].as_str().unwrap();
-            match phase {
-                "default" => {}
-                "end" => assert!(provider.scroll_to_end(Behavior::Instant).unwrap()),
-                "start" => assert!(provider.scroll_to_start(Behavior::Instant).unwrap()),
-                "id-jump" => assert!(
-                    provider
-                        .scroll_to_message(
-                            "shared",
-                            ScrollOptions {
-                                behavior: Behavior::Instant,
-                                ..Default::default()
-                            }
-                        )
-                        .unwrap()
-                ),
-                _ => panic!("Unexpected registration phase {phase}"),
-            }
-            settled_semantic_snapshot(case.as_mut(), ctx, viewport_size).unwrap();
-            let current = reading.snapshot().unwrap();
-            assert_eq!(
-                f64::from(case.viewport.position()),
-                state["position"].as_f64().unwrap(),
-                "{phase}"
-            );
-            assert_eq!(
-                current.current_anchor_id.as_deref(),
-                state["currentAnchorId"].as_str(),
-                "{phase}"
-            );
-            assert_eq!(
-                serde_json::json!(current.visible_message_ids),
-                state["visibleMessageIds"],
-                "{phase}"
-            );
-        }
-    });
+fn add_row(
+    handle: &DynChildrenHandle,
+    provider: &MessageScrollerProvider,
+    id: &'static str,
+    height: f32,
+    margin: f32,
+) -> gfx_ui::elements::DynChildId {
+    let provider = provider.clone();
+    handle
+        .push_with::<MessageScrollerItem, _>(move |item, ctx| {
+            item.apply(
+                ctx,
+                &provider,
+                MessageScrollerItemProps {
+                    message_id: Some(id.into()),
+                    scroll_anchor: false,
+                },
+            )?;
+            item.root.height(px(height)).margin_top(px(margin));
+            Ok(())
+        })
+        .unwrap()
+        .0
 }
 
 #[test]

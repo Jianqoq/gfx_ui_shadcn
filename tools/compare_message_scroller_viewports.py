@@ -12,6 +12,7 @@ DOCUMENT = ROOT / "docs/message-scroller-viewport-native.json"
 SOURCE = ROOT / "tests/fixtures/message-scroller-browser.json"
 BUTTON_SOURCE = ROOT / "tests/fixtures/message-scroller-button-browser.json"
 HORIZONTAL_SOURCE = ROOT / "tests/fixtures/message-scroller-horizontal-browser.json"
+REGISTRATION_SOURCE = ROOT / "tests/fixtures/message-scroller-registration-browser.json"
 BOX_FIELDS = ("x", "y", "width", "height")
 PAIRS = {"default": "default", "start": "start", "middle": "middle", "nearest": "nearest",
          "prepend": "prepend", "end": "end", "append": "append-no-follow"}
@@ -37,6 +38,7 @@ def captures(freeze, binary):
         assert document["source_fixture_sha256"] == sha(SOURCE), "Browser viewport oracle changed"
         assert document["button_fixture_sha256"] == sha(BUTTON_SOURCE), "Browser button oracle changed"
         assert document["horizontal_fixture_sha256"] == sha(HORIZONTAL_SOURCE), "Browser horizontal oracle changed"
+        assert document["registration_fixture_sha256"] == sha(REGISTRATION_SOURCE), "Browser registration oracle changed"
         for relative, digest in document["native_sources"].items():
             assert sha(ROOT / relative) == digest, f"Native source changed: {relative}"
         return document["reports"]
@@ -95,11 +97,26 @@ def check_pending(phase, label):
     return 3
 
 
+def check_registration(steps, browser):
+    # The window uses the full transcript. Match the number of visible occurrences
+    # of its repeated ID with the corresponding transitions in the smaller browser case.
+    expected = {s["phase"]: s["visibleMessageIds"].count("shared") for s in browser["live"]}
+    actions = [("start", 0, "initial"), ("repeat-first-id", 0, "register"),
+               ("wheel", 40, "partial"), ("end", 552, "end")]
+    for step, (action, top, phase) in zip(steps, actions, strict=True):
+        assert (step["action"], step["position"]) == (action, top), step
+        assert step["visible"].count("m1") == expected[phase], step
+        if expected[phase] == 2:
+            assert step["visible"][0] == step["visible"][-1] == "m1", step
+    return len(steps)
+
+
 def compare(reports):
     oracle = json.loads(SOURCE.read_text(encoding="utf-8"))
     button_oracle = json.loads(BUTTON_SOURCE.read_text(encoding="utf-8"))
     horizontal_oracle = json.loads(HORIZONTAL_SOURCE.read_text(encoding="utf-8"))
-    for evidence in (button_oracle, horizontal_oracle):
+    registration_oracle = json.loads(REGISTRATION_SOURCE.read_text(encoding="utf-8"))
+    for evidence in (button_oracle, horizontal_oracle, registration_oracle):
         for relative, digest in evidence["sources"].items():
             assert sha(ROOT / relative) == digest, f"Browser source changed: {relative}"
     browsers = {(report["style"], report["mode"]): report for report in oracle["reports"]}
@@ -108,7 +125,9 @@ def compare(reports):
     assert len(reports) == 4 and {(r["style"], r["mode"]) for r in reports} == set(browsers) == set(buttons) == set(horizontal)
     boxes, comparisons, input_phases, horizontal_comparisons, visibility_comparisons = 0, 0, 0, 0, 0
     button_boxes, button_comparisons, fade_pixels, pending_pixels = 0, 0, 0, 0
+    registration_steps = 0
     for report in reports:
+        registration_steps += check_registration(report["registration"], registration_oracle)
         style_mode = report["style"], report["mode"]
         expected = {p["name"]: p for p in browsers[style_mode]["phases"]}
         actual = {p["name"]: p for p in report["phases"]}
@@ -172,6 +191,7 @@ def compare(reports):
             "button_comparisons": button_comparisons, "button_compared_boxes": button_boxes,
             "horizontal_comparisons": horizontal_comparisons,
             "visibility_comparisons": visibility_comparisons,
+            "native_registration_steps": registration_steps,
             "fade_pixels": fade_pixels, "pending_pixels": pending_pixels,
             "native_input_phases": input_phases,
             "native_motion_completions": len(reports)}
@@ -194,6 +214,7 @@ def main():
                     "scope": "Native viewport geometry, edge and visibility state, scroll and Motion input, and floating button bounds, keyboard and click behavior. Full, partial and zero bottom fade and pending viewport paint are checked. Horizontal overflow, native input and resize are compared in LTR and RTL. Visibility at contact, a one-pixel gap and after horizontal reveal uses the actual browser hook. Long transcript timing has a separate Release test.",
                     "source_fixture_sha256": sha(SOURCE), "button_fixture_sha256": sha(BUTTON_SOURCE),
                     "horizontal_fixture_sha256": sha(HORIZONTAL_SOURCE),
+                    "registration_fixture_sha256": sha(REGISTRATION_SOURCE),
                     "native_sources": {p.relative_to(ROOT).as_posix(): sha(p) for p in files},
                     "comparison": result, "reports": reports}
         DOCUMENT.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8", newline="\n")

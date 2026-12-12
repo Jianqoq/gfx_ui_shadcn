@@ -1,5 +1,4 @@
 use super::*;
-use gfx_ui::elements::DynChildrenHandle;
 
 #[component(hierarchy:root {detail})]
 struct Wrapper {
@@ -7,30 +6,6 @@ struct Wrapper {
     root: Rect,
     #[child]
     detail: MessageScrollerItem,
-}
-
-fn add_row(
-    handle: &DynChildrenHandle,
-    provider: &MessageScrollerProvider,
-    id: &'static str,
-    height: f32,
-    margin: f32,
-) {
-    let provider = provider.clone();
-    handle
-        .push_with::<MessageScrollerItem, _>(move |item, ctx| {
-            item.apply(
-                ctx,
-                &provider,
-                MessageScrollerItemProps {
-                    message_id: Some(id.into()),
-                    scroll_anchor: false,
-                },
-            )?;
-            item.root.height(px(height)).margin_top(px(margin));
-            Ok(())
-        })
-        .unwrap();
 }
 
 #[test]

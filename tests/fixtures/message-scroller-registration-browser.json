@@ -2,8 +2,8 @@
   "chromium": "158.0.8127.108",
   "sources": {
     "reference/message-scroller-registration.html": "8079e2a65fdc81bb162c080311f84d804eb0f0e57bea18244b4c1bceffac4ecb",
-    "reference/message-scroller-registration.tsx": "a14fb1cad583582676e4615a3be6a20e80f9414f3c34b3f0154a5da244fc1fa1",
-    "reference/capture-message-scroller-registration.mjs": "9bab24ba4263346e06b5d726d2adac36cd38da055a192081212c0a03ee0dba6c",
+    "reference/message-scroller-registration.tsx": "59e2db8353b530fe50f653247266df76d0f49f78a6eb223fce1fad429c646a14",
+    "reference/capture-message-scroller-registration.mjs": "08fd3407ab5a0594cdfbb6eb8e072cdde586931ba1b448a19521643ed0f523f9",
     "upstream/base/message-scroller.tsx": "385d9b66036e6fcf4b21997914791121c55749223d4f28f95d72862c4bd724c0",
     "upstream/shadcn-react-0.3.1/src/message-scroller/use-message-scroller-controller.ts": "af5d68bb4b0d87336cab78947cc0f0638e72f5acf4ba4d6b3a7f947d76a883f8"
   },
@@ -40,6 +40,227 @@
       "currentAnchorId": null,
       "visibleMessageIds": [
         "shared",
+        "middle",
+        "shared"
+      ]
+    }
+  ],
+  "live": [
+    {
+      "phase": "initial",
+      "position": 0,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
+        "shared",
+        "middle"
+      ]
+    },
+    {
+      "phase": "register",
+      "position": 0,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
+        "middle"
+      ]
+    },
+    {
+      "scrollTo": 20,
+      "phase": "partial",
+      "position": 20,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
+        "shared",
+        "middle",
+        "shared"
+      ]
+    },
+    {
+      "scrollTo": 57,
+      "phase": "past",
+      "position": 57,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
+        "middle"
+      ]
+    },
+    {
+      "scrollTo": 56,
+      "phase": "edge",
+      "position": 56,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
+        "shared",
+        "middle",
+        "shared"
+      ]
+    },
+    {
+      "scrollTo": 228,
+      "phase": "end",
+      "position": 228,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
+        "shared",
+        "middle",
+        "shared"
+      ]
+    },
+    {
+      "scrollTo": 0,
+      "phase": "both-change",
+      "position": 0,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
+        "middle"
+      ]
+    },
+    {
+      "scrollTo": 1,
+      "phase": "minor",
+      "position": 1,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
+        "shared",
+        "middle",
+        "shared"
+      ]
+    },
+    {
+      "phase": "remove",
+      "position": 1,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
+        "middle"
+      ]
+    },
+    {
+      "scrollTo": 2,
+      "phase": "stable",
+      "position": 2,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
+        "middle"
+      ]
+    },
+    {
+      "scrollTo": 28,
+      "phase": "half",
+      "position": 28,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
+        "middle"
+      ]
+    },
+    {
+      "scrollTo": 29,
+      "phase": "below-half",
+      "position": 29,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
+        "shared",
+        "middle"
+      ]
+    },
+    {
+      "scrollTo": 56,
+      "phase": "touch",
+      "position": 56,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
+        "shared",
+        "middle"
+      ]
+    },
+    {
+      "phase": "rejoin",
+      "position": 56,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
+        "middle"
+      ]
+    },
+    {
+      "scrollTo": 55,
+      "phase": "over-one-percent",
+      "position": 55,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
+        "shared",
+        "middle",
+        "shared"
+      ]
+    },
+    {
+      "phase": "resubscribe",
+      "position": 55,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
+        "middle"
+      ]
+    },
+    {
+      "scrollTo": 0,
+      "phase": "after-resubscribe",
+      "position": 0,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
+        "middle"
+      ]
+    }
+  ],
+  "removal": [
+    {
+      "phase": "initial",
+      "position": 0,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
+        "shared",
+        "middle"
+      ]
+    },
+    {
+      "phase": "register",
+      "position": 0,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
+        "middle"
+      ]
+    },
+    {
+      "scrollTo": 20,
+      "phase": "partial",
+      "position": 20,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
+        "shared",
+        "middle",
+        "shared"
+      ]
+    },
+    {
+      "scrollTo": 0,
+      "phase": "return",
+      "position": 0,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
+        "shared",
+        "middle",
+        "shared"
+      ]
+    },
+    {
+      "phase": "remove-old",
+      "position": 0,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
+        "middle"
+      ]
+    },
+    {
+      "phase": "end",
+      "position": 172,
+      "currentAnchorId": null,
+      "visibleMessageIds": [
         "middle",
         "shared"
       ]

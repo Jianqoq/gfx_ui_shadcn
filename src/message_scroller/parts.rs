@@ -363,11 +363,13 @@ struct ItemLifetime(Rc<RefCell<Registration>>);
 impl Drop for ItemLifetime {
     fn drop(&mut self) {
         let mut item = self.0.borrow_mut();
+        // Detach while the observer can still distinguish the current target from an
+        // earlier registration. Retiring the key first would erase that distinction.
+        item.detach();
         for inner in item.providers_seen.iter().filter_map(Weak::upgrade) {
             inner.model.borrow_mut().retire(&item.key);
             inner.targets.borrow_mut().remove(&item.key);
         }
-        item.detach();
         item.alive = false;
     }
 }

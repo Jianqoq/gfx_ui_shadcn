@@ -18,17 +18,27 @@ function Probe() {
   return null
 }
 
-createRoot(document.getElementById("root")!).render(
-  <MessageScrollerProvider defaultScrollPosition="start" scrollPreviousItemPeek={0}>
-    <Probe />
-    <MessageScroller style={{ width: 260, height: 100 }}>
-      <MessageScrollerViewport data-testid="viewport">
-        <MessageScrollerContent style={{ padding: 0, gap: 0 }}>
-          <MessageScrollerItem data-testid="old" messageId="shared" style={{ height: 56 }}>Old</MessageScrollerItem>
-          <MessageScrollerItem data-testid="middle" messageId="middle" style={{ height: 216 }}>Middle</MessageScrollerItem>
-          <MessageScrollerItem data-testid="new" messageId="shared" style={{ height: 56 }}>New</MessageScrollerItem>
-        </MessageScrollerContent>
-      </MessageScrollerViewport>
-    </MessageScroller>
-  </MessageScrollerProvider>
-)
+function Scene() {
+  const [old, setOld] = React.useState(true)
+  const [extra, setExtra] = React.useState(!new URLSearchParams(location.search).has("live"))
+  const [watching, setWatching] = React.useState(true)
+  React.useLayoutEffect(() => {
+    Object.assign(window, { setOld, setExtra, setWatching })
+  }, [])
+  return (
+    <MessageScrollerProvider defaultScrollPosition="start" scrollPreviousItemPeek={0}>
+      {watching && <Probe />}
+      <MessageScroller style={{ width: 260, height: 100 }}>
+        <MessageScrollerViewport data-testid="viewport">
+          <MessageScrollerContent style={{ padding: 0, gap: 0 }}>
+            {old && <MessageScrollerItem data-testid="old" messageId="shared" style={{ height: 56 }}>Old</MessageScrollerItem>}
+            <MessageScrollerItem data-testid="middle" messageId="middle" style={{ height: 216 }}>Middle</MessageScrollerItem>
+            {extra && <MessageScrollerItem data-testid="new" messageId="shared" style={{ height: 56 }}>New</MessageScrollerItem>}
+          </MessageScrollerContent>
+        </MessageScrollerViewport>
+      </MessageScroller>
+    </MessageScrollerProvider>
+  )
+}
+
+createRoot(document.getElementById("root")!).render(<Scene />)

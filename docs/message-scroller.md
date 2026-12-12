@@ -415,16 +415,40 @@ In the browser's initial registration, visibility for a message ID comes from th
 registered element. The result then lists each direct child whose ID is visible, in document
 order. The previous viewport intersected every duplicate independently. It reported an older
 row as visible while the row used by `scroll_to_message` was still below the scrollport.
-The native viewport now intersects the registered element and uses its result for all matching
-direct rows. Registered nested items can supply visibility when their ID also appears on a
-direct row. The regression replays the pinned browser's Start, End and ID jump states.
+On subscription the native viewport observes the current registration for each ID. Registered
+nested items can supply visibility when their ID also appears on a direct row. Commands such as
+`scroll_to_message` always target the latest registration.
+
+The browser keeps observing the older element when another registers under the same ID during
+a subscription. Using only the command target lost updates from the old element. With a 56 px
+first row, appending an offscreen duplicate and scrolling down 20 px reproduced this bug. The
+browser reported both matching rows and the native viewport omitted both.
+
+The native observer now records the order of overlapping registrations for that subscription.
+On a settled frame, the first report for a new element and subsequent changes in intersection
+or threshold band update the shared ID in registration order. The ratio uses the area inside
+the ancestor clips and scrollport divided by the original border-box area. Contact at zero area
+is distinct from a gap. An intersecting empty target is fully visible. The thresholds are 0%,
+1%, 50% and 100%. Only intersecting targets need an entry in the current geometry map.
+
+Removing the current registration clears membership immediately. An earlier observed element
+can change it again when crossing a threshold. Removing an older element delivers its exit
+without unregistering the current command target. Releasing the last reader or changing the
+viewport discards the observation history. Candidate registrations only participate after adoption.
+
+The [Chrome recording](../tests/fixtures/message-scroller-registration-browser.json) contains
+four initial-registration states, seventeen live states and six older-element removal states.
+The native tests replay each action and compare position, anchor and the ordered ID list.
+Run `node reference/capture-message-scroller-registration.mjs` to repeat the browser sequence.
 
 The [pinned browser cases](../reference/message-scroller-visibility-cases.mjs) and the
 [native report](message-scroller-viewport-native.json) compare visible IDs, current anchors,
 both scroll offsets, the client rectangle and target bounds. They exercise 40 observer
-states across Nova and Vega in light and dark modes. The final four windows retain 220 native
-frames. The workspace passed 940 release tests, with five existing ignores. Source installation,
-format and strict all-target Clippy passed.
+states across Nova and Vega in light and dark modes. The four DX12 windows also record 16
+steps with a repeated ID. At the start, the first message appears once in the visibility
+list. Adding an offscreen duplicate removes the ID. One wheel step moves the first message
+across the reading line and the ID appears twice. Scrolling to the end preserves both
+occurrences in transcript order. All 220 original frames remain byte-identical.
 
 ### Intermediate container clipping
 
@@ -450,27 +474,30 @@ before and 2.169 ms after. The timing includes the new geometry capture and excl
 ### Long transcript timing
 
 The opt-in Release test runs 64 steady scroll commits per size. It uses the real native viewport,
-simple retained rows, and a live visibility subscriber. It times the viewport's scene update
-after Taffy has computed layout, including any additional viewport passes for the same commit.
+simple retained rows with distinct IDs, and a live visibility subscriber. It times the viewport's
+scene update after Taffy has computed layout, including additional viewport passes for the same
+commit. Each column gives the median of three runs with the live registration fix.
 
 | Rows | Median | p95 |
 | ---: | ---: | ---: |
-| 100 | 0.043 ms | 0.044 ms |
-| 500 | 0.246 ms | 0.261 ms |
-| 1,000 | 0.503 ms | 0.756 ms |
-| 2,000 | 1.051 ms | 1.395 ms |
+| 100 | 0.049 ms | 0.050 ms |
+| 500 | 0.283 ms | 0.290 ms |
+| 1,000 | 0.586 ms | 0.593 ms |
+| 2,000 | 1.194 ms | 1.220 ms |
 
-The Release regression uses a 16 ms median backstop. These samples describe this machine and
-this test composition. GPU presentation and heavy streaming content have separate costs.
+At 2,000 rows the previous three runs had medians of 1.117, 1.051 and 1.654 ms.
+The new medians were 1.194, 1.171 and 1.198 ms. The difference between the two batches
+was 0.077 ms, within the variation of the first batch. The Release regression uses a 16 ms
+median backstop. GPU presentation and heavy streaming content have separate costs.
 
 ```sh
-cargo test --locked --release --features dx12,native-window-tests --lib message_scroller::viewport::performance_tests::steady_scroll_stays_sub_frame_with_two_thousand_native_rows -- --ignored --exact --nocapture
+cargo test --locked --release --features dx12 --lib message_scroller::viewport::performance_tests::steady_scroll_stays_sub_frame_with_two_thousand_native_rows -- --ignored --exact --nocapture
 ```
 
 ### Remaining differences
 
-The Windows measurements cover rectangular native child clips and the current registered message
-for each ID. Positioning-only masks, nonrectangular clipping and the callback ordering of React
-observers after repeated registration during an active subscription can produce different
-visibility histories. Platform scrollbar rasterization, descendant RTL text, rich streaming
-performance, touch and other native platforms remain outside the comparison.
+The Windows measurements cover rectangular native child clips and settled observer updates.
+Intermediate React callbacks between two native frames, positioning-only masks and
+nonrectangular clipping can produce different visibility histories. Platform scrollbar
+rasterization, descendant RTL text, rich streaming performance, touch and other native
+platforms remain outside the comparison.

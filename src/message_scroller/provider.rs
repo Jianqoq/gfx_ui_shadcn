@@ -2,6 +2,7 @@
 use super::{
     controller::Controller,
     geometry::{Row, Scrollable, Visibility},
+    observation::Observer,
     types::*,
 };
 use crate::owner::Owner;
@@ -34,6 +35,7 @@ pub(super) struct Inner {
     pub edges: StateCell<Scrollable>,
     pub pending_default: StateCell<bool>,
     pub visibility: State<Visibility>,
+    pub observer: RefCell<Option<Observer>>,
     pub visibility_readers: Cell<usize>,
     pub content: Cell<Option<ElementId>>,
     pub spacer: Cell<Option<ElementId>>,
@@ -52,6 +54,7 @@ impl Drop for Lifetime {
         self.0.targets.borrow_mut().clear();
         self.0.geometries.borrow_mut().clear();
         self.0.active_viewport.set(None);
+        self.0.observer.take();
         // Independently owned controls can outlive this provider. Clear edge availability
         // so their focus and hit policies retire together with the command source.
         self.0.edges.set_if_changed(Scrollable::default());
@@ -86,6 +89,7 @@ impl MessageScrollerProvider {
             edges: StateCell::default(),
             pending_default,
             visibility: State::new(Visibility::default()),
+            observer: RefCell::default(),
             visibility_readers: Cell::new(0),
             content: Cell::new(None),
             spacer: Cell::new(None),
@@ -170,6 +174,7 @@ impl MessageScrollerProvider {
             })?);
         if readers == 0 {
             if self.0.active_viewport.get().is_some() {
+                *self.0.observer.borrow_mut() = Some(Observer::default());
                 self.0.redraw.set(true);
             } else {
                 self.publish();
@@ -247,7 +252,7 @@ impl MessageScrollerProvider {
         // committed provider. Commit only after candidate adoption; rollback then loses no
         // previous duplicate-id winner. Native identities remain the unregister guard.
         if ctx.validate_owner(self.0.owner_id).is_ok() {
-            self.0.model.borrow_mut().register(id, key);
+            self.commit_item(id.to_owned(), key);
         } else {
             let mut pending = self.0.pending_items.borrow_mut();
             pending.retain(|(candidate, _)| *candidate != key);
@@ -256,12 +261,23 @@ impl MessageScrollerProvider {
         self.0.redraw.set(true);
         Ok(())
     }
+    fn commit_item(&self, id: String, key: ElementId) {
+        let mut model = self.0.model.borrow_mut();
+        if let Some(observer) = self.0.observer.borrow_mut().as_mut() {
+            observer.register(&id, model.registered_key(&id).copied(), key);
+        }
+        model.register(id, key);
+    }
     pub(super) fn unregister(&self, id: &str, key: ElementId) {
         self.0
             .pending_items
             .borrow_mut()
             .retain(|(candidate, _)| *candidate != key);
-        self.0.model.borrow_mut().unregister(id, &key);
+        let mut model = self.0.model.borrow_mut();
+        if let Some(observer) = self.0.observer.borrow_mut().as_mut() {
+            observer.unregister(id, key, model.registered_key(id) == Some(&key));
+        }
+        model.unregister(id, &key);
         self.0.targets.borrow_mut().remove(&key);
         self.0.redraw.set(true);
     }
@@ -301,7 +317,7 @@ impl MessageScrollerProvider {
         let pending = std::mem::take(&mut *self.0.pending_items.borrow_mut());
         for (key, id) in pending {
             if ctx.tree.has_node(key) {
-                self.0.model.borrow_mut().register(id, key);
+                self.commit_item(id, key);
             }
         }
         // Separate batches can adopt an earlier Content and reject a later one in the same
@@ -322,6 +338,7 @@ impl MessageScrollerProvider {
     pub(super) fn clear_viewport(&self, id: ElementId) {
         if self.0.active_viewport.get() == Some(id) {
             self.0.active_viewport.set(None);
+            self.0.observer.take();
             self.0.model.borrow_mut().clear_layout();
             self.0.targets.borrow_mut().clear();
             self.0.requested.set(None);
@@ -354,6 +371,7 @@ impl Drop for MessageScrollerVisibility {
             .visibility_readers
             .set(inner.visibility_readers.get() - 1);
         if inner.visibility_readers.get() == 0 {
+            inner.observer.take();
             inner.visibility.set(Visibility::default());
         }
     }

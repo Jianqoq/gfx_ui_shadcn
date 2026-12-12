@@ -4,37 +4,40 @@
   "source_fixture_sha256": "4b1b4706cf723778990e6cd72ba72f32d4abf0023c96b248212b1c4dfffe6e99",
   "button_fixture_sha256": "2343055bc9197ec0f4992c60b3f6b1cb238afc91c20655515c5202d1048569cf",
   "horizontal_fixture_sha256": "417c0b2a4501bee23a738a8adb4128c2dad81c50f10233cff8a416902c7a140e",
+  "registration_fixture_sha256": "4b9e564ee773156add459c82a1d94b273ddeb1ec1a27ce85f7e1a218fb66ba58",
   "native_sources": {
-    "Cargo.toml": "8a23ede9ee00c16e4230507d7dc1a190734ba4fd97f1541be44ddef2f17a47ab",
-    "Cargo.lock": "3ba56e73ce4f71859474488065b3afff496b97e155374180b97209574b73fdb6",
+    "Cargo.toml": "b540ee04ec7490a2083f6ab2992e9f63a81d42407fb9e70328972eb6b7674eb5",
+    "Cargo.lock": "ef67150c4c0999980d439b6e1c1f1b82aed3fa0008b920d70c81c50a0babc8b9",
     "src/theme.rs": "a002d3f1af7c906562f3f01f8639da799c7aed7785e46cc2dd7ce3c93685bce8",
-    "src/message_scroller.rs": "415f97b865770d2938e691f7d5f52858f8ec8cf34a1e54c0f1026b87a17d1cfe",
-    "src/data.rs": "66fc5cba5932abcf321d75ff180954c11b2381a93c3bd1b0c826b2eab7051d86",
+    "src/message_scroller.rs": "06a57a50479662403ce8cf5567659deb6f30867cefcb132fc3dd4a448f2f9e1d",
+    "src/data.rs": "821bb97998a5dcb2442e04f9ca24a70490d97000adbbaf8fb250b593e1e223c8",
     "src/bindings.rs": "24bb974e8f35edf67b9ca6c24ed533aded6862619fd2771a848e1229092c3ea0",
     "src/native_alias.rs": "03c9b9bf329f460a1ba9a1fd49d4c49102d524e759c3c5caede7099d62ce277e",
-    "src/button.rs": "b3c4d92bca23418490eda82734eb74573acf556a5994300eee633f5c3ce0e5db",
+    "src/button.rs": "99e2ef57779b5182718363bad86e442701175e1ddc1abb45ca1769895a2711a0",
     "src/button/appearance.rs": "a758d136ef3cf0ef8fb7988f47f17bd9af26d087725192a9465e19d452783c3e",
     "src/interaction.rs": "96018b2d5b9baf6b728bcae0fba337cde5ef18b349130de37cc99c1cbf55e908",
     "src/motion.rs": "5276460fbc5d26726f561764f6a7b26367865e06a9bdd9cd15ef4f770050aa5a",
     "src/message_scroller/button.rs": "006f3d8e7f1c2bcd7f744c1d5e5568c532810a5e17d60d81f6274e06080fe29f",
     "src/message_scroller/controller.rs": "dd719280534681ea8fdd5b5ae45d2903980561b47b9f8141879e6bb9038abd70",
     "src/message_scroller/geometry.rs": "4871eceb9a6f76ad97531b911b2276f4e82eca70abb4ae2ffb12d38b2d2ee2d8",
-    "src/message_scroller/parts.rs": "e6718e7b08f3bec9719b579a5c84ef0a01f938cdff82e3c2c771f17009a47b04",
-    "src/message_scroller/provider.rs": "31aa2aa8c377b58270b00de41dea291a001d6f0ea5db8347293b0d1a413581cb",
+    "src/message_scroller/observation.rs": "a1f397db1d4560c45ad62ad122e8b4e7f35b0639d0bc4b89b7943d4215f4121e",
+    "src/message_scroller/parts.rs": "847c8f376731c938a5019162be7053954ecd48e2685642b66ee29d70614c3c97",
+    "src/message_scroller/provider.rs": "876307ac0669ffb2e1b21c3c3a0220e1a848f50f153d94443fc0884190d2e4f3",
     "src/message_scroller/subscriptions.rs": "7ad454e0313c99229ee58ab77040c72f05f05b6e85b9bb7537c8c4fdc90434f2",
     "src/message_scroller/types.rs": "3107c64f7f8b22daa39a07b417de525bc579814c941ad6a131e762e4678bfe5e",
     "src/message_scroller/viewport/body.rs": "8eff02a684e8ac9a2785dd8b47588294cbd41c19929afc99321302f3d88d26c5",
     "src/message_scroller/viewport/fade.rs": "2b09e8c8884b0f22ce47dd5769f1f9dd15c9d5f609564e71dd99a443035b671b",
     "src/message_scroller/viewport/gutter.rs": "5922f6d8191b495a5ee598ed8cc9474920b80a2a188259a95d3d78bb53d116c8",
     "src/message_scroller/viewport/input.rs": "5b76b5f81241a612df1a7973fa96a734a87ca92af15c0b96c68f8aae9f7879ef",
-    "src/message_scroller/viewport/measure.rs": "d4a2b3cc2295f2ac68b0899050c53c82a6aa2542c0eb2764b01756f594712fe3",
+    "src/message_scroller/viewport/measure.rs": "2b4f294e0917d58cffe6f295b320553c499357f7bc111b2e2ac2062bd39a4287",
     "src/message_scroller/viewport/motion.rs": "8d61bc2039912541ac5b04b8b8a59219558e0e9ec971cf788a3a6bdc169bd272",
-    "src/message_scroller/viewport/tests/clips.rs": "ff99073cd4de142bacc0a9dbaa087c7eb03e7e39484bfb45b3d6c556882d9db6",
-    "src/message_scroller/viewport/visibility.rs": "8702798d3ea36344de0705a0669342802ab2df5041a43c04581cd48e5f28a8c7",
+    "src/message_scroller/viewport/tests/clips.rs": "6b0d57a1e15492d56a0b9933858fa088e1ce1a72b75de57b892a52f0b9f1a29e",
+    "src/message_scroller/viewport/tests/registration.rs": "1d49d5092a634a2a91a4a6f21bd0b52b91f463dbfb9fc44a6b203f9783b87381",
+    "src/message_scroller/viewport/visibility.rs": "b16f8d26703da262d2de2be41789d3790063f47e48cd0009fc8e310fe445552e",
     "src/message_scroller/viewport.rs": "2c61d97aa75c5cbc1ae39dfa5825510d6e43668fc40328cac75408f03fd051f5",
     "examples/message_scroller.rs": "f9051d8352423edeebfba99b968a52e2049079198aa6cb126e2d2216f979665b",
-    "examples/message_scroller/capture.rs": "8e68c83678ecd3ef71d3a3a341fefa7e11a14b9e4f0105979bad88a176553c38",
-    "examples/support/message_scroller_fixture.rs": "5bcf5a8fec6e8473ab2e9335bf35254448d5eec1ac1ee2aeb10d922c54170320"
+    "examples/message_scroller/capture.rs": "c498d928e5f9d5086bd586d7417954dced2b9df17a5e7a3148b9d927e2db071b",
+    "examples/support/message_scroller_fixture.rs": "038ecb075b16cc9c654b7337f493985449d8f132944feb2e2f30e0a3eda825da"
   },
   "comparison": {
     "browser_comparisons": 28,
@@ -43,6 +46,7 @@
     "button_compared_boxes": 96,
     "horizontal_comparisons": 96,
     "visibility_comparisons": 40,
+    "native_registration_steps": 16,
     "fade_pixels": 88,
     "pending_pixels": 12,
     "native_input_phases": 24,
@@ -50,10 +54,10 @@
   },
   "reports": [
     {
-      "binary_sha256": "eb9296fda0a6966ad6548399e2a28c7c865f1fe5615dabb2d57c503906dd86ed",
+      "binary_sha256": "58984a65e5eb62bfc137499bdc774e763629212e7f90a45d0e3171d8e873aae8",
       "capture_completed": true,
       "full_component_parity": false,
-      "interrupted_at": 12.252357482910156,
+      "interrupted_at": 1.3220103979110718,
       "mode": "light",
       "phases": [
         {
@@ -7598,13 +7602,52 @@
           }
         }
       ],
+      "registration": [
+        {
+          "action": "start",
+          "position": 0.0,
+          "visible": [
+            "m1",
+            "m2",
+            "m3"
+          ]
+        },
+        {
+          "action": "repeat-first-id",
+          "position": 0.0,
+          "visible": [
+            "m2",
+            "m3"
+          ]
+        },
+        {
+          "action": "wheel",
+          "position": 40.0,
+          "visible": [
+            "m1",
+            "m2",
+            "m3",
+            "m1"
+          ]
+        },
+        {
+          "action": "end",
+          "position": 552.0,
+          "visible": [
+            "m1",
+            "m8",
+            "m9",
+            "m1"
+          ]
+        }
+      ],
       "style": "nova"
     },
     {
-      "binary_sha256": "eb9296fda0a6966ad6548399e2a28c7c865f1fe5615dabb2d57c503906dd86ed",
+      "binary_sha256": "58984a65e5eb62bfc137499bdc774e763629212e7f90a45d0e3171d8e873aae8",
       "capture_completed": true,
       "full_component_parity": false,
-      "interrupted_at": 1.8318192958831787,
+      "interrupted_at": 0.7700674533843994,
       "mode": "dark",
       "phases": [
         {
@@ -15149,13 +15192,52 @@
           }
         }
       ],
+      "registration": [
+        {
+          "action": "start",
+          "position": 0.0,
+          "visible": [
+            "m1",
+            "m2",
+            "m3"
+          ]
+        },
+        {
+          "action": "repeat-first-id",
+          "position": 0.0,
+          "visible": [
+            "m2",
+            "m3"
+          ]
+        },
+        {
+          "action": "wheel",
+          "position": 40.0,
+          "visible": [
+            "m1",
+            "m2",
+            "m3",
+            "m1"
+          ]
+        },
+        {
+          "action": "end",
+          "position": 552.0,
+          "visible": [
+            "m1",
+            "m8",
+            "m9",
+            "m1"
+          ]
+        }
+      ],
       "style": "nova"
     },
     {
-      "binary_sha256": "eb9296fda0a6966ad6548399e2a28c7c865f1fe5615dabb2d57c503906dd86ed",
+      "binary_sha256": "58984a65e5eb62bfc137499bdc774e763629212e7f90a45d0e3171d8e873aae8",
       "capture_completed": true,
       "full_component_parity": false,
-      "interrupted_at": 0.8682873845100403,
+      "interrupted_at": 1.0910453796386719,
       "mode": "light",
       "phases": [
         {
@@ -22700,13 +22782,52 @@
           }
         }
       ],
+      "registration": [
+        {
+          "action": "start",
+          "position": 0.0,
+          "visible": [
+            "m1",
+            "m2",
+            "m3"
+          ]
+        },
+        {
+          "action": "repeat-first-id",
+          "position": 0.0,
+          "visible": [
+            "m2",
+            "m3"
+          ]
+        },
+        {
+          "action": "wheel",
+          "position": 40.0,
+          "visible": [
+            "m1",
+            "m2",
+            "m3",
+            "m1"
+          ]
+        },
+        {
+          "action": "end",
+          "position": 552.0,
+          "visible": [
+            "m1",
+            "m8",
+            "m9",
+            "m1"
+          ]
+        }
+      ],
       "style": "vega"
     },
     {
-      "binary_sha256": "eb9296fda0a6966ad6548399e2a28c7c865f1fe5615dabb2d57c503906dd86ed",
+      "binary_sha256": "58984a65e5eb62bfc137499bdc774e763629212e7f90a45d0e3171d8e873aae8",
       "capture_completed": true,
       "full_component_parity": false,
-      "interrupted_at": 0.9863964319229126,
+      "interrupted_at": 1.1630311012268066,
       "mode": "dark",
       "phases": [
         {
@@ -30249,6 +30370,45 @@
               ]
             }
           }
+        }
+      ],
+      "registration": [
+        {
+          "action": "start",
+          "position": 0.0,
+          "visible": [
+            "m1",
+            "m2",
+            "m3"
+          ]
+        },
+        {
+          "action": "repeat-first-id",
+          "position": 0.0,
+          "visible": [
+            "m2",
+            "m3"
+          ]
+        },
+        {
+          "action": "wheel",
+          "position": 40.0,
+          "visible": [
+            "m1",
+            "m2",
+            "m3",
+            "m1"
+          ]
+        },
+        {
+          "action": "end",
+          "position": 552.0,
+          "visible": [
+            "m1",
+            "m8",
+            "m9",
+            "m1"
+          ]
         }
       ],
       "style": "vega"
