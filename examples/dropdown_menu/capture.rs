@@ -120,6 +120,19 @@ async fn exercise(
     ui.wait_for_id("menu").visible().await?;
     ui.click(outside, MouseButton::Left).await?;
     record(ui, report, choice, "outside").await?;
+    // Press immediately after the menu becomes visible, even with rows still mounting.
+    // Waiting for idle before the press would hide a missing dismissal scope.
+    let outside = report.last().expect("outside press recorded");
+    let target = if choice.modal { "trigger" } else { "outside" };
+    anyhow::ensure!(
+        outside["focus"] == target
+            && !outside["nodes"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|node| node["id"] == "menu"),
+        "outside press did not close the menu and focus {target}: {outside}"
+    );
     trigger.click().await?;
     ui.wait_for_id("menu").visible().await?;
     ui.wait_until_idle(Duration::from_secs(5)).await?;

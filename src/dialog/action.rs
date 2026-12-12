@@ -3,7 +3,8 @@ use super::{DialogChangeReason, DialogContext};
 use crate::{
     bindings::Bindings,
     button::{
-        Button, ButtonContentSurface, ButtonEvents, ButtonProps, ButtonRender, ButtonRenderProps,
+        Button, ButtonContent, ButtonContentSurface, ButtonEvents, ButtonProps, ButtonRender,
+        ButtonRenderProps,
     },
     button_group::{ButtonGroupItem, ButtonGroupMember},
     checkable::ChangeDecision,
@@ -57,11 +58,30 @@ pub(super) fn button_props<'a>(
     }
 }
 
+impl<W: ButtonContentSurface> DialogAction for ButtonContent<W> {
+    type Props<'a> = ButtonProps<'a>;
+
+    fn disabled(props: &ButtonProps<'_>) -> StateCell<bool> {
+        Button::disabled(props)
+    }
+
+    fn configure_action(
+        self: &mut Box<Self>,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        props: ButtonProps<'_>,
+        state: DialogActionState<'_>,
+        events: ButtonEvents,
+    ) -> gfx_ui::errors::Result<()> {
+        self.configure(ctx, theme, button_props(props, state), events)
+    }
+}
+
 impl<W: ButtonContentSurface> DialogAction for ButtonRender<W> {
     type Props<'a> = ButtonRenderProps<'a>;
 
     fn disabled(props: &ButtonRenderProps<'_>) -> StateCell<bool> {
-        props.button.disabled.cloned().unwrap_or_default()
+        Button::disabled(&props.button)
     }
 
     fn configure_action(

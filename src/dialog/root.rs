@@ -93,8 +93,7 @@ impl<P: Clone + 'static> Dialog<P> {
             .prepare_passive_focus(ctx)
             .and_then(|_| self.model.prepare(ctx));
         if result.is_ok() {
-            self.model.enter_prepared(ctx);
-            self.model.sync_dismiss_scope(ctx);
+            self.model.prepare_scopes(ctx);
         }
         // Source useScrollLock follows logical open/modal, independently of Popup's physical
         // lifetime. Retained exits unlock; force-open remounts keep the same owner and lock.

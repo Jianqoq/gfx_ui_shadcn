@@ -1,7 +1,7 @@
 //! A toolbar projects registered parts through committed authored order after dynamic mutation.
 use crate::{bindings::Bindings, direction::Direction, separator::Orientation};
 use gfx_ui::{
-    build::{BuildContext, InteractionHandle, Widget},
+    build::{BuildContext, EventHandler, InteractionHandle, Widget},
     ids::ElementId,
     input::{ElementState, Key, ModifiersState, NamedKey},
     interaction::keyboard::input::KeyInput,
@@ -366,7 +366,7 @@ impl Item {
         Ok(Self(entry))
     }
 
-    pub(crate) fn install_focus(&self, ctx: &mut BuildContext, widget: &mut impl Widget) {
+    pub(crate) fn install_focus(&self, ctx: &mut impl EventHandler, widget: &mut impl Widget) {
         let item = self.clone();
         widget.on_focused(ctx, move |_| {
             if let Some(scope) = item.0.scope.borrow().upgrade() {

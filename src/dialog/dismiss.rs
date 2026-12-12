@@ -89,32 +89,33 @@ impl<P: Clone + 'static> Model<P> {
         }
         Ok(())
     }
-    pub(super) fn sync_dismiss_scope(&self, ctx: &mut BuildContext) {
+    pub(super) fn dismiss_scope_options(&self) -> Option<DismissScopeOptions> {
         let l = &self.0.lifecycle;
-        let Some(popup) = l.popup.get() else { return };
-        let separate_scope = match self.0.kind.get() {
+        let kind = self.0.kind.get();
+        let separate_scope = match kind {
             PopupKind::Dialog => false,
             PopupKind::Drawer => self.effective_modal() != super::DialogModal::Modal,
             _ => true,
         };
-        let active = separate_scope
-            && self.effective_open()
-            && matches!(l.phase.get(), DialogStatus::Entering | DialogStatus::Open);
-        if !active {
-            if l.dismiss_options.take().is_some() {
-                ctx.deactivate_dismiss_scope(popup);
-            }
-            return;
+        // A visible menu owns outside presses even while its children are committing.
+        // Waiting for initial focus allowed the first press to reach the page underneath.
+        let active = match l.phase.get() {
+            DialogStatus::Mounting => kind.menu() && l.mount_observed.get(),
+            DialogStatus::Entering | DialogStatus::Open => true,
+            _ => false,
+        };
+        if !separate_scope || !active || !self.effective_open() {
+            return None;
         }
-        let options = DismissScopeOptions {
+        Some(DismissScopeOptions {
             dismiss_on_outside_pointer: !self.pointer_dismissal_disabled(),
             consume_outside_pointer: matches!(
-                self.0.kind.get(),
+                kind,
                 PopupKind::Menu | PopupKind::MenuBar(_) | PopupKind::ContextMenu
             ) && self.effective_modal() == super::DialogModal::Modal,
             restore_focus: false,
-            outside_pointer_event: if self.0.kind.get().passive()
-                || self.0.kind.get().menu()
+            outside_pointer_event: if kind.passive()
+                || kind.menu()
                 || self.effective_modal() == super::DialogModal::TrapFocus
             {
                 DismissPointerEvent::Press
@@ -122,6 +123,17 @@ impl<P: Clone + 'static> Model<P> {
                 DismissPointerEvent::Click
             },
             ..Default::default()
+        })
+    }
+
+    pub(super) fn sync_dismiss_scope(&self, ctx: &mut BuildContext) {
+        let l = &self.0.lifecycle;
+        let Some(popup) = l.popup.get() else { return };
+        let Some(options) = self.dismiss_scope_options() else {
+            if l.dismiss_options.take().is_some() {
+                ctx.deactivate_dismiss_scope(popup);
+            }
+            return;
         };
         if (l.dismiss_options.get() != Some(options) || self.0.dismiss_dirty.get())
             && ctx.activate_dismiss_scope(popup, options)

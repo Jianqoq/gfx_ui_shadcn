@@ -298,10 +298,8 @@ impl Skin {
         } else {
             crate::data::SourceElement::Other
         }));
-        // The direct root can also carry caller-owned behavior. Retire only our bindings.
-        if !direct {
-            root.drop_events(ctx)?;
-        }
+        // A popup can render any Button on a root with its own handlers. The scoped
+        // writer below replaces only this recipe's events, even on a fixed-child Button.
         self.bindings.clear();
         if !direct {
             root.drop_animations(ctx)?;
@@ -364,7 +362,6 @@ impl Skin {
             availability: &availability,
             bare_link,
             rendered_link: rendered_link.is_some(),
-            authored_root: authored.is_some(),
             composite: toolbar_focusable.is_some(),
             keys: props.activation_keys,
             focus: actual_focus.clone(),
@@ -702,6 +699,48 @@ mod tests {
         parent: Rect,
         #[child]
         button: DirectButtonSurface,
+    }
+
+    #[test]
+    fn reconfiguration_keeps_the_authored_handler_and_releases_only_the_old_action() {
+        use crate::button::Button;
+        use std::rc::Rc;
+
+        with_build_context(|ctx| {
+            let mut button = Button::build(ctx).unwrap();
+            let theme = Theme::default();
+            let props = ButtonProps {
+                label: "Save",
+                ..Default::default()
+            };
+            let authored = Rc::new(());
+            let retained = Rc::downgrade(&authored);
+            button.root.on_activated(ctx, move |_| {
+                let _ = &authored;
+                Ok(())
+            });
+            let original = Rc::new(());
+            let retired = Rc::downgrade(&original);
+            button
+                .configure(
+                    ctx,
+                    &theme,
+                    props,
+                    ButtonEvents::new(move |_| {
+                        let _ = &original;
+                        Ok(())
+                    }),
+                )
+                .unwrap();
+            assert!(retired.upgrade().is_some());
+            button
+                .configure(ctx, &theme, props, ButtonEvents::default())
+                .unwrap();
+            assert!(retired.upgrade().is_none());
+            assert!(retained.upgrade().is_some());
+            button.root.drop_events(ctx).unwrap();
+            assert!(retained.upgrade().is_none());
+        });
     }
 
     #[test]

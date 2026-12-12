@@ -34,6 +34,14 @@ change leaves the source value and the menu state available for the next input.
 - A source-modal menu blocks outside pointer input and locks the document's scroll. Tab and
   Shift+Tab still leave the popup in trigger-relative order. Nonmodal outside input dismisses
   the popup and reaches the outside target. Trigger and submenu geometry use projected bounds.
+- A mounted menu receives outside presses while its rows are still being committed. Waiting
+  for initial focus left a visible frame in which a modal press could activate the page
+  underneath and leave the menu open. The mount callback now establishes dismissal immediately.
+  Focus entry still waits for committed children. The native scenario presses outside on the
+  first visible frame and verifies dismissal and focus in both modes.
+- Reassigning a trigger releases its previous menu's arrow-key binding. The old callback used
+  to survive on the retained button, letting one key reach two live menus. A dedicated event
+  binding now owns navigation independently of caller handlers and the Button action.
 - The scroll viewport measures the natural body once per changed geometry and clips to
   available height. Wheel input and keyboard focus reveal use the same fractional offset.
   Repositioning and hover do not rebuild the body. Focus, checked state and parent expansion

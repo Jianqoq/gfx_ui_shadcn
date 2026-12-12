@@ -6,18 +6,23 @@
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
     "reference/dialog-action-parity.html": "b744231376d07d4f25e97d5b968f9d01982822abab1de11c9bfb629928711234",
-    "reference/dialog-action-parity.tsx": "0de63e0b332c3833e2a23eafa4e72d10513776aded8debabfed5cf8f7665544f",
-    "reference/capture-dialog-action-parity.mjs": "07b2288dd87c09f8073de40107699d4274e708d294697c8bde8f777ea5436001",
+    "reference/dialog-action-parity.tsx": "58450faf43675251957c04f265e61b646a129c2ad052a9df3434a7d00b33a49a",
+    "reference/capture-dialog-action-parity.mjs": "6f78f92303493c96a56ebba78e1ad928f420cf5fa6c441b7493e7968b808b18c",
     "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
     "reference/node_modules/@base-ui/react/dialog/trigger/DialogTrigger.mjs": "73f34b0011e71f1efb520137ec9eb2c8a2dc27b91c5f2e3b5f38c7ea3e4e070a",
     "reference/node_modules/@base-ui/react/dialog/close/DialogClose.mjs": "931e33828609afb28ffe516d25b6f7b30901b928a5989024ac068fb806ae6b48",
-    "reference/node_modules/@base-ui/react/internals/use-button/useButton.mjs": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533"
+    "reference/node_modules/@base-ui/react/internals/use-button/useButton.mjs": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533",
+    "reference/node_modules/@base-ui/react/button/Button.mjs": "0591334d51fe9594fa254ca26b3671658ad1864671201bccd51bc54cb52e302a",
+    "reference/node_modules/@base-ui/react/merge-props/mergeProps.mjs": "aaf724d170a81782264b4ecbe174c99f0b3be4ec4da5f4727e8fa42250e07209"
   },
-  "reports": [
-    {
-      "style": "nova",
-      "mode": "light",
-      "kind": "stock",
+  "reports": {
+    "stock": {
+      "profiles": [
+        "nova/light",
+        "nova/dark",
+        "vega/light",
+        "vega/dark"
+      ],
       "phases": [
         {
           "action": "veto-open",
@@ -79,6 +84,45 @@
         {
           "action": "close",
           "log": "authored-trigger,authored-trigger,trigger,authored-close,authored-close,close",
+          "focused": "trigger",
+          "open": false,
+          "trigger": {
+            "tag": "BUTTON",
+            "role": "button",
+            "controlsPopup": false
+          },
+          "close": null
+        },
+        {
+          "action": "trigger-pressed",
+          "log": "authored-trigger,authored-trigger,trigger,authored-close,authored-close,close",
+          "focused": "trigger",
+          "open": false,
+          "trigger": {
+            "tag": "BUTTON",
+            "role": "button",
+            "controlsPopup": false
+          },
+          "close": null
+        },
+        {
+          "action": "reopen",
+          "log": "authored-trigger,authored-trigger,trigger,authored-close,authored-close,close,authored-trigger,trigger",
+          "focused": "close",
+          "open": true,
+          "trigger": {
+            "tag": "BUTTON",
+            "role": "button",
+            "controlsPopup": true
+          },
+          "close": {
+            "tag": "BUTTON",
+            "role": "button"
+          }
+        },
+        {
+          "action": "keyboard-close",
+          "log": "authored-trigger,authored-trigger,trigger,authored-close,authored-close,close,authored-trigger,trigger,authored-close,close",
           "focused": "trigger",
           "open": false,
           "trigger": {
@@ -90,10 +134,13 @@
         }
       ]
     },
-    {
-      "style": "nova",
-      "mode": "light",
-      "kind": "rendered",
+    "rendered": {
+      "profiles": [
+        "nova/light",
+        "nova/dark",
+        "vega/light",
+        "vega/dark"
+      ],
       "phases": [
         {
           "action": "veto-open",
@@ -155,6 +202,45 @@
         {
           "action": "close",
           "log": "authored-trigger,authored-trigger,trigger,authored-close,authored-close,close",
+          "focused": "trigger",
+          "open": false,
+          "trigger": {
+            "tag": "DIV",
+            "role": "button",
+            "controlsPopup": false
+          },
+          "close": null
+        },
+        {
+          "action": "trigger-pressed",
+          "log": "authored-trigger,authored-trigger,trigger,authored-close,authored-close,close",
+          "focused": "trigger",
+          "open": false,
+          "trigger": {
+            "tag": "DIV",
+            "role": "button",
+            "controlsPopup": false
+          },
+          "close": null
+        },
+        {
+          "action": "reopen",
+          "log": "authored-trigger,authored-trigger,trigger,authored-close,authored-close,close,authored-trigger,trigger",
+          "focused": "close",
+          "open": true,
+          "trigger": {
+            "tag": "DIV",
+            "role": "button",
+            "controlsPopup": true
+          },
+          "close": {
+            "tag": "DIV",
+            "role": "button"
+          }
+        },
+        {
+          "action": "keyboard-close",
+          "log": "authored-trigger,authored-trigger,trigger,authored-close,authored-close,close,authored-trigger,trigger,authored-close,close",
           "focused": "trigger",
           "open": false,
           "trigger": {
@@ -166,14 +252,17 @@
         }
       ]
     },
-    {
-      "style": "nova",
-      "mode": "dark",
-      "kind": "stock",
+    "button": {
+      "profiles": [
+        "nova/light",
+        "nova/dark",
+        "vega/light",
+        "vega/dark"
+      ],
       "phases": [
         {
           "action": "veto-open",
-          "log": "authored-trigger",
+          "log": "render-trigger,authored-trigger",
           "focused": "trigger",
           "open": false,
           "trigger": {
@@ -185,7 +274,7 @@
         },
         {
           "action": "open",
-          "log": "authored-trigger,authored-trigger,trigger",
+          "log": "render-trigger,authored-trigger,render-trigger,authored-trigger,trigger",
           "focused": "close",
           "open": true,
           "trigger": {
@@ -200,7 +289,7 @@
         },
         {
           "action": "close-pressed",
-          "log": "authored-trigger,authored-trigger,trigger",
+          "log": "render-trigger,authored-trigger,render-trigger,authored-trigger,trigger",
           "focused": "close",
           "open": true,
           "trigger": {
@@ -215,7 +304,7 @@
         },
         {
           "action": "veto-close",
-          "log": "authored-trigger,authored-trigger,trigger,authored-close",
+          "log": "render-trigger,authored-trigger,render-trigger,authored-trigger,trigger,render-close,authored-close",
           "focused": "close",
           "open": true,
           "trigger": {
@@ -230,7 +319,46 @@
         },
         {
           "action": "close",
-          "log": "authored-trigger,authored-trigger,trigger,authored-close,authored-close,close",
+          "log": "render-trigger,authored-trigger,render-trigger,authored-trigger,trigger,render-close,authored-close,render-close,authored-close,close",
+          "focused": "trigger",
+          "open": false,
+          "trigger": {
+            "tag": "BUTTON",
+            "role": "button",
+            "controlsPopup": false
+          },
+          "close": null
+        },
+        {
+          "action": "trigger-pressed",
+          "log": "render-trigger,authored-trigger,render-trigger,authored-trigger,trigger,render-close,authored-close,render-close,authored-close,close",
+          "focused": "trigger",
+          "open": false,
+          "trigger": {
+            "tag": "BUTTON",
+            "role": "button",
+            "controlsPopup": false
+          },
+          "close": null
+        },
+        {
+          "action": "reopen",
+          "log": "render-trigger,authored-trigger,render-trigger,authored-trigger,trigger,render-close,authored-close,render-close,authored-close,close,render-trigger,authored-trigger,trigger",
+          "focused": "close",
+          "open": true,
+          "trigger": {
+            "tag": "BUTTON",
+            "role": "button",
+            "controlsPopup": true
+          },
+          "close": {
+            "tag": "BUTTON",
+            "role": "button"
+          }
+        },
+        {
+          "action": "keyboard-close",
+          "log": "render-trigger,authored-trigger,render-trigger,authored-trigger,trigger,render-close,authored-close,render-close,authored-close,close,render-trigger,authored-trigger,trigger,render-close,authored-close,close",
           "focused": "trigger",
           "open": false,
           "trigger": {
@@ -242,90 +370,17 @@
         }
       ]
     },
-    {
-      "style": "nova",
-      "mode": "dark",
-      "kind": "rendered",
+    "content": {
+      "profiles": [
+        "nova/light",
+        "nova/dark",
+        "vega/light",
+        "vega/dark"
+      ],
       "phases": [
         {
           "action": "veto-open",
-          "log": "authored-trigger",
-          "focused": "trigger",
-          "open": false,
-          "trigger": {
-            "tag": "DIV",
-            "role": "button",
-            "controlsPopup": false
-          },
-          "close": null
-        },
-        {
-          "action": "open",
-          "log": "authored-trigger,authored-trigger,trigger",
-          "focused": "close",
-          "open": true,
-          "trigger": {
-            "tag": "DIV",
-            "role": "button",
-            "controlsPopup": true
-          },
-          "close": {
-            "tag": "DIV",
-            "role": "button"
-          }
-        },
-        {
-          "action": "close-pressed",
-          "log": "authored-trigger,authored-trigger,trigger",
-          "focused": "close",
-          "open": true,
-          "trigger": {
-            "tag": "DIV",
-            "role": "button",
-            "controlsPopup": true
-          },
-          "close": {
-            "tag": "DIV",
-            "role": "button"
-          }
-        },
-        {
-          "action": "veto-close",
-          "log": "authored-trigger,authored-trigger,trigger,authored-close",
-          "focused": "close",
-          "open": true,
-          "trigger": {
-            "tag": "DIV",
-            "role": "button",
-            "controlsPopup": true
-          },
-          "close": {
-            "tag": "DIV",
-            "role": "button"
-          }
-        },
-        {
-          "action": "close",
-          "log": "authored-trigger,authored-trigger,trigger,authored-close,authored-close,close",
-          "focused": "trigger",
-          "open": false,
-          "trigger": {
-            "tag": "DIV",
-            "role": "button",
-            "controlsPopup": false
-          },
-          "close": null
-        }
-      ]
-    },
-    {
-      "style": "vega",
-      "mode": "light",
-      "kind": "stock",
-      "phases": [
-        {
-          "action": "veto-open",
-          "log": "authored-trigger",
+          "log": "render-trigger,authored-trigger",
           "focused": "trigger",
           "open": false,
           "trigger": {
@@ -337,7 +392,7 @@
         },
         {
           "action": "open",
-          "log": "authored-trigger,authored-trigger,trigger",
+          "log": "render-trigger,authored-trigger,render-trigger,authored-trigger,trigger",
           "focused": "close",
           "open": true,
           "trigger": {
@@ -352,7 +407,7 @@
         },
         {
           "action": "close-pressed",
-          "log": "authored-trigger,authored-trigger,trigger",
+          "log": "render-trigger,authored-trigger,render-trigger,authored-trigger,trigger",
           "focused": "close",
           "open": true,
           "trigger": {
@@ -367,7 +422,7 @@
         },
         {
           "action": "veto-close",
-          "log": "authored-trigger,authored-trigger,trigger,authored-close",
+          "log": "render-trigger,authored-trigger,render-trigger,authored-trigger,trigger,render-close,authored-close",
           "focused": "close",
           "open": true,
           "trigger": {
@@ -382,7 +437,46 @@
         },
         {
           "action": "close",
-          "log": "authored-trigger,authored-trigger,trigger,authored-close,authored-close,close",
+          "log": "render-trigger,authored-trigger,render-trigger,authored-trigger,trigger,render-close,authored-close,render-close,authored-close,close",
+          "focused": "trigger",
+          "open": false,
+          "trigger": {
+            "tag": "BUTTON",
+            "role": "button",
+            "controlsPopup": false
+          },
+          "close": null
+        },
+        {
+          "action": "trigger-pressed",
+          "log": "render-trigger,authored-trigger,render-trigger,authored-trigger,trigger,render-close,authored-close,render-close,authored-close,close",
+          "focused": "trigger",
+          "open": false,
+          "trigger": {
+            "tag": "BUTTON",
+            "role": "button",
+            "controlsPopup": false
+          },
+          "close": null
+        },
+        {
+          "action": "reopen",
+          "log": "render-trigger,authored-trigger,render-trigger,authored-trigger,trigger,render-close,authored-close,render-close,authored-close,close,render-trigger,authored-trigger,trigger",
+          "focused": "close",
+          "open": true,
+          "trigger": {
+            "tag": "BUTTON",
+            "role": "button",
+            "controlsPopup": true
+          },
+          "close": {
+            "tag": "BUTTON",
+            "role": "button"
+          }
+        },
+        {
+          "action": "keyboard-close",
+          "log": "render-trigger,authored-trigger,render-trigger,authored-trigger,trigger,render-close,authored-close,render-close,authored-close,close,render-trigger,authored-trigger,trigger,render-close,authored-close,close",
           "focused": "trigger",
           "open": false,
           "trigger": {
@@ -394,10 +488,13 @@
         }
       ]
     },
-    {
-      "style": "vega",
-      "mode": "light",
-      "kind": "rendered",
+    "stacked": {
+      "profiles": [
+        "nova/light",
+        "nova/dark",
+        "vega/light",
+        "vega/dark"
+      ],
       "phases": [
         {
           "action": "veto-open",
@@ -413,7 +510,7 @@
         },
         {
           "action": "open",
-          "log": "authored-trigger,authored-trigger,trigger",
+          "log": "authored-trigger,authored-trigger,trigger,authored-trigger,trigger",
           "focused": "close",
           "open": true,
           "trigger": {
@@ -428,7 +525,7 @@
         },
         {
           "action": "close-pressed",
-          "log": "authored-trigger,authored-trigger,trigger",
+          "log": "authored-trigger,authored-trigger,trigger,authored-trigger,trigger",
           "focused": "close",
           "open": true,
           "trigger": {
@@ -443,7 +540,7 @@
         },
         {
           "action": "veto-close",
-          "log": "authored-trigger,authored-trigger,trigger,authored-close",
+          "log": "authored-trigger,authored-trigger,trigger,authored-trigger,trigger,authored-close",
           "focused": "close",
           "open": true,
           "trigger": {
@@ -458,102 +555,7 @@
         },
         {
           "action": "close",
-          "log": "authored-trigger,authored-trigger,trigger,authored-close,authored-close,close",
-          "focused": "trigger",
-          "open": false,
-          "trigger": {
-            "tag": "DIV",
-            "role": "button",
-            "controlsPopup": false
-          },
-          "close": null
-        }
-      ]
-    },
-    {
-      "style": "vega",
-      "mode": "dark",
-      "kind": "stock",
-      "phases": [
-        {
-          "action": "veto-open",
-          "log": "authored-trigger",
-          "focused": "trigger",
-          "open": false,
-          "trigger": {
-            "tag": "BUTTON",
-            "role": "button",
-            "controlsPopup": false
-          },
-          "close": null
-        },
-        {
-          "action": "open",
-          "log": "authored-trigger,authored-trigger,trigger",
-          "focused": "close",
-          "open": true,
-          "trigger": {
-            "tag": "BUTTON",
-            "role": "button",
-            "controlsPopup": true
-          },
-          "close": {
-            "tag": "BUTTON",
-            "role": "button"
-          }
-        },
-        {
-          "action": "close-pressed",
-          "log": "authored-trigger,authored-trigger,trigger",
-          "focused": "close",
-          "open": true,
-          "trigger": {
-            "tag": "BUTTON",
-            "role": "button",
-            "controlsPopup": true
-          },
-          "close": {
-            "tag": "BUTTON",
-            "role": "button"
-          }
-        },
-        {
-          "action": "veto-close",
-          "log": "authored-trigger,authored-trigger,trigger,authored-close",
-          "focused": "close",
-          "open": true,
-          "trigger": {
-            "tag": "BUTTON",
-            "role": "button",
-            "controlsPopup": true
-          },
-          "close": {
-            "tag": "BUTTON",
-            "role": "button"
-          }
-        },
-        {
-          "action": "close",
-          "log": "authored-trigger,authored-trigger,trigger,authored-close,authored-close,close",
-          "focused": "trigger",
-          "open": false,
-          "trigger": {
-            "tag": "BUTTON",
-            "role": "button",
-            "controlsPopup": false
-          },
-          "close": null
-        }
-      ]
-    },
-    {
-      "style": "vega",
-      "mode": "dark",
-      "kind": "rendered",
-      "phases": [
-        {
-          "action": "veto-open",
-          "log": "authored-trigger",
+          "log": "authored-trigger,authored-trigger,trigger,authored-trigger,trigger,authored-close,authored-close,close",
           "focused": "trigger",
           "open": false,
           "trigger": {
@@ -564,8 +566,20 @@
           "close": null
         },
         {
-          "action": "open",
-          "log": "authored-trigger,authored-trigger,trigger",
+          "action": "trigger-pressed",
+          "log": "authored-trigger,authored-trigger,trigger,authored-trigger,trigger,authored-close,authored-close,close",
+          "focused": "trigger",
+          "open": false,
+          "trigger": {
+            "tag": "DIV",
+            "role": "button",
+            "controlsPopup": false
+          },
+          "close": null
+        },
+        {
+          "action": "reopen",
+          "log": "authored-trigger,authored-trigger,trigger,authored-trigger,trigger,authored-close,authored-close,close,authored-trigger,trigger,authored-trigger,trigger",
           "focused": "close",
           "open": true,
           "trigger": {
@@ -579,38 +593,8 @@
           }
         },
         {
-          "action": "close-pressed",
-          "log": "authored-trigger,authored-trigger,trigger",
-          "focused": "close",
-          "open": true,
-          "trigger": {
-            "tag": "DIV",
-            "role": "button",
-            "controlsPopup": true
-          },
-          "close": {
-            "tag": "DIV",
-            "role": "button"
-          }
-        },
-        {
-          "action": "veto-close",
-          "log": "authored-trigger,authored-trigger,trigger,authored-close",
-          "focused": "close",
-          "open": true,
-          "trigger": {
-            "tag": "DIV",
-            "role": "button",
-            "controlsPopup": true
-          },
-          "close": {
-            "tag": "DIV",
-            "role": "button"
-          }
-        },
-        {
-          "action": "close",
-          "log": "authored-trigger,authored-trigger,trigger,authored-close,authored-close,close",
+          "action": "keyboard-close",
+          "log": "authored-trigger,authored-trigger,trigger,authored-trigger,trigger,authored-close,authored-close,close,authored-trigger,trigger,authored-trigger,trigger,authored-close,close,authored-close,close",
           "focused": "trigger",
           "open": false,
           "trigger": {
@@ -622,5 +606,5 @@
         }
       ]
     }
-  ]
+  }
 }

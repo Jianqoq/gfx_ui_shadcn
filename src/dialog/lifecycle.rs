@@ -45,7 +45,7 @@ pub(super) struct Lifecycle {
     pub retirements: RefCell<Weak<PopupRetirements>>,
     pub movement: RefCell<Option<Movement>>,
     pub scope_pending: Cell<bool>,
-    mount_observed: Cell<bool>,
+    pub(super) mount_observed: Cell<bool>,
     entry_retry: RefCell<Option<FrameCallbackTrigger>>,
     pub dismiss_options: Cell<Option<gfx_ui::scene::event_ctx::DismissScopeOptions>>,
     pub initial_focus: Cell<gfx_ui::scene::focus_scope::FocusScopeInitialFocus>,
@@ -378,11 +378,16 @@ impl<P: Clone + 'static> Model<P> {
             return Ok(());
         }
         l.mount_observed.set(true);
-        self.enter_prepared(&mut event.build_context()?);
+        self.prepare_scopes(&mut event.build_context()?);
         Ok(())
     }
 
-    pub(super) fn enter_prepared(&self, ctx: &mut BuildContext) {
+    pub(super) fn prepare_scopes(&self, ctx: &mut BuildContext) {
+        self.enter_prepared(ctx);
+        self.sync_dismiss_scope(ctx);
+    }
+
+    fn enter_prepared(&self, ctx: &mut BuildContext) {
         let l = &self.0.lifecycle;
         if !l.mount_observed.get()
             || !self.0.alive.get()
@@ -657,6 +662,33 @@ impl<P: Clone + 'static> Model<P> {
 mod tests {
     use super::*;
     use gfx_ui::{build::Widget, elements::Rect, testing::with_build_context};
+
+    #[test]
+    fn mounted_menu_handles_outside_press_while_waiting_for_initial_focus() {
+        use crate::dialog::{DialogModal, PopupKind};
+        use gfx_ui::scene::event_ctx::DismissPointerEvent;
+
+        let model = Model::<()>::default();
+        model.0.kind.set(PopupKind::Menu);
+        let state = model.state();
+        state.open.set(true);
+        let lifecycle = &model.0.lifecycle;
+        lifecycle.phase.set(DialogStatus::Mounting);
+        assert!(model.dismiss_scope_options().is_none());
+
+        // A nested menu body can still have queued children on the first visible frame.
+        lifecycle.mount_observed.set(true);
+        for mode in [DialogModal::Modal, DialogModal::NonModal] {
+            state.modal.set(mode);
+            let policy = model.dismiss_scope_options().expect("mounted menu");
+            assert_eq!(policy.outside_pointer_event, DismissPointerEvent::Press);
+            assert_eq!(policy.consume_outside_pointer, mode == DialogModal::Modal);
+            assert!(!lifecycle.scope_pending.get());
+        }
+        state.open.set(false);
+        assert!(model.dismiss_scope_options().is_none());
+    }
+
     #[test]
     fn document_lock_follows_logical_open_and_mode_not_the_physical_popup() {
         let model = Model::<()>::default();

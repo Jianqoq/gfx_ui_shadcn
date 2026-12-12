@@ -10,7 +10,7 @@ use crate::{
     toolbar_navigation::{self as navigation, Item},
 };
 use gfx_ui::{
-    build::{BuildContext, Widget},
+    build::{BuildContext, Widget, WidgetEventBindings},
     elements::{DynChildren, Rect},
     layout::StyleExt,
     macros::component,
@@ -115,6 +115,8 @@ pub struct ToolbarButton {
     bindings: Bindings,
     #[default(None)]
     item: Option<Item>,
+    #[default(WidgetEventBindings::default())]
+    navigation: WidgetEventBindings,
 }
 
 impl ToolbarButton {
@@ -158,16 +160,16 @@ impl ToolbarButton {
         self.bindings.clear();
         // The outer lease owns the sources independently of Button's own reconfiguration.
         self.bindings.on_retire(move || next_bindings.clear());
-        item.install_focus(ctx, self.root.root.as_mut());
+        let root = self.root.root.as_mut();
+        let mut navigation = ctx.replace_widget_event_bindings(root, &mut self.navigation)?;
+        item.install_focus(&mut navigation, root);
         let item = item.clone();
-        self.root
-            .root
-            .on_keyboard_input(ctx, move |event, modifiers| {
-                if let Some(target) = item.target(event, modifiers) {
-                    event.request_focus(target);
-                }
-                Ok(())
-            });
+        root.on_keyboard_input(&mut navigation, move |event, modifiers| {
+            if let Some(target) = item.target(event, modifiers) {
+                event.request_focus(target);
+            }
+            Ok(())
+        });
         Ok(())
     }
 }

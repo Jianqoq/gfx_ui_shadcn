@@ -1,7 +1,7 @@
 //! Exercise authored action ordering on the native dialog trigger and close control.
 use anyhow::Context;
 use gfx_ui_shadcn::{
-    button::{ButtonProps, ButtonRender, ButtonRenderProps},
+    button::{Button, ButtonContent, ButtonProps, ButtonRender, ButtonRenderProps},
     checkable::ChangeDecision,
     dialog::{
         Dialog, DialogAction, DialogActionEvents, DialogButton, DialogButtonProps, DialogClose,
@@ -12,7 +12,7 @@ use gfx_ui_shadcn::{
         app::{AppRunner, Window, WindowConfig, WindowFlags},
         automation::{AutomationScenario, UiAutomation},
         build::{BuildContext, Widget, WidgetInit, WidgetTraceNode},
-        elements::{Rect, Text},
+        elements::{DynChildren, Rect, Text},
         input::{Key, MouseButton, NamedKey},
         interaction::keyboard::input::KeyInput,
         layout::StyleExt,
@@ -20,13 +20,13 @@ use gfx_ui_shadcn::{
         motion::MotionPolicy,
         prelude::*,
         semantics::{AutomationValue, SemanticRole},
-        var::State,
+        var::{State, StateCell},
     },
     style::Style,
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme},
 };
 use serde_json::Value;
-use std::{cell::Cell, time::Duration};
+use std::time::Duration;
 
 #[component(hierarchy:root {dialog trigger})]
 struct Case<W: FixtureAction> {
@@ -50,13 +50,10 @@ struct Body<W: FixtureAction> {
 
 trait FixtureAction: DialogAction + WidgetTraceNode {
     fn props(label: &str) -> Self::Props<'_>;
-    fn configure_author(
-        &mut self,
-        ctx: &mut BuildContext,
-        log: &State<String>,
-        id: &'static str,
-        label: &'static str,
-    ) -> anyhow::Result<()>;
+    fn content(&self) -> Option<&DynChildren> {
+        None
+    }
+    const COMPOSED: bool = false;
 }
 
 impl FixtureAction for DialogButton {
@@ -66,16 +63,45 @@ impl FixtureAction for DialogButton {
             ..Default::default()
         }
     }
+}
 
-    fn configure_author(
-        &mut self,
-        ctx: &mut BuildContext,
-        log: &State<String>,
-        id: &'static str,
-        _: &'static str,
-    ) -> anyhow::Result<()> {
-        author(&mut self.root, ctx, log, id);
+fn observe_render<W: FixtureAction>(
+    root: &mut W,
+    ctx: &mut BuildContext,
+    log: &State<String>,
+    id: &'static str,
+) {
+    if !W::COMPOSED {
+        return;
+    }
+    let log = log.clone();
+    let event_name = format!("render-{id}");
+    root.on_activated(ctx, move |_| {
+        record(&log, &event_name);
         Ok(())
+    });
+}
+
+impl FixtureAction for Button {
+    const COMPOSED: bool = true;
+
+    fn props(label: &str) -> Self::Props<'_> {
+        ButtonProps {
+            label,
+            ..Default::default()
+        }
+    }
+}
+
+impl FixtureAction for ButtonContent {
+    const COMPOSED: bool = true;
+
+    fn props(_: &str) -> Self::Props<'_> {
+        ButtonProps::default()
+    }
+
+    fn content(&self) -> Option<&DynChildren> {
+        Some(&self.content)
     }
 }
 
@@ -91,38 +117,41 @@ impl FixtureAction for ButtonRender {
         }
     }
 
-    fn configure_author(
-        &mut self,
-        ctx: &mut BuildContext,
-        log: &State<String>,
-        id: &'static str,
-        label: &'static str,
-    ) -> anyhow::Result<()> {
+    fn content(&self) -> Option<&DynChildren> {
         assert_eq!(self.id(), self.root.id());
-        self.root.handle().push_with::<Text, _>(move |text, _| {
+        Some(&self.root)
+    }
+}
+
+fn author(
+    root: &mut impl FixtureAction,
+    ctx: &mut BuildContext,
+    log: &State<String>,
+    id: &'static str,
+    label: &'static str,
+    attempted: StateCell<bool>,
+) -> anyhow::Result<()> {
+    if let Some(content) = root.content() {
+        content.handle().push_with::<Text, _>(move |text, _| {
             text.text(label.to_owned())
                 .font_size(14.)
                 .line_height(20.)
                 .automation_id(format!("{id}-caption"));
             Ok(())
         })?;
-        author(self.root.surface_mut(), ctx, log, id);
-        Ok(())
     }
-}
-
-fn author(root: &mut Rect, ctx: &mut BuildContext, log: &State<String>, id: &'static str) {
     root.automation_id(id);
     let log = log.clone();
-    let attempted = Cell::new(false);
     let event_name = format!("authored-{id}");
     root.on_activated(ctx, move |event| {
         record(&log, &event_name);
-        if !attempted.replace(true) {
+        if !attempted.get_val() {
+            attempted.set(true);
             event.prevent_component_action();
         }
         Ok(())
     });
+    Ok(())
 }
 
 fn record(log: &State<String>, item: &str) {
@@ -149,6 +178,7 @@ impl<W: FixtureAction> Body<W> {
         theme: &Theme,
         dialog: &DialogContext,
         log: &State<String>,
+        close_attempted: StateCell<bool>,
     ) -> anyhow::Result<()> {
         self.root.flex_direction(flex_column()).gap(px(12.));
         self.title
@@ -158,6 +188,7 @@ impl<W: FixtureAction> Body<W> {
             .context("mounted dialog")?
             .set_automation_id("popup".to_owned());
         let label = "Close archive";
+        observe_render(self.close.root.as_mut(), ctx, log, "close");
         self.close.configure(
             ctx,
             theme,
@@ -165,10 +196,21 @@ impl<W: FixtureAction> Body<W> {
             W::props(label),
             action(log, "retired-close"),
         )?;
-        self.close
-            .configure(ctx, theme, dialog, W::props(label), action(log, "close"))?;
-        self.close.root.configure_author(ctx, log, "close", label)?;
-        Ok(())
+        self.close.configure(
+            ctx,
+            theme,
+            dialog,
+            W::props(label),
+            DialogActionEvents::default(),
+        )?;
+        author(
+            self.close.root.as_mut(),
+            ctx,
+            log,
+            "close",
+            label,
+            close_attempted,
+        )
     }
 }
 
@@ -198,10 +240,13 @@ impl<W: FixtureAction> WidgetInit for Case<W> {
             .automation_id("action-log")
             .semantic_value(&log);
         theme.provide_text_style(ctx, self.id())?;
-        let state = DialogState::new(false);
+        let open = StateCell::new(false);
+        let state = DialogState::controlled(open.clone());
         state.modal.set(DialogModal::NonModal);
         let body_theme = theme.clone();
         let body_log = log.clone();
+        let changes = log.clone();
+        let close_attempted = StateCell::new(false);
         self.dialog.configure::<Body<W>, _>(
             ctx,
             &theme,
@@ -210,14 +255,19 @@ impl<W: FixtureAction> WidgetInit for Case<W> {
                 show_close_button: false,
                 ..Default::default()
             },
-            DialogEvents::default(),
+            DialogEvents::new(move |next, _| {
+                record(&changes, if next { "trigger" } else { "close" });
+                open.set(next);
+                Ok(())
+            }),
             move |body, ctx, dialog| {
-                body.configure(ctx, &body_theme, dialog, &body_log)?;
+                body.configure(ctx, &body_theme, dialog, &body_log, close_attempted.clone())?;
                 Ok(())
             },
         )?;
         let dialog = self.dialog.context();
         let label = "Archive file";
+        observe_render(self.trigger.root.as_mut(), ctx, &log, "trigger");
         self.trigger.configure(
             ctx,
             &theme,
@@ -232,12 +282,16 @@ impl<W: FixtureAction> WidgetInit for Case<W> {
             &dialog,
             W::props(label),
             None,
-            action(&log, "trigger"),
+            DialogActionEvents::default(),
         )?;
-        self.trigger
-            .root
-            .configure_author(ctx, &log, "trigger", label)?;
-        Ok(())
+        author(
+            self.trigger.root.as_mut(),
+            ctx,
+            &log,
+            "trigger",
+            label,
+            StateCell::new(false),
+        )
     }
 }
 
@@ -306,17 +360,31 @@ async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     let oracle: Value = serde_json::from_str(include_str!(
         "../tests/fixtures/dialog-action-parity-browser.json"
     ))?;
-    let report = oracle["reports"]
-        .as_array()
-        .context("browser profiles")?
-        .iter()
-        .find(|report| report["style"] == style && report["mode"] == mode && report["kind"] == kind)
-        .context("missing browser profile")?;
+    let report = &oracle["reports"][&kind];
+    let profile = format!("{style}/{mode}");
+    anyhow::ensure!(
+        report["profiles"]
+            .as_array()
+            .context("browser profiles")?
+            .iter()
+            .any(|name| name == &profile),
+        "missing browser profile for {profile}/{kind}"
+    );
     let phases = report["phases"].as_array().context("browser phases")?;
-    let [veto_open, open, close_pressed, veto_close, close] = phases.as_slice() else {
-        anyhow::bail!("expected five browser action phases");
+    let [
+        veto_open,
+        open,
+        close_pressed,
+        veto_close,
+        close,
+        trigger_pressed,
+        reopen,
+        keyboard_close,
+    ] = phases.as_slice()
+    else {
+        anyhow::bail!("expected eight browser action phases");
     };
-    let captions = kind == "rendered";
+    let captions = matches!(kind.as_str(), "rendered" | "content");
     ui.wait_for_id("trigger").visible().await?;
     click(&ui, "trigger", captions).await?;
     expect(&ui, veto_open).await?;
@@ -332,7 +400,17 @@ async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     click(&ui, "close", captions).await?;
     ui.wait_for_id_absent("close").await?;
     expect(&ui, close).await?;
-    println!("{style} {mode} {kind}: five Dialog action phases match Chromium");
+    ui.key(KeyInput::pressed(Key::Named(NamedKey::Space)))
+        .await?;
+    expect(&ui, trigger_pressed).await?;
+    ui.key(KeyInput::released(Key::Named(NamedKey::Space)))
+        .await?;
+    ui.wait_for_id("close").visible().await?;
+    expect(&ui, reopen).await?;
+    ui.press_key(Key::Named(NamedKey::Enter)).await?;
+    ui.wait_for_id_absent("close").await?;
+    expect(&ui, keyboard_close).await?;
+    println!("{style} {mode} {kind}: eight Dialog action phases match Chromium");
     Ok(())
 }
 
@@ -344,6 +422,16 @@ struct StockDemo {
 #[app(hierarchy:window,args:())]
 struct RenderedDemo {
     window: Window<Case<ButtonRender>>,
+}
+
+#[app(hierarchy:window,args:())]
+struct ButtonDemo {
+    window: Window<Case<Button>>,
+}
+
+#[app(hierarchy:window,args:())]
+struct ContentDemo {
+    window: Window<Case<ButtonContent>>,
 }
 
 fn window<W: FixtureAction>() -> Window<Case<W>> {
@@ -367,9 +455,11 @@ fn window<W: FixtureAction>() -> Window<Case<W>> {
 }
 
 fn main() -> anyhow::Result<()> {
-    if std::env::var("SHADCN_DIALOG_ACTION_KIND").as_deref() == Ok("rendered") {
-        AppRunner::new(RenderedDemo { window: window() }).run(())
-    } else {
-        AppRunner::new(StockDemo { window: window() }).run(())
+    match std::env::var("SHADCN_DIALOG_ACTION_KIND").as_deref() {
+        Ok("button") => AppRunner::new(ButtonDemo { window: window() }).run(()),
+        Ok("content") => AppRunner::new(ContentDemo { window: window() }).run(()),
+        Ok("rendered") => AppRunner::new(RenderedDemo { window: window() }).run(()),
+        Ok("stock") | Err(_) => AppRunner::new(StockDemo { window: window() }).run(()),
+        Ok(other) => anyhow::bail!("unknown Dialog action kind {other}"),
     }
 }

@@ -5,6 +5,52 @@ use crate::{
 };
 use gfx_ui::{props::RectShadow, testing::with_build_context};
 
+#[test]
+fn authored_content_keeps_dialog_state_on_the_button_across_reconfiguration() {
+    use crate::dialog::{Dialog, DialogTrigger};
+    use gfx_ui::testing::settled_semantic_snapshot;
+
+    with_build_context(|ctx| {
+        let dialog = Dialog::<()>::build(ctx).unwrap();
+        let theme = Theme::default();
+        let mut trigger = DialogTrigger::<ButtonContent<Rect>>::build(ctx).unwrap();
+        let id = trigger.root.id();
+        let retired = StateCell::new(true);
+        let active = StateCell::new(false);
+        let external_expanded = StateCell::new(true);
+        trigger.automation_id("trigger");
+        for disabled in [&retired, &active] {
+            trigger
+                .configure(
+                    ctx,
+                    &theme,
+                    &dialog.context(),
+                    ButtonProps {
+                        accessible_name: Some("Archive"),
+                        disabled: Some(disabled),
+                        expanded: Some(&external_expanded),
+                        ..Default::default()
+                    },
+                    None,
+                    DialogActionEvents::default(),
+                )
+                .unwrap();
+        }
+        assert_eq!(trigger.id(), id);
+        for disabled in [false, true, false] {
+            active.set(disabled);
+            retired.set(!disabled);
+            let tree = settled_semantic_snapshot(trigger.as_mut(), ctx, (240., 80.)).unwrap();
+            let node = tree.unique_node_by_automation_id("trigger").unwrap();
+            assert_eq!(node.name.as_deref(), Some("Archive"));
+            assert_eq!(node.role, SemanticRole::Button);
+            assert_eq!(node.disabled, disabled);
+            assert_eq!(node.expanded, Some(false));
+            assert!(external_expanded.get_val());
+        }
+    });
+}
+
 fn configure(
     button: &mut Box<DialogButton>,
     ctx: &mut BuildContext,

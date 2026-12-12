@@ -11,7 +11,6 @@ pub(super) struct Handlers<'a> {
     pub availability: &'a ButtonAvailability,
     pub bare_link: bool,
     pub rendered_link: bool,
-    pub authored_root: bool,
     pub composite: bool,
     pub keys: ActivationKeys,
     pub focus: StateCell<bool>,
@@ -60,7 +59,9 @@ impl Handlers<'_> {
             && let Some(callback) = self.events.on_activate.clone()
         {
             let owner = root.id();
-            root.on_passive_keyboard_input(registration, move |event, _| {
+            // Space on a link invokes the Button action without following the link.
+            // Defer until every raw key handler has had a chance to cancel the release.
+            registration.set_keyboard_default(move |event, _| {
                 if event.event.logical_key == Key::Named(NamedKey::Space)
                     && event.event.state == ElementState::Released
                 {
@@ -69,23 +70,16 @@ impl Handlers<'_> {
                 Ok(())
             });
         }
-        let action = move |event: &mut gfx_ui::scene::event_ctx::EventCtx<_>| {
-            if !event.component_action_prevented()
-                && let Some(callback) = &self.events.on_activate
-            {
+        // Renderer dispatch runs authored handlers first and respects their cancellation
+        // before invoking this action. Form and link defaults have their own phase.
+        let interaction = root.interaction_handle();
+        interaction.set_focus_target(true);
+        interaction.set_activation_target(true);
+        registration.set_component_action(move |event| {
+            if let Some(callback) = &self.events.on_activate {
                 callback(event)?;
             }
             Ok(())
-        };
-        if self.authored_root {
-            // A render-provided handler gets the event before the recipe acts, even if
-            // it was registered after configuration. Native link/form defaults stay separate.
-            let interaction = root.interaction_handle();
-            interaction.set_focus_target(true);
-            interaction.set_activation_target(true);
-            registration.set_component_action(action);
-        } else {
-            root.on_activated(registration, action);
-        }
+        });
     }
 }

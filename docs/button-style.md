@@ -124,7 +124,7 @@ the component recipe.
 
 Use `ButtonRender<W>` when a caller-supplied widget is the painted and semantic root.
 The widget exposes its own opacity-capable Rect through `ButtonContentSurface`.
-Configure the widget's own callbacks on `render.root` before applying the recipe.
+Register the widget's activation callbacks on `render.root` before or after applying the recipe.
 Use `ButtonRenderProps::button` for the recipe, `attributes` for authored data keys,
 and `authored_form` for the native submitter or reset action. Typed styles are
 supported through `configure_with_style`. Set `button.native_button = false` for
@@ -139,9 +139,12 @@ The recipe shares the GFX Motion bindings used by ButtonContent.
 
 For an anchor root, supply `ButtonRenderLink::new(href, navigate)` as `ButtonRenderProps::link`.
 The surface exposes Button semantics and keeps the anchor destination. Enter and primary click
-take the ordinary activation route, followed by the navigation default. Space release goes
-straight to the Button callback. An authored raw key handler can cancel this Space action with
-`prevent_keyboard_activation`. A disabled anchor can retain Tab focus and its raw pointer click
+take the ordinary activation route, followed by the navigation default. Space release invokes
+only the Button callback. Previously a passive key handler ran that callback inline, before
+later handlers could cancel it. The scoped keyboard default now runs after all raw handlers.
+`prevent_keyboard_activation` cancels the Space action in either registration order, as
+verified by [the authored-root example](../examples/button_render_root.rs).
+A disabled anchor can retain Tab focus and its raw pointer click
 callbacks while suppressing the Button action and navigation. The navigation callback receives
 the destination and the native activation context so the application can handle navigation.
 
@@ -295,10 +298,17 @@ interface without copying components or duplicating input/animation controllers.
 [Semantic regressions](../tests/composed_trigger_style.rs) cover actual Dialog and
 Popover composition, open/close state, payload, disabled semantics, live theme,
 color/metrics dependencies, anchor updates, rejected styles and retirement.
-The [native example](../examples/composed_trigger_style.rs) checks painted
-hover/press/expanded/keyboard-focus states, pointer/keyboard activation, canceled
-activation, live paint, Popover hover and disabled input. Run it in Release with
-`SHADCN_CAPTURE=1` to execute its automated scenario.
+The [native Dialog action example](../examples/dialog_action_parity.rs) verifies
+activation order and cancellation across reconfiguration with and without authored
+children. See the [Windows desktop verification](dialog.md#windows-desktop-verification)
+for the tested configurations.
+
+The Button skin used to drop every event on a built-in root when replacing its recipe.
+This removed caller handlers and also hid navigation handlers that depended on that
+blanket cleanup. Each owner now replaces its own event bindings. Button installs one
+component action after caller activation handlers. Dropdown Menu and Toolbar separately
+replace their arrow-key and focus handlers so a reassigned button releases the old owner.
+Native form submission and navigation remain independently cancelable defaults.
 
 ## Inherited resting ink
 

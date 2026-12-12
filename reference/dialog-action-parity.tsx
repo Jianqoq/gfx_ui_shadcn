@@ -1,18 +1,25 @@
 import { useRef, useState, type MouseEvent } from "react"
 import { createRoot } from "react-dom/client"
-import { buttonVariants } from "./generated/components/button"
+import { Button, buttonVariants } from "./generated/components/button"
 import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "./generated/components/dialog"
 import { installDocumentTheme } from "./document-theme"
 import "./generated/reference.css"
 
 const params = new URLSearchParams(location.search)
-const authored = params.get("kind") === "rendered"
+const kind = params.get("kind")
+const nonNative = kind === "rendered" || kind === "stacked"
 installDocumentTheme(params.get("style") ?? "nova", params.get("mode") ?? "light")
 
 type PreventableClick = MouseEvent<HTMLElement> & { preventBaseUIHandler(): void }
 
-function renderAction(label: string) {
-  if (authored) {
+function renderAction(label: string, observe: () => void) {
+  if (kind === "button" || kind === "content") {
+    return <Button onClick={observe}>{kind === "content" ? <span>{label}</span> : label}</Button>
+  }
+  if (kind === "stacked") {
+    return <Button nativeButton={false} render={<div />}><span>{label}</span></Button>
+  }
+  if (kind === "rendered") {
     return <div className={buttonVariants()}>
       <span>{label}</span>
     </div>
@@ -31,8 +38,8 @@ function Scene() {
       record(next ? "trigger" : "close")
       setOpen(next)
     }}>
-      <DialogTrigger data-testid="trigger" nativeButton={!authored}
-        render={renderAction("Archive file")} onClick={(event: PreventableClick) => {
+      <DialogTrigger data-testid="trigger" nativeButton={!nonNative}
+        render={renderAction("Archive file", () => record("render-trigger"))} onClick={(event: PreventableClick) => {
           record("authored-trigger")
           if (!triggerAttempted.current) {
             triggerAttempted.current = true
@@ -41,8 +48,8 @@ function Scene() {
         }} />
       <DialogContent data-testid="popup" showCloseButton={false}>
         <DialogTitle>Archive file</DialogTitle>
-        <DialogClose data-testid="close" nativeButton={!authored}
-          render={renderAction("Close archive")} onClick={(event: PreventableClick) => {
+        <DialogClose data-testid="close" nativeButton={!nonNative}
+          render={renderAction("Close archive", () => record("render-close"))} onClick={(event: PreventableClick) => {
             record("authored-close")
             if (!closeAttempted.current) {
               closeAttempted.current = true

@@ -41,22 +41,22 @@ committed child order so an empty internal group never reserves an extra flex ga
 use context.theme(), context.state() and configure_in on Title/Description for native associations.
 The default Content has a dynamic `body()` handle; typed bodies remain ordinary native fields.
 
-`DialogTrigger<Button>` and `DialogClose<Button>` are the native equivalent of rendering a
-shadcn Button. Use `DialogTrigger<ButtonRender<W>>` or `DialogClose<ButtonRender<W>>` to use a
-caller-owned Button surface and its children. The widget `W` is the focus, hit-test, and
-accessibility target. Dialog supplies live disabled and expanded state to its Button recipe.
+`DialogTrigger<Button>` and `DialogClose<Button>` render a shadcn Button. Use
+`ButtonContent<W>` as the action for authored children inside that Button, or
+`ButtonRender<W>` to make the caller's widget itself the focus, hit-test and accessibility
+target. Dialog supplies the current disabled, expanded and popup state to each Button recipe.
 The default render is DialogButton, a native unstyled button. Custom native views may implement
 DialogAction. Trigger payload and expanded state are associated with the actual active trigger;
 replacing/removing a registration retires only that registration. `close_events()` connects an
 optional generated Footer close action.
 
-DialogButton and ButtonRender install the accepted action after caller activation handlers,
+All four built-in actions run the Dialog action after caller activation handlers,
 regardless of registration order. A caller can suppress that action with
 `prevent_component_action()`. `prevent_default()` independently governs a native form or link
-default when the authored root has one. DialogButton previously registered every configuration
-as another ordinary activation handler. Both the old and new actions could then run before a
-caller handler got the chance to cancel. Replacing the owned event scope fixes both the stale
-callback and its ordering while retaining the caller's handlers on the same widget.
+default when the authored root has one. DialogButton previously accumulated actions across
+configurations. The Button skin cleared earlier caller handlers and ran the action before
+later handlers could cancel. Each configuration now replaces its own scoped action on the
+same widget. This fixes both callback lifetime and cancellation order.
 
 ## State and lifetime
 
@@ -143,19 +143,28 @@ release clippy pass. The original 24 behavior scenarios and all eight layout cap
 
 ## Windows desktop verification
 
-`node reference/capture-dialog-action-parity.mjs` records the default button and a non-native
-`render` root styled with the official Button recipe. The native `dialog_action_parity` example
-replays the same input with `SHADCN_CAPTURE=1` and `SHADCN_DIALOG_ACTION_KIND=stock|rendered`.
-Each profile verifies pointer and keyboard vetoes, Enter opening, Space key-down before
-activation, activation on release, focus return, accessible button roles and the controlled
-popup relation. The native example deliberately replaces each configuration and registers
-the caller's handler last. For the rendered case it also activates through the authored text
-child on the retained root.
+`node reference/capture-dialog-action-parity.mjs` records Chromium's callback order and
+accessible state. Run `dialog_action_parity` with `SHADCN_CAPTURE=1` and select
+`SHADCN_DIALOG_ACTION_KIND` from the following table.
 
-The browser fixture applies `buttonVariants` to a DOM render root. Rendering a second interactive
-Base Button on the same non-native element adds another keyboard adapter. The pinned browser
-emitted a duplicate trigger proposal during the keyboard sequence. That composition is outside
-this acceptance, which checks one keyboard owner on each root.
+| Value | Browser surface | Native action |
+| --- | --- | --- |
+| `stock` | Plain button | `DialogButton` |
+| `button` | shadcn Button with a text label | `Button` |
+| `content` | shadcn Button with a child span | `ButtonContent` |
+| `rendered` | Non-native div with `buttonVariants` and a child span | `ButtonRender` |
+
+The four surfaces matched all 128 states across Nova and Vega in light and dark modes.
+Each run replaces the trigger and close configurations. The two composed Buttons register
+the render callback before configuration and the cancellation handler afterwards. Clicking
+the caption tests descendant activation. The checks cover pointer and keyboard vetoes, Enter,
+Space press and release, reopening, focus return, accessible roles and the popup relation.
+
+The fixture records a separate browser-only `stacked` case. Both Base Button and Dialog
+install non-native keyboard handlers on the same div. In all four profiles, an accepted
+Enter open, Space release to reopen and Enter close each requested the change twice.
+Pointer activation and vetoes ran once. Native controls use one keyboard owner per root.
+The 32 browser-only observations are excluded from the 128 matching states.
 
 `examples/dialogs.rs` is the real native Root/Trigger/Close acceptance window. Its eight Nova/Vega,
 light/dark, wide/narrow cases exercise first-tabbable entry without a fixture focus override,

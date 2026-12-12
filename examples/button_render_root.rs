@@ -227,17 +227,21 @@ impl WidgetInit for Fixture {
             },
         )?;
         let disabled = StateCell::new(false);
-        let block_space = StateCell::new(false);
-        let key_policy = block_space.clone();
-        self.link.root.on_keyboard_input(ctx, move |event, _| {
-            if key_policy.get_val()
-                && event.event.logical_key == Key::Named(NamedKey::Space)
-                && event.event.state == ElementState::Released
-            {
-                event.prevent_keyboard_activation();
-            }
-            Ok(())
-        });
+        // The same veto must work on either side of the Button's registration.
+        let veto = StateCell::new(None);
+        let install_veto = |root: &mut DynChildren, ctx: &mut BuildContext, phase| {
+            let policy = veto.clone();
+            root.on_keyboard_input(ctx, move |event, _| {
+                if policy.get_val() == Some(phase)
+                    && event.event.logical_key == Key::Named(NamedKey::Space)
+                    && event.event.state == ElementState::Released
+                {
+                    event.prevent_keyboard_activation();
+                }
+                Ok(())
+            });
+        };
+        install_veto(&mut self.link.root, ctx, "before");
         let authored = trace.clone();
         self.link.root.on_activated(ctx, move |_| {
             authored.push("authored:link");
@@ -275,6 +279,7 @@ impl WidgetInit for Fixture {
                 Ok(())
             }),
         )?;
+        install_veto(&mut self.link.root, ctx, "after");
         self.link.root.automation_id("link");
         self.link.root.handle().push_with::<Text, _>(|text, _| {
             text.text("Destination".to_owned());
@@ -327,13 +332,20 @@ impl WidgetInit for Fixture {
                 }),
             )?;
         }
-        ctx.register_command(
-            command_owner,
-            &Command::new("cancel-link-space", "Cancel link Space", move |_| {
-                block_space.set(true);
-                Ok(())
-            }),
-        )?;
+        for phase in ["before", "after"] {
+            let veto = veto.clone();
+            ctx.register_command(
+                command_owner,
+                &Command::new(
+                    format!("cancel-link-space-{phase}"),
+                    "Cancel link Space",
+                    move |_| {
+                        veto.set(Some(phase));
+                        Ok(())
+                    },
+                ),
+            )?;
+        }
         ctx.register_command(
             command_owner,
             &Command::new("disable", "Disable custom root", move |_| {
@@ -468,11 +480,14 @@ async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
     ui.invoke_command("clear").await?;
     link.click().await?;
     expect(&ui, &scene["activation"]["link"]["click"]).await?;
-    ui.invoke_command("clear").await?;
-    ui.invoke_command("cancel-link-space").await?;
-    link.focus().await?;
-    ui.press_key(Key::Named(NamedKey::Space)).await?;
-    expect(&ui, &scene["activation"]["link"]["blockedSpace"]).await?;
+    for phase in ["before", "after"] {
+        ui.invoke_command("clear").await?;
+        ui.invoke_command(format!("cancel-link-space-{phase}"))
+            .await?;
+        link.focus().await?;
+        ui.press_key(Key::Named(NamedKey::Space)).await?;
+        expect(&ui, &scene["activation"]["link"]["blockedSpace"]).await?;
+    }
     for (gesture, key) in [("Space", NamedKey::Space), ("Enter", NamedKey::Enter)] {
         ui.invoke_command("clear").await?;
         custom.focus().await?;

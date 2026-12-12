@@ -212,6 +212,14 @@ fn add_button(
     let theme = theme.clone();
     children.push_with::<ToolbarButton, _>(move |button, ctx| {
         let disabled = StateCell::new(disabled);
+        // Replacing the Button must leave one active navigation and activation path.
+        button.configure(
+            ctx,
+            &theme,
+            outline(label),
+            ButtonEvents::new(|_| anyhow::bail!("retired toolbar action")),
+            false,
+        )?;
         button.configure(
             ctx,
             &theme,
