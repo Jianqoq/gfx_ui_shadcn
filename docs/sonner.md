@@ -74,7 +74,8 @@ coordinate difference of 0.02149 px.
 
 ## Windows desktop acceptance
 
-The current DX12 build passed 27 native windows. The settled and placement
+The focus regression run passed 35 native DX12 windows, including eight additional
+windows that start with an outside control focused. The settled and placement
 matrix matched layout and visibility in 72 states and 480 part rectangles.
 The largest geometry difference is 0.021484 logical px. Six animated custom
 stack profiles passed 66 row-state and 132 exact sampled-pixel checks. The
@@ -82,16 +83,23 @@ separate live Motion window verified swipe dismissal, hover pause, expiry and
 loader lifetime. Four native modal profiles and two Chromium profiles verified
 Copy, Close and background isolation throughout the modal lifetime.
 
-One focus difference remains explicit. When the first notification is closed
-from an unfocused Chromium document, the source retains the empty focus origin
-through the later removal sequence. The final Chromium focus lands on the
-document in all eight standard profiles. Native Sonner returns to the last
-external control it observed, so the user can resume keyboard navigation there.
-Closing a single notice after focusing the outside control and repeating
-Alt+T and Escape both restored that control in the corresponding Chromium
-diagnostics.
+### Focus after removing a notification
 
-[Current evidence](screenshots/sonner-windows/evidence.json) ·
+The viewport previously saved every outside control it saw, even between the
+removal of a focused notification and reentry into the same stack. That replaced
+an empty origin with a button clicked later. Sonner retains the original return
+target across that removal. The native viewport now distinguishes a disappearing
+row from an ordinary blur. It keeps the original target through the gap, including
+an empty origin. Dismissing a stack while focus is already outside leaves that
+control alone.
+
+The standard sequence starts on the document, closes the front row, clicks
+outside, and reenters with Alt+T. Removing the last notification should leave
+the document focused. Set `SHADCN_SONNER_FOCUS=1` for the companion case.
+It focuses an outside button before entering a fresh stack, then presses Escape
+and closes the last notification. The button should regain focus.
+
+[Earlier 27-window evidence](screenshots/sonner-windows/evidence.json) ·
 [Native stack](screenshots/sonner-windows/native-sonner-nova-light-820-updated.png) ·
 [Chromium stack](screenshots/sonner-windows/browser-sonner-nova-light-820-updated.png)
 

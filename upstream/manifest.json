@@ -4929,6 +4929,8 @@
       "semantic_tests": [
         "src/sonner/model/tests.rs",
         "src/sonner/row/gesture.rs",
+        "src/sonner/viewport.rs",
+        "tools/compare_sonner.py",
         "examples/sonner/verify.rs",
         "reference/capture-sonner.mjs",
         "cli/tests/source_install.rs",

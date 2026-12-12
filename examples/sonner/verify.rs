@@ -163,6 +163,39 @@ async fn normal(ui: &UiAutomation, states: &mut Vec<Value>) -> anyhow::Result<()
     ui.wait_for_id_absent("sonner-warning").await?;
     anyhow::ensure!(read(ui).await?["counts"] == json!([2, 1, 1, 0]));
     save(ui, "empty", states).await?;
+    anyhow::ensure!(
+        !ui.semantics_snapshot()
+            .await?
+            .nodes
+            .iter()
+            .any(|n| n.focused),
+        "A later outside click replaced the empty focus origin of the notification stack"
+    );
+    Ok(())
+}
+
+async fn focused_origin(ui: &UiAutomation) -> anyhow::Result<()> {
+    let outside = ui.find_by_id("outside").await?;
+    outside.focus().await?;
+    ui.invoke_command("sonner.fail").await?;
+    ui.wait_for_id("sonner-error").visible().await?;
+    hotkey(ui).await?;
+    ui.wait_until_idle(IDLE).await?;
+    anyhow::ensure!(
+        ui.find_by_id("sonner-viewport")
+            .await?
+            .snapshot()
+            .await?
+            .focused
+    );
+    ui.press_key(Key::Named(NamedKey::Escape)).await?;
+    part(ui, "error", "close").await?.click().await?;
+    ui.wait_for_id_absent("sonner-error").await?;
+    ui.wait_until_idle(IDLE).await?;
+    anyhow::ensure!(
+        outside.snapshot().await?.focused,
+        "Lost the initial focus owner"
+    );
     Ok(())
 }
 
@@ -212,6 +245,9 @@ async fn edges(ui: &UiAutomation, motion: bool) -> anyhow::Result<()> {
 }
 
 pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
+    if std::env::var_os("SHADCN_SONNER_FOCUS").is_some() {
+        return focused_origin(&ui).await;
+    }
     let case = Case::current();
     let mut states = Vec::new();
     if case.placement {

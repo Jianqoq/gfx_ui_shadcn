@@ -93,6 +93,41 @@ enum FocusIntent {
     Collapse(ElementId),
 }
 
+#[derive(Default)]
+struct StackFocus {
+    origin: Option<ElementId>,
+    inside: Option<ElementId>,
+    detached: bool,
+    restore: bool,
+}
+
+impl StackFocus {
+    fn observe(
+        &mut self,
+        focused: Option<ElementId>,
+        internal: bool,
+        visible: bool,
+        retired: impl FnOnce(ElementId) -> bool,
+    ) {
+        let previous = self.inside.take();
+        if internal {
+            self.inside = focused;
+            self.detached = false;
+        } else if let Some(owner) = previous {
+            // Removing a focused toast doesn't dispatch a normal list blur in Sonner.
+            // Keep the first entry's origin (even None) through the gap between rows.
+            self.detached = visible && focused.is_none() && retired(owner);
+        }
+        if !visible {
+            self.detached = false;
+            self.restore |= internal || previous.is_some() && focused.is_none();
+        }
+        if !internal && !self.detached && !self.restore {
+            self.origin = focused;
+        }
+    }
+}
+
 #[derive(WidgetTrace)]
 struct SonnerViewport {
     #[widget_trace]
@@ -103,9 +138,7 @@ struct SonnerViewport {
     mounted: Option<Mounted>,
     pending: Option<Pending>,
     intent: Rc<Cell<Option<FocusIntent>>>,
-    outside_focus: Cell<Option<ElementId>>,
-    had_internal_focus: Cell<bool>,
-    restore: Cell<bool>,
+    focus: StackFocus,
 }
 
 fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<SonnerViewport>> {
@@ -137,9 +170,7 @@ fn build(ctx: &mut BuildContext) -> gfx_ui::errors::Result<Box<SonnerViewport>> 
         mounted: None,
         pending: None,
         intent: Rc::new(Cell::new(None)),
-        outside_focus: Cell::new(None),
-        had_internal_focus: Cell::new(false),
-        restore: Cell::new(false),
+        focus: StackFocus::default(),
     });
     viewport.install_input(ctx)?;
     Ok(viewport)
@@ -155,9 +186,6 @@ fn before(
     let focused = ctx.focused_element();
     let viewport = this.id();
     let internal = focused.is_some_and(|id| within(ctx, id, viewport));
-    if !internal && let Some(focused) = focused {
-        this.outside_focus.set(Some(focused));
-    }
     if let Some(FocusIntent::Collapse(target)) = this.intent.get() {
         this.intent.set(None);
         if internal && focused == Some(target) {
@@ -165,10 +193,12 @@ fn before(
         }
     }
     let any = model.has_visible();
-    if !any && (internal || this.had_internal_focus.get() && focused.is_none()) {
-        this.restore.set(true);
-    }
-    this.had_internal_focus.set(internal);
+    this.focus.observe(focused, internal, any, |previous| {
+        ctx.tree.node(previous).is_err()
+            || model.rows().iter().any(|row| {
+                !row.accepts_input() && row.owner.get().is_some_and(|id| within(ctx, previous, id))
+            })
+    });
     this.inner.interaction_handle().set_enabled(any);
     this.reconcile()?;
     this.inner.before_compute_layout(ctx, visible)
@@ -192,13 +222,13 @@ fn after(this: &mut SonnerViewport, ctx: &mut SceneCtx) -> gfx_ui::errors::Resul
             .iter()
             .find(|row| row.accepts_input())
             .and_then(|row| row.owner.get()),
-        Some(FocusIntent::Leave) => this.outside_focus.get(),
-        _ if this.restore.replace(false) => this.outside_focus.get(),
+        Some(FocusIntent::Leave) => this.focus.origin,
+        _ if std::mem::take(&mut this.focus.restore) => this.focus.origin,
         _ => return Ok(false),
     };
     if let Some(target) = target {
         ctx.request_focus(target, true);
-    } else if this.had_internal_focus.get() {
+    } else if this.focus.inside.is_some() {
         ctx.request_clear_focus();
     }
     Ok(false)
@@ -378,5 +408,43 @@ impl SonnerViewport {
             self.mounted = Some(value);
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn retiring_a_focused_row_preserves_the_initial_origin_until_the_stack_empties() {
+        let other = Some(ElementId::new(1));
+        let close = Some(ElementId::new(2));
+        for origin in [None, Some(ElementId::new(3))] {
+            let mut focus = StackFocus::default();
+            focus.observe(origin, false, true, |_| false);
+            focus.observe(close, true, true, |_| false);
+            focus.observe(None, false, true, |previous| Some(previous) == close);
+            focus.observe(other, false, true, |_| false);
+            focus.observe(Some(ElementId::new(4)), true, true, |_| false);
+            focus.observe(None, false, false, |_| false);
+            assert!(std::mem::take(&mut focus.restore));
+            assert_eq!(focus.origin, origin);
+            focus.observe(other, false, false, |_| false);
+            assert_eq!(focus.origin, other);
+        }
+    }
+
+    #[test]
+    fn normal_blur_ends_the_visit_and_external_focus_survives_dismissal() {
+        let mut focus = StackFocus::default();
+        let other = Some(ElementId::new(1));
+        focus.observe(Some(ElementId::new(2)), true, true, |_| false);
+        focus.observe(None, false, true, |_| false);
+        focus.observe(other, false, true, |_| false);
+        assert_eq!(focus.origin, other);
+        focus.observe(Some(ElementId::new(3)), true, true, |_| false);
+        focus.observe(None, false, true, |_| true);
+        focus.observe(other, false, false, |_| false);
+        assert!(!focus.restore);
     }
 }

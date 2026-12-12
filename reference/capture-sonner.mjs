@@ -81,6 +81,7 @@ try {
       return row?.dataset.mounted === "true" && row?.dataset.removed === "false"
     }, id)
     await load()
+    check(await page.evaluate(() => document.activeElement === document.body), key + " initial focus")
     await run("save")
     await waitRow("save")
     check((await save("single")).rows.save.parts.close === undefined, "Close is opt-in")
@@ -120,6 +121,7 @@ try {
     await row("warning").waitFor({state: "detached"})
     check((await state()).undo === 2 && (await state()).cancel === 1, key + " action and cancel")
     await save("empty")
+    check(await page.evaluate(() => document.activeElement === document.body), key + " empty focus origin")
     if (key === "nova-light-820") {
       await run("swipe")
       await waitRow("swipe")
@@ -147,6 +149,16 @@ try {
       await run("dismiss")
       await row("loading").waitFor({state:"detached"})
     }
+    await load()
+    await page.getByTestId("outside").focus()
+    await run("fail")
+    await waitRow("error")
+    await page.keyboard.press("Alt+t")
+    await page.keyboard.press("Escape")
+    await row("error").getByRole("button", {name: "Close toast"}).click()
+    await row("error").waitFor({state: "detached"})
+    check(await page.getByTestId("outside").evaluate(node => node === document.activeElement),
+      key + " restore the original outside control")
     await load(true)
     await run("place")
     await waitRow("left")

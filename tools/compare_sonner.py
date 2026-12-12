@@ -20,7 +20,7 @@ def compare(case):
     errors = []
     for expected, actual in zip(browser, native):
         phase = expected["phase"]
-        if phase in ("promoted", "keyboard", "escape"):
+        if phase in ("promoted", "keyboard", "escape", "empty"):
             assert expected["focus"] == actual["focus"], (case, phase, "focus", expected["focus"], actual["focus"])
         visible = [name for name, row in expected["rows"].items() if row["visible"]]
         assert set(visible) == {name for name, row in actual["rows"].items() if row["visible"]}, (case, phase, "visible")
