@@ -5,6 +5,7 @@ use gfx_ui_shadcn::{
         build::{BuildContext, Widget},
         elements::{DynChildId, DynChildrenHandle, Rect, Text},
         errors::Result,
+        input::{Key, NamedKey},
         layout::StyleExt,
         lib::taffy::Dimension,
         macros::component,
@@ -42,6 +43,16 @@ impl Scene {
             .width(pct(100.))
             .height(pct(100.))
             .color(colors.background);
+        let scroll_keys = Rc::new(RefCell::new(Vec::new()));
+        if std::env::var_os("SHADCN_CAPTURE").is_some() {
+            let received = scroll_keys.clone();
+            ctx.on_scroll_key(self.root.id(), move |event| {
+                received
+                    .borrow_mut()
+                    .push(format!("{:?}", event.event.navigation));
+                Ok(true)
+            })?;
+        }
         self.group
             .position(absolute())
             .inset_left(px(32.))
@@ -96,6 +107,22 @@ impl Scene {
         if !case.edges {
             let theme = theme.clone();
             children.push_with::<ResizableHandle, _>(move |handle, ctx| {
+                if std::env::var_os("SHADCN_CAPTURE").is_some() {
+                    // The application registers this veto after the handle was initialized.
+                    handle
+                        .root
+                        .on_passive_keyboard_input(ctx, |event, modifiers| {
+                            if modifiers.shift_key()
+                                && matches!(
+                                    event.event.logical_key,
+                                    Key::Named(NamedKey::End | NamedKey::Enter | NamedKey::F6)
+                                )
+                            {
+                                event.prevent_keyboard_activation();
+                            }
+                            Ok(())
+                        });
+                }
                 setup_handle(handle, ctx, &theme, "first", "Primary splitter", true)
             })?;
         }
@@ -151,6 +178,7 @@ impl Scene {
                 let events = EVENTS.lock().unwrap();
                 READING.lock().unwrap().replace(json!({
                     "layout":group_read.get_layout(), "events": &*events,
+                    "scrollKeys": std::mem::take(&mut *scroll_keys.borrow_mut()),
                     "primary":{"asPercentage":size.as_percentage, "inPixels":size.in_pixels},
                     "collapsed":primary.is_collapsed()?,
                     "cursor":format!("{:?}", event.scene.get_current_cursor()),

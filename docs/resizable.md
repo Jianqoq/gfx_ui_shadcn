@@ -118,15 +118,50 @@ same build passed the existing 248 layout and interaction states. Run
 after the cursor and layout captures to bind both sets of evidence.
 [Cursor and regression measurements](screenshots/resizable-cursor-comparison.json)
 
+## Keyboard defaults and parent scrolling
+
+The focused separator owns the four arrows, Home and End while its group
+is enabled. An arrow on the other axis or at a size limit still belongs to
+the separator. Page Up, Page Down, Space and Shift+Space are available to
+the containing viewport. A disabled group leaves all scroll keys available
+and remains in the Tab order.
+
+The former raw key callback consumed every scroll key and resized the panels
+before later handlers could cancel it. The separator now uses the renderer's
+keyboard default phase for resizing, collapse and F6 traversal. Calling
+`prevent_keyboard_activation()` from an authored key handler skips that
+default. The separate scroll route consumes only the enabled separator's
+navigation keys.
+
+Before the fix, cancelling End still changed the primary panel from 35% to
+60% in the horizontal Nova fixture. Cancelling F6 still moved focus to the
+second separator. The native comparison now checks both, cancellation of
+Enter, the complete layout callback history, and which keys reach a parent
+scroll handler. The browser comparison observes uncancelled keydown events
+at the document. These checks measure key delivery independently of the
+parent's scroll distance or animation.
+
+A separate Windows check placed the horizontal splitter in a 160 px high
+Scroll Area with 700 px of content. Chromium used the same viewport and
+content heights around the pinned separator. With the splitter focused, Down, Page
+Down, Page Up, Space and Shift+Space produced vertical offsets of 0, 140,
+0, 140 and 0 px. With resizing disabled the offsets were 40, 180, 40, 180
+and 40 px. Both implementations matched at every step and retained focus throughout.
+
 ## Windows desktop acceptance
 
 The current Release renderer passed 32 DX12 windows across Nova and Vega in
-both light and dark mode. The 248 layout states and 160 cursor states match
-the pinned Chromium comparison. Across 1,680 rectangles, the maximum geometry
+both light and dark mode. The 296 layout states and 160 cursor states match
+the pinned Chromium comparison. Across 2,016 rectangles, the maximum geometry
 difference is 0.0094 logical px. All color samples from the 16 screenshot pairs
 match exactly. The same binary verifies captured drags, direction changes at
 constraints, keyboard resizing, collapse, double-click reset and native
 splitter value updates.
+
+After both sets of captures, run
+`python tools/compare_resizable_cursor.py --exe <compiled executable> --freeze`
+to refresh the Windows record and its focus screenshots. The comparison
+samples pane and separator paint. It does not require identical text rasterization.
 
 [Current Windows and Chromium evidence](screenshots/resizable-windows/evidence.json)
 

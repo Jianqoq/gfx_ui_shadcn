@@ -8,6 +8,7 @@ use crate::resizable::{
 use gfx_ui::{
     ids::ElementId,
     input::{CursorIcon, NamedKey},
+    interaction::component_event::ScrollNavigation,
     lib::peniko::kurbo::{Affine, Point},
 };
 use std::time::{Duration, Instant};
@@ -323,6 +324,13 @@ impl Model {
         }
         drop(state);
         self.notify(true)
+    }
+
+    pub fn owns_scroll_key(&self, key: ScrollNavigation) -> bool {
+        use ScrollNavigation::*;
+        // Upstream prevents even cross-axis arrows and attempts at a size limit.
+        // Page keys and Space remain available to the containing scroll viewport.
+        !self.disabled.get_val() && matches!(key, Left | Right | Up | Down | Home | End)
     }
 
     pub fn key(

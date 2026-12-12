@@ -311,6 +311,49 @@ fn disabling_resize_cursor_preserves_the_same_separator_hit_target() {
 }
 
 #[test]
+fn splitter_reserves_only_its_navigation_keys_while_enabled() {
+    use gfx_ui::{input::NamedKey, interaction::component_event::ScrollNavigation::*};
+
+    with_build_context(|ctx| {
+        let mut pair = pair(ctx);
+        let disabled = StateCell::new(false);
+        pair.group
+            .configure(
+                ctx,
+                ResizablePanelGroupProps {
+                    disabled_source: Some(&disabled),
+                    ..Default::default()
+                },
+                ResizableGroupEvents::default(),
+            )
+            .unwrap();
+        idle(&mut pair, ctx);
+        let keys = [Left, Right, Up, Down, Home, End];
+        let model = pair.group.model_for_test();
+        model
+            .key(pair.divider.id(), &NamedKey::Home, false)
+            .unwrap();
+        assert_eq!(model.get_layout(), layout(5., 95.));
+        // At a limit, even an ineffective arrow is still the splitter's key.
+        for key in keys {
+            assert!(model.owns_scroll_key(key));
+        }
+        for key in [PageUp, PageDown, SpacePageUp, SpacePageDown] {
+            assert!(!model.owns_scroll_key(key));
+        }
+        disabled.set(true);
+        idle(&mut pair, ctx);
+        let model = pair.group.model_for_test();
+        let before = model.get_layout();
+        for key in keys {
+            assert!(!model.owns_scroll_key(key));
+        }
+        model.key(pair.divider.id(), &NamedKey::End, false).unwrap();
+        assert_eq!(model.get_layout(), before);
+    });
+}
+
+#[test]
 fn native_resize_publishes_constrained_range_and_keeps_splitter_identity_on_axis_change() {
     with_build_context(|ctx| {
         let mut pair = pair(ctx);

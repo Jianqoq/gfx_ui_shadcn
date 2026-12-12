@@ -6,7 +6,7 @@ use super::{
 use crate::{bindings::Bindings, data::Attributes, owner::Owner, theme::Theme};
 use gfx_ui::{
     Brush,
-    build::{BuildContext, Widget},
+    build::{BuildContext, Widget, WidgetEventBindings},
     elements::Rect,
     errors::Result,
     input::{ElementState, Key},
@@ -32,6 +32,8 @@ pub struct ResizableHandle {
     pub grip: Rect,
     #[default(None)]
     registration: Option<Registration>,
+    #[default(WidgetEventBindings::default())]
+    keyboard: WidgetEventBindings,
 }
 struct Registration {
     owner: Owner,
@@ -129,45 +131,7 @@ impl ResizableHandle {
                 ResizableOrientation::Vertical => SemanticOrientation::Horizontal,
             })
         });
-        let focused = part.focused.clone();
-        self.root.on_focused(ctx, move |event| {
-            focused.set_if_changed(event.event.focus_visible);
-            Ok(())
-        });
-        let focused = part.focused.clone();
-        self.root.on_blurred(ctx, move |_| {
-            focused.set_if_changed(false);
-            Ok(())
-        });
-        let weak = Rc::downgrade(&part);
-        install_pointer(ctx, self.root.as_mut(), true, move || {
-            weak.upgrade()?.group.borrow().upgrade()
-        });
-
-        let weak = Rc::downgrade(&part);
-        self.root.on_keyboard_input(ctx, move |event, modifiers| {
-            if event.event.state == ElementState::Pressed
-                && let Key::Named(key) = &event.event.logical_key
-                && let Some(part) = weak.upgrade()
-                && let Some(model) = part.group.borrow().upgrade()
-                && let Some(next) = model.key(part.id, key, modifiers.shift_key())?
-            {
-                event.request_focus_with_visibility(next, true);
-            }
-            Ok(())
-        });
-        let weak = Rc::downgrade(&part);
-        self.root.on_set_value_requested(ctx, move |event| {
-            let AutomationValue::Number(value) = event.event.value else {
-                anyhow::bail!("Resizable splitter needs a numeric value");
-            };
-            if let Some(part) = weak.upgrade()
-                && let Some(model) = part.group.borrow().upgrade()
-            {
-                model.accessibility_resize(part.id, value)?;
-            }
-            Ok(())
-        });
+        self.install_input(ctx, &part)?;
         part.semantics.set_value_settable(false);
 
         let attributes = AttributesPart::new(
@@ -191,6 +155,54 @@ impl ResizableHandle {
             attributes,
         });
         self.bind_theme(&Theme::default());
+        Ok(())
+    }
+
+    fn install_input(&mut self, ctx: &mut BuildContext, part: &Rc<HandlePart>) -> Result<()> {
+        let focused = part.focused.clone();
+        self.root.on_focused(ctx, move |event| {
+            focused.set_if_changed(event.event.focus_visible);
+            Ok(())
+        });
+        let focused = part.focused.clone();
+        self.root.on_blurred(ctx, move |_| {
+            focused.set_if_changed(false);
+            Ok(())
+        });
+        let id = part.id;
+        let weak = Rc::downgrade(part);
+        let group = move || weak.upgrade()?.group.borrow().upgrade();
+        install_pointer(ctx, self.root.as_mut(), true, group.clone());
+
+        // A raw keyboard handler ran before the caller could veto the resize and
+        // claimed every page key. Dispatch the default and scroll ownership separately.
+        let keyboard_group = group.clone();
+        ctx.replace_widget_event_bindings(self.root.as_ref(), &mut self.keyboard)?
+            .set_keyboard_default(move |event, modifiers| {
+                if event.event.state == ElementState::Pressed
+                    && let Key::Named(key) = &event.event.logical_key
+                    && let Some(model) = keyboard_group()
+                    && let Some(next) = model.key(id, key, modifiers.shift_key())?
+                {
+                    event.request_focus_with_visibility(next, true);
+                }
+                Ok(())
+            });
+        let scroll_group = group.clone();
+        ctx.on_scroll_key(id, move |event| {
+            Ok(event.event.focused == id
+                && scroll_group()
+                    .is_some_and(|model| model.owns_scroll_key(event.event.navigation)))
+        })?;
+        self.root.on_set_value_requested(ctx, move |event| {
+            let AutomationValue::Number(value) = event.event.value else {
+                anyhow::bail!("Resizable splitter needs a numeric value");
+            };
+            if let Some(model) = group() {
+                model.accessibility_resize(id, value)?;
+            }
+            Ok(())
+        });
         Ok(())
     }
 

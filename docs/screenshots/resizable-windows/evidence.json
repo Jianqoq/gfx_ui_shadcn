@@ -1,25 +1,38 @@
 {
   "chromium": "158.0.8127.108",
-  "renderer_revision": "6a02d9a69caabc735977262182554dea7464d21e",
-  "executable_sha256": "3dc2bb5b991a3445845691eabc8e4cfd1628d48b8824a3626aae746b89aafe79",
+  "renderer_revision": "a97cdef47e3af00b98ba6874ff6b0699f02f2b9a",
+  "executable_sha256": "3c44d8410b4505b6b717105149fdf840c603d973202009c8740c9015e5c8d60f",
+  "native_windows": 32,
   "source_sha256": {
     "upstream/base/resizable.tsx": "7971b48619d5e322ca95e29b2a2ff72eacb95b730d1fcbdead94511dae056e83",
     "reference/resizable.tsx": "dd285a4c33884b907c11c45597ea7344233c848207eecf9ed60046c83df75e30",
     "reference/capture-resizable-cursor.mjs": "98ed9872eabee1fc7004e5a1aecbacbc29fe23bba1e769a9de2dac8c5542fc83",
     "reference/resizable-deps/package-lock.json": "7163a53cd1770e51ce5bac7fe5f616c15c559b696790f5389ed5567ce2702e1b",
     "reference/resizable-deps/node_modules/react-resizable-panels/dist/react-resizable-panels.js": "80f2ca401daeb88a80225cee142fb7e43b65594cc66facbc22b7299457a7ca18",
-    "Cargo.lock": "2b14cb5cf2637ed3c210dd01b9a0577f7a6bddd62f77090719263c91d3c6d5af",
+    "Cargo.lock": "ef67150c4c0999980d439b6e1c1f1b82aed3fa0008b920d70c81c50a0babc8b9",
     "examples/resizable.rs": "c7deaa9a123adb34fc60f514eeff4913bad33dff539e6367b4c3a8f01413b8b4",
+    "src/resizable.rs": "a50942439a6ab5de06a7523e8b1cef80692d8ff1e3f9330857f3d5f1ef50b6b0",
+    "reference/capture-resizable.mjs": "9b2c9b5a8338fdd4f3db27d9f087c608f8df813a6d42cf13c23fc34a69cdeec7",
+    "tools/compare_resizable.py": "a7faf5167ad2083532cb6d1612b7df408b801cd39c304a60670fe182bbce461e",
+    "tools/compare_resizable_cursor.py": "7e851da04adf966475a614ff0175acc62cab41cb85e3642e5cd2b497ca88672e",
+    "examples/resizable/capture.rs": "1c9bdc6ab682c06b5824b7d093f4f148cdae2db02238bd2333b297c2532f02e8",
     "examples/resizable/cursor.rs": "06a4c2d2090daf432a13589fc9ba3af7ced49a01e5d1875402b12a4ad5b29f56",
-    "examples/resizable/scene.rs": "9e9003a23f36092c31a44821bc92f503bb3808fbc80fc7a8e84afa4182009f45",
-    "src/resizable/group.rs": "f54bad495bc1b2e3907907789f7d45f364e5cc5b0895eb40eb7a347438c77eca",
-    "src/resizable/model.rs": "ddb1014c4abaf5dbef8c5df42e6753931c4a74c2126d3cfb8b83c51697900ffa",
-    "src/resizable/model/resize.rs": "9fd040de5a531ae080bba8f53cdf0eb43b23cef5d6b16a146956adf6b0b7c7f2",
-    "tools/compare_resizable_cursor.py": "3e0d6e2086a53a0ebbd91722e692ed6d9d3273475b9322b9c3ae217849c809e1"
+    "examples/resizable/scene.rs": "e70d2ca721c6d52e3e178182bea0bad00d88c5f210a22274b412dd8cafb26120",
+    "src/resizable/geometry.rs": "f6086f6ba08d89e59144454bd6a16c056a263d312d0c92948b38a359d5e23bf0",
+    "src/resizable/group.rs": "d0d873dc57525c4bf23dd69326c405f1cacb3df0287cd9ddd7f2112fd89b5489",
+    "src/resizable/handle.rs": "73b778a0fb379ab147bf9a643b9c6720f126c9d55e2cb17f0bb7fdf9bc70c446",
+    "src/resizable/math.rs": "5c943a39ef6506ee0ef27a60696cde3bf53bd477c03cf71e5926ba5c140d3146",
+    "src/resizable/model/events.rs": "287f92c36fcf60d7a6fa43104b22ac3affc71d94829f971b628787104e809b50",
+    "src/resizable/model/parts.rs": "f724500c1a841637cb86a21b1cdf5bb9ea3a01b0677667a062e2157c88e2b9b9",
+    "src/resizable/model/resize.rs": "fc5a2093f3ea28551fea727dced37366601c60f64cbe92327be78f2e03b7f99d",
+    "src/resizable/model.rs": "c926b3eab577d60f0dad360b17541ed4cea5d11c98de7f06fc7090495b8b630e",
+    "src/resizable/panel.rs": "a43a9f0e99dee606a5ef40f41d2b531abca89282fd59ec10bd3b127477653714",
+    "src/resizable/tests.rs": "1416eecde008f968b12df42ae5536a19ace6bb0f515c7db2b22816655e712ba3",
+    "src/resizable/types.rs": "b774b90251c8cc876622a482264bbd275dfe1eb3de0005a820dcc4cc5d3b957e"
   },
   "browser_capture_sha256": {
     "browser-resizable-cursor.json": "6d34b4841a8cd08519ed37ab3ace2bccc3896433c3238b093613f3aa3f3e475d",
-    "browser-resizable.json": "bc3dbc812c48927180fe66dddf34e5d49820a7aecb4f2a8d9b8af946d547117e"
+    "browser-resizable.json": "bc244f07c1e22a416aef382b7d76ae08720d14297a16c71fac96847345664854"
   },
   "native_capture_sha256": {
     "native-resizable-cursor-nova-light-ltr-horizontal.json": "f3cf46f44a120f463ed644d858635274a7a4532223faca6d6445d75a1af35757",
@@ -38,22 +51,22 @@
     "native-resizable-cursor-vega-dark-ltr-vertical.json": "fd05de1429fd7f16389975910b10184c7b4778a7be299cf1f07d82fbf818c654",
     "native-resizable-cursor-vega-dark-rtl-horizontal.json": "3420fd448d048fb4e9087787e97d75e3ed9f89a12b8a463b48c41d41c2e2b30e",
     "native-resizable-cursor-vega-dark-ltr-horizontal-edges.json": "8ba900044510eb668811555fdb64e07d696ebcafcc23d1c912743e6432d94c8d",
-    "native-resizable-nova-light-ltr-horizontal.json": "038e99224978eefd23938d3b1834d64acffa4cb4a02364f14aa41a8b914df1f8",
-    "native-resizable-nova-light-ltr-vertical.json": "c5682a557689cbf34c7f763b38f0d2ad91b4c170908d414311b364d35c3cefae",
-    "native-resizable-nova-light-rtl-horizontal.json": "34159de71ff9c60455c5a89bbcf6374940908ef402c2c9e09b40daf1e6bd8b9d",
-    "native-resizable-nova-light-ltr-horizontal-edges.json": "a60d158c7aacf42df3172d0b162746cf8ede46195ffd73aade6bac2f17ddddc6",
-    "native-resizable-nova-dark-ltr-horizontal.json": "038e99224978eefd23938d3b1834d64acffa4cb4a02364f14aa41a8b914df1f8",
-    "native-resizable-nova-dark-ltr-vertical.json": "c5682a557689cbf34c7f763b38f0d2ad91b4c170908d414311b364d35c3cefae",
-    "native-resizable-nova-dark-rtl-horizontal.json": "34159de71ff9c60455c5a89bbcf6374940908ef402c2c9e09b40daf1e6bd8b9d",
-    "native-resizable-nova-dark-ltr-horizontal-edges.json": "a60d158c7aacf42df3172d0b162746cf8ede46195ffd73aade6bac2f17ddddc6",
-    "native-resizable-vega-light-ltr-horizontal.json": "038e99224978eefd23938d3b1834d64acffa4cb4a02364f14aa41a8b914df1f8",
-    "native-resizable-vega-light-ltr-vertical.json": "c5682a557689cbf34c7f763b38f0d2ad91b4c170908d414311b364d35c3cefae",
-    "native-resizable-vega-light-rtl-horizontal.json": "34159de71ff9c60455c5a89bbcf6374940908ef402c2c9e09b40daf1e6bd8b9d",
-    "native-resizable-vega-light-ltr-horizontal-edges.json": "a60d158c7aacf42df3172d0b162746cf8ede46195ffd73aade6bac2f17ddddc6",
-    "native-resizable-vega-dark-ltr-horizontal.json": "038e99224978eefd23938d3b1834d64acffa4cb4a02364f14aa41a8b914df1f8",
-    "native-resizable-vega-dark-ltr-vertical.json": "c5682a557689cbf34c7f763b38f0d2ad91b4c170908d414311b364d35c3cefae",
-    "native-resizable-vega-dark-rtl-horizontal.json": "34159de71ff9c60455c5a89bbcf6374940908ef402c2c9e09b40daf1e6bd8b9d",
-    "native-resizable-vega-dark-ltr-horizontal-edges.json": "a60d158c7aacf42df3172d0b162746cf8ede46195ffd73aade6bac2f17ddddc6"
+    "native-resizable-nova-light-ltr-horizontal.json": "577a61e8e7e8e3b6979e2448225e4103d5c8cba2aac5cf3265bb64dafa3d23df",
+    "native-resizable-nova-light-ltr-vertical.json": "63d962ee5dff7e4bfdeab43665530333fa004a296921a28d190f7e905843269f",
+    "native-resizable-nova-light-rtl-horizontal.json": "2a7f9fc88698cb4f627dd471f581710b3bd44755416a23f9f34aa948886820ac",
+    "native-resizable-nova-light-ltr-horizontal-edges.json": "e417aab528be44d77cb228e44227a4bd68f8d20d53a2e9e9405b17cd39ab9ba9",
+    "native-resizable-nova-dark-ltr-horizontal.json": "577a61e8e7e8e3b6979e2448225e4103d5c8cba2aac5cf3265bb64dafa3d23df",
+    "native-resizable-nova-dark-ltr-vertical.json": "63d962ee5dff7e4bfdeab43665530333fa004a296921a28d190f7e905843269f",
+    "native-resizable-nova-dark-rtl-horizontal.json": "2a7f9fc88698cb4f627dd471f581710b3bd44755416a23f9f34aa948886820ac",
+    "native-resizable-nova-dark-ltr-horizontal-edges.json": "e417aab528be44d77cb228e44227a4bd68f8d20d53a2e9e9405b17cd39ab9ba9",
+    "native-resizable-vega-light-ltr-horizontal.json": "577a61e8e7e8e3b6979e2448225e4103d5c8cba2aac5cf3265bb64dafa3d23df",
+    "native-resizable-vega-light-ltr-vertical.json": "63d962ee5dff7e4bfdeab43665530333fa004a296921a28d190f7e905843269f",
+    "native-resizable-vega-light-rtl-horizontal.json": "2a7f9fc88698cb4f627dd471f581710b3bd44755416a23f9f34aa948886820ac",
+    "native-resizable-vega-light-ltr-horizontal-edges.json": "e417aab528be44d77cb228e44227a4bd68f8d20d53a2e9e9405b17cd39ab9ba9",
+    "native-resizable-vega-dark-ltr-horizontal.json": "577a61e8e7e8e3b6979e2448225e4103d5c8cba2aac5cf3265bb64dafa3d23df",
+    "native-resizable-vega-dark-ltr-vertical.json": "63d962ee5dff7e4bfdeab43665530333fa004a296921a28d190f7e905843269f",
+    "native-resizable-vega-dark-rtl-horizontal.json": "2a7f9fc88698cb4f627dd471f581710b3bd44755416a23f9f34aa948886820ac",
+    "native-resizable-vega-dark-ltr-horizontal-edges.json": "e417aab528be44d77cb228e44227a4bd68f8d20d53a2e9e9405b17cd39ab9ba9"
   },
   "cursor_profiles": [
     {
@@ -793,25 +806,84 @@
       ]
     }
   ],
+  "keyboard_by_direction_and_axis": {
+    "ltr-horizontal": {
+      "focus_after_veto": "first",
+      "layout_after_veto": {
+        "last": 25.0,
+        "middle": 40.0,
+        "primary": 35.0
+      },
+      "parent_navigation": [
+        "PageDown",
+        "PageUp",
+        "SpacePageDown",
+        "SpacePageUp"
+      ],
+      "disabled_navigation": [
+        "Right",
+        "Home",
+        "End"
+      ]
+    },
+    "ltr-vertical": {
+      "focus_after_veto": "first",
+      "layout_after_veto": {
+        "last": 25.0,
+        "middle": 40.0,
+        "primary": 35.0
+      },
+      "parent_navigation": [
+        "PageDown",
+        "PageUp",
+        "SpacePageDown",
+        "SpacePageUp"
+      ],
+      "disabled_navigation": [
+        "Down",
+        "Home",
+        "End"
+      ]
+    },
+    "rtl-horizontal": {
+      "focus_after_veto": "first",
+      "layout_after_veto": {
+        "last": 25.0,
+        "middle": 40.0,
+        "primary": 35.0
+      },
+      "parent_navigation": [
+        "PageDown",
+        "PageUp",
+        "SpacePageDown",
+        "SpacePageUp"
+      ],
+      "disabled_navigation": [
+        "Right",
+        "Home",
+        "End"
+      ]
+    }
+  },
   "existing_layout_profiles": [
     {
       "scene": "nova-light-ltr-horizontal",
-      "states": 20,
-      "matched_bounds": 138,
+      "states": 24,
+      "matched_bounds": 166,
       "maximum_geometry_error_px": 0.009369,
       "maximum_range_error_percentage_points": 0.029
     },
     {
       "scene": "nova-light-ltr-vertical",
-      "states": 20,
-      "matched_bounds": 138,
+      "states": 24,
+      "matched_bounds": 166,
       "maximum_geometry_error_px": 0.0075,
       "maximum_range_error_percentage_points": 0.0
     },
     {
       "scene": "nova-light-rtl-horizontal",
-      "states": 18,
-      "matched_bounds": 124,
+      "states": 22,
+      "matched_bounds": 152,
       "maximum_geometry_error_px": 0.009369,
       "maximum_range_error_percentage_points": 0.0
     },
@@ -824,22 +896,22 @@
     },
     {
       "scene": "nova-dark-ltr-horizontal",
-      "states": 20,
-      "matched_bounds": 138,
+      "states": 24,
+      "matched_bounds": 166,
       "maximum_geometry_error_px": 0.009369,
       "maximum_range_error_percentage_points": 0.029
     },
     {
       "scene": "nova-dark-ltr-vertical",
-      "states": 20,
-      "matched_bounds": 138,
+      "states": 24,
+      "matched_bounds": 166,
       "maximum_geometry_error_px": 0.0075,
       "maximum_range_error_percentage_points": 0.0
     },
     {
       "scene": "nova-dark-rtl-horizontal",
-      "states": 18,
-      "matched_bounds": 124,
+      "states": 22,
+      "matched_bounds": 152,
       "maximum_geometry_error_px": 0.009369,
       "maximum_range_error_percentage_points": 0.0
     },
@@ -852,22 +924,22 @@
     },
     {
       "scene": "vega-light-ltr-horizontal",
-      "states": 20,
-      "matched_bounds": 138,
+      "states": 24,
+      "matched_bounds": 166,
       "maximum_geometry_error_px": 0.009369,
       "maximum_range_error_percentage_points": 0.029
     },
     {
       "scene": "vega-light-ltr-vertical",
-      "states": 20,
-      "matched_bounds": 138,
+      "states": 24,
+      "matched_bounds": 166,
       "maximum_geometry_error_px": 0.0075,
       "maximum_range_error_percentage_points": 0.0
     },
     {
       "scene": "vega-light-rtl-horizontal",
-      "states": 18,
-      "matched_bounds": 124,
+      "states": 22,
+      "matched_bounds": 152,
       "maximum_geometry_error_px": 0.009369,
       "maximum_range_error_percentage_points": 0.0
     },
@@ -880,22 +952,22 @@
     },
     {
       "scene": "vega-dark-ltr-horizontal",
-      "states": 20,
-      "matched_bounds": 138,
+      "states": 24,
+      "matched_bounds": 166,
       "maximum_geometry_error_px": 0.009369,
       "maximum_range_error_percentage_points": 0.029
     },
     {
       "scene": "vega-dark-ltr-vertical",
-      "states": 20,
-      "matched_bounds": 138,
+      "states": 24,
+      "matched_bounds": 166,
       "maximum_geometry_error_px": 0.0075,
       "maximum_range_error_percentage_points": 0.0
     },
     {
       "scene": "vega-dark-rtl-horizontal",
-      "states": 18,
-      "matched_bounds": 124,
+      "states": 22,
+      "matched_bounds": 152,
       "maximum_geometry_error_px": 0.009369,
       "maximum_range_error_percentage_points": 0.0
     },
@@ -911,8 +983,6 @@
     "pairs": 16,
     "maximum_color_channel_delta": 0
   },
-  "compiled_from_shadcn": "4c00f27f95d4f2119e649b396aad5365441fe9aa",
-  "native_windows": 32,
   "samples": {
     "browser-resizable-nova-light-horizontal-tab.png": "d0de90ca7ab4badd29307c08e998e7b963ae74d86ed18cdba3684416ee222f8d",
     "native-resizable-nova-light-horizontal-tab.png": "8f36e8f2b48a72f3d8a94241130f2b54d74ad2279915348759393f9658e19339"

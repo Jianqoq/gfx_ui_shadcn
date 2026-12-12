@@ -1942,7 +1942,8 @@ and Motion acceptance.
 
 The three native parts now support constrained pane weights, explicit or implicit
 splitter targets, horizontal and vertical input, collapse, keyboard navigation,
-semantic range control, and stable-ID layout restoration. See
+semantic range control, and stable-ID layout restoration. Splitter defaults
+respect cancelled key presses and leave paging to the containing viewport. See
 [Resizable](resizable.md) for the Windows and browser evidence and open gates.
 
 

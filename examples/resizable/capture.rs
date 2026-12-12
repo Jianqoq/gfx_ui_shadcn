@@ -112,6 +112,21 @@ async fn exercise(ui: &UiAutomation, case: &Case, phases: &mut Vec<Value>) -> an
     }
     key(ui, NamedKey::Tab).await?;
     record(ui, phases, case, "tab").await?;
+    key(ui, NamedKey::PageDown).await?;
+    key(ui, NamedKey::PageUp).await?;
+    key(ui, NamedKey::Space).await?;
+    ui.set_modifiers(ModifiersState::SHIFT).await?;
+    key(ui, NamedKey::Space).await?;
+    record(ui, phases, case, "parent-navigation").await?;
+    for (phase, input) in [
+        ("veto-end", NamedKey::End),
+        ("veto-enter", NamedKey::Enter),
+        ("veto-f6", NamedKey::F6),
+    ] {
+        key(ui, input).await?;
+        record(ui, phases, case, phase).await?;
+    }
+    ui.set_modifiers(ModifiersState::empty()).await?;
     key(
         ui,
         if vertical {
@@ -165,6 +180,8 @@ async fn exercise(ui: &UiAutomation, case: &Case, phases: &mut Vec<Value>) -> an
     ui.invoke_command("resizable.disable").await?;
     ui.wait_until_idle(Duration::from_secs(5)).await?;
     key(ui, axis_key).await?;
+    key(ui, NamedKey::Home).await?;
+    key(ui, NamedKey::End).await?;
     record(ui, phases, case, "disabled").await?;
     ui.invoke_command("resizable.enable").await?;
     ui.invoke_command("resizable.remove").await?;

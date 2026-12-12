@@ -23,7 +23,7 @@ def compare_scene(browser, native, scene):
     previous_events = 0
     for web, own in zip(browser, native, strict=True):
         phase = web["phase"]
-        for field in ("phase", "focus", "layout", "events", "primary", "collapsed"):
+        for field in ("phase", "focus", "layout", "events", "primary", "collapsed", "scrollKeys"):
             assert web[field] == own[field], (scene, phase, field, web[field], own[field])
         expected = {n["id"]: n for n in web["nodes"]}
         grip = expected.get("first", {}).get("grip")
@@ -54,6 +54,7 @@ def compare_scene(browser, native, scene):
         rows.append({
             "phase": phase, "focus": own["focus"], "layout": own["layout"],
             "events": own["events"][previous_events:],
+            "scrollKeys": own["scrollKeys"],
         })
         previous_events = len(own["events"])
     return {

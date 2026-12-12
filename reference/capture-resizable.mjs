@@ -61,6 +61,22 @@ async function exercise(page, input) {
   const rtl = input.direction === "rtl"
   const at = id => page.getByTestId(id)
   const key = value => page.keyboard.press(value)
+  await page.evaluate(() => {
+    const keys = window.resizable.scrollKeys = []
+    document.addEventListener("keydown", event => {
+      if (event.target.id === "first" && event.shiftKey && ["End", "Enter", "F6"].includes(event.key)) {
+        event.preventDefault()
+      }
+    }, true)
+    // Observe the navigation that reaches the containing viewport after the separator.
+    document.addEventListener("keydown", event => {
+      if (event.defaultPrevented || !event.target.matches("[data-separator]")) return
+      if (event.key === " ") keys.push(event.shiftKey ? "SpacePageUp" : "SpacePageDown")
+      else if (/^(Arrow(Left|Right|Up|Down)|PageUp|PageDown|Home|End)$/.test(event.key)) {
+        keys.push(event.key.replace(/^Arrow/, ""))
+      }
+    })
+  })
   async function record(phase, capture = false) {
     // ResizeObserver and imperative layout publication both settle within these two frames.
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
@@ -84,7 +100,8 @@ async function exercise(page, input) {
         }
       })
       const { group, primary, events } = window.resizable
-      return { nodes, layout: group.current.getLayout(), primary: primary.current.getSize(),
+      return { nodes, scrollKeys: window.resizable.scrollKeys.splice(0),
+        layout: group.current.getLayout(), primary: primary.current.getSize(),
         collapsed: primary.current.isCollapsed(), focus: document.activeElement?.dataset.testid ?? null, events: [...events] }
     })
     phases.push({ phase, ...snapshot })
@@ -122,6 +139,12 @@ async function exercise(page, input) {
   }
   await key("Tab")
   await record("tab", standard)
+  for (const event of ["PageDown", "PageUp", "Space", "Shift+Space"]) await key(event)
+  await record("parent-navigation")
+  for (const event of ["End", "Enter", "F6"]) {
+    await key("Shift+" + event)
+    await record("veto-" + event.toLowerCase())
+  }
   await key(vertical ? "ArrowRight" : "ArrowDown")
   await record("cross-arrow")
   await key(vertical ? "ArrowDown" : "ArrowRight")
@@ -158,7 +181,10 @@ async function exercise(page, input) {
   await page.evaluate(rtl => window.resizable.group.current.setLayout(rtl ? { last: 30, middle: 20, primary: 50 } : { primary: 50, middle: 20, last: 30 }), rtl)
   await record("imperative-layout")
   await command("setDisabled", true)
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
   await key(vertical ? "ArrowDown" : "ArrowRight")
+  await key("Home")
+  await key("End")
   await record("disabled")
   await command("setDisabled", false)
   await command("setMiddle", false)
