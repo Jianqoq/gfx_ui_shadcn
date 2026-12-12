@@ -10,10 +10,12 @@ source. The current renderer was tested with Nova and Vega in both light and dar
   and localized decimal, percent, currency, unit and notation output.
 - The comparison matched 3,572 layout rectangles within 0.014 logical px and 1,536 localized
   text readings. All 16 overlap frames were pixel-identical and all 32 pointer targets matched.
-- Four more native windows verified 64 Windows UI Automation control states. Names, readable value,
-  finite ranges and owner identity stayed correct across live updates.
+- Four more native windows originally verified 64 Windows UI Automation control states.
+  The [formatter and override follow-up](progress-accessibility.md#formatting-and-overrides)
+  extends that comparison to 96 states. Names, readable values, finite ranges and owner identity
+  stayed correct across live updates.
 
-The [current acceptance receipt](screenshots/progress-windows/evidence.json) binds the native
+The [original desktop acceptance receipt](screenshots/progress-windows/evidence.json) binds the native
 executables, pinned browser fixtures and source files. The [native screenshot](screenshots/progress-windows/native-progress-parts-nova-light-updated.png)
 shows the authored, nested and RTL examples. The comparison scripts and earlier source captures
 below retain their original scope.

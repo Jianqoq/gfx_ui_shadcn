@@ -15,8 +15,8 @@ use gfx_ui_shadcn::{
     },
     layout_direction::{LayoutDirection, LayoutDirectionProvider},
     progress::{
-        Progress, ProgressIndicator, ProgressLabel, ProgressProps, ProgressTrack, ProgressValue,
-        ProgressValueProps,
+        Progress, ProgressAriaFormatter, ProgressIndicator, ProgressLabel, ProgressProps,
+        ProgressTrack, ProgressValue, ProgressValueProps,
     },
     style::Style,
     theme::{FONT_FAMILY, FONT_INTER, Mode, Theme},
@@ -42,9 +42,9 @@ impl Case {
         theme: &Theme,
         input: &StateCell<Option<f64>>,
         label: &str,
+        props: ProgressProps<'_>,
     ) -> anyhow::Result<()> {
-        self.progress
-            .configure(ctx, theme, input, ProgressProps::default())?;
+        self.progress.configure(ctx, theme, input, props)?;
         self.label.configure(ctx, theme)?;
         self.label_text.text(label.to_owned());
         self.value
@@ -142,12 +142,26 @@ impl WidgetInit for Scene {
             .inset_top(px(24.));
         let input = StateCell::new(Some(40.));
         let phase = StateCell::new(0usize);
-        self.basic.configure(ctx, &theme, &input, "Transfer")?;
-        self.extra
-            .base
-            .configure(ctx, &theme, &input, "Empty authored track")?;
+        let describe: ProgressAriaFormatter = Rc::new(|text, value| match value {
+            Some(_) => format!("Loaded {text}"),
+            None => "Waiting".into(),
+        });
+        self.basic
+            .configure(ctx, &theme, &input, "Transfer", Default::default())?;
+        self.extra.base.configure(
+            ctx,
+            &theme,
+            &input,
+            "Empty authored track",
+            ProgressProps {
+                aria_formatter: Some(describe.clone()),
+                value_text: Some("Queued"),
+                ..Default::default()
+            },
+        )?;
         self.extra.extra.configure(ctx, &theme)?;
-        self.custom.configure(ctx, &theme, &input, "Objects")?;
+        self.custom
+            .configure(ctx, &theme, &input, "Objects", Default::default())?;
         self.custom.value.configure(
             ctx,
             &theme,
@@ -158,18 +172,31 @@ impl WidgetInit for Scene {
                 ..Default::default()
             },
         )?;
-        self.nested.base.configure(ctx, &theme, &input, "Outer")?;
         self.nested
-            .inner
-            .configure(ctx, &theme, &StateCell::new(Some(25.)), "Inner")?;
+            .base
+            .configure(ctx, &theme, &input, "Outer", Default::default())?;
+        self.nested.inner.configure(
+            ctx,
+            &theme,
+            &StateCell::new(Some(25.)),
+            "Inner",
+            Default::default(),
+        )?;
         self.nested.inner.width(pct(100.));
         self.rtl
             .root
-            .configure(ctx, &theme, &input, "RTL transfer")?;
+            .configure(ctx, &theme, &input, "RTL transfer", Default::default())?;
         self.rtl.configure(ctx, LayoutDirection::Rtl)?;
-        self.padded
-            .base
-            .configure(ctx, &theme, &input, "Inherited height")?;
+        self.padded.base.configure(
+            ctx,
+            &theme,
+            &input,
+            "Inherited height",
+            ProgressProps {
+                aria_formatter: Some(describe),
+                ..Default::default()
+            },
+        )?;
         self.padded
             .parent
             .display(gfx_ui::lib::taffy::Display::Block)

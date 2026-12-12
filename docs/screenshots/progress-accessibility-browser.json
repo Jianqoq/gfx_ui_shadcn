@@ -2,14 +2,14 @@
   "browser": "158.0.8127.108",
   "sources": {
     "upstream/base/progress.tsx": "00afc4c7f319f5f5e78c5e294250abc656e2f7e2839821b9e086555fbd91cd76",
-    "reference/progress-parts.tsx": "754acbfb4b8329163f3c1e459ea9b52edbd7112c9ddae5d0d0024802e41b62e7",
+    "reference/progress-parts.tsx": "bfa2edccf3cd825c80bb8a24a6276fa04bdaefc2cbb0cfab451c118d0b9a00f3",
     "reference/progress-parts.html": "def9c066e686de62caea6e5d7bcc3145aa529b61feb93256184becac175f04aa",
-    "reference/capture-progress-accessibility.mjs": "b775f4cb23b8fd22726b46343e780fb54d8402d1c1effeb234c5be3667c38a0f",
+    "reference/capture-progress-accessibility.mjs": "af01b76a8b4571107d8a80a633d70312c41e73aa1ea44ffc9aaa52885f6b5ea1",
     "reference/generated/nova/progress.tsx": "3f0a6cd19323ede38d0e4658298273debc21b62e4c34489d7abd3888646567f8",
     "reference/generated/vega/progress.tsx": "0821df0a4f31af43e9923b869a4a529a7df403ab3e5fc060699a8cd234f000e9",
     "reference/node_modules/@base-ui/react/progress/root/ProgressRoot.mjs": "a47018fb4293a3e55b661e369b9aa4ea23021c76c9e5cd9e72f41be26c540c26",
     "reference/node_modules/@base-ui/react/progress/label/ProgressLabel.mjs": "c5464c48c1199dc21b577101817f5c36538f0b115b251f82f72a10962dd6cb17",
-    "tools/capture_progress_uia.ps1": "81b5f4b920a2a9a462e47e716157bb0f1076bf91c8eb3e07a20f23a9762e5554"
+    "tools/capture_progress_uia.ps1": "49770fba8fedc166a7989254cc7762649cc6c63b230abc9b242ea0e51f19a379"
   },
   "profiles": [
     {
@@ -54,8 +54,36 @@
               "axValueText": "",
               "min": 0,
               "max": 100
+            },
+            {
+              "id": "extra",
+              "name": "Empty authored track",
+              "value": 40,
+              "valueText": "Queued",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
+            },
+            {
+              "id": "padded",
+              "name": "Inherited height",
+              "value": 40,
+              "valueText": "Loaded 40%",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
             }
-          ]
+          ],
+          "formatters": {
+            "extra": {
+              "text": "40%",
+              "raw": "40"
+            },
+            "padded": {
+              "text": "40%",
+              "raw": "40"
+            }
+          }
         },
         {
           "phase": "updated",
@@ -95,8 +123,36 @@
               "axValueText": "",
               "min": 0,
               "max": 100
+            },
+            {
+              "id": "extra",
+              "name": "Empty authored track",
+              "value": 80,
+              "valueText": "Queued",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
+            },
+            {
+              "id": "padded",
+              "name": "Inherited height",
+              "value": 80,
+              "valueText": "Loaded 80%",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
             }
-          ]
+          ],
+          "formatters": {
+            "extra": {
+              "text": "80%",
+              "raw": "80"
+            },
+            "padded": {
+              "text": "80%",
+              "raw": "80"
+            }
+          }
         },
         {
           "phase": "indeterminate",
@@ -136,8 +192,36 @@
               "axValueText": "",
               "min": 0,
               "max": 100
+            },
+            {
+              "id": "extra",
+              "name": "Empty authored track",
+              "value": null,
+              "valueText": "Queued",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
+            },
+            {
+              "id": "padded",
+              "name": "Inherited height",
+              "value": null,
+              "valueText": "Waiting",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
             }
-          ]
+          ],
+          "formatters": {
+            "extra": {
+              "text": "",
+              "raw": null
+            },
+            "padded": {
+              "text": "",
+              "raw": null
+            }
+          }
         },
         {
           "phase": "negative-zero",
@@ -177,8 +261,36 @@
               "axValueText": "",
               "min": 0,
               "max": 100
+            },
+            {
+              "id": "extra",
+              "name": "Empty authored track",
+              "value": 0,
+              "valueText": "Queued",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
+            },
+            {
+              "id": "padded",
+              "name": "Inherited height",
+              "value": 0,
+              "valueText": "Loaded -0%",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
             }
-          ]
+          ],
+          "formatters": {
+            "extra": {
+              "text": "-0%",
+              "raw": "-0"
+            },
+            "padded": {
+              "text": "-0%",
+              "raw": "-0"
+            }
+          }
         }
       ]
     },
@@ -224,8 +336,36 @@
               "axValueText": "",
               "min": 0,
               "max": 100
+            },
+            {
+              "id": "extra",
+              "name": "Empty authored track",
+              "value": 40,
+              "valueText": "Queued",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
+            },
+            {
+              "id": "padded",
+              "name": "Inherited height",
+              "value": 40,
+              "valueText": "Loaded 40%",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
             }
-          ]
+          ],
+          "formatters": {
+            "extra": {
+              "text": "40%",
+              "raw": "40"
+            },
+            "padded": {
+              "text": "40%",
+              "raw": "40"
+            }
+          }
         },
         {
           "phase": "updated",
@@ -265,8 +405,36 @@
               "axValueText": "",
               "min": 0,
               "max": 100
+            },
+            {
+              "id": "extra",
+              "name": "Empty authored track",
+              "value": 80,
+              "valueText": "Queued",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
+            },
+            {
+              "id": "padded",
+              "name": "Inherited height",
+              "value": 80,
+              "valueText": "Loaded 80%",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
             }
-          ]
+          ],
+          "formatters": {
+            "extra": {
+              "text": "80%",
+              "raw": "80"
+            },
+            "padded": {
+              "text": "80%",
+              "raw": "80"
+            }
+          }
         },
         {
           "phase": "indeterminate",
@@ -306,8 +474,36 @@
               "axValueText": "",
               "min": 0,
               "max": 100
+            },
+            {
+              "id": "extra",
+              "name": "Empty authored track",
+              "value": null,
+              "valueText": "Queued",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
+            },
+            {
+              "id": "padded",
+              "name": "Inherited height",
+              "value": null,
+              "valueText": "Waiting",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
             }
-          ]
+          ],
+          "formatters": {
+            "extra": {
+              "text": "",
+              "raw": null
+            },
+            "padded": {
+              "text": "",
+              "raw": null
+            }
+          }
         },
         {
           "phase": "negative-zero",
@@ -347,8 +543,36 @@
               "axValueText": "",
               "min": 0,
               "max": 100
+            },
+            {
+              "id": "extra",
+              "name": "Empty authored track",
+              "value": 0,
+              "valueText": "Queued",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
+            },
+            {
+              "id": "padded",
+              "name": "Inherited height",
+              "value": 0,
+              "valueText": "Loaded -0%",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
             }
-          ]
+          ],
+          "formatters": {
+            "extra": {
+              "text": "-0%",
+              "raw": "-0"
+            },
+            "padded": {
+              "text": "-0%",
+              "raw": "-0"
+            }
+          }
         }
       ]
     },
@@ -394,8 +618,36 @@
               "axValueText": "",
               "min": 0,
               "max": 100
+            },
+            {
+              "id": "extra",
+              "name": "Empty authored track",
+              "value": 40,
+              "valueText": "Queued",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
+            },
+            {
+              "id": "padded",
+              "name": "Inherited height",
+              "value": 40,
+              "valueText": "Loaded 40%",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
             }
-          ]
+          ],
+          "formatters": {
+            "extra": {
+              "text": "40%",
+              "raw": "40"
+            },
+            "padded": {
+              "text": "40%",
+              "raw": "40"
+            }
+          }
         },
         {
           "phase": "updated",
@@ -435,8 +687,36 @@
               "axValueText": "",
               "min": 0,
               "max": 100
+            },
+            {
+              "id": "extra",
+              "name": "Empty authored track",
+              "value": 80,
+              "valueText": "Queued",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
+            },
+            {
+              "id": "padded",
+              "name": "Inherited height",
+              "value": 80,
+              "valueText": "Loaded 80%",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
             }
-          ]
+          ],
+          "formatters": {
+            "extra": {
+              "text": "80%",
+              "raw": "80"
+            },
+            "padded": {
+              "text": "80%",
+              "raw": "80"
+            }
+          }
         },
         {
           "phase": "indeterminate",
@@ -476,8 +756,36 @@
               "axValueText": "",
               "min": 0,
               "max": 100
+            },
+            {
+              "id": "extra",
+              "name": "Empty authored track",
+              "value": null,
+              "valueText": "Queued",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
+            },
+            {
+              "id": "padded",
+              "name": "Inherited height",
+              "value": null,
+              "valueText": "Waiting",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
             }
-          ]
+          ],
+          "formatters": {
+            "extra": {
+              "text": "",
+              "raw": null
+            },
+            "padded": {
+              "text": "",
+              "raw": null
+            }
+          }
         },
         {
           "phase": "negative-zero",
@@ -517,8 +825,36 @@
               "axValueText": "",
               "min": 0,
               "max": 100
+            },
+            {
+              "id": "extra",
+              "name": "Empty authored track",
+              "value": 0,
+              "valueText": "Queued",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
+            },
+            {
+              "id": "padded",
+              "name": "Inherited height",
+              "value": 0,
+              "valueText": "Loaded -0%",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
             }
-          ]
+          ],
+          "formatters": {
+            "extra": {
+              "text": "-0%",
+              "raw": "-0"
+            },
+            "padded": {
+              "text": "-0%",
+              "raw": "-0"
+            }
+          }
         }
       ]
     },
@@ -564,8 +900,36 @@
               "axValueText": "",
               "min": 0,
               "max": 100
+            },
+            {
+              "id": "extra",
+              "name": "Empty authored track",
+              "value": 40,
+              "valueText": "Queued",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
+            },
+            {
+              "id": "padded",
+              "name": "Inherited height",
+              "value": 40,
+              "valueText": "Loaded 40%",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
             }
-          ]
+          ],
+          "formatters": {
+            "extra": {
+              "text": "40%",
+              "raw": "40"
+            },
+            "padded": {
+              "text": "40%",
+              "raw": "40"
+            }
+          }
         },
         {
           "phase": "updated",
@@ -605,8 +969,36 @@
               "axValueText": "",
               "min": 0,
               "max": 100
+            },
+            {
+              "id": "extra",
+              "name": "Empty authored track",
+              "value": 80,
+              "valueText": "Queued",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
+            },
+            {
+              "id": "padded",
+              "name": "Inherited height",
+              "value": 80,
+              "valueText": "Loaded 80%",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
             }
-          ]
+          ],
+          "formatters": {
+            "extra": {
+              "text": "80%",
+              "raw": "80"
+            },
+            "padded": {
+              "text": "80%",
+              "raw": "80"
+            }
+          }
         },
         {
           "phase": "indeterminate",
@@ -646,8 +1038,36 @@
               "axValueText": "",
               "min": 0,
               "max": 100
+            },
+            {
+              "id": "extra",
+              "name": "Empty authored track",
+              "value": null,
+              "valueText": "Queued",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
+            },
+            {
+              "id": "padded",
+              "name": "Inherited height",
+              "value": null,
+              "valueText": "Waiting",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
             }
-          ]
+          ],
+          "formatters": {
+            "extra": {
+              "text": "",
+              "raw": null
+            },
+            "padded": {
+              "text": "",
+              "raw": null
+            }
+          }
         },
         {
           "phase": "negative-zero",
@@ -687,8 +1107,36 @@
               "axValueText": "",
               "min": 0,
               "max": 100
+            },
+            {
+              "id": "extra",
+              "name": "Empty authored track",
+              "value": 0,
+              "valueText": "Queued",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
+            },
+            {
+              "id": "padded",
+              "name": "Inherited height",
+              "value": 0,
+              "valueText": "Loaded -0%",
+              "axValueText": "",
+              "min": 0,
+              "max": 100
             }
-          ]
+          ],
+          "formatters": {
+            "extra": {
+              "text": "-0%",
+              "raw": "-0"
+            },
+            "padded": {
+              "text": "-0%",
+              "raw": "-0"
+            }
+          }
         }
       ]
     }
@@ -696,63 +1144,335 @@
   "windowsUiAutomation": [
     {
       "phase": "initial",
-      "name": "Transfer",
-      "role": "ControlType.ProgressBar",
-      "focusable": false,
-      "enabled": true,
-      "text": "40%",
-      "textReadOnly": true,
-      "value": 40,
-      "min": 0,
-      "max": 100,
-      "rangeReadOnly": true,
-      "hasRange": true,
-      "runtimeId": "42,4197408,4,6,8,4"
+      "controls": [
+        {
+          "name": "Transfer",
+          "role": "ControlType.ProgressBar",
+          "focusable": false,
+          "enabled": true,
+          "text": "40%",
+          "textReadOnly": true,
+          "value": 40,
+          "min": 0,
+          "max": 100,
+          "rangeReadOnly": true,
+          "hasRange": true,
+          "runtimeId": "42,8259848,4,6,8,4"
+        },
+        {
+          "name": "Objects",
+          "role": "ControlType.ProgressBar",
+          "focusable": false,
+          "enabled": true,
+          "text": "40%",
+          "textReadOnly": true,
+          "value": 40,
+          "min": 0,
+          "max": 100,
+          "rangeReadOnly": true,
+          "hasRange": true,
+          "runtimeId": "42,8259848,4,6,8,8"
+        },
+        {
+          "name": "RTL transfer",
+          "role": "ControlType.ProgressBar",
+          "focusable": false,
+          "enabled": true,
+          "text": "40%",
+          "textReadOnly": true,
+          "value": 40,
+          "min": 0,
+          "max": 100,
+          "rangeReadOnly": true,
+          "hasRange": true,
+          "runtimeId": "42,8259848,4,6,8,14"
+        },
+        {
+          "name": "Empty authored track",
+          "role": "ControlType.ProgressBar",
+          "focusable": false,
+          "enabled": true,
+          "text": "Queued",
+          "textReadOnly": true,
+          "value": 40,
+          "min": 0,
+          "max": 100,
+          "rangeReadOnly": true,
+          "hasRange": true,
+          "runtimeId": "42,8259848,4,6,8,6"
+        },
+        {
+          "name": "Inherited height",
+          "role": "ControlType.ProgressBar",
+          "focusable": false,
+          "enabled": true,
+          "text": "Loaded 40%",
+          "textReadOnly": true,
+          "value": 40,
+          "min": 0,
+          "max": 100,
+          "rangeReadOnly": true,
+          "hasRange": true,
+          "runtimeId": "42,8259848,4,6,8,16"
+        }
+      ],
+      "availableNames": [
+        "Empty authored track",
+        "Inherited height",
+        "Objects",
+        "Outer",
+        "RTL transfer",
+        "Transfer"
+      ]
     },
     {
       "phase": "updated",
-      "name": "Transfer",
-      "role": "ControlType.ProgressBar",
-      "focusable": false,
-      "enabled": true,
-      "text": "80%",
-      "textReadOnly": true,
-      "value": 80,
-      "min": 0,
-      "max": 100,
-      "rangeReadOnly": true,
-      "hasRange": true,
-      "runtimeId": "42,4197408,4,6,8,4"
+      "controls": [
+        {
+          "name": "Transfer",
+          "role": "ControlType.ProgressBar",
+          "focusable": false,
+          "enabled": true,
+          "text": "80%",
+          "textReadOnly": true,
+          "value": 80,
+          "min": 0,
+          "max": 100,
+          "rangeReadOnly": true,
+          "hasRange": true,
+          "runtimeId": "42,8259848,4,6,8,4"
+        },
+        {
+          "name": "Objects",
+          "role": "ControlType.ProgressBar",
+          "focusable": false,
+          "enabled": true,
+          "text": "80%",
+          "textReadOnly": true,
+          "value": 80,
+          "min": 0,
+          "max": 100,
+          "rangeReadOnly": true,
+          "hasRange": true,
+          "runtimeId": "42,8259848,4,6,8,8"
+        },
+        {
+          "name": "RTL transfer",
+          "role": "ControlType.ProgressBar",
+          "focusable": false,
+          "enabled": true,
+          "text": "80%",
+          "textReadOnly": true,
+          "value": 80,
+          "min": 0,
+          "max": 100,
+          "rangeReadOnly": true,
+          "hasRange": true,
+          "runtimeId": "42,8259848,4,6,8,14"
+        },
+        {
+          "name": "Empty authored track",
+          "role": "ControlType.ProgressBar",
+          "focusable": false,
+          "enabled": true,
+          "text": "Queued",
+          "textReadOnly": true,
+          "value": 80,
+          "min": 0,
+          "max": 100,
+          "rangeReadOnly": true,
+          "hasRange": true,
+          "runtimeId": "42,8259848,4,6,8,6"
+        },
+        {
+          "name": "Inherited height",
+          "role": "ControlType.ProgressBar",
+          "focusable": false,
+          "enabled": true,
+          "text": "Loaded 80%",
+          "textReadOnly": true,
+          "value": 80,
+          "min": 0,
+          "max": 100,
+          "rangeReadOnly": true,
+          "hasRange": true,
+          "runtimeId": "42,8259848,4,6,8,16"
+        }
+      ],
+      "availableNames": [
+        "Empty authored track",
+        "Inherited height",
+        "Objects",
+        "Outer",
+        "RTL transfer",
+        "Transfer"
+      ]
     },
     {
       "phase": "indeterminate",
-      "name": "Transfer",
-      "role": "ControlType.ProgressBar",
-      "focusable": false,
-      "enabled": true,
-      "text": "indeterminate progress",
-      "textReadOnly": true,
-      "value": 0,
-      "min": 0,
-      "max": 100,
-      "rangeReadOnly": true,
-      "hasRange": true,
-      "runtimeId": "42,4197408,4,6,8,4"
+      "controls": [
+        {
+          "name": "Transfer",
+          "role": "ControlType.ProgressBar",
+          "focusable": false,
+          "enabled": true,
+          "text": "indeterminate progress",
+          "textReadOnly": true,
+          "value": 0,
+          "min": 0,
+          "max": 100,
+          "rangeReadOnly": true,
+          "hasRange": true,
+          "runtimeId": "42,8259848,4,6,8,4"
+        },
+        {
+          "name": "Objects",
+          "role": "ControlType.ProgressBar",
+          "focusable": false,
+          "enabled": true,
+          "text": "indeterminate progress",
+          "textReadOnly": true,
+          "value": 0,
+          "min": 0,
+          "max": 100,
+          "rangeReadOnly": true,
+          "hasRange": true,
+          "runtimeId": "42,8259848,4,6,8,8"
+        },
+        {
+          "name": "RTL transfer",
+          "role": "ControlType.ProgressBar",
+          "focusable": false,
+          "enabled": true,
+          "text": "indeterminate progress",
+          "textReadOnly": true,
+          "value": 0,
+          "min": 0,
+          "max": 100,
+          "rangeReadOnly": true,
+          "hasRange": true,
+          "runtimeId": "42,8259848,4,6,8,14"
+        },
+        {
+          "name": "Empty authored track",
+          "role": "ControlType.ProgressBar",
+          "focusable": false,
+          "enabled": true,
+          "text": "Queued",
+          "textReadOnly": true,
+          "value": 0,
+          "min": 0,
+          "max": 100,
+          "rangeReadOnly": true,
+          "hasRange": true,
+          "runtimeId": "42,8259848,4,6,8,6"
+        },
+        {
+          "name": "Inherited height",
+          "role": "ControlType.ProgressBar",
+          "focusable": false,
+          "enabled": true,
+          "text": "Waiting",
+          "textReadOnly": true,
+          "value": 0,
+          "min": 0,
+          "max": 100,
+          "rangeReadOnly": true,
+          "hasRange": true,
+          "runtimeId": "42,8259848,4,6,8,16"
+        }
+      ],
+      "availableNames": [
+        "Empty authored track",
+        "Inherited height",
+        "Objects",
+        "Outer",
+        "RTL transfer",
+        "Transfer"
+      ]
     },
     {
       "phase": "negative-zero",
-      "name": "Transfer",
-      "role": "ControlType.ProgressBar",
-      "focusable": false,
-      "enabled": true,
-      "text": "-0%",
-      "textReadOnly": true,
-      "value": 0,
-      "min": 0,
-      "max": 100,
-      "rangeReadOnly": true,
-      "hasRange": true,
-      "runtimeId": "42,4197408,4,6,8,4"
+      "controls": [
+        {
+          "name": "Transfer",
+          "role": "ControlType.ProgressBar",
+          "focusable": false,
+          "enabled": true,
+          "text": "-0%",
+          "textReadOnly": true,
+          "value": 0,
+          "min": 0,
+          "max": 100,
+          "rangeReadOnly": true,
+          "hasRange": true,
+          "runtimeId": "42,8259848,4,6,8,4"
+        },
+        {
+          "name": "Objects",
+          "role": "ControlType.ProgressBar",
+          "focusable": false,
+          "enabled": true,
+          "text": "-0%",
+          "textReadOnly": true,
+          "value": 0,
+          "min": 0,
+          "max": 100,
+          "rangeReadOnly": true,
+          "hasRange": true,
+          "runtimeId": "42,8259848,4,6,8,8"
+        },
+        {
+          "name": "RTL transfer",
+          "role": "ControlType.ProgressBar",
+          "focusable": false,
+          "enabled": true,
+          "text": "-0%",
+          "textReadOnly": true,
+          "value": 0,
+          "min": 0,
+          "max": 100,
+          "rangeReadOnly": true,
+          "hasRange": true,
+          "runtimeId": "42,8259848,4,6,8,14"
+        },
+        {
+          "name": "Empty authored track",
+          "role": "ControlType.ProgressBar",
+          "focusable": false,
+          "enabled": true,
+          "text": "Queued",
+          "textReadOnly": true,
+          "value": 0,
+          "min": 0,
+          "max": 100,
+          "rangeReadOnly": true,
+          "hasRange": true,
+          "runtimeId": "42,8259848,4,6,8,6"
+        },
+        {
+          "name": "Inherited height",
+          "role": "ControlType.ProgressBar",
+          "focusable": false,
+          "enabled": true,
+          "text": "Loaded -0%",
+          "textReadOnly": true,
+          "value": 0,
+          "min": 0,
+          "max": 100,
+          "rangeReadOnly": true,
+          "hasRange": true,
+          "runtimeId": "42,8259848,4,6,8,16"
+        }
+      ],
+      "availableNames": [
+        "Empty authored track",
+        "Inherited height",
+        "Objects",
+        "Outer",
+        "RTL transfer",
+        "Transfer"
+      ]
     }
   ]
 }

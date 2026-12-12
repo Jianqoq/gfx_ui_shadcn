@@ -2,7 +2,8 @@
 param(
     [Parameter(Mandatory = $true, ParameterSetName = 'Native')][string]$Executable,
     [Parameter(Mandatory = $true, ParameterSetName = 'Native')][string]$Output,
-    [Parameter(Mandatory = $true, ParameterSetName = 'Browser')][int]$BrowserProcessId
+    [Parameter(Mandatory = $true, ParameterSetName = 'Browser')][int]$BrowserProcessId,
+    [Parameter(Mandatory = $true, ParameterSetName = 'Browser')][string]$NamesJson
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient
@@ -59,19 +60,22 @@ function Find-FixtureWindow($Process) {
 if ($PSCmdlet.ParameterSetName -eq 'Browser') {
     $window = Find-FixtureWindow (Get-Process -Id $BrowserProcessId)
     $controlType = [System.Windows.Automation.ControlType]
-    $name = [System.Windows.Automation.PropertyCondition]::new($element::NameProperty, 'Transfer')
     $role = [System.Windows.Automation.PropertyCondition]::new($element::ControlTypeProperty, $controlType::ProgressBar)
-    $query = [System.Windows.Automation.AndCondition]::new($name, $role)
+    $names = ConvertFrom-Json -InputObject $NamesJson
     $deadline = [DateTime]::UtcNow.AddSeconds(5)
     do {
-        $node = $window.FindFirst($scope, $query)
-        if ($node) {
-            Get-ProgressReading $node | ConvertTo-Json -Compress
+        $nodes = @{}
+        foreach ($node in $window.FindAll($scope, $role)) { $nodes[$node.Current.Name] = $node }
+        $missing = @($names | Where-Object { !$nodes.ContainsKey($_) })
+        if (!$missing.Count) {
+            $readings = foreach ($name in $names) { Get-ProgressReading $nodes[$name] }
+            [ordered]@{ controls = @($readings); availableNames = @($nodes.Keys | Sort-Object) } |
+                ConvertTo-Json -Depth 4 -Compress
             return
         }
         Start-Sleep -Milliseconds 50
     } while ([DateTime]::UtcNow -lt $deadline)
-    throw 'Chromium ProgressBar was not available through UI Automation'
+    throw "Missing Chromium progress bars in UI Automation: $missing"
 }
 
 function Matches-ProgressReading($Actual, $Expected) {
@@ -85,6 +89,7 @@ function Matches-ProgressReading($Actual, $Expected) {
 $reference = Join-Path $root 'artifacts/browser-progress-accessibility.json'
 $oracle = Get-Content -LiteralPath $reference -Raw | ConvertFrom-Json
 $exe = (Resolve-Path -LiteralPath $Executable).Path
+$count = 0
 $reports = foreach ($profile in $oracle.profiles) {
     $start = [Diagnostics.ProcessStartInfo]::new($exe)
     $start.WorkingDirectory = $root
@@ -120,6 +125,7 @@ $reports = foreach ($profile in $oracle.profiles) {
                 }
                 $identities[$case.id] = $actual.runtimeId
                 $actual.id = $case.id
+                $count++
                 $actual
             }
             $advancer = Find-ProgressFixture $window 'advance'
@@ -146,4 +152,4 @@ $receipt = [ordered]@{
 }
 $json = $receipt | ConvertTo-Json -Depth 8
 [IO.File]::WriteAllText($Output, "$json`n")
-"Verified $($reports.Count * 16) Progress states through Windows UI Automation."
+"Verified $count Progress states through Windows UI Automation."

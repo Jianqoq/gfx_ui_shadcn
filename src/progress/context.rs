@@ -59,15 +59,16 @@ impl Model {
             }
         };
         self.failure.borrow_mut().take();
-        let value_text = override_text.map(str::to_owned).unwrap_or_else(|| {
-            aria.map_or_else(
-                || reading.aria_value_text(&formatted),
-                |f| f(&formatted, value),
-            )
-        });
+        // Base computes getAriaValueText before merging authored attributes. An override
+        // replaces its result but must still allow the callback to publish a newer value.
+        let computed = aria.map(|formatter| formatter(&formatted, value));
         if !self.alive.get() || self.revision.get() != ticket {
             return;
         }
+        let value_text = override_text
+            .map(str::to_owned)
+            .or(computed)
+            .unwrap_or_else(|| reading.aria_value_text(&formatted));
         batch(|| {
             self.status.set_if_changed(reading.status);
             self.display.set_if_changed(Rc::new(ProgressDisplay {

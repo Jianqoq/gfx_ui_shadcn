@@ -1,5 +1,5 @@
 {
-  "browser": "156.0.8078.82",
+  "browser": "158.0.8127.108",
   "sources": {
     "upstream/base/progress.tsx": "00afc4c7f319f5f5e78c5e294250abc656e2f7e2839821b9e086555fbd91cd76",
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
@@ -9,7 +9,7 @@
     "reference/node_modules/@base-ui/react/utils/useRegisteredLabelId.js": "5bb3140172600cb0ac733ecb68cdd549e00b5f2f008059a13b75a6973b24da1f",
     "reference/node_modules/@base-ui/react/progress/indicator/ProgressIndicator.js": "e7a5e4c808817d8f5fde47d5681295747eb7d091d7e0886383d54966ef722e9a",
     "reference/node_modules/@base-ui/react/progress/value/ProgressValue.js": "2f367a6e6787d958368220bd637f2e5ce28cf7a3f84259082c7a2b9dc8fb53b2",
-    "reference/progress-parts.tsx": "754acbfb4b8329163f3c1e459ea9b52edbd7112c9ddae5d0d0024802e41b62e7",
+    "reference/progress-parts.tsx": "bfa2edccf3cd825c80bb8a24a6276fa04bdaefc2cbb0cfab451c118d0b9a00f3",
     "reference/progress-parts.html": "def9c066e686de62caea6e5d7bcc3145aa529b61feb93256184becac175f04aa",
     "reference/capture-progress-parts.mjs": "2be194d0779a3cec39514561d801e4de38acb554917f122116776efbc2b235d9",
     "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"

@@ -18,7 +18,8 @@ const server = await createServer({
   server: {port: 4260, strictPort: true},
 })
 const phases = ["initial", "updated", "indeterminate", "negative-zero"]
-const labels = {basic: "Transfer", custom: "Objects", inner: "Inner", rtl: "RTL transfer"}
+const labels = {basic: "Transfer", custom: "Objects", inner: "Inner", rtl: "RTL transfer",
+  extra: "Empty authored track", padded: "Inherited height"}
 const executablePath = process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe"
 const includeUia = process.argv.includes("--uia")
 
@@ -56,16 +57,22 @@ async function windowsSample(expected) {
     for (const [index, phase] of phases.entries()) {
       if (index) await page.locator("#advance").click()
       await page.waitForFunction(phase => document.querySelector("main").dataset.phase === phase, phase)
+      // Chromium exposes Inner through DevTools but flattens the children of the outer
+      // progress bar in Windows UIA. Keep checking all six through CDP and native UIA.
+      const controls = expected.readings[index].controls.filter(control => control.id !== "inner")
       const args = ["-NoProfile", "-File", path.join(root, "../tools/capture_progress_uia.ps1"),
-        "-BrowserProcessId", String(hosted.process().pid)]
+        "-BrowserProcessId", String(hosted.process().pid), "-NamesJson", JSON.stringify(controls.map(c => c.name))]
       const {stdout} = await promisify(execFile)("pwsh.exe", args, {timeout: 16000})
-      const observed = JSON.parse(stdout)
-      const control = expected.readings[index].controls.find(control => control.id === "basic")
-      assert.equal(observed.name, control.name)
-      assert.equal(observed.text, control.valueText)
-      assert.equal(observed.role, "ControlType.ProgressBar")
-      assert.equal(observed.textReadOnly, true)
-      sample.push({phase, ...observed})
+      const {controls: readings, availableNames} = JSON.parse(stdout)
+      assert.equal(readings.length, controls.length)
+      for (const [i, control] of controls.entries()) {
+        const observed = readings[i]
+        assert.equal(observed.name, control.name)
+        assert.equal(observed.text, control.valueText)
+        assert.equal(observed.role, "ControlType.ProgressBar")
+        assert.equal(observed.textReadOnly, true)
+      }
+      sample.push({phase, controls: readings, availableNames})
     }
     return sample
   } finally {
@@ -91,14 +98,20 @@ try {
           await page.waitForFunction(phase => document.querySelector("main").dataset.phase === phase, phase)
           const controls = []
           for (const id of Object.keys(labels)) controls.push(await reading(page, cdp, id))
+          const formatters = await page.evaluate(() => window.formattedReadings)
+          const input = {text: ["40%", "80%", "", "-0%"][index], raw: ["40", "80", null, "-0"][index]}
+          assert.deepEqual(formatters, {extra: input, padded: input})
           for (const control of controls) {
             const value = control.id === "inner" ? 25 : [40, 80, null, 0][index]
-            const text = control.id === "inner" ? "25%" : ["40%", "80%", "indeterminate progress", "-0%"][index]
+            let text = input.text || "indeterminate progress"
+            if (control.id === "inner") text = "25%"
+            if (control.id === "extra") text = "Queued"
+            if (control.id === "padded") text = value === null ? "Waiting" : "Loaded " + input.text
             assert.equal(control.value, value)
             assert.equal(control.valueText, text)
             assert.deepEqual([control.min, control.max], [0, 100])
           }
-          readings.push({phase, controls})
+          readings.push({phase, controls, formatters})
         }
         profiles.push({style, mode, readings})
       } finally {

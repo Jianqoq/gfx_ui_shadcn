@@ -234,7 +234,11 @@ fn aria_override_keeps_format_validation_and_receives_the_formatted_raw_value() 
             .unwrap();
         assert_eq!(progress.display().get().formatted_value, "12.50");
         assert_eq!(progress.display().get().value_text, "Authored");
-        assert!(seen.borrow().is_empty());
+        assert_eq!(&*seen.borrow(), &[("12.50".into(), Some(12.5))]);
+        source.set(None);
+        assert_eq!(seen.borrow().last().unwrap(), &(String::new(), None));
+        assert_eq!(progress.display().get().value_text, "Authored");
+        source.set(Some(12.5));
         progress
             .configure(
                 ctx,
@@ -252,6 +256,49 @@ fn aria_override_keeps_format_validation_and_receives_the_formatted_raw_value() 
         assert_eq!(seen.borrow().last().unwrap(), &("12.50".into(), Some(12.5)));
     });
 }
+
+#[test]
+fn aria_empty_override_preserves_reentrant_formatter_updates() {
+    use gfx_ui_shadcn::gfx_ui::{
+        semantics::{AutomationValue, SemanticRole},
+        testing::settled_semantic_snapshot,
+    };
+    use std::rc::Rc;
+    with_build_context(|ctx| {
+        let mut progress = Progress::build(ctx).unwrap();
+        let source = StateCell::new(Some(40.));
+        let newer = source.clone();
+        progress
+            .configure(
+                ctx,
+                &Theme::default(),
+                &source,
+                ProgressProps {
+                    locale: "en-US".into(),
+                    value_text: Some(""),
+                    aria_formatter: Some(Rc::new(move |text, value| {
+                        if value == Some(40.) {
+                            newer.set(Some(80.));
+                        }
+                        format!("Loaded {text}")
+                    })),
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+        assert_eq!(progress.display().get().formatted_value, "80%");
+        assert_eq!(progress.display().get().value_text, "");
+        let snapshot = settled_semantic_snapshot(progress.as_mut(), ctx, (300., 80.)).unwrap();
+        let bar = snapshot
+            .nodes
+            .iter()
+            .find(|node| node.role == SemanticRole::ProgressBar)
+            .unwrap();
+        assert_eq!(bar.value, Some(AutomationValue::Number(80.)));
+        assert_eq!(bar.value_text.as_deref(), Some(""));
+    });
+}
+
 #[test]
 fn native_custom_formatter_owns_its_policy_without_preparing_unused_options() {
     use std::rc::Rc;

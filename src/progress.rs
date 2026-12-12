@@ -61,7 +61,9 @@ pub struct ProgressProps<'a> {
     pub locale: NumberLocale,
     pub format: Option<NumberFormatOptions>,
     pub formatter: Option<ProgressFormatter>,
+    /// Receives the formatted string and raw value, including ("", None) when indeterminate.
     pub aria_formatter: Option<ProgressAriaFormatter>,
+    /// Overrides the published text, even when empty. The formatter still runs.
     pub value_text: Option<&'a str>,
 }
 impl Default for ProgressProps<'_> {
