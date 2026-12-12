@@ -19,12 +19,17 @@ FRAMES = (
 
 
 def report(platform, key):
-    return json.loads((ARTIFACTS / f"{platform}-sidebar-{key}.json").read_text(encoding="utf-8"))
+    path = ARTIFACTS / f"{platform}-sidebar-{key}.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert data["key"] == key, (path, data["key"])
+    return data
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--document", action="store_true", help="Refresh representative screenshots and measurements")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--document", action="store_true", help="Refresh instant-motion screenshots and measurements")
+    mode.add_argument("--motion", action="store_true", help="Compare native SHADCN_MOTION captures")
     parser.add_argument("keys", nargs="*", help="Limit comparison to particular fixtures")
     args = parser.parse_args()
     keys = args.keys or [f"{style}-{mode}-{scene}"
@@ -32,7 +37,10 @@ def main():
                         for scene in ("icon", "floating", "inset", "offcanvas", "inline")]
     results = []
     for key in keys:
-        native, browser = (report(platform, key) for platform in ("native", "browser"))
+        # Only the native runner appends the mode. Using one key for both read the
+        # instant capture again even after a full run with animations enabled.
+        native_key = key + "-motion" if args.motion else key
+        native, browser = report("native", native_key), report("browser", key)
         a, b = native["states"], browser["states"]
         assert [s["phase"] for s in a] == [s["phase"] for s in b], key
         boxes = 0
@@ -42,17 +50,23 @@ def main():
             assert n["values"] == w["values"], (key, phase, n["values"], w["values"])
             if phase in ("mobile", "mobile-closed"):
                 assert n["focus"] == w["focus"], (key, phase, n["focus"], w["focus"])
+            # A modal Sheet hides its background from native accessibility. A missing
+            # foreground part must fail even if the remaining rectangles match.
+            expected = set(PARTS).intersection(w["boxes"])
             if phase == "mobile":
-                assert w["modal"] and "mobile" in n["boxes"]
-            for name in PARTS:
-                if name not in n["boxes"] or name not in w["boxes"]:
-                    continue
+                assert w["modal"], (key, phase)
+            if w["modal"]:
+                assert "mobile" in expected, (key, phase)
+                expected.difference_update(("main", "toggle", "outside"))
+            actual = set(PARTS).intersection(n["boxes"])
+            assert actual == expected, (native_key, phase, "parts", actual ^ expected)
+            for name in expected:
                 boxes += 1
                 for axis in COORDS:
                     error = abs(n["boxes"][name][axis] - w["boxes"][name][axis])
                     worst = max(worst, (error, phase, name, axis))
         assert worst[0] <= 0.05, (key, "bounds delta", worst)
-        results.append({"key": key, "states": len(a), "bounds": boxes,
+        results.append({"key": native_key, "states": len(a), "bounds": boxes,
                         "maxDelta": worst[0], "at": worst[1:]})
     summary = {
         "scenes": len(results),

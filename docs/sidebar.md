@@ -33,9 +33,19 @@ The source installer copies the Sidebar parts and their required dependencies wi
 Run `node reference/capture-sidebar.mjs` for the pinned Chromium fixture. Run the DX12
 Sidebar example with `SHADCN_CAPTURE=1`. Select `SHADCN_STYLE` from nova and vega,
 `SHADCN_MODE` from light and dark, and `SHADCN_CASE` from icon, floating, inset, offcanvas,
-and inline. `SHADCN_MOTION=1` exercises the animated native path.
-`python tools/compare_sidebar.py --document` compares state and logical geometry and
-refreshes the [tracked measurements](../tests/fixtures/sidebar-comparison.json).
+and inline. Run `python tools/compare_sidebar.py` for the default instant captures.
+With `SHADCN_MOTION=1`, use `python tools/compare_sidebar.py --motion`. Only the native
+animated files have the `-motion` suffix. The comparator now selects them explicitly
+and verifies the recorded key so a previous instant capture cannot stand in for an
+animated run. Both modes compare settled states against the same Chromium reference.
+Use `--document` with the full instant set to refresh the
+[tracked measurements](../tests/fixtures/sidebar-comparison.json).
+
+Comparing only the intersection of recorded parts used to hide missing controls.
+The checker now requires the same measured parts in every phase, excluding the
+background workspace, its trigger and the outside control while the modal Sheet
+hides them from native accessibility. `python tools/test_compare_sidebar.py` covers
+report selection and missing foreground controls.
 
 The comparison covers 20 scenes and 236 settled states. Across 3,256 measured bounds
 the largest difference was 0.011719 logical px.
