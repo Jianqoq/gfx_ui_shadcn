@@ -153,31 +153,28 @@ impl Item {
     }
     pub fn register(
         self: &Rc<Self>,
-        ctx: &mut BuildContext,
+        ctx: &BuildContext,
         answer: &Rc<Answer>,
+        bindings: &Bindings,
     ) -> gfx_ui::errors::Result<()> {
         self.owner.validate(ctx)?;
-        let lease = AnswerLease(answer.clone());
-        ctx.on_unmount(answer.id, move |_| {
-            drop(lease);
-            Ok(())
-        })?;
+        ctx.validate_owner(answer.id)?;
         let previous = self
             .answers
             .borrow_mut()
             .insert(answer.id, Rc::downgrade(answer))
             .and_then(|entry| entry.upgrade());
-        if let Some(previous) = &previous {
-            previous.retire();
-        }
-        if let Some(checked) = answer.value.controlled() {
-            if previous
-                .as_ref()
-                .and_then(|previous| previous.value.controlled())
-                != Some(checked)
-            {
-                self.update_selected(answer.id, checked, checked);
-            }
+        // The widget's bindings already own one unmount hook. Retaining each old answer
+        // there separately kept all its callbacks alive. Swap owners before retiring
+        // bindings so reconfiguring the same answer preserves its selection.
+        bindings.clear();
+        let lease = answer.clone();
+        bindings.on_retire(move || lease.retire());
+        if let Some(checked) = answer
+            .value
+            .controlled_update(previous.as_ref().map(|a| &a.value))
+        {
+            self.update_selected(answer.id, checked, checked);
         } else if previous.is_none()
             && answer.value.default_selected()
             && (self.multiple() || self.selected.borrow().is_empty())
@@ -292,7 +289,7 @@ impl Item {
         let answers = self.enabled();
         answers
             .iter()
-            .find(|a| self.selected(a.id) && a.value.input_filled())
+            .find(|a| self.selected(a.id) && a.value.input_marked_filled())
             .or(answers.first())
             .map_or(self.id, |a| a.id)
     }
@@ -303,7 +300,9 @@ impl Item {
         } else if native {
             self.enabled()
                 .into_iter()
-                .find(|a| self.selected(a.id) && a.value.input_filled() && !a.value.valid())
+                .find(|a| {
+                    self.selected(a.id) && a.value.input_filled() && !a.value.report_validity()
+                })
                 .map_or(Ok(()), |a| Err(a.id))
         } else {
             Ok(())
@@ -320,10 +319,10 @@ impl Item {
         self.resetting.set(true);
         self.attempted.set(false);
         self.skipped.set(false);
-        self.selected.borrow_mut().clear();
+        let attached = self.selected.take();
         let answers = self.answers();
         for answer in &answers {
-            answer.value.reset();
+            answer.value.reset(attached.contains(&answer.id));
             if answer.value.default_selected()
                 && (self.multiple() || self.selected.borrow().is_empty())
             {
@@ -398,12 +397,15 @@ impl Item {
             } else {
                 self.selected(answer.id)
             };
+            if disabled || !selected || (old.active && !active) {
+                answer.value.dismiss_report();
+            }
             answer.view.set_if_changed(QuestionnaireAnswerSnapshot {
                 disabled,
                 invalid,
                 selected,
                 filled: if input {
-                    answer.value.input_filled()
+                    answer.value.input_marked_filled()
                 } else {
                     selected
                 },

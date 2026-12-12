@@ -307,6 +307,56 @@ fn actual_order_drives_runtime_shortcuts_and_removal_repairs_progress() {
 }
 
 #[test]
+fn reset_keeps_detached_drafts_but_resets_their_fill_state_and_attached_values() {
+    with_build_context(|ctx| {
+        let mut root = build_root(
+            ctx,
+            QuestionnaireProps::default(),
+            QuestionnaireEvents::default(),
+        );
+        item(&root, named("contact", true), |item, _, state| {
+            choice(
+                item,
+                state,
+                QuestionnaireChoiceProps {
+                    value: "fixed",
+                    label: "Saved contact",
+                    ..Default::default()
+                },
+            );
+            input(
+                item,
+                state,
+                QuestionnaireInputProps {
+                    accessible_name: "Other contact",
+                    ..Default::default()
+                },
+            );
+            Ok(())
+        });
+        settle(&mut root, ctx);
+        let model = root.context().model().unwrap();
+        let answers = model.ordered()[0].answers();
+        let Value::Input { value, .. } = &answers[1].value else {
+            panic!("input answer")
+        };
+        value.set("draft".into());
+        answers[0].activate().unwrap();
+        assert!(answers[1].view.get_val().filled);
+        model.reset(ctx).unwrap();
+        assert_eq!(answers[1].value.entry(), "draft");
+        assert!(!answers[1].view.get_val().filled);
+        assert!(model.form_data().entries.is_empty());
+        value.set("edited".into());
+        assert!(answers[1].view.get_val().filled);
+        assert_eq!(model.form_data().get("contact"), Some("edited"));
+        model.reset(ctx).unwrap();
+        assert_eq!(answers[1].value.entry(), "");
+        assert!(model.form_data().entries.is_empty());
+    });
+}
+
+#[test]
 fn single_answer_draft_survives_deselection_and_constraints_focus_only_selected_input() {
     with_build_context(|ctx| {
         let mut root = build_root(
@@ -348,13 +398,16 @@ fn single_answer_draft_survives_deselection_and_constraints_focus_only_selected_
         assert!(
             matches!(model.intent.borrow().as_ref().unwrap().target, FocusTarget::Answer(id) if id == answers[1].id)
         );
+        let Value::Input { value, report, .. } = &answers[1].value else {
+            panic!("input answer")
+        };
+        assert_eq!(report.get_val(), Some("Enter a valid value"));
+        assert!(!item.view.get_val().invalid);
         answers[0].activate().unwrap();
+        assert!(report.get_val().is_none());
         assert!(context.submit(ctx).unwrap());
         assert_eq!(context.form_data(ctx).unwrap().get("one"), Some("named"));
         assert_eq!(answers[1].value.entry(), "draft");
-        let Value::Input { value, .. } = &answers[1].value else {
-            panic!("input answer")
-        };
         value.set("approved draft".into());
         assert_eq!(
             context.form_data(ctx).unwrap().get("one"),

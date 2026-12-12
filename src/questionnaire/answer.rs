@@ -2,7 +2,7 @@ use super::{
     QuestionnaireAnswerSnapshot, QuestionnaireChoiceChange, QuestionnaireChoiceHandler,
     QuestionnaireInputValidator, QuestionnaireStatus, item::Item,
 };
-use crate::bindings::Bindings;
+use crate::{bindings::Bindings, text_field::Mode};
 use gfx_ui::{
     ids::ElementId,
     var::{State, StateCell},
@@ -12,7 +12,14 @@ use std::{
     rc::{Rc, Weak},
 };
 
-#[derive(Clone)]
+// Questionnaire uses JS String.trim() for answer presence. Rust's Unicode whitespace
+// includes NEL and omits the byte order mark. Neither rule should alter the submitted text.
+pub(super) fn has_input(value: &str) -> bool {
+    value
+        .chars()
+        .any(|c| c == '\u{85}' || (c != '\u{feff}' && !c.is_whitespace()))
+}
+
 pub(super) enum Value {
     Choice {
         value: String,
@@ -22,9 +29,12 @@ pub(super) enum Value {
     },
     Input {
         value: State<String>,
+        mode: Mode,
         controlled: bool,
+        filled: Cell<bool>,
         default_value: String,
         validate: Option<QuestionnaireInputValidator>,
+        report: StateCell<Option<&'static str>>,
     },
 }
 impl Value {
@@ -32,16 +42,33 @@ impl Value {
         match self {
             Self::Choice { checked, .. } => checked.as_ref().map(StateCell::get_val),
             Self::Input {
-                value, controlled, ..
-            } => controlled.then(|| !value.get_ref().trim().is_empty()),
+                filled, controlled, ..
+            } => controlled.then(|| filled.get()),
         }
+    }
+    pub fn controlled_update(&self, previous: Option<&Value>) -> Option<bool> {
+        let selected = self.controlled()?;
+        // The official input effect depends on the controlled string itself. A replacement
+        // draft can become the active answer even when both drafts are nonempty.
+        let unchanged = match (self, previous) {
+            (
+                Self::Input { value, .. },
+                Some(Self::Input {
+                    value: old,
+                    controlled: true,
+                    ..
+                }),
+            ) => *value.get_ref() == *old.get_ref(),
+            _ => previous.and_then(Self::controlled) == Some(selected),
+        };
+        (!unchanged).then_some(selected)
     }
     pub fn default_selected(&self) -> bool {
         match self {
             Self::Choice {
                 default_checked, ..
             } => *default_checked,
-            Self::Input { default_value, .. } => !default_value.trim().is_empty(),
+            Self::Input { default_value, .. } => has_input(default_value),
         }
     }
     pub fn is_input(&self) -> bool {
@@ -56,33 +83,69 @@ impl Value {
     pub fn entry(&self) -> String {
         match self {
             Self::Choice { value, .. } => value.clone(),
-            Self::Input { value, .. } => {
-                crate::text_field::Mode::SingleLine.source(&value.get_ref())
-            }
+            // Owned edits are already sanitized by Input. External assignments still
+            // need the editor's assignment rules (notably URL and email whitespace).
+            Self::Input {
+                value,
+                mode,
+                controlled: true,
+                ..
+            } => mode.source(&value.get_ref()),
+            Self::Input { value, .. } => value.get_ref().clone(),
         }
     }
     pub fn input_filled(&self) -> bool {
-        matches!(self, Self::Input { value, .. } if !value.get_ref().trim().is_empty())
+        matches!(self, Self::Input { value, .. } if has_input(&value.get_ref()))
     }
-    pub fn valid(&self) -> bool {
-        match self {
-            Self::Input {
-                value,
-                validate: Some(validate),
-                ..
-            } => validate(&value.get_ref()),
-            _ => true,
+    pub fn input_marked_filled(&self) -> bool {
+        matches!(self, Self::Input { filled, .. } if filled.get())
+    }
+    pub fn dismiss_report(&self) {
+        if let Self::Input { report, .. } = self {
+            report.set_if_changed(None);
         }
     }
-    pub fn reset(&self) {
+    pub fn report_validity(&self) -> bool {
+        let Self::Input {
+            mode,
+            validate,
+            report,
+            ..
+        } = self
+        else {
+            return true;
+        };
+        if *mode == Mode::SingleLine && validate.is_none() {
+            return true;
+        }
+        let entry = self.entry();
+        // reportValidity() explains the first failed constraint without marking the
+        // whole question unanswered. Never expose the actual draft in that report.
+        let reason = mode.type_mismatch(&entry).or_else(|| {
+            validate
+                .as_ref()
+                .is_some_and(|check| !check(&entry))
+                .then_some("Enter a valid value")
+        });
+        report.set_if_changed(reason);
+        reason.is_none()
+    }
+    pub fn reset(&self, attached: bool) {
+        self.dismiss_report();
         if let Self::Input {
             value,
             controlled: false,
+            filled,
             default_value,
             ..
         } = self
         {
-            value.set_if_changed(default_value.clone());
+            // Only named inputs belong to the form at reset time. The source resets
+            // data-filled for every input, even when a detached draft stays visible.
+            if attached {
+                value.set(default_value.clone());
+            }
+            filled.set(has_input(default_value));
         }
     }
 }
@@ -146,18 +209,21 @@ impl Answer {
                 });
                 self.bindings.on_retire(move || drop(watch));
             }
-            Value::Input {
-                value, controlled, ..
-            } => {
-                let value = value.clone();
-                let current = value.clone();
-                let controlled = *controlled;
+            Value::Input { value, .. } => {
                 let watch = value.watch(move || {
                     if let Some(answer) = weak.upgrade()
                         && let Some(item) = answer.live_item()
+                        && let Value::Input {
+                            value,
+                            filled,
+                            controlled,
+                            ..
+                        } = &answer.value
                     {
-                        let filled = !current.get_ref().trim().is_empty();
-                        item.select(answer.id, filled, !controlled || filled);
+                        answer.value.dismiss_report();
+                        let present = has_input(&value.get_ref());
+                        filled.set(present);
+                        item.select(answer.id, present, !*controlled || present);
                     }
                 });
                 self.bindings.on_retire(move || drop(watch));
@@ -208,12 +274,5 @@ impl Answer {
             item.select(self.id, next, true);
         }
         Ok(())
-    }
-}
-
-pub(super) struct AnswerLease(pub Rc<Answer>);
-impl Drop for AnswerLease {
-    fn drop(&mut self) {
-        self.0.retire();
     }
 }

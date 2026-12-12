@@ -5,7 +5,8 @@ from pathlib import Path
 
 artifacts = Path(__file__).resolve().parents[1] / "artifacts"
 axes = ("x", "y", "width", "height")
-expected = ("initial", "invalid", "selected", "second", "multiple", "skipped", "reset")
+expected = ("initial", "invalid", "invalid-email", "selected", "second", "multiple",
+            "valid-email", "skipped", "reset")
 cases = {}
 for style, mode, width in itertools.product(("nova", "vega"), ("light", "dark"), (520, 720)):
     case = f"{style}-{mode}-{width}"
@@ -19,7 +20,7 @@ for style, mode, width in itertools.product(("nova", "vega"), ("light", "dark"),
     structural_error = title_width_error = 0.0
     for original, translated in zip(browser, native):
         phase = original["phase"]
-        for property in ("focus", "entries", "progress"):
+        for property in ("focus", "entries", "progress", "draft"):
             assert original[property] == translated[property], (case, phase, property)
         assert original["boxes"].keys() == translated["boxes"].keys(), (case, phase, "parts")
         for part, bounds in original["boxes"].items():

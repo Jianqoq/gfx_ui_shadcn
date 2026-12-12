@@ -616,10 +616,18 @@ fn verify_toast(ctx: &mut BuildContext) {
     assert_eq!(row.snapshot().unwrap().phase, ToastPhase::Ending);
 }
 fn verify_questionnaire(ctx: &mut BuildContext, theme: &Theme) {
-    use widgets::questionnaire::{Questionnaire, QuestionnaireChoice, QuestionnaireChoiceProps, QuestionnaireItem, QuestionnaireItemProps};
+    use widgets::input::InputType;
+    use widgets::questionnaire::{
+        Questionnaire, QuestionnaireChoice, QuestionnaireChoiceProps, QuestionnaireInput,
+        QuestionnaireInputProps, QuestionnaireItem, QuestionnaireItemProps, QuestionnaireProps,
+    };
     let mut questionnaire = Questionnaire::build(ctx).unwrap();
-    questionnaire.configure(ctx, theme, Default::default(), Default::default()).unwrap();
+    questionnaire.configure(ctx, theme, QuestionnaireProps {
+        native_validation: true, ..Default::default()
+    }, Default::default()).unwrap();
     let context = questionnaire.context();
+    let skin = theme.clone();
+    let address = context.clone();
     let theme = theme.clone();
     let root = context.clone();
     questionnaire.handle().push_with::<QuestionnaireItem, _>(move |item, ctx| {
@@ -632,9 +640,22 @@ fn verify_questionnaire(ctx: &mut BuildContext, theme: &Theme) {
         }).map_err(anyhow::Error::new)?;
         Ok(())
     }).unwrap();
+    questionnaire.handle().push_with::<QuestionnaireItem, _>(move |item, ctx| {
+        item.configure(ctx, &skin, &address, QuestionnaireItemProps {name: "contact", ..Default::default()})?;
+        let question = item.context()?;
+        item.root.handle().push_with::<QuestionnaireInput, _>(move |input, ctx| {
+            input.configure(ctx, &skin, &question, QuestionnaireInputProps {
+                accessible_name: "Contact", kind: InputType::Email { multiple: false },
+                default_value: " user@example.com ", ..Default::default()
+            })
+        }).map_err(anyhow::Error::new)?;
+        Ok(())
+    }).unwrap();
     assert!((0..8).any(|_| {
         settled_semantic_snapshot(questionnaire.as_mut(), ctx, (680., 420.)).unwrap();
-        context.snapshot().unwrap().current == 1 && context.form_data(ctx).unwrap().get("size") == Some("small")
+        let answers = context.form_data(ctx).unwrap();
+        context.snapshot().unwrap().current == 1 && answers.get("size") == Some("small")
+            && answers.get("contact") == Some("user@example.com")
     }));
     assert!(context.submit(ctx).unwrap());
 }

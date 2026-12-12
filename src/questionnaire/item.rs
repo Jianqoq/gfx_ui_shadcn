@@ -1,7 +1,6 @@
 mod model;
 use super::{
-    QuestionnaireContext, QuestionnaireItemSnapshot, QuestionnaireStatusHandler,
-    answer::{Answer, AnswerLease},
+    QuestionnaireContext, QuestionnaireItemSnapshot, QuestionnaireStatusHandler, answer::Answer,
     model::Model,
 };
 use crate::{bindings::Bindings, owner::Owner, style::Style, theme::Theme};

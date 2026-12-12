@@ -15,8 +15,8 @@ submits the actual native form data.
   Inactive steps retain drafts. Selecting a different answer in a single-choice step excludes
   the old draft from the submitted entries.
 - An optional step must be answered or explicitly skipped. Submit validates the mounted enabled
-  steps in logical order, returning to the first failing step. Reset restores the latest defaults
-  and clears validation and skip state.
+  steps in logical order, returning to the first failing step. Reset clears validation and skip
+  state and restores each step's default selections.
 - The active item, choice, input, and actions share one keyboard policy. Native keyboard handlers
   dispatch to the focused owner, so Questionnaire attaches its policy to those owners. The
   retained editor passes its native repeat and composition state through its key interception
@@ -49,6 +49,42 @@ now chooses the breaks; the caller can still override wrapping. The regression
 checks the rendered rows and heights in Nova and Vega, toggles the override,
 and resizes the same parts without changing their text or identity.
 
+## Typed answers and validation
+
+Set `QuestionnaireProps::native_validation` to `true` to check the selected answers on Next
+and Submit. For example, configure the free-form answer with
+
+```rust
+use gfx_ui_shadcn::{input::InputType, questionnaire::QuestionnaireInputProps};
+
+let props = QuestionnaireInputProps {
+    accessible_name: "Broker email",
+    kind: InputType::Email { multiple: false },
+    ..Default::default()
+};
+```
+
+The part uses the same editor as Input for text, search, telephone, email (including lists)
+and URL values. Its new `kind` and `obscured` fields default to plain visible text.
+Obscuring protects the editor's public value and selection. The application still receives the
+actual form value. Typed assignment rules normalize email and URL values without writing back to
+controlled state. An optional `validate` callback runs on the normalized entry after type checks.
+
+Previously a failed input constraint only changed focus. The official control also calls
+`reportValidity()`. A non-focusable native alert now explains the first failed constraint,
+appears beside the focused input and leaves the step layout and QuestionnaireError alone.
+It clears on Escape, edits, blur, dismissal of the answer or reset. The alert uses short
+messages and theme tokens. Browser-specific wording, timing and decoration differ, and the
+native message never repeats the user's draft.
+
+The answer registry now distinguishes the draft, its filled flag and the selected form entry.
+The pinned source detaches unselected inputs from the form. Reset therefore restores an attached
+uncontrolled input's latest default but leaves an unselected draft visible. Either way the filled
+flag is reset from the default. Presence uses JavaScript whitespace rules, including U+FEFF and
+excluding U+0085. Changing a controlled string can reselect it even when both strings are
+nonempty. Rebinding the same value preserves selection. Each widget owns one answer binding
+so a replaced callback and its captures are released immediately.
+
 ## Windows desktop acceptance
 
 Run the example with `SHADCN_CAPTURE=1` and choose `nova-light-720`, `vega-dark-520`, or any
@@ -56,12 +92,24 @@ other combination of the two styles, modes, and widths via `SHADCN_QUESTIONNAIRE
 `node reference/capture-questionnaire.mjs` records the same journey with the lock-pinned
 `@shadcn/react` source and the generated official registry wrappers.
 `python tools/compare_questionnaire.py` checks geometry, focus, readable and numeric progress,
-and ordered form values. The eight current DX12 windows match all 56 states and 576 rectangles.
-The maximum difference, including intrinsic title widths, is 0.015625 logical px. The same journey
-checks validation focus, shortcuts, restoring answers, skipped values, keyboard submission,
-and reset while the input remains focused.
+ordered form values and retained drafts. Eight DX12 windows cover 72 states and 752 component
+rectangles. The largest measured difference, including intrinsic title widths, is 0.015625
+logical px. Browser-owned UI is outside those rectangle measurements. The native scenario checks
+alert visibility, placement, focus, dismissal, shortcuts, skipped values, keyboard submission
+and reset while the final input remains focused.
 
-[Current wrap and Windows workflow evidence](screenshots/questionnaire-wrap.json) ·
+Six additional Windows runs exercise widths from 360 to 960 logical px. At 639 px both
+styles give the input and Next button a 44 px height. At 640 px Nova returns to 32 px and
+Vega to 36 px. In each run, reducing the window height moves the open report above its
+anchor. Restoring the window returns the report below it with keyboard focus intact.
+
+[Typed answer measurements](screenshots/questionnaire-inputs/evidence.json) ·
+[Invalid email, native](screenshots/questionnaire-inputs/native-questionnaire-nova-light-720-invalid-email.png) ·
+[Invalid email, Chrome](screenshots/questionnaire-inputs/browser-questionnaire-nova-light-720-invalid-email.png) ·
+[Edited email, native](screenshots/questionnaire-inputs/native-questionnaire-vega-dark-520-valid-email.png) ·
+[Edited email, Chrome](screenshots/questionnaire-inputs/browser-questionnaire-vega-dark-520-valid-email.png)
+
+[Earlier wrapping and 56-state desktop run](screenshots/questionnaire-wrap.json) ·
 [Earlier workflow captures](screenshots/questionnaire-windows/evidence.json) ·
 [Nova native](screenshots/questionnaire-windows/native-nova-light-720-invalid.png) ·
 [Nova Chromium](screenshots/questionnaire-windows/browser-nova-light-720-invalid.png) ·
@@ -70,7 +118,6 @@ and reset while the input remains focused.
 
 ### Remaining platform and composition differences
 
-The Input part supports a native single-line editor with an optional constraint callback.
-HTML input subtypes, arbitrary focused descendants outside the owned parts, screen-reader live
-announcements, RTL, touch, other operating systems and per-frame motion retain separate
-verification needs.
+Other HTML input types such as number, date and time are outside the current editor modes.
+Arbitrary focused descendants outside the owned parts, screen-reader announcements, RTL,
+touch, other operating systems and per-frame motion still require separate verification.

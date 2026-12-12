@@ -133,8 +133,8 @@ pub struct QuestionnaireChoice {
     details_generation: Option<u64>,
     #[default(StateCell::new(false))]
     has_details: StateCell<bool>,
-    #[default(None)]
-    answer: Option<Rc<Answer>>,
+    #[default(Weak::new())]
+    answer: Weak<Answer>,
 }
 impl QuestionnaireChoice {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
@@ -171,7 +171,7 @@ impl QuestionnaireChoice {
         QuestionnaireChoiceContext(Rc::downgrade(self.descriptions.as_ref().unwrap()))
     }
     pub fn snapshot(&self) -> Option<QuestionnaireAnswerSnapshot> {
-        self.answer.as_ref().map(|answer| answer.view.get_val())
+        self.answer.upgrade().map(|answer| answer.view.get_val())
     }
     pub fn configure(
         &mut self,
@@ -203,13 +203,10 @@ impl QuestionnaireChoice {
                 on_change: props.on_change,
             },
         );
-        item.register(ctx, &answer)?;
-        if let Some(previous) = self.answer.replace(answer.clone()) {
-            previous.retire();
-        }
+        item.register(ctx, &answer, &self.bindings)?;
+        self.answer = Rc::downgrade(&answer);
         self.root.drop_events(ctx)?;
         self.root.drop_animations(ctx)?;
-        self.bindings.clear();
         let view = &answer.view;
         let fact = |get: fn(QuestionnaireAnswerSnapshot) -> bool| {
             let view = view.clone();

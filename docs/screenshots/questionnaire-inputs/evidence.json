@@ -1,0 +1,245 @@
+{
+  "base_component_commit": "e7bfd40d030e480e32a05e868d6abc034a4d7e4e",
+  "renderer": "a97cdef47e3af00b98ba6874ff6b0699f02f2b9a",
+  "upstream": "24a16429815cc4d691f38b49d0f4ffc11a9daef4",
+  "chromium": "158.0.8127.108",
+  "native_executable_sha256": "7c31a298de10729ef65c1386b0bd4cf42719a2a62f8f5a6ca9e84e056213ce28",
+  "source_hashes": {
+    "upstream/base/questionnaire.tsx": "8db2dcd740e76717774c62f0bd834f5f260c737c2c5d4f003364a9414cedd94d",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
+    "upstream/shadcn-react-0.3.1/src/questionnaire/use-questionnaire-input.ts": "2740ce09fee5e78655443a877fbabb54714ba062926d7ca6073d205d4d8ef7f5",
+    "upstream/shadcn-react-0.3.1/src/questionnaire/use-questionnaire-item.ts": "8c0070e384e10ac8730b046ccfb2a5ee6655524680e6a58eb807213936b92e3f",
+    "upstream/shadcn-react-0.3.1/src/questionnaire/use-questionnaire-root.ts": "17e520e71d23ddb25d227ba705a8ae6fd109bb1397077bf5155bfca06ccb33ae",
+    "upstream/shadcn-react-0.3.1/src/questionnaire/utils.ts": "2f2724de79d34652fb1fd89989f2adab5371902d832b093684ce1b1b93936901",
+    "src/questionnaire/answer.rs": "89235b5ef896230fea61d2a866fc9f47b1cc88a934c23fa35c63ce2031b25d7b",
+    "src/questionnaire/choice.rs": "13184a2243abc170049ffece6bf1d3aa9f4cf703d830bacc37bffefffbd12184",
+    "src/questionnaire/input.rs": "e8e5ec70b168a017f7a166d3500e80f865ed6a76a457ce404a16445240582ad3",
+    "src/questionnaire/input/report.rs": "7fd46c8586483dc2a819ba4f2526192d991157a2c055256fbe8196876c3cab5c",
+    "src/questionnaire/item.rs": "8f9a51071e12960dddf2cf4660cdbf7173bd6a4bc46742d21c8398ad299c6672",
+    "src/questionnaire/item/model.rs": "efde58a6179c807296123a22bf756b482a6ae9bdf496edd8cea858f8e6a3a4a0",
+    "src/questionnaire/model/tests.rs": "453e8854a91664755e0f1f2f78a2b8a4d541861b32b86dc3717ba40bd76e7402",
+    "src/questionnaire/parts.rs": "ed92ba9fab744fb1c24eb565a91b15b43409c5924730fbe980a4dc89aa5b62f2",
+    "src/questionnaire/state.rs": "137db9abbf2d55337c32078f33614b19f21b5d2e08795be7feba9ceb30542d0e",
+    "tests/questionnaire_inputs.rs": "6cd9dc9b8ae9aaf5a6a531c9af13c7b38da5c05d9e8e146ea4cac630bf77aa81",
+    "cli/tests/source_install.rs": "7f49d6dcba072e2686e6145d6a6ce4189f7f58f9ecc182fd296ed55e0f18715b",
+    "reference/capture-questionnaire.mjs": "43c3a549953240c95afc52c48254e4b0ebca52b4915216c53eba4c4949c684aa",
+    "reference/questionnaire.tsx": "dd8a62dcb45e9b19a9c902d6598094a270859e67018e113de1527a85dec787e8",
+    "examples/questionnaire.rs": "022fa9fc4cde5648523391bc166762ac689644b46a90f2da0725cd53c19d00ab",
+    "examples/questionnaire/scene.rs": "c2db8c5ca505b8c0fc96129b6f2d42f6e48cc341676777486128e954486d3084",
+    "tools/compare_questionnaire.py": "145d4eff34170895974258b388a580197b08ecc5ad29ecf0b757f80f7d98594a"
+  },
+  "image_hashes": {
+    "browser-questionnaire-nova-light-720-invalid-email.png": "2896d52a8c37cca4e3b616113d74764b72203031080b89102af6e70b4d075dd7",
+    "browser-questionnaire-vega-dark-520-valid-email.png": "77e0aef1e5cacc42ea60e945c6fad4a7c68ae5d383ffd35d234e72592bb0df23",
+    "native-questionnaire-nova-light-720-invalid-email.png": "2373e4ff3f63b84eb9706643f502d296ba6288f035e83722ba5d22c78077b8f0",
+    "native-questionnaire-vega-dark-520-valid-email.png": "ce51852ab9ddebc5e9db5a060b0f4d44eb2277809e5e62571419082661d878f8"
+  },
+  "scope": "Windows DX12 and Chrome. Instant motion. Component bounds, selected entries, draft, focus, and readable and numeric step progress. Native report placement, focus, Escape, editing and answer replacement are checked independently. Browser-controlled wording, styling and glyph rasterization differ.",
+  "measurements": {
+    "nova-light-520": {
+      "states": 9,
+      "bounds": 94,
+      "max_layout_error": 0.015625,
+      "max_title_width_error": 0.015625,
+      "browser_sha256": "2d61906b00a3779a486cb6d096002b16796e393f652b7071f69d5b9e7d59af89",
+      "native_sha256": "3d65e6520a130c155510dfdc24825bf9364276bc2c55d57a8820fcacdce32980"
+    },
+    "nova-light-720": {
+      "states": 9,
+      "bounds": 94,
+      "max_layout_error": 0.015625,
+      "max_title_width_error": 0.015625,
+      "browser_sha256": "38c3cfc2ce10f62b89a6afbacb7cc41eaaf19b9d52908c1684c1c66e6dcee4bd",
+      "native_sha256": "efd9738132f80be900865625a000bde1748264bbd43d706377f1ccd85ef09dd9"
+    },
+    "nova-dark-520": {
+      "states": 9,
+      "bounds": 94,
+      "max_layout_error": 0.015625,
+      "max_title_width_error": 0.015625,
+      "browser_sha256": "2d61906b00a3779a486cb6d096002b16796e393f652b7071f69d5b9e7d59af89",
+      "native_sha256": "3d65e6520a130c155510dfdc24825bf9364276bc2c55d57a8820fcacdce32980"
+    },
+    "nova-dark-720": {
+      "states": 9,
+      "bounds": 94,
+      "max_layout_error": 0.015625,
+      "max_title_width_error": 0.015625,
+      "browser_sha256": "38c3cfc2ce10f62b89a6afbacb7cc41eaaf19b9d52908c1684c1c66e6dcee4bd",
+      "native_sha256": "efd9738132f80be900865625a000bde1748264bbd43d706377f1ccd85ef09dd9"
+    },
+    "vega-light-520": {
+      "states": 9,
+      "bounds": 94,
+      "max_layout_error": 0.015625,
+      "max_title_width_error": 0.015625,
+      "browser_sha256": "7831f4f7e2e50b45bf7ffb257545c23be231d40ab5d2c976ff86f290977675c1",
+      "native_sha256": "12ed08cd0503305624f9a9b4514ff4780c63766c8ffb34b1610b105ef669eb2b"
+    },
+    "vega-light-720": {
+      "states": 9,
+      "bounds": 94,
+      "max_layout_error": 0.015625,
+      "max_title_width_error": 0.015625,
+      "browser_sha256": "14b7ac6982628b32bc1131125726cdb8e15c331fbf5b850d6ae87b26505933e9",
+      "native_sha256": "e8b81d65d4c552eff9135c02d14031ac73ab7c061d2048c76de1a535338cd3d2"
+    },
+    "vega-dark-520": {
+      "states": 9,
+      "bounds": 94,
+      "max_layout_error": 0.015625,
+      "max_title_width_error": 0.015625,
+      "browser_sha256": "7831f4f7e2e50b45bf7ffb257545c23be231d40ab5d2c976ff86f290977675c1",
+      "native_sha256": "12ed08cd0503305624f9a9b4514ff4780c63766c8ffb34b1610b105ef669eb2b"
+    },
+    "vega-dark-720": {
+      "states": 9,
+      "bounds": 94,
+      "max_layout_error": 0.015625,
+      "max_title_width_error": 0.015625,
+      "browser_sha256": "14b7ac6982628b32bc1131125726cdb8e15c331fbf5b850d6ae87b26505933e9",
+      "native_sha256": "e8b81d65d4c552eff9135c02d14031ac73ab7c061d2048c76de1a535338cd3d2"
+    }
+  },
+  "additional_native_only": {
+    "nova-dark-360": {
+      "states": 9,
+      "input_height": 44.0,
+      "action_height": 44.0,
+      "native_sha256": "2878cffb0bd70cc457d8fd748fd634be6e81189d30acff0757527342e81bea30"
+    },
+    "nova-light-639": {
+      "states": 9,
+      "input_height": 44.0,
+      "action_height": 44.0,
+      "native_sha256": "654433fdc21c1b7ba47c954350002955df8fa4144d32b7f1269a3ae5934f9677"
+    },
+    "nova-light-640": {
+      "states": 9,
+      "input_height": 32.0,
+      "action_height": 32.0,
+      "native_sha256": "efd9738132f80be900865625a000bde1748264bbd43d706377f1ccd85ef09dd9"
+    },
+    "vega-light-639": {
+      "states": 9,
+      "input_height": 44.0,
+      "action_height": 44.0,
+      "native_sha256": "81013421e533e88a730519ba9b6b48b206ea81282bf14945ad3c5fa3a7028b6e"
+    },
+    "vega-light-640": {
+      "states": 9,
+      "input_height": 36.0,
+      "action_height": 36.0,
+      "native_sha256": "e8b81d65d4c552eff9135c02d14031ac73ab7c061d2048c76de1a535338cd3d2"
+    },
+    "vega-dark-960": {
+      "states": 9,
+      "input_height": 36.0,
+      "action_height": 36.0,
+      "native_sha256": "e8b81d65d4c552eff9135c02d14031ac73ab7c061d2048c76de1a535338cd3d2"
+    }
+  },
+  "journey": [
+    {
+      "phase": "initial",
+      "focus": null,
+      "entries": [],
+      "draft": ""
+    },
+    {
+      "phase": "invalid",
+      "focus": "market",
+      "entries": [],
+      "draft": ""
+    },
+    {
+      "phase": "invalid-email",
+      "focus": "other",
+      "entries": [
+        [
+          "execution",
+          "not-an-email"
+        ]
+      ],
+      "draft": "not-an-email"
+    },
+    {
+      "phase": "selected",
+      "focus": "limit",
+      "entries": [
+        [
+          "execution",
+          "limit"
+        ]
+      ],
+      "draft": "not-an-email"
+    },
+    {
+      "phase": "second",
+      "focus": "sizing",
+      "entries": [
+        [
+          "execution",
+          "limit"
+        ]
+      ],
+      "draft": null
+    },
+    {
+      "phase": "multiple",
+      "focus": "risk",
+      "entries": [
+        [
+          "execution",
+          "limit"
+        ],
+        [
+          "sizing",
+          "fixed"
+        ],
+        [
+          "sizing",
+          "risk"
+        ]
+      ],
+      "draft": null
+    },
+    {
+      "phase": "valid-email",
+      "focus": "other",
+      "entries": [
+        [
+          "execution",
+          "broker@example.com"
+        ],
+        [
+          "sizing",
+          "fixed"
+        ],
+        [
+          "sizing",
+          "risk"
+        ]
+      ],
+      "draft": "broker@example.com"
+    },
+    {
+      "phase": "skipped",
+      "focus": "notes",
+      "entries": [
+        [
+          "execution",
+          "limit"
+        ]
+      ],
+      "draft": null
+    },
+    {
+      "phase": "reset",
+      "focus": "execution",
+      "entries": [],
+      "draft": "broker@example.com"
+    }
+  ]
+}

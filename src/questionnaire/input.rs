@@ -1,10 +1,12 @@
+mod report;
+
 use super::{
     QuestionnaireAnswerSnapshot, QuestionnaireInputValidator, QuestionnaireItemContext,
-    answer::{Answer, Value},
+    answer::{Answer, Value, has_input},
 };
 use crate::{
     bindings::Bindings,
-    input::{Input, InputEvents, InputProps, InputState},
+    input::{Input, InputEvents, InputProps, InputState, InputType},
     owner::Owner,
     text_field::{Mode, TextChangeHandler},
     theme::Theme,
@@ -12,19 +14,25 @@ use crate::{
 use gfx_ui::{
     Brush,
     build::{BuildContext, Widget},
+    elements::{Rect, Text},
+    input::{Key, NamedKey},
     layout::StyleExt,
     lib::taffy::LengthPercentageAuto,
     macros::component,
     semantics::SemanticTargets,
     var::{State, StateCell},
 };
-use std::rc::Rc;
+use std::rc::{Rc, Weak};
 
 #[derive(Clone, Default)]
 pub struct QuestionnaireInputProps<'a> {
     pub accessible_name: &'a str,
     pub placeholder: &'a str,
     pub default_value: &'a str,
+    /// Matches the typed single-line Input, including native email and URL constraints.
+    pub kind: InputType,
+    /// Password presentation protects selection and automation while keeping the form value.
+    pub obscured: StateCell<bool>,
     /// A controlled value is changed only by its owner in response to on_change.
     pub value: Option<&'a State<String>>,
     pub disabled: Option<&'a StateCell<bool>>,
@@ -33,24 +41,38 @@ pub struct QuestionnaireInputProps<'a> {
     pub validate: Option<QuestionnaireInputValidator>,
 }
 
-#[component(hierarchy:root,initialize:initialize)]
+#[component(hierarchy:root {report {bubble {sign {mark} reason}}},initialize:initialize,prepare:prepare)]
 pub struct QuestionnaireInput {
     #[child]
     pub root: Input,
+    #[child]
+    #[portal]
+    report: Rect,
+    #[child]
+    bubble: Rect,
+    #[child]
+    sign: Rect,
+    #[child]
+    mark: Text,
+    #[child]
+    reason: Text,
+    #[default(StateCell::new(false))]
+    above: StateCell<bool>,
     #[default(Bindings::default())]
     bindings: Bindings,
-    #[default(None)]
-    answer: Option<Rc<Answer>>,
+    #[default(Weak::new())]
+    answer: Weak<Answer>,
     #[default(None)]
     owner: Option<Owner>,
 }
 impl QuestionnaireInput {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
+        self.initialize_report();
         self.owner = Some(Owner::new(ctx, self.root.as_ref(), "QuestionnaireInput")?);
         self.bindings.attach(ctx, self.id())
     }
     pub fn snapshot(&self) -> Option<QuestionnaireAnswerSnapshot> {
-        self.answer.as_ref().map(|answer| answer.view.get_val())
+        self.answer.upgrade().map(|answer| answer.view.get_val())
     }
     pub fn configure(
         &mut self,
@@ -69,38 +91,47 @@ impl QuestionnaireInput {
             .model
             .upgrade()
             .ok_or_else(|| anyhow::anyhow!("Questionnaire has retired"))?;
-        let default_value = Mode::SingleLine.source(props.default_value);
+        let mode = Mode::for_input(props.kind);
+        let default_value = mode.source(props.default_value);
         let controlled = props.value.is_some();
-        let value = if let Some(value) = props.value {
-            value.clone()
-        } else if let Some(answer) = &self.answer
+        let (value, filled) = if let Some(value) = props.value {
+            (value.clone(), has_input(&value.get_ref()))
+        } else if let Some(answer) = self.answer.upgrade()
             && answer.item.ptr_eq(&Rc::downgrade(&item))
             && let Value::Input {
                 value,
+                mode: previous_mode,
                 controlled: false,
+                filled,
                 ..
             } = &answer.value
         {
-            value.clone()
+            let draft = if mode == *previous_mode {
+                value.clone()
+            } else {
+                State::new(mode.source(&value.get_ref()))
+            };
+            (draft, filled.get())
         } else {
-            State::new(default_value.clone())
+            (State::new(default_value.clone()), has_input(&default_value))
         };
+        let report = StateCell::new(None);
         let answer = Answer::new(
             &item,
             self.id(),
             props.disabled.cloned().unwrap_or_default(),
             Value::Input {
                 value: value.clone(),
+                mode,
                 controlled,
+                filled: filled.into(),
                 default_value: default_value.clone(),
                 validate: props.validate,
+                report: report.clone(),
             },
         );
-        item.register(ctx, &answer)?;
-        if let Some(previous) = self.answer.replace(answer.clone()) {
-            previous.retire();
-        }
-        self.bindings.clear();
+        item.register(ctx, &answer, &self.bindings)?;
+        self.answer = Rc::downgrade(&answer);
         let view = answer.view.clone();
         let invalid = self
             .bindings
@@ -112,12 +143,14 @@ impl QuestionnaireInput {
         let weak = Rc::downgrade(&model);
         let id = self.id();
         let change = props.on_change;
-        self.root.configure(
+        let dismiss = report.clone();
+        self.root.configure_typed(
             ctx,
             theme,
             &InputState {
                 value,
                 default_value: State::new(default_value),
+                obscured: props.obscured,
                 disabled: disabled.as_state().clone(),
                 invalid: invalid.as_state().clone(),
                 ..Default::default()
@@ -140,6 +173,10 @@ impl QuestionnaireInput {
                     if event.composing {
                         return Ok(false);
                     }
+                    if *event.key == Key::Named(NamedKey::Escape) && dismiss.get_val().is_some() {
+                        dismiss.set(None);
+                        return Ok(true);
+                    }
                     let Some(model) = weak.upgrade() else {
                         return Ok(false);
                     };
@@ -147,6 +184,7 @@ impl QuestionnaireInput {
                 })),
                 ..Default::default()
             },
+            props.kind,
         )?;
         // The pinned Input part authors selection:bg-primary and
         // selection:text-primary-foreground; generic Input keeps its own defaults.
@@ -162,12 +200,18 @@ impl QuestionnaireInput {
             LengthPercentageAuto::length(if narrow.get_val() { 44.0 } else { 0.0 })
         });
         let descriptions = item.descriptions.clone();
+        let shown = self.bind_report(theme, report)?;
+        let report_id = self.bubble.id();
         self.root
             .root
             .root
             .min_height(&height)
             .semantic_described_by(SemanticTargets::computed(move || {
-                descriptions.get_ref().clone()
+                let mut targets = descriptions.get_ref().clone();
+                if shown.get_val() {
+                    targets.push(report_id);
+                }
+                targets
             }));
         let focus = self.root.interaction_handle();
         self.bindings

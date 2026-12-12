@@ -60,6 +60,7 @@ try {
         }
         return {
           boxes, focus, entries: Array.from(new FormData(form).entries()),
+          draft: boxes.other ? form.querySelector('[data-testid="other"]').value : null,
           progress: {
             name: progress.getAttribute("aria-label"), text: progress.getAttribute("aria-valuetext"),
             value: attribute("aria-valuenow"), min: attribute("aria-valuemin"), max: attribute("aria-valuemax"),
@@ -77,6 +78,13 @@ try {
     await id("next").click()
     await id("execution-error").waitFor()
     check((await save("invalid", true)).focus === "market", key + " validation focus")
+    const email = id("other")
+    await email.fill("not-an-email")
+    await id("next").click()
+    check(!await email.evaluate(node => node.validity.valid), key + " invalid address")
+    check((await save("invalid-email", true)).focus === "other", key + " type validation focus")
+    await input("market").click()
+    check(await email.evaluate(node => !node.form && !node.hasAttribute("name")), key + " inactive draft")
     await page.keyboard.press("b")
     check(await input("limit").isChecked(), key + " letter shortcut")
     await save("selected", true)
@@ -91,6 +99,14 @@ try {
     check(multi.entries.filter(([name]) => name === "sizing").length === 2, key + " multi entries")
     await id("previous").click()
     check(await input("limit").isChecked(), key + " retained answer")
+    check(await email.inputValue() === "not-an-email", key + " preserved draft")
+    await email.fill("broker@example.com")
+    const valid = await save("valid-email", true)
+    check(valid.entries[0][1] === "broker@example.com", key + " edited answer")
+    await id("next").click()
+    await id("previous").click()
+    check(await email.inputValue() === "broker@example.com", key + " retained address")
+    await input("limit").click()
     await id("next").click()
     check(await input("fixed").isChecked() && await input("risk").isChecked(), key + " retained multiple")
     await id("skip").click()
@@ -103,6 +119,10 @@ try {
     await id("questionnaire").evaluate(form => form.reset())
     await id("market").waitFor()
     check((await save("reset")).entries.length === 0, key + " reset payload")
+    check(await email.evaluate(node =>
+      node.value === "broker@example.com" && node.hasAttribute("data-empty") &&
+      !node.hasAttribute("data-filled") && !node.form && !node.hasAttribute("name")
+    ), key + " detached draft after reset")
     check(!errors.length, errors.join("\n"))
     await fs.writeFile(path.join(artifacts, "browser-questionnaire-" + key + ".json"), JSON.stringify(states, null, 2))
     console.log(key + ": " + states.length + " states")

@@ -27,7 +27,7 @@ function Scene() {
   const [submitted, setSubmitted] = React.useState<[string, FormDataEntryValue][]>([])
   return <main style={{ padding: 24 }}>
     <Questionnaire data-testid="questionnaire" style={{ maxWidth: 560 }}
-      shortcuts="letters" items={items} onSubmit={event => {
+      shortcuts="letters" items={items} noValidate={false} onSubmit={event => {
         event.preventDefault()
         setSubmitted(Array.from(new FormData(event.currentTarget).entries()))
       }}>
@@ -42,7 +42,7 @@ function Scene() {
           <QuestionnaireChoice data-testid="limit" value="limit">Limit</QuestionnaireChoice>
           <QuestionnaireChoice data-testid="stop" value="stop" disabled>Stop</QuestionnaireChoice>
         </QuestionnaireChoices>
-        <QuestionnaireInput data-testid="other" aria-label="Other order" placeholder="Other order" />
+        <QuestionnaireInput data-testid="other" type="email" aria-label="Broker email" placeholder="Broker email" />
         <QuestionnaireError data-testid="execution-error" />
       </QuestionnaireItem>
       <QuestionnaireItem data-testid="sizing" name="sizing" multiple>

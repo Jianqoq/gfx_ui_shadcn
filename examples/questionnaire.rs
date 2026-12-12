@@ -124,8 +124,20 @@ async fn save(
             focus = Some(id);
         }
     }
+    let draft = if boxes.contains_key("other") {
+        let Some(AutomationValue::Text(value)) = snapshot
+            .unique_node_by_automation_id("other")
+            .and_then(|node| node.value.as_ref())
+        else {
+            anyhow::bail!("Missing email draft in {phase}")
+        };
+        Some(value)
+    } else {
+        None
+    };
     states.push(json!({
         "phase": phase, "boxes": boxes, "focus": focus, "entries": data, "progress": progress,
+        "draft": draft,
     }));
     if image {
         let path = format!(
@@ -133,6 +145,41 @@ async fn save(
             Case::current().key()
         );
         ui.screenshot_full().await?.save(path)?;
+    }
+    Ok(())
+}
+#[derive(Debug, PartialEq)]
+enum Report {
+    Above,
+    Below,
+    Hidden,
+}
+
+async fn check_email_report(ui: &UiAutomation, expected: Report) -> anyhow::Result<()> {
+    let snapshot = ui.semantics_snapshot().await?;
+    let alert = snapshot.nodes.iter().find(|node| {
+        node.role == SemanticRole::Alert
+            && node.name.as_deref() == Some("Enter an email address")
+            && node.bounds.height > 0.
+    });
+    anyhow::ensure!(
+        alert.is_some() == (expected != Report::Hidden),
+        "Expected email report: {expected:?}"
+    );
+    if let Some(alert) = alert {
+        let input = snapshot.unique_node_by_automation_id("other").unwrap();
+        anyhow::ensure!(input.focused && !alert.focusable);
+        if expected == Report::Above {
+            anyhow::ensure!(
+                alert.bounds.y >= 0. && alert.bounds.y + alert.bounds.height <= input.bounds.y
+            );
+        } else {
+            anyhow::ensure!(alert.bounds.y >= input.bounds.y + input.bounds.height);
+        }
+        anyhow::ensure!(
+            alert.bounds.x >= 0.
+                && alert.bounds.x + alert.bounds.width <= Case::current().width as f32
+        );
     }
     Ok(())
 }
@@ -150,6 +197,32 @@ async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
         "Validation focus: {:?}",
         states.last()
     );
+    let email = ui.find_by_id("other").await?;
+    email.click().await?;
+    ui.type_text("not-an-email").await?;
+    ui.find_by_id("next").await?.click().await?;
+    save(&ui, &mut states, "invalid-email", true).await?;
+    anyhow::ensure!(states.last().unwrap()["focus"] == "other");
+    check_email_report(&ui, Report::Below).await?;
+    let width = Case::current().width;
+    let bounds = email.snapshot().await?.bounds;
+    ui.resize_logical(width, (bounds.y + bounds.height).ceil() as u32 + 12)
+        .await?;
+    check_email_report(&ui, Report::Above).await?;
+    ui.resize_logical(width, 560).await?;
+    check_email_report(&ui, Report::Below).await?;
+    ui.press_key(Key::Named(NamedKey::Escape)).await?;
+    check_email_report(&ui, Report::Hidden).await?;
+    anyhow::ensure!(email.snapshot().await?.focused);
+    ui.find_by_id("next").await?.click().await?;
+    check_email_report(&ui, Report::Below).await?;
+    ui.press_key(Key::Named(NamedKey::Backspace)).await?;
+    check_email_report(&ui, Report::Hidden).await?;
+    ui.type_text("l").await?;
+    ui.find_by_id("next").await?.click().await?;
+    check_email_report(&ui, Report::Below).await?;
+    ui.find_by_id("market").await?.click().await?;
+    check_email_report(&ui, Report::Hidden).await?;
     ui.press_key(Key::Character("b".into())).await?;
     save(&ui, &mut states, "selected", true).await?;
     anyhow::ensure!(states.last().unwrap()["entries"] == json!([["execution", "limit"]]));
@@ -182,6 +255,25 @@ async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
     ui.find_by_id("previous").await?.click().await?;
     ui.wait_for_id("limit").visible().await?;
     anyhow::ensure!(ui.find_by_id("limit").await?.snapshot().await?.checked == Some(true));
+    anyhow::ensure!(
+        email.snapshot().await?.value == Some(AutomationValue::Text("not-an-email".into()))
+    );
+    email.click().await?;
+    email
+        .set_value(AutomationValue::Text("broker@example.com".into()))
+        .await?;
+    save(&ui, &mut states, "valid-email", true).await?;
+    anyhow::ensure!(
+        states.last().unwrap()["entries"][0] == json!(["execution", "broker@example.com"])
+    );
+    ui.find_by_id("next").await?.click().await?;
+    ui.wait_for_id("fixed").visible().await?;
+    ui.find_by_id("previous").await?.click().await?;
+    ui.wait_for_id("other").visible().await?;
+    anyhow::ensure!(
+        email.snapshot().await?.value == Some(AutomationValue::Text("broker@example.com".into()))
+    );
+    ui.find_by_id("limit").await?.click().await?;
     ui.find_by_id("next").await?.click().await?;
     ui.wait_for_id("fixed").visible().await?;
     anyhow::ensure!(ui.find_by_id("risk").await?.snapshot().await?.checked == Some(true));
@@ -208,6 +300,10 @@ async fn verify(ui: UiAutomation) -> anyhow::Result<()> {
     ui.wait_for_id("market").visible().await?;
     save(&ui, &mut states, "reset", false).await?;
     anyhow::ensure!(states.last().unwrap()["entries"] == json!([]));
+    anyhow::ensure!(
+        states.last().unwrap()["draft"] == "broker@example.com",
+        "reset discarded detached draft"
+    );
     std::fs::write(
         format!(
             "artifacts/native-questionnaire-{}.json",

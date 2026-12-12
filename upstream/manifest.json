@@ -4159,7 +4159,9 @@
         "reference/capture-questionnaire.mjs",
         "cli/tests/source_install.rs",
         "tests/questionnaire_accessibility.rs",
+        "tests/questionnaire_inputs.rs",
         "tests/questionnaire_selection.rs",
+        "tests/questionnaire_wrap.rs",
         "tools/compare_questionnaire.py"
       ],
       "visual_captures": [
@@ -4174,7 +4176,12 @@
         "docs/screenshots/browser-questionnaire-vega-dark-520-skipped.png",
         "docs/screenshots/native-questionnaire-vega-dark-520-skipped.png",
         "docs/screenshots/questionnaire-comparison.json",
-        "docs/screenshots/questionnaire-windows/evidence.json"
+        "docs/screenshots/questionnaire-windows/evidence.json",
+        "docs/screenshots/questionnaire-inputs/evidence.json",
+        "docs/screenshots/questionnaire-inputs/browser-questionnaire-nova-light-720-invalid-email.png",
+        "docs/screenshots/questionnaire-inputs/native-questionnaire-nova-light-720-invalid-email.png",
+        "docs/screenshots/questionnaire-inputs/browser-questionnaire-vega-dark-520-valid-email.png",
+        "docs/screenshots/questionnaire-inputs/native-questionnaire-vega-dark-520-valid-email.png"
       ],
       "status": "verified",
       "recipe_exports": []

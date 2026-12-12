@@ -9,6 +9,7 @@ use gfx_ui_shadcn::{
         prelude::*,
         var::{State, StateCell},
     },
+    input::InputType,
     questionnaire::*,
     theme::Theme,
 };
@@ -155,6 +156,7 @@ impl WidgetInit for Scene {
             QuestionnaireProps {
                 items: Some(definitions),
                 shortcuts: Some(QuestionnaireShortcuts::Letters),
+                native_validation: true,
                 ..Default::default()
             },
             QuestionnaireEvents {
@@ -249,8 +251,9 @@ impl WidgetInit for Scene {
                 &skin,
                 &item,
                 QuestionnaireInputProps {
-                    accessible_name: "Other order",
-                    placeholder: "Other order",
+                    accessible_name: "Broker email",
+                    placeholder: "Broker email",
+                    kind: InputType::Email { multiple: false },
                     ..Default::default()
                 },
             )?;

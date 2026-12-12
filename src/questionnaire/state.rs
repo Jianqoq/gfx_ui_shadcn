@@ -47,7 +47,7 @@ pub struct QuestionnaireProps {
     /// An application-owned current step. Navigation proposes names through on_item_change.
     pub item: Option<State<Option<String>>>,
     pub shortcuts: Option<QuestionnaireShortcuts>,
-    /// Enable the application-supplied input constraints in addition to answer validation.
+    /// Check input types and application constraints on selected answers.
     pub native_validation: bool,
 }
 

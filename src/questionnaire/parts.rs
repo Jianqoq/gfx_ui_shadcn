@@ -58,7 +58,7 @@ part!(QuestionnaireError => Text);
 part!(QuestionnaireChoiceDescription => Text);
 part!(QuestionnaireChoices => DynChildren);
 
-fn paint(
+pub(super) fn paint(
     theme: &Theme,
     bindings: &Bindings,
     pick: fn(Tokens) -> Color,
