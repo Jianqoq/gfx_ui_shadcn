@@ -9,6 +9,26 @@ On publication, send exact revisions, material API/behavior changes, Release val
 remaining limitations. The App reports its accepted pair and integration results back. Preserve
 this agreement during handoff; messaging another destination needs the user's authorization.
 
+## Main branch synchronization — 2026-12-12
+
+The component code remains at `4bd6231a816650d89075ce773c9423ba2106bdcb`.
+This revision pins renderer `bbe0c639d0c8adc184d6f767575ad02b750b37cd`, including its macros,
+and Tileink `525f8c16a4efe89c113e47022042cb4dc2e485a5` from the two repositories' main branches.
+This keeps the App's direct renderer and the component library on a single Git source.
+Relative to renderer `a97cdef47e3af00b98ba6874ff6b0699f02f2b9a`, only the
+Tileink revision and a clipboard regression test changed. The glass geometry shader
+now includes its own distance function dependency. All 1,712 native SVG outputs
+matched the earlier build on the same Windows machine.
+
+The controlled-focus scenario changed the Navigation Menu reference page after the
+original indicator capture. Recapturing with Chrome 158 refreshed the source hash and
+browser version. All 72 indicator measurements remained identical. The archived
+Chrome 156 evidence keeps its original input hashes.
+
+The App has lifted the earlier hold. Its final acceptance record is maintained in
+`docs/development/ui-dependencies.md` in the Trade App repository. The entries below
+describe earlier candidates and adoption decisions at the time.
+
 ## Windows desktop registry release
 
 Shadcn `a249195d09866142d9159a5bd0a772af92bd2a06` pins renderer

@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "browser": "156.0.8078.82",
+  "browser": "158.0.8127.108",
   "sources": {
     "upstream/base/navigation-menu.tsx": "37074909a349319adc1f90ab122c46730103b5bf752915de27fb10ab25b90f65",
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
-    "reference/navigation-menu.tsx": "3b53f2c0954cc8efb62520fca5495ce4a42194803d0656a9c51293114b33e4cb",
+    "reference/navigation-menu.tsx": "6805c1ae50a904ddc1b65bec61b9cc961b69d9a6dd666e9b4af08f5edebce0e2",
     "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
     "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "reference/capture-navigation-indicator.mjs": "44c0815d225021ae51e2bb829c2ea65887c5cda2be546ce1c939b0dd83423898"
