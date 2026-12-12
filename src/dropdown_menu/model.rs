@@ -44,7 +44,6 @@ pub(super) struct Row {
     pub label: String,
     pub disabled: StateCell<bool>,
     pub child: Option<DropdownMenuContext>,
-    pub drag_select: bool,
 }
 #[derive(Default)]
 struct Collection {
@@ -84,6 +83,16 @@ pub(super) enum MenuRecipe {
     Dropdown,
     Context,
     Menubar,
+}
+impl MenuRecipe {
+    pub(super) fn slot(self, part: &str) -> String {
+        let prefix = match self {
+            Self::Dropdown => "dropdown-menu",
+            Self::Context => "context-menu",
+            Self::Menubar => "menubar",
+        };
+        format!("{prefix}-{part}")
+    }
 }
 pub(super) struct Model {
     pub dialog: DialogContext,
@@ -408,7 +417,9 @@ impl Model {
             .borrow()
             .entries
             .values()
-            .find(|row| row.drag_select && !row.disabled.get_val() && pointer.is_within(row.id))
+            // The pinned Menu treats checkboxes and radios as ordinary release
+            // targets. Only submenu triggers have their own opening gesture.
+            .find(|row| row.child.is_none() && !row.disabled.get_val() && pointer.is_within(row.id))
             .map(|row| row.id)
     }
     pub fn is_row(&self, id: ElementId) -> bool {

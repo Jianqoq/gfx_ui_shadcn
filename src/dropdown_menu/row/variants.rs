@@ -97,8 +97,20 @@ impl DropdownMenuRadioItem {
         value: T,
         props: DropdownMenuItemProps<'_>,
     ) -> gfx_ui::errors::Result<()> {
-        let (menu, selection) = group.row(ctx)?;
+        let (menu, selection, group_disabled) = group.row(ctx)?;
+        // Reject invalid input before retiring this row's selection binding.
+        props.validate()?;
         self.bindings.clear();
+        let disabled = if let Some(own) = props.disabled.cloned() {
+            self.bindings
+                .cell([own.dependency(), group_disabled.dependency()], move || {
+                    own.get_val() || group_disabled.get_val()
+                })
+                .as_state()
+                .clone()
+        } else {
+            group_disabled
+        };
         let selected = value.clone();
         let checked = self.bindings.cell([selection.dependency()], move || {
             selection.get_ref().as_ref() == Some(&selected)
@@ -108,7 +120,10 @@ impl DropdownMenuRadioItem {
             ctx,
             theme,
             &menu,
-            props,
+            DropdownMenuItemProps {
+                disabled: Some(&disabled),
+                ..props
+            },
             Kind::Radio(checked.as_state().clone()),
             DropdownMenuItemEvents::new(move |e| group.select(value.clone(), e)),
         )

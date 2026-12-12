@@ -5,6 +5,7 @@ use super::{
 use crate::{
     bindings::Bindings,
     checkable::ChangeDecision,
+    data::{Attributes, Provider},
     owner::Owner,
     scoped,
     style::Style,
@@ -23,7 +24,7 @@ use gfx_ui::{
     scene::event_ctx::EventCtx,
     semantics::{SemanticOrientation, SemanticRole},
     text::{TextWeight, TextWrap},
-    var::State,
+    var::{State, StateCell},
 };
 use std::{
     cell::{Cell, RefCell},
@@ -53,6 +54,8 @@ impl DropdownMenuGroup {
 #[derive(Clone)]
 pub struct DropdownMenuRadioState<T: Clone + PartialEq + 'static = String> {
     pub value: State<Option<T>>,
+    /// Disables the group's choices without removing them from arrow navigation.
+    pub disabled: StateCell<bool>,
     controlled: bool,
 }
 impl<T: Clone + PartialEq + 'static> Default for DropdownMenuRadioState<T> {
@@ -64,12 +67,14 @@ impl<T: Clone + PartialEq + 'static> DropdownMenuRadioState<T> {
     pub fn new(value: Option<T>) -> Self {
         Self {
             value: State::new(value),
+            disabled: StateCell::new(false),
             controlled: false,
         }
     }
     pub fn controlled(value: State<Option<T>>) -> Self {
         Self {
             value,
+            disabled: StateCell::new(false),
             controlled: true,
         }
     }
@@ -101,6 +106,8 @@ struct RadioGroup<T: Clone + PartialEq + 'static> {
     menu: RefCell<Option<DropdownMenuContext>>,
     state: RefCell<DropdownMenuRadioState<T>>,
     selected: State<Option<T>>,
+    disabled: StateCell<bool>,
+    source: Provider,
     events: RefCell<DropdownMenuRadioEvents<T>>,
     generation: Cell<u64>,
 }
@@ -110,14 +117,14 @@ impl<T: Clone + PartialEq + 'static> DropdownMenuRadioContext<T> {
     pub(super) fn row(
         &self,
         ctx: &BuildContext,
-    ) -> anyhow::Result<(DropdownMenuContext, State<Option<T>>)> {
+    ) -> anyhow::Result<(DropdownMenuContext, State<Option<T>>, StateCell<bool>)> {
         let group = self.group()?;
         group.owner.validate(ctx)?;
         let menu =
             group.menu.borrow().clone().ok_or_else(|| {
                 anyhow::anyhow!("Configure the menu radio group before its items")
             })?;
-        Ok((menu, group.selected.clone()))
+        Ok((menu, group.selected.clone(), group.disabled.clone()))
     }
     fn group(&self) -> anyhow::Result<Rc<RadioGroup<T>>> {
         self.0
@@ -132,9 +139,11 @@ impl<T: Clone + PartialEq + 'static> DropdownMenuRadioContext<T> {
         let group = self.group()?;
         group.owner.validate(&event.build_context()?)?;
         let state = group.state.borrow().clone();
-        if state.value.get_ref().as_ref() == Some(&value) {
-            return Ok(ChangeDecision::Accept);
+        if group.disabled.get_val() {
+            return Ok(ChangeDecision::Cancel);
         }
+        // The browser proposes every press, including the selected value.
+        // Only the resulting state write is deduplicated.
         let callback = group.events.borrow().on_value_change.clone();
         let generation = group.generation.get();
         let revision = state.value.revision();
@@ -174,6 +183,8 @@ impl<T: Clone + PartialEq + 'static> DropdownMenuRadioGroup<T> {
             menu: RefCell::default(),
             state: RefCell::default(),
             selected: State::new(None),
+            disabled: StateCell::new(false),
+            source: Provider::new(ctx, self.root.as_ref())?,
             events: RefCell::default(),
             generation: Cell::new(0),
         }));
@@ -186,7 +197,7 @@ impl<T: Clone + PartialEq + 'static> DropdownMenuRadioGroup<T> {
         state: &DropdownMenuRadioState<T>,
         events: DropdownMenuRadioEvents<T>,
     ) -> gfx_ui::errors::Result<()> {
-        menu.validate(ctx)?;
+        let recipe = menu.validate(ctx)?.recipe.get();
         let group = self.group.as_ref().unwrap();
         group.owner.validate(ctx)?;
         self.bindings.clear();
@@ -194,6 +205,22 @@ impl<T: Clone + PartialEq + 'static> DropdownMenuRadioGroup<T> {
         group.menu.replace(Some(menu.clone()));
         group.state.replace(state.clone());
         group.events.replace(events);
+        // Retained rows observe one stable source across group reconfiguration.
+        let disabled = group.disabled.clone();
+        self.bindings
+            .watch(&state.disabled, move |value| disabled.set_if_changed(value));
+        self.root.semantic_disabled(&group.disabled);
+        let disabled = group.disabled.clone();
+        let slot = recipe.slot("radio-group");
+        let attrs = self.bindings.value([disabled.dependency()], move || {
+            let attrs = Attributes::default().with("slot", slot.clone());
+            if disabled.get_val() {
+                attrs.with("disabled", "")
+            } else {
+                attrs
+            }
+        });
+        group.source.bind(ctx, attrs.as_state())?;
         let selected = group.selected.clone();
         selected.set_if_changed(state.value.get_ref().clone());
         let source = state.value.clone();

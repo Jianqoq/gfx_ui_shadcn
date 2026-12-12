@@ -20,7 +20,7 @@ use std::sync::Mutex;
 
 pub static EVENTS: Mutex<Vec<String>> = Mutex::new(Vec::new());
 
-fn note(event: impl Into<String>) {
+pub(super) fn note(event: impl Into<String>) {
     EVENTS
         .lock()
         .expect("fixture event journal")
@@ -147,6 +147,9 @@ fn compose(
     direction: &StateCell<Direction>,
 ) -> gfx_ui_shadcn::gfx_ui::errors::Result<()> {
     popup.surface_mut().automation_id("menu");
+    if super::actions::enabled() {
+        return super::actions::rows(popup, theme, menu);
+    }
     let rows = popup.body();
     let group_theme = theme.clone();
     let group_menu = menu.clone();

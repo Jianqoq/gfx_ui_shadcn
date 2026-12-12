@@ -23,8 +23,34 @@ regardless of the opening method.
 DropdownMenuPortal is also available for explicitly portaled native composition.
 
 Checkbox and typed radio selections can be controlled by application state. The ordinary row
-closes by default. Checkbox and radio rows remain open unless close_on_click is set. A rejected
-change leaves the source value and the menu state available for the next input.
+closes by default. Checkbox and radio rows remain open unless `close_on_click` is set.
+
+### Row activation and selection
+
+Dropdown Menu, Context Menu and Menubar use the same native row action. Reconfiguring
+a row used to clear caller handlers and let the close action run ahead of later handlers.
+Each row now owns just its navigation, hover and component action registrations.
+The renderer runs the caller's `on_activated` handlers first in registration order.
+
+- Call `prevent_component_action()` in an authored handler to skip the activation,
+  selection and automatic close. `prevent_default()` leaves the menu action enabled.
+- Return `ChangeDecision::Cancel` from a checkbox or radio change handler to decline
+  the value. Explicit `close_on_click: Some(true)` still closes the menu. An ordinary
+  command's `ChangeDecision::Cancel` continues to veto its close.
+- Selecting the checked radio item again still proposes its value. The state write
+  uses `set_if_changed` to avoid notifying observers of an unchanged selection.
+- Set `DropdownMenuRadioState::disabled` to disable a group. Radio items combine this
+  live flag with their own disabled flag and keep their place in arrow navigation.
+  Replacing the group state detaches the old value and disabled sources together.
+
+The physical row publishes the menu family's slot and the active `data-highlighted`,
+`data-disabled`, `data-checked` or `data-unchecked` markers. Item variants and
+insets use the recipe's values. An expanded submenu trigger retains `data-popup-open`
+when focus moves into the child menu.
+
+Run `node reference/capture-menu-actions.mjs` for the pinned browser interactions
+and structural values. For the Windows regression, set `SHADCN_CAPTURE=1` and
+`SHADCN_MENU_ACTIONS=1` and run the Release DX12 examples `dropdown_menu` and `menubar`.
 
 ## Invariants
 

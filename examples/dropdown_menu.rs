@@ -1,4 +1,6 @@
 //! Native counterpart of reference/dropdown-menu.tsx.
+#[path = "dropdown_menu/actions.rs"]
+mod actions;
 #[path = "dropdown_menu/capture.rs"]
 mod capture;
 #[path = "dropdown_menu/scene.rs"]

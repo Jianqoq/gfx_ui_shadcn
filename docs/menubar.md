@@ -35,8 +35,11 @@ the logical key direction. MenubarProps.layout_direction selects visual order.
   Tab leaves the bar's roving stop, Escape restores the trigger and nested Escape first
   returns to the child menu's trigger.
 - The first primary press opens. A second press on the same open trigger closes on release.
-  The 200 ms native press-drag gesture uses the ordinary item activation path. This preserves
-  per-row cancellation and close behavior. A release outside the bar and menus cancels.
+  The 200 ms press-drag gesture activates commands, checkboxes and radio items on release.
+  Only submenu triggers have their own opening gesture. Restricting release to ordinary
+  commands previously dropped checkbox and radio gestures. The release uses the same
+  [row activation and selection rules](dropdown-menu.md#row-activation-and-selection)
+  as a click. A release outside the bar and menus cancels.
 - Root width uses the trigger width and the source's 144 px floor. Submenus use an intrinsic
   width with a 128 px floor. Menubar checkbox and radio marks are leading, and the group label
   uses the regular menu text size.

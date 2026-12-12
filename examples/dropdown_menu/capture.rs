@@ -151,6 +151,9 @@ async fn exercise(
 }
 
 pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
+    if super::actions::enabled() {
+        return super::actions::run(ui).await;
+    }
     let choice = Choice::read();
     let mut report = Vec::new();
     let result = exercise(&ui, &choice, &mut report).await;

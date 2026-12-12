@@ -180,7 +180,35 @@ async fn exercise(ui: &UiAutomation, case: &Case, phases: &mut Vec<Value>) -> an
     record(ui, phases, case, "bar-disabled").await?;
     Ok(())
 }
+async fn check_drag_selection(ui: &UiAutomation) -> anyhow::Result<()> {
+    for id in ["grid", "spacious"] {
+        let edit = ui.find_by_id("edit").await?;
+        edit.hover().await?;
+        let point = edit.snapshot().await?.bounds.center().unwrap();
+        ui.mouse_down_at(point, MouseButton::Left).await?;
+        let item = ui.wait_for_id(id).visible().await?;
+        ui.wait_until_idle(Duration::from_secs(4)).await?;
+        let node = item.snapshot().await?;
+        anyhow::ensure!(node.checked == Some(false));
+        std::thread::sleep(Duration::from_millis(220));
+        ui.move_mouse(node.bounds.center().unwrap()).await?;
+        ui.wait_until_idle(Duration::from_secs(4)).await?;
+        ui.mouse_up(MouseButton::Left).await?;
+        ui.wait_until_idle(Duration::from_secs(4)).await?;
+        anyhow::ensure!(
+            item.snapshot().await?.checked == Some(true),
+            "drag did not select {id}"
+        );
+        key(ui, NamedKey::Escape).await?;
+        ui.wait_until_idle(Duration::from_secs(4)).await?;
+    }
+    Ok(())
+}
+
 pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
+    if std::env::var_os("SHADCN_MENU_ACTIONS").is_some() {
+        return check_drag_selection(&ui).await;
+    }
     let case = Case::current();
     let mut phases = Vec::new();
     let result = exercise(&ui, &case, &mut phases).await;

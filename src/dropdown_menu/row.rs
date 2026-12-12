@@ -1,4 +1,7 @@
+mod attributes;
 mod paint;
+#[cfg(test)]
+mod tests;
 mod variants;
 pub use variants::*;
 
@@ -16,7 +19,7 @@ use crate::{
     theme::{FONT_FAMILY, Theme},
 };
 use gfx_ui::{
-    build::{BuildContext, Widget},
+    build::{BuildContext, Widget, WidgetEventBindings},
     elements::{DynChildren, DynChildrenHandle, Rect, Svg, SvgDocument, Text},
     interaction::component_event::ActivationSource,
     layout::StyleExt,
@@ -48,6 +51,10 @@ pub struct DropdownMenuItemProps<'a> {
     pub close_on_click: Option<bool>,
 }
 impl<'a> DropdownMenuItemProps<'a> {
+    fn validate(&self) -> anyhow::Result<()> {
+        anyhow::ensure!(!self.label.trim().is_empty(), "Menu item requires a label");
+        Ok(())
+    }
     pub fn new(label: &'a str) -> Self {
         Self {
             label,
@@ -114,6 +121,8 @@ pub struct DropdownMenuItem {
     shortcut: Option<scoped::Provider<ShortcutHighlight>>,
     #[default(None)]
     source: Option<crate::data::Provider>,
+    #[default(WidgetEventBindings::default())]
+    events: WidgetEventBindings,
     #[default(StateCell::new(false))]
     focused: StateCell<bool>,
     #[default(StateCell::new(None))]
@@ -124,6 +133,7 @@ impl DropdownMenuItem {
         self.bindings.attach(ctx, self.id())?;
         self.owner = Some(Owner::new(ctx, self.root.as_ref(), "Menu item")?);
         self.shortcut = Some(scoped::Provider::new(ctx, self.root.as_ref())?);
+        self.source = Some(crate::data::Provider::new(ctx, self.root.as_ref())?);
         self.root
             .flex_direction(flex_row())
             .align_items(align_center())
@@ -175,9 +185,7 @@ impl DropdownMenuItem {
     ) -> gfx_ui::errors::Result<()> {
         let model = menu.validate(ctx)?;
         self.owner.as_ref().unwrap().validate(ctx)?;
-        if props.label.trim().is_empty() {
-            return Err(anyhow::anyhow!("Menu item requires a label").into());
-        }
+        props.validate()?;
         if let Kind::Submenu { child, hover } = &kind {
             hover.validate()?;
             let child_model = child.validate(ctx)?;
@@ -194,7 +202,6 @@ impl DropdownMenuItem {
                 .into());
             }
         }
-        self.root.drop_events(ctx)?;
         self.bindings.clear();
         let id = self.id();
         let disabled = props.disabled.cloned().unwrap_or_default();
@@ -213,6 +220,14 @@ impl DropdownMenuItem {
         let expanded = StateCell::new(false);
         let interaction = self.root.interaction_handle();
         self.bindings.watch(&effective_disabled, move |disabled| {
+            // Disabled items stay in arrow-key navigation. Suppress activation at
+            // the target so a caller's own handlers cannot run on a disabled row.
+            interaction.set_activation_target(!disabled);
+            interaction.set_activation_keys(if disabled {
+                gfx_ui::interaction::ActivationKeys::None
+            } else {
+                gfx_ui::interaction::ActivationKeys::EnterAndSpace
+            });
             interaction.set_pointer_events(if disabled {
                 gfx_ui::interaction::PointerEvents::None
             } else {
@@ -222,28 +237,18 @@ impl DropdownMenuItem {
         self.root
             .semantic_role(kind.role())
             .accessible_name(props.label.to_owned())
-            .semantic_disabled(&effective_disabled)
-            .activation_keys(gfx_ui::interaction::ActivationKeys::EnterAndSpace);
+            .semantic_disabled(&effective_disabled);
         if let Some(checked) = kind.checked() {
             self.root.semantic_checked(checked);
             self.indicator.data(CHECK)?;
         }
-        let child = if let Kind::Submenu { child, hover } = &kind {
-            self.bind_submenu(ctx, child, *hover, &effective_disabled, &expanded)?;
-            if self.source.is_none() {
-                self.source = Some(crate::data::Provider::new(ctx, self.root.as_ref())?);
-            }
-            self.source
-                .as_ref()
-                .unwrap()
-                .bind_source_expanded(Some(&expanded));
-            Some(child.clone())
+        let (child, hover) = if let Kind::Submenu { child, hover } = &kind {
+            let link = self.bind_submenu(ctx, child, *hover, &effective_disabled, &expanded)?;
+            (Some(child.clone()), Some(link))
         } else {
-            if let Some(source) = &self.source {
-                source.bind_source_expanded(None);
-            }
-            None
+            (None, None)
         };
+        self.bind_attributes(ctx, recipe, &kind, &props, &disabled, &expanded)?;
         self.paint(
             ctx,
             theme,
@@ -266,14 +271,24 @@ impl DropdownMenuItem {
                 label: props.search_text.unwrap_or(props.label).to_owned(),
                 disabled: disabled.clone(),
                 child: child.clone(),
-                drag_select: matches!(kind, Kind::Item),
             },
             &self.bindings,
         );
+        // Replacing all root events erased authored callbacks. Keep this row's
+        // navigation, hover and action together in their own replaceable binding.
+        let mut registration =
+            ctx.replace_widget_event_bindings(self.root.as_ref(), &mut self.events)?;
+        if let Some(link) = hover {
+            let enter = link.clone();
+            self.root
+                .on_hovered(&mut registration, move |e| enter.enter(e.pointer()));
+            self.root
+                .on_hovered_out(&mut registration, move |e| link.leave(e.pointer()));
+        }
         let focused = self.focused.clone();
         let interaction = self.root.interaction_handle();
         let context_style = recipe == super::model::MenuRecipe::Context;
-        self.root.on_focused(ctx, move |_| {
+        self.root.on_focused(&mut registration, move |_| {
             focused.set_if_changed(true);
             if context_style {
                 interaction.set_tab_stop(true);
@@ -282,7 +297,7 @@ impl DropdownMenuItem {
         });
         let focused = self.focused.clone();
         let interaction = self.root.interaction_handle();
-        self.root.on_blurred(ctx, move |_| {
+        self.root.on_blurred(&mut registration, move |_| {
             focused.set_if_changed(false);
             if context_style {
                 interaction.set_tab_stop(false);
@@ -291,7 +306,7 @@ impl DropdownMenuItem {
         });
         let owner = menu.clone();
         let unavailable = disabled.clone();
-        self.root.on_mouse_move(ctx, move |e| {
+        self.root.on_mouse_move(&mut registration, move |e| {
             if !unavailable.get_val()
                 && let Some(model) = owner.model()
                 && model.dialog.is_open()
@@ -304,17 +319,21 @@ impl DropdownMenuItem {
             Ok(())
         });
         let owner = menu.clone();
-        self.root.on_keyboard_input(ctx, move |e, modifiers| {
-            if e.is_focused(id)
-                && let Some(model) = owner.model()
-            {
-                model.keyboard(e, modifiers, Some(id))?;
-            }
-            Ok(())
-        });
+        self.root
+            .on_keyboard_input(&mut registration, move |e, modifiers| {
+                if e.is_focused(id)
+                    && let Some(model) = owner.model()
+                {
+                    model.keyboard(e, modifiers, Some(id))?;
+                }
+                Ok(())
+            });
         let close = props.close_on_click.unwrap_or(matches!(kind, Kind::Item));
+        // A checkbox/radio callback vetoes the proposed value only. Authored
+        // prevent_component_action skips both the proposal and close policy.
+        let checkable = kind.checked().is_some();
         let menu = menu.clone();
-        self.root.on_activated(ctx, move |e| {
+        registration.set_component_action(move |e| {
             let Some(model) = menu.model() else {
                 return Ok(());
             };
@@ -323,6 +342,7 @@ impl DropdownMenuItem {
             }
             if let Some(handler) = &events.on_activate
                 && handler(e)? == ChangeDecision::Cancel
+                && !checkable
             {
                 return Ok(());
             }
@@ -355,7 +375,7 @@ impl DropdownMenuItem {
         hover: PopoverHoverOptions,
         disabled: &StateCell<bool>,
         expanded: &StateCell<bool>,
-    ) -> gfx_ui::errors::Result<()> {
+    ) -> gfx_ui::errors::Result<crate::dialog::HoverLink<()>> {
         let submenu = child.validate(ctx)?;
         let id = self.id();
         submenu.dialog.register_action_trigger(
@@ -372,14 +392,10 @@ impl DropdownMenuItem {
             submenu
                 .dialog
                 .register_hover(ctx, id, &StateCell::new(hover), &self.bindings)?;
-        let enter = hover_link.clone();
-        self.root.on_hovered(ctx, move |e| enter.enter(e.pointer()));
-        self.root
-            .on_hovered_out(ctx, move |e| hover_link.leave(e.pointer()));
         self.root
             .semantic_has_popup(SemanticPopup::Menu)
             .semantic_expanded(expanded);
         self.indicator.data(RIGHT)?;
-        Ok(())
+        Ok(hover_link)
     }
 }

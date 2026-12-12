@@ -20,6 +20,8 @@ within it, then connect its ContextMenuSubTrigger to the submenu's context. Cont
 also exposes a reactive disabled value. Checkbox and radio choices use the normal checkable
 state and events. Use ContextMenuGroup::label_by and the real ContextMenuLabel to publish
 a group name to accessibility. Use ContextMenuShortcut to show trailing shortcut text.
+The shared [row activation and selection rules](dropdown-menu.md#row-activation-and-selection)
+also apply to this menu. Use `ContextMenuRadioState::disabled` for a whole radio group.
 
 ## Invariants
 
