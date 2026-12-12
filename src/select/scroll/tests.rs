@@ -1,4 +1,29 @@
 use super::*;
+
+#[test]
+fn popup_wheel_claims_a_clamped_tick_and_chains_only_at_the_limit() {
+    gfx_ui::testing::with_build_context(|ctx| {
+        use gfx_ui::build::Widget;
+        let root = gfx_ui::elements::Rect::build(ctx).unwrap();
+        let scroll = Scroll::new(ctx, root.id()).unwrap();
+        scroll.0.open.set(true);
+        scroll.metrics(150.25, 100.);
+        assert!(!scroll.wheel(0., -1., true).unwrap());
+        assert!(!scroll.wheel(1., 0., false).unwrap());
+        assert_eq!(scroll.0.offset.get_val(), 0.);
+        assert!(scroll.wheel(-0.5, -1., true).unwrap());
+        assert_eq!(scroll.0.offset.get_val(), 40.);
+        assert!(scroll.wheel(0., -1., false).unwrap());
+        assert_eq!(scroll.0.offset.get_val(), 50.25);
+        assert!(!scroll.wheel(0., -1., false).unwrap());
+        assert!(scroll.wheel(0., 2., false).unwrap());
+        assert_eq!(scroll.0.offset.get_val(), 0.);
+        assert!(!scroll.wheel(0., 2., false).unwrap());
+        scroll.0.open.set(false);
+        assert!(!scroll.wheel(0., -1., false).unwrap());
+    });
+}
+
 #[test]
 fn arrows_advance_one_real_row_including_nonuniform_heights_and_clamp_at_edges() {
     let rows = [

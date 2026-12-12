@@ -228,8 +228,16 @@ offset after the first height cap and a case with fractional trigger edges at 12
 Base locks document scrolling during a modal open or active selected-item alignment.
 A nonmodal popup that falls back to ordinary anchoring leaves the document scrollable.
 Select registers its lock with the renderer for the mounted content owner and releases it
-when logical open ends. A portaled popup's remaining scroll delta goes to the window root,
-with the document lock applied there. Scrolling the list itself remains available.
+when logical open ends. Portaled wheel input skips the trigger's logical parents. The
+window root applies the document lock when a wheel reaches it.
+
+The popup used to pass the unused part of a wheel step to the page. With 40px above the
+current option, a 120px step toward the start also moved the underlying page from 48px
+to 0. The browser kept the page at 48px until the next step. The popup now consumes both
+axes of a wheel event if the list moves, even when that movement reaches a limit. A wheel
+already at the limit can reach the document. A vertical-only Shift wheel is horizontal
+and bypasses the vertical list. A diagonal wheel retains its vertical component. Pixel
+scroll requests continue to report the precise distance consumed.
 
 Touch bypasses selected-item alignment. For a touch-opened modal popup, Base samples the
 Positioner's layout width when it becomes active. A total horizontal gutter of 20 logical
@@ -240,8 +248,15 @@ restores its unpositioned sizing when its exit finishes so the next opening take
 
 `node reference/check-select-scroll-lock.mjs` captures Nova and Vega cases for modal, nonmodal,
 selected-item alignment and fallback, release on close, and the touch width and resize rules.
-Run the Release DX12 `select_scroll_lock` example with `SHADCN_SELECT_SCROLL_LOCK` set to a
-keyboard case name from the fixture to check the same document wheel behavior in a native window.
+The browser and Release DX12 `select_scroll_lock` example share the
+[six wheel steps](../tests/fixtures/select-wheel.json). Each step checks the list offset,
+popup height and both document axes. The native scene also checks that no event reached
+the trigger's logical parent. Set `SHADCN_SELECT_SCROLL_LOCK` to `normal-nonmodal`,
+`aligned-nonmodal`, `fallback-nonmodal` or `normal-modal`. Run each for both
+`SHADCN_STYLE=nova|vega` and `SHADCN_MODE=light|dark`. All 96 steps in 16 Windows
+DX12 windows matched Chromium. Before this fix, the Shift step moved the list by 40px
+instead of scrolling an unlocked document horizontally. The old browser test started at
+the limit while the native test started one wheel step away, hiding the page jump.
 
 ## Inline layout direction
 

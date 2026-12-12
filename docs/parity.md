@@ -568,7 +568,7 @@ component to verified parity.
 | radio-group | verified | src/radio_group.rs | 15 | 17 |
 | resizable | verified | src/resizable.rs | 8 | 34 |
 | scroll-area | verified | src/scroll_area.rs | 20 | 38 |
-| select | verified | src/select.rs | 27 | 196 |
+| select | verified | src/select.rs | 30 | 196 |
 | separator | verified | src/separator.rs | 7 | 4 |
 | sheet | verified | src/sheet.rs | 8 | 100 |
 | sidebar | verified | src/sidebar.rs | 6 | 14 |

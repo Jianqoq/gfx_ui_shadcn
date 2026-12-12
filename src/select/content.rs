@@ -370,13 +370,10 @@ impl<
             });
             let s = self.scroll.clone();
             popup.on_wheel(&mut events, move |e| {
-                let d = e.remaining_delta().1;
-                if s.flinging() {
-                    e.consume_delta(0., d);
-                    return Ok(());
+                let (x, y) = e.remaining_delta();
+                if s.wheel(x, y, e.event.modifiers.shift_key())? {
+                    e.consume_delta(x, y);
                 }
-                let moved = s.move_by(-f64::from(d) * 40.)?;
-                e.consume_delta(0., -moved as f32 / 40.);
                 Ok(())
             });
             lifecycle.bind(popup, &mut events);

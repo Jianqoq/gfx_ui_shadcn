@@ -1,0 +1,8 @@
+[
+  { "name": "normal",   "delta": [0, 40],   "shift": false, "list": 40, "page": [0, 48] },
+  { "name": "clamped",  "delta": [0, -120], "shift": false, "list": 0,  "page": [0, 48] },
+  { "name": "shift",    "delta": [0, 40],   "shift": true,  "list": 0,  "page": [40, 48] },
+  { "name": "diagonal", "delta": [20, 40],  "shift": true,  "list": 40, "page": [40, 48] },
+  { "name": "exact",    "delta": [0, -40],  "shift": false, "list": 0,  "page": [40, 48] },
+  { "name": "edge",     "delta": [0, -120], "shift": false, "list": 0,  "page": [40, 0] }
+]

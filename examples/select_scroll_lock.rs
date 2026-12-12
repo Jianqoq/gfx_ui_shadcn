@@ -1,4 +1,4 @@
-//! Compare document scroll, portaled wheel remainders and independent Select list scrolling.
+//! Compare Select wheel routing and document scroll locking against the browser fixture.
 #[path = "support/select_fixture.rs"]
 #[allow(dead_code)] // This scene uses the shared Case without the multi-case gallery.
 mod fixture;
@@ -8,7 +8,7 @@ use gfx_ui_shadcn::{
         automation::{AutomationScenario, UiAutomation},
         build::{BuildContext, Widget, WidgetInit},
         elements::Rect,
-        input::{Key, NamedKey},
+        input::{Key, ModifiersState, NamedKey},
         layout::StyleExt,
         lib::{peniko::kurbo::Affine, taffy::Overflow},
         macros::{app, component},
@@ -25,7 +25,12 @@ use std::{cell::Cell, rc::Rc, time::Duration};
 const ROOT: &str = "select-scroll-document";
 const TRIGGER: &str = "light-scroll-trigger";
 const POPUP: &str = "light-scroll-content";
-const START_OFFSET: f32 = 48.;
+const START_OFFSET: [f32; 2] = [0., 48.];
+const WHEEL_PX: f32 = 40.;
+
+fn readout(position: [f32; 2], logical: u32) -> String {
+    serde_json::to_string(&(position, logical)).unwrap()
+}
 
 fn settings() -> anyhow::Result<Value> {
     let name = std::env::var("SHADCN_SELECT_SCROLL_LOCK")?;
@@ -56,7 +61,11 @@ impl WidgetInit for Scene {
     fn init(self: &mut Box<Self>, ctx: &mut BuildContext, _: ()) -> anyhow::Result<()> {
         let spec = settings()?;
         let theme = Theme::new(
-            Mode::Light,
+            if std::env::var("SHADCN_MODE").as_deref() == Ok("dark") {
+                Mode::Dark
+            } else {
+                Mode::Light
+            },
             if spec["style"] == "vega" {
                 Style::Vega
             } else {
@@ -77,11 +86,11 @@ impl WidgetInit for Scene {
             .trigger
             .position(absolute())
             .inset_left(px(100.))
-            .inset_top(px(top + START_OFFSET));
+            .inset_top(px(top + START_OFFSET[1]));
         let offset = Rc::new(Cell::new(START_OFFSET));
         let logical_wheels = Rc::new(Cell::new(0u32));
-        let readout = State::new(format!("{START_OFFSET},0"));
-        let translate = StateCell::new(Affine::translate((0., -f64::from(START_OFFSET))));
+        let output = State::new(readout(START_OFFSET, 0));
+        let translate = StateCell::new(Affine::translate((0., -f64::from(START_OFFSET[1]))));
         self.root
             .width(pct(100.))
             .height(pct(100.))
@@ -89,34 +98,45 @@ impl WidgetInit for Scene {
             .overflow_x(Overflow::Clip)
             .overflow_y(Overflow::Clip)
             .automation_id(ROOT)
-            .semantic_value(&readout);
+            .semantic_value(&output);
         self.document
-            .width(pct(100.))
+            .width(px(1040.))
             .height(px(1400.))
             .translate(&translate);
         let document_offset = offset.clone();
         let logical = logical_wheels.clone();
-        let output = readout.clone();
+        let document_output = output.clone();
         self.root.on_wheel(ctx, move |event| {
-            let delta = event.remaining_delta().1;
-            let previous = document_offset.get();
-            let next = (previous - delta).clamp(0., 860.);
+            let (x, y) = event.remaining_delta();
+            let (dx, dy) = if x == 0. && event.event.modifiers.shift_key() {
+                (y, 0.)
+            } else {
+                (x, y)
+            };
+            let [left, top] = document_offset.get();
+            let next = [
+                (left - dx * WHEEL_PX).clamp(0., 280.),
+                (top - dy * WHEEL_PX).clamp(0., 860.),
+            ];
             document_offset.set(next);
-            translate.set_if_changed(Affine::translate((0., -f64::from(next))));
-            output.set_if_changed(format!("{next},{}", logical.get()));
-            event.consume_delta(0., previous - next);
+            translate.set_if_changed(Affine::translate((
+                -f64::from(next[0]),
+                -f64::from(next[1]),
+            )));
+            document_output.set_if_changed(readout(next, logical.get()));
+            event.consume_delta(x, y);
             Ok(())
         });
         self.case.root.on_wheel(ctx, move |_| {
             logical_wheels.set(logical_wheels.get() + 1);
-            readout.set_if_changed(format!("{},{}", offset.get(), logical_wheels.get()));
+            output.set_if_changed(readout(offset.get(), logical_wheels.get()));
             Ok(())
         });
         Ok(())
     }
 }
 
-async fn readings(ui: &UiAutomation) -> anyhow::Result<(f32, u32)> {
+async fn readings(ui: &UiAutomation) -> anyhow::Result<([f32; 2], u32)> {
     let snapshot = ui.semantics_snapshot().await?;
     let Some(AutomationValue::Text(value)) = snapshot
         .unique_node_by_automation_id(ROOT)
@@ -124,8 +144,7 @@ async fn readings(ui: &UiAutomation) -> anyhow::Result<(f32, u32)> {
     else {
         anyhow::bail!("missing document scroll reading");
     };
-    let (document, logical) = value.split_once(',').unwrap();
-    Ok((document.parse()?, logical.parse()?))
+    Ok(serde_json::from_str(value)?)
 }
 
 async fn wheel(ui: &UiAutomation, point: (f32, f32), delta: f32) -> anyhow::Result<()> {
@@ -146,33 +165,47 @@ async fn compare(ui: UiAutomation, spec: Value) -> anyhow::Result<()> {
     // Scrolling inside the portaled list never visits the trigger's logical scrolling ancestor.
     let snapshot = ui.semantics_snapshot().await?;
     let popup = snapshot.unique_node_by_automation_id(POPUP).unwrap().bounds;
-    let group = snapshot
-        .unique_node_by_automation_id("light-scroll-group")
-        .unwrap()
-        .bounds;
+    let top = popup.y
+        - snapshot
+            .unique_node_by_automation_id("light-scroll-group")
+            .unwrap()
+            .bounds
+            .y;
     let inside = (popup.x + popup.width / 2., popup.y + popup.height / 2.);
-    wheel(&ui, inside, -1.).await?;
-    let after = ui.semantics_snapshot().await?;
-    let after_popup = after.unique_node_by_automation_id(POPUP).unwrap().bounds;
-    let after_group = after
-        .unique_node_by_automation_id("light-scroll-group")
-        .unwrap()
-        .bounds;
-    assert!(after_popup.y - after_group.y > popup.y - group.y || after_popup.height > popup.height);
+    ui.move_mouse(inside).await?;
     assert_eq!(readings(&ui).await?, (START_OFFSET, 0));
-
-    // At the top of the list a wheel that cannot move an item can only reach the document.
-    wheel(&ui, inside, 5000.).await?;
-    let (after_remainder, logical) = readings(&ui).await?;
-    assert_eq!(
-        logical, 0,
-        "portaled wheel must skip the trigger's logical parent"
-    );
-    assert_eq!(
-        after_remainder,
-        if locked { START_OFFSET } else { 0. },
-        "popup wheel remainder reads the document lock"
-    );
+    let steps: Vec<Value> =
+        serde_json::from_str(include_str!("../tests/fixtures/select-wheel.json"))?;
+    let mut after_remainder = START_OFFSET;
+    for step in steps {
+        let [x, y]: [f32; 2] = serde_json::from_value(step["delta"].clone())?;
+        let modifiers = if step["shift"] == true {
+            ModifiersState::SHIFT
+        } else {
+            ModifiersState::empty()
+        };
+        ui.set_modifiers(modifiers).await?;
+        ui.scroll(-x / WHEEL_PX, -y / WHEEL_PX).await?;
+        ui.wait_until_idle(Duration::from_secs(3)).await?;
+        let after = ui.semantics_snapshot().await?;
+        let surface = after.unique_node_by_automation_id(POPUP).unwrap().bounds;
+        let group = after
+            .unique_node_by_automation_id("light-scroll-group")
+            .unwrap()
+            .bounds;
+        let expected = step["list"].as_f64().unwrap() as f32;
+        assert_eq!(surface.height, popup.height, "{}", step["name"]);
+        assert_eq!(surface.y - group.y - top, expected, "{} list", step["name"]);
+        if !locked {
+            after_remainder = serde_json::from_value(step["page"].clone())?;
+        }
+        assert_eq!(
+            readings(&ui).await?,
+            (after_remainder, 0),
+            "{} page and logical parent",
+            step["name"]
+        );
+    }
     wheel(&ui, outside, -1.).await?;
     let (open_offset, _) = readings(&ui).await?;
     assert_eq!(
@@ -187,7 +220,7 @@ async fn compare(ui: UiAutomation, spec: Value) -> anyhow::Result<()> {
     ui.wait_for_id(TRIGGER).expanded(false).await?;
     wheel(&ui, outside, -1.).await?;
     assert!(
-        readings(&ui).await?.0 > open_offset,
+        readings(&ui).await?.0[1] > open_offset[1],
         "logical close must release the document"
     );
     println!(

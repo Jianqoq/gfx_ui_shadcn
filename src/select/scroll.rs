@@ -161,6 +161,15 @@ impl Scroll {
         self.0.up.set_if_changed(arrows && edge > 0.);
         self.0.down.set_if_changed(arrows && edge < maximum);
     }
+    /// A vertical-only Shift wheel is horizontal. A physical diagonal keeps its Y axis.
+    pub fn wheel(&self, x: f32, y: f32, shift: bool) -> anyhow::Result<bool> {
+        if y == 0. || (shift && x == 0.) || !self.is_open() {
+            return Ok(false);
+        }
+        // Returning a clamped remainder scrolled the document in the same tick. Wheel
+        // ownership is per event, unlike pixel scroll requests which report distance.
+        Ok(self.flinging() || self.move_by(-f64::from(y) * 40.)? != 0.)
+    }
     pub fn move_by(&self, delta: f64) -> anyhow::Result<f64> {
         anyhow::ensure!(delta.is_finite(), "Select scroll delta must be finite");
         if !self.is_open() {

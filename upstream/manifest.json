@@ -4411,7 +4411,10 @@
         "tests/select/form.rs",
         "tests/portal_css_boundaries.rs",
         "tests/bubble_control_source_tags.rs",
-        "examples/selects/popup.rs"
+        "examples/selects/popup.rs",
+        "examples/select_scroll_lock.rs",
+        "reference/check-select-scroll-lock.mjs",
+        "tests/fixtures/select-wheel.json"
       ],
       "visual_captures": [
         "docs/screenshots/label-pressables-comparison.json",

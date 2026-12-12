@@ -13,6 +13,7 @@ const server = await createServer({
   optimizeDeps: { noDiscovery: true },
 });
 const viewport = { width: 760, height: 540 };
+const steps = JSON.parse(await fs.readFile(path.join(root, '../tests/fixtures/select-wheel.json'), 'utf8'));
 const cases = [
   { name: 'normal-nonmodal', align: false, modal: false, locked: false },
   { name: 'aligned-nonmodal', align: true, modal: false, locked: true },
@@ -44,20 +45,42 @@ async function wheelDocument(page) {
   return after > before;
 }
 
+async function wheelList(page, popup, spec) {
+  const box = await popup.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  const read = () => popup.evaluate(async element => {
+    for (let frame = 0; frame < 6; frame++) await new Promise(requestAnimationFrame);
+    const group = element.querySelector('[data-testid$="-scroll-group"]');
+    const y = element.getBoundingClientRect().top - group.getBoundingClientRect().top;
+    return [y, element.offsetHeight, window.scrollX, window.scrollY];
+  });
+  const [top, height, ...origin] = await read();
+  assert.deepEqual(origin, [0, 48], spec.name);
+  for (const step of steps) {
+    if (step.shift) await page.keyboard.down('Shift');
+    await page.mouse.wheel(...step.delta);
+    const actual = await read();
+    if (step.shift) await page.keyboard.up('Shift');
+    assert.deepEqual(actual, [top + step.list, height, ...(spec.locked ? origin : step.page)],
+      `${spec.name} ${step.name} wheel`);
+  }
+}
+
 let browser;
 try {
   await server.listen();
   browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
   const evidence = [];
   for (const style of ['nova', 'vega']) {
-    for (const spec of cases) {
+    for (const {spec, mode} of cases.flatMap(spec =>
+      (spec.touch ? ['light'] : ['light', 'dark']).map(mode => ({spec, mode})))) {
       const page = await browser.newPage({ viewport, hasTouch: spec.touch === true, reducedMotion: 'reduce' });
-      const query = new URLSearchParams({ scene: 'selects', style, mode: 'light', case: 'scroll', value: 'option-0', align: spec.align, modal: spec.modal });
+      const query = new URLSearchParams({ scene: 'selects', style, mode, case: 'scroll', value: 'option-0', align: spec.align, modal: spec.modal });
       if (spec.popupMinWidth) query.set('popup-min-width', String(spec.popupMinWidth));
       await page.goto(`http://127.0.0.1:4185/?${query}`);
-      const trigger = page.getByTestId('light-scroll-trigger');
-      await trigger.evaluate((element, {top, width}) => {
-        document.querySelector('main').style.width = '100%';
+      const trigger = page.getByTestId(`${mode}-scroll-trigger`);
+      await trigger.evaluate((element, {top, width, touch}) => {
+        document.querySelector('main').style.width = touch ? '100%' : '1040px';
         Object.assign(element.style, { position: 'fixed', left: `${width ? 5 : 100}px`, top: `${top ?? 140}px`, width: `${width ?? 220}px` });
         return document.fonts.ready;
       }, spec);
@@ -66,20 +89,13 @@ try {
       await page.evaluate(touch => window.scrollTo(0, touch ? 0 : 48), spec.touch === true);
       if (spec.touch) await trigger.tap();
       else await trigger.press('ArrowDown');
-      const popup = page.getByTestId('light-scroll-content');
+      const popup = page.getByTestId(`${mode}-scroll-content`);
       await popup.waitFor({ state: 'visible' });
       const locked = await readLock(page);
       const side = await popup.getAttribute('data-side');
       assert.equal(locked, spec.locked, `${style} ${spec.name}: side ${side}`);
       if (!spec.touch) {
-        const box = await popup.boundingBox();
-        const before = await page.evaluate(() => window.scrollY);
-        assert.equal(before, 48, `${style} ${spec.name} opening retains document position`);
-        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-        await page.mouse.wheel(0, -120);
-        await readLock(page);
-        const after = await page.evaluate(() => window.scrollY);
-        assert.equal(after, locked ? 48 : 0, `${style} ${spec.name} popup wheel remainder`);
+        await wheelList(page, popup, spec);
         assert.equal(await wheelDocument(page), !locked, `${style} ${spec.name} open wheel`);
       }
       if (spec.resize) {
@@ -91,12 +107,13 @@ try {
       await popup.waitFor({ state: 'hidden' });
       assert.equal(await readLock(page), false, `${style} ${spec.name} release`);
       if (!spec.touch) assert.equal(await wheelDocument(page), true, `${style} ${spec.name} wheel after close`);
-      evidence.push({ style, ...spec, side });
+      if (mode === 'light') evidence.push({ style, ...spec, side });
+      else assert.equal(side, evidence.at(-1).side);
       await page.close();
     }
   }
   await fs.writeFile(path.join(root, '../tests/fixtures/select-scroll-lock-browser.json'), `${JSON.stringify(evidence, null, 2)}\n`);
-  console.log(`${evidence.length} official Select document scroll lock cases`);
+  console.log(`${evidence.length} official Select lock cases, including ${evidence.filter(c => !c.touch).length * 2 * steps.length} light/dark wheel checks`);
 } finally {
   await browser?.close();
   await server.close();
