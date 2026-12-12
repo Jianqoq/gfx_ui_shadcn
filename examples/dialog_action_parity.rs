@@ -1,7 +1,10 @@
 //! Exercise authored action ordering on the native dialog trigger and close control.
 use anyhow::Context;
 use gfx_ui_shadcn::{
-    button::{Button, ButtonContent, ButtonProps, ButtonRender, ButtonRenderProps},
+    button::{
+        Button, ButtonContent, ButtonLayout, ButtonProps, ButtonRender, ButtonRenderProps,
+        ButtonSize, ButtonStyle, ButtonStyleHandle, ButtonVisualState, ControlColors,
+    },
     checkable::ChangeDecision,
     dialog::{
         Dialog, DialogAction, DialogActionEvents, DialogButton, DialogButtonProps, DialogClose,
@@ -9,6 +12,7 @@ use gfx_ui_shadcn::{
         DialogTrigger,
     },
     gfx_ui::{
+        Color,
         app::{AppRunner, Window, WindowConfig, WindowFlags},
         automation::{AutomationScenario, UiAutomation},
         build::{BuildContext, Widget, WidgetInit, WidgetTraceNode},
@@ -48,8 +52,28 @@ struct Body<W: FixtureAction> {
     close: DialogClose<W>,
 }
 
+struct ArchiveStyle;
+
+impl ButtonStyle for ArchiveStyle {
+    fn metrics(&self, _: ButtonSize, mut base: ButtonLayout) -> ButtonLayout {
+        base.height = 42.;
+        base.padding_left = 32.;
+        base.padding_right = 32.;
+        base
+    }
+    fn colors(&self, state: ButtonVisualState, mut base: ControlColors) -> ControlColors {
+        base.foreground = Color::WHITE;
+        base.background = if state.expanded {
+            Color::rgba(106, 65, 167, 1.)
+        } else {
+            Color::rgba(19, 101, 142, 1.)
+        };
+        base
+    }
+}
+
 trait FixtureAction: DialogAction + WidgetTraceNode {
-    fn props(label: &str) -> Self::Props<'_>;
+    fn props<'a>(label: &'a str, style: Option<&'a ButtonStyleHandle>) -> Self::Props<'a>;
     fn content(&self) -> Option<&DynChildren> {
         None
     }
@@ -57,7 +81,7 @@ trait FixtureAction: DialogAction + WidgetTraceNode {
 }
 
 impl FixtureAction for DialogButton {
-    fn props(label: &str) -> Self::Props<'_> {
+    fn props<'a>(label: &'a str, _: Option<&'a ButtonStyleHandle>) -> Self::Props<'a> {
         DialogButtonProps {
             label,
             ..Default::default()
@@ -85,9 +109,10 @@ fn observe_render<W: FixtureAction>(
 impl FixtureAction for Button {
     const COMPOSED: bool = true;
 
-    fn props(label: &str) -> Self::Props<'_> {
+    fn props<'a>(label: &'a str, style: Option<&'a ButtonStyleHandle>) -> Self::Props<'a> {
         ButtonProps {
             label,
+            style,
             ..Default::default()
         }
     }
@@ -96,8 +121,11 @@ impl FixtureAction for Button {
 impl FixtureAction for ButtonContent {
     const COMPOSED: bool = true;
 
-    fn props(_: &str) -> Self::Props<'_> {
-        ButtonProps::default()
+    fn props<'a>(_: &'a str, style: Option<&'a ButtonStyleHandle>) -> Self::Props<'a> {
+        ButtonProps {
+            style,
+            ..Default::default()
+        }
     }
 
     fn content(&self) -> Option<&DynChildren> {
@@ -106,9 +134,10 @@ impl FixtureAction for ButtonContent {
 }
 
 impl FixtureAction for ButtonRender {
-    fn props(label: &str) -> Self::Props<'_> {
+    fn props<'a>(label: &'a str, style: Option<&'a ButtonStyleHandle>) -> Self::Props<'a> {
         ButtonRenderProps {
             button: ButtonProps {
+                style,
                 native_button: false,
                 accessible_name: Some(label),
                 ..Default::default()
@@ -179,6 +208,7 @@ impl<W: FixtureAction> Body<W> {
         dialog: &DialogContext,
         log: &State<String>,
         close_attempted: StateCell<bool>,
+        style: Option<&ButtonStyleHandle>,
     ) -> anyhow::Result<()> {
         self.root.flex_direction(flex_column()).gap(px(12.));
         self.title
@@ -193,14 +223,14 @@ impl<W: FixtureAction> Body<W> {
             ctx,
             theme,
             dialog,
-            W::props(label),
+            W::props(label, None),
             action(log, "retired-close"),
         )?;
         self.close.configure(
             ctx,
             theme,
             dialog,
-            W::props(label),
+            W::props(label, style),
             DialogActionEvents::default(),
         )?;
         author(
@@ -247,6 +277,9 @@ impl<W: FixtureAction> WidgetInit for Case<W> {
         let body_log = log.clone();
         let changes = log.clone();
         let close_attempted = StateCell::new(false);
+        let custom = std::env::var_os("SHADCN_DIALOG_CUSTOM_STYLE")
+            .map(|_| ButtonStyleHandle::new(ArchiveStyle));
+        let close_style = custom.clone();
         self.dialog.configure::<Body<W>, _>(
             ctx,
             &theme,
@@ -261,7 +294,14 @@ impl<W: FixtureAction> WidgetInit for Case<W> {
                 Ok(())
             }),
             move |body, ctx, dialog| {
-                body.configure(ctx, &body_theme, dialog, &body_log, close_attempted.clone())?;
+                body.configure(
+                    ctx,
+                    &body_theme,
+                    dialog,
+                    &body_log,
+                    close_attempted.clone(),
+                    close_style.as_ref(),
+                )?;
                 Ok(())
             },
         )?;
@@ -272,7 +312,7 @@ impl<W: FixtureAction> WidgetInit for Case<W> {
             ctx,
             &theme,
             &dialog,
-            W::props(label),
+            W::props(label, None),
             None,
             action(&log, "retired-trigger"),
         )?;
@@ -280,7 +320,7 @@ impl<W: FixtureAction> WidgetInit for Case<W> {
             ctx,
             &theme,
             &dialog,
-            W::props(label),
+            W::props(label, custom.as_ref()),
             None,
             DialogActionEvents::default(),
         )?;
@@ -295,7 +335,7 @@ impl<W: FixtureAction> WidgetInit for Case<W> {
     }
 }
 
-async fn expect(ui: &UiAutomation, phase: &Value) -> anyhow::Result<()> {
+async fn expect(ui: &UiAutomation, phase: &Value, paint: &Value) -> anyhow::Result<()> {
     ui.wait_until_idle(Duration::from_secs(4)).await?;
     let tree = ui.semantics_snapshot().await?;
     let actions = tree
@@ -337,6 +377,35 @@ async fn expect(ui: &UiAutomation, phase: &Value) -> anyhow::Result<()> {
         assert_eq!(native.role, SemanticRole::Button);
         assert_eq!(phase["close"]["role"], "button");
     }
+    if !paint.is_null() {
+        let expected = &paint[if popup.is_some() { "open" } else { "closed" }];
+        for (id, node) in [("trigger", Some(trigger)), ("close", close)] {
+            let Some(node) = node else { continue };
+            let b = node.bounds;
+            assert_eq!(
+                f64::from(b.height),
+                expected[id]["height"].as_f64().unwrap(),
+                "{action} {id}"
+            );
+            let pixel = ui
+                .screenshot_logical((
+                    (b.x + 16.).round() as u32,
+                    (b.y + b.height * 0.5).round() as u32,
+                    1,
+                    1,
+                ))
+                .await?;
+            for (channel, actual) in pixel.rgba8()[..3].iter().enumerate() {
+                let target = expected[id]["pixel"][channel].as_u64().unwrap() as u8;
+                anyhow::ensure!(
+                    actual.abs_diff(target) <= 2,
+                    "{action} {id} fill {:?} vs Chromium {}",
+                    pixel.rgba8(),
+                    expected[id]["pixel"]
+                );
+            }
+        }
+    }
     Ok(())
 }
 
@@ -361,9 +430,16 @@ async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         "../tests/fixtures/dialog-action-parity-browser.json"
     ))?;
     let report = &oracle["reports"][&kind];
+    let custom = std::env::var_os("SHADCN_DIALOG_CUSTOM_STYLE").is_some();
+    let variant = if custom { &report["custom"] } else { report };
+    let paint = &variant["paint"];
+    anyhow::ensure!(
+        !custom || paint.is_object(),
+        "missing authored paint for {kind}"
+    );
     let profile = format!("{style}/{mode}");
     anyhow::ensure!(
-        report["profiles"]
+        variant["profiles"]
             .as_array()
             .context("browser profiles")?
             .iter()
@@ -387,29 +463,29 @@ async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     let captions = matches!(kind.as_str(), "rendered" | "content");
     ui.wait_for_id("trigger").visible().await?;
     click(&ui, "trigger", captions).await?;
-    expect(&ui, veto_open).await?;
+    expect(&ui, veto_open, paint).await?;
     ui.press_key(Key::Named(NamedKey::Enter)).await?;
     ui.wait_for_id("close").visible().await?;
-    expect(&ui, open).await?;
+    expect(&ui, open, paint).await?;
     ui.key(KeyInput::pressed(Key::Named(NamedKey::Space)))
         .await?;
-    expect(&ui, close_pressed).await?;
+    expect(&ui, close_pressed, paint).await?;
     ui.key(KeyInput::released(Key::Named(NamedKey::Space)))
         .await?;
-    expect(&ui, veto_close).await?;
+    expect(&ui, veto_close, paint).await?;
     click(&ui, "close", captions).await?;
     ui.wait_for_id_absent("close").await?;
-    expect(&ui, close).await?;
+    expect(&ui, close, paint).await?;
     ui.key(KeyInput::pressed(Key::Named(NamedKey::Space)))
         .await?;
-    expect(&ui, trigger_pressed).await?;
+    expect(&ui, trigger_pressed, paint).await?;
     ui.key(KeyInput::released(Key::Named(NamedKey::Space)))
         .await?;
     ui.wait_for_id("close").visible().await?;
-    expect(&ui, reopen).await?;
+    expect(&ui, reopen, paint).await?;
     ui.press_key(Key::Named(NamedKey::Enter)).await?;
     ui.wait_for_id_absent("close").await?;
-    expect(&ui, keyboard_close).await?;
+    expect(&ui, keyboard_close, paint).await?;
     println!("{style} {mode} {kind}: eight Dialog action phases match Chromium");
     Ok(())
 }

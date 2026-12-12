@@ -6,8 +6,8 @@
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
     "reference/dialog-action-parity.html": "b744231376d07d4f25e97d5b968f9d01982822abab1de11c9bfb629928711234",
-    "reference/dialog-action-parity.tsx": "58450faf43675251957c04f265e61b646a129c2ad052a9df3434a7d00b33a49a",
-    "reference/capture-dialog-action-parity.mjs": "6f78f92303493c96a56ebba78e1ad928f420cf5fa6c441b7493e7968b808b18c",
+    "reference/dialog-action-parity.tsx": "760db2af7e0a53efe0c3b49cc7c92e7ea012eda837fd81c52a2e925cf6639ee5",
+    "reference/capture-dialog-action-parity.mjs": "b81096f66f5eed3f6fc13514c2dd92399389e80487eed82652824d4592d7a29b",
     "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
     "reference/node_modules/@base-ui/react/dialog/trigger/DialogTrigger.mjs": "73f34b0011e71f1efb520137ec9eb2c8a2dc27b91c5f2e3b5f38c7ea3e4e070a",
     "reference/node_modules/@base-ui/react/dialog/close/DialogClose.mjs": "931e33828609afb28ffe516d25b6f7b30901b928a5989024ac068fb806ae6b48",
@@ -250,7 +250,61 @@
           },
           "close": null
         }
-      ]
+      ],
+      "custom": {
+        "profiles": [
+          "nova/light",
+          "nova/dark",
+          "vega/light",
+          "vega/dark"
+        ],
+        "paint": {
+          "closed": {
+            "trigger": {
+              "height": 42,
+              "fill": [
+                19,
+                101,
+                142
+              ],
+              "pixel": [
+                19,
+                101,
+                142
+              ]
+            },
+            "close": null
+          },
+          "open": {
+            "trigger": {
+              "height": 42,
+              "fill": [
+                106,
+                65,
+                167
+              ],
+              "pixel": [
+                96,
+                59,
+                151
+              ]
+            },
+            "close": {
+              "height": 42,
+              "fill": [
+                19,
+                101,
+                142
+              ],
+              "pixel": [
+                19,
+                101,
+                142
+              ]
+            }
+          }
+        }
+      }
     },
     "button": {
       "profiles": [
@@ -368,7 +422,61 @@
           },
           "close": null
         }
-      ]
+      ],
+      "custom": {
+        "profiles": [
+          "nova/light",
+          "nova/dark",
+          "vega/light",
+          "vega/dark"
+        ],
+        "paint": {
+          "closed": {
+            "trigger": {
+              "height": 42,
+              "fill": [
+                19,
+                101,
+                142
+              ],
+              "pixel": [
+                19,
+                101,
+                142
+              ]
+            },
+            "close": null
+          },
+          "open": {
+            "trigger": {
+              "height": 42,
+              "fill": [
+                106,
+                65,
+                167
+              ],
+              "pixel": [
+                96,
+                59,
+                151
+              ]
+            },
+            "close": {
+              "height": 42,
+              "fill": [
+                19,
+                101,
+                142
+              ],
+              "pixel": [
+                19,
+                101,
+                142
+              ]
+            }
+          }
+        }
+      }
     },
     "content": {
       "profiles": [
@@ -486,7 +594,61 @@
           },
           "close": null
         }
-      ]
+      ],
+      "custom": {
+        "profiles": [
+          "nova/light",
+          "nova/dark",
+          "vega/light",
+          "vega/dark"
+        ],
+        "paint": {
+          "closed": {
+            "trigger": {
+              "height": 42,
+              "fill": [
+                19,
+                101,
+                142
+              ],
+              "pixel": [
+                19,
+                101,
+                142
+              ]
+            },
+            "close": null
+          },
+          "open": {
+            "trigger": {
+              "height": 42,
+              "fill": [
+                106,
+                65,
+                167
+              ],
+              "pixel": [
+                96,
+                59,
+                151
+              ]
+            },
+            "close": {
+              "height": 42,
+              "fill": [
+                19,
+                101,
+                142
+              ],
+              "pixel": [
+                19,
+                101,
+                142
+              ]
+            }
+          }
+        }
+      }
     },
     "stacked": {
       "profiles": [

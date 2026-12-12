@@ -174,15 +174,18 @@ impl Skin {
             } => Some(focusable_when_disabled),
             _ => None,
         };
-        let custom_colors = match &appearance {
-            Appearance::Custom(style) => style.color_dependencies(),
-            _ => Vec::new(),
-        };
-        let custom_metrics = match &appearance {
-            Appearance::Custom(style) => style.metrics_dependencies(),
-            _ => Vec::new(),
-        };
-        let color_style = appearance.clone();
+        // A style is independent of who owns the button's activation and press transform.
+        // Capture the shared policy here, keeping the two subscriptions local to this root.
+        let style = props.style.map(|handle| handle.0.clone());
+        let custom_colors = style
+            .as_ref()
+            .map(|s| s.color_dependencies())
+            .unwrap_or_default();
+        let custom_metrics = style
+            .as_ref()
+            .map(|s| s.metrics_dependencies())
+            .unwrap_or_default();
+        let color_style = style.clone();
         let bare_link = matches!(action, Action::Link { .. });
         let rendered_link = match &action {
             Action::RenderLink { link, .. } => Some(*link),
@@ -220,10 +223,11 @@ impl Skin {
                 {
                     base.border = Color::TRANSPARENT;
                 }
-                match &color_style {
-                    Appearance::Recipe | Appearance::Toolbar { .. } => base,
-                    Appearance::Composed(palette) => palette(tokens, state, invalid, base),
-                    Appearance::Custom(style) => style.colors(
+                if let Appearance::Composed(palette) = appearance {
+                    base = palette(tokens, state, invalid, base);
+                }
+                if let Some(style) = &color_style {
+                    style.colors(
                         ButtonVisualState {
                             variant,
                             size,
@@ -237,7 +241,9 @@ impl Skin {
                             invalid,
                         },
                         base,
-                    ),
+                    )
+                } else {
+                    base
                 }
             };
         let convenience_edges = IconEdges {
@@ -246,14 +252,15 @@ impl Skin {
             laid_out: false,
         };
         let layout_edges = authored.clone();
-        let custom_layout = matches!(&appearance, Appearance::Custom(_));
+        let custom_layout = style.is_some();
+        let layout_style = style;
         let map_layout = move |style: Style, radius| {
             let edges = layout_edges
                 .as_ref()
                 .map_or(convenience_edges, StateCell::get_val);
             let base =
                 ButtonLayout::from_recipe(size, style.button(size, radius), edges.start, edges.end);
-            if let Appearance::Custom(style) = &appearance {
+            if let Some(style) = &layout_style {
                 style.metrics(size, base)
             } else {
                 base

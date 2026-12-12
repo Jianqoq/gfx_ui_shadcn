@@ -3,7 +3,7 @@ use super::{AnchorRect, PopoverContext, PopoverHoverOptions};
 use crate::{
     anchored::AnchorClipping,
     bindings::Bindings,
-    button::{Button, ButtonProps, ButtonStyle},
+    button::{Button, ButtonProps, ButtonStyle, ButtonStyleHandle},
     button_group::{ButtonGroupItem, ButtonGroupMember},
     dialog::{DialogAction, DialogActionEvents, DialogButton, DialogTrigger},
     native_alias::native_alias,
@@ -162,29 +162,13 @@ impl<W: DialogAction, P: Clone + 'static> PopoverTrigger<W, P> {
         props: PopoverTriggerProps<'a, W::Props<'a>, P>,
         events: DialogActionEvents,
     ) -> gfx_ui::errors::Result<()> {
-        self.configure_trigger(ctx, context, props, |trigger, ctx, action, payload| {
-            trigger.configure(ctx, theme, context, action, payload, events)
-        })
-    }
-
-    fn configure_trigger<'a>(
-        self: &mut Box<Self>,
-        ctx: &mut BuildContext,
-        context: &PopoverContext<P>,
-        props: PopoverTriggerProps<'a, W::Props<'a>, P>,
-        configure: impl FnOnce(
-            &mut Box<DialogTrigger<W, P>>,
-            &mut BuildContext,
-            W::Props<'a>,
-            Option<P>,
-        ) -> gfx_ui::errors::Result<()>,
-    ) -> gfx_ui::errors::Result<()> {
         let options = props
             .hover_source
             .cloned()
             .unwrap_or_else(|| StateCell::new(props.hover));
         options.get_val().validate()?;
-        configure(&mut self.inner, ctx, props.action, props.payload)?;
+        self.inner
+            .configure(ctx, theme, context, props.action, props.payload, events)?;
         self.bindings.clear();
         context.register_anchor(
             ctx,
@@ -216,8 +200,18 @@ impl<P: Clone + 'static> PopoverTrigger<Button, P> {
         events: DialogActionEvents,
         style: impl ButtonStyle,
     ) -> gfx_ui::errors::Result<()> {
-        self.configure_trigger(ctx, context, props, |trigger, ctx, action, payload| {
-            trigger.configure_with_style(ctx, theme, context, action, payload, events, style)
-        })
+        self.configure(
+            ctx,
+            theme,
+            context,
+            PopoverTriggerProps {
+                action: ButtonProps {
+                    style: Some(&ButtonStyleHandle::new(style)),
+                    ..props.action
+                },
+                ..props
+            },
+            events,
+        )
     }
 }

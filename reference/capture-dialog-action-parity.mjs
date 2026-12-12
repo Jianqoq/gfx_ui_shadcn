@@ -21,12 +21,19 @@ async function record(page, action) {
     for (const animation of document.getAnimations()) animation.finish()
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
   })
-  return page.evaluate(action => {
+  const state = await page.evaluate(action => {
     const get = id => document.querySelector(`[data-testid="${id}"]`)
     const trigger = get("trigger")
     const close = get("close")
+    const paint = element => ({
+      height: element.getBoundingClientRect().height,
+      fill: getComputedStyle(element).backgroundColor.match(/\d+/g).map(Number),
+    })
     return {
       action,
+      ...(trigger.classList.contains("archive-action") && {
+        paint: { trigger: paint(trigger), close: close && paint(close) },
+      }),
       log: get("actions").textContent,
       focused: document.activeElement?.getAttribute("data-testid") ?? null,
       open: trigger.getAttribute("aria-expanded") === "true",
@@ -38,6 +45,24 @@ async function record(page, action) {
       close: close ? { tag: close.tagName, role: close.getAttribute("role") ?? "button" } : null,
     }
   }, action)
+  // The open trigger is behind a translucent, blurred backdrop. Compare composited
+  // pixels in the middle of the authored padding, away from the caption and border.
+  if (state.paint) {
+    for (const [id, part] of Object.entries(state.paint)) {
+      if (!part) continue
+      const box = await page.getByTestId(id).boundingBox()
+      const clip = { x: Math.round(box.x + 16), y: Math.round(box.y + box.height / 2), width: 1, height: 1 }
+      const pixel = await page.screenshot({ clip })
+      part.pixel = await page.evaluate(async bytes => {
+        const bitmap = await createImageBitmap(new Blob([Uint8Array.from(bytes)], { type: "image/png" }))
+        const ctx = new OffscreenCanvas(1, 1).getContext("2d")
+        ctx.drawImage(bitmap, 0, 0)
+        bitmap.close()
+        return Array.from(ctx.getImageData(0, 0, 1, 1).data).slice(0, 3)
+      }, [...pixel])
+    }
+  }
+  return state
 }
 
 let browser
@@ -47,12 +72,15 @@ try {
     executablePath: process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe"
   })
   const reports = {}
-  for (const style of ["nova", "vega"]) for (const mode of ["light", "dark"]) for (const kind of ["stock", "rendered", "button", "content", "stacked"]) {
+  const kinds = ["stock", "rendered", "button", "content", "stacked", "custom-button", "custom-content", "custom-rendered"]
+  for (const style of ["nova", "vega"]) for (const mode of ["light", "dark"]) for (const surface of kinds) {
+    const kind = surface.replace(/^custom-/, "")
+    const custom = kind !== surface
     const page = await browser.newPage({ viewport: { width: 540, height: 360 }, reducedMotion: "reduce" })
     const errors = []
     page.on("pageerror", error => errors.push(error.message))
     const url = new URL("http://127.0.0.1:4361/dialog-action-parity.html")
-    url.search = new URLSearchParams({ style, mode, kind })
+    url.search = new URLSearchParams({ style, mode, kind, custom })
     await page.goto(url.toString(), { waitUntil: "networkidle" })
     const trigger = page.getByTestId("trigger")
     const close = page.getByTestId("close")
@@ -109,11 +137,30 @@ try {
     assert.equal(phases[7].focused, "trigger")
     assert.deepEqual(errors, [])
     // Color and density must not affect activation, focus or the controlled popup.
-    const report = reports[kind] ??= { profiles: [], phases }
-    assert.deepEqual(phases, report.phases, `${style}/${mode}/${kind} actions`)
-    report.profiles.push(`${style}/${mode}`)
+    const actions = phases.map(({ paint, ...state }) => state)
+    const report = reports[kind] ??= { profiles: [], phases: actions }
+    assert.deepEqual(actions, report.phases, `${style}/${mode}/${surface} actions`)
+    if (custom) {
+      const paint = {}
+      for (const phase of phases) {
+        assert.equal(phase.paint.trigger.height, 42)
+        assert.deepEqual(phase.paint.trigger.fill, phase.open ? [106, 65, 167] : [19, 101, 142])
+        if (phase.open) {
+          assert.equal(phase.paint.close.height, 42)
+          assert.deepEqual(phase.paint.close.fill, [19, 101, 142])
+        }
+        const key = phase.open ? "open" : "closed"
+        paint[key] ??= phase.paint
+        assert.deepEqual(phase.paint, paint[key])
+      }
+      report.custom ??= { profiles: [], paint }
+      assert.deepEqual(paint, report.custom.paint)
+      report.custom.profiles.push(`${style}/${mode}`)
+    } else {
+      report.profiles.push(`${style}/${mode}`)
+    }
     await page.close()
-    console.log(style, mode, kind, phases.length, "states")
+    console.log(style, mode, surface, phases.length, "states")
   }
   const files = [
     "upstream/base/dialog.tsx", "upstream/base/button.tsx", "upstream/styles/nova.css",

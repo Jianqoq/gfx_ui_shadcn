@@ -3,12 +3,13 @@
 mod frames;
 use gfx_ui_shadcn::{
     button::{
-        Button, ButtonLayout, ButtonProps, ButtonSize, ButtonStyle, ButtonVariant,
-        ButtonVisualState, ControlColors,
+        Button, ButtonContent, ButtonLayout, ButtonProps, ButtonRender, ButtonRenderProps,
+        ButtonSize, ButtonStyle, ButtonStyleHandle, ButtonVariant, ButtonVisualState,
+        ControlColors,
     },
     dialog::{
-        Dialog, DialogAction, DialogActionEvents, DialogActionState, DialogEvents, DialogModal,
-        DialogProps, DialogState, DialogTrigger,
+        Dialog, DialogAction, DialogActionEvents, DialogActionState, DialogClose, DialogEvents,
+        DialogModal, DialogProps, DialogState, DialogTrigger,
     },
     gfx_ui::{
         Color,
@@ -307,6 +308,140 @@ fn popover_style_keeps_the_live_anchor_and_reconfiguration_retires_old_sources()
         let calls = replacement.paints.borrow().len();
         replacement.shade.set(Color::WHITE);
         assert_eq!(replacement.paints.borrow().len(), calls);
+    });
+}
+
+#[test]
+fn shared_style_follows_authored_actions_and_retires_independently() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        theme.motion.set(MotionPolicy::Instant);
+        let dialog = Dialog::<()>::build(ctx).unwrap();
+        let context = dialog.context();
+        let mut trigger = DialogTrigger::<ButtonContent<Rect>>::build(ctx).unwrap();
+        let mut close = DialogClose::<ButtonRender<Rect>>::build(ctx).unwrap();
+        let trigger_id = trigger.root.id();
+        let close_id = close.root.root.id();
+        let live = LiveStyle::default();
+        let disabled = StateCell::new(false);
+        let handle = ButtonStyleHandle::new(live.clone());
+        let props = ButtonProps {
+            style: Some(&handle),
+            accessible_name: Some("Open details"),
+            ..Default::default()
+        };
+        trigger
+            .configure(
+                ctx,
+                &theme,
+                &context,
+                props,
+                None,
+                DialogActionEvents::default(),
+            )
+            .unwrap();
+        close
+            .configure(
+                ctx,
+                &theme,
+                &context,
+                ButtonRenderProps {
+                    button: ButtonProps {
+                        disabled: Some(&disabled),
+                        accessible_name: Some("Close details"),
+                        ..props
+                    },
+                    ..Default::default()
+                },
+                DialogActionEvents::default(),
+            )
+            .unwrap();
+        drop(handle);
+
+        let size = (640., 480.);
+        live.height.set(46.);
+        disabled.set(true);
+        let open = frames::idle(trigger.as_mut(), ctx, size).unwrap();
+        let dismiss = frames::idle(close.as_mut(), ctx, size).unwrap();
+        let opener = open
+            .nodes
+            .iter()
+            .find(|n| n.name.as_deref() == Some("Open details"))
+            .unwrap();
+        let closer = dismiss
+            .nodes
+            .iter()
+            .find(|n| n.name.as_deref() == Some("Close details"))
+            .unwrap();
+        assert_eq!(opener.expanded, Some(false));
+        assert_eq!(closer.expanded, None);
+        assert!(!opener.disabled && closer.disabled);
+        assert_eq!(ctx.tree.size(trigger_id).unwrap().1, 46.);
+        assert_eq!(ctx.tree.size(close_id).unwrap().1, 46.);
+
+        trigger
+            .configure(
+                ctx,
+                &theme,
+                &context,
+                ButtonProps::default(),
+                None,
+                DialogActionEvents::default(),
+            )
+            .unwrap();
+        live.height.set(51.);
+        frames::idle(trigger.as_mut(), ctx, size).unwrap();
+        frames::idle(close.as_mut(), ctx, size).unwrap();
+        assert_eq!(trigger.id(), trigger_id);
+        assert_eq!(close.id(), close_id);
+        assert_ne!(ctx.tree.size(trigger_id).unwrap().1, 51.);
+        assert_eq!(ctx.tree.size(close_id).unwrap().1, 51.);
+    });
+}
+
+#[test]
+fn explicit_style_replaces_the_shared_style_for_one_configuration() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let dialog = Dialog::<()>::build(ctx).unwrap();
+        let mut trigger = DialogTrigger::<Button>::build(ctx).unwrap();
+        let shared = LiveStyle::default();
+        let handle = ButtonStyleHandle::new(shared.clone());
+        let props = ButtonProps {
+            label: "Shared",
+            style: Some(&handle),
+            ..Default::default()
+        };
+        let local = LiveStyle::default();
+        local.height.set(49.);
+        trigger
+            .configure_with_style(
+                ctx,
+                &theme,
+                &dialog.context(),
+                props,
+                None,
+                DialogActionEvents::default(),
+                local.clone(),
+            )
+            .unwrap();
+        frames::idle(trigger.as_mut(), ctx, (640., 480.)).unwrap();
+        assert_eq!(ctx.tree.size(trigger.id()).unwrap().1, 49.);
+        assert_eq!(shared.layouts.get(), 0);
+        assert!(shared.paints.borrow().is_empty());
+        trigger
+            .configure(
+                ctx,
+                &theme,
+                &dialog.context(),
+                props,
+                None,
+                DialogActionEvents::default(),
+            )
+            .unwrap();
+        local.height.set(70.);
+        frames::idle(trigger.as_mut(), ctx, (640., 480.)).unwrap();
+        assert_eq!(ctx.tree.size(trigger.id()).unwrap().1, 40.);
     });
 }
 

@@ -1,5 +1,8 @@
 //! Direct authored children on the Button's painted flex surface.
-use super::{Appearance, ButtonEvents, ButtonProps, ButtonSize, ButtonStyle, ButtonVariant, skin};
+use super::{
+    Appearance, ButtonEvents, ButtonProps, ButtonSize, ButtonStyle, ButtonStyleHandle,
+    ButtonVariant, skin,
+};
 use crate::{
     button_group::{ButtonGroupItem, ButtonGroupMember},
     data,
@@ -19,7 +22,7 @@ use gfx_ui::{
     text::{TextStyle, TextStyleReading, TextStyleScope, TextUnderlinePaint, TextWeight, TextWrap},
     var::StateCell,
 };
-use std::{collections::HashMap, rc::Rc};
+use std::collections::HashMap;
 
 /// Exposes the Rect that paints the authored content root.
 pub trait ButtonContentSurface: Widget + StyleExt + Opacitable + 'static {
@@ -97,13 +100,7 @@ impl<W: ButtonContentSurface> ButtonContent<W> {
         props: ButtonProps<'_>,
         events: ButtonEvents,
     ) -> gfx_ui::errors::Result<()> {
-        self.configure_appearance(
-            ctx,
-            theme,
-            props,
-            skin::Action::Button(events),
-            Appearance::Recipe,
-        )
+        self.configure_action(ctx, theme, props, skin::Action::Button(events))
     }
 
     pub fn configure_with_style(
@@ -114,12 +111,14 @@ impl<W: ButtonContentSurface> ButtonContent<W> {
         events: ButtonEvents,
         style: impl ButtonStyle,
     ) -> gfx_ui::errors::Result<()> {
-        self.configure_appearance(
+        self.configure(
             ctx,
             theme,
-            props,
-            skin::Action::Button(events),
-            Appearance::Custom(Rc::new(style)),
+            ButtonProps {
+                style: Some(&ButtonStyleHandle::new(style)),
+                ..props
+            },
+            events,
         )
     }
 
@@ -133,7 +132,7 @@ impl<W: ButtonContentSurface> ButtonContent<W> {
         navigate: impl Fn(&str, &mut EventCtx<Activated>) -> anyhow::Result<()> + 'static,
     ) -> gfx_ui::errors::Result<()> {
         let destination = props.href.to_owned();
-        self.configure_appearance(
+        self.configure_action(
             ctx,
             theme,
             ButtonProps {
@@ -149,17 +148,15 @@ impl<W: ButtonContentSurface> ButtonContent<W> {
                 href: props.href,
                 events: ButtonEvents::new(move |event| navigate(&destination, event)),
             },
-            Appearance::Recipe,
         )
     }
 
-    fn configure_appearance(
+    fn configure_action(
         &mut self,
         ctx: &mut BuildContext,
         theme: &Theme,
         props: ButtonProps<'_>,
         action: skin::Action<'_>,
-        appearance: Appearance,
     ) -> gfx_ui::errors::Result<()> {
         if props.leading_icon.is_some() || props.trailing_icon.is_some() {
             return Err(anyhow::anyhow!("ButtonContent takes icons as native children").into());
@@ -180,7 +177,7 @@ impl<W: ButtonContentSurface> ButtonContent<W> {
             theme,
             skin::Setup {
                 props,
-                appearance,
+                appearance: Appearance::Recipe,
                 group,
                 authored: Some(authored.icon_edges()),
             },

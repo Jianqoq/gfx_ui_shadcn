@@ -1,7 +1,7 @@
 //! The caller's widget is the logical, semantic and painted Button root.
 use super::{
     Appearance, ButtonContentSurface, ButtonEvents, ButtonFormProps, ButtonProps, ButtonRenderLink,
-    ButtonStyle, content::Authored, skin,
+    ButtonStyle, ButtonStyleHandle, content::Authored, skin,
 };
 use crate::{
     button_group::{ButtonGroupItem, ButtonGroupMember},
@@ -14,7 +14,6 @@ use gfx_ui::{
     macros::component,
     var::State,
 };
-use std::rc::Rc;
 
 #[derive(Clone, Copy, Default)]
 pub struct ButtonRenderProps<'a> {
@@ -68,16 +67,6 @@ impl<W: ButtonContentSurface> ButtonRender<W> {
         self.authored.as_mut().unwrap().prepare(ctx, self.root.id())
     }
 
-    pub fn configure(
-        &mut self,
-        ctx: &mut BuildContext,
-        theme: &Theme,
-        props: ButtonRenderProps<'_>,
-        events: ButtonEvents,
-    ) -> gfx_ui::errors::Result<()> {
-        self.configure_appearance(ctx, theme, props, events, Appearance::Recipe)
-    }
-
     pub fn configure_with_style(
         &mut self,
         ctx: &mut BuildContext,
@@ -86,22 +75,26 @@ impl<W: ButtonContentSurface> ButtonRender<W> {
         events: ButtonEvents,
         style: impl ButtonStyle,
     ) -> gfx_ui::errors::Result<()> {
-        self.configure_appearance(
+        self.configure(
             ctx,
             theme,
-            props,
+            ButtonRenderProps {
+                button: ButtonProps {
+                    style: Some(&ButtonStyleHandle::new(style)),
+                    ..props.button
+                },
+                ..props
+            },
             events,
-            Appearance::Custom(Rc::new(style)),
         )
     }
 
-    fn configure_appearance(
+    pub fn configure(
         &mut self,
         ctx: &mut BuildContext,
         theme: &Theme,
         props: ButtonRenderProps<'_>,
         events: ButtonEvents,
-        appearance: Appearance,
     ) -> gfx_ui::errors::Result<()> {
         let mut button = props.button;
         if button.leading_icon.is_some() || button.trailing_icon.is_some() {
@@ -132,7 +125,7 @@ impl<W: ButtonContentSurface> ButtonRender<W> {
             theme,
             skin::Setup {
                 props: button,
-                appearance,
+                appearance: Appearance::Recipe,
                 group: self.group.as_ref(),
                 authored: Some(authored.icon_edges()),
             },

@@ -4,7 +4,8 @@ mod direction;
 use crate::{
     bindings::Bindings,
     button::{
-        Button, ButtonEvents, ButtonProps, ButtonRenderLink, ButtonSize, ButtonStyle, ButtonVariant,
+        Button, ButtonEvents, ButtonProps, ButtonRenderLink, ButtonSize, ButtonStyleHandle,
+        ButtonVariant,
     },
     data::{Attributes, Provider},
     layout_direction::{LayoutDirection, LayoutDirectionReading, use_layout_direction},
@@ -26,7 +27,6 @@ use gfx_ui::{
     text::{TextColorReading, TextColorScope},
     var::{State, StateCell},
 };
-use std::rc::Rc;
 
 const MORE: &str = r#"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>"#;
 
@@ -266,8 +266,11 @@ impl PaginationLink {
         sides: Option<SidePadding>,
     ) -> gfx_ui::errors::Result<()> {
         let state = LinkState::new(props.is_active);
+        let flow = sides.as_ref().map(|sides| sides.flow.clone());
+        let style = sides.map(ButtonStyleHandle::new);
         let button = ButtonProps {
             label: props.label,
+            style: style.as_ref(),
             size: props.size,
             disabled: props.disabled,
             leading_icon: props.leading_icon,
@@ -277,12 +280,10 @@ impl PaginationLink {
             activation_keys: props.destination.activation_keys(),
             ..Default::default()
         };
-        let flow = sides.as_ref().map(|sides| sides.flow.clone());
-        let style = sides.map(|sides| Rc::new(sides) as Rc<dyn ButtonStyle>);
         // The styled anchor has a Button accessibility role, but is neither a native form
         // button nor a label target. Its href, if present, is an independent default action.
         self.root
-            .configure_anchor(ctx, theme, button, props.destination.link(), events, style)?;
+            .configure_anchor(ctx, theme, button, props.destination.link(), events)?;
         self.bindings.clear();
         let flow = flow.unwrap_or_else(|| {
             let flow = StateCell::default();
@@ -403,6 +404,7 @@ mod tests {
     use super::*;
     use crate::data::{DataAttributes, Reading};
     use gfx_ui::testing::with_build_context;
+    use std::rc::Rc;
 
     #[test]
     fn source_slots_live_on_the_actual_structural_roots() {

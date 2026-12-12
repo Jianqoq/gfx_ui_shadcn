@@ -160,11 +160,20 @@ the render callback before configuration and the cancellation handler afterwards
 the caption tests descendant activation. The checks cover pointer and keyboard vetoes, Enter,
 Space press and release, reopening, focus return, accessible roles and the popup relation.
 
+Set `SHADCN_DIALOG_CUSTOM_STYLE=1` with `button`, `content` or `rendered` to share
+one [application style](button-style.md#sharing-a-style-across-composed-buttons)
+between the trigger and close action. These twelve profiles exercise the same eight
+states with an explicit height and padding. Only the expanded trigger changes color.
+The browser records both computed colors and screenshot pixels. When the popup is open
+its backdrop shades and blurs the trigger, so the native comparison samples both
+engines at the same point inside the left padding. Each sample checks the full height
+and allows at most two levels of difference per RGB channel.
+
 The fixture records a separate browser-only `stacked` case. Both Base Button and Dialog
 install non-native keyboard handlers on the same div. In all four profiles, an accepted
 Enter open, Space release to reopen and Enter close each requested the change twice.
 Pointer activation and vetoes ran once. Native controls use one keyboard owner per root.
-The 32 browser-only observations are excluded from the 128 matching states.
+The 32 browser-only observations are excluded from the native comparisons.
 
 `examples/dialogs.rs` is the real native Root/Trigger/Close acceptance window. Its eight Nova/Vega,
 light/dark, wide/narrow cases exercise first-tabbable entry without a fixture focus override,

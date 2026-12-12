@@ -46,10 +46,7 @@ impl DialogAction for Button {
 }
 // The render action must receive the transaction's disabled and expanded sources,
 // regardless of whether its visual policy is the recipe or an application style.
-pub(super) fn button_props<'a>(
-    props: ButtonProps<'a>,
-    state: DialogActionState<'a>,
-) -> ButtonProps<'a> {
+fn button_props<'a>(props: ButtonProps<'a>, state: DialogActionState<'a>) -> ButtonProps<'a> {
     ButtonProps {
         disabled: Some(state.disabled),
         expanded: state.expanded,

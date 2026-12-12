@@ -2,7 +2,7 @@
 use super::{DialogAction, DialogActionEvents, DialogActionState, DialogButton, DialogContext};
 use crate::{
     bindings::Bindings,
-    button::{Button, ButtonEvents, ButtonProps, ButtonStyle},
+    button::{Button, ButtonEvents, ButtonProps, ButtonStyle, ButtonStyleHandle},
     button_group::{ButtonGroupItem, ButtonGroupMember},
     checkable::ChangeDecision,
     theme::Theme,
@@ -39,33 +39,6 @@ impl<W: DialogAction, P: Clone + 'static> DialogTrigger<W, P> {
         payload: Option<P>,
         events: DialogActionEvents,
     ) -> gfx_ui::errors::Result<()> {
-        self.configure_action(
-            ctx,
-            context,
-            props,
-            payload,
-            events,
-            |action, ctx, props, state, events| {
-                action.configure_action(ctx, theme, props, state, events)
-            },
-        )
-    }
-
-    fn configure_action<'a>(
-        self: &mut Box<Self>,
-        ctx: &mut BuildContext,
-        context: &DialogContext<P>,
-        props: W::Props<'a>,
-        payload: Option<P>,
-        events: DialogActionEvents,
-        configure: impl FnOnce(
-            &mut Box<W>,
-            &mut BuildContext,
-            W::Props<'a>,
-            DialogActionState<'_>,
-            ButtonEvents,
-        ) -> gfx_ui::errors::Result<()>,
-    ) -> gfx_ui::errors::Result<()> {
         let model = context.validate(ctx)?;
         let id = self.id();
         // Validate the window before evaluating arbitrary render-action props, as the
@@ -74,9 +47,9 @@ impl<W: DialogAction, P: Clone + 'static> DialogTrigger<W, P> {
         let guard = disabled.clone();
         let expanded = StateCell::new(false);
         let weak = context.clone();
-        configure(
-            &mut self.root,
+        self.root.configure_action(
             ctx,
+            theme,
             props,
             DialogActionState {
                 disabled: &disabled,
@@ -150,21 +123,16 @@ impl<P: Clone + 'static> DialogTrigger<Button, P> {
         events: DialogActionEvents,
         style: impl ButtonStyle,
     ) -> gfx_ui::errors::Result<()> {
-        self.configure_action(
+        self.configure(
             ctx,
+            theme,
             context,
-            props,
+            ButtonProps {
+                style: Some(&ButtonStyleHandle::new(style)),
+                ..props
+            },
             payload,
             events,
-            |action, ctx, props, state, events| {
-                action.configure_with_style(
-                    ctx,
-                    theme,
-                    super::action::button_props(props, state),
-                    events,
-                    style,
-                )
-            },
         )
     }
 }

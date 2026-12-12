@@ -30,12 +30,24 @@ use gfx_ui::{
 pub use render::{ButtonRender, ButtonRenderProps};
 use std::rc::Rc;
 
+/// A reusable application style. Each configured Button subscribes with its own live state.
+#[derive(Clone)]
+pub struct ButtonStyleHandle(Rc<dyn ButtonStyle>);
+
+impl ButtonStyleHandle {
+    pub fn new(style: impl ButtonStyle) -> Self {
+        Self(Rc::new(style))
+    }
+}
+
 #[derive(Clone, Copy)]
 pub struct ButtonProps<'a> {
     pub label: &'a str,
     pub variant: ButtonVariant,
     /// Reactive recipe selection without rebuilding the button or retiring focus.
     pub variant_source: Option<&'a StateCell<ButtonVariant>>,
+    /// The skin retains the style after configuration. An explicit configure_with_style wins.
+    pub style: Option<&'a ButtonStyleHandle>,
     pub activation_keys: gfx_ui::interaction::ActivationKeys,
     pub size: ButtonSize,
     pub disabled: Option<&'a StateCell<bool>>,
@@ -58,6 +70,7 @@ impl Default for ButtonProps<'_> {
             label: "",
             variant: ButtonVariant::default(),
             variant_source: None,
+            style: None,
             activation_keys: gfx_ui::interaction::ActivationKeys::default(),
             size: ButtonSize::default(),
             disabled: None,
@@ -76,12 +89,11 @@ impl Default for ButtonProps<'_> {
 
 pub(crate) type ButtonPalette = fn(Tokens, Interaction, bool, ControlColors) -> ControlColors;
 
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 enum Appearance {
     Recipe,
     Toolbar { focusable_when_disabled: bool },
     Composed(ButtonPalette),
-    Custom(Rc<dyn ButtonStyle>),
 }
 pub type ButtonHandler = Rc<dyn Fn(&mut EventCtx<Activated>) -> anyhow::Result<()>>;
 #[derive(Default)]
@@ -151,14 +163,15 @@ impl Button {
         events: ButtonEvents,
         style: impl ButtonStyle,
     ) -> gfx_ui::errors::Result<()> {
-        self.configure_appearance(
+        self.configure(
             ctx,
             theme,
-            props,
-            skin::Action::Button(events),
-            Appearance::Custom(Rc::new(style)),
+            ButtonProps {
+                style: Some(&ButtonStyleHandle::new(style)),
+                ..props
+            },
+            events,
         )
-        .map(|_| ())
     }
 
     pub(crate) fn configure_anchor(
@@ -168,21 +181,14 @@ impl Button {
         mut props: ButtonProps<'_>,
         link: Option<&ButtonRenderLink<'_>>,
         events: ButtonEvents,
-        style: Option<Rc<dyn ButtonStyle>>,
     ) -> gfx_ui::errors::Result<()> {
         props.native_button = false;
         let action = match link {
             Some(link) => skin::Action::RenderLink { link, events },
             None => skin::Action::Button(events),
         };
-        self.configure_appearance(
-            ctx,
-            theme,
-            props,
-            action,
-            style.map_or(Appearance::Recipe, Appearance::Custom),
-        )
-        .map(|_| ())
+        self.configure_appearance(ctx, theme, props, action, Appearance::Recipe)
+            .map(|_| ())
     }
 
     /// A composed button supplies its CSS palette and owns the outer press transform.

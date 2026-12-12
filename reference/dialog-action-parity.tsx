@@ -7,6 +7,7 @@ import "./generated/reference.css"
 
 const params = new URLSearchParams(location.search)
 const kind = params.get("kind")
+const actionClass = params.get("custom") === "true" ? "archive-action" : undefined
 const nonNative = kind === "rendered" || kind === "stacked"
 installDocumentTheme(params.get("style") ?? "nova", params.get("mode") ?? "light")
 
@@ -14,13 +15,13 @@ type PreventableClick = MouseEvent<HTMLElement> & { preventBaseUIHandler(): void
 
 function renderAction(label: string, observe: () => void) {
   if (kind === "button" || kind === "content") {
-    return <Button onClick={observe}>{kind === "content" ? <span>{label}</span> : label}</Button>
+    return <Button className={actionClass} onClick={observe}>{kind === "content" ? <span>{label}</span> : label}</Button>
   }
   if (kind === "stacked") {
     return <Button nativeButton={false} render={<div />}><span>{label}</span></Button>
   }
   if (kind === "rendered") {
-    return <div className={buttonVariants()}>
+    return <div className={buttonVariants({ className: actionClass })}>
       <span>{label}</span>
     </div>
   }
@@ -34,6 +35,10 @@ function Scene() {
   const closeAttempted = useRef(false)
   const record = (entry: string) => setLog(previous => [...previous, entry])
   return <div style={{ width: 540, height: 360, padding: 24, background: "var(--background)" }}>
+    <style>{`
+      .archive-action { height: 42px; padding-inline: 32px; background-color: rgb(19, 101, 142); color: white; }
+      .archive-action[aria-expanded=true] { background-color: rgb(106, 65, 167); }
+    `}</style>
     <Dialog modal={false} open={open} onOpenChange={next => {
       record(next ? "trigger" : "close")
       setOpen(next)

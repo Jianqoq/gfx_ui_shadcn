@@ -37,11 +37,51 @@ The [native example](../examples/button_style.rs) also supplies pressed, focus,
 and disabled colors. Its metrics method customizes height, radius, and each
 horizontal padding independently, including the sides with icons.
 
+## Sharing a style across composed buttons
+
+`ButtonStyleHandle::new` accepts an application type implementing `ButtonStyle`.
+Pass a reference through `ButtonProps::style` when the owner of the button is
+a trigger, close control, toolbar or other component that accepts Button props.
+For a `ButtonRender`, set the same field on `ButtonRenderProps::button`.
+
+```rust
+use gfx_ui_shadcn::{
+    button::{ButtonProps, ButtonStyleHandle},
+    dialog::DialogActionEvents,
+    gfx_ui::Color,
+};
+
+// Use the RunButtonStyle above with a DialogTrigger<ButtonContent>
+// and a DialogClose<Button>. The trigger's children supply its visible text.
+let shared = ButtonStyleHandle::new(RunButtonStyle {
+    hover: Color::rgba(37, 99, 235, 1.0),
+});
+let props = ButtonProps {
+    style: Some(&shared),
+    ..Default::default()
+};
+trigger.configure(ctx, &theme, &dialog.context(), props, None, DialogActionEvents::default())?;
+close.configure(
+    ctx, &theme, &dialog.context(),
+    ButtonProps { label: "Close", ..props },
+    DialogActionEvents::default(),
+)?;
+```
+
+Each button retains the style when configured. The caller can drop its handle
+after setup or clone it into a deferred content factory. Hover, focus, disabled
+and expanded state belong to each root. A change to a shared dependency reaches
+every subscribed button. Reconfiguring one button with `style: None` returns it
+to the recipe and releases only its subscriptions. An explicit
+`configure_with_style` argument takes precedence for that call. The original
+`ButtonProps` remains copyable and reusable. Exhaustive struct literals written
+before the field was added need `style: None` or `..Default::default()`.
+
 ## Implementation
 
 The style seam sits between the official recipe and the native property bindings.
-The internal composed palette resolves in the parent presentation and has
-different animation ownership. The public style path evaluates the style against
+The internal composed palette resolves first and its parent keeps animation
+ownership. The public style path evaluates the style against
 the Button's live state and gives its color targets to the normal Motion
 binding. This keeps color retargeting and reduced motion in the existing driver.
 
@@ -284,16 +324,12 @@ events and trigger registration. `ButtonProps` remains `Copy`.
 Window ownership is validated before evaluating any render-action props, for both
 default and styled configuration.
 
-Ordinary trigger configuration keeps its original recipe and metrics. This seam
-does not alter complete components' internally composed palettes or their outer
-press transforms. It applies only when the trigger's render action is a Button.
-Other render actions continue to implement `DialogAction` directly.
-
-Root cause: styling the Button after configuring its trigger replaced the
-trigger-owned activation and expanded bindings; configuring the trigger again
-replaced that style. Both presentation paths now enter one transaction and
-configure the render action exactly once. This fixes the missing composition
-interface without copying components or duplicating input/animation controllers.
+Styling a Button after configuring its trigger used to replace the trigger's
+activation and expanded bindings. Separate styled overloads only covered the
+fixed-label trigger. Putting the style on Button props lets the normal trigger
+or close configuration install the action and its appearance together. This
+also preserves toolbar navigation and the parent-owned press transform of a
+composed button. Other render actions implement `DialogAction` directly.
 
 [Semantic regressions](../tests/composed_trigger_style.rs) cover actual Dialog and
 Popover composition, open/close state, payload, disabled semantics, live theme,
