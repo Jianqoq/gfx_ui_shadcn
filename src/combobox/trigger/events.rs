@@ -2,10 +2,10 @@
 use super::*;
 use gfx_ui::{
     ids::ElementId,
-    input::{ElementState, Key, ModifiersState, MouseButton, NamedKey},
+    input::{ElementState, Key, MouseButton, NamedKey},
     interaction::component_event::ActivationSource,
 };
-use std::time::{Duration, Instant};
+use std::time::Instant;
 impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 'static>
     ComboboxTrigger<T, W>
 {
@@ -100,24 +100,12 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                 }
                 return Ok(());
             }
-            if !state.open.get_val()
-                && !state.multiple()
-                && !modifiers.intersects(
-                    ModifiersState::CONTROL | ModifiersState::ALT | ModifiersState::SUPER,
-                )
-            {
-                let character = match &e.event.logical_key {
-                    Key::Character(key) if key.encode_utf16().count() == 1 => key.chars().next(),
-                    Key::Named(NamedKey::Space) => Some(' '),
-                    _ => None,
-                };
-                let active = {
-                    let t = typing.borrow();
-                    !t.buffer.is_empty()
-                        && t.last
-                            .is_some_and(|last| last.elapsed() < Duration::from_millis(750))
-                };
-                if let Some(character) = character.filter(|key| *key != ' ' || active) {
+            if !state.open.get_val() && !state.multiple() {
+                let now = Instant::now();
+                let active = typing.borrow().active_at(now);
+                if let Some(character) =
+                    crate::typeahead::character(&e.event.logical_key, modifiers, active)
+                {
                     let generation = m.generation();
                     let values = m.0.filtered.get_ref().clone();
                     let labels: Vec<_> = values.iter().map(|v| ((state.label)(v), false)).collect();
@@ -127,7 +115,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                     }
                     let mut t = typing.borrow_mut();
                     t.sync(false, selected);
-                    let found = t.find(&labels, character, selected, Instant::now());
+                    let found = t.find(&labels, character, selected, now);
                     drop(t);
                     if let Some(value) = found.and_then(|i| values.get(i).cloned()) {
                         m.typeahead_choose(value)?;

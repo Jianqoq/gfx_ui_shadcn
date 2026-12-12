@@ -50,7 +50,27 @@ when focus moves into the child menu.
 
 Run `node reference/capture-menu-actions.mjs` for the pinned browser interactions
 and structural values. For the Windows regression, set `SHADCN_CAPTURE=1` and
-`SHADCN_MENU_ACTIONS=1` and run the Release DX12 examples `dropdown_menu` and `menubar`.
+`SHADCN_MENU_ACTIONS=1` and run the Release DX12 examples `dropdown_menu`, `context_menu`
+and `menubar`. The scenarios cover a shared prefix, an unmatched space and activation
+after the menu's search timeout.
+
+## Keyboard search
+
+Dropdown Menu, Context Menu, Menubar and their submenus use the pinned Base UI
+`MenuRoot` search timeout of 500 ms after the most recent character. Select and
+Combobox retain the Floating UI default of 750 ms. A new menu starts with an empty
+prefix. Typing `show l` can move from **Show grid** to **Show labels** without
+changing either checkbox. Space previously bypassed the menu matcher, which let
+the renderer arm the focused command for key release. While a prefix is active,
+the menu claims Space on keydown even if appending it leaves no match. After a
+non-space miss or timeout, a fresh Space activates the focused item as usual.
+
+The registered row order includes entries hidden by their own or an ancestor's
+layout. Selecting the next registered index could therefore leave focus stuck.
+Entry focus, Home, End, arrows and search now check visibility as they walk the
+live collection. Wrapping visits each slot at most once. Disabled visible rows
+remain searchable and focusable. Prefix search borrows labels from those same
+rows, preserving slot identity across hidden entries without copying the list.
 
 ## Invariants
 

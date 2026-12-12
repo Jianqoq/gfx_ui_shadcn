@@ -54,17 +54,16 @@ fn opening_resets_the_closed_trigger_typeahead_session() {
         trigger
             .configure(ctx, &Theme::default(), &owner.context(), Default::default())
             .unwrap();
-        trigger.typing.borrow_mut().find(
-            &[("Banana".into(), false)],
-            'b',
-            None,
-            std::time::Instant::now(),
-        );
-        assert_eq!(trigger.typing.borrow().buffer, "b");
+        let now = std::time::Instant::now();
+        trigger
+            .typing
+            .borrow_mut()
+            .find(&[("Banana".into(), false)], 'b', None, now);
+        assert!(trigger.typing.borrow().active_at(now));
         state.open.set(true);
         owner.context().model().unwrap().prepare(ctx).unwrap();
         assert!(
-            trigger.typing.borrow().buffer.is_empty(),
+            !trigger.typing.borrow().active_at(now),
             "a new popup session must not extend keys from a closed typeahead session"
         );
     });

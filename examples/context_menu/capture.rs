@@ -156,6 +156,32 @@ async fn exercise(ui: &UiAutomation, case: &Case, phases: &mut Vec<Value>) -> an
 }
 
 pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
+    if std::env::var_os("SHADCN_MENU_ACTIONS").is_some() {
+        ui.wait_for_id("zone").visible().await?;
+        ui.click(POINT, MouseButton::Right).await?;
+        ui.wait_for_id("menu").visible().await?;
+        ui.find_by_id("copy").await?.hover().await?;
+        ui.wait_for_id("copy").focused(true).await?;
+        for c in ["s", "h", "o", "w"] {
+            ui.press_key(Key::Character(c.into())).await?;
+        }
+        let grid = ui.wait_for_id("grid").focused(true).await?;
+        key(&ui, NamedKey::Space).await?;
+        ui.press_key(Key::Character("g".into())).await?;
+        anyhow::ensure!(
+            grid.snapshot().await?.checked == Some(true),
+            "search toggled Show grid"
+        );
+        // MenuRoot expires sooner than Select. Space goes back to activation.
+        std::thread::sleep(Duration::from_millis(600));
+        key(&ui, NamedKey::Space).await?;
+        ui.wait_until_idle(Duration::from_secs(4)).await?;
+        anyhow::ensure!(
+            grid.snapshot().await?.checked == Some(false),
+            "expired search swallowed Space"
+        );
+        return Ok(());
+    }
     let case = Case::current();
     let mut phases = Vec::new();
     let result = exercise(&ui, &case, &mut phases).await;

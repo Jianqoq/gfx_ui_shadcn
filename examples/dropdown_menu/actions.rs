@@ -8,6 +8,7 @@ use gfx_ui_shadcn::{
         automation::UiAutomation,
         build::Widget,
         input::{Key, NamedKey},
+        layout::StyleExt,
         var::StateCell,
     },
     theme::Theme,
@@ -56,6 +57,19 @@ pub fn rows(
     })
     .map_err(anyhow::Error::from)?;
     let (t, m) = (theme.clone(), menu.clone());
+    rows.push_with::<DropdownMenuItem, _>(move |row, ctx| {
+        row.configure(
+            ctx,
+            &t,
+            &m,
+            DropdownMenuItemProps::new("Show guides"),
+            Default::default(),
+        )?;
+        row.automation_id("hidden").visible(false);
+        Ok(())
+    })
+    .map_err(anyhow::Error::from)?;
+    let (t, m) = (theme.clone(), menu.clone());
     rows.push_with::<DropdownMenuCheckboxItem, _>(move |row, ctx| {
         row.automation_id("grid");
         let first = StateCell::new(true);
@@ -73,7 +87,7 @@ pub fn rows(
             ctx,
             &t,
             &m,
-            DropdownMenuItemProps::new("Grid"),
+            DropdownMenuItemProps::new("Show grid"),
             &DropdownMenuCheckboxState::new(false),
             CheckableEvents::new(|value, _| {
                 note(format!("grid:{value}"));
@@ -150,7 +164,7 @@ pub fn rows(
             &m,
             DropdownMenuItemProps {
                 close_on_click: Some(true),
-                ..DropdownMenuItemProps::new("Reject change")
+                ..DropdownMenuItemProps::new("Show labels")
             },
             &DropdownMenuCheckboxState::default(),
             CheckableEvents::new(|_, _| {
@@ -187,6 +201,20 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     EVENTS.lock().unwrap().clear();
     ui.find_by_id("command").await?.click().await?;
     check(&ui, &["before", "after"], false, false).await?;
+    ui.press_key(Key::Named(NamedKey::ArrowDown)).await?;
+    ui.wait_for_id("grid").focused(true).await?;
+    ui.press_key(Key::Named(NamedKey::ArrowUp)).await?;
+    ui.wait_for_id("command").focused(true).await?;
+    for c in ["s", "h", "o", "w"] {
+        ui.press_key(Key::Character(c.into())).await?;
+    }
+    ui.wait_for_id("grid").focused(true).await?;
+    ui.press_key(Key::Named(NamedKey::Space)).await?;
+    ui.press_key(Key::Character("l".into())).await?;
+    check(&ui, &[], false, false).await?;
+    ui.wait_for_id("reject").focused(true).await?;
+    // A failed match ends the session. A fresh Space must still press the row.
+    ui.press_key(Key::Character("x".into())).await?;
     ui.find_by_id("grid").await?.hover().await?;
     ui.wait_for_id("grid").focused(true).await?;
     ui.press_key(Key::Named(NamedKey::Space)).await?;

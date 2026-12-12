@@ -28,13 +28,14 @@ const menu = <Root onOpenChange={(open, event) => {
         e.preventBaseUIHandler()
       }
     }}>Save</Item>
+    <Item data-testid="hidden" style={{display: "none"}}>Show guides</Item>
     <Checkbox data-testid="grid" onClick={e => {
       log.push("grid-press")
       if (blockGrid) {
         blockGrid = false
         e.preventBaseUIHandler()
       } else e.preventDefault()
-    }} onCheckedChange={value => log.push("grid:" + value)}>Grid</Checkbox>
+    }} onCheckedChange={value => log.push("grid:" + value)}>Show grid</Checkbox>
     <Group defaultValue="name" data-testid="sort" onValueChange={v => log.push("sort:" + v)}>
       {["name", "date"].map(id =>
         <Radio key={id} data-testid={id} value={id} onClick={() => log.push("press:" + id)}>{id}</Radio>
@@ -47,7 +48,7 @@ const menu = <Root onOpenChange={(open, event) => {
     <Checkbox data-testid="reject" closeOnClick onCheckedChange={(_, event) => {
       log.push("rejected")
       event.cancel()
-    }}>Reject change</Checkbox>
+    }}>Show labels</Checkbox>
     <Sub>
       <More data-testid="more">More</More>
       <Panel><Item data-testid="nested">Nested</Item></Panel>

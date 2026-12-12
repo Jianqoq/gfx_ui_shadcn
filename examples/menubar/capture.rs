@@ -207,6 +207,21 @@ async fn check_drag_selection(ui: &UiAutomation) -> anyhow::Result<()> {
 
 pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     if std::env::var_os("SHADCN_MENU_ACTIONS").is_some() {
+        ui.find_by_id("edit").await?.click().await?;
+        ui.wait_for_id("spacious").visible().await?;
+        ui.find_by_id("spacious").await?.hover().await?;
+        ui.wait_for_id("spacious").focused(true).await?;
+        ui.press_key(Key::Character("g".into())).await?;
+        let grid = ui.wait_for_id("grid").focused(true).await?;
+        // Even when "g " matches no label, its Space belongs to the search.
+        key(&ui, NamedKey::Space).await?;
+        ui.wait_until_idle(Duration::from_secs(4)).await?;
+        anyhow::ensure!(
+            grid.snapshot().await?.checked == Some(false),
+            "search toggled Grid"
+        );
+        key(&ui, NamedKey::Escape).await?;
+        ui.wait_for_id_absent("grid").await?;
         return check_drag_selection(&ui).await;
     }
     let case = Case::current();

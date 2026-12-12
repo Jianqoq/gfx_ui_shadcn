@@ -1,8 +1,9 @@
 //! Pinned typeahead matching and session boundaries, independent of arrow navigation.
 use super::*;
 pub(super) use crate::typeahead::Typeahead;
-use gfx_ui::input::{Key, ModifiersState, NamedKey};
-use std::time::{Duration, Instant};
+use crate::typeahead::character;
+use gfx_ui::input::{Key, ModifiersState};
+use std::time::Instant;
 impl<T: Clone + PartialEq + 'static> Model<T> {
     pub fn typeahead(&self, key: char) -> anyhow::Result<Option<ElementId>> {
         self.typeahead_at(key, Instant::now())
@@ -41,22 +42,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             Ok(None)
         }
     }
-}
 
-fn character(key: &Key, modifiers: ModifiersState, typing: bool) -> Option<char> {
-    if modifiers.control_key() || modifiers.alt_key() || modifiers.super_key() {
-        return None;
-    }
-    match key {
-        Key::Character(text) if text.encode_utf16().count() == 1 => {
-            let c = text.chars().next()?;
-            (c != ' ' || typing).then_some(c)
-        }
-        Key::Named(NamedKey::Space) if typing => Some(' '),
-        _ => None,
-    }
-}
-impl<T: Clone + PartialEq + 'static> Model<T> {
     pub fn character(&self, key: &Key, modifiers: ModifiersState) -> Option<char> {
         let c = character(key, modifiers, true)?;
         if c != ' ' {
@@ -66,15 +52,13 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         let nodes = self.members();
         self.sync_value_index(&nodes, &state);
         self.sync_typing(&state);
-        let session = self.0.typing.borrow();
-        let typing = !session.buffer.is_empty()
-            && session
-                .last
-                .is_some_and(|last| last.elapsed() < Duration::from_millis(750));
-        character(key, modifiers, typing)
+        self.0
+            .typing
+            .borrow()
+            .active_at(Instant::now())
+            .then_some(c)
     }
-}
-impl<T: Clone + PartialEq + 'static> Model<T> {
+
     pub(super) fn sync_typing(&self, state: &SelectState<T>) {
         self.0
             .typing
@@ -88,6 +72,8 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use gfx_ui::input::NamedKey;
+    use std::time::Duration;
     #[test]
     fn double_letter_labels_and_disabled_labels_preserve_the_source_rapid_cycle_policy() {
         let now = Instant::now();

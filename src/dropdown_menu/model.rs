@@ -1,3 +1,6 @@
+mod navigation;
+pub(super) use navigation::step;
+
 use super::{DropdownMenuState, DropdownMenuStatus, bar::MenubarContext};
 use crate::{
     bindings::Bindings,
@@ -8,16 +11,13 @@ use crate::{
 use gfx_ui::{
     build::BuildContext,
     ids::ElementId,
-    input::{ElementState, Key, KeyInput, ModifiersState, NamedKey},
     interaction::{WindowPointer, component_event::ActivationSource},
-    scene::event_ctx::EventCtx,
     var::StateCell,
 };
 use std::{
     cell::{Cell, RefCell},
     collections::HashMap,
     rc::{Rc, Weak},
-    time::Instant,
 };
 
 #[derive(Clone, Copy)]
@@ -309,23 +309,6 @@ impl Model {
         }
         Ok(())
     }
-    pub fn focus_edge(
-        &self,
-        ctx: &BuildContext,
-        edge: EntryFocus,
-    ) -> anyhow::Result<Option<ElementId>> {
-        if edge == EntryFocus::Popup {
-            return Ok(self.popup.get());
-        }
-        self.refresh(ctx)?;
-        let rows = self.rows.borrow();
-        Ok(match edge {
-            EntryFocus::First => rows.order.first(),
-            EntryFocus::Last => rows.order.last(),
-            EntryFocus::Popup => unreachable!(),
-        }
-        .map(|row| row.id))
-    }
     pub fn open_at(&self, trigger: ElementId, edge: EntryFocus) -> anyhow::Result<bool> {
         if self.dialog.is_open() {
             self.entry.set(Some(edge));
@@ -428,140 +411,5 @@ impl Model {
     pub fn reset_session(&self) {
         self.entry.set(None);
         *self.typeahead.borrow_mut() = Typeahead::default();
-    }
-    pub fn keyboard(
-        &self,
-        e: &mut EventCtx<KeyInput>,
-        modifiers: ModifiersState,
-        active: Option<ElementId>,
-    ) -> anyhow::Result<()> {
-        if e.event.state != ElementState::Pressed
-            || !self.dialog.is_open()
-            || self.disabled.get_val()
-        {
-            return Ok(());
-        }
-        let key = e.event.logical_key.clone();
-        let (enter, leave) = match self.direction.get_val() {
-            Direction::Ltr => (NamedKey::ArrowRight, NamedKey::ArrowLeft),
-            Direction::Rtl => (NamedKey::ArrowLeft, NamedKey::ArrowRight),
-        };
-        if key == Key::Named(leave) && self.parent.borrow().is_some() {
-            self.dialog.request_change(
-                false,
-                DialogChangeReason::ListNavigation,
-                None,
-                Some(ActivationSource::Keyboard),
-            )?;
-            return Ok(());
-        }
-        self.refresh(&e.build_context()?)?;
-        let rows = self.rows.borrow();
-        let index = active.and_then(|id| rows.order.iter().position(|row| row.id == id));
-        if key == Key::Named(enter) {
-            let child = index.and_then(|i| {
-                let row = &rows.order[i];
-                if row.disabled.get_val() {
-                    return None;
-                }
-                Some((row.id, row.child.as_ref()?.clone()))
-            });
-            drop(rows);
-            if let Some((id, child)) = child
-                && let Some(child) = child.model()
-            {
-                child.open_at(id, EntryFocus::First)?;
-                return Ok(());
-            }
-            return self.relay_bar_key(e, &key);
-        }
-        let target = match key {
-            Key::Named(NamedKey::Home) => (!rows.order.is_empty()).then_some(0),
-            Key::Named(NamedKey::End) => rows.order.len().checked_sub(1),
-            Key::Named(NamedKey::ArrowUp) => step(
-                rows.order.len(),
-                index,
-                false,
-                self.behavior.get().loop_focus,
-            ),
-            Key::Named(NamedKey::ArrowDown) => step(
-                rows.order.len(),
-                index,
-                true,
-                self.behavior.get().loop_focus,
-            ),
-            Key::Character(ref text)
-                if !modifiers.control_key() && !modifiers.super_key() && !modifiers.alt_key() =>
-            {
-                let mut chars = text.chars();
-                let Some(c) = chars
-                    .next()
-                    .filter(|c| !c.is_control() && !c.is_whitespace())
-                else {
-                    return Ok(());
-                };
-                if chars.next().is_some() {
-                    return Ok(());
-                }
-                // Unlike Select, disabled Menu rows participate in list navigation and typeahead.
-                let labels: Vec<_> = rows
-                    .order
-                    .iter()
-                    .map(|row| (row.label.clone(), false))
-                    .collect();
-                self.typeahead
-                    .borrow_mut()
-                    .find(&labels, c, index, Instant::now())
-            }
-            _ => None,
-        }
-        .map(|index| rows.order[index].id);
-        drop(rows);
-        if let Some(id) = target {
-            e.request_focus(id);
-        } else if key == Key::Named(leave) {
-            self.relay_bar_key(e, &key)?;
-        }
-        Ok(())
-    }
-
-    fn relay_bar_key(&self, event: &mut EventCtx<KeyInput>, key: &Key) -> anyhow::Result<()> {
-        if self.parent.borrow().is_none()
-            && let Some(bar) = self.bar.borrow().as_ref().and_then(MenubarContext::model)
-            && let Some(trigger) = self.dialog.state()?.trigger.get_val()
-            && let Some(next) = bar.keyboard_target(&event.build_context()?, trigger, key, true)?
-        {
-            event.request_focus(next);
-        }
-        Ok(())
-    }
-}
-
-pub(super) fn step(len: usize, from: Option<usize>, forward: bool, wrap: bool) -> Option<usize> {
-    let last = len.checked_sub(1)?;
-    match (from, forward) {
-        (None, true) => Some(0),
-        (None, false) => Some(last),
-        (Some(i), true) if i < last => Some(i + 1),
-        (Some(i), false) if i > 0 => Some(i - 1),
-        (Some(_), true) if wrap => Some(0),
-        (Some(_), false) if wrap => Some(last),
-        _ => None,
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn navigation_has_explicit_empty_single_and_non_looping_edges() {
-        assert_eq!(step(0, None, true, true), None);
-        assert_eq!(step(3, None, true, false), Some(0));
-        assert_eq!(step(3, None, false, false), Some(2));
-        assert_eq!(step(3, Some(0), false, true), Some(2));
-        assert_eq!(step(3, Some(0), false, false), None);
-        assert_eq!(step(3, Some(2), true, true), Some(0));
-        assert_eq!(step(3, Some(2), true, false), None);
-        assert_eq!(step(1, Some(0), true, true), Some(0));
     }
 }

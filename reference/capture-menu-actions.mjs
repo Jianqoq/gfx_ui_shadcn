@@ -42,6 +42,18 @@ try {
       assert.ok(await at("menu").isVisible())
       const report = {}
       for (const id of ["command","grid","sort","name","date","locked","red","remove","more"]) report[id] = await read(id)
+      const focus = () => page.evaluate(() => document.activeElement?.dataset.testid)
+      await page.keyboard.press("ArrowDown")
+      assert.equal(await focus(), "grid")
+      await page.keyboard.press("ArrowUp")
+      assert.equal(await focus(), "command")
+      await page.keyboard.type("show")
+      assert.equal(await focus(), "grid")
+      await page.keyboard.press("Space")
+      await page.keyboard.type("l")
+      assert.deepEqual(await take(), [])
+      assert.equal(await focus(), "reject")
+      await page.keyboard.type("x")
       await at("grid").hover()
       await page.keyboard.press("Space")
       assert.deepEqual(await take(), ["grid-press"])
@@ -92,7 +104,7 @@ try {
       }
       reports[kind] ??= report
       assert.deepEqual(report, reports[kind])
-      console.log(style, mode, kind, "press order, cancellation, radio selection and submenu passed")
+      console.log(style, mode, kind, "navigation, typeahead, press order, cancellation, radio selection and submenu passed")
     }
     assert.deepEqual(errors, [])
     await page.close()

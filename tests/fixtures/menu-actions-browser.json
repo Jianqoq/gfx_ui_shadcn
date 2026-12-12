@@ -5,8 +5,8 @@
     "upstream/base/context-menu.tsx": "e4359306eb2242681388aa1b3a541de49dce46c375db1593f8d3362f6bb023ca",
     "upstream/base/menubar.tsx": "0abe1b7b30525404044f1bf693e2a31f624260aec61a6d19271ac1c21f9cc26d",
     "reference/menu-actions.html": "d73c4ba24c3a9661c41034a71b1fefa23b45f6049a009f952994796cd168c44b",
-    "reference/menu-actions.tsx": "cc52a77423fdae1e9c181bee8de3ebcedc1e95e3239f75d53519d2114c4712f1",
-    "reference/capture-menu-actions.mjs": "399df77d3c7be61d723f46d78e7a19c561244c07834c7b2e5c042269a6c002a4",
+    "reference/menu-actions.tsx": "36ccc9936c81dcc9fb5026991748ee4afd3ae39efb7417688ead7d3d8c19d2eb",
+    "reference/capture-menu-actions.mjs": "c81c939ed5811eaada970283cc7c2be4b90bb7d7e6371d2c98f6ef293fa76328",
     "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e"
