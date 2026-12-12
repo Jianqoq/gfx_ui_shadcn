@@ -53,6 +53,96 @@ impl Body {
 fn near(a: f32, b: f32) {
     assert!((a - b).abs() < 0.04, "{a} != {b}");
 }
+
+#[test]
+fn header_typography_flows_into_the_retained_title_and_description() {
+    use gfx_ui_shadcn::gfx_ui::{
+        Brush, Color,
+        text::{Family, TextStyle, TextStyleScope, TextWeight},
+        var::State,
+    };
+    use gfx_ui_shadcn::theme::FONT_FAMILY;
+
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        let theme = Theme::default();
+        let mut body = Body::build(ctx).unwrap();
+        theme.provide_text_style(ctx, body.id()).unwrap();
+        body.configure(ctx, &theme).unwrap();
+        let header = State::new(TextStyle::default());
+        ctx.provide_text_style(body.header.id(), &header).unwrap();
+        let title = ctx
+            .text_style_reader(body.title.id(), TextStyleScope::SelfAndAncestors)
+            .unwrap();
+        let description = ctx
+            .text_style_reader(body.description.id(), TextStyleScope::SelfAndAncestors)
+            .unwrap();
+        let red = Color::rgb(153, 27, 27);
+        for custom in [false, true, false] {
+            header.set(if custom {
+                TextStyle {
+                    family: Some(Family::Monospace),
+                    font_size: Some(18.0),
+                    line_height: Some(26.0.into()),
+                    weight: Some(TextWeight::BOLD),
+                    color: Some(Brush::Solid(red)),
+                    ..Default::default()
+                }
+            } else {
+                TextStyle::default()
+            });
+            frames::idle(body.as_mut(), ctx, (520.0, 180.0)).unwrap();
+            for reading in [&title, &description] {
+                reading.prepare(ctx).unwrap();
+                let style = reading.source().get_ref().clone();
+                assert_eq!(
+                    style.family,
+                    Some(if custom {
+                        Family::Monospace
+                    } else {
+                        FONT_FAMILY
+                    })
+                );
+                assert_eq!(style.font_size, Some(if custom { 18.0 } else { 14.0 }));
+                assert_eq!(
+                    style.line_height,
+                    Some(if custom { 26.0.into() } else { 20.0.into() })
+                );
+            }
+            let tokens = theme.tokens.get_val();
+            assert_eq!(title.source().get_ref().weight, Some(TextWeight::MEDIUM));
+            assert_eq!(
+                title.source().get_ref().color,
+                Some(Brush::Solid(if custom { red } else { tokens.foreground }))
+            );
+            assert_eq!(
+                description
+                    .source()
+                    .get_ref()
+                    .weight
+                    .unwrap_or(TextWeight::NORMAL),
+                if custom {
+                    TextWeight::BOLD
+                } else {
+                    TextWeight::NORMAL
+                }
+            );
+            assert_eq!(
+                description.source().get_ref().color,
+                Some(Brush::Solid(tokens.muted_foreground))
+            );
+            assert_eq!(
+                body.title.root.get_font_size(),
+                if custom { 18.0 } else { 14.0 }
+            );
+            assert_eq!(
+                body.description.root.get_line_height(),
+                if custom { 26.0 } else { 20.0 }
+            );
+        }
+    });
+}
+
 #[test]
 fn standalone_native_content_tracks_live_anchor_and_keeps_all_parts_and_child_identity() {
     with_build_context(|ctx| {

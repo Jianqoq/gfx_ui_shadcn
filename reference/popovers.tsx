@@ -11,7 +11,7 @@ export function Popovers({style,theme}) {
  <PopoverTrigger openOnHover={kind.startsWith("hover")} delay={Number(p.get("delay")??300)} closeDelay={Number(p.get("closeDelay")??0)} disabled={kind==="hover-disabled"} data-testid="trigger" style={{position:"absolute",left:100,top:80}} render={<Button variant="outline"/>}>Open popover</PopoverTrigger>
  <PopoverTrigger openOnHover={kind.startsWith("hover")} delay={Number(p.get("delay")??300)} closeDelay={Number(p.get("closeDelay")??0)} disabled={kind==="hover-disabled"} data-testid="second" style={{position:"absolute",left:700,top:560}} render={<Button variant="outline"/>}>Other anchor</PopoverTrigger>
  <PopoverContent data-testid="content" side={(p.get("side")||"bottom") as any} align={(p.get("align")||"center") as any}>
- <PopoverHeader data-testid="header"><PopoverTitle data-testid="title">Dimensions</PopoverTitle><PopoverDescription data-testid="description">Set the dimensions for the layer.</PopoverDescription></PopoverHeader>
+ <PopoverHeader data-testid="header" style={kind==="typography"?{fontSize:18,lineHeight:"26px",fontWeight:700,color:"#991b1b"}:undefined}><PopoverTitle data-testid="title">Dimensions</PopoverTitle><PopoverDescription data-testid="description">Set the dimensions for the layer.</PopoverDescription></PopoverHeader>
  <Button data-testid="action" onClick={()=>setActions(n=>n+1)}>Apply</Button>
  </PopoverContent></Popover>
  <Button data-testid="outside" style={{position:"absolute",left:500,top:80}} onClick={()=>setActions(n=>n+1)}>Outside action</Button>

@@ -562,7 +562,7 @@ component to verified parity.
 | native-select | verified | src/native_select.rs | 26 | 52 |
 | navigation-menu | verified | src/navigation_menu.rs | 11 | 19 |
 | pagination | verified | src/pagination.rs | 5 | 12 |
-| popover | verified | src/popover.rs | 18 | 11 |
+| popover | verified | src/popover.rs | 22 | 19 |
 | progress | verified | src/progress.rs | 102 | 403 |
 | questionnaire | verified | src/questionnaire.rs | 7 | 12 |
 | radio-group | verified | src/radio_group.rs | 12 | 12 |

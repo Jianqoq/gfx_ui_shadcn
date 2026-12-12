@@ -1,9 +1,5 @@
 use crate::{
-    bindings::Bindings,
-    data::Provider,
-    dialog::DialogContext,
-    style::Style,
-    theme::{FONT_FAMILY, Theme},
+    bindings::Bindings, data::Provider, dialog::DialogContext, style::Style, theme::Theme,
 };
 use gfx_ui::{
     Brush,
@@ -48,7 +44,6 @@ impl<W: Widget + StyleExt + 'static> PopoverHeader<W> {
         ctx.provide_default_text_style(
             self.id(),
             TextStyle {
-                family: Some(FONT_FAMILY),
                 font_size: Some(14.0),
                 line_height: Some(20.0.into()),
                 ..Default::default()
@@ -79,31 +74,29 @@ macro_rules! text_part {
                 theme: &Theme,
             ) -> gfx_ui::errors::Result<()> {
                 self.bindings.clear();
-                let tokens = theme.tokens.clone();
-                ctx.provide_default_text_style(
-                    self.id(),
-                    self.bindings
-                        .value([tokens.dependency()], move || TextStyle {
-                            family: Some(FONT_FAMILY),
-                            font_size: Some(14.0),
-                            line_height: Some(20.0.into()),
-                            weight: Some(if $title {
-                                TextWeight::MEDIUM
-                            } else {
-                                TextWeight::NORMAL
-                            }),
-                            color: Some(Brush::Solid(if $title {
-                                tokens.get_val().popover_foreground
-                            } else {
-                                tokens.get_val().muted_foreground
-                            })),
-                            ..Default::default()
-                        }),
-                )?;
+                // Repeating Content's defaults here masks live styles on Header. The
+                // pinned recipes declare only font-medium or text-muted-foreground.
                 if $title {
+                    ctx.provide_default_text_style(
+                        self.id(),
+                        TextStyle {
+                            weight: Some(TextWeight::MEDIUM),
+                            ..Default::default()
+                        },
+                    )?;
                     self.root
                         .semantic_role(SemanticRole::Heading)
                         .semantic_heading_level(std::num::NonZeroUsize::new(2).unwrap());
+                } else {
+                    let tokens = theme.tokens.clone();
+                    ctx.provide_default_text_style(
+                        self.id(),
+                        self.bindings
+                            .value([tokens.dependency()], move || TextStyle {
+                                color: Some(Brush::Solid(tokens.get_val().muted_foreground)),
+                                ..Default::default()
+                            }),
+                    )?;
                 }
                 Ok(())
             }

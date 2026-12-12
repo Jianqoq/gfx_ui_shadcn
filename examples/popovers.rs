@@ -20,6 +20,7 @@ mod capture;
 mod popovers {
     pub mod body;
     pub mod hover;
+    pub mod keyboard;
     pub mod scenario;
 }
 use popovers::body::Body;
@@ -30,6 +31,7 @@ fn env(key: &str, fallback: &str) -> String {
 fn kind() -> &'static str {
     match std::env::var("SHADCN_KIND").as_deref() {
         Ok("controlled") => "controlled",
+        Ok("typography") => "typography",
         Ok("veto") => "veto",
         Ok("modal") => "modal",
         Ok("hover") => "hover",
@@ -133,9 +135,25 @@ impl Scene {
             },
             |content, ctx, context| {
                 content.inner.popup.automation_id("content");
-                content
-                    .body_mut()
-                    .configure(ctx, context, ButtonEvents::default())
+                let body = content.body_mut();
+                body.configure(ctx, context, ButtonEvents::default())?;
+                if kind() == "typography" {
+                    use gfx_ui::{
+                        Brush, Color,
+                        text::{TextStyle, TextWeight},
+                    };
+                    ctx.provide_text_style(
+                        body.header.id(),
+                        TextStyle {
+                            font_size: Some(18.0),
+                            line_height: Some(26.0.into()),
+                            weight: Some(TextWeight::BOLD),
+                            color: Some(Brush::Solid(Color::rgb(153, 27, 27))),
+                            ..Default::default()
+                        },
+                    )?;
+                }
+                Ok(())
             },
         )?;
         let disabled = StateCell::new(kind() == "hover-disabled");
@@ -221,7 +239,9 @@ fn main() -> anyhow::Result<()> {
         );
         window = window.spawn_automation_test(
             1,
-            if kind().starts_with("hover") {
+            if std::env::var_os("SHADCN_POPOVER_KEYBOARD").is_some() {
+                popovers::keyboard::build(kind())
+            } else if kind().starts_with("hover") {
                 popovers::hover::build(prefix, env("SHADCN_HOVER_CASE", kind()))
             } else {
                 popovers::scenario::build(prefix, kind())

@@ -13,7 +13,7 @@ pub(crate) struct Body {
     #[child]
     root: Rect,
     #[child]
-    header: PopoverHeader,
+    pub(crate) header: PopoverHeader,
     #[child]
     title: PopoverTitle,
     #[child]

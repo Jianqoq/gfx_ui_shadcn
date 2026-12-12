@@ -13,7 +13,7 @@ for scene in reference:
     assert events==scene['state']['events'],(style,mode,kind,events,scene['state']['events'])
     assert native['open']==scene['state']['open']
     assert int(native['counter'])==scene['state']['actions']
-    if kind!='default':continue
+    if kind not in ('default', 'typography'):continue
     for phase,key in [('', 'nodes'),('-switched','switched')]:
         actual={node['id']:node for node in json.loads(Path(str(prefix)+phase+'.json').read_text(encoding='utf-8'))}
         for expected in scene[key]:

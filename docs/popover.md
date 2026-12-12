@@ -15,6 +15,12 @@ allow a caller-supplied root and inherit source typography. Title/Description re
 accessible relationships. DialogClose can compose into the shared context; focus trapping and
 isolation for modal/trap-focus Popover follow live Close parts inside Popup, as Base 1.6 does.
 
+Content supplies the surface typography. Header declares the small text size and line height,
+Title sets medium weight, and Description sets the muted foreground. Previously each part
+redeclared the full default font, so a live font or color on Header could not reach its text.
+Each part now sets only the fields in its source recipe. Removing an authored override
+restores the inherited style on the same native text nodes.
+
 The active trigger exposes `data-popup-open`. A press that takes over a hover-open
 popup also sets `data-pressed` even when expansion stays true. The
 [action attribute binding](dialog.md#action-attributes) observes the accepted
@@ -63,6 +69,21 @@ gates input and accessibility while unpositioned or clipped, while the caller's 
 and child measurement remain intact.
 
 ## Input and focus
+
+For a Popover without a focus trap, the active trigger and the portaled panel form one
+keyboard sequence. Shift+Tab from the first action returns to the active trigger with the
+panel open. Tab enters it again. Escape closes it from either side. Tab past the last
+action closes it and leaves focus on the following control, even if that is another trigger.
+A pointer press on another trigger still switches the existing panel.
+
+Previously dismissal followed the physical popup boundary alone. That closed the panel
+one step early on reverse Tab, and missed a later exit from the trigger itself. The native
+trigger now observes a committed focus transfer only while the popup accepts focus-out.
+It uses the destination's focus origin so pointer and keyboard transfers remain distinct.
+When Shift+Tab leaves the trigger, Base's leading focus guard and focus manager both
+propose `focus-out`. An application can veto both. A replacement opening invalidates
+the pending notification, including when a controlled value changes twice in one callback.
+The observer adds no tab stops and does no work on animation or layout frames.
 
 Nonmodal outside mouse dismissal waits for a matching full click, as the pinned source's
 intentional mouse policy does. A focusable outside button first produces focus-out; if vetoed,
@@ -118,16 +139,22 @@ replacement. A failed timer arm never leaves a phantom reservation.
   invalid/overflow cases. src/dialog/model.rs exercises actual Close registration/removal.
 - reference/popovers.tsx imports the actual pinned installed source. Browser and native scenarios
   verify matching default, controlled, veto and modal behavior, with complete event sequences.
-- Four native and four browser screenshots cover Nova/Vega and Light/Dark. The two anchor states
-  contain 64 comparable boxes: sizes differ by less than 0.04px, raw translation by at most
-  0.004883px after sharing source-matched DPR fitting. Both browser and native translation use
-  current device units; fractional content dimensions remain unchanged. No fixture-specific offset exists.
+- The three focus traces replay 28 keyboard and pointer steps, including a switch to a
+  different trigger after Shift+Tab. Each step checks the active control, popup presence
+  and open-change proposals. The controlled regression also reopens during a close callback.
+- Eight native and eight browser screenshots cover Nova/Vega and Light/Dark with default
+  and customized headers. Both anchors give 128 comparable boxes. Maximum translation
+  difference is 0.004883px, with matching line breaks for the 18px text and 26px line height.
+  Glyph antialiasing can differ at the edges. See the [native example](screenshots/native-popovers-nova-light-typography.png)
+  and [browser example](screenshots/browser-popovers-nova-light-typography.png).
 - Nineteen baseline DX12 windows exercise Popover and regress Dialog, Sheet and AlertDialog.
 - An independent oracle invokes the actual pinned Base safePolygon for 2,520 cursor paths;
   the Rust test compares every Keep/Wait/Close decision rather than reimplementing its expectation.
 - Nine additional native and browser cases compare open-change reasons, completion events,
   focus, activation counts and final visibility: rest/corridor, close delay, quick/patient clicks,
   trigger switching/Escape, controlled state, close veto, disabled triggers and modal hover.
+  The modal and veto checks wait for the dismissal proposal and settled state. A fixed
+  160ms sleep could sample a pending native exit during a concurrent Release build.
 - Two [Windows DX12 and Chromium captures](screenshots/popover-clipping/evidence.json)
   cover seven states and 20 rectangles, with a maximum difference of 0.015px. They check partial
   clipping, clipping by an ancestor or viewport, restoration, and a default-open popup whose
@@ -137,8 +164,13 @@ replacement. A failed timer arm never leaves a phantom reservation.
   The late popup is initially invisible and remains interactive before its anchor mounts.
 
 Reproduce with release tests, node reference/capture-popovers.mjs, the popovers example with
-SHADCN_CAPTURE=1 in all style/mode combinations plus SHADCN_KIND=controlled/veto/modal, and
-python tools/compare_popovers.py. Hover evidence uses node reference/capture-popover-hover.mjs,
+SHADCN_CAPTURE=1 and SHADCN_KIND=default/typography in all style/mode combinations plus
+SHADCN_KIND=controlled/veto/modal in Nova light, and python tools/compare_popovers.py.
+For keyboard replay, run the same example with SHADCN_CAPTURE=1,
+SHADCN_POPOVER_KEYBOARD=1 and SHADCN_KIND=default/modal/veto. The example reads the browser
+trace and checks focus, popup presence and the sequence of callbacks after every action.
+Unset SHADCN_POPOVER_KEYBOARD for the other scenarios.
+Hover evidence uses node reference/capture-popover-hover.mjs,
 SHADCN_KIND=hover/hover-controlled/hover-veto/hover-disabled/hover-modal with SHADCN_HOVER_CASE,
 SHADCN_HOVER_DELAY and SHADCN_HOVER_CLOSE_DELAY, then python tools/compare_popover_hover.py.
 For clipping, run `node reference/capture-popover-clipping.mjs` and pass the Release

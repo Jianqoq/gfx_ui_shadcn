@@ -444,6 +444,16 @@ impl<P: Clone + 'static> Model<P> {
             {
                 Some(DialogChangeReason::OutsidePress)
             }
+            // The portal is projected after its trigger. Shift+Tab back to that trigger
+            // stays inside Base's Popover, even though it left the physical popup subtree.
+            DismissSource::FocusOut {
+                origin: FocusOrigin::KeyboardNavigation { reverse: true },
+            } if self.0.kind.get() == super::PopupKind::Popover
+                && focused.is_some()
+                && focused == self.0.state.borrow().trigger.get_val() =>
+            {
+                None
+            }
             DismissSource::FocusOut { origin }
                 if !self.pointer_dismissal_disabled()
                     && (matches!(

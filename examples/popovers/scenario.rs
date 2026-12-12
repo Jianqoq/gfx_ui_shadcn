@@ -6,7 +6,7 @@ use gfx_ui_shadcn::gfx_ui::{
     semantics::AutomationSnapshot,
 };
 use popup_trigger::assert_trigger;
-fn value<'a>(snapshot: &'a AutomationSnapshot, id: &'a str) -> Option<&'a str> {
+pub(super) fn value<'a>(snapshot: &'a AutomationSnapshot, id: &'a str) -> Option<&'a str> {
     snapshot
         .unique_node_by_automation_id(id)
         .and_then(|n| match &n.value {
@@ -31,7 +31,11 @@ pub fn build(prefix: String, kind: &'static str) -> AutomationScenario {
    // including when its modal setting consumes an outside click.
    assert_trigger(&first, "trigger", Some("content"));
    assert_trigger(&first, "second", None);
-   std::fs::write(format!("{prefix}.json"),serde_json::to_string_pretty(&super::super::capture::metrics(&first))?)?;ui.screenshot_full().await?.save(format!("{prefix}.png"))?;
+   std::fs::write(format!("{prefix}.json"),serde_json::to_string_pretty(&super::super::capture::metrics(&first))?)?;
+   // Match the browser's pointer position so the trigger isn't captured mid-hover.
+   ui.move_mouse((950.0,700.0)).await?;
+   ui.wait_until_idle(std::time::Duration::from_secs(3)).await?;
+   ui.screenshot_full().await?.save(format!("{prefix}.png"))?;
    if kind=="modal" {ui.mouse_down_at((550.0,96.0),MouseButton::Left).await?;ui.mouse_up_at((550.0,96.0),MouseButton::Left).await?;ui.wait_for_id("phase").value("closed").await?;ui.wait_for_id("counter").value("0").await?; ui.find_by_id("trigger").await?.click().await?; ui.wait_for_id("phase").value("open").await?; ui.find_by_id("trigger").await?.click().await?; ui.wait_for_id("phase").value("closed").await?;}
    else {
     ui.find_by_id("outside").await?.click().await?;ui.wait_for_id("counter").value("1").await?;

@@ -19,6 +19,12 @@ impl<P: Clone + 'static> HoverLink<P> {
         active.then_some(model)
     }
 
+    pub(in crate::dialog) fn active_trigger_model(&self) -> Option<Model<P>> {
+        let model = self.active_model()?;
+        let current = model.0.triggers.borrow().get(&self.id)?.lease;
+        (current == self.lease).then_some(model)
+    }
+
     pub(crate) fn is_active_reference(&self) -> bool {
         self.active_model().is_some()
     }

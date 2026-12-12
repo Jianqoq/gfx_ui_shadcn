@@ -27,6 +27,7 @@ pub struct PopoverTrigger<W: DialogAction = DialogButton, P: Clone + 'static = (
     link: Rc<RefCell<Option<crate::dialog::HoverLink<P>>>>,
     enter_scope: HandlerScope,
     leave_scope: HandlerScope,
+    blur_scope: HandlerScope,
 }
 fn build<W: DialogAction, P: Clone + 'static>(
     ctx: &mut BuildContext,
@@ -45,6 +46,7 @@ fn build<W: DialogAction, P: Clone + 'static>(
         link,
         enter_scope: HandlerScope::default(),
         leave_scope: HandlerScope::default(),
+        blur_scope: HandlerScope::default(),
     }))
 }
 fn before<W: DialogAction, P: Clone + 'static>(
@@ -53,7 +55,7 @@ fn before<W: DialogAction, P: Clone + 'static>(
     parent_visible: bool,
 ) -> gfx_ui::errors::Result<bool> {
     let visible = value.inner.before_compute_layout(ctx, parent_visible)?;
-    value.ensure_hover_handlers(ctx);
+    value.ensure_handlers(ctx)?;
     value.visible = visible;
     if !visible {
         batch(|| {
@@ -128,7 +130,7 @@ impl<A, P> PopoverTriggerProps<'_, A, P> {
     }
 }
 impl<W: DialogAction, P: Clone + 'static> PopoverTrigger<W, P> {
-    fn ensure_hover_handlers(&mut self, ctx: &mut BuildContext) {
+    fn ensure_handlers(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         if !self.enter_scope.is_alive() {
             let current = self.link.clone();
             self.inner.root.on_hovered(ctx, move |e| {
@@ -151,6 +153,17 @@ impl<W: DialogAction, P: Clone + 'static> PopoverTrigger<W, P> {
             });
             self.leave_scope = ctx.hovered_out_scope(self.id());
         }
+        if !self.blur_scope.is_alive() {
+            let current = self.link.clone();
+            self.blur_scope = ctx.observe_blurred(self.id(), move |event| {
+                let link = current.borrow().clone();
+                if let Some(link) = link {
+                    link.trigger_blurred(event)?;
+                }
+                Ok(())
+            })?;
+        }
+        Ok(())
     }
     pub fn configure<'a>(
         self: &mut Box<Self>,
@@ -181,8 +194,7 @@ impl<W: DialogAction, P: Clone + 'static> PopoverTrigger<W, P> {
         self.bindings.on_retire(move || {
             slot.borrow_mut().take();
         });
-        self.ensure_hover_handlers(ctx);
-        Ok(())
+        self.ensure_handlers(ctx)
     }
 }
 

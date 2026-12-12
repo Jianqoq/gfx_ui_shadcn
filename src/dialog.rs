@@ -42,6 +42,7 @@ pub use action::{DialogActionEvents, DialogButton, DialogButtonProps, DialogClos
 pub use trigger::DialogTrigger;
 
 mod dismiss;
+mod popover_focus;
 
 mod hover;
 pub(crate) use hover::HoverLink;
