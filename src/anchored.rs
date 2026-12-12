@@ -16,6 +16,14 @@ pub struct AnchorRect {
     pub width: f64,
     pub height: f64,
 }
+/// Base Menu and Select keep an opening release within two CSS pixels of the anchor.
+pub(crate) fn near_trigger(bounds: Option<AnchorRect>, position: (f32, f32)) -> bool {
+    bounds.is_some_and(|b| {
+        let (x, y) = (f64::from(position.0), f64::from(position.1));
+        x >= b.x - 2. && x <= b.x + b.width + 2. && y >= b.y - 2. && y <= b.y + b.height + 2.
+    })
+}
+
 impl AnchorRect {
     /// Base's size middleware rounds both physical edges, not the width in isolation.
     pub(crate) fn device_size(self, scale: f32) -> (f64, f64) {

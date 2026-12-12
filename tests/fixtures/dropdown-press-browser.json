@@ -1,0 +1,66 @@
+{
+  "browser": "158.0.8127.108",
+  "sources": {
+    "upstream/base/dropdown-menu.tsx": "18c1829679694a9b9850afcabf1158a80ec3624fb5e03d0d4b13339b729e0503",
+    "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
+    "reference/dropdown-menu.html": "aa3dd3257deee2c0458775803b7ddd07293a4f1a55f03ba557098456267cfab4",
+    "reference/dropdown-menu.tsx": "6701f73e361aded87c899190430e1f524614faa9500b2ee6b97a3fb30274f401",
+    "reference/capture-dropdown-press.mjs": "a001d2713aee0932c910ee26dfe6a3c7515bc4858390f721d039cdec4fccabff",
+    "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
+    "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
+    "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e"
+  },
+  "samples": {
+    "trigger": {
+      "open": true,
+      "events": []
+    },
+    "toggle": {
+      "open": false,
+      "events": [
+        "root:false:trigger-press"
+      ]
+    },
+    "quick": {
+      "open": true,
+      "events": []
+    },
+    "grid": {
+      "open": true,
+      "events": [
+        "grid:false"
+      ]
+    },
+    "alphabetical": {
+      "open": true,
+      "events": [
+        "order:alphabetical"
+      ]
+    },
+    "disabled": {
+      "open": true,
+      "events": []
+    },
+    "group-label": {
+      "open": true,
+      "events": []
+    },
+    "copy": {
+      "open": false,
+      "events": [
+        "copy",
+        "root:false:item-press"
+      ]
+    },
+    "near": {
+      "open": true,
+      "events": []
+    },
+    "outside": {
+      "open": false,
+      "events": [
+        "root:false:cancel-open"
+      ]
+    }
+  }
+}

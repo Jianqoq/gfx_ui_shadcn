@@ -151,6 +151,9 @@ async fn exercise(
 }
 
 pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
+    if std::env::var_os("SHADCN_DROPDOWN_PRESS").is_some() {
+        return super::press::run(ui).await;
+    }
     if super::actions::enabled() {
         return super::actions::run(ui).await;
     }

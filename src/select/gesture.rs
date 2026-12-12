@@ -74,14 +74,5 @@ impl Gesture {
         None
     }
 }
-pub(super) fn near_trigger(
-    bounds: Option<crate::anchored::AnchorRect>,
-    position: (f32, f32),
-) -> bool {
-    bounds.is_some_and(|b| {
-        let (x, y) = (f64::from(position.0), f64::from(position.1));
-        x >= b.x - 2. && x <= b.x + b.width + 2. && y >= b.y - 2. && y <= b.y + b.height + 2.
-    })
-}
 #[cfg(test)]
 mod tests;

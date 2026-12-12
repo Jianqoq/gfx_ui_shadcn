@@ -230,6 +230,9 @@ impl DropdownMenu {
             + 'static,
     {
         let model = self.context().validate(ctx)?;
+        if matches!(owner, MenuOwner::Dropdown) {
+            model.bind_press(ctx, self.id())?;
+        }
         let parent = match owner {
             MenuOwner::Submenu(parent) => Some(parent),
             _ => None,

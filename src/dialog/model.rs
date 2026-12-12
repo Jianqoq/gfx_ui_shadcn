@@ -166,6 +166,26 @@ impl<P: Clone + 'static> DialogContext<P> {
     ) -> anyhow::Result<bool> {
         self.model()?.request(open, reason, trigger, None, source)
     }
+    pub(crate) fn press_trigger(
+        &self,
+        id: ElementId,
+        source: ActivationSource,
+        device: PointerDevice,
+    ) -> anyhow::Result<bool> {
+        self.model()?.trigger(id, source, Some(device))
+    }
+    pub(crate) fn active_trigger_bounds(
+        &self,
+        id: ElementId,
+    ) -> Option<crate::anchored::AnchorRect> {
+        let model = self.model().ok()?;
+        if !model.effective_open() || model.state().trigger.get_val() != Some(id) {
+            return None;
+        }
+        let entries = model.0.triggers.borrow();
+        let trigger = entries.get(&id).filter(|entry| !entry.disabled.get_val())?;
+        trigger.geometry.as_ref()?.get_val()
+    }
     pub(crate) fn set_instant_source(&self, source: Option<StateCell<bool>>) -> anyhow::Result<()> {
         self.model()?.0.lifecycle.instant_source.replace(source);
         Ok(())

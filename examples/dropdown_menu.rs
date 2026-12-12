@@ -3,6 +3,8 @@
 mod actions;
 #[path = "dropdown_menu/capture.rs"]
 mod capture;
+#[path = "dropdown_menu/press.rs"]
+mod press;
 #[path = "dropdown_menu/scene.rs"]
 mod scene;
 

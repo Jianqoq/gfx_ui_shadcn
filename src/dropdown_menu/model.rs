@@ -1,5 +1,7 @@
 mod navigation;
+mod press;
 pub(super) use navigation::step;
+pub(super) use press::Release;
 
 use super::{DropdownMenuState, DropdownMenuStatus, bar::MenubarContext};
 use crate::{
@@ -9,9 +11,7 @@ use crate::{
     typeahead::Typeahead,
 };
 use gfx_ui::{
-    build::BuildContext,
-    ids::ElementId,
-    interaction::{WindowPointer, component_event::ActivationSource},
+    build::BuildContext, ids::ElementId, interaction::component_event::ActivationSource,
     var::StateCell,
 };
 use std::{
@@ -107,6 +107,7 @@ pub(super) struct Model {
     pub popup: Cell<Option<ElementId>>,
     rows: RefCell<Collection>,
     typeahead: RefCell<Typeahead>,
+    press: press::OpeningPress,
 }
 /// Handle to a single window-owned menu. It does not keep a removed menu alive.
 #[derive(Clone)]
@@ -258,6 +259,7 @@ impl Model {
             popup: Cell::new(None),
             rows: RefCell::default(),
             typeahead: RefCell::default(),
+            press: press::OpeningPress::default(),
         })
     }
     fn context_trigger_enabled(&self) -> bool {
@@ -387,28 +389,11 @@ impl Model {
         }
         Ok(())
     }
-    pub fn release_row(&self, pointer: WindowPointer<'_>) -> Option<ElementId> {
-        if !self.dialog.is_open() || self.disabled.get_val() {
-            return None;
-        }
-        if let Some(child) = self.active_child()
-            && let Some(row) = child.release_row(pointer)
-        {
-            return Some(row);
-        }
-        self.rows
-            .borrow()
-            .entries
-            .values()
-            // The pinned Menu treats checkboxes and radios as ordinary release
-            // targets. Only submenu triggers have their own opening gesture.
-            .find(|row| row.child.is_none() && !row.disabled.get_val() && pointer.is_within(row.id))
-            .map(|row| row.id)
-    }
     pub fn is_row(&self, id: ElementId) -> bool {
         self.rows.borrow().entries.contains_key(&id)
     }
     pub fn reset_session(&self) {
+        self.press.clear();
         self.entry.set(None);
         *self.typeahead.borrow_mut() = Typeahead::default();
     }

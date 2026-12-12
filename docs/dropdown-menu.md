@@ -25,6 +25,37 @@ DropdownMenuPortal is also available for explicitly portaled native composition.
 Checkbox and typed radio selections can be controlled by application state. The ordinary row
 closes by default. Checkbox and radio rows remain open unless `close_on_click` is set.
 
+### Press and drag
+
+The pinned Base UI trigger toggles on primary mouse down. Waiting for the
+ordinary Button click kept the popup closed until release and prevented drag
+selection. A mouse or pen now proposes `TriggerPress` on press. Touch, keyboard
+and accessibility activation retain the Button activation route.
+
+Use `DropdownMenuEvents::new` and `event.cancel()` to veto an open or close
+proposal. A trigger's authored click handler still runs when the click reaches
+that trigger. It cannot undo an earlier press, and release never retries a
+vetoed press. Rebinding the trigger retires its old press and arrow handlers.
+
+Only an accepted opening with a live active trigger observes the release. After
+200 ms, releasing on a command, checkbox or radio item sends a click through
+that row's actual handlers, including in a nested popup. The row keeps its
+normal close policy. Earlier releases over items, empty popup space, disabled
+rows and the two-pixel trigger margin leave the menu open. Releasing outside
+the hierarchy proposes `CancelOpen`. Closing or canceling clears the gesture.
+
+Run `node reference/capture-dropdown-press.mjs` to refresh the browser evidence.
+Run the Release DX12 `dropdown_menu` example with `SHADCN_CAPTURE=1` and
+`SHADCN_DROPDOWN_PRESS=1` from the crate root to replay it and check the veto
+and child command cases.
+
+The [browser fixture](../tests/fixtures/dropdown-press-browser.json) records ten
+release and toggle outcomes shared across twelve profiles. The
+[Windows replay](../examples/dropdown_menu/press.rs) checks the expanded state
+and event order in each profile. Nova and Vega each cover light and dark,
+with modal menus in both directions and nonmodal menus in LTR. The pen route
+has a unit test. Hardware pen input was outside this comparison.
+
 ### Row activation and selection
 
 Dropdown Menu, Context Menu and Menubar use the same native row action. Reconfiguring

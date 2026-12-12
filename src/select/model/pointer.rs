@@ -1,6 +1,6 @@
 //! Resolve Select mouse gestures from physical window transitions across Trigger and Popup.
 use super::*;
-use crate::select::gesture::{ReleasedItem, near_trigger};
+use crate::{anchored::near_trigger, select::gesture::ReleasedItem};
 use gfx_ui::{
     build::FrameCallbackTrigger,
     input::MouseButton,

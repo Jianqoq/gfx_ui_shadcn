@@ -1,4 +1,22 @@
 use super::*;
+
+#[test]
+fn the_two_pixel_boundary_is_inclusive_on_all_edges() {
+    let b = Some(crate::anchored::AnchorRect {
+        x: 10.,
+        y: 20.,
+        width: 100.,
+        height: 32.,
+    });
+    for point in [(8., 18.), (112., 54.), (8., 54.), (112., 18.)] {
+        assert!(near_trigger(b, point));
+    }
+    for point in [(7.99, 20.), (112.01, 20.), (10., 17.99), (10., 54.01)] {
+        assert!(!near_trigger(b, point));
+    }
+    assert!(!near_trigger(None, (10., 20.)));
+}
+
 fn zero_arrow(
     a: AnchorRect,
     s: (f64, f64),

@@ -1,7 +1,7 @@
 //! Window-owned navigation and opening policy shared by menubar triggers and menu popups.
 use super::{
     DropdownMenuContext,
-    model::{EntryFocus, Model, step},
+    model::{EntryFocus, Model, Release, step},
 };
 use crate::{
     bindings::Bindings,
@@ -22,7 +22,7 @@ use std::{
     cell::{Cell, RefCell},
     collections::HashMap,
     rc::{Rc, Weak},
-    time::{Duration, Instant},
+    time::Instant,
 };
 
 #[derive(Clone)]
@@ -392,32 +392,17 @@ impl Bar {
         let Some(menu) = self.current_menu() else {
             return Ok(());
         };
-        let pointer = event.pointer();
-        if menu
-            .popup
-            .get()
-            .is_some_and(|popup| pointer.is_within(popup))
-        {
-            if started.elapsed() >= Duration::from_millis(200)
-                && let Some(row) = menu.release_row(pointer)
-            {
-                // Use the live row's real activation path, including its callback and close policy.
+        match menu.release_target(event.pointer(), self.id, trigger_bounds, started.elapsed()) {
+            Release::Keep => {}
+            Release::Activate(row) => {
                 event.request_activation(row);
             }
-            return Ok(());
-        }
-        let near_trigger = trigger_bounds.is_some_and(|rect| {
-            let (x, y) = (f64::from(event.event.x), f64::from(event.event.y));
-            x >= rect.x - 2.0
-                && x <= rect.x + rect.width + 2.0
-                && y >= rect.y - 2.0
-                && y <= rect.y + rect.height + 2.0
-        });
-        if !near_trigger && !pointer.is_within(self.id) {
-            batch(|| {
-                menu.dialog
-                    .request_change(false, DialogChangeReason::CancelOpen, None, None)
-            })?;
+            Release::Cancel => {
+                batch(|| {
+                    menu.dialog
+                        .request_change(false, DialogChangeReason::CancelOpen, None, None)
+                })?;
+            }
         }
         Ok(())
     }

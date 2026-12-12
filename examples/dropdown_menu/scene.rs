@@ -27,9 +27,18 @@ pub(super) fn note(event: impl Into<String>) {
         .push(event.into());
 }
 fn menu_events(part: &'static str) -> DropdownMenuEvents {
+    let veto_first_press =
+        std::cell::Cell::new(part == "root" && std::env::var_os("SHADCN_DROPDOWN_PRESS").is_some());
     DropdownMenuEvents::new(move |open, event| {
+        if open
+            && event.reason == DropdownMenuChangeReason::TriggerPress
+            && veto_first_press.replace(false)
+        {
+            event.cancel();
+        }
         let reason = match event.reason {
             DropdownMenuChangeReason::TriggerPress => "trigger-press",
+            DropdownMenuChangeReason::CancelOpen => "cancel-open",
             DropdownMenuChangeReason::TriggerHover => "trigger-hover",
             DropdownMenuChangeReason::ListNavigation => "list-navigation",
             DropdownMenuChangeReason::ItemPress => "item-press",
