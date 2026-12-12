@@ -10,8 +10,11 @@ Vega is a separate visual style, not a synonym for Base UI or the current offici
 ## Status
 
 All 64 components in the pinned Base UI registry have native implementations and Windows desktop
-acceptance evidence. See [parity](docs/parity.md) for the review scope and documented platform
-differences.
+acceptance evidence. The [registry inventory](docs/parity.md) tracks the 387 public exports.
+Each component's acceptance record lists the tested interactions and visual comparisons.
+New interaction cases can uncover gaps after acceptance. For example, opening a menu with a
+click and [dragging to a command before releasing](docs/dropdown-menu.md#press-and-drag) need
+separate checks. Touch, other platforms and pixel-level differences are documented per component.
 
 ## Install component source
 
@@ -69,9 +72,9 @@ Enter-only activation and non-navigable placeholders. Typography remains inherit
 [native prose](docs/prose.md) for actual browser/native evidence and remaining composition gaps.
 
 
-[Card composition](docs/card.md) now uses seven independent native parts, arbitrary retained
-children and actual structural inheritance. Run `examples/cards.rs` for the native light/dark
-acceptance scene. Card and the full port remain in progress; the new scene is not an App migration.
+[Card](docs/card.md#windows-acceptance) covers seven independent parts in both sizes,
+including retained children, media edges, form controls and portal boundaries.
+Run `examples/cards.rs` for the native light and dark scenes.
 
 Empty's six independent native parts and honest default-font/layout evidence: [Empty](docs/empty.md).
 
@@ -130,18 +133,15 @@ Native HTML select selectedness, native parts and explicit remaining fidelity ga
 
 Native typed Scroll Area, overlay ScrollBar parts and actual browser/native acceptance: [Scroll Area](docs/scroll-area.md).
 
-[Marker](docs/marker.md) has three native composable parts and its variant recipe, including true
-generated separator boxes, inherited content typography and direct-child link styling. Its actual
-Nova/Vega light/dark geometry and pointer/Space acceptance is recorded; full parity remains open.
+[Marker](docs/marker.md) includes three composable parts and a variant recipe. Its Nova and
+Vega comparisons cover generated separators, text and link styling, and pointer and Space input.
 
-[Combobox](docs/combobox.md) now has native counterparts for all sixteen pinned exports,
-including standalone Trigger, retained chip rows, collections and weak geometry references.
-The Trigger has actual Source/native focus, keyboard, callback and layout acceptance; full
-component parity, forms, unrestricted composition, motion and platform assistive actions remain open.
+[Combobox](docs/combobox.md#windows-desktop-acceptance) has native counterparts for all sixteen
+pinned exports. Windows checks cover single selection, chips, grid navigation, popup focus
+and accessibility through UI Automation.
 
-
-[Attachment](docs/attachment.md) has all nine independent native parts and a Source/native
-layout and activation acceptance scene. Dashed idle borders, title shimmer and scroll snap/fade
-remain unverified implementation work; Attachment and the full port remain in progress.
+[Attachment](docs/attachment.md#current-windows-desktop-acceptance) covers all nine native
+parts, including dashed idle borders, title shimmer, scroll snapping and edge fades.
+The comparison records the remaining differences in corner and text rendering.
 
 [Calendar](docs/calendar.md) covers native date selection, month navigation and browser comparison.
