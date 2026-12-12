@@ -5,15 +5,17 @@
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
     "reference/node_modules/@base-ui/react/combobox/item/ComboboxItem.mjs": "d45f8385702808e036f38d6ea4c3b598a9385fc7f57987fc74954cdb5b26162a",
+    "reference/node_modules/@base-ui/react/combobox/input/ComboboxInput.mjs": "0ed409de5e8b2c128e0f26df0fb40e0019aa278b33c181acbfe42456d3df42cc",
     "reference/combobox-item.html": "69c984eda9e6df0d529233d23a2fabb55ffeae94b14b82860f545f3df1ce640a",
     "reference/combobox-item.tsx": "ed69b0cc97e391cf38edeaf3c1cca882e1db2c32d8efc3e225c04755a4a631e6",
-    "reference/capture-combobox-item.mjs": "55fc3d7e0d26dce968a384093ab2f0ad968eec4895c927860a8e33475bfc9a35",
+    "reference/capture-combobox-item.mjs": "b6f29c3b5839eb0178ff6811c7d2f5f20c11be06df9b4f434b6a2c1f8290b97c",
     "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32"
   },
   "reports": [
     {
       "style": "nova",
       "mode": "light",
+      "method": "pointer",
       "opened": {
         "open": true,
         "focused": true,
@@ -42,7 +44,107 @@
           ]
         }
       },
-      "hovered": {
+      "highlighted": {
+        "open": true,
+        "focused": true,
+        "value": "",
+        "calls": 0,
+        "active": true,
+        "role": "option",
+        "tag": "SECTION",
+        "state": {
+          "disabled": false,
+          "selected": false,
+          "highlighted": true
+        },
+        "geometry": {
+          "row": [
+            29,
+            66,
+            250,
+            36
+          ],
+          "mark": [
+            204,
+            8,
+            6,
+            4
+          ]
+        }
+      },
+      "vetoed": {
+        "open": true,
+        "focused": true,
+        "value": "",
+        "calls": 1,
+        "active": true,
+        "role": "option",
+        "tag": "SECTION",
+        "state": {
+          "disabled": false,
+          "selected": false,
+          "highlighted": true
+        },
+        "geometry": {
+          "row": [
+            29,
+            66,
+            250,
+            36
+          ],
+          "mark": [
+            204,
+            8,
+            6,
+            4
+          ]
+        }
+      },
+      "committed": {
+        "open": false,
+        "focused": true,
+        "value": "Apple",
+        "calls": 2,
+        "active": false,
+        "role": null,
+        "tag": null,
+        "state": null,
+        "geometry": null
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "light",
+      "method": "keyboard",
+      "opened": {
+        "open": true,
+        "focused": true,
+        "value": "",
+        "calls": 0,
+        "active": false,
+        "role": "option",
+        "tag": "SECTION",
+        "state": {
+          "disabled": false,
+          "selected": false,
+          "highlighted": false
+        },
+        "geometry": {
+          "row": [
+            29,
+            66,
+            250,
+            36
+          ],
+          "mark": [
+            204,
+            8,
+            6,
+            4
+          ]
+        }
+      },
+      "highlighted": {
         "open": true,
         "focused": true,
         "value": "",
@@ -113,6 +215,7 @@
     {
       "style": "nova",
       "mode": "dark",
+      "method": "pointer",
       "opened": {
         "open": true,
         "focused": true,
@@ -141,7 +244,107 @@
           ]
         }
       },
-      "hovered": {
+      "highlighted": {
+        "open": true,
+        "focused": true,
+        "value": "",
+        "calls": 0,
+        "active": true,
+        "role": "option",
+        "tag": "SECTION",
+        "state": {
+          "disabled": false,
+          "selected": false,
+          "highlighted": true
+        },
+        "geometry": {
+          "row": [
+            29,
+            66,
+            250,
+            36
+          ],
+          "mark": [
+            204,
+            8,
+            6,
+            4
+          ]
+        }
+      },
+      "vetoed": {
+        "open": true,
+        "focused": true,
+        "value": "",
+        "calls": 1,
+        "active": true,
+        "role": "option",
+        "tag": "SECTION",
+        "state": {
+          "disabled": false,
+          "selected": false,
+          "highlighted": true
+        },
+        "geometry": {
+          "row": [
+            29,
+            66,
+            250,
+            36
+          ],
+          "mark": [
+            204,
+            8,
+            6,
+            4
+          ]
+        }
+      },
+      "committed": {
+        "open": false,
+        "focused": true,
+        "value": "Apple",
+        "calls": 2,
+        "active": false,
+        "role": null,
+        "tag": null,
+        "state": null,
+        "geometry": null
+      }
+    },
+    {
+      "style": "nova",
+      "mode": "dark",
+      "method": "keyboard",
+      "opened": {
+        "open": true,
+        "focused": true,
+        "value": "",
+        "calls": 0,
+        "active": false,
+        "role": "option",
+        "tag": "SECTION",
+        "state": {
+          "disabled": false,
+          "selected": false,
+          "highlighted": false
+        },
+        "geometry": {
+          "row": [
+            29,
+            66,
+            250,
+            36
+          ],
+          "mark": [
+            204,
+            8,
+            6,
+            4
+          ]
+        }
+      },
+      "highlighted": {
         "open": true,
         "focused": true,
         "value": "",
@@ -212,6 +415,7 @@
     {
       "style": "vega",
       "mode": "light",
+      "method": "pointer",
       "opened": {
         "open": true,
         "focused": true,
@@ -240,7 +444,107 @@
           ]
         }
       },
-      "hovered": {
+      "highlighted": {
+        "open": true,
+        "focused": true,
+        "value": "",
+        "calls": 0,
+        "active": true,
+        "role": "option",
+        "tag": "SECTION",
+        "state": {
+          "disabled": false,
+          "selected": false,
+          "highlighted": true
+        },
+        "geometry": {
+          "row": [
+            29,
+            70,
+            250,
+            36
+          ],
+          "mark": [
+            204,
+            8,
+            6,
+            4
+          ]
+        }
+      },
+      "vetoed": {
+        "open": true,
+        "focused": true,
+        "value": "",
+        "calls": 1,
+        "active": true,
+        "role": "option",
+        "tag": "SECTION",
+        "state": {
+          "disabled": false,
+          "selected": false,
+          "highlighted": true
+        },
+        "geometry": {
+          "row": [
+            29,
+            70,
+            250,
+            36
+          ],
+          "mark": [
+            204,
+            8,
+            6,
+            4
+          ]
+        }
+      },
+      "committed": {
+        "open": false,
+        "focused": true,
+        "value": "Apple",
+        "calls": 2,
+        "active": false,
+        "role": null,
+        "tag": null,
+        "state": null,
+        "geometry": null
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "light",
+      "method": "keyboard",
+      "opened": {
+        "open": true,
+        "focused": true,
+        "value": "",
+        "calls": 0,
+        "active": false,
+        "role": "option",
+        "tag": "SECTION",
+        "state": {
+          "disabled": false,
+          "selected": false,
+          "highlighted": false
+        },
+        "geometry": {
+          "row": [
+            29,
+            70,
+            250,
+            36
+          ],
+          "mark": [
+            204,
+            8,
+            6,
+            4
+          ]
+        }
+      },
+      "highlighted": {
         "open": true,
         "focused": true,
         "value": "",
@@ -311,6 +615,7 @@
     {
       "style": "vega",
       "mode": "dark",
+      "method": "pointer",
       "opened": {
         "open": true,
         "focused": true,
@@ -339,7 +644,107 @@
           ]
         }
       },
-      "hovered": {
+      "highlighted": {
+        "open": true,
+        "focused": true,
+        "value": "",
+        "calls": 0,
+        "active": true,
+        "role": "option",
+        "tag": "SECTION",
+        "state": {
+          "disabled": false,
+          "selected": false,
+          "highlighted": true
+        },
+        "geometry": {
+          "row": [
+            29,
+            70,
+            250,
+            36
+          ],
+          "mark": [
+            204,
+            8,
+            6,
+            4
+          ]
+        }
+      },
+      "vetoed": {
+        "open": true,
+        "focused": true,
+        "value": "",
+        "calls": 1,
+        "active": true,
+        "role": "option",
+        "tag": "SECTION",
+        "state": {
+          "disabled": false,
+          "selected": false,
+          "highlighted": true
+        },
+        "geometry": {
+          "row": [
+            29,
+            70,
+            250,
+            36
+          ],
+          "mark": [
+            204,
+            8,
+            6,
+            4
+          ]
+        }
+      },
+      "committed": {
+        "open": false,
+        "focused": true,
+        "value": "Apple",
+        "calls": 2,
+        "active": false,
+        "role": null,
+        "tag": null,
+        "state": null,
+        "geometry": null
+      }
+    },
+    {
+      "style": "vega",
+      "mode": "dark",
+      "method": "keyboard",
+      "opened": {
+        "open": true,
+        "focused": true,
+        "value": "",
+        "calls": 0,
+        "active": false,
+        "role": "option",
+        "tag": "SECTION",
+        "state": {
+          "disabled": false,
+          "selected": false,
+          "highlighted": false
+        },
+        "geometry": {
+          "row": [
+            29,
+            70,
+            250,
+            36
+          ],
+          "mark": [
+            204,
+            8,
+            6,
+            4
+          ]
+        }
+      },
+      "highlighted": {
         "open": true,
         "focused": true,
         "value": "",

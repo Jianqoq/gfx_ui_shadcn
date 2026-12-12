@@ -109,6 +109,7 @@ pub(super) struct Inner<T: Clone + PartialEq + 'static> {
     form_focus: Cell<Option<ElementId>>,
     pending_navigation: Cell<Option<bool>>,
     pending_enter: Cell<Option<keyboard::PendingEnter>>,
+    keyboard_confirmation: RefCell<Option<keyboard::Confirmation<T>>>,
     pending_autofill: RefCell<Option<autofill::Request>>,
     pending_reveal: Cell<Option<ElementId>>,
     query_changed: Cell<bool>,
@@ -219,6 +220,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             form_focus: Cell::new(None),
             pending_navigation: Cell::new(None),
             pending_enter: Cell::new(None),
+            keyboard_confirmation: RefCell::new(None),
             pending_autofill: RefCell::new(None),
             pending_reveal: Cell::new(None),
             query_changed: Cell::new(false),
@@ -304,6 +306,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.active.set(None);
         self.0.pending_navigation.set(None);
         self.0.pending_enter.set(None);
+        self.0.keyboard_confirmation.take();
         self.0.pending_autofill.take();
         self.0.pending_reveal.set(None);
         self.0.form_focus.set(None);
@@ -409,6 +412,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         self.0.form_focus.set(None);
         self.0.pending_navigation.set(None);
         self.0.pending_enter.set(None);
+        self.0.keyboard_confirmation.take();
         self.0.pending_autofill.take();
         self.0.pending_reveal.set(None);
         self.0.view.open.set(false);

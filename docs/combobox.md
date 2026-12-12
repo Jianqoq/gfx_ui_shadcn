@@ -82,18 +82,22 @@ publishes source data on its own root. Caller attributes can override these
 values without changing selection or accessibility state.
 
 Reconfiguring an option used to erase every event handler on its root. The option
-now replaces only its own handlers. Authored pointer activation runs before the
-selection action and can decline it. The editor keeps focus. Keyboard activation
-remains a parity gap. Base UI invokes the active option's click handler on Enter.
-The native editor still commits that option directly, bypassing the authored handler.
+now replaces only its own handlers. Base UI invokes the active option's click
+handler on Enter. The native editor forwards Enter to that same logical option
+through the renderer's keyboard activation route. The authored handler sees
+pointer or keyboard activation first and can decline selection. The editor
+keeps focus. A forwarded confirmation is retired if the option, highlight,
+availability, open session, query or selection changes before dispatch.
 The authored paint surface must share the root's native identity. A mismatched
 surface rolls back construction.
 
 Run `node reference/capture-combobox-item.mjs` to capture the pinned browser
 comparison. The DX12 `combobox_item` example uses `SHADCN_CAPTURE=1` to replay
-hover, a vetoed pointer press and a succeeding selection in both styles and
-palettes. It checks the actual option's role, retained identity, marker geometry,
-render state, callback count and editor focus.
+highlight, a vetoed activation and a succeeding selection in both styles and
+palettes. Run the pointer route by default and the keyboard route with
+`SHADCN_COMBOBOX_ITEM_METHOD=keyboard`. Both replays check the activation's
+source, the option's retained identity and role, marker geometry, render state,
+callback count and editor focus.
 
 ## Search data
 

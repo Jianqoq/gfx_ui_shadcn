@@ -72,11 +72,13 @@ pub(super) fn configure<T: Clone + PartialEq + 'static>(
                 let generation = model.generation();
                 // A second native event may arrive before a frame. Settle current filtering
                 // before navigating; otherwise ArrowDown/Enter can choose an old visible row.
-                model.prepare(ctx)?;
+                model.prepare_keyboard_targets(ctx)?;
                 if !model.valid(generation) || reading.key(&event)? {
                     return Ok(true);
                 }
-                model.key(ctx, event)
+                let handled = model.key(event)?;
+                model.dispatch_keyboard_confirmation(ctx);
+                Ok(handled)
             })),
             ..Default::default()
         },

@@ -112,7 +112,7 @@ impl<T: Clone + PartialEq + 'static> ComboboxInput<T> {
                 )?;
                 self.published = true;
             }
-            m.prepare(ctx)?;
+            m.prepare_keyboard_targets(ctx)?;
         }
         self.visible = self.inner.before_compute_layout(ctx, visible)?;
         if !self.visible

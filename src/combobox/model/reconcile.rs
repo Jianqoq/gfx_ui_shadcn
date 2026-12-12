@@ -160,15 +160,8 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 let target = if last { nodes.last() } else { nodes.first() };
                 if let Some(target) = target {
                     self.set_active(Some(target.id()), ComboboxChangeReason::Keyboard, None)?;
-                    if let Some(pending) = self.0.pending_enter.take()
-                        && self.valid(pending.generation)
-                        && state.open.get_val()
-                        && state.open.revision() == pending.open
-                        && state.value.revision() == pending.selection
-                        && state.input_value.revision() == pending.query
-                        && self.0.active.get_val() == Some(target.id())
-                    {
-                        target.choose(ctx, Some(pending.source))?;
+                    if let Some(pending) = self.0.pending_enter.take() {
+                        self.confirm_option(target.clone(), pending);
                     }
                 } else {
                     self.0.pending_navigation.set(Some(last));

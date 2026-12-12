@@ -44,19 +44,30 @@ pub(super) fn key(
     composing: bool,
 ) -> bool {
     let value = model.config().unwrap().state.input_value.get_ref().clone();
-    model
-        .key(
-            ctx,
-            crate::text_field::TextKeyInput {
-                key: &Key::Named(key),
-                modifiers: Default::default(),
-                composing,
-                repeat: false,
-                value: &value,
-                selection: TextSelection::default(),
-            },
-        )
-        .unwrap()
+    let handled = model
+        .key(crate::text_field::TextKeyInput {
+            key: &Key::Named(key),
+            modifiers: Default::default(),
+            composing,
+            repeat: false,
+            value: &value,
+            selection: TextSelection::default(),
+        })
+        .unwrap();
+    apply_key_selection(ctx, model);
+    handled
+}
+
+fn apply_key_selection(ctx: &BuildContext, model: &Model<String>) {
+    if let Some(confirmation) = model.take_keyboard_confirmation() {
+        confirmation
+            .option
+            .choose(
+                ctx,
+                Some(gfx_ui::interaction::component_event::ActivationSource::Keyboard),
+            )
+            .unwrap();
+    }
 }
 fn type_query(model: &Model<String>, value: &str) -> anyhow::Result<bool> {
     let state = model.config()?.state;
@@ -734,6 +745,7 @@ fn navigation_and_enter_wait_for_real_rows_in_the_latest_filtered_collection() {
         );
         let _nodes = nodes(ctx, &mut host, &model);
         model.prepare(ctx).unwrap();
+        apply_key_selection(ctx, &model);
         assert!(state.selected(&"Blueberry".into()));
         assert!(!state.open.get_val());
     });
@@ -794,6 +806,7 @@ fn a_newer_edit_or_session_change_cancels_pending_option_confirmation() {
             if change != "retire" {
                 let _nodes = nodes(ctx, &mut host, &model);
                 model.prepare(ctx).unwrap();
+                apply_key_selection(ctx, &model);
             }
             if change == "external-selection" {
                 assert!(state.selected(&"Apple".into()), "newer selection must win");
@@ -804,6 +817,83 @@ fn a_newer_edit_or_session_change_cancels_pending_option_confirmation() {
                 );
             }
             assert!(model.0.pending_enter.get().is_none());
+        });
+    }
+}
+
+#[test]
+fn a_queued_keyboard_confirmation_requires_the_original_option_and_session() {
+    for change in ["query", "open", "active", "option", "rebind", "disabled"] {
+        with_build_context(|ctx| {
+            let mut host = Host::build(ctx).unwrap();
+            let model = Model::new(ctx, host.root.as_ref()).unwrap();
+            let state = ComboboxState::new(None::<String>);
+            model
+                .configure(ctx, &state, Default::default(), None, Some("en-US"))
+                .unwrap();
+            let options = nodes(ctx, &mut host, &model);
+            let payload = State::new("Apple".to_owned());
+            options[0].bind_value(&payload);
+            model.prepare(ctx).unwrap();
+            assert!(key(ctx, &model, NamedKey::ArrowDown, false));
+            model.prepare(ctx).unwrap();
+            assert_eq!(model.active_node().unwrap().id(), options[0].id());
+            assert!(
+                model
+                    .key(crate::text_field::TextKeyInput {
+                        key: &Key::Named(NamedKey::Enter),
+                        modifiers: Default::default(),
+                        composing: false,
+                        repeat: false,
+                        value: "",
+                        selection: TextSelection::default(),
+                    })
+                    .unwrap()
+            );
+            let queued = model.take_keyboard_confirmation().unwrap();
+            assert!(queued.is_current());
+            match change {
+                "query" => state.input_value.set("Another".into()),
+                "open" => {
+                    state.open.set(false);
+                    state.open.set(true);
+                }
+                "active" => {
+                    for index in [2, 0] {
+                        model
+                            .set_active(
+                                Some(options[index].id()),
+                                ComboboxChangeReason::Keyboard,
+                                None,
+                            )
+                            .unwrap();
+                    }
+                }
+                "option" => {
+                    options[0].retire();
+                    let replacement = Node::new(
+                        ctx,
+                        host.a.as_ref(),
+                        &model,
+                        "Alternate".into(),
+                        "Alternate",
+                        StateCell::new(false),
+                    )
+                    .unwrap();
+                    assert_eq!(replacement.id(), queued.option.id());
+                    model
+                        .set_active(Some(replacement.id()), ComboboxChangeReason::Keyboard, None)
+                        .unwrap();
+                }
+                "rebind" => payload.set("Alternate".into()),
+                "disabled" => {
+                    state.disabled.set(true);
+                    state.disabled.set(false);
+                }
+                _ => unreachable!(),
+            }
+            assert!(!queued.is_current(), "obsolete activation after {change}");
+            assert!(state.value.get_ref().is_empty());
         });
     }
 }

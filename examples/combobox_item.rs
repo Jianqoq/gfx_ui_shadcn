@@ -12,7 +12,8 @@ use gfx_ui_shadcn::{
         build::{BuildContext, Opacitable, RenderCtx, Widget, WidgetInit},
         elements::{Rect, Text},
         errors::Result,
-        interaction::PointerEvents,
+        input::{Key, NamedKey},
+        interaction::{PointerEvents, component_event::ActivationSource},
         layout::StyleExt,
         macros::{app, component},
         motion::MotionPolicy,
@@ -65,6 +66,10 @@ fn profile() -> (String, String) {
         std::env::var("SHADCN_STYLE").unwrap_or_else(|_| "nova".into()),
         std::env::var("SHADCN_MODE").unwrap_or_else(|_| "light".into()),
     )
+}
+
+fn keyboard_case() -> bool {
+    std::env::var("SHADCN_COMBOBOX_ITEM_METHOD").is_ok_and(|method| method == "keyboard")
 }
 
 fn rendered_state(value: ComboboxItemState) -> String {
@@ -141,9 +146,21 @@ impl WidgetInit for Scene {
                 handle
                     .push_with::<ComboboxItemWithRoot<OptionRoot>, _>(move |item, ctx| {
                         let clicks = Cell::new(0);
+                        let capture = std::env::var_os("SHADCN_CAPTURE").is_some();
+                        let keyboard = keyboard_case();
                         item.root
                             .root
                             .on_activated_preserving_focus(ctx, move |event| {
+                                if capture {
+                                    assert!(if keyboard {
+                                        event.event.source == ActivationSource::Keyboard
+                                    } else {
+                                        matches!(
+                                            event.event.source,
+                                            ActivationSource::Pointer { .. }
+                                        )
+                                    });
+                                }
                                 let count = clicks.get() + 1;
                                 clicks.set(count);
                                 calls.set(count.to_string());
@@ -269,13 +286,15 @@ fn compare(actual: &Value, expected: &Value, phase: &str) {
 
 async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     let (style, mode) = profile();
+    let keyboard = keyboard_case();
+    let method = if keyboard { "keyboard" } else { "pointer" };
     let browser: Value =
         serde_json::from_str(include_str!("../tests/fixtures/combobox-item-browser.json"))?;
     let expected = browser["reports"]
         .as_array()
         .unwrap()
         .iter()
-        .find(|case| case["style"] == style && case["mode"] == mode)
+        .find(|case| case["style"] == style && case["mode"] == mode && case["method"] == method)
         .context("missing authored option profile")?;
     ui.resize_logical(620, 360).await?;
     ui.move_mouse((594., 344.)).await?;
@@ -284,26 +303,39 @@ async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     let (opened, item) = read(&ui).await?;
     compare(&opened, &expected["opened"], "opened");
     let item = item.context("missing opened authored option")?;
-    let bounds = item.bounds;
-    ui.move_mouse((bounds.x + bounds.width / 2., bounds.y + bounds.height / 2.))
-        .await?;
+    if keyboard {
+        ui.press_key(Key::Named(NamedKey::ArrowDown)).await?;
+    } else {
+        let bounds = item.bounds;
+        ui.move_mouse((bounds.x + bounds.width / 2., bounds.y + bounds.height / 2.))
+            .await?;
+    }
     ui.wait_for_id("mark")
         .value_contains(r#""highlighted":true"#)
         .await?;
-    let (hovered, same) = read(&ui).await?;
-    compare(&hovered, &expected["hovered"], "hovered");
+    let (highlighted, same) = read(&ui).await?;
+    compare(&highlighted, &expected["highlighted"], "highlighted");
     assert_eq!(same.unwrap().id, item.id);
-    ui.find_by_id("apple").await?.click().await?;
+    activate(&ui, keyboard).await?;
     ui.wait_for_id("case").value("1").await?;
     let (vetoed, same) = read(&ui).await?;
     compare(&vetoed, &expected["vetoed"], "vetoed");
     assert_eq!(same.unwrap().id, item.id);
-    ui.find_by_id("apple").await?.click().await?;
+    activate(&ui, keyboard).await?;
     ui.wait_for_id("input").value("Apple").await?;
     ui.wait_for_id_absent("apple").await?;
     let (committed, _) = read(&ui).await?;
     compare(&committed, &expected["committed"], "committed");
-    println!("Authored Combobox option verified for {style}/{mode}");
+    println!("Authored Combobox option verified for {style}/{mode}/{method}");
+    Ok(())
+}
+
+async fn activate(ui: &UiAutomation, keyboard: bool) -> anyhow::Result<()> {
+    if keyboard {
+        ui.press_key(Key::Named(NamedKey::Enter)).await?;
+    } else {
+        ui.find_by_id("apple").await?.click().await?;
+    }
     Ok(())
 }
 

@@ -111,6 +111,9 @@ impl<T: Clone + PartialEq + 'static> Node<T> {
     pub fn value(&self) -> Option<T> {
         self.0.value.borrow().clone()
     }
+    pub(super) fn matches_value(&self, value: &Option<T>) -> bool {
+        *self.0.value.borrow() == *value
+    }
     pub fn disabled(&self) -> bool {
         self.0.disabled.get_val()
     }

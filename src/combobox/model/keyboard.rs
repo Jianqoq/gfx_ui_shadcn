@@ -1,20 +1,103 @@
 //! Virtual focus never moves the actual editable input into an option.
 use super::*;
-use gfx_ui::input::{Key, NamedKey};
+use gfx_ui::{
+    input::{Key, NamedKey},
+    interaction::component_event::ActivationSource,
+};
+
 #[derive(Clone, Copy)]
 pub(super) struct PendingEnter {
-    pub generation: u64,
-    pub query: u64,
-    pub selection: u64,
-    pub open: u64,
-    pub source: gfx_ui::interaction::component_event::ActivationSource,
+    generation: u64,
+    query: u64,
+    selection: u64,
+    open: u64,
+    disabled: u64,
+    read_only: u64,
 }
+
+impl PendingEnter {
+    fn new<T: Clone + PartialEq + 'static>(model: &Model<T>, state: &ComboboxState<T>) -> Self {
+        Self {
+            generation: model.generation(),
+            query: state.input_value.revision(),
+            selection: state.value.revision(),
+            open: state.open.revision(),
+            disabled: state.disabled.revision(),
+            read_only: state.read_only.revision(),
+        }
+    }
+}
+
+pub(in crate::combobox) struct Confirmation<T: Clone + PartialEq + 'static> {
+    context: ComboboxContext<T>,
+    pub(in crate::combobox) option: Node<T>,
+    value: Option<T>,
+    highlight: u64,
+    stamp: PendingEnter,
+}
+
+impl<T: Clone + PartialEq + 'static> Confirmation<T> {
+    pub(super) fn is_current(&self) -> bool {
+        let Ok(model) = self.context.model() else {
+            return false;
+        };
+        let Ok(config) = model.config() else {
+            return false;
+        };
+        let state = config.state;
+        self.option.0.alive.get()
+            && self.option.0.visible.get_val()
+            && !self.option.disabled()
+            && self.option.matches_value(&self.value)
+            && model.0.active.get_val() == Some(self.option.id())
+            && model.0.active.revision() == self.highlight
+            && model.valid(self.stamp.generation)
+            && state.available()
+            && state.disabled.revision() == self.stamp.disabled
+            && state.read_only.revision() == self.stamp.read_only
+            && state.open.get_val()
+            && state.open.revision() == self.stamp.open
+            && state.value.revision() == self.stamp.selection
+            && state.input_value.revision() == self.stamp.query
+    }
+}
+
 impl<T: Clone + PartialEq + 'static> Model<T> {
-    pub fn key(
-        &self,
-        ctx: &BuildContext,
-        event: crate::text_field::TextKeyInput<'_>,
-    ) -> anyhow::Result<bool> {
+    pub(super) fn confirm_option(&self, option: Node<T>, stamp: PendingEnter) {
+        let confirmation = Confirmation {
+            context: self.context(),
+            value: option.value(),
+            option,
+            highlight: self.0.active.revision(),
+            stamp,
+        };
+        self.0.keyboard_confirmation.replace(Some(confirmation));
+    }
+
+    pub fn take_keyboard_confirmation(&self) -> Option<Confirmation<T>> {
+        self.0
+            .keyboard_confirmation
+            .take()
+            .filter(Confirmation::is_current)
+    }
+
+    pub fn dispatch_keyboard_confirmation(&self, ctx: &mut BuildContext) {
+        if let Some(confirmation) = self.take_keyboard_confirmation() {
+            // Use the actual option's events and default action so an authored veto
+            // applies equally to a pointer click and a forwarded Enter key.
+            ctx.defer_keyboard_activation(confirmation.option.id(), move || {
+                confirmation.is_current()
+            });
+        }
+    }
+
+    pub fn prepare_keyboard_targets(&self, ctx: &mut BuildContext) -> anyhow::Result<()> {
+        self.prepare(ctx)?;
+        self.dispatch_keyboard_confirmation(ctx);
+        Ok(())
+    }
+
+    pub fn key(&self, event: crate::text_field::TextKeyInput<'_>) -> anyhow::Result<bool> {
         let c = self.config()?;
         // Composing Enter accepts the IME candidate. Prevent the shared input's
         // fallback from turning that same keystroke into an implicit form submission.
@@ -34,7 +117,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         let Key::Named(key) = event.key else {
             return Ok(false);
         };
-        let source = Some(gfx_ui::interaction::component_event::ActivationSource::Keyboard);
+        let source = Some(ActivationSource::Keyboard);
         if c.state.grid.get_val()
             && matches!(
                 key,
@@ -92,21 +175,16 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
                 Ok(true)
             }
             NamedKey::Enter if c.state.open.get_val() => {
+                let stamp = PendingEnter::new(self, &c.state);
                 if self.0.pending_navigation.get().is_some()
                     && !self.0.filtered.get_ref().is_empty()
                 {
-                    self.0.pending_enter.set(source.map(|source| PendingEnter {
-                        generation: self.generation(),
-                        query: c.state.input_value.revision(),
-                        selection: c.state.value.revision(),
-                        open: c.state.open.revision(),
-                        source,
-                    }));
+                    self.0.pending_enter.set(Some(stamp));
                     self.invalidate();
                     return Ok(true);
                 }
                 if let Some(node) = self.active_node() {
-                    node.choose(ctx, source)?;
+                    self.confirm_option(node, stamp);
                     return Ok(true);
                 }
                 if !c.state.inline.get_val() {

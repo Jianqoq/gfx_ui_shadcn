@@ -69,7 +69,7 @@ impl<T: Clone + PartialEq + 'static> Combobox<T> {
     }
     fn prepare(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         let m = self.model.as_ref().unwrap();
-        m.prepare(ctx)?;
+        m.prepare_keyboard_targets(ctx)?;
         let keep = m.0.view.open.get_val() || m.0.materialize.get() || m.0.popup_present.get();
         if !keep && self.mount.get() == Mount::Ready {
             let ticket = self.root.handle().clear().map_err(anyhow::Error::from)?;

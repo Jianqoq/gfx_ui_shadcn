@@ -193,17 +193,14 @@ fn explicit_combobox_submission_uses_the_published_value_and_normal_form_validat
                 let input = state.input_value.get_ref().clone();
                 let key = |named| {
                     model
-                        .key(
-                            ctx,
-                            TextKeyInput {
-                                key: &Key::Named(named),
-                                modifiers: Default::default(),
-                                composing: false,
-                                repeat: false,
-                                value: &input,
-                                selection: Default::default(),
-                            },
-                        )
+                        .key(TextKeyInput {
+                            key: &Key::Named(named),
+                            modifiers: Default::default(),
+                            composing: false,
+                            repeat: false,
+                            value: &input,
+                            selection: Default::default(),
+                        })
                         .unwrap()
                 };
                 for _ in 0..3 {
@@ -214,6 +211,12 @@ fn explicit_combobox_submission_uses_the_published_value_and_normal_form_validat
                 }
                 assert_eq!(context.active_item().unwrap().as_deref(), Some("Banana"));
                 assert!(key(NamedKey::Enter));
+                model
+                    .take_keyboard_confirmation()
+                    .expect("current keyboard target")
+                    .option
+                    .choose(ctx, Some(ActivationSource::Keyboard))
+                    .unwrap();
             } else {
                 let option = model
                     .members()

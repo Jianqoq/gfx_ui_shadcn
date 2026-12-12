@@ -61,7 +61,9 @@ try {
     executablePath: process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe",
   })
   const reports = []
-  for (const style of ["nova", "vega"]) for (const mode of ["light", "dark"]) {
+  for (const [style, mode, method] of ["nova", "vega"].flatMap(style =>
+    ["light", "dark"].flatMap(mode => ["pointer", "keyboard"].map(method => [style, mode, method]))
+  )) {
     const page = await browser.newPage({ viewport: { width: 620, height: 360 }, deviceScaleFactor: 1 })
     const errors = []
     page.on("pageerror", error => errors.push(error.stack ?? error.message))
@@ -78,21 +80,25 @@ try {
     assert.equal(opened.tag, "SECTION")
     assert.equal(opened.role, "option")
     assert.equal(opened.focused, true)
-    await page.getByTestId("apple").hover()
+    const input = page.getByTestId("input")
+    const option = page.getByTestId("apple")
+    const activate = () => method === "keyboard" ? input.press("Enter") : option.click()
+    if (method === "keyboard") await input.press("ArrowDown")
+    else await option.hover()
     await page.waitForFunction(() => {
       const option = document.querySelector('[data-testid="apple"]')
       return JSON.parse(option.dataset.renderState).highlighted
     })
-    const hovered = await read(page)
-    assert.equal(hovered.active, true)
-    await page.getByTestId("apple").click()
+    const highlighted = await read(page)
+    assert.equal(highlighted.active, true)
+    await activate()
     await page.waitForFunction(() => document.querySelector('[data-testid="calls"]').textContent === "1")
     const vetoed = await read(page)
     assert.equal(vetoed.value, "")
     assert.equal(vetoed.open, true)
     assert.equal(vetoed.focused, true)
     assert(await item.evaluate(node => node === document.querySelector('[data-testid="apple"]')))
-    await page.getByTestId("apple").click()
+    await activate()
     await page.waitForFunction(() => {
       const input = document.querySelector('[data-testid="input"]')
       return input.value === "Apple" && input.getAttribute("aria-expanded") === "false"
@@ -103,11 +109,12 @@ try {
     assert.equal(committed.focused, true)
     assert.equal(committed.calls, 2)
     assert.deepEqual(errors, [])
-    reports.push({ style, mode, opened, hovered, vetoed, committed })
+    reports.push({ style, mode, method, opened, highlighted, vetoed, committed })
     await page.close()
   }
   const files = ["upstream/base/combobox.tsx", "upstream/styles/nova.css", "upstream/styles/vega.css",
-    "reference/node_modules/@base-ui/react/combobox/item/ComboboxItem.mjs", "reference/combobox-item.html",
+    "reference/node_modules/@base-ui/react/combobox/item/ComboboxItem.mjs",
+    "reference/node_modules/@base-ui/react/combobox/input/ComboboxInput.mjs", "reference/combobox-item.html",
     "reference/combobox-item.tsx", "reference/capture-combobox-item.mjs", "reference/document-theme.ts"]
   const sources = Object.fromEntries(await Promise.all(files.map(async file => [
     file, createHash("sha256").update(await fs.readFile(path.join(repo, file))).digest("hex"),
