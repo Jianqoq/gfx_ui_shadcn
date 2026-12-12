@@ -288,16 +288,6 @@ impl<T: Clone + PartialEq + 'static> ComboboxInput<T> {
             .root
             .interaction_handle()
             .set_tab_stop(false);
-        let has = model.0.view.has_value.clone();
-        self.inner
-            .clear
-            .display(&self.bindings.cell([has.dependency()], move || {
-                if props.show_clear && has.get_val() {
-                    flex()
-                } else {
-                    gfx_ui::lib::taffy::Display::None
-                }
-            }));
         // Source conditionals omit these elements entirely. CSS hiding alone would leave
         // an absent button in the addon's direct-child selector and retain its negative margin.
         let trigger_presence = crate::data::Presence::new(
@@ -313,17 +303,25 @@ impl<T: Clone + PartialEq + 'static> ComboboxInput<T> {
         let clear_presence =
             crate::data::Presence::new(ctx, self.inner.clear.as_ref(), clear_present.as_state())?;
         self.bindings.on_retire(move || drop(clear_presence));
-        // Source group-has observes a mounted clear part, not the showClear declaration.
-        let has = model.0.view.has_value.clone();
-        self.inner
-            .trigger
-            .display(&self.bindings.cell([has.dependency()], move || {
-                if props.show_trigger && (!props.show_clear || !has.get_val()) {
+        let clear_state = clear_present.as_state().clone();
+        let trigger_visible = self.bindings.cell([clear_state.dependency()], move || {
+            props.show_trigger && !clear_state.get_val()
+        });
+        for (button, visible) in [
+            (&mut self.inner.trigger, trigger_visible),
+            (&mut self.inner.clear, clear_present),
+        ] {
+            // Display::None removes the layout box. Scene visibility also retires the
+            // retained button from keyboard traversal, hit testing, and accessibility.
+            button.root.root.visible(visible.as_state());
+            button.display(&self.bindings.cell([visible.dependency()], move || {
+                if visible.get_val() {
                     flex()
                 } else {
                     gfx_ui::lib::taffy::Display::None
                 }
             }));
+        }
         self.context = Some(context.clone());
         self.disclosure = props.show_trigger.then_some(self.inner.trigger.id());
         self.published = false;

@@ -344,7 +344,9 @@ Failed-first native regressions and real-window comparisons found and repaired t
   authored groups. Overriding `data-slot` also changes the selector.
 - CSS-like hiding retained omitted trigger/clear buttons in structural selectors, including an
   incorrect negative addon margin. Existing render-null presence now distinguishes conditional
-  absence from a mounted hidden part. No fixed width offset compensates for the mistake.
+  absence from a mounted hidden part. The same rendered visibility controls the retained buttons'
+  layout and scene participation. A zero-size layout box alone left the hidden disclosure
+  eligible for Tab, so focus landed there before it could reach the outside button.
 - The styled Source input explicitly renders `disabled=false` by default. It can still publish a
   query/clear under disabled Root, while Root rejects opening or choosing. Native
   `ComboboxInputProps::disabled` follows this override independently of Root; bare ChipsInput
@@ -355,8 +357,10 @@ Failed-first native regressions and real-window comparisons found and repaired t
   including BOM and excluding NEL, affects filtering without rewriting editor text.
 - Trigger reconfiguration recursively removed caller-owned child handlers. It now retires only
   its own event root. Closed typeahead shares the pinned matcher with Select, includes supplied
-  disabled labels as Source does, and resets on opening. Enter/Space/pointer activation keep their
-  distinct timing without double toggling.
+  disabled labels as Source does, and resets on the accepted open-state transition. Escape
+  dismisses through the Trigger while it still owns focus before the popup editor attaches.
+  Once the popup scope is active, its normal dismissal route applies. An open and close in one
+  frame still resets typeahead. Enter/Space/pointer activation keep their distinct timing.
 - Layout-generated hover highlighted an option appearing under a stationary mouse. Native option
   highlighting now follows actual pointer movement. `TextKeyHandler` receives live BuildContext
   plus the immutable key snapshot so composite input policy settles current filtering before
@@ -365,20 +369,17 @@ Failed-first native regressions and real-window comparisons found and repaired t
   selection and open-state revisions; external close/reopen or newer external publications supersede
   it even when no frame has run between updates.
 
-The final Trigger matrix covers eight Nova/Vega light/dark windows with external and popup inputs:
-184 states and 564 boxes, zero geometry error. It compares actual editor focus, popup/controls roles,
-option selection/highlight/disability, source value/query/open callback order, root/local availability,
-searches, pointer toggles, resize, Tab dismissal and closed typeahead. Source/controller, frame,
-reference and exact native executable hashes are retained in
-[the comparison witness](combobox-trigger-comparison.json). This is reduced-motion acceptance;
-full form integration, arbitrary render composition, broader modal/inline behavior, fractional DPI,
-raster/system colors and native platform assistive operations still require verification.
-
-Replaying the 184 native states on `82591f87` and with authored option roots produced
-identical states. Both builds differed from Chromium when clearing after disabling an
-external-editor Combobox, tabbing out, and resuming closed typeahead after Escape in
-the popup-editor Combobox. Recapturing with Chromium 158 reproduced the reference
-interaction states.
+The current Chromium 158 and DX12 comparison passes 184 states and 564 geometry checks
+with zero geometry error across eight Nova/Vega light/dark windows with external and
+popup inputs. It checks actual focus, controls, option state, callback order, availability,
+pointer toggles, resize, Tab dismissal, and closed typeahead after a rapid Arrow Down
+and Escape. The native disabled-clear replay waits until Enter has selected Blueberry
+before disabling Root. This establishes the same selection precondition as the browser.
+The [original comparison witness](combobox-trigger-comparison.json) retains the earlier
+capture and the hashes of the screenshots below. The Trigger matrix runs with reduced
+motion. Full form integration, arbitrary render composition, broader modal/inline
+behavior, fractional DPI, raster/system colors and native platform assistive operations
+remain outside this comparison.
 
 ![Native popup input](screenshots/native-combobox-trigger-nova-light-popup-keyboard-open.png)
 

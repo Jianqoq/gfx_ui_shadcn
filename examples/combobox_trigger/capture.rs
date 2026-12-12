@@ -123,6 +123,9 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
             .await?;
         ui.press_key(Key::Named(NamedKey::ArrowDown)).await?;
         ui.press_key(Key::Named(NamedKey::Enter)).await?;
+        // Selection is a precondition of the disabled-clear check. Its native option
+        // may materialize on a frame after the keyboard event is received.
+        ui.wait_for_id("input").value("Blueberry").await?;
         command(&ui, "disabled").await?;
         ui.find_by_id("input")
             .await?

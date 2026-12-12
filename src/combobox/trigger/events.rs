@@ -156,6 +156,15 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
                         true,
                     )?;
                 }
+                Key::Named(NamedKey::Escape) if state.open.get_val() => {
+                    // Escape is already routed by a mounted popup scope. The trigger
+                    // still owns the key when the opener and Escape precede that frame.
+                    m.request_open(
+                        false,
+                        super::super::ComboboxChangeReason::EscapeKey,
+                        Some(ActivationSource::Keyboard),
+                    )?;
+                }
                 Key::Named(NamedKey::Space) => space.set(true),
                 _ => {}
             }

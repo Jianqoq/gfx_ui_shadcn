@@ -1,5 +1,5 @@
 {
-  "browser": "156.0.8078.82",
+  "browser": "158.0.8127.108",
   "scope": "controlled standalone Trigger with external or popup input; Source evidence only",
   "sources": {
     "reference/combobox-trigger.html": "1fea1cadd2be43fa800bea7b88b3576e6874fb63ceb937de45b89a281b943747",
@@ -257,7 +257,7 @@
             ]
           },
           "frame": "artifacts/browser-combobox-trigger-nova-light-embedded-keyboard-open.png",
-          "frameSha256": "134baa5e1570e607f0ee46347005feaaae256510461ae0d456d4af39e9c4c49c"
+          "frameSha256": "220a1417a2e1a9b4ebed8735a47f212982b93b554f008f0f2fb1bcffad02f7b5"
         },
         {
           "op": "filter",
@@ -985,7 +985,7 @@
             ]
           },
           "frame": "artifacts/browser-combobox-trigger-nova-light-embedded-search-trimmed.png",
-          "frameSha256": "30cfb9d30e9bc33c8fa600cd755bcb1550d404cc5c2ee675d73fe245f5dca40c"
+          "frameSha256": "e0b0434dd260000ce107c70736af18a05211900ddaf07d81ac128c859de550af"
         },
         {
           "op": "escape",
@@ -2127,7 +2127,7 @@
         }
       ],
       "frame": "artifacts/browser-combobox-trigger-nova-light-embedded.png",
-      "frameSha256": "4857e7bda1c6aa79e358a1a43630b3b1df3dee70df1dcc312aa8146ea69c1aa4"
+      "frameSha256": "2e81b306e3b8158619ffe6f944a499d18d4719bf57de49cc5e96d96ca3ef1979"
     },
     {
       "style": "nova",
@@ -2330,7 +2330,7 @@
             ]
           },
           "frame": "artifacts/browser-combobox-trigger-nova-light-popup-keyboard-open.png",
-          "frameSha256": "e1e50777650e4bd4815c2cc4e5a2df2596b77b632f5c3cb87913a62f919d2d43"
+          "frameSha256": "069e2ad6a3fb05d5c154609d588101beb245a83494ea38e6d10425da5276b1f2"
         },
         {
           "op": "filter",
@@ -3027,7 +3027,7 @@
             ]
           },
           "frame": "artifacts/browser-combobox-trigger-nova-light-popup-search-trimmed.png",
-          "frameSha256": "c3a86fd23688ee3e5b2b4c2631dadf75085ec9fa1c640beac3f2b43129055706"
+          "frameSha256": "59d5a41fc4d07e9618737decd5b2d50fb76db637efc0ad1dbef04eaaf0fbf933"
         },
         {
           "op": "escape",
@@ -4042,7 +4042,7 @@
         }
       ],
       "frame": "artifacts/browser-combobox-trigger-nova-light-popup.png",
-      "frameSha256": "a6f62854618dfad2bb23eb3b16e7515448d5191c24ed25b2a936e624193e7190"
+      "frameSha256": "b36698b6446831bba77a90dc7c8b83f6bebb6b605fdd0e94819e96520afbce36"
     },
     {
       "style": "nova",
@@ -4279,7 +4279,7 @@
             ]
           },
           "frame": "artifacts/browser-combobox-trigger-nova-dark-embedded-keyboard-open.png",
-          "frameSha256": "13b4ab704ce365722d0e65e62b8d7e4968002959f9bd0c0888cfadead4cb66ac"
+          "frameSha256": "69430bdb7bc3f2be9e532378491346769702c9d5174f1197f2e3558421f6df4c"
         },
         {
           "op": "filter",
@@ -5007,7 +5007,7 @@
             ]
           },
           "frame": "artifacts/browser-combobox-trigger-nova-dark-embedded-search-trimmed.png",
-          "frameSha256": "4ac4adb384783dec9d88a427ea70b901746943d0dcd300237c0204453830438e"
+          "frameSha256": "9564204ffd4eabfb23ce61372947da9077f1aafe5edc7b8c8ad2316ebffaea70"
         },
         {
           "op": "escape",
@@ -6149,7 +6149,7 @@
         }
       ],
       "frame": "artifacts/browser-combobox-trigger-nova-dark-embedded.png",
-      "frameSha256": "d4e50ea6f91e775d28eaba7cf5d815c718a4345bb788749ced3838b81aedd802"
+      "frameSha256": "0f31096bc969611cf19fc3602750afd9e46e3c01f94c38f1b4567dd51dcc42fe"
     },
     {
       "style": "nova",
@@ -6352,7 +6352,7 @@
             ]
           },
           "frame": "artifacts/browser-combobox-trigger-nova-dark-popup-keyboard-open.png",
-          "frameSha256": "cc13adb3841cf389aaec31e15a3cf38c0b724ed38dad5b51371833ac5b84ff38"
+          "frameSha256": "b389449d0cf1c39c2134d7caa177758cafca64d6032426dc28e662edabb90972"
         },
         {
           "op": "filter",
@@ -7049,7 +7049,7 @@
             ]
           },
           "frame": "artifacts/browser-combobox-trigger-nova-dark-popup-search-trimmed.png",
-          "frameSha256": "34ea11397e34525276f733497fbe4c8d37cde607eec4eb02b28da0786c9e6fe2"
+          "frameSha256": "002c93e076d9cf5df6281f2e2514eeea939bb471dfa07ad7613f7d4a328160d4"
         },
         {
           "op": "escape",
@@ -8064,7 +8064,7 @@
         }
       ],
       "frame": "artifacts/browser-combobox-trigger-nova-dark-popup.png",
-      "frameSha256": "56cd553b9bf6c9e01e093d6410a49889653fb3f19c6e4439245fb0e8255eb8cb"
+      "frameSha256": "694d697bc0823358c62cf3e40dc89accc28f7f86bf974b05eb41ccd5c479081f"
     },
     {
       "style": "vega",
@@ -8301,7 +8301,7 @@
             ]
           },
           "frame": "artifacts/browser-combobox-trigger-vega-light-embedded-keyboard-open.png",
-          "frameSha256": "0f16aab48433954e1d0e4416cd0b3563df08f0f66f31ff9c2918e801736885ac"
+          "frameSha256": "283c270f8708cf510fa1e7751c9976570a4d2058c6a30e2cc83e4ba53e1351e4"
         },
         {
           "op": "filter",
@@ -9029,7 +9029,7 @@
             ]
           },
           "frame": "artifacts/browser-combobox-trigger-vega-light-embedded-search-trimmed.png",
-          "frameSha256": "19090c4465126515a70e30ba73d5ef157211a60b94c2af7e8e768a87d936c9ad"
+          "frameSha256": "e8bcae2a3a1acc5f03c7c141780a643293ea08cd9ca5215c00572814b396d454"
         },
         {
           "op": "escape",
@@ -10171,7 +10171,7 @@
         }
       ],
       "frame": "artifacts/browser-combobox-trigger-vega-light-embedded.png",
-      "frameSha256": "f1e659327c46d8b534144732829155d2de678b747f112182b1d83883752c9e94"
+      "frameSha256": "6945f774ac25539a05f45554d11e6b05c2dfb891c17a9b397fe25e7864b372b4"
     },
     {
       "style": "vega",
@@ -10374,7 +10374,7 @@
             ]
           },
           "frame": "artifacts/browser-combobox-trigger-vega-light-popup-keyboard-open.png",
-          "frameSha256": "5f922eeea47410d2e8770cdc20229be0e395cc74e660bc546ef231d11c4fda43"
+          "frameSha256": "c8ce44374c2f88a3acab8751aa91162891f66590a1938b0e3b037b6c0aea71d9"
         },
         {
           "op": "filter",
@@ -11071,7 +11071,7 @@
             ]
           },
           "frame": "artifacts/browser-combobox-trigger-vega-light-popup-search-trimmed.png",
-          "frameSha256": "9c1df440e70bc3badbdfb7a297f8d40d84a3089cfaf3f5d9c616c4cb8737ace9"
+          "frameSha256": "1d83c2247e9c72d8916ee53e3c582e0d95d42f59e2f484a1f844cb113afac1de"
         },
         {
           "op": "escape",
@@ -12086,7 +12086,7 @@
         }
       ],
       "frame": "artifacts/browser-combobox-trigger-vega-light-popup.png",
-      "frameSha256": "a6f62854618dfad2bb23eb3b16e7515448d5191c24ed25b2a936e624193e7190"
+      "frameSha256": "b36698b6446831bba77a90dc7c8b83f6bebb6b605fdd0e94819e96520afbce36"
     },
     {
       "style": "vega",
@@ -12323,7 +12323,7 @@
             ]
           },
           "frame": "artifacts/browser-combobox-trigger-vega-dark-embedded-keyboard-open.png",
-          "frameSha256": "20e95feba145e35feec5ace1a42a7665ca21f46b3b53e7e1b477a52f85a6888e"
+          "frameSha256": "285f621ebdbc4c87ff2e85b60c2cb6517d15599af62adb4de1689be90b7ffed0"
         },
         {
           "op": "filter",
@@ -13051,7 +13051,7 @@
             ]
           },
           "frame": "artifacts/browser-combobox-trigger-vega-dark-embedded-search-trimmed.png",
-          "frameSha256": "f88253bb489e5ff08a9da95d44b7055a5c5ad68de55cace13e7b37f4a42f2d9b"
+          "frameSha256": "f4660514eacb20a78c366d6fa432e8967294a578d1509be819f41ae67c43e8b9"
         },
         {
           "op": "escape",
@@ -14193,7 +14193,7 @@
         }
       ],
       "frame": "artifacts/browser-combobox-trigger-vega-dark-embedded.png",
-      "frameSha256": "11ecf2dc03543b3ae60a6f872ffa090e0bae5ad023cc5e0034974da7ec864d77"
+      "frameSha256": "20ba0578981ceb6514e5625246e469c7bb5c4f724fadd179870ee5610db33b86"
     },
     {
       "style": "vega",
@@ -14396,7 +14396,7 @@
             ]
           },
           "frame": "artifacts/browser-combobox-trigger-vega-dark-popup-keyboard-open.png",
-          "frameSha256": "d2ecd03f579c471f8c7d8223cf200378460ba143f49638e02be78f8061cf6cca"
+          "frameSha256": "ad1b3b3328f551f822687a2cfbdd6255756ad37c214ddcacb95fdf4ae9cd620c"
         },
         {
           "op": "filter",
@@ -15093,7 +15093,7 @@
             ]
           },
           "frame": "artifacts/browser-combobox-trigger-vega-dark-popup-search-trimmed.png",
-          "frameSha256": "e26e1f6404a19f028a426892aa6a5a390ba18173db59e3a77cb14af4cb3e0653"
+          "frameSha256": "7bf93ead59b3c40cd44c64839519ed05020257f8dfa5ac147872187cdf8d0ae6"
         },
         {
           "op": "escape",
@@ -16108,7 +16108,7 @@
         }
       ],
       "frame": "artifacts/browser-combobox-trigger-vega-dark-popup.png",
-      "frameSha256": "56cd553b9bf6c9e01e093d6410a49889653fb3f19c6e4439245fb0e8255eb8cb"
+      "frameSha256": "694d697bc0823358c62cf3e40dc89accc28f7f86bf974b05eb41ccd5c479081f"
     }
   ]
 }

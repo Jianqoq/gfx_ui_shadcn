@@ -36,6 +36,50 @@ struct PopupBody {
 }
 
 #[test]
+fn omitted_addon_buttons_are_absent_from_visible_native_semantics() {
+    with_build_context(|ctx| {
+        let theme = Theme::default();
+        let mut host = Host::build(ctx).unwrap();
+        host.root.width(px(480.)).height(px(420.));
+        let state = ComboboxState::<String>::new(None);
+        host.combo
+            .configure(ctx, &state, Default::default(), None, None)
+            .unwrap();
+        let combo = host.combo.context();
+        for (show_trigger, show_clear) in [(false, false), (true, false), (true, true)] {
+            host.external
+                .configure(
+                    ctx,
+                    &theme,
+                    &combo,
+                    ComboboxInputProps {
+                        show_trigger,
+                        show_clear,
+                        ..Default::default()
+                    },
+                )
+                .unwrap();
+            for selected in [false, true, false] {
+                state.value.set(super::super::ComboboxSelection::Single(
+                    selected.then(|| "Apple".to_owned()),
+                ));
+                let tree = idle(host.as_mut(), ctx, (480., 420.)).unwrap();
+                let visible = |name| {
+                    tree.nodes.iter().any(|node| {
+                        node.visible && node.focusable && node.name.as_deref() == Some(name)
+                    })
+                };
+                assert_eq!(
+                    visible("Show options"),
+                    show_trigger && !(show_clear && selected)
+                );
+                assert_eq!(visible("Clear"), show_clear && selected);
+            }
+        }
+    });
+}
+
+#[test]
 fn native_input_disclosure_publishes_source_role_and_controls() {
     let browser: Value = serde_json::from_str(include_str!(
         "../../../tests/fixtures/combobox-disclosure-browser.json"

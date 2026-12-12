@@ -241,7 +241,7 @@ impl<T: Clone + PartialEq + 'static, W: Widget + StyleExt + WidgetTraceNode + 's
             .icon
             .set_pointer_events(gfx_ui::interaction::PointerEvents::None);
         let typing = self.typing.clone();
-        self.bindings.watch(&model.0.view.open, move |open| {
+        self.bindings.watch(&state.open, move |open| {
             if open {
                 typing.borrow_mut().sync(true, None);
             }
