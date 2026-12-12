@@ -248,12 +248,16 @@ fn reconfiguration_retires_the_old_alignment_source() {
         );
     });
 }
-#[component(hierarchy:outer {marker inner {content {footer}}})]
+#[component(hierarchy:outer {marker owner {surface {inner {content {footer}}}}})]
 struct Nested {
     #[child]
     outer: Message,
     #[child]
     marker: Rect,
+    #[child]
+    owner: Rect,
+    #[child]
+    surface: Rect,
     #[child]
     inner: Message,
     #[child]
@@ -262,43 +266,106 @@ struct Nested {
     footer: MessageFooter,
 }
 #[test]
-fn nested_start_messages_do_not_reset_an_outer_end_or_ghost_named_group() {
-    with_build_context(|c| {
-        let mut s = Nested::build(c).unwrap();
-        let t = Theme::default();
+fn nested_start_messages_inherit_outer_end_and_ghost_only_in_the_same_physical_tree() {
+    with_build_context(|ctx| {
+        let mut s = Nested::build(ctx).unwrap();
+        let theme = Theme::default();
         s.outer
             .configure(
-                c,
-                &t,
+                ctx,
+                &theme,
                 MessageProps {
                     align: MessageAlign::End,
                     ..Default::default()
                 },
             )
             .unwrap();
-        s.inner.configure(c, &t, MessageProps::default()).unwrap();
-        s.content.configure(c, &t).unwrap();
-        s.footer.configure(c, &t).unwrap();
-        let ghost = Provider::new(c, s.marker.as_ref()).unwrap();
+        s.inner
+            .configure(ctx, &theme, MessageProps::default())
+            .unwrap();
+        s.content.configure(ctx, &theme).unwrap();
+        s.footer.configure(ctx, &theme).unwrap();
+        let ghost = Provider::new(ctx, s.marker.as_ref()).unwrap();
         ghost
             .bind(
-                c,
+                ctx,
                 &State::new(Attributes::default().with("variant", "ghost")),
             )
             .unwrap();
-        settled_semantic_snapshot(s.as_mut(), c, (360., 300.)).unwrap();
-        assert_eq!(
-            c.tree.node(s.inner.id()).unwrap().style().flex_direction,
-            flex_row()
-        );
-        assert_eq!(
-            c.tree.node(s.footer.id()).unwrap().style().justify_content,
-            gfx_ui::lib::taffy::JustifyContent::FLEX_END
-        );
-        assert_eq!(
-            c.tree.node(s.footer.id()).unwrap().style().padding.left,
-            gfx_ui::lib::taffy::LengthPercentage::length(0.)
-        );
+        for separated in [false, true, false] {
+            let _boundary = separated.then(|| {
+                data::source::Portal::new(ctx, s.owner.as_ref(), s.surface.as_ref()).unwrap()
+            });
+            settled_semantic_snapshot(s.as_mut(), ctx, (360., 300.)).unwrap();
+            assert_eq!(
+                ctx.tree.node(s.inner.id()).unwrap().style().flex_direction,
+                flex_row()
+            );
+            let footer = ctx.tree.node(s.footer.id()).unwrap();
+            assert_eq!(
+                footer.style().justify_content == gfx_ui::lib::taffy::JustifyContent::FLEX_END,
+                !separated
+            );
+            assert_eq!(
+                footer.style().padding.left,
+                gfx_ui::lib::taffy::LengthPercentage::length(if separated { 12. } else { 0. })
+            );
+            assert_eq!(footer.style().align_self == Some(align_end()), !separated);
+        }
+    });
+}
+
+#[component(hierarchy:message {avatar {face} header owner {surface {footer}}})]
+struct FooterPortal {
+    #[child]
+    message: Message,
+    #[child]
+    avatar: MessageAvatar,
+    #[child]
+    face: Rect,
+    #[child]
+    header: MessageHeader,
+    #[child]
+    owner: Rect,
+    #[child]
+    surface: Rect,
+    #[child]
+    footer: MessageFooter,
+}
+
+#[test]
+fn a_portaled_footer_and_ghost_variant_do_not_restyle_the_host_message() {
+    with_build_context(|ctx| {
+        let mut s = FooterPortal::build(ctx).unwrap();
+        let theme = Theme::default();
+        s.message
+            .configure(ctx, &theme, MessageProps::default())
+            .unwrap();
+        s.message.height(px(120.));
+        s.avatar.configure(ctx, &theme).unwrap();
+        s.avatar.automation_id("avatar");
+        s.face.width(px(32.)).height(px(32.));
+        s.header.configure(ctx, &theme).unwrap();
+        s.footer.configure(ctx, &theme).unwrap();
+        let ghost = Provider::new(ctx, s.footer.as_ref()).unwrap();
+        ghost
+            .bind(
+                ctx,
+                &State::new(Attributes::default().with("variant", "ghost")),
+            )
+            .unwrap();
+        for separated in [true, false, true] {
+            let _boundary = separated.then(|| {
+                data::source::Portal::new(ctx, s.owner.as_ref(), s.surface.as_ref()).unwrap()
+            });
+            let frame = settled_semantic_snapshot(s.as_mut(), ctx, (360., 120.)).unwrap();
+            let avatar = frame.unique_node_by_automation_id("avatar").unwrap();
+            assert_eq!(avatar.bounds.y, if separated { 88. } else { 56. });
+            assert_eq!(
+                ctx.tree.node(s.header.id()).unwrap().style().padding.left,
+                gfx_ui::lib::taffy::LengthPercentage::length(if separated { 12. } else { 0. })
+            );
+        }
     });
 }
 

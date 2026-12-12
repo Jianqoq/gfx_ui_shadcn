@@ -2,8 +2,8 @@
   "chromium": "158.0.8127.108",
   "sources": {
     "reference/message-actions.html": "a0b6add5929bb80a469de3359d01154dad1818b36ea2faadf0dc167f036c1bce",
-    "reference/message-actions.tsx": "2dff7f604c664a6d9cfba73f8a9d8dc54989af28aeadad90390e20cae828da95",
-    "reference/capture-message-actions.mjs": "c850936f078cb330847454353bfa4bc8de632c2d535558d3ed8de7c447d6a0b1",
+    "reference/message-actions.tsx": "1756825022e94a14e5ad3aa485045266951c9565fb81c79f50782e74bf9a7048",
+    "reference/capture-message-actions.mjs": "216ba2ee34a743427f0aeb315ae2109571f5fd365c6d0dbd39fbe9b354f53f89",
     "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/vite.config.mjs": "f2d9fc04bc385b3c153c74101ef18bcc71865b7c551c5bd2d92c5594ae2893f5",
@@ -1646,6 +1646,1111 @@
               "y": 100.0
             }
           }
+        },
+        {
+          "phase": "quote-start",
+          "focus": "copy",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile",
+            "copy"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 354,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 211.328125,
+              "y": 100,
+              "width": 132.671875,
+              "height": 28
+            },
+            "copy": {
+              "x": 223.328125,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 277.484375,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            },
+            "quote": {
+              "x": 24,
+              "y": 208,
+              "width": 360,
+              "height": 104
+            },
+            "quote-avatar": {
+              "x": 24,
+              "y": 280,
+              "width": 32,
+              "height": 32
+            },
+            "quote-content": {
+              "x": 64,
+              "y": 208,
+              "width": 320,
+              "height": 104
+            },
+            "quote-header": {
+              "x": 64,
+              "y": 208,
+              "width": 320,
+              "height": 16
+            },
+            "quote-body": {
+              "x": 64,
+              "y": 234,
+              "width": 320,
+              "height": 40
+            },
+            "quote-footer": {
+              "x": 64,
+              "y": 284,
+              "width": 320,
+              "height": 28
+            },
+            "reply": {
+              "x": 76,
+              "y": 284,
+              "width": 56.234375,
+              "height": 28
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 223.34375,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 132.65625,
+              "x": 211.34375,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 354.0,
+              "y": 68.0
+            },
+            "quote": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 280.0
+            },
+            "quote-body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 234.0
+            },
+            "quote-content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 208.0
+            },
+            "quote-footer": {
+              "height": 28.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 284.0
+            },
+            "quote-header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 208.0
+            },
+            "reply": {
+              "height": 28.0,
+              "width": 56.22500228881836,
+              "x": 76.0,
+              "y": 284.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 277.4937438964844,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "quote-click",
+          "focus": "reply",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile",
+            "copy",
+            "reply"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 354,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 211.328125,
+              "y": 100,
+              "width": 132.671875,
+              "height": 28
+            },
+            "copy": {
+              "x": 223.328125,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 277.484375,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            },
+            "quote": {
+              "x": 24,
+              "y": 208,
+              "width": 360,
+              "height": 104
+            },
+            "quote-avatar": {
+              "x": 24,
+              "y": 280,
+              "width": 32,
+              "height": 32
+            },
+            "quote-content": {
+              "x": 64,
+              "y": 208,
+              "width": 320,
+              "height": 104
+            },
+            "quote-header": {
+              "x": 64,
+              "y": 208,
+              "width": 320,
+              "height": 16
+            },
+            "quote-body": {
+              "x": 64,
+              "y": 234,
+              "width": 320,
+              "height": 40
+            },
+            "quote-footer": {
+              "x": 64,
+              "y": 284,
+              "width": 320,
+              "height": 28
+            },
+            "reply": {
+              "x": 76,
+              "y": 284,
+              "width": 56.234375,
+              "height": 28
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 223.34375,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 132.65625,
+              "x": 211.34375,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 354.0,
+              "y": 68.0
+            },
+            "quote": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 280.0
+            },
+            "quote-body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 234.0
+            },
+            "quote-content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 208.0
+            },
+            "quote-footer": {
+              "height": 28.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 284.0
+            },
+            "quote-header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 208.0
+            },
+            "reply": {
+              "height": 28.0,
+              "width": 56.22500228881836,
+              "x": 76.0,
+              "y": 284.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 277.4937438964844,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "quote-end",
+          "focus": "reply",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile",
+            "copy",
+            "reply"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 354,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 211.328125,
+              "y": 100,
+              "width": 132.671875,
+              "height": 28
+            },
+            "copy": {
+              "x": 223.328125,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 277.484375,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            },
+            "quote": {
+              "x": 24,
+              "y": 208,
+              "width": 360,
+              "height": 104
+            },
+            "quote-avatar": {
+              "x": 352,
+              "y": 280,
+              "width": 32,
+              "height": 32
+            },
+            "quote-content": {
+              "x": 24,
+              "y": 208,
+              "width": 320,
+              "height": 104
+            },
+            "quote-header": {
+              "x": 302.96875,
+              "y": 208,
+              "width": 41.03125,
+              "height": 16
+            },
+            "quote-body": {
+              "x": 24,
+              "y": 234,
+              "width": 320,
+              "height": 40
+            },
+            "quote-footer": {
+              "x": 24,
+              "y": 284,
+              "width": 320,
+              "height": 28
+            },
+            "reply": {
+              "x": 275.765625,
+              "y": 284,
+              "width": 56.234375,
+              "height": 28
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 223.34375,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 132.65625,
+              "x": 211.34375,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 354.0,
+              "y": 68.0
+            },
+            "quote": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 280.0
+            },
+            "quote-body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 234.0
+            },
+            "quote-content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-footer": {
+              "height": 28.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 284.0
+            },
+            "quote-header": {
+              "height": 16.0,
+              "width": 41.02734375,
+              "x": 302.97265625,
+              "y": 208.0
+            },
+            "reply": {
+              "height": 28.0,
+              "width": 56.22500228881836,
+              "x": 275.7749938964844,
+              "y": 284.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 277.4937438964844,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "host-start",
+          "focus": "reply",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile",
+            "copy",
+            "reply"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 26,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 16
+            },
+            "body": {
+              "x": 64,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 64,
+              "y": 100,
+              "width": 320,
+              "height": 28
+            },
+            "copy": {
+              "x": 76,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 130.15625,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            },
+            "quote": {
+              "x": 24,
+              "y": 208,
+              "width": 360,
+              "height": 104
+            },
+            "quote-avatar": {
+              "x": 352,
+              "y": 280,
+              "width": 32,
+              "height": 32
+            },
+            "quote-content": {
+              "x": 24,
+              "y": 208,
+              "width": 320,
+              "height": 104
+            },
+            "quote-header": {
+              "x": 302.96875,
+              "y": 208,
+              "width": 41.03125,
+              "height": 16
+            },
+            "quote-body": {
+              "x": 24,
+              "y": 234,
+              "width": 320,
+              "height": 40
+            },
+            "quote-footer": {
+              "x": 24,
+              "y": 284,
+              "width": 320,
+              "height": 28
+            },
+            "reply": {
+              "x": 275.765625,
+              "y": 284,
+              "width": 56.234375,
+              "height": 28
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 76.0,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 26.0,
+              "y": 68.0
+            },
+            "quote": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 280.0
+            },
+            "quote-body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 234.0
+            },
+            "quote-content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-footer": {
+              "height": 28.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 284.0
+            },
+            "quote-header": {
+              "height": 16.0,
+              "width": 41.02734375,
+              "x": 302.97265625,
+              "y": 208.0
+            },
+            "reply": {
+              "height": 28.0,
+              "width": 56.22500228881836,
+              "x": 275.7749938964844,
+              "y": 284.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 130.14999389648438,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "quote-enter",
+          "focus": "reply",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile",
+            "copy",
+            "reply",
+            "reply"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 26,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 16
+            },
+            "body": {
+              "x": 64,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 64,
+              "y": 100,
+              "width": 320,
+              "height": 28
+            },
+            "copy": {
+              "x": 76,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 130.15625,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            },
+            "quote": {
+              "x": 24,
+              "y": 208,
+              "width": 360,
+              "height": 104
+            },
+            "quote-avatar": {
+              "x": 352,
+              "y": 280,
+              "width": 32,
+              "height": 32
+            },
+            "quote-content": {
+              "x": 24,
+              "y": 208,
+              "width": 320,
+              "height": 104
+            },
+            "quote-header": {
+              "x": 302.96875,
+              "y": 208,
+              "width": 41.03125,
+              "height": 16
+            },
+            "quote-body": {
+              "x": 24,
+              "y": 234,
+              "width": 320,
+              "height": 40
+            },
+            "quote-footer": {
+              "x": 24,
+              "y": 284,
+              "width": 320,
+              "height": 28
+            },
+            "reply": {
+              "x": 275.765625,
+              "y": 284,
+              "width": 56.234375,
+              "height": 28
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 76.0,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 26.0,
+              "y": 68.0
+            },
+            "quote": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 280.0
+            },
+            "quote-body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 234.0
+            },
+            "quote-content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-footer": {
+              "height": 28.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 284.0
+            },
+            "quote-header": {
+              "height": 16.0,
+              "width": 41.02734375,
+              "x": 302.97265625,
+              "y": 208.0
+            },
+            "reply": {
+              "height": 28.0,
+              "width": 56.22500228881836,
+              "x": 275.7749938964844,
+              "y": 284.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 130.14999389648438,
+              "y": 100.0
+            }
+          }
         }
       ]
     },
@@ -3274,6 +4379,1111 @@
               "height": 28.0,
               "width": 54.50625228881836,
               "x": 277.4937438964844,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "quote-start",
+          "focus": "copy",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile",
+            "copy"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 354,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 211.328125,
+              "y": 100,
+              "width": 132.671875,
+              "height": 28
+            },
+            "copy": {
+              "x": 223.328125,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 277.484375,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            },
+            "quote": {
+              "x": 24,
+              "y": 208,
+              "width": 360,
+              "height": 104
+            },
+            "quote-avatar": {
+              "x": 24,
+              "y": 280,
+              "width": 32,
+              "height": 32
+            },
+            "quote-content": {
+              "x": 64,
+              "y": 208,
+              "width": 320,
+              "height": 104
+            },
+            "quote-header": {
+              "x": 64,
+              "y": 208,
+              "width": 320,
+              "height": 16
+            },
+            "quote-body": {
+              "x": 64,
+              "y": 234,
+              "width": 320,
+              "height": 40
+            },
+            "quote-footer": {
+              "x": 64,
+              "y": 284,
+              "width": 320,
+              "height": 28
+            },
+            "reply": {
+              "x": 76,
+              "y": 284,
+              "width": 56.234375,
+              "height": 28
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 223.34375,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 132.65625,
+              "x": 211.34375,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 354.0,
+              "y": 68.0
+            },
+            "quote": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 280.0
+            },
+            "quote-body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 234.0
+            },
+            "quote-content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 208.0
+            },
+            "quote-footer": {
+              "height": 28.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 284.0
+            },
+            "quote-header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 208.0
+            },
+            "reply": {
+              "height": 28.0,
+              "width": 56.22500228881836,
+              "x": 76.0,
+              "y": 284.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 277.4937438964844,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "quote-click",
+          "focus": "reply",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile",
+            "copy",
+            "reply"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 354,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 211.328125,
+              "y": 100,
+              "width": 132.671875,
+              "height": 28
+            },
+            "copy": {
+              "x": 223.328125,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 277.484375,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            },
+            "quote": {
+              "x": 24,
+              "y": 208,
+              "width": 360,
+              "height": 104
+            },
+            "quote-avatar": {
+              "x": 24,
+              "y": 280,
+              "width": 32,
+              "height": 32
+            },
+            "quote-content": {
+              "x": 64,
+              "y": 208,
+              "width": 320,
+              "height": 104
+            },
+            "quote-header": {
+              "x": 64,
+              "y": 208,
+              "width": 320,
+              "height": 16
+            },
+            "quote-body": {
+              "x": 64,
+              "y": 234,
+              "width": 320,
+              "height": 40
+            },
+            "quote-footer": {
+              "x": 64,
+              "y": 284,
+              "width": 320,
+              "height": 28
+            },
+            "reply": {
+              "x": 76,
+              "y": 284,
+              "width": 56.234375,
+              "height": 28
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 223.34375,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 132.65625,
+              "x": 211.34375,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 354.0,
+              "y": 68.0
+            },
+            "quote": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 280.0
+            },
+            "quote-body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 234.0
+            },
+            "quote-content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 208.0
+            },
+            "quote-footer": {
+              "height": 28.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 284.0
+            },
+            "quote-header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 208.0
+            },
+            "reply": {
+              "height": 28.0,
+              "width": 56.22500228881836,
+              "x": 76.0,
+              "y": 284.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 277.4937438964844,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "quote-end",
+          "focus": "reply",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile",
+            "copy",
+            "reply"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 354,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 211.328125,
+              "y": 100,
+              "width": 132.671875,
+              "height": 28
+            },
+            "copy": {
+              "x": 223.328125,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 277.484375,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            },
+            "quote": {
+              "x": 24,
+              "y": 208,
+              "width": 360,
+              "height": 104
+            },
+            "quote-avatar": {
+              "x": 352,
+              "y": 280,
+              "width": 32,
+              "height": 32
+            },
+            "quote-content": {
+              "x": 24,
+              "y": 208,
+              "width": 320,
+              "height": 104
+            },
+            "quote-header": {
+              "x": 302.96875,
+              "y": 208,
+              "width": 41.03125,
+              "height": 16
+            },
+            "quote-body": {
+              "x": 24,
+              "y": 234,
+              "width": 320,
+              "height": 40
+            },
+            "quote-footer": {
+              "x": 24,
+              "y": 284,
+              "width": 320,
+              "height": 28
+            },
+            "reply": {
+              "x": 275.765625,
+              "y": 284,
+              "width": 56.234375,
+              "height": 28
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 223.34375,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 132.65625,
+              "x": 211.34375,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 354.0,
+              "y": 68.0
+            },
+            "quote": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 280.0
+            },
+            "quote-body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 234.0
+            },
+            "quote-content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-footer": {
+              "height": 28.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 284.0
+            },
+            "quote-header": {
+              "height": 16.0,
+              "width": 41.02734375,
+              "x": 302.97265625,
+              "y": 208.0
+            },
+            "reply": {
+              "height": 28.0,
+              "width": 56.22500228881836,
+              "x": 275.7749938964844,
+              "y": 284.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 277.4937438964844,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "host-start",
+          "focus": "reply",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile",
+            "copy",
+            "reply"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 26,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 16
+            },
+            "body": {
+              "x": 64,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 64,
+              "y": 100,
+              "width": 320,
+              "height": 28
+            },
+            "copy": {
+              "x": 76,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 130.15625,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            },
+            "quote": {
+              "x": 24,
+              "y": 208,
+              "width": 360,
+              "height": 104
+            },
+            "quote-avatar": {
+              "x": 352,
+              "y": 280,
+              "width": 32,
+              "height": 32
+            },
+            "quote-content": {
+              "x": 24,
+              "y": 208,
+              "width": 320,
+              "height": 104
+            },
+            "quote-header": {
+              "x": 302.96875,
+              "y": 208,
+              "width": 41.03125,
+              "height": 16
+            },
+            "quote-body": {
+              "x": 24,
+              "y": 234,
+              "width": 320,
+              "height": 40
+            },
+            "quote-footer": {
+              "x": 24,
+              "y": 284,
+              "width": 320,
+              "height": 28
+            },
+            "reply": {
+              "x": 275.765625,
+              "y": 284,
+              "width": 56.234375,
+              "height": 28
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 76.0,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 26.0,
+              "y": 68.0
+            },
+            "quote": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 280.0
+            },
+            "quote-body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 234.0
+            },
+            "quote-content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-footer": {
+              "height": 28.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 284.0
+            },
+            "quote-header": {
+              "height": 16.0,
+              "width": 41.02734375,
+              "x": 302.97265625,
+              "y": 208.0
+            },
+            "reply": {
+              "height": 28.0,
+              "width": 56.22500228881836,
+              "x": 275.7749938964844,
+              "y": 284.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 130.14999389648438,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "quote-enter",
+          "focus": "reply",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile",
+            "copy",
+            "reply",
+            "reply"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 104
+            },
+            "avatar": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 28
+            },
+            "profile": {
+              "x": 26,
+              "y": 68,
+              "width": 28,
+              "height": 28
+            },
+            "content": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 104
+            },
+            "header": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 16
+            },
+            "body": {
+              "x": 64,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 64,
+              "y": 100,
+              "width": 320,
+              "height": 28
+            },
+            "copy": {
+              "x": 76,
+              "y": 100,
+              "width": 54.15625,
+              "height": 28
+            },
+            "retry": {
+              "x": 130.15625,
+              "y": 100,
+              "width": 54.515625,
+              "height": 28
+            },
+            "after": {
+              "x": 24,
+              "y": 128,
+              "width": 54.96875,
+              "height": 32
+            },
+            "quote": {
+              "x": 24,
+              "y": 208,
+              "width": 360,
+              "height": 104
+            },
+            "quote-avatar": {
+              "x": 352,
+              "y": 280,
+              "width": 32,
+              "height": 32
+            },
+            "quote-content": {
+              "x": 24,
+              "y": 208,
+              "width": 320,
+              "height": 104
+            },
+            "quote-header": {
+              "x": 302.96875,
+              "y": 208,
+              "width": 41.03125,
+              "height": 16
+            },
+            "quote-body": {
+              "x": 24,
+              "y": 234,
+              "width": 320,
+              "height": 40
+            },
+            "quote-footer": {
+              "x": 24,
+              "y": 284,
+              "width": 320,
+              "height": 28
+            },
+            "reply": {
+              "x": 275.765625,
+              "y": 284,
+              "width": 56.234375,
+              "height": 28
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 32.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 128.0
+            },
+            "avatar": {
+              "height": 28.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 28.0,
+              "width": 54.150001525878906,
+              "x": 76.0,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 28.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "message": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 28.0,
+              "width": 28.0,
+              "x": 26.0,
+              "y": 68.0
+            },
+            "quote": {
+              "height": 104.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 280.0
+            },
+            "quote-body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 234.0
+            },
+            "quote-content": {
+              "height": 104.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-footer": {
+              "height": 28.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 284.0
+            },
+            "quote-header": {
+              "height": 16.0,
+              "width": 41.02734375,
+              "x": 302.97265625,
+              "y": 208.0
+            },
+            "reply": {
+              "height": 28.0,
+              "width": 56.22500228881836,
+              "x": 275.7749938964844,
+              "y": 284.0
+            },
+            "retry": {
+              "height": 28.0,
+              "width": 54.50625228881836,
+              "x": 130.14999389648438,
               "y": 100.0
             }
           }
@@ -4908,6 +7118,1111 @@
               "y": 100.0
             }
           }
+        },
+        {
+          "phase": "quote-start",
+          "focus": "copy",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile",
+            "copy"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 205.265625,
+              "y": 100,
+              "width": 138.734375,
+              "height": 32
+            },
+            "copy": {
+              "x": 217.265625,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 274.4375,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            },
+            "quote": {
+              "x": 24,
+              "y": 208,
+              "width": 360,
+              "height": 108
+            },
+            "quote-avatar": {
+              "x": 24,
+              "y": 284,
+              "width": 32,
+              "height": 32
+            },
+            "quote-content": {
+              "x": 64,
+              "y": 208,
+              "width": 320,
+              "height": 108
+            },
+            "quote-header": {
+              "x": 64,
+              "y": 208,
+              "width": 320,
+              "height": 16
+            },
+            "quote-body": {
+              "x": 64,
+              "y": 234,
+              "width": 320,
+              "height": 40
+            },
+            "quote-footer": {
+              "x": 64,
+              "y": 284,
+              "width": 320,
+              "height": 32
+            },
+            "reply": {
+              "x": 76,
+              "y": 284,
+              "width": 59.4375,
+              "height": 32
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 217.2822265625,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 138.7177734375,
+              "x": 205.2822265625,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "quote": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 284.0
+            },
+            "quote-body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 234.0
+            },
+            "quote-content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 208.0
+            },
+            "quote-footer": {
+              "height": 32.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 284.0
+            },
+            "quote-header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 208.0
+            },
+            "reply": {
+              "height": 32.0,
+              "width": 59.43359375,
+              "x": 76.0,
+              "y": 284.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 274.4462890625,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "quote-click",
+          "focus": "reply",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile",
+            "copy",
+            "reply"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 205.265625,
+              "y": 100,
+              "width": 138.734375,
+              "height": 32
+            },
+            "copy": {
+              "x": 217.265625,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 274.4375,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            },
+            "quote": {
+              "x": 24,
+              "y": 208,
+              "width": 360,
+              "height": 108
+            },
+            "quote-avatar": {
+              "x": 24,
+              "y": 284,
+              "width": 32,
+              "height": 32
+            },
+            "quote-content": {
+              "x": 64,
+              "y": 208,
+              "width": 320,
+              "height": 108
+            },
+            "quote-header": {
+              "x": 64,
+              "y": 208,
+              "width": 320,
+              "height": 16
+            },
+            "quote-body": {
+              "x": 64,
+              "y": 234,
+              "width": 320,
+              "height": 40
+            },
+            "quote-footer": {
+              "x": 64,
+              "y": 284,
+              "width": 320,
+              "height": 32
+            },
+            "reply": {
+              "x": 76,
+              "y": 284,
+              "width": 59.4375,
+              "height": 32
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 217.2822265625,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 138.7177734375,
+              "x": 205.2822265625,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "quote": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 284.0
+            },
+            "quote-body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 234.0
+            },
+            "quote-content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 208.0
+            },
+            "quote-footer": {
+              "height": 32.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 284.0
+            },
+            "quote-header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 208.0
+            },
+            "reply": {
+              "height": 32.0,
+              "width": 59.43359375,
+              "x": 76.0,
+              "y": 284.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 274.4462890625,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "quote-end",
+          "focus": "reply",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile",
+            "copy",
+            "reply"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 205.265625,
+              "y": 100,
+              "width": 138.734375,
+              "height": 32
+            },
+            "copy": {
+              "x": 217.265625,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 274.4375,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            },
+            "quote": {
+              "x": 24,
+              "y": 208,
+              "width": 360,
+              "height": 108
+            },
+            "quote-avatar": {
+              "x": 352,
+              "y": 284,
+              "width": 32,
+              "height": 32
+            },
+            "quote-content": {
+              "x": 24,
+              "y": 208,
+              "width": 320,
+              "height": 108
+            },
+            "quote-header": {
+              "x": 302.96875,
+              "y": 208,
+              "width": 41.03125,
+              "height": 16
+            },
+            "quote-body": {
+              "x": 24,
+              "y": 234,
+              "width": 320,
+              "height": 40
+            },
+            "quote-footer": {
+              "x": 24,
+              "y": 284,
+              "width": 320,
+              "height": 32
+            },
+            "reply": {
+              "x": 272.5625,
+              "y": 284,
+              "width": 59.4375,
+              "height": 32
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 217.2822265625,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 138.7177734375,
+              "x": 205.2822265625,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "quote": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 284.0
+            },
+            "quote-body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 234.0
+            },
+            "quote-content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-footer": {
+              "height": 32.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 284.0
+            },
+            "quote-header": {
+              "height": 16.0,
+              "width": 41.02734375,
+              "x": 302.97265625,
+              "y": 208.0
+            },
+            "reply": {
+              "height": 32.0,
+              "width": 59.43359375,
+              "x": 272.56640625,
+              "y": 284.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 274.4462890625,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "host-start",
+          "focus": "reply",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile",
+            "copy",
+            "reply"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 16
+            },
+            "body": {
+              "x": 64,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 64,
+              "y": 100,
+              "width": 320,
+              "height": 32
+            },
+            "copy": {
+              "x": 76,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 133.171875,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            },
+            "quote": {
+              "x": 24,
+              "y": 208,
+              "width": 360,
+              "height": 108
+            },
+            "quote-avatar": {
+              "x": 352,
+              "y": 284,
+              "width": 32,
+              "height": 32
+            },
+            "quote-content": {
+              "x": 24,
+              "y": 208,
+              "width": 320,
+              "height": 108
+            },
+            "quote-header": {
+              "x": 302.96875,
+              "y": 208,
+              "width": 41.03125,
+              "height": 16
+            },
+            "quote-body": {
+              "x": 24,
+              "y": 234,
+              "width": 320,
+              "height": 40
+            },
+            "quote-footer": {
+              "x": 24,
+              "y": 284,
+              "width": 320,
+              "height": 32
+            },
+            "reply": {
+              "x": 272.5625,
+              "y": 284,
+              "width": 59.4375,
+              "height": 32
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 76.0,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "quote": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 284.0
+            },
+            "quote-body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 234.0
+            },
+            "quote-content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-footer": {
+              "height": 32.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 284.0
+            },
+            "quote-header": {
+              "height": 16.0,
+              "width": 41.02734375,
+              "x": 302.97265625,
+              "y": 208.0
+            },
+            "reply": {
+              "height": 32.0,
+              "width": 59.43359375,
+              "x": 272.56640625,
+              "y": 284.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 133.1640625,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "quote-enter",
+          "focus": "reply",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile",
+            "copy",
+            "reply",
+            "reply"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 16
+            },
+            "body": {
+              "x": 64,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 64,
+              "y": 100,
+              "width": 320,
+              "height": 32
+            },
+            "copy": {
+              "x": 76,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 133.171875,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            },
+            "quote": {
+              "x": 24,
+              "y": 208,
+              "width": 360,
+              "height": 108
+            },
+            "quote-avatar": {
+              "x": 352,
+              "y": 284,
+              "width": 32,
+              "height": 32
+            },
+            "quote-content": {
+              "x": 24,
+              "y": 208,
+              "width": 320,
+              "height": 108
+            },
+            "quote-header": {
+              "x": 302.96875,
+              "y": 208,
+              "width": 41.03125,
+              "height": 16
+            },
+            "quote-body": {
+              "x": 24,
+              "y": 234,
+              "width": 320,
+              "height": 40
+            },
+            "quote-footer": {
+              "x": 24,
+              "y": 284,
+              "width": 320,
+              "height": 32
+            },
+            "reply": {
+              "x": 272.5625,
+              "y": 284,
+              "width": 59.4375,
+              "height": 32
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 76.0,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "quote": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 284.0
+            },
+            "quote-body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 234.0
+            },
+            "quote-content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-footer": {
+              "height": 32.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 284.0
+            },
+            "quote-header": {
+              "height": 16.0,
+              "width": 41.02734375,
+              "x": 302.97265625,
+              "y": 208.0
+            },
+            "reply": {
+              "height": 32.0,
+              "width": 59.43359375,
+              "x": 272.56640625,
+              "y": 284.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 133.1640625,
+              "y": 100.0
+            }
+          }
         }
       ]
     },
@@ -6539,33 +9854,1150 @@
               "y": 100.0
             }
           }
+        },
+        {
+          "phase": "quote-start",
+          "focus": "copy",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile",
+            "copy"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 205.265625,
+              "y": 100,
+              "width": 138.734375,
+              "height": 32
+            },
+            "copy": {
+              "x": 217.265625,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 274.4375,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            },
+            "quote": {
+              "x": 24,
+              "y": 208,
+              "width": 360,
+              "height": 108
+            },
+            "quote-avatar": {
+              "x": 24,
+              "y": 284,
+              "width": 32,
+              "height": 32
+            },
+            "quote-content": {
+              "x": 64,
+              "y": 208,
+              "width": 320,
+              "height": 108
+            },
+            "quote-header": {
+              "x": 64,
+              "y": 208,
+              "width": 320,
+              "height": 16
+            },
+            "quote-body": {
+              "x": 64,
+              "y": 234,
+              "width": 320,
+              "height": 40
+            },
+            "quote-footer": {
+              "x": 64,
+              "y": 284,
+              "width": 320,
+              "height": 32
+            },
+            "reply": {
+              "x": 76,
+              "y": 284,
+              "width": 59.4375,
+              "height": 32
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 217.2822265625,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 138.7177734375,
+              "x": 205.2822265625,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "quote": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 284.0
+            },
+            "quote-body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 234.0
+            },
+            "quote-content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 208.0
+            },
+            "quote-footer": {
+              "height": 32.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 284.0
+            },
+            "quote-header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 208.0
+            },
+            "reply": {
+              "height": 32.0,
+              "width": 59.43359375,
+              "x": 76.0,
+              "y": 284.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 274.4462890625,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "quote-click",
+          "focus": "reply",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile",
+            "copy",
+            "reply"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 205.265625,
+              "y": 100,
+              "width": 138.734375,
+              "height": 32
+            },
+            "copy": {
+              "x": 217.265625,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 274.4375,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            },
+            "quote": {
+              "x": 24,
+              "y": 208,
+              "width": 360,
+              "height": 108
+            },
+            "quote-avatar": {
+              "x": 24,
+              "y": 284,
+              "width": 32,
+              "height": 32
+            },
+            "quote-content": {
+              "x": 64,
+              "y": 208,
+              "width": 320,
+              "height": 108
+            },
+            "quote-header": {
+              "x": 64,
+              "y": 208,
+              "width": 320,
+              "height": 16
+            },
+            "quote-body": {
+              "x": 64,
+              "y": 234,
+              "width": 320,
+              "height": 40
+            },
+            "quote-footer": {
+              "x": 64,
+              "y": 284,
+              "width": 320,
+              "height": 32
+            },
+            "reply": {
+              "x": 76,
+              "y": 284,
+              "width": 59.4375,
+              "height": 32
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 217.2822265625,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 138.7177734375,
+              "x": 205.2822265625,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "quote": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 284.0
+            },
+            "quote-body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 234.0
+            },
+            "quote-content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 208.0
+            },
+            "quote-footer": {
+              "height": 32.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 284.0
+            },
+            "quote-header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 208.0
+            },
+            "reply": {
+              "height": 32.0,
+              "width": 59.43359375,
+              "x": 76.0,
+              "y": 284.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 274.4462890625,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "quote-end",
+          "focus": "reply",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile",
+            "copy",
+            "reply"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 352,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 24,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 297.34375,
+              "y": 24,
+              "width": 46.65625,
+              "height": 16
+            },
+            "body": {
+              "x": 24,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 205.265625,
+              "y": 100,
+              "width": 138.734375,
+              "height": 32
+            },
+            "copy": {
+              "x": 217.265625,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 274.4375,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            },
+            "quote": {
+              "x": 24,
+              "y": 208,
+              "width": 360,
+              "height": 108
+            },
+            "quote-avatar": {
+              "x": 352,
+              "y": 284,
+              "width": 32,
+              "height": 32
+            },
+            "quote-content": {
+              "x": 24,
+              "y": 208,
+              "width": 320,
+              "height": 108
+            },
+            "quote-header": {
+              "x": 302.96875,
+              "y": 208,
+              "width": 41.03125,
+              "height": 16
+            },
+            "quote-body": {
+              "x": 24,
+              "y": 234,
+              "width": 320,
+              "height": 40
+            },
+            "quote-footer": {
+              "x": 24,
+              "y": 284,
+              "width": 320,
+              "height": 32
+            },
+            "reply": {
+              "x": 272.5625,
+              "y": 284,
+              "width": 59.4375,
+              "height": 32
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 217.2822265625,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 138.7177734375,
+              "x": 205.2822265625,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 46.646484375,
+              "x": 297.353515625,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 68.0
+            },
+            "quote": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 284.0
+            },
+            "quote-body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 234.0
+            },
+            "quote-content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-footer": {
+              "height": 32.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 284.0
+            },
+            "quote-header": {
+              "height": 16.0,
+              "width": 41.02734375,
+              "x": 302.97265625,
+              "y": 208.0
+            },
+            "reply": {
+              "height": 32.0,
+              "width": 59.43359375,
+              "x": 272.56640625,
+              "y": 284.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 274.4462890625,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "host-start",
+          "focus": "reply",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile",
+            "copy",
+            "reply"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 16
+            },
+            "body": {
+              "x": 64,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 64,
+              "y": 100,
+              "width": 320,
+              "height": 32
+            },
+            "copy": {
+              "x": 76,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 133.171875,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            },
+            "quote": {
+              "x": 24,
+              "y": 208,
+              "width": 360,
+              "height": 108
+            },
+            "quote-avatar": {
+              "x": 352,
+              "y": 284,
+              "width": 32,
+              "height": 32
+            },
+            "quote-content": {
+              "x": 24,
+              "y": 208,
+              "width": 320,
+              "height": 108
+            },
+            "quote-header": {
+              "x": 302.96875,
+              "y": 208,
+              "width": 41.03125,
+              "height": 16
+            },
+            "quote-body": {
+              "x": 24,
+              "y": 234,
+              "width": 320,
+              "height": 40
+            },
+            "quote-footer": {
+              "x": 24,
+              "y": 284,
+              "width": 320,
+              "height": 32
+            },
+            "reply": {
+              "x": 272.5625,
+              "y": 284,
+              "width": 59.4375,
+              "height": 32
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 76.0,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "quote": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 284.0
+            },
+            "quote-body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 234.0
+            },
+            "quote-content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-footer": {
+              "height": 32.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 284.0
+            },
+            "quote-header": {
+              "height": 16.0,
+              "width": 41.02734375,
+              "x": 302.97265625,
+              "y": 208.0
+            },
+            "reply": {
+              "height": 32.0,
+              "width": 59.43359375,
+              "x": 272.56640625,
+              "y": 284.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 133.1640625,
+              "y": 100.0
+            }
+          }
+        },
+        {
+          "phase": "quote-enter",
+          "focus": "reply",
+          "events": [
+            "copy",
+            "profile",
+            "profile",
+            "profile",
+            "copy",
+            "reply",
+            "reply"
+          ],
+          "boxes": {
+            "message": {
+              "x": 24,
+              "y": 24,
+              "width": 360,
+              "height": 108
+            },
+            "avatar": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "profile": {
+              "x": 24,
+              "y": 68,
+              "width": 32,
+              "height": 32
+            },
+            "content": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 108
+            },
+            "header": {
+              "x": 64,
+              "y": 24,
+              "width": 320,
+              "height": 16
+            },
+            "body": {
+              "x": 64,
+              "y": 50,
+              "width": 320,
+              "height": 40
+            },
+            "footer": {
+              "x": 64,
+              "y": 100,
+              "width": 320,
+              "height": 32
+            },
+            "copy": {
+              "x": 76,
+              "y": 100,
+              "width": 57.171875,
+              "height": 32
+            },
+            "retry": {
+              "x": 133.171875,
+              "y": 100,
+              "width": 57.5625,
+              "height": 32
+            },
+            "after": {
+              "x": 24,
+              "y": 132,
+              "width": 54.96875,
+              "height": 36
+            },
+            "quote": {
+              "x": 24,
+              "y": 208,
+              "width": 360,
+              "height": 108
+            },
+            "quote-avatar": {
+              "x": 352,
+              "y": 284,
+              "width": 32,
+              "height": 32
+            },
+            "quote-content": {
+              "x": 24,
+              "y": 208,
+              "width": 320,
+              "height": 108
+            },
+            "quote-header": {
+              "x": 302.96875,
+              "y": 208,
+              "width": 41.03125,
+              "height": 16
+            },
+            "quote-body": {
+              "x": 24,
+              "y": 234,
+              "width": 320,
+              "height": 40
+            },
+            "quote-footer": {
+              "x": 24,
+              "y": 284,
+              "width": 320,
+              "height": 32
+            },
+            "reply": {
+              "x": 272.5625,
+              "y": 284,
+              "width": 59.4375,
+              "height": 32
+            }
+          },
+          "retryEnabled": false,
+          "native_boxes": {
+            "after": {
+              "height": 36.0,
+              "width": 54.9560546875,
+              "x": 24.0,
+              "y": 132.0
+            },
+            "avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 50.0
+            },
+            "content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "copy": {
+              "height": 32.0,
+              "width": 57.1640625,
+              "x": 76.0,
+              "y": 100.0
+            },
+            "footer": {
+              "height": 32.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 100.0
+            },
+            "header": {
+              "height": 16.0,
+              "width": 320.0,
+              "x": 64.0,
+              "y": 24.0
+            },
+            "message": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 24.0
+            },
+            "profile": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 24.0,
+              "y": 68.0
+            },
+            "quote": {
+              "height": 108.0,
+              "width": 360.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-avatar": {
+              "height": 32.0,
+              "width": 32.0,
+              "x": 352.0,
+              "y": 284.0
+            },
+            "quote-body": {
+              "height": 40.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 234.0
+            },
+            "quote-content": {
+              "height": 108.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 208.0
+            },
+            "quote-footer": {
+              "height": 32.0,
+              "width": 320.0,
+              "x": 24.0,
+              "y": 284.0
+            },
+            "quote-header": {
+              "height": 16.0,
+              "width": 41.02734375,
+              "x": 302.97265625,
+              "y": 208.0
+            },
+            "reply": {
+              "height": 32.0,
+              "width": 59.43359375,
+              "x": 272.56640625,
+              "y": 284.0
+            },
+            "retry": {
+              "height": 32.0,
+              "width": 57.5537109375,
+              "x": 133.1640625,
+              "y": 100.0
+            }
+          }
         }
       ]
     }
   ],
-  "executable": "3908f10889ae1a2eb2ed0a4375ada99fe4f46b25c24c14efb84aa2f7f3991bd4",
-  "states": 52,
-  "boxes": 484,
+  "executable": "dd6b2a58e1d06d790e44e9f00efea9ee9a46c42f70668d1897b7d21b6b096716",
+  "states": 72,
+  "boxes": 824,
   "maximum_geometry_error_px": 0.0166015625,
   "screenshots": {
-    "browser-message-actions-nova-light.png": "0b8c972746f053b234f41e45307240a860963796a5acd5ae6f08ace1af1ddcd1",
+    "browser-message-actions-nova-light.png": "f3b6437be4b83b9d6f752922d657ed0bbfd40bf69a7090419cdbed9cc93f144e",
+    "browser-message-actions-nova-light-portal.png": "fbea524aeddc4bad6273c13da15c5aa58b9dd1df95258c8b7ce8b6b2e3538836",
     "native-message-actions-nova-light.png": "6e217b9fa48158c6de0aa0a05f2f6fbb081e0ac7e16cf47226479b078f70e020",
-    "browser-message-actions-nova-dark.png": "4e388694cb9089d5386d868c7272b9e934e03ffc6f4a7b545ba780317486b51f",
+    "native-message-actions-nova-light-portal.png": "9f265f5210734693e2250146b95edcbb9c6871d3540f7bdb2dd83f548eb3133a",
+    "browser-message-actions-nova-dark.png": "1f784e4cc3d9846d948d1e52c660129c28c1f55a00ce607a831e021484c9cf3c",
+    "browser-message-actions-nova-dark-portal.png": "33719f9dc3ebf21ee9b0a1db450cd76b2d94e726b171bbd71fcfc1eda13ba880",
     "native-message-actions-nova-dark.png": "7755d39f7343a89fe03db259786a6953d96efdbe2302682a674bab2b556854fa",
-    "browser-message-actions-vega-light.png": "b59b6c672e6579ffb785c7e4f9309d0232dbb29631b57b9cd92b10a1b9d9d885",
+    "native-message-actions-nova-dark-portal.png": "c53d0d83aac2497590c87ecdc8acd0bce83677eb057c4afe299063de5bc9d283",
+    "browser-message-actions-vega-light.png": "a5ea20f661c5f954d3a2c19dd4e3b439df1880d915337b9f0eb3979b739b516b",
+    "browser-message-actions-vega-light-portal.png": "e0cec6cb86ddcef0cd6af4b2f4aed1bfa6d3b72f0dc9eca118efac0f57a51594",
     "native-message-actions-vega-light.png": "57fd3e515a111261811dced43b2736e2f3544f74435228cb7d89e9826c4e6a0b",
-    "browser-message-actions-vega-dark.png": "a95268020981a94710ec41102de30a885e866f16fbd4796e2cf3ad647be00200",
-    "native-message-actions-vega-dark.png": "ba8459d838d047c6476f07d157d4c480f15c30cab04e7e46b3db68fc3a96f9d8"
+    "native-message-actions-vega-light-portal.png": "c7ee0fcdfb878f5499949dd5adb95b7bb9a6a7c2815ac91c9a5821fb461ad557",
+    "browser-message-actions-vega-dark.png": "ae472e09f0cdf48bb1e398d4264364e2e3442fd765ce593eac9ff71b01d2f69c",
+    "browser-message-actions-vega-dark-portal.png": "5d350a4998989335c69f58fe2707587809e3424b56ccd0ccc6daf7b011691f7a",
+    "native-message-actions-vega-dark.png": "ba8459d838d047c6476f07d157d4c480f15c30cab04e7e46b3db68fc3a96f9d8",
+    "native-message-actions-vega-dark-portal.png": "f4c0ba2380c1b631b62c9cbea150391d1f41e90667a1a20ca90659630a2ce8a0"
   },
   "native_sources": {
-    "Cargo.lock": "3ba56e73ce4f71859474488065b3afff496b97e155374180b97209574b73fdb6",
-    "examples/message_actions.rs": "ae31cc6e3de9257d67445a52c2c3859596de370cc99984184aa8f8842808f258",
-    "src/message.rs": "10710a00795ce4f148e99d98b55b2c7cfde362991802a11a0d9edcbb31c2d175",
+    "Cargo.lock": "ef67150c4c0999980d439b6e1c1f1b82aed3fa0008b920d70c81c50a0babc8b9",
+    "examples/message_actions.rs": "184f2614ba14db5bd7362279404b8d647f7cda00f88404bd43197dadbe902768",
+    "src/message.rs": "9a116025a0d00b5a9cdd02eca4310d1d4b25474fe430374874986b063f667d2d",
     "src/message/skin.rs": "2288635ab1c0db39de881bbb9650920144b3ead40288e735b9329ea5dce6fe70",
-    "src/message/context.rs": "d2f88dda49b0a2e073233dc351db915d39918be5b93d8860cc3b0aec779e7952",
+    "src/message/context.rs": "7c4c36529a3b663a5785f335a5d3280df933ea3adc964e1fa6539d046c58c6c9",
     "src/layout_direction.rs": "e481a4f89c03756df2cef575a9e5488846e21f19599ec303ff89dbe0731d68a5",
     "src/scoped.rs": "256bd1f5d04c0492be0c794415a5e7b4df5550ab4826a3c6ccaefc3d395b15bd",
-    "src/button.rs": "b3c4d92bca23418490eda82734eb74573acf556a5994300eee633f5c3ce0e5db",
-    "tools/compare_message_actions.py": "ad265923d52ba6549c83b6421b3200c2a2b8336f434becb9b81d67f2b8c804ce"
+    "src/button.rs": "99e2ef57779b5182718363bad86e442701175e1ddc1abb45ca1769895a2711a0",
+    "src/data.rs": "821bb97998a5dcb2442e04f9ca24a70490d97000adbbaf8fb250b593e1e223c8",
+    "src/data/source.rs": "09387e17d4609eb97a08fe3b09605c4d4714a0fd792d922c756830ffa5b47465",
+    "src/dialog/portal.rs": "8c1b7811dedadd32ef873850c3d4a3330a09fbf74ea5e1d8618061081324e996",
+    "src/portal_boundary.rs": "57c8e4b1d688f966578102ba775049361798c3104b8618391b218b623fac9474",
+    "tools/compare_message_actions.py": "adc526c90c63b4b61773948b6317283f51a703a2e0a91ed44094e96975d1b2bd"
   }
 }

@@ -1,4 +1,4 @@
-//! Named groups match every qualifying ancestor, including nested Message roots.
+//! Named groups match every qualifying physical ancestor, including nested Message roots.
 use crate::{
     data,
     layout_direction::{LayoutDirectionReading, use_layout_direction},
@@ -59,25 +59,30 @@ impl PartFamily for Family {
         live: &Entries<Self>,
         data: &data::Reading,
     ) -> gfx_ui::errors::Result<HashMap<ElementId, Facts>> {
-        let mut roots = HashMap::new();
-        for (&id, entry) in live {
-            if entry.kind != Kind::Message {
-                continue;
-            }
-            let mut facts = Facts {
-                end: data.matches(ctx, id, "align", "end"),
-                ..Default::default()
-            };
-            let mut pending: Vec<_> = ctx.tree.node(id)?.child_ids().collect();
-            while let Some(child) = pending.pop() {
-                if !data.is_mounted(ctx, child) {
-                    continue;
+        let mut roots: HashMap<_, _> = live
+            .values()
+            .filter(|entry| entry.kind == Kind::Message)
+            .map(|entry| {
+                (
+                    entry.id,
+                    Facts {
+                        end: data.matches(ctx, entry.id, "align", "end"),
+                        ..Default::default()
+                    },
+                )
+            })
+            .collect();
+        // Both :has() and group selectors stop at the physical portal surface.
+        // Walking retained ownership here let a dialog footer lift the host avatar.
+        let footers = data.matching_values(ctx, "slot", &["message-footer"]);
+        let ghosts = data.matching_values(ctx, "variant", &["ghost"]);
+        for (id, value) in footers.into_iter().chain(ghosts) {
+            for ancestor in data.source_ancestors(ctx, id)?.skip(1) {
+                if let Some(group) = roots.get_mut(&ancestor) {
+                    group.footer |= value == "message-footer";
+                    group.ghost |= value == "ghost";
                 }
-                facts.footer |= data.matches(ctx, child, "slot", "message-footer");
-                facts.ghost |= data.matches(ctx, child, "variant", "ghost");
-                pending.extend(ctx.tree.node(child)?.child_ids());
             }
-            roots.insert(id, facts);
         }
         let mut result = HashMap::with_capacity(live.len());
         for (&id, entry) in live {
@@ -85,8 +90,8 @@ impl PartFamily for Family {
             if entry.kind == Kind::Message {
                 facts.end = roots[&id].end;
             } else {
-                for ancestor in ctx.tree.node(id)?.ancestors().skip(1) {
-                    if let Some(group) = roots.get(&ancestor.id()) {
+                for ancestor in data.source_ancestors(ctx, id)?.skip(1) {
+                    if let Some(group) = roots.get(&ancestor) {
                         facts.end |= group.end;
                         facts.footer |= group.footer;
                         facts.ghost |= group.ghost;

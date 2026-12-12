@@ -1,6 +1,8 @@
 //! Authored actions inside the passive Message parts, exercised in a real native window.
 use gfx_ui_shadcn::{
     button::{Button, ButtonEvents, ButtonProps, ButtonSize, ButtonVariant},
+    data::{Attributes, DataAttributes},
+    dialog::DialogPortal,
     gfx_ui::{
         Command,
         app::{AppRunner, Window, WindowConfig, WindowFlags},
@@ -12,7 +14,7 @@ use gfx_ui_shadcn::{
         macros::{app, component},
         prelude::*,
         semantics::SemanticRole,
-        var::StateCell,
+        var::{State, StateCell},
     },
     message::{
         Message, MessageAlign, MessageAvatar, MessageContent, MessageFooter, MessageGroup,
@@ -34,7 +36,81 @@ fn profile() -> (String, String) {
     )
 }
 
-#[component(hierarchy:root {group {message {avatar {profile} content {header {author} body footer {copy retry}}}} after})]
+#[component(hierarchy:root {avatar {face {initial}} content {header {author} body footer {reply}}})]
+struct Quote {
+    #[child]
+    root: Message,
+    #[child]
+    avatar: MessageAvatar,
+    #[child]
+    face: Rect,
+    #[child]
+    initial: Text,
+    #[child]
+    content: MessageContent,
+    #[child]
+    header: MessageHeader,
+    #[child]
+    author: Text,
+    #[child]
+    body: Text,
+    #[child]
+    footer: DataAttributes<MessageFooter>,
+    #[child]
+    reply: Button,
+}
+
+impl Quote {
+    fn configure(
+        &mut self,
+        ctx: &mut BuildContext,
+        theme: &Theme,
+        align: &StateCell<MessageAlign>,
+    ) -> anyhow::Result<()> {
+        self.root.configure(
+            ctx,
+            theme,
+            MessageProps {
+                align_source: Some(align),
+                ..Default::default()
+            },
+        )?;
+        self.root
+            .position(absolute())
+            .inset_top(px(208.))
+            .inset_left(px(24.))
+            .width(px(360.))
+            .height(gfx_ui::lib::taffy::Dimension::auto())
+            .automation_id("quote");
+        self.avatar.configure(ctx, theme)?;
+        self.avatar.automation_id("quote-avatar");
+        self.face
+            .width(px(32.))
+            .height(px(32.))
+            .display(flex())
+            .align_items(align_center())
+            .justify_content(justify_center());
+        self.initial.text("L".to_owned());
+        self.content.configure(ctx, theme)?;
+        self.content.automation_id("quote-content");
+        self.header.configure(ctx, theme)?;
+        self.header.automation_id("quote-header");
+        self.author.text("Lin".to_owned());
+        self.body
+            .height(px(40.))
+            .text("Original note.".to_owned())
+            .automation_id("quote-body");
+        self.footer.root.configure(ctx, theme)?;
+        self.footer.configure(
+            ctx,
+            &State::new(Attributes::default().with("slot", "metadata")),
+        )?;
+        self.footer.width(pct(100.)).automation_id("quote-footer");
+        Ok(())
+    }
+}
+
+#[component(hierarchy:root {group {message {avatar {profile} content {header {author} body footer {copy retry} portal}}} after})]
 struct Scene {
     #[child]
     root: Rect,
@@ -60,6 +136,8 @@ struct Scene {
     copy: Button,
     #[child]
     retry: Button,
+    #[child]
+    portal: DialogPortal<Quote>,
     #[child]
     after: Button,
 }
@@ -88,7 +166,7 @@ impl WidgetInit for Scene {
             .flex_direction(flex_column())
             .align_items(align_start())
             .color(theme.tokens.get_val().background);
-        theme.provide_text_style(ctx, self.root.id())?;
+        theme.provide_window_text_style(ctx)?;
         self.group.configure(ctx, &theme)?;
         self.group.root.width(px(360.));
         let align = StateCell::new(MessageAlign::Start);
@@ -116,7 +194,19 @@ impl WidgetInit for Scene {
             .automation_id("body");
         self.footer.configure(ctx, &theme)?;
         self.footer.root.visible(&footer).automation_id("footer");
+        let quote_align = StateCell::new(MessageAlign::Start);
+        let quote_open = StateCell::new(false);
+        self.portal.content.configure(ctx, &theme, &quote_align)?;
+        self.portal.root.visible(&quote_open);
         for (button, id, label, size, variant, name) in [
+            (
+                &mut self.portal.content.reply,
+                "reply",
+                "Reply",
+                ButtonSize::Sm,
+                ButtonVariant::Outline,
+                None,
+            ),
             (
                 &mut self.profile,
                 "profile",
@@ -168,13 +258,24 @@ impl WidgetInit for Scene {
             )?;
             button.automation_id(id);
         }
-        ctx.register_command(
-            self.id(),
-            &Command::new("end", "Align message at end", move |_| {
-                align.set(MessageAlign::End);
-                Ok(())
-            }),
-        )?;
+        for (action, source, target) in [
+            ("end", align.clone(), MessageAlign::End),
+            ("host-start", align, MessageAlign::Start),
+            ("quote-start", quote_align.clone(), MessageAlign::Start),
+            ("quote-end", quote_align, MessageAlign::End),
+        ] {
+            let open = quote_open.clone();
+            ctx.register_command(
+                self.id(),
+                &Command::new(action, "Align message", move |_| {
+                    if action == "quote-start" {
+                        open.set(true);
+                    }
+                    source.set(target);
+                    Ok(())
+                }),
+            )?;
+        }
         let hidden = footer.clone();
         ctx.register_command(
             self.id(),
@@ -213,6 +314,11 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
         ("footer-disabled", None, false),
         ("skip-disabled", Some(NamedKey::Tab), true),
         ("copy-again", Some(NamedKey::Enter), false),
+        ("quote-start", None, false),
+        ("quote-click", None, false),
+        ("quote-end", None, false),
+        ("host-start", None, false),
+        ("quote-enter", Some(NamedKey::Enter), false),
     ] {
         if let Some(key) = key {
             if shift {
@@ -224,18 +330,24 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
             }
         } else {
             match phase {
-                "end" => ui.invoke_command("end").await?,
+                "end" | "quote-start" | "quote-end" | "host-start" => {
+                    ui.invoke_command(phase).await?
+                }
                 "footer-hidden" => ui.invoke_command("hide").await?,
                 "footer-disabled" => ui.invoke_command("show").await?,
-                "profile-click" | "profile-hidden-click" => {
+                "profile-click" | "profile-hidden-click" | "quote-click" => {
                     let point = ui
-                        .find_by_id("profile")
+                        .find_by_id(if phase == "quote-click" {
+                            "reply"
+                        } else {
+                            "profile"
+                        })
                         .await?
                         .snapshot()
                         .await?
                         .bounds
                         .center()
-                        .expect("visible profile bounds");
+                        .expect("visible action bounds");
                     ui.click(point, MouseButton::Left).await?
                 }
                 _ => anyhow::bail!("Unknown Message action {phase}"),
@@ -283,6 +395,13 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
                     "artifacts/native-message-actions-{style}-{mode}.png"
                 ))?;
         }
+        if phase == "quote-start" {
+            ui.screenshot_logical((16, 16, 376, 308))
+                .await?
+                .save(format!(
+                    "artifacts/native-message-actions-{style}-{mode}-portal.png"
+                ))?;
+        }
     }
     let executable = std::fs::read(std::env::current_exe()?)?;
     std::fs::write(
@@ -303,7 +422,7 @@ fn main() -> anyhow::Result<()> {
     let window = Window::new(WindowConfig {
         title: "Message actions".into(),
         width: 520,
-        height: 260,
+        height: 360,
         pixel_align: true,
         default_font: Some(FONT_FAMILY),
         flags: WindowFlags::default() | WindowFlags::OPEN_ON_START,

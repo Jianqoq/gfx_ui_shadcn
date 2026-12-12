@@ -14,9 +14,9 @@ Header and Footer still ordered their children left to right. Taffy now resolves
 column cross-axis alignment and metadata ordering from the inherited direction. Live direction
 changes preserve the mounted message, its authored children and the existing slot selectors.
 
-Named Message ancestor selectors match any qualifying ancestor, including outside nested Start
-messages. An actual descendant message-footer
-slot translates the whole Avatar subtree upward 32px without reserving extra layout space.
+Named Message ancestor selectors match any qualifying ancestor in the same physical tree,
+including outside nested Start messages. An actual descendant message-footer slot translates
+the whole Avatar subtree upward 32px without reserving extra layout space.
 A hidden footer still matches the source attribute selector. A footer whose slot was overridden
 no longer matches it. Any ghost-variant descendant removes Header and Footer horizontal padding.
 Their own classes, font size and weight remain independent from overridden source attributes.
@@ -24,13 +24,28 @@ Bind the Footer root's `visible` property to remove its subtree from layout, pai
 navigation and accessibility. The Footer remains a retained descendant, so the Avatar translation
 continues to match the Footer slot. Native `display` controls layout participation.
 
-End MessageContent aligns only immediate logical children carrying any data-slot attribute,
+End MessageContent aligns only immediate source children carrying any data-slot attribute,
 including an empty attribute value. Ordinary untagged children and deeper wrapped elements retain
 their authored alignment. Transparent native assembly hosts do not invent source elements.
 The renderer's owner-scoped child alignment overlay preserves live authored style bindings
 under the selector and reveals their latest value when it stops matching. It also prunes removed
 targets and owners. This fixes the root cause without component snapshots, binding replacement,
 layout offsets, a Taffy fork or per-frame child traversal on an unchanged structure.
+
+### Portal boundaries
+
+Message used the retained widget tree to resolve both named groups and descendant selectors.
+That tree keeps a portal under its logical owner even though the popup renders in a separate
+surface. A footer inside a popup moved the host avatar up by 32px. In the opposite direction,
+a host's End alignment and Ghost buttons aligned the popup footer to the right and removed
+its 12px horizontal padding.
+
+Message now matches effective footer slots and Ghost variants against physical ancestors.
+The same boundary applies when a part reads a group's alignment, footer presence or padding.
+Content visits immediate source children through transparent assembly hosts and updates their
+alignment only on slot, presence, topology or alignment changes. The tests attach and retire a
+portal boundary with the same native controls mounted, checking both directions and restoration.
+Ordinary nested messages continue to inherit every matching group.
 
 Bubble now publishes its live source attributes, so real Ghost Bubble composition drives the
 same Message ancestor selectors as arbitrary caller-authored attributes. A failed-first native
@@ -50,7 +65,7 @@ with a maximum box error of 0.02344 CSS px.
 The same caller-authored cases drive a shared native scene in tests and actual DX12 windows.
 Source hashes, screenshot hashes and binary identity accompany the native comparison report.
 The source-copy CLI consumer builds and configures all six public exports independently.
-The current run contains 72 states, 812 actual part boxes and all 144 original PNGs. All 56
+The current run contains 72 states, 812 actual part boxes and all 144 original PNGs. All 72
 previous native frames have the same bytes. The 20 recorded geometry differences are limited
 to the two intrinsic-width cases below.
 
@@ -66,14 +81,23 @@ The authored-control scenario composes an avatar button and Copy and Retry actio
 plus a button after the group. Both fixtures cover focus retention when alignment reverses,
 keyboard and coordinate activation of the moved Avatar button, forward Tab past a hidden Footer
 and reverse Tab past a disabled button after the Footer returns.
-All 52 native action states matched Chromium. The 484 measured bounds differed by at most
-0.01661px. The native semantic snapshots expose Button roles and the accessible names
+The portal scenario opens a second message with an independently aligned footer. Its authored
+metadata slot replaces the default footer slot, so its avatar stays at the bottom. Reply keeps
+its 12px inset and keyboard focus when the two messages change alignment independently.
+The test activates Reply by click and then Enter. Browser screenshots wait for focus and hover
+transitions to finish so the previously focused button cannot leave a transient ring.
+
+All 72 native action states matched Chromium, including the original 52 unchanged states.
+The 824 measured bounds differed by at most 0.01661px. The native semantic snapshots expose
+Button roles and the accessible names
 `Open profile` and `Copy`. [Action comparison](message-actions-native.json) ·
 [Native light](screenshots/native-message-actions-nova-light.png) ·
 [Official light](screenshots/browser-message-actions-nova-light.png)
 
-The workspace passes 1,928 Release tests with eight existing ignores, including the two
-intrinsic-width checks. Rust formatting and strict all-target Release Clippy pass.
+[Native popup](screenshots/native-message-actions-nova-light-portal.png) ·
+[Official popup](screenshots/browser-message-actions-nova-light-portal.png) ·
+[Native dark popup](screenshots/native-message-actions-vega-dark-portal.png) ·
+[Official dark popup](screenshots/browser-message-actions-vega-dark-portal.png) ·
 [Standard comparison](message-comparison.json)
 
 The original preview explicitly disabled WindowConfig.pixel_align. That opted stationary UI
@@ -99,7 +123,7 @@ same width without gfx_ui layout, component lifecycle, data selectors or generat
 Using word-only min-content measurement does not remove the discrepancy. Long unbroken text
 also leaves about 0.28516px intrinsic width difference in BubbleContent. Both browser conformance
 checks remain explicitly ignored until the intrinsic-width contract can be met without local
-compensation; the other twelve cases run normally for both styles and both palettes.
+compensation. The other sixteen cases run normally for both styles and both palettes.
 
 Other display scales, additional font raster comparisons, direct assistive-technology testing,
 touch and non-Windows platforms remain outside this acceptance.
@@ -109,6 +133,6 @@ integration test and build the `message` example in Release with `dx12`. Compare
 captures with `python tools/capture_message.py --exe <absolute release example path>`.
 
 For the composed actions, run `node reference/capture-message-actions.mjs` and build the
-`message_actions` example in Release with `dx12,native-window-tests`. Run
+`message_actions` example in Release with `dx12`. Run
 `python tools/compare_message_actions.py --capture --executable <absolute release example path>`
 to launch and compare all four profiles.

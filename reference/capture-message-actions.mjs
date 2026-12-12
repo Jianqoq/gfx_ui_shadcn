@@ -37,6 +37,11 @@ async function observe(page, style, mode) {
     ["footer-disabled", () => page.evaluate(() => window.messageChange("show")), "after", 4],
     ["skip-disabled", () => page.keyboard.press("Shift+Tab"), "copy", 4],
     ["copy-again", () => page.keyboard.press("Enter"), "copy", 5],
+    ["quote-start", () => page.evaluate(() => window.messageChange("quote-start")), "copy", 5],
+    ["quote-click", () => page.getByTestId("reply").click(), "reply", 6],
+    ["quote-end", () => page.evaluate(() => window.messageChange("quote-end")), "reply", 6],
+    ["host-start", () => page.evaluate(() => window.messageChange("host-start")), "reply", 6],
+    ["quote-enter", () => page.keyboard.press("Enter"), "reply", 7],
   ]) {
     await action()
     const state = await page.evaluate(() => ({
@@ -53,12 +58,25 @@ async function observe(page, style, mode) {
     assert.equal(state.focus, focus, phase)
     assert.equal(state.events.length, count, phase)
     phases.push({ phase, ...state })
-    if (phase === "end") {
-      await page.screenshot({ path: path.join(output, `browser-message-actions-${style}-${mode}.png`),
-        clip: { x: 16, y: 16, width: 376, height: 180 } })
+    if (phase === "quote-start") {
+      const b = state.boxes
+      assert.equal(b.reply.x - b["quote-footer"].x, 12)
+      assert.equal(b["quote-avatar"].y + b["quote-avatar"].height, b.quote.y + b.quote.height)
+    }
+    if (phase === "end" || phase === "quote-start") {
+      // Native capture waits for idle. Wait for focus and hover transitions here too,
+      // otherwise the screenshot can still show the previously focused button.
+      await page.evaluate(async () => {
+        await new Promise(requestAnimationFrame)
+        await Promise.all(document.getAnimations().map(animation => animation.finished))
+      })
+      const portal = phase === "quote-start"
+      const file = `browser-message-actions-${style}-${mode}${portal ? "-portal" : ""}.png`
+      await page.screenshot({ path: path.join(output, file),
+        clip: { x: 16, y: 16, width: 376, height: portal ? 308 : 180 } })
     }
   }
-  assert.deepEqual(phases.at(-1).events, ["copy", "profile", "profile", "profile", "copy"])
+  assert.deepEqual(phases.at(-1).events, ["copy", "profile", "profile", "profile", "copy", "reply", "reply"])
   return { style, mode, phases }
 }
 
@@ -69,7 +87,7 @@ try {
   browser = await chromium.launch({ channel: "chrome", headless: true })
   const reports = []
   for (const [style, mode] of profiles) {
-    const page = await browser.newPage({ viewport: { width: 520, height: 260 } })
+    const page = await browser.newPage({ viewport: { width: 520, height: 360 } })
     reports.push(await observe(page, style, mode))
     await page.close()
   }

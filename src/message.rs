@@ -89,28 +89,18 @@ impl MessageContent {
         part.prepare(ctx)?;
         let data = self.selectors.as_ref().unwrap();
         let end = part.indexed.facts().get_val().end;
-        let stamp = (
-            ctx.tree.structure_generation(),
-            data.revision(),
-            data.presence_revision(),
-            end,
-        );
+        let (slots, presence) = data.slot_revision();
+        let stamp = (ctx.tree.structure_generation(), slots, presence, end);
         if self.selector_stamp == Some(stamp) {
             return Ok(());
         }
         let mut declarations = Vec::new();
         if end {
-            let mut pending: Vec<_> = ctx.tree.node(self.id())?.child_ids().collect();
-            while let Some(id) = pending.pop() {
-                if !data.is_mounted(ctx, id) {
-                    continue;
-                }
-                if data.source_parent(ctx, id)? == Some(self.id()) && data.contains(ctx, id, "slot")
-                {
+            data.visit_source_children(ctx, self.id(), |id| {
+                if data.contains(ctx, id, "slot") {
                     declarations.push((id, Some(gfx_ui::prelude::align_end())));
                 }
-                pending.extend(ctx.tree.node(id)?.child_ids());
-            }
+            })?;
         }
         // Preserve current caller bindings under the source's structural selector. No
         // cached style snapshot is restored when a slot, ancestor or alignment changes.

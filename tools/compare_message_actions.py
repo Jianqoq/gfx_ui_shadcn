@@ -16,6 +16,7 @@ PHASES = (
     "first-tab", "copy-tab", "copy-enter", "end", "profile-back", "profile-space",
     "profile-click", "footer-hidden", "profile-hidden-click", "past-hidden",
     "footer-disabled", "skip-disabled", "copy-again",
+    "quote-start", "quote-click", "quote-end", "host-start", "quote-enter",
 )
 
 
@@ -66,10 +67,11 @@ def compare(executable, freeze):
             web["native_boxes"] = window["boxes"]
             states += 1
         for side in ("browser", "native"):
-            name = f"{side}-message-actions-{identity}.png"
-            data = (ARTIFACTS / name).read_bytes()
-            assert data[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", data[16:24]) == (376, 180), name
-            captured[name] = data
+            for suffix, height in [("", 180), ("-portal", 308)]:
+                name = f"{side}-message-actions-{identity}{suffix}.png"
+                data = (ARTIFACTS / name).read_bytes()
+                assert data[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", data[16:24]) == (376, height), name
+                captured[name] = data
     if freeze:
         for name, data in captured.items():
             (ROOT / "docs/screenshots" / name).write_bytes(data)
@@ -78,6 +80,7 @@ def compare(executable, freeze):
                        screenshots={name: sha256(data).hexdigest() for name, data in captured.items()})
         sources = ("Cargo.lock", "examples/message_actions.rs", "src/message.rs", "src/message/skin.rs",
                    "src/message/context.rs", "src/layout_direction.rs", "src/scoped.rs", "src/button.rs",
+                   "src/data.rs", "src/data/source.rs", "src/dialog/portal.rs", "src/portal_boundary.rs",
                    "tools/compare_message_actions.py")
         browser["native_sources"] = {
             p: sha256((ROOT / p).read_bytes().replace(b"\r\n", b"\n")).hexdigest() for p in sources
