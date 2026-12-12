@@ -4,7 +4,6 @@ use crate::{
     bindings::Bindings,
     button::{ButtonEvents, ButtonLayout, ButtonSize, ButtonStyle},
     layout_direction::{LayoutDirection, LayoutDirectionReading, use_rtl_variant},
-    source_whitespace::collapse_inline_literal,
     style::Style,
     theme::Theme,
 };
@@ -170,8 +169,6 @@ macro_rules! direction_part {
                 events: ButtonEvents,
                 logical: bool,
             ) -> gfx_ui::errors::Result<()> {
-                let custom_text = props.text.map(collapse_inline_literal);
-                let text = custom_text.as_deref().unwrap_or($text);
                 let chevron = if logical {
                     Some(Chevron::new(
                         ctx,
@@ -193,7 +190,7 @@ macro_rules! direction_part {
                     ctx,
                     theme,
                     PaginationLinkProps {
-                        label: text,
+                        label: props.text.unwrap_or($text),
                         destination: props.destination,
                         size: props.size,
                         is_active: props.is_active,

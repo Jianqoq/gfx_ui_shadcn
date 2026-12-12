@@ -17,6 +17,16 @@ function Panel({mode,style,theme}) {
     <h2 style={{fontSize:16,lineHeight:"24px",fontWeight:500}}>Pagination</h2>{row("pages")}{row("rtl",true)}
     <Pagination aria-label="Page size examples"><PaginationContent>{["xs","sm","default","lg","icon-xs","icon-sm","icon","icon-lg"].map(size=><PaginationItem key={size}><PaginationLink href="#size" size={size} data-testid={`${mode}-size-${size}`} onClick={e=>e.preventDefault()}>8</PaginationLink></PaginationItem>)}</PaginationContent></Pagination>
     <Pagination aria-label="Custom labels"><PaginationContent><PaginationItem><PaginationPrevious href="#custom" text={blankLabels ? "" : "Back"} data-testid={`${mode}-custom-previous`}/></PaginationItem><PaginationItem><PaginationNext href="#custom" text={blankLabels ? " \t\n " : "Forward"} data-testid={`${mode}-custom-next`}/></PaginationItem></PaginationContent></Pagination>
+    <Pagination data-testid={`${mode}-ranges`} aria-label="Result ranges" style={{width:240}}>
+      <PaginationContent>
+        {["  1   –\t10  ", "11\u00a0–\u00a020", "21 \r\n– 30"].map((label, index) =>
+          <PaginationItem key={index}>
+            <PaginationLink href={`#range-${index+1}`} size="default" isActive={page === index+1}
+              data-testid={`${mode}-range-${index+1}`} aria-label={index === 2 ? "Results 21 to 30" : undefined}
+              onClick={click(index+1)}>{label}</PaginationLink>
+          </PaginationItem>)}
+      </PaginationContent>
+    </Pagination>
     <div data-testid={`${mode}-status`}>Page {page} / {count} activations</div>
   </section>;
 }

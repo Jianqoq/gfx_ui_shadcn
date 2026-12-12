@@ -6,7 +6,7 @@ use gfx_ui_shadcn::{
         elements::{DynChildren, Rect, Text},
         layout::StyleExt,
         macros::component,
-        prelude::px,
+        prelude::{flex_column, px},
         semantics::SemanticRole,
         testing::{semantic_snapshot, with_build_context},
         var::StateCell,
@@ -394,6 +394,76 @@ fn structural_parts_keep_external_children_and_their_semantic_domains() {
                     .any(|n| n.role == SemanticRole::ListItem)
             );
             assert!(content.root.contains(child));
+        }
+    });
+}
+
+#[component(hierarchy:root {nav})]
+struct PaginationHost {
+    #[child]
+    root: Rect,
+    #[child]
+    nav: Pagination,
+}
+
+#[test]
+fn a_constrained_landmark_centers_and_retains_the_callers_layout() {
+    with_build_context(|ctx| {
+        let mut host = PaginationHost::build(ctx).unwrap();
+        host.root.flex_direction(flex_column()).width(px(472.0));
+        host.nav.configure(None);
+        host.nav.root.height(px(32.0)).automation_id("nav");
+        let id = host.nav.id();
+        let bounds = |host: &mut PaginationHost, ctx: &mut _| {
+            let snapshot = semantic_snapshot(host, ctx, (640.0, 80.0)).unwrap();
+            let node = snapshot.unique_node_by_automation_id("nav").unwrap();
+            assert_eq!(host.nav.id(), id);
+            (node.bounds.x, node.bounds.width)
+        };
+        assert_eq!(bounds(&mut host, ctx), (0.0, 472.0));
+        host.nav.root.width(px(180.0));
+        assert_eq!(bounds(&mut host, ctx), (146.0, 180.0));
+        host.root.width(px(332.0));
+        assert_eq!(bounds(&mut host, ctx), (76.0, 180.0));
+        host.nav.root.margin_left(px(12.0));
+        host.nav.configure(Some("Search results"));
+        assert_eq!(bounds(&mut host, ctx), (12.0, 180.0));
+    });
+}
+
+#[test]
+fn literal_page_labels_collapse_html_spaces_before_measurement_and_naming() {
+    with_build_context(|ctx| {
+        ctx.font_system.db_mut().load_font_data(FONT_INTER.to_vec());
+        let theme = Theme::default();
+        let mut page = PaginationLink::build(ctx).unwrap();
+        page.automation_id("page");
+        let id = page.id();
+        for (source, name, width) in [
+            ("  4\t \r\n 5  ", "4 5", 43.375),
+            ("4  5", "4 5", 43.375),
+            ("4\u{a0}\u{a0}5", "4\u{a0}\u{a0}5", 47.109375),
+        ] {
+            page.configure(
+                ctx,
+                &theme,
+                PaginationLinkProps {
+                    label: source,
+                    size: ButtonSize::Default,
+                    ..Default::default()
+                },
+                ButtonEvents::default(),
+            )
+            .unwrap();
+            let snapshot = semantic_snapshot(page.as_mut(), ctx, (300.0, 80.0)).unwrap();
+            let node = snapshot.unique_node_by_automation_id("page").unwrap();
+            assert_eq!(page.id(), id);
+            assert_eq!(node.name.as_deref(), Some(name));
+            assert!(
+                (node.bounds.width - width).abs() < 0.05,
+                "{source:?}: {:?}",
+                node.bounds
+            );
         }
     });
 }

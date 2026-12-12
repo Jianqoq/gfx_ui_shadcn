@@ -9,6 +9,7 @@ use crate::{
     },
     data::{Attributes, Provider},
     layout_direction::{LayoutDirection, LayoutDirectionReading, use_layout_direction},
+    source_whitespace::collapse_inline_literal,
     style::Style,
     theme::Theme,
 };
@@ -40,14 +41,19 @@ pub struct Pagination {
 impl Pagination {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.slot = Some(Provider::slot(ctx, self.root.as_ref(), "pagination")?);
+        // mx-auto centers the landmark itself when its width is constrained.
+        // Install layout defaults once so renaming it leaves authored styles intact.
+        self.root
+            .width(pct(100.0))
+            .margin_left(auto())
+            .margin_right(auto())
+            .flex_direction(flex_row())
+            .justify_content(justify_center())
+            .semantic_role(SemanticRole::Navigation);
         Ok(())
     }
     pub fn configure(&mut self, accessible_name: Option<&str>) {
         self.root
-            .width(pct(100.0))
-            .flex_direction(flex_row())
-            .justify_content(justify_center())
-            .semantic_role(SemanticRole::Navigation)
             .accessible_name(accessible_name.unwrap_or("pagination"));
     }
 }
@@ -268,8 +274,11 @@ impl PaginationLink {
         let state = LinkState::new(props.is_active);
         let flow = sides.as_ref().map(|sides| sides.flow.clone());
         let style = sides.map(ButtonStyleHandle::new);
+        // Plain page text and directional captions share the source's whitespace
+        // rules. Button derives both intrinsic width and the fallback name here.
+        let label = collapse_inline_literal(props.label);
         let button = ButtonProps {
-            label: props.label,
+            label: &label,
             style: style.as_ref(),
             size: props.size,
             disabled: props.disabled,

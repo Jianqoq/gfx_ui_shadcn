@@ -26,6 +26,36 @@ reference/capture-pagination.mjs` and `node reference/compare-pagination.mjs`. `
 also includes Pagination in its complete browser run. Native windows and browser fixtures use the
 same bundled Inter asset. No React/browser runtime is shipped by the crate.
 
+## Constrained width and page labels
+
+The navigation landmark fills its parent by default. Both inline margins are
+automatic, so a caller can set a narrower width and keep the whole navigation
+region centered. The former implementation only centered the list inside the
+landmark. It also rewrote the width when the accessible name changed. Static
+layout defaults now apply once at initialization. Changing the name preserves
+the caller's width, margins and alignment.
+
+Literal page labels use the same inline whitespace rules as Previous and Next.
+Passing the raw string to Button used to let tabs and line breaks affect both
+measurement and the fallback accessible name. The shared link configuration
+now collapses HTML spaces before either operation. Nonbreaking spaces survive,
+and an explicit accessible name remains independent of the visible label.
+Custom widget children continue to supply their own content.
+
+The Result ranges example places a 240px landmark in each panel. The comparison
+checks it and its three buttons at 1040, 600 and 640px, before and after the
+current page changes. It reads the range names from Chromium's accessibility
+tree and checks the native owners and authored child captions separately.
+Across Nova and Vega the 26 original measurements and 48 range measurements
+matched within 0.009766 logical pixels. A separate Windows UI Automation check
+matched the names and Button roles of 28 controls, including the child-named
+button and all three range labels in each palette.
+
+| Window | Windows DX12 | Chrome |
+| --- | --- | --- |
+| Nova at 1040px | [Native](screenshots/native-pagination.png) | [Official](screenshots/browser-pagination.png) |
+| Vega at 600px | [Native](screenshots/native-pagination-narrow-vega.png) | [Official](screenshots/browser-pagination-narrow-vega.png) |
+
 ## Source element identity
 
 PaginationLink, PaginationPrevious and PaginationNext keep the source anchor tag.

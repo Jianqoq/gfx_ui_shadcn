@@ -1305,9 +1305,10 @@ current-page override. The same Button recipe supplies visual and interactive st
 
 The physical and logical RTL installations share an 80-state browser/native geometry matrix for
 padding, both chevrons and compact labels. Live direction changes retain identity and active
-state. `node reference/compare-pagination.mjs` checks 26 paired link boxes within 0.009766 logical
-px. The Windows UI Automation review matched 16 accessible names and Button roles, including
-names derived from authored content. The ellipsis now follows the native currentColor cascade.
+state. `node reference/compare-pagination.mjs` checks 74 paired boxes within 0.009766 logical
+pixels, including [centered landmarks and range labels](pagination.md#constrained-width-and-page-labels).
+Windows UI Automation matched 28 accessible names and Button roles, including names
+derived from authored content. The ellipsis now follows the native currentColor cascade.
 The comparison verifies all three painted dots in 24 paired foreground states with stable
 bounds and identity. Pagination passes the component-level acceptance gate.
 
