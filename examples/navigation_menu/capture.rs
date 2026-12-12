@@ -13,6 +13,15 @@ use std::time::Duration;
 async fn key(ui: &UiAutomation, key: NamedKey) -> anyhow::Result<()> {
     Ok(ui.press_key(Key::Named(key)).await?)
 }
+async fn chord(
+    ui: &UiAutomation,
+    modifiers: ModifiersState,
+    arrow: NamedKey,
+) -> anyhow::Result<()> {
+    ui.set_modifiers(modifiers).await?;
+    key(ui, arrow).await?;
+    Ok(ui.set_modifiers(ModifiersState::empty()).await?)
+}
 async fn point(ui: &UiAutomation, id: &str) -> anyhow::Result<(f32, f32)> {
     ui.find_by_id(id)
         .await?
@@ -89,6 +98,12 @@ async fn exercise(ui: &UiAutomation, case: &Case, phases: &mut Vec<Value>) -> an
     ui.find_by_id("before").await?.focus().await?;
     key(ui, NamedKey::Tab).await?;
     record(ui, phases, case, "tab").await?;
+    chord(ui, ModifiersState::SHIFT, next).await?;
+    record(ui, phases, case, "modified-list").await?;
+    anyhow::ensure!(
+        ui.find_by_id("explore").await?.is_focused().await?,
+        "Shift+{next:?} moved list focus"
+    );
     for phase in ["next", "skip-disabled", "no-wrap"] {
         key(ui, next).await?;
         record(ui, phases, case, phase).await?;
@@ -106,12 +121,45 @@ async fn exercise(ui: &UiAutomation, case: &Case, phases: &mut Vec<Value>) -> an
     record(ui, phases, case, "escape").await?;
     key(ui, NamedKey::Tab).await?;
     record(ui, phases, case, "tab-next-trigger").await?;
-    key(ui, open).await?;
+    chord(ui, ModifiersState::SHIFT, open).await?;
     check_settled_focus(ui, "start").await?;
     record(ui, phases, case, "guide-keyboard-open").await?;
-    ui.set_modifiers(ModifiersState::SHIFT).await?;
-    key(ui, NamedKey::Tab).await?;
-    ui.set_modifiers(ModifiersState::empty()).await?;
+    for (phase, modifiers) in [
+        ("content-shift", ModifiersState::SHIFT),
+        ("content-control", ModifiersState::CONTROL),
+        ("content-alt", ModifiersState::ALT),
+        ("content-meta", ModifiersState::SUPER),
+    ] {
+        chord(ui, modifiers, NamedKey::ArrowDown).await?;
+        record(ui, phases, case, phase).await?;
+        anyhow::ensure!(
+            ui.find_by_id("start").await?.is_focused().await?,
+            "{phase} moved link focus"
+        );
+    }
+    let (left, right) = (NamedKey::ArrowLeft, NamedKey::ArrowRight);
+    for (phase, arrow, focus) in [
+        ("content-wrap-up", NamedKey::ArrowUp, "examples"),
+        ("content-wrap-down", NamedKey::ArrowDown, "start"),
+        (
+            "content-wrap-back",
+            if rtl { right } else { left },
+            "examples",
+        ),
+        (
+            "content-wrap-forward",
+            if rtl { left } else { right },
+            "start",
+        ),
+    ] {
+        key(ui, arrow).await?;
+        record(ui, phases, case, phase).await?;
+        anyhow::ensure!(
+            ui.find_by_id(focus).await?.is_focused().await?,
+            "{phase} expected {focus}"
+        );
+    }
+    chord(ui, ModifiersState::SHIFT, NamedKey::Tab).await?;
     record(ui, phases, case, "back-to-trigger").await?;
     for phase in [
         "tab-into-popup",

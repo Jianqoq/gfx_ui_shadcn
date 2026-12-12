@@ -137,7 +137,11 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
             "settings",
         ),
         ("nested-down", None, NamedKey::ArrowDown, "support"),
+        ("outer-wrap-forward", None, NamedKey::ArrowDown, "overview"),
+        ("outer-wrap-back", None, NamedKey::ArrowUp, "support"),
         ("nested-enter", Some("versions"), NamedKey::Enter, "current"),
+        ("nested-wrap-back", None, NamedKey::ArrowLeft, "history"),
+        ("nested-wrap-forward", None, NamedKey::ArrowRight, "current"),
         ("keep-open", Some("current"), NamedKey::Enter, "current"),
         ("nested-escape", None, NamedKey::Escape, "versions"),
         (

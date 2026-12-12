@@ -3,11 +3,11 @@ use super::{
     ActivationSource, MemberKind, Model, NavigationMenuChangeEvent, Orientation, Reason, Request,
 };
 use crate::direction::Direction;
-use crate::navigation_menu::hierarchy::Root;
+use crate::navigation_menu::{hierarchy::Root, keyboard_scope::KeyboardGroup};
 use gfx_ui::{
     build::BuildContext,
     ids::ElementId,
-    input::{ElementState, Key, NamedKey},
+    input::{ModifiersState, NamedKey},
     interaction::component_event::{Activated, Blurred, DismissRequested, DismissSource},
     scene::{
         event_ctx::{DismissPointerEvent, DismissScopeOptions, EventCtx},
@@ -227,20 +227,14 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         Ok(())
     }
 
-    pub fn keyboard(
+    pub fn arrow(
         &self,
         ctx: &BuildContext,
         id: ElementId,
-        key: &Key,
-        state: ElementState,
+        key: NamedKey,
+        modifiers: ModifiersState,
         trigger_direction: Option<Direction>,
     ) -> anyhow::Result<Option<ElementId>> {
-        let Key::Named(key) = key else {
-            return Ok(None);
-        };
-        if state != ElementState::Pressed {
-            return Ok(None);
-        }
         let Some(member) = self.member(id) else {
             return Ok(None);
         };
@@ -252,7 +246,7 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
             (Orientation::Vertical, Direction::Ltr) => NamedKey::ArrowRight,
             (Orientation::Vertical, Direction::Rtl) => NamedKey::ArrowLeft,
         };
-        if *key == enter
+        if key == enter
             && hierarchy.parent(ctx, self.root).is_none()
             && let MemberKind::Trigger(value) = &member.kind
             && !member.disabled.get_val()
@@ -262,22 +256,13 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         }
         let panel = member.content();
         let group = hierarchy.keyboard_group(ctx, id);
-        let (dir, axis) = group.map_or(
-            (fallback, panel.is_none().then_some(orientation)),
-            |(_, direction, orientation)| (direction, orientation),
-        );
-        let forward = match *key {
-            NamedKey::ArrowRight if axis != Some(Orientation::Vertical) => {
-                Some(dir == Direction::Ltr)
-            }
-            NamedKey::ArrowLeft if axis != Some(Orientation::Vertical) => {
-                Some(dir == Direction::Rtl)
-            }
-            NamedKey::ArrowDown if axis != Some(Orientation::Horizontal) => Some(true),
-            NamedKey::ArrowUp if axis != Some(Orientation::Horizontal) => Some(false),
-            _ => None,
+        let (dir, kind) = match group {
+            Some((_, direction, kind)) => (direction, kind),
+            None if panel.is_some() => (fallback, KeyboardGroup::Content),
+            None => (fallback, KeyboardGroup::List(orientation)),
         };
-        let Some(forward) = forward else {
+        // Trigger handles opening before CompositeRoot filters modified arrows.
+        let Some(forward) = kind.forward(key, modifiers, dir) else {
             return Ok(None);
         };
         let order = if let Some((owner, _, _)) = group {
@@ -299,12 +284,9 @@ impl<T: Clone + PartialEq + 'static> Model<T> {
         let Some(index) = order.iter().position(|&action| action == id) else {
             return Ok(None);
         };
-        let next = if forward {
-            order.get(index + 1)
-        } else {
-            index.checked_sub(1).and_then(|prev| order.get(prev))
-        };
-        Ok(next.copied())
+        Ok(kind
+            .adjacent(index, order.len(), forward)
+            .map(|next| order[next]))
     }
 
     pub fn blur(&self, event: &mut EventCtx<Blurred>) -> anyhow::Result<()> {

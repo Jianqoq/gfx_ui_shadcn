@@ -1,5 +1,5 @@
 {
-  "chromium": "156.0.8078.82",
+  "chromium": "158.0.8127.108",
   "scenes": [
     {
       "scene": "nova-light-ltr-horizontal",
@@ -11,6 +11,11 @@
         },
         {
           "phase": "tab",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "modified-list",
           "focus": "explore",
           "events": []
         },
@@ -64,6 +69,46 @@
           "events": [
             "guides:list-navigation"
           ]
+        },
+        {
+          "phase": "content-shift",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-control",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-alt",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-meta",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-up",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-down",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-back",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-forward",
+          "focus": "start",
+          "events": []
         },
         {
           "phase": "back-to-trigger",
@@ -152,7 +197,7 @@
           ]
         }
       ],
-      "matched_bounds": 375,
+      "matched_bounds": 531,
       "maximum_geometry_error_px": 0.02441
     },
     {
@@ -169,6 +214,11 @@
           "events": []
         },
         {
+          "phase": "modified-list",
+          "focus": "explore",
+          "events": []
+        },
+        {
           "phase": "next",
           "focus": "guides",
           "events": []
@@ -218,6 +268,46 @@
           "events": [
             "guides:list-navigation"
           ]
+        },
+        {
+          "phase": "content-shift",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-control",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-alt",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-meta",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-up",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-down",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-back",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-forward",
+          "focus": "start",
+          "events": []
         },
         {
           "phase": "back-to-trigger",
@@ -306,7 +396,7 @@
           ]
         }
       ],
-      "matched_bounds": 375,
+      "matched_bounds": 531,
       "maximum_geometry_error_px": 0.02441
     },
     {
@@ -323,6 +413,11 @@
           "events": []
         },
         {
+          "phase": "modified-list",
+          "focus": "explore",
+          "events": []
+        },
+        {
           "phase": "next",
           "focus": "guides",
           "events": []
@@ -374,6 +469,46 @@
           ]
         },
         {
+          "phase": "content-shift",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-control",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-alt",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-meta",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-up",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-down",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-back",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-forward",
+          "focus": "start",
+          "events": []
+        },
+        {
           "phase": "back-to-trigger",
           "focus": "guides",
           "events": []
@@ -413,7 +548,7 @@
           ]
         }
       ],
-      "matched_bounds": 263,
+      "matched_bounds": 419,
       "maximum_geometry_error_px": 0.0127
     },
     {
@@ -430,6 +565,11 @@
           "events": []
         },
         {
+          "phase": "modified-list",
+          "focus": "explore",
+          "events": []
+        },
+        {
           "phase": "next",
           "focus": "guides",
           "events": []
@@ -479,6 +619,46 @@
           "events": [
             "guides:list-navigation"
           ]
+        },
+        {
+          "phase": "content-shift",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-control",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-alt",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-meta",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-up",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-down",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-back",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-forward",
+          "focus": "start",
+          "events": []
         },
         {
           "phase": "back-to-trigger",
@@ -567,7 +747,7 @@
           ]
         }
       ],
-      "matched_bounds": 375,
+      "matched_bounds": 531,
       "maximum_geometry_error_px": 0.02441
     },
     {
@@ -584,6 +764,11 @@
           "events": []
         },
         {
+          "phase": "modified-list",
+          "focus": "explore",
+          "events": []
+        },
+        {
           "phase": "next",
           "focus": "guides",
           "events": []
@@ -633,6 +818,46 @@
           "events": [
             "guides:list-navigation"
           ]
+        },
+        {
+          "phase": "content-shift",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-control",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-alt",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-meta",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-up",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-down",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-back",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-forward",
+          "focus": "start",
+          "events": []
         },
         {
           "phase": "back-to-trigger",
@@ -721,7 +946,7 @@
           ]
         }
       ],
-      "matched_bounds": 375,
+      "matched_bounds": 531,
       "maximum_geometry_error_px": 0.02441
     },
     {
@@ -738,6 +963,11 @@
           "events": []
         },
         {
+          "phase": "modified-list",
+          "focus": "explore",
+          "events": []
+        },
+        {
           "phase": "next",
           "focus": "guides",
           "events": []
@@ -787,6 +1017,46 @@
           "events": [
             "guides:list-navigation"
           ]
+        },
+        {
+          "phase": "content-shift",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-control",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-alt",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-meta",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-up",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-down",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-back",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-forward",
+          "focus": "start",
+          "events": []
         },
         {
           "phase": "back-to-trigger",
@@ -875,7 +1145,7 @@
           ]
         }
       ],
-      "matched_bounds": 375,
+      "matched_bounds": 531,
       "maximum_geometry_error_px": 0.02441
     },
     {
@@ -892,6 +1162,11 @@
           "events": []
         },
         {
+          "phase": "modified-list",
+          "focus": "explore",
+          "events": []
+        },
+        {
           "phase": "next",
           "focus": "guides",
           "events": []
@@ -943,6 +1218,46 @@
           ]
         },
         {
+          "phase": "content-shift",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-control",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-alt",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-meta",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-up",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-down",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-back",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-forward",
+          "focus": "start",
+          "events": []
+        },
+        {
           "phase": "back-to-trigger",
           "focus": "guides",
           "events": []
@@ -982,7 +1297,7 @@
           ]
         }
       ],
-      "matched_bounds": 263,
+      "matched_bounds": 419,
       "maximum_geometry_error_px": 0.0127
     },
     {
@@ -999,6 +1314,11 @@
           "events": []
         },
         {
+          "phase": "modified-list",
+          "focus": "explore",
+          "events": []
+        },
+        {
           "phase": "next",
           "focus": "guides",
           "events": []
@@ -1048,6 +1368,46 @@
           "events": [
             "guides:list-navigation"
           ]
+        },
+        {
+          "phase": "content-shift",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-control",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-alt",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-meta",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-up",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-down",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-back",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-forward",
+          "focus": "start",
+          "events": []
         },
         {
           "phase": "back-to-trigger",
@@ -1136,7 +1496,7 @@
           ]
         }
       ],
-      "matched_bounds": 375,
+      "matched_bounds": 531,
       "maximum_geometry_error_px": 0.02441
     },
     {
@@ -1153,6 +1513,11 @@
           "events": []
         },
         {
+          "phase": "modified-list",
+          "focus": "explore",
+          "events": []
+        },
+        {
           "phase": "next",
           "focus": "guides",
           "events": []
@@ -1202,6 +1567,46 @@
           "events": [
             "guides:list-navigation"
           ]
+        },
+        {
+          "phase": "content-shift",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-control",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-alt",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-meta",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-up",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-down",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-back",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-forward",
+          "focus": "start",
+          "events": []
         },
         {
           "phase": "back-to-trigger",
@@ -1290,7 +1695,7 @@
           ]
         }
       ],
-      "matched_bounds": 375,
+      "matched_bounds": 531,
       "maximum_geometry_error_px": 0.02441
     },
     {
@@ -1307,6 +1712,11 @@
           "events": []
         },
         {
+          "phase": "modified-list",
+          "focus": "explore",
+          "events": []
+        },
+        {
           "phase": "next",
           "focus": "guides",
           "events": []
@@ -1356,6 +1766,46 @@
           "events": [
             "guides:list-navigation"
           ]
+        },
+        {
+          "phase": "content-shift",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-control",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-alt",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-meta",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-up",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-down",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-back",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-forward",
+          "focus": "start",
+          "events": []
         },
         {
           "phase": "back-to-trigger",
@@ -1444,7 +1894,7 @@
           ]
         }
       ],
-      "matched_bounds": 375,
+      "matched_bounds": 531,
       "maximum_geometry_error_px": 0.02441
     },
     {
@@ -1461,6 +1911,11 @@
           "events": []
         },
         {
+          "phase": "modified-list",
+          "focus": "explore",
+          "events": []
+        },
+        {
           "phase": "next",
           "focus": "guides",
           "events": []
@@ -1512,6 +1967,46 @@
           ]
         },
         {
+          "phase": "content-shift",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-control",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-alt",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-meta",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-up",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-down",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-back",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-forward",
+          "focus": "start",
+          "events": []
+        },
+        {
           "phase": "back-to-trigger",
           "focus": "guides",
           "events": []
@@ -1551,7 +2046,7 @@
           ]
         }
       ],
-      "matched_bounds": 263,
+      "matched_bounds": 419,
       "maximum_geometry_error_px": 0.0127
     },
     {
@@ -1568,6 +2063,11 @@
           "events": []
         },
         {
+          "phase": "modified-list",
+          "focus": "explore",
+          "events": []
+        },
+        {
           "phase": "next",
           "focus": "guides",
           "events": []
@@ -1617,6 +2117,46 @@
           "events": [
             "guides:list-navigation"
           ]
+        },
+        {
+          "phase": "content-shift",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-control",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-alt",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-meta",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-up",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-down",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-back",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-forward",
+          "focus": "start",
+          "events": []
         },
         {
           "phase": "back-to-trigger",
@@ -1705,7 +2245,7 @@
           ]
         }
       ],
-      "matched_bounds": 375,
+      "matched_bounds": 531,
       "maximum_geometry_error_px": 0.02441
     },
     {
@@ -1722,6 +2262,11 @@
           "events": []
         },
         {
+          "phase": "modified-list",
+          "focus": "explore",
+          "events": []
+        },
+        {
           "phase": "next",
           "focus": "guides",
           "events": []
@@ -1771,6 +2316,46 @@
           "events": [
             "guides:list-navigation"
           ]
+        },
+        {
+          "phase": "content-shift",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-control",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-alt",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-meta",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-up",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-down",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-back",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-forward",
+          "focus": "start",
+          "events": []
         },
         {
           "phase": "back-to-trigger",
@@ -1859,7 +2444,7 @@
           ]
         }
       ],
-      "matched_bounds": 375,
+      "matched_bounds": 531,
       "maximum_geometry_error_px": 0.02441
     },
     {
@@ -1876,6 +2461,11 @@
           "events": []
         },
         {
+          "phase": "modified-list",
+          "focus": "explore",
+          "events": []
+        },
+        {
           "phase": "next",
           "focus": "guides",
           "events": []
@@ -1925,6 +2515,46 @@
           "events": [
             "guides:list-navigation"
           ]
+        },
+        {
+          "phase": "content-shift",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-control",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-alt",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-meta",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-up",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-down",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-back",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-forward",
+          "focus": "start",
+          "events": []
         },
         {
           "phase": "back-to-trigger",
@@ -2013,7 +2643,7 @@
           ]
         }
       ],
-      "matched_bounds": 375,
+      "matched_bounds": 531,
       "maximum_geometry_error_px": 0.02441
     },
     {
@@ -2030,6 +2660,11 @@
           "events": []
         },
         {
+          "phase": "modified-list",
+          "focus": "explore",
+          "events": []
+        },
+        {
           "phase": "next",
           "focus": "guides",
           "events": []
@@ -2079,6 +2714,46 @@
           "events": [
             "guides:list-navigation"
           ]
+        },
+        {
+          "phase": "content-shift",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-control",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-alt",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-meta",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-up",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-down",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-back",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-forward",
+          "focus": "start",
+          "events": []
         },
         {
           "phase": "back-to-trigger",
@@ -2120,7 +2795,7 @@
           ]
         }
       ],
-      "matched_bounds": 263,
+      "matched_bounds": 419,
       "maximum_geometry_error_px": 0.0127
     },
     {
@@ -2133,6 +2808,11 @@
         },
         {
           "phase": "tab",
+          "focus": "explore",
+          "events": []
+        },
+        {
+          "phase": "modified-list",
           "focus": "explore",
           "events": []
         },
@@ -2186,6 +2866,46 @@
           "events": [
             "guides:list-navigation"
           ]
+        },
+        {
+          "phase": "content-shift",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-control",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-alt",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-meta",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-up",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-down",
+          "focus": "start",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-back",
+          "focus": "examples",
+          "events": []
+        },
+        {
+          "phase": "content-wrap-forward",
+          "focus": "start",
+          "events": []
         },
         {
           "phase": "back-to-trigger",
@@ -2274,7 +2994,7 @@
           ]
         }
       ],
-      "matched_bounds": 375,
+      "matched_bounds": 531,
       "maximum_geometry_error_px": 0.02441
     }
   ],
@@ -2283,8 +3003,8 @@
       "theme": "nova-light",
       "phase": "keyboard-open",
       "files": {
-        "browser-navigation-menu-nova-light-keyboard-open.png": "b3f4d66e90b8865c974ce0cb3d2543a57d2c3a15fae3a8c7899e668fadd248a3",
-        "native-navigation-menu-nova-light-keyboard-open.png": "64492bd2ff5fbad69d34938405f5ca2b8e1018b70f116ff942fbb0c4ea96f140"
+        "browser-navigation-menu-nova-light-keyboard-open.png": "3ee72f547c3a14f6bcbeb5158353cfcd10614d43a1bc116ddab7fc3d049ab034",
+        "native-navigation-menu-nova-light-keyboard-open.png": "f36a59d9e96a7f24a7d36512234931f60c5e2decdb6fdd4045e0d6f80cc8caa6"
       },
       "highlight_sample": {
         "point": [
@@ -2311,8 +3031,8 @@
       "theme": "nova-light",
       "phase": "hover-switch",
       "files": {
-        "browser-navigation-menu-nova-light-hover-switch.png": "02d6133a3cf8a0ba1664a61fa28602fd00b5ed25713c6d849cf33b44d23fc355",
-        "native-navigation-menu-nova-light-hover-switch.png": "7faa9cfdb8a27b41a6c15a067a6d3f17ea06fe3ef03be5723be9a31c9b6f554b"
+        "browser-navigation-menu-nova-light-hover-switch.png": "158b4d512b2f7effab82d344128a63fcc21998c770c8953195c8a7c360a5e2ae",
+        "native-navigation-menu-nova-light-hover-switch.png": "c9d8b4ffa4210808afa1a966027d0223c3daa4170631211a35084f386c9e935c"
       },
       "highlight_sample": {
         "point": [
@@ -2339,8 +3059,8 @@
       "theme": "nova-dark",
       "phase": "keyboard-open",
       "files": {
-        "browser-navigation-menu-nova-dark-keyboard-open.png": "6e51ef29392ccb6153cd9a7c7aaa9f7611a890255d839de2fe8c1f57f6dae73b",
-        "native-navigation-menu-nova-dark-keyboard-open.png": "7cd8ba698e8795e1deff162103f0c02215890b0cd43a2e7d76a8662e610f5326"
+        "browser-navigation-menu-nova-dark-keyboard-open.png": "1bbbe7a84fe3321e4b46376c04345490b49583365e2b77eb3e9e92d0f3f1523c",
+        "native-navigation-menu-nova-dark-keyboard-open.png": "f6b9be8515faa6596a2afd9e975e4e6e1dfd1b7a468e5aa99a6610ef4fe22f3f"
       },
       "highlight_sample": {
         "point": [
@@ -2367,8 +3087,8 @@
       "theme": "nova-dark",
       "phase": "hover-switch",
       "files": {
-        "browser-navigation-menu-nova-dark-hover-switch.png": "046e1799751a6a89d53e8b6ba3667957b3bf8e457ba0f7c9396f00f62810ad13",
-        "native-navigation-menu-nova-dark-hover-switch.png": "c893d058efd8ed040af30527af2bfcf65a9cc955f24cdac25cbf42285abdd0e9"
+        "browser-navigation-menu-nova-dark-hover-switch.png": "894bc3ab65ad6fbd821e863e5e82e6250e297046f2bb772bde9e3aa3df87874c",
+        "native-navigation-menu-nova-dark-hover-switch.png": "91332f7ac9b11ebbf6e3d74b9d1c54ff465da9dffe1769b3de0fc8d43b871089"
       },
       "highlight_sample": {
         "point": [
@@ -2395,8 +3115,8 @@
       "theme": "vega-light",
       "phase": "keyboard-open",
       "files": {
-        "browser-navigation-menu-vega-light-keyboard-open.png": "5dfffb7d3930a75afee467c38306919dac6f3d57642c0b6a617fdd7d06ddf766",
-        "native-navigation-menu-vega-light-keyboard-open.png": "e555f2753da534f46427b5ce143e37314b95cb3f2c758a45418f9ac0988972c0"
+        "browser-navigation-menu-vega-light-keyboard-open.png": "aad483f8fad9d97d74d033787ca49550bf21dcf5980215eec7b2d48c06a821ab",
+        "native-navigation-menu-vega-light-keyboard-open.png": "20f83671222a838164712fdc004b7a17d5fd9742156c9eadc5bea96e78a75759"
       },
       "highlight_sample": {
         "point": [
@@ -2423,8 +3143,8 @@
       "theme": "vega-light",
       "phase": "hover-switch",
       "files": {
-        "browser-navigation-menu-vega-light-hover-switch.png": "85fe681f657725656b71d7b4f216b4ced116fe7f3b566b00e669077631e84735",
-        "native-navigation-menu-vega-light-hover-switch.png": "2b2e9bf3fa05b0ec1248e12434415a01d4fd3d9e503d955072942a4ee8b1abc6"
+        "browser-navigation-menu-vega-light-hover-switch.png": "ca4db0d37ef4fc02d86b544d99a8f0c76aa238deb6b40d87900d62e2c725b4b8",
+        "native-navigation-menu-vega-light-hover-switch.png": "11b43789f7bb40f2eb692de8d8f49791cb21112354392d7470b7341a0219fec1"
       },
       "highlight_sample": {
         "point": [
@@ -2451,8 +3171,8 @@
       "theme": "vega-dark",
       "phase": "keyboard-open",
       "files": {
-        "browser-navigation-menu-vega-dark-keyboard-open.png": "53c9656476bb16b0af765c13186d4b5031f14b5a527dc701fa8152557ee857ad",
-        "native-navigation-menu-vega-dark-keyboard-open.png": "9060fd7e66cdbe096dfc57c0f6d919b35e47d850653a3dc48c27c31a2aedf652"
+        "browser-navigation-menu-vega-dark-keyboard-open.png": "b34ef551fb98e8db5f697ca22b7bbe1afbac1c65f51ee4f79cbb1f873c8a1b23",
+        "native-navigation-menu-vega-dark-keyboard-open.png": "54e541dfbe6dc7830133f3c2e52b36d500f975099c4c0b1a74b997359f94dfc1"
       },
       "highlight_sample": {
         "point": [
@@ -2479,8 +3199,8 @@
       "theme": "vega-dark",
       "phase": "hover-switch",
       "files": {
-        "browser-navigation-menu-vega-dark-hover-switch.png": "c1d8be78fccff3072eb3fb7f898e41e5c35d48fc83299a8a7f27952f1f004f5a",
-        "native-navigation-menu-vega-dark-hover-switch.png": "fcc5d6daca69be7a065b5c9208d7e710c15b04bc837f5ff1c1ef9cad3b9a452a"
+        "browser-navigation-menu-vega-dark-hover-switch.png": "423816ecb2cf4ae4247fe8158d4f2071bdecc8cb9781aa0c81b55c32f676b40d",
+        "native-navigation-menu-vega-dark-hover-switch.png": "7f7a1bf3ed675e8122368a04d2b51c72bca301b41a2823dc920dcb1e42a6fb20"
       },
       "highlight_sample": {
         "point": [
@@ -2505,27 +3225,31 @@
     }
   ],
   "sources": {
-    "Cargo.lock": "3e98ebd80f7649644ad2c9bf0ea72a2a4daa93355334892152dab2c14307cf2f",
-    "examples/navigation_menu.rs": "1e6fa6454b2f504a188d85539a7493e43c3aacdaabd70bae5a983e9d4c3022c2",
-    "examples/navigation_menu/capture.rs": "447e5c5f5cb6910f9390f348adbe2b06d1b89e3064d306af7e301aedca3c6216",
-    "examples/navigation_menu/scene.rs": "5cfdd79fe38f09630e8cc0986ef8c25fcb2c4869e3d7cdcae5406d8019fdeeaa",
-    "reference/capture-navigation-menu.mjs": "0bc0d6cc770773c50b5b4bdb7ba01cd07a414300cf88e7b8cfd65f798a37a3ed",
+    "Cargo.lock": "ef67150c4c0999980d439b6e1c1f1b82aed3fa0008b920d70c81c50a0babc8b9",
+    "examples/navigation_menu.rs": "2ab824ec6d34931911160b4ca14c7adbbb25516bb7a8b4c68b497ae90addfa6f",
+    "examples/navigation_menu/capture.rs": "d85cd6ed3f42956b4ebd5a475d818974e44de6795e99ca7f1fd9700f04f61456",
+    "examples/navigation_menu/scene.rs": "eb10499f0d2f134cbc3cda12716691a25bee6d9d7d1f672ea181a1ab27758dca",
+    "reference/capture-navigation-menu.mjs": "ad6ddb4036167e986cbda66a531f7b5b40ea2eec1aed71303e99e1f9fed03ab7",
     "reference/navigation-menu.html": "e74ca48862d72997ed1d4944e46323aebb51aa9dabbd4bdbf612495bf82dc5a2",
-    "reference/navigation-menu.tsx": "3b53f2c0954cc8efb62520fca5495ce4a42194803d0656a9c51293114b33e4cb",
+    "reference/navigation-menu.tsx": "6805c1ae50a904ddc1b65bec61b9cc961b69d9a6dd666e9b4af08f5edebce0e2",
     "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "src/hover_corridor.rs": "fcaea2da03a328e70ee2bf4c3f071fbb18f0eef7492cae56f552966a900d145a",
-    "src/navigation_menu.rs": "cb4dbed9134ef893abd3f152fb0fd448952feffae9fc0e037cbfb2bf8a4fab0d",
-    "src/navigation_menu/action.rs": "7c81a660ef30f6a62dc95e6b8c8879e0210d36f7f17d55399765051ac9965bad",
-    "src/navigation_menu/action/skin.rs": "d67cc284bfba8c379aae195d22751f42e0bae3134d161b525b67062576d02561",
-    "src/navigation_menu/content.rs": "29ac79a6dfcddaeb952091988c280ec687983f2e46a1d5422a49024a14e9e017",
-    "src/navigation_menu/model.rs": "e8d9d8dbfeb4b1289b348bbc91ad612328ad8b5be61e9f7999f90b8e4a901751",
-    "src/navigation_menu/model/focus.rs": "6e1967e53ae4dd960889f9d92cac85175823f07c7d7a9fb7c398693eff00b853",
+    "src/navigation_menu.rs": "ab45a0edff3c7f6d609b69af8e7bc61c7c8f516092c332fdb0a486a3bb9fc4d9",
+    "src/navigation_menu/action.rs": "85d70fdafd47ad5546e63d5aa45c86b8442b57609200767fa8344ca513457d26",
+    "src/navigation_menu/action/skin.rs": "4221cf29328b2e4bfb9f23e2539a398e6a46e6fd389ec9588bafbef6c4f0e901",
+    "src/navigation_menu/content.rs": "9b8d73b8b86d4d4f191015ce680f9bf43a1aff141a2c76d0750f599bf0461cb1",
+    "src/navigation_menu/hierarchy.rs": "ac27ea8f190a7230b77c88cca3ee6df3a85a1531e8e749ed687e341d7c243946",
+    "src/navigation_menu/indicator.rs": "a967e3232106e673fd5243cdaff6bd879994e0463e156a92009144583cdb77a1",
+    "src/navigation_menu/indicator/tests.rs": "2084c0b96a311bf803481045b10137b18851335157bf4aee477d4dd66b2ba091",
+    "src/navigation_menu/keyboard_scope.rs": "59481ecb32c6fae5841b236ea282da213f1f870907c3201aaaa8b6057f9bbc98",
+    "src/navigation_menu/model.rs": "c3ef79ade1ee9d1d188de5dc2be04a0d02379403b7b2a13ae37cad478a1b633c",
+    "src/navigation_menu/model/focus.rs": "1582645c1162a9b41db94d66524a11cb9cb54ac2753e399d2f3af7100acfbf66",
     "src/navigation_menu/model/hover.rs": "f00459d6c3e3b5c188dde76e11b61084511e0863b82ae5cb5b9f1f179373e7cf",
-    "src/navigation_menu/model/mount.rs": "2bc9868411feea74aabbbe424fc3cbfe48929f2e512712a2caed2f0c94e0f0ba",
+    "src/navigation_menu/model/mount.rs": "c77de0be0ebe9e2bf4fdd327bbdd562928717c636d3f95377cd23a71e4f00e1a",
     "src/navigation_menu/state.rs": "bb79aab3c7c25fe36938a411da253f6f66e8f507bcb69a0e40d99b5d9d1f0094",
-    "src/navigation_menu/surface.rs": "15bc13f4acd4758c35d5710ebd20c012e6722806ec581a62e44666c67979875d",
+    "src/navigation_menu/surface.rs": "4fc3a3003a37680aaf101da264765961e6778cc4169777db5b16e67bb55d83dc",
     "src/navigation_menu/surface/transition.rs": "6f42294790f0d98bf49034d5ad618cbd5ac5725d21aab3529871fafe90f975df",
-    "tests/navigation_menu.rs": "bdf74c4ad01c91697ab54418ab576080d138599cfb82af9b5617dcfe368e8ac5",
+    "tests/navigation_menu.rs": "6e19de18bbc25fb26014033678f4cac6cd1ebe4c1e19e38dfbb004f0267c24ea",
     "tools/compare_navigation_menu.py": "c679e938578caab58dd9f8049f38d1a8112e83a92bb366868f354126921656c3",
     "upstream/base/navigation-menu.tsx": "37074909a349319adc1f90ab122c46730103b5bf752915de27fb10ab25b90f65",
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",

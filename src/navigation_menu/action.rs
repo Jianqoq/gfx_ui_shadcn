@@ -15,7 +15,7 @@ use crate::{
 use gfx_ui::{
     build::{BuildContext, Widget},
     elements::{Rect, Svg, SvgDocument, Text},
-    input::CursorIcon,
+    input::{CursorIcon, ElementState, Key, NamedKey},
     interaction::{ActivationKeys, component_event::Activated},
     layout::StyleExt,
     lib::peniko::kurbo::Affine,
@@ -472,11 +472,18 @@ fn bind_navigation_events<T: Clone + PartialEq + 'static>(
     trigger_direction: Option<StateCell<Direction>>,
 ) {
     let nav = menu.clone();
-    widget.on_keyboard_input(ctx, move |event, _| {
-        if let Ok(model) = nav.model() {
-            let (key, state) = (event.event.logical_key.clone(), event.event.state);
+    widget.on_keyboard_input(ctx, move |event, modifiers| {
+        if event.event.state == ElementState::Pressed
+            && let Key::Named(
+                key @ (NamedKey::ArrowLeft
+                | NamedKey::ArrowRight
+                | NamedKey::ArrowUp
+                | NamedKey::ArrowDown),
+            ) = event.event.logical_key
+            && let Ok(model) = nav.model()
+        {
             let direction = trigger_direction.as_ref().map(StateCell::get_val);
-            let target = model.keyboard(&event.build_context()?, id, &key, state, direction)?;
+            let target = model.arrow(&event.build_context()?, id, key, modifiers, direction)?;
             if let Some(target) = target {
                 event.request_focus(target);
             }

@@ -1,5 +1,8 @@
 //! Logical ownership is shared across typed roots and their portaled panels.
-use super::{NavigationMenuChangeEvent, Orientation, keyboard_scope::KeyboardScope};
+use super::{
+    NavigationMenuChangeEvent, Orientation,
+    keyboard_scope::{KeyboardGroup, KeyboardScope},
+};
 use gfx_ui::{build::BuildContext, ids::ElementId, var::StateCell};
 use std::{
     cell::RefCell,
@@ -101,17 +104,17 @@ impl Hierarchy {
         &self,
         ctx: &BuildContext,
         id: ElementId,
-    ) -> Option<(ElementId, crate::direction::Direction, Option<Orientation>)> {
+    ) -> Option<(ElementId, crate::direction::Direction, KeyboardGroup)> {
         let groups = self.groups.borrow();
         ctx.tree.node(id).ok()?.ancestors().find_map(|node| {
             let id = node.id();
             let group = groups.get(&id)?.upgrade()?;
-            let orientation = if group.is_content {
-                None
+            let kind = if group.is_content {
+                KeyboardGroup::Content
             } else {
-                Some(self.list_orientation(ctx, id)?)
+                KeyboardGroup::List(self.list_orientation(ctx, id)?)
             };
-            Some((id, group.direction.source().get_val(), orientation))
+            Some((id, group.direction.source().get_val(), kind))
         })
     }
 

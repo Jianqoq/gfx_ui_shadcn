@@ -23,8 +23,10 @@ accept typed widget bodies and expose their native style roots. See the real nat
   transfers immediately. The source's safe polygon and close delay cover the gap to
   the popup. A click during the 500 ms window after a hover open preserves it.
 - The original list order determines both sequential Tab and arrow navigation.
-  Directional arrows skip unavailable entries and stop at either end. Disabled triggers
-  retain a sequential Tab stop, full text contrast and focus styling, matching the
+  Arrows skip unavailable entries. The outer List stops at either end along its
+  configured axis. Each Content cycles in both axes within its own group. With only
+  one available action, an arrow leaves focus alone. Disabled triggers retain
+  a sequential Tab stop, full text contrast and focus styling, matching the
   browser's aria-disabled button. The opening arrow focuses the first popup link. The
   nonmodal portal inserts its Tab order immediately after the current trigger. Escape
   restores the trigger when focus was inside. Outside presses reach their own targets.
@@ -32,6 +34,9 @@ accept typed widget bodies and expose their native style roots. See the real nat
   a separate group when its own popup opens. The root uses a generic container for nested
   menus and keeps navigation landmark semantics for outer roots. Independently typed
   menus share logical, window-local ancestry across portals.
+- Shift, Control, Alt and Meta suppress movement between actions. A top-level
+  trigger handles its opening arrow before the group checks modifiers, so
+  Shift+ArrowDown still opens a horizontal menu. Shift+Tab follows sequential order.
 - A nested link configured to close runs the routing callback, then requests closure
   inside out. The same cancelable link request reaches each ancestor until one rejects it.
   Escape closes the innermost popup. Focus returns to the trigger of the outermost menu
@@ -63,11 +68,32 @@ with `cargo build --release --locked --features dx12 --example navigation_menu`.
 the native scenario with the normal Motion path. Compare captures with
 `python tools/compare_navigation_menu.py`. Add `--freeze` to archive them.
 
-The 16-scene matrix matches 372 interaction states and covers Nova and Vega in both palettes, horizontal and vertical keyboard
-behavior, RTL key direction, collision at the right edge, pointer handoffs, the hover
+The 16-scene matrix matches 516 interaction states and 8,048 element bounds, with
+a maximum difference of 0.02441 logical pixels. It covers Nova and Vega in both
+palettes, horizontal and vertical keyboard behavior, RTL key direction,
+collision at the right edge, pointer handoffs, the hover
 corridor, link activation and changing content width. The early hover sample compares
 behavior while the browser is still animating. The remaining geometry samples are settled.
 [Native and browser evidence](navigation-menu-native.json)
+
+## Keyboard boundaries
+
+The old key binding discarded modifiers and the focus code stopped at both ends
+of every action list. Base UI sets `loopFocus={false}` only on the outer List.
+Content keeps the default loop. The native handler now forwards modifiers and
+chooses the boundary rule from the enclosing keyboard group. Looking only at the
+focused widget would misclassify a nested trigger inside the parent Content.
+
+The ordinary comparison exercises modified arrows, opening with Shift held,
+and movement across both ends of a three-link panel. The nested comparison
+crosses the parent panel's boundaries, opens the child and cycles within it,
+then checks Escape and link dismissal. The Release tests cover a group with
+zero or one action and both orientations of the outer List.
+
+Chrome 158.0.8127.108 and Windows DX12 agreed on all 168 additional steps
+across the two comparisons. The four horizontal LTR scenes also passed with
+Motion enabled, covering 136 interaction states and 2,124 bounds. The controlled
+entry and scoped direction scenarios passed in both engines.
 
 ## Nested menus
 
@@ -94,15 +120,16 @@ Run `node reference/capture-navigation-menu-nested.mjs`, build the Release
 The fixture covers nested keyboard handoff, keeping a popup open, Escape, reopening,
 and accepting or canceling the link closure at each level.
 
-Six Windows DX12 scenes and their Chromium counterparts agreed on 48 interaction
-states and 465 element bounds, with a maximum geometry difference of 0.00684 logical
-pixels. The focused Settings link matched inside and outside its bounds. Both the
-16-scene ordinary matrix and eight scoped direction cases passed after the layout and
-keyboard changes. [Nested verification evidence](screenshots/navigation-menu-nested/evidence.json)
+Six Windows DX12 scenes and their Chromium counterparts covered 72 states and
+717 element bounds. Expansion and events matched in all states. The maximum
+geometry difference was 0.00684 logical pixels. The focused Settings link
+matched inside and outside its bounds.
+[Nested verification evidence](screenshots/navigation-menu-nested/evidence.json)
 
-Chromium sometimes returns focus to the document when both animated popups unmount
-together. Windows consistently restores the outer trigger. When either request is
-canceled, both implementations keep focus on the corresponding surviving control.
+Chromium returned focus to the document in two of the four uncanceled closures
+when both animated popups unmounted together. Windows consistently restored the
+outer trigger. When either request is canceled, both implementations keep focus
+on the corresponding surviving control.
 Raw Base UI composition without the shadcn Positioner, nesting inside other floating
 component types, touch, non-Windows backends and full per-frame raster equivalence are
 outside this desktop acceptance scope.
@@ -131,10 +158,9 @@ inside the portaled content, Escape focus restoration and live changes to the tr
 direction. The Release integration test also keeps a panel mounted while changing its
 item direction and checks an explicit nested reset without replacing nodes.
 
-All eight native DX12 and eight Chromium direction scenes passed. The existing 16-scene
-matrix also matched 372 interaction states and 5,552 element boxes. The maximum
-difference was 0.02441 logical pixels. The separate browser direction fixture leaves
-the byte-pinned Indicator scene available for reproducing earlier measurements.
+All eight native DX12 and eight Chromium direction scenes passed.
+The separate browser direction fixture preserves the byte-pinned Indicator scene
+for reproducing earlier measurements.
 
 ## Indicator acceptance
 

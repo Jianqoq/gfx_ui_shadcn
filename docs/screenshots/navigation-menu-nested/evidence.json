@@ -1,39 +1,39 @@
 {
   "chromium": "158.0.8127.108",
-  "native_binary_sha256": "98323bb3bbc1a313b77bd06082661bd7b87bb8e7cb53b5fca24a0f4d5b258c30",
+  "native_binary_sha256": "50e88121cad21808b32d366fa6b91c2c7c241f22a34c71527fe98eecc65b4087",
   "native_sources": {
-    "Cargo.lock": "9a9766926d4fe452e53ea441366283f65c292c95a829f40cb33615bd808e40d4",
-    "examples/navigation_menu_nested.rs": "98ad35c8872ff08354f3b4abda2bc811588b6ba84868f024e2c64c699ab4da50",
+    "Cargo.lock": "ef67150c4c0999980d439b6e1c1f1b82aed3fa0008b920d70c81c50a0babc8b9",
+    "examples/navigation_menu_nested.rs": "6664ccb4d428a49b1b802cad0590d62c4bb748c15dfc2189f371503abf206c50",
     "tests/support/navigation_menu_nested.rs": "b97ed9c10e009b49cbc7eb120c9313b20ba624d271200d18066570c6592dbb2c",
     "tests/navigation_menu.rs": "6e19de18bbc25fb26014033678f4cac6cd1ebe4c1e19e38dfbb004f0267c24ea",
     "src/navigation_menu.rs": "ab45a0edff3c7f6d609b69af8e7bc61c7c8f516092c332fdb0a486a3bb9fc4d9",
-    "src/navigation_menu/action.rs": "6d32756d5180460e4a0dfd9a9023901b53707d9a8ab74b2490e541d1b9ed78e3",
+    "src/navigation_menu/action.rs": "85d70fdafd47ad5546e63d5aa45c86b8442b57609200767fa8344ca513457d26",
     "src/navigation_menu/action/skin.rs": "4221cf29328b2e4bfb9f23e2539a398e6a46e6fd389ec9588bafbef6c4f0e901",
     "src/navigation_menu/content.rs": "9b8d73b8b86d4d4f191015ce680f9bf43a1aff141a2c76d0750f599bf0461cb1",
-    "src/navigation_menu/hierarchy.rs": "bf1d67188696b88b14565d0413a7a0bebd6ad9d2c2c0e97412fd4d630fc5fac0",
-    "src/navigation_menu/keyboard_scope.rs": "a708a342b38295368c0c16a443d0c863cff9e8ffe6b8f22f222eca11cf32debe",
-    "src/navigation_menu/model.rs": "2983c0ddbf87e3bdbf3074605e4cb2042db871a2b7da042f6f0c91f42fe720c5",
-    "src/navigation_menu/model/focus.rs": "f65e8c78168f5500f2769d2437e9526fe77aad5ad96538f9ab50787570e8abd6",
-    "src/navigation_menu/model/mount.rs": "f1b431297ee936d9618ec40da8263c07f6dc26d8a3f2d7b96b962abaf68826ee",
+    "src/navigation_menu/hierarchy.rs": "ac27ea8f190a7230b77c88cca3ee6df3a85a1531e8e749ed687e341d7c243946",
+    "src/navigation_menu/keyboard_scope.rs": "59481ecb32c6fae5841b236ea282da213f1f870907c3201aaaa8b6057f9bbc98",
+    "src/navigation_menu/model.rs": "c3ef79ade1ee9d1d188de5dc2be04a0d02379403b7b2a13ae37cad478a1b633c",
+    "src/navigation_menu/model/focus.rs": "1582645c1162a9b41db94d66524a11cb9cb54ac2753e399d2f3af7100acfbf66",
+    "src/navigation_menu/model/mount.rs": "c77de0be0ebe9e2bf4fdd327bbdd562928717c636d3f95377cd23a71e4f00e1a",
     "src/navigation_menu/surface.rs": "4fc3a3003a37680aaf101da264765961e6778cc4169777db5b16e67bb55d83dc",
     "tools/compare_navigation_menu_nested.py": "4edc18e75568f5d31daf305d1a5c7325888936497641b9d326c5ef3456ea0fd1"
   },
-  "browser_sha256": "18e3e1e0d3293a65c9c5a9efa15d486b869ff1df049b1b0c871e46ceb7c11530",
+  "browser_sha256": "4ef6050ed1549d09bae5692499869f1e3bf319bf65b2ed26226ae70aa2cc1ca6",
   "scenes": [
     {
       "scene": "nova-light-normal",
       "journal": "native-navigation-menu-nested-nova-light-normal.json",
-      "journal_sha256": "861c03b1c9cae157055da71675d866da3251e26f515c64c31801083072f6436b",
+      "journal_sha256": "625a6b7d5d4da0604aaae2bee562ab2325d3516a1fa614ee3dfb54978fd40773",
       "images": {
         "browser-navigation-menu-nested-nova-light-normal.png": "baaff99c3dbe09607d568e362c0814ea804fdcdc76e98236085faa320c701eb9",
         "native-navigation-menu-nested-nova-light-normal.png": "f9e6154369f1064026379b4f5eca7548323799d0481fd548de539ed58e4631ab",
         "browser-navigation-menu-nested-nova-light-normal-settings.png": "c37260ce366f5b98cb4ad4d779772b3a548337037102b81017be5df678a97bd5",
         "native-navigation-menu-nested-nova-light-normal-settings.png": "dea4b6f14480955122d9c1414043cc8ff04216b1795a8b74c131088b620310dd"
       },
-      "states": 8,
-      "rectangles": 75,
+      "states": 12,
+      "rectangles": 117,
       "maximum_rectangle_delta": 0.0068359375,
-      "browser_focus_fell_back_to_document": 1,
+      "browser_focus_fell_back_to_document": 0,
       "nested_list_ring_sample": {
         "point": [
           124,
@@ -68,59 +68,59 @@
     {
       "scene": "nova-dark-normal",
       "journal": "native-navigation-menu-nested-nova-dark-normal.json",
-      "journal_sha256": "ff21d34506239166af78acac8904ced5a5e700f6019722f5679da450ab89240c",
+      "journal_sha256": "8631dd3490355a56c5b9fb8c6c0c0347491ab5f66c91f6a89eee498bb7d462fe",
       "images": {
-        "browser-navigation-menu-nested-nova-dark-normal.png": "c806f427dbffd57e573724055f1d18d7f9d1a5070933491eec9309fabad4d3d1",
+        "browser-navigation-menu-nested-nova-dark-normal.png": "c38a9d18ce1610ae6b8a491e8eab9b5746e39d551dfd15f07fc286f0615cc26c",
         "native-navigation-menu-nested-nova-dark-normal.png": "2eea2ef181f038040dd6ab3430619a294746cec133b8735c404d78cca8fe34c4"
       },
-      "states": 8,
-      "rectangles": 75,
-      "maximum_rectangle_delta": 0.0068359375,
-      "browser_focus_fell_back_to_document": 0
-    },
-    {
-      "scene": "vega-light-normal",
-      "journal": "native-navigation-menu-nested-vega-light-normal.json",
-      "journal_sha256": "53c9f8df5852152acacc754739e2bd86d137580345a991f13bb16134cbfd2af3",
-      "images": {
-        "browser-navigation-menu-nested-vega-light-normal.png": "e050d2aa791520b90e4b018e4fa0f33bf6a0ff93d46c67d562e98a6ff39cf397",
-        "native-navigation-menu-nested-vega-light-normal.png": "3dc6d11ae49460a1fa42cd4c0a2ca11a111c662ec26f299dfc41856d13dafd73"
-      },
-      "states": 8,
-      "rectangles": 75,
+      "states": 12,
+      "rectangles": 117,
       "maximum_rectangle_delta": 0.0068359375,
       "browser_focus_fell_back_to_document": 1
     },
     {
+      "scene": "vega-light-normal",
+      "journal": "native-navigation-menu-nested-vega-light-normal.json",
+      "journal_sha256": "2f2b8e6c4d6e4bd1cd399040feeba4c517ba3974e70584e10ad3e0b367560073",
+      "images": {
+        "browser-navigation-menu-nested-vega-light-normal.png": "e050d2aa791520b90e4b018e4fa0f33bf6a0ff93d46c67d562e98a6ff39cf397",
+        "native-navigation-menu-nested-vega-light-normal.png": "3dc6d11ae49460a1fa42cd4c0a2ca11a111c662ec26f299dfc41856d13dafd73"
+      },
+      "states": 12,
+      "rectangles": 117,
+      "maximum_rectangle_delta": 0.0068359375,
+      "browser_focus_fell_back_to_document": 0
+    },
+    {
       "scene": "vega-dark-normal",
       "journal": "native-navigation-menu-nested-vega-dark-normal.json",
-      "journal_sha256": "e6fdcd77c0be6e033775670946135cf30a8aff7adefef6e1d25ff42f185b4f65",
+      "journal_sha256": "ee4d13e46e0b98ad05a67eacdc4a3e5a18c6ff7687b25eb2a086470450ee1a89",
       "images": {
         "browser-navigation-menu-nested-vega-dark-normal.png": "7acdde564943621ebb97a640d439e943f7b7ce7a9e6a94d9866153fca46e2a28",
         "native-navigation-menu-nested-vega-dark-normal.png": "1c6615ed7d2a52ced19e9bdc8e949b58879ddcaa31c97ff281422d811e9b7513"
       },
-      "states": 8,
-      "rectangles": 75,
+      "states": 12,
+      "rectangles": 117,
       "maximum_rectangle_delta": 0.0068359375,
       "browser_focus_fell_back_to_document": 1
     },
     {
       "scene": "nova-light-nested",
       "journal": "native-navigation-menu-nested-nova-light-nested.json",
-      "journal_sha256": "cf757f06086c0a47a92836c0a8d8cb13e2d3a3c2649634f3e38bf67f351d3bca",
+      "journal_sha256": "20efa89baa28c217ebb63e5aa96b0f49a077131edcff66cfd3dd8b5f9855fd5b",
       "images": {},
-      "states": 8,
-      "rectangles": 84,
+      "states": 12,
+      "rectangles": 126,
       "maximum_rectangle_delta": 0.0068359375,
       "browser_focus_fell_back_to_document": 0
     },
     {
       "scene": "nova-light-primary",
       "journal": "native-navigation-menu-nested-nova-light-primary.json",
-      "journal_sha256": "048d33a76039b138d379aaf22ab6a2736f9ab8fc3968e69b339be21860e6400b",
+      "journal_sha256": "2cdd5c86adb3f9826f0ee5f1e56377cb99c4ecf38cae7e89cf05f78aa2e0c35b",
       "images": {},
-      "states": 8,
-      "rectangles": 81,
+      "states": 12,
+      "rectangles": 123,
       "maximum_rectangle_delta": 0.0068359375,
       "browser_focus_fell_back_to_document": 0
     }

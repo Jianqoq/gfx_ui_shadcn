@@ -220,6 +220,9 @@ async function exercise(page, input, label) {
   await at("before").focus()
   await key("Tab")
   await record("tab")
+  await key("Shift+" + next)
+  await record("modified-list")
+  assert.equal(phases.at(-1).focus, "explore")
   for (const phase of ["next", "skip-disabled", "no-wrap"]) {
     await key(next)
     await record(phase)
@@ -238,9 +241,26 @@ async function exercise(page, input, label) {
   await record("escape")
   await key("Tab")
   await record("tab-next-trigger")
-  await key(open)
+  await key("Shift+" + open)
   await settle()
   await record("guide-keyboard-open")
+  assert.equal(phases.at(-1).focus, "start")
+  for (const modifier of ["Shift", "Control", "Alt", "Meta"]) {
+    await key(modifier + "+ArrowDown")
+    await record("content-" + modifier.toLowerCase())
+    assert.equal(phases.at(-1).focus, "start", modifier)
+  }
+  const rtl = input.direction === "rtl"
+  for (const [phase, arrow, focus] of [
+    ["content-wrap-up", "ArrowUp", "examples"],
+    ["content-wrap-down", "ArrowDown", "start"],
+    ["content-wrap-back", rtl ? "ArrowRight" : "ArrowLeft", "examples"],
+    ["content-wrap-forward", rtl ? "ArrowLeft" : "ArrowRight", "start"],
+  ]) {
+    await key(arrow)
+    await record(phase)
+    assert.equal(phases.at(-1).focus, focus, phase)
+  }
   await key("Shift+Tab")
   await record("back-to-trigger")
   await key("Tab")
