@@ -21,6 +21,11 @@ the logical key direction. MenubarProps.layout_direction selects visual order.
   item with live expansion and availability. Only one available trigger participates in
   the sequential focus order. Directional navigation uses committed layout child order,
   skips hidden and disabled members, and respects loop_focus.
+- Reconfiguring a trigger keeps its application callbacks and its place in the Tab order
+  while it remains available in the same bar. Previously a widget-wide event reset removed
+  the caller's handlers, and unregistering the old menu moved the Tab stop to the first
+  item. The trigger now replaces only its own input handlers and restores the eligible
+  stop without opening a menu. The default button tracks hover once for its lifetime.
 - The actual bar root exposes `data-slot="menubar"`, `data-orientation`, `data-modal`, and
   `data-has-submenu-open`. The actual trigger exposes `data-slot="menubar-trigger"`,
   `data-popup-open`, `data-pressed`, and `data-disabled`. Boolean markers are empty strings
@@ -30,16 +35,26 @@ the logical key direction. MenubarProps.layout_direction selects visual order.
   commits. A canceled or uncommitted controlled proposal leaves the previous menu active.
   Pointer transfer follows mouse movement. A new hit test under a stationary pointer may
   update hover paint while leaving the menu opened from the keyboard active.
-- The default modal scope passes input through to peer triggers. Its outside press closes
-  the popup and consumes that press. A nonmodal bar also lets the outside target receive it.
+- The default modal bar owns one pointer boundary from the first opening until the last
+  closing. Giving each popup its own boundary invalidated a held press when the pointer
+  crossed to a sibling menu. The individual popup still controls focus and dismissal.
+  Its outside press closes the popup and consumes that press. A nonmodal bar also lets
+  the outside target receive it.
   Tab leaves the bar's roving stop, Escape restores the trigger and nested Escape first
   returns to the child menu's trigger.
+- A forward arrow opens the current row's submenu if it has one. At a leaf in a horizontal
+  bar, it advances to the next top-level menu. Previously the nested popup discarded that
+  key. The bar's active trigger supplies the navigation origin because the immediate parent
+  row is inside the popup. A backward arrow still returns to that row.
 - The first primary press opens. A second press on the same open trigger closes on release.
   The 200 ms press-drag gesture activates commands, checkboxes and radio items on release.
   Only submenu triggers have their own opening gesture. Restricting release to ordinary
   commands previously dropped checkbox and radio gestures. The release uses the same
   [row activation and selection rules](dropdown-menu.md#row-activation-and-selection)
-  as a click. A release outside the bar and menus cancels.
+  as a click. Programmatic activation previously bypassed the destination's pointer click
+  handler. The bar now observes the opening press through sibling handoffs and requests
+  one click on the release hit. Cancellation, removal of the initiating trigger, or closing
+  the bar disarms the observer. A release outside the bar and menus cancels.
 - Root width uses the trigger width and the source's 144 px floor. Submenus use an intrinsic
   width with a 128 px floor. Menubar checkbox and radio marks are leading, and the group label
   uses the regular menu text size.
@@ -85,6 +100,18 @@ bar marker present and moves the trigger markers to the new owner. The regressio
 failed on the missing root slot and exercises open, handoff, close, and live disabled and
 orientation changes. The pinned Chromium fixture confirmed the attribute values for modal LTR,
 nonmodal RTL, and vertical layouts.
+
+### Reconfiguration and drag selection
+
+Run `node reference/capture-menubar.mjs --actions` and the native example with
+`SHADCN_CAPTURE=1` and `SHADCN_MENU_ACTIONS=1` for both styles, modes and horizontal
+directions. The browser changes Edit's label on focus and checks the single Tab stop.
+Native tests reconfigure an available or disabled trigger and check its Tab position.
+The native window also reassigns File from a previous menu and checks that the old
+action stays retired while application key, press and click callbacks run once each.
+Both paths navigate from File through Export and CSV to Edit, restore focus with Escape,
+drag to Open, and drag from File across to Edit's Grid checkbox. The native example
+counts the raw row click and command separately to detect a missing or duplicate dispatch.
 
 ### Popup entry and keyboard handoff
 

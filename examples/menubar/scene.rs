@@ -9,6 +9,7 @@ use gfx_ui_shadcn::{
         build::{BuildContext, Widget},
         elements::Rect,
         errors::Result,
+        input::{ElementState, Key, MouseButton, NamedKey},
         layout::StyleExt,
         lib::taffy::Dimension,
         macros::component,
@@ -286,6 +287,37 @@ impl Strip {
                 )
             },
         )?;
+        if std::env::var_os("SHADCN_MENU_ACTIONS").is_some() {
+            // The application owns these handlers across changes of menu and action.
+            let action = self.file.action_mut();
+            action.on_keyboard_input(ctx, |event, _| {
+                if event.event.state == ElementState::Pressed
+                    && event.event.logical_key == Key::Named(NamedKey::ArrowDown)
+                {
+                    note("author:key");
+                }
+                Ok(())
+            });
+            action.on_mouse_down(ctx, MouseButton::Left, |_| {
+                note("author:down");
+                Ok(())
+            });
+            action.on_clicked(ctx, MouseButton::Left, |_| {
+                note("author:click");
+                Ok(())
+            });
+            self.file.configure(
+                ctx,
+                theme,
+                &self.help_menu.context(),
+                MenubarButtonProps::default(),
+                Default::default(),
+                MenubarTriggerEvents::new(|_| {
+                    note("author:retired");
+                    Ok(ChangeDecision::Accept)
+                }),
+            )?;
+        }
         for (trigger, menu, id, label) in [
             (&mut self.file, self.file_menu.context(), "file", "File"),
             (&mut self.edit, self.edit_menu.context(), "edit", "Edit"),
@@ -352,6 +384,12 @@ impl FileRows {
             item_events("open"),
         )?;
         self.open.automation_id("open");
+        if std::env::var_os("SHADCN_MENU_ACTIONS").is_some() {
+            self.open.on_clicked(ctx, MouseButton::Left, |_| {
+                note("open:click");
+                Ok(())
+            });
+        }
         let shortcut_theme = theme.clone();
         self.open
             .adornments()

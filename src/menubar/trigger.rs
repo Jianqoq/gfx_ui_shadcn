@@ -13,7 +13,7 @@ use crate::{
 };
 use gfx_ui::{
     Brush, Color,
-    build::{BuildContext, Widget},
+    build::{BuildContext, Widget, WidgetEventBindings},
     input::{ElementState, MouseButton},
     interaction::component_event::{ActivationSource, FocusOrigin},
     layout::StyleExt,
@@ -25,7 +25,7 @@ use gfx_ui::{
     text::{TextWeight, TextWrap},
     var::StateCell,
 };
-use std::{cell::Cell, rc::Rc, time::Instant};
+use std::{cell::Cell, rc::Rc};
 
 #[derive(Clone, Copy)]
 pub struct MenubarTriggerOptions {
@@ -51,7 +51,19 @@ pub struct MenubarButton {
 }
 impl MenubarButton {
     fn initialize(&mut self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
-        self.bindings.attach(ctx, self.id())
+        self.bindings.attach(ctx, self.id())?;
+        // Hover belongs to the rendered button for its entire lifetime, across menu changes.
+        let hovered = self.hovered.clone();
+        self.on_hovered(ctx, move |_| {
+            hovered.set_if_changed(true);
+            Ok(())
+        });
+        let hovered = self.hovered.clone();
+        self.on_hovered_out(ctx, move |_| {
+            hovered.set_if_changed(false);
+            Ok(())
+        });
+        Ok(())
     }
 }
 impl DialogAction for MenubarButton {
@@ -74,17 +86,6 @@ impl DialogAction for MenubarButton {
         self.root
             .configure_action(ctx, theme, props, state, events)?;
         self.bindings.clear();
-        self.hovered.set(false);
-        let hovered = self.hovered.clone();
-        self.on_hovered(ctx, move |_| {
-            hovered.set_if_changed(true);
-            Ok(())
-        });
-        let hovered = self.hovered.clone();
-        self.on_hovered_out(ctx, move |_| {
-            hovered.set_if_changed(false);
-            Ok(())
-        });
         let style = theme.style.clone();
         let vertical = self.bindings.cell([style.dependency()], move || {
             LengthPercentage::length(if style.get_val() == Style::Nova {
@@ -146,6 +147,7 @@ pub struct MenubarTrigger<W: DialogAction = MenubarButton> {
     #[widget_trace]
     inner: Box<W>,
     bindings: Bindings,
+    input: WidgetEventBindings,
     data: Provider,
     geometry: StateCell<Option<AnchorRect>>,
     visible: StateCell<bool>,
@@ -159,6 +161,7 @@ impl<W: DialogAction> MenubarTrigger<W> {
         Ok(Box::new(Self {
             inner,
             bindings,
+            input: WidgetEventBindings::default(),
             data,
             geometry: StateCell::new(None),
             visible: StateCell::new(true),
@@ -211,7 +214,9 @@ impl<W: DialogAction> MenubarTrigger<W> {
     ) -> gfx_ui::errors::Result<()> {
         let (bar, dialog, menu_disabled) = menu.menubar_trigger(ctx)?;
         let model = bar.validate(ctx)?;
-        self.inner.drop_events(ctx)?;
+        let id = self.id();
+        // Removing the old registration temporarily moves the bar's Tab stop to a peer.
+        let was_tab_stop = model.is_tab_stop(id);
         self.bindings.clear();
         let own = W::disabled(&props);
         let group_disabled = model.disabled.clone();
@@ -227,9 +232,8 @@ impl<W: DialogAction> MenubarTrigger<W> {
             )
             .as_state()
             .clone();
-        let id = self.id();
         let expanded = StateCell::new(false);
-        let press_opens = Rc::new(Cell::new(None::<Instant>));
+        let press_opens = Rc::new(Cell::new(false));
         let pressed = press_opens.clone();
         let current = menu.clone();
         let guard = disabled.clone();
@@ -244,8 +248,7 @@ impl<W: DialogAction> MenubarTrigger<W> {
             },
             ButtonEvents::new(move |event| {
                 let source = event.event.source;
-                let skip =
-                    matches!(source, ActivationSource::Pointer { .. }) && pressed.take().is_some();
+                let skip = matches!(source, ActivationSource::Pointer { .. }) && pressed.take();
                 if guard.get_val()
                     || events.on_activate.as_ref().map(|f| f(event)).transpose()?
                         == Some(ChangeDecision::Cancel)
@@ -297,33 +300,23 @@ impl<W: DialogAction> MenubarTrigger<W> {
             available.as_state().clone(),
             &self.bindings,
         )?;
+        if was_tab_stop {
+            model.focus_trigger(id, false)?;
+        }
 
-        let release = press_opens.clone();
+        // Replace only this menu's routes. The action and the caller own independent handlers.
+        let mut input = ctx.replace_widget_event_bindings(self.inner.as_ref(), &mut self.input)?;
         let owner = bar.clone();
-        let geometry = self.geometry.clone();
-        self.inner
-            .on_mouse_up(ctx, MouseButton::Left, move |event| {
-                if event.event.cancelled {
-                    release.take();
-                } else if !event.event.released_over_target
-                    && let Some(started) = release.take()
-                    && let Some(bar) = owner.model()
-                {
-                    bar.finish_press(event, geometry.get_val(), started)?;
-                }
-                Ok(())
-            });
-        let current = menu.clone();
         let guard = disabled.clone();
         self.inner
-            .on_mouse_down(ctx, MouseButton::Left, move |event| {
-                let open = expanded.get_val();
-                // The first pointer press opens immediately. The release only toggles a menu
-                // which was already open when that same press began.
-                press_opens.set((!open && !guard.get_val()).then(Instant::now));
-                if !open && !guard.get_val() {
+            .on_mouse_down(&mut input, MouseButton::Left, move |event| {
+                // Opening on press must not toggle the menu closed on the same click.
+                let opening =
+                    !expanded.get_val() && !guard.get_val() && event.is_element_available(id);
+                press_opens.set(opening);
+                if opening && let Some(bar) = owner.model() {
                     let mouse = event.event;
-                    current.activate_bar_trigger(
+                    bar.press_trigger(
                         id,
                         ActivationSource::Pointer {
                             x: mouse.x,
@@ -331,13 +324,12 @@ impl<W: DialogAction> MenubarTrigger<W> {
                             button: mouse.button,
                             modifiers: mouse.modifiers,
                         },
-                        None,
                     )?;
                 }
                 Ok(())
             });
         let owner = bar.clone();
-        self.inner.on_focused(ctx, move |event| {
+        self.inner.on_focused(&mut input, move |event| {
             if let Some(bar) = owner.model() {
                 bar.focus_trigger(
                     id,
@@ -354,7 +346,7 @@ impl<W: DialogAction> MenubarTrigger<W> {
             let owner = bar.clone();
             // Closing a sibling can expose this trigger under a stationary pointer.
             // Only movement can transfer the open menu back from keyboard navigation.
-            self.inner.on_mouse_move(ctx, move |event| {
+            self.inner.on_mouse_move(&mut input, move |event| {
                 if (event.event.movement_x != 0.0 || event.event.movement_y != 0.0)
                     && let Some(bar) = owner.model()
                     && bar.hover_trigger(id)?
@@ -365,30 +357,35 @@ impl<W: DialogAction> MenubarTrigger<W> {
             });
         }
         let current = menu.clone();
-        self.inner.on_keyboard_input(ctx, move |event, modifiers| {
-            if event.event.state != ElementState::Pressed
-                || !event.is_focused(id)
-                || disabled.get_val()
-                || modifiers.alt_key()
-                || modifiers.control_key()
-                || modifiers.super_key()
-            {
-                return Ok(());
-            }
-            if let Some(bar) = bar.model() {
-                let key = event.event.logical_key.clone();
-                if let Some(target) =
-                    bar.keyboard_target(&event.build_context()?, id, &key, false)?
+        self.inner
+            .on_keyboard_input(&mut input, move |event, modifiers| {
+                if event.event.state != ElementState::Pressed
+                    || !event.is_focused(id)
+                    || disabled.get_val()
+                    || modifiers.alt_key()
+                    || modifiers.control_key()
+                    || modifiers.super_key()
                 {
-                    event.request_focus(target);
-                } else if let Some(first) =
-                    open_direction(bar.orientation.get_val(), bar.direction.get_val(), &key)
-                {
-                    current.activate_bar_trigger(id, ActivationSource::Keyboard, Some(first))?;
+                    return Ok(());
                 }
-            }
-            Ok(())
-        });
+                if let Some(bar) = bar.model() {
+                    let key = event.event.logical_key.clone();
+                    if let Some(target) =
+                        bar.keyboard_target(&event.build_context()?, id, &key, false)?
+                    {
+                        event.request_focus(target);
+                    } else if let Some(first) =
+                        open_direction(bar.orientation.get_val(), bar.direction.get_val(), &key)
+                    {
+                        current.activate_bar_trigger(
+                            id,
+                            ActivationSource::Keyboard,
+                            Some(first),
+                        )?;
+                    }
+                }
+                Ok(())
+            });
         Ok(())
     }
 }

@@ -634,11 +634,11 @@ impl<P: Clone + 'static> Model<P> {
             // document order, so Tab and Shift+Tab dismiss even when the pointer is modal.
             options.trap_focus = mode == super::DialogModal::TrapFocus;
             options.isolate_semantics = options.trap_focus;
-            options.block_background_pointer = mode == super::DialogModal::Modal;
-            options.pointer_passthrough = match kind {
-                super::PopupKind::MenuBar(bar) => Some(bar),
-                _ => state.trigger.get_val(),
-            };
+            // The Menubar keeps one pointer boundary while focus moves between popups.
+            if kind == super::PopupKind::Menu {
+                options.block_background_pointer = mode == super::DialogModal::Modal;
+                options.pointer_passthrough = state.trigger.get_val();
+            }
             options.tab_anchor = if options.trap_focus {
                 None
             } else {

@@ -14,13 +14,13 @@ use std::{
 };
 
 #[derive(Default)]
-pub(super) struct OpeningPress {
+pub(in crate::dropdown_menu) struct OpeningPress {
     observer: OnceCell<PointerButtonObserver>,
     pending: Cell<Option<(ElementId, Instant)>>,
 }
 
 #[derive(Debug, PartialEq, Eq)]
-pub(in crate::dropdown_menu) enum Release {
+enum Release {
     Keep,
     Activate(ElementId),
     Cancel,
@@ -31,7 +31,54 @@ fn can_select(elapsed: Duration) -> bool {
 }
 
 impl OpeningPress {
-    pub(super) fn clear(&self) {
+    pub fn bind(
+        &self,
+        ctx: &mut BuildContext,
+        owner: ElementId,
+        callback: impl Fn(PointerButtonEvent<'_>) -> anyhow::Result<()> + 'static,
+    ) -> gfx_ui::errors::Result<()> {
+        self.clear();
+        if self.observer.get().is_none() {
+            let observer = ctx.pointer_button_observer(owner, callback)?;
+            self.observer.get_or_init(|| observer);
+        }
+        Ok(())
+    }
+
+    pub fn start(&self, id: ElementId, started: Instant) {
+        if let Some(observer) = self.observer.get() {
+            self.pending.set(Some((id, started)));
+            observer.set_enabled(true);
+        }
+    }
+
+    pub fn take_release(&self, change: PointerButtonChange) -> Option<(ElementId, Instant)> {
+        match change {
+            PointerButtonChange::Cancelled {
+                button: None | Some(MouseButton::Left),
+            } => {
+                self.clear();
+                None
+            }
+            PointerButtonChange::Released {
+                button: MouseButton::Left,
+                ..
+            } => {
+                let pending = self.pending.take();
+                self.clear();
+                pending
+            }
+            _ => None,
+        }
+    }
+
+    pub fn retire_trigger(&self, id: ElementId) {
+        if self.pending.get().is_some_and(|(trigger, _)| trigger == id) {
+            self.clear();
+        }
+    }
+
+    pub fn clear(&self) {
         self.pending.set(None);
         if let Some(observer) = self.observer.get() {
             observer.set_enabled(false);
@@ -45,18 +92,16 @@ impl Model {
         ctx: &mut BuildContext,
         owner: ElementId,
     ) -> gfx_ui::errors::Result<()> {
-        self.press.clear();
-        if self.press.observer.get().is_none() {
-            let menu = self.context();
-            let observer = ctx.pointer_button_observer(owner, move |event| {
-                if let Some(model) = menu.model() {
-                    model.finish_press(event)?;
-                }
-                Ok(())
-            })?;
-            self.press.observer.get_or_init(|| observer);
-        }
-        Ok(())
+        let menu = self.context();
+        self.press.bind(ctx, owner, move |event| {
+            if let Some(model) = menu.model()
+                && let Some((trigger, started)) = model.press.take_release(event.change)
+                && let Some(bounds) = model.dialog.active_trigger_bounds(trigger)
+            {
+                model.finish_release(event, trigger, Some(bounds), started.elapsed())?;
+            }
+            Ok(())
+        })
     }
 
     pub fn press_trigger(
@@ -72,43 +117,32 @@ impl Model {
             && closed
             && self.dialog.is_open()
             && self.dialog.state()?.trigger.get_val() == Some(id)
-            && let Some(observer) = self.press.observer.get()
         {
-            self.press.pending.set(Some((id, started)));
-            observer.set_enabled(true);
+            self.press.start(id, started);
         }
         Ok(())
     }
 
-    fn finish_press(&self, event: PointerButtonEvent<'_>) -> anyhow::Result<()> {
-        match event.change {
-            PointerButtonChange::Cancelled {
-                button: None | Some(MouseButton::Left),
-            } => {
-                self.press.clear();
-                return Ok(());
-            }
-            PointerButtonChange::Released {
-                button: MouseButton::Left,
-                ..
-            } => {}
-            _ => return Ok(()),
-        }
-        let pending = self.press.pending.take();
-        self.press.clear();
-        let Some((trigger, started)) = pending else {
-            return Ok(());
-        };
-        let Some(bounds) = self.dialog.active_trigger_bounds(trigger) else {
-            return Ok(());
-        };
+    pub fn finish_release(
+        &self,
+        event: PointerButtonEvent<'_>,
+        owner: ElementId,
+        bounds: Option<AnchorRect>,
+        elapsed: Duration,
+    ) -> anyhow::Result<()> {
         let p = event.pointer;
-        match self.release_target(p, trigger, Some(bounds), started.elapsed()) {
+        match self.release_target(p, owner, bounds, elapsed) {
             Release::Keep => {}
             Release::Activate(row) => {
                 // Base calls the destination's click(). Use the live pointer route
                 // so authored handlers, disabled state and close policy all apply.
                 event.request_release_click(row);
+            }
+            Release::Cancel if self.bar.borrow().is_some() => {
+                gfx_ui::var::batch(|| {
+                    self.dialog
+                        .request_change(false, DialogChangeReason::CancelOpen, None, None)
+                })?;
             }
             Release::Cancel => {
                 self.dialog.request_change(
@@ -127,7 +161,7 @@ impl Model {
         Ok(())
     }
 
-    pub fn release_target(
+    fn release_target(
         &self,
         pointer: WindowPointer<'_>,
         owner: ElementId,
@@ -186,6 +220,40 @@ mod tests {
         assert!(!can_select(Duration::from_micros(199_999)));
         assert!(can_select(Duration::from_millis(200)));
         assert!(can_select(Duration::from_secs(2)));
+    }
+
+    #[test]
+    fn a_press_delivers_only_one_primary_release_and_expires_with_its_trigger() {
+        with_build_context(|ctx| {
+            let root = DropdownMenu::build(ctx).unwrap();
+            let press = OpeningPress::default();
+            press.bind(ctx, root.id(), |_| Ok(())).unwrap();
+            let active = || press.observer.get().unwrap().is_enabled();
+            let first = ElementId::new(100);
+            let sibling = ElementId::new(101);
+            let now = Instant::now();
+            let up = |button| PointerButtonChange::Released { button, last: true };
+            press.start(first, now);
+            press.retire_trigger(sibling);
+            assert_eq!(press.take_release(up(MouseButton::Right)), None);
+            assert!(active());
+            assert_eq!(
+                press.take_release(up(MouseButton::Left)),
+                Some((first, now))
+            );
+            assert!(!active());
+            assert_eq!(press.take_release(up(MouseButton::Left)), None);
+            press.start(first, now);
+            press.retire_trigger(first);
+            assert!(!active());
+            assert_eq!(press.take_release(up(MouseButton::Left)), None);
+            press.start(sibling, now);
+            assert_eq!(
+                press.take_release(PointerButtonChange::Cancelled { button: None }),
+                None
+            );
+            assert!(!active());
+        });
     }
 
     #[test]

@@ -130,9 +130,11 @@ impl Model {
     }
 
     fn relay_bar_key(&self, event: &mut EventCtx<KeyInput>, key: &Key) -> anyhow::Result<()> {
-        if self.parent.borrow().is_none()
-            && let Some(bar) = self.bar.borrow().as_ref().and_then(MenubarContext::model)
-            && let Some(trigger) = self.dialog.state()?.trigger.get_val()
+        // A submenu's trigger is a row inside its parent. Forward navigation from a
+        // leaf moves relative to the owning bar trigger, at any depth.
+        if let Some(owner) = self.bar.borrow().as_ref()
+            && let Some(bar) = owner.model()
+            && let Some(trigger) = owner.active_trigger()
             && let Some(next) = bar.keyboard_target(&event.build_context()?, trigger, key, true)?
         {
             event.request_focus(next);

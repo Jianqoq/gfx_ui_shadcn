@@ -1,7 +1,7 @@
 mod navigation;
 mod press;
 pub(super) use navigation::step;
-pub(super) use press::Release;
+pub(super) use press::OpeningPress;
 
 use super::{DropdownMenuState, DropdownMenuStatus, bar::MenubarContext};
 use crate::{

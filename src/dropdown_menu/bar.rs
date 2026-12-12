@@ -1,7 +1,7 @@
 //! Window-owned navigation and opening policy shared by menubar triggers and menu popups.
 use super::{
     DropdownMenuContext,
-    model::{EntryFocus, Model, Release, step},
+    model::{EntryFocus, Model, OpeningPress, step},
 };
 use crate::{
     bindings::Bindings,
@@ -14,8 +14,8 @@ use gfx_ui::{
     build::{BuildContext, InteractionHandle, Widget},
     ids::ElementId,
     input::{Key, NamedKey},
-    interaction::component_event::MouseUp,
-    scene::event_ctx::EventCtx,
+    interaction::component_event::ActivationSource,
+    scene::focus_scope::{FocusScopeInitialFocus, FocusScopeOptions, FocusScopeReturnFocus},
     var::{StateCell, batch},
 };
 use std::{
@@ -102,6 +102,8 @@ pub(crate) struct Bar {
     tab_stop: Cell<Option<ElementId>>,
     members: RefCell<Members>,
     active: RefCell<Option<DropdownMenuContext>>,
+    press: OpeningPress,
+    pointer_scope: Cell<bool>,
 }
 impl Bar {
     pub fn new(
@@ -109,7 +111,7 @@ impl Bar {
         root: &impl Widget,
         direction: StateCell<Direction>,
     ) -> gfx_ui::errors::Result<Rc<Self>> {
-        Ok(Rc::new(Self {
+        let bar = Rc::new(Self {
             id: root.id(),
             owner: Owner::new(ctx, root, "Menubar")?,
             direction,
@@ -122,7 +124,27 @@ impl Bar {
             tab_stop: Cell::new(None),
             members: RefCell::default(),
             active: RefCell::default(),
-        }))
+            press: OpeningPress::default(),
+            pointer_scope: Cell::new(false),
+        });
+        // A held pointer can cross to another top-level menu. One observer per bar
+        // follows that handoff and delivers a click to the live release hit.
+        let owner = bar.context();
+        bar.press.bind(ctx, bar.id, move |event| {
+            if let Some(bar) = owner.model()
+                && let Some((id, started)) = bar.press.take_release(event.change)
+                && let Some(member) = bar.member(id)
+                && let Some(menu) = bar.current_menu()
+            {
+                let bounds = member
+                    .menu
+                    .model()
+                    .and_then(|source| source.dialog.active_trigger_bounds(id));
+                menu.finish_release(event, bar.id, bounds, started.elapsed())?;
+            }
+            Ok(())
+        })?;
+        Ok(bar)
     }
 
     pub fn context(self: &Rc<Self>) -> MenubarContext {
@@ -164,9 +186,31 @@ impl Bar {
         Ok(())
     }
 
-    pub fn prepare(&self, ctx: &BuildContext) -> gfx_ui::errors::Result<()> {
+    pub fn prepare(&self, ctx: &mut BuildContext) -> gfx_ui::errors::Result<()> {
         self.owner.validate(ctx)?;
         self.refresh(ctx)?;
+        // Replacing a modal pointer boundary cancels held presses. The bar owns
+        // one boundary through sibling switches. Each popup still owns its focus,
+        // outside dismissal and return target.
+        let modal = self.submenu_open.get_val() && self.modal.get_val() == DialogModal::Modal;
+        if modal && !self.pointer_scope.get() {
+            let options = FocusScopeOptions {
+                trap_focus: false,
+                restrict_focus_requests: false,
+                block_background_pointer: true,
+                pointer_passthrough: Some(self.id),
+                isolate_semantics: false,
+                initial_focus: FocusScopeInitialFocus::Preserve,
+                tab_anchor: None,
+                return_focus: FocusScopeReturnFocus::None,
+                dismiss_on_escape: false,
+                dismiss_on_focus_out: false,
+            };
+            self.pointer_scope
+                .set(ctx.activate_focus_scope_with_options(self.id, options));
+        } else if !modal && self.pointer_scope.replace(false) {
+            ctx.deactivate_focus_scope(self.id);
+        }
         Ok(())
     }
 
@@ -206,6 +250,7 @@ impl Bar {
                         row.interaction.set_tab_stop(false);
                     }
                     members.generation = None;
+                    bar.press.retire_trigger(id);
                     bar.select_tab_stop(&members);
                 }
             }
@@ -301,8 +346,11 @@ impl Bar {
             if active.is_some_and(|active| Rc::ptr_eq(&active, menu)) {
                 self.active.borrow_mut().take();
             }
-            self.submenu_open
-                .set_if_changed(self.current_menu().is_some());
+            let still_open = self.current_menu().is_some();
+            if !still_open {
+                self.press.clear();
+            }
+            self.submenu_open.set_if_changed(still_open);
         }
         Ok(())
     }
@@ -332,6 +380,10 @@ impl Bar {
             .get(&id)
             .filter(|row| row.available.get_val())
             .cloned()
+    }
+
+    pub fn is_tab_stop(&self, id: ElementId) -> bool {
+        self.tab_stop.get() == Some(id)
     }
 
     pub fn focus_trigger(&self, id: ElementId, open_from_focus: bool) -> anyhow::Result<()> {
@@ -383,26 +435,14 @@ impl Bar {
         Ok(false)
     }
 
-    pub fn finish_press(
-        &self,
-        event: &mut EventCtx<MouseUp>,
-        trigger_bounds: Option<super::AnchorRect>,
-        started: Instant,
-    ) -> anyhow::Result<()> {
-        let Some(menu) = self.current_menu() else {
-            return Ok(());
-        };
-        match menu.release_target(event.pointer(), self.id, trigger_bounds, started.elapsed()) {
-            Release::Keep => {}
-            Release::Activate(row) => {
-                event.request_activation(row);
-            }
-            Release::Cancel => {
-                batch(|| {
-                    menu.dialog
-                        .request_change(false, DialogChangeReason::CancelOpen, None, None)
-                })?;
-            }
+    pub fn press_trigger(&self, id: ElementId, source: ActivationSource) -> anyhow::Result<()> {
+        self.press.clear();
+        let started = Instant::now();
+        if let Some(member) = self.member(id)
+            && member.menu.activate_bar_trigger(id, source, None)?
+            && member.menu.is_open()
+        {
+            self.press.start(id, started);
         }
         Ok(())
     }

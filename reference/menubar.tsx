@@ -20,6 +20,7 @@ const modal = params.get("modal") !== "false"
 const loopFocus = params.get("loop") !== "false"
 const glass = params.get("glass") === "true"
 const inverted = params.get("inverted") === "true"
+const actions = params.has("actions")
 // The pinned installer adds a dark class to each popup, including portaled submenus.
 // This fixture's light/dark variables are otherwise installed inline at document scope.
 const dark = THEMES.find(theme => theme.name === "neutral")!.cssVars.dark
@@ -38,6 +39,7 @@ function Scene() {
   const [disabled, setDisabled] = React.useState(false)
   const [grid, setGrid] = React.useState(false)
   const [mode, setMode] = React.useState("compact")
+  const [editLabel, setEditLabel] = React.useState("Edit")
   React.useEffect(() => { Object.assign(window, { disableMenubar: setDisabled }) }, [])
   return (
     <DirectionProvider direction={direction}>
@@ -55,7 +57,13 @@ function Scene() {
           style={{ position: "absolute", left: 24, top: 68, ...(orientation === "vertical"
             ? { height: "auto", flexDirection: "column", alignItems: "stretch" } : {}) }}>
           <MenubarMenu onOpenChange={change("file")}>
-            <MenubarTrigger data-testid="file">File</MenubarTrigger>
+            <MenubarTrigger data-testid="file" {...actions && {
+              onKeyDown: (event: React.KeyboardEvent) => {
+                if (event.key === "ArrowDown") events.push("author:key")
+              },
+              onMouseDown: () => events.push("author:down"),
+              onClick: () => events.push("author:click"),
+            }}>File</MenubarTrigger>
             <MenubarContent data-testid="file-menu" {...popupPalette}>
               <MenubarGroup data-testid="file-group" aria-labelledby="editing-label">
                 <MenubarLabel id="editing-label" data-testid="editing">Editing</MenubarLabel>
@@ -76,7 +84,9 @@ function Scene() {
             </MenubarContent>
           </MenubarMenu>
           <MenubarMenu onOpenChange={change("edit")}>
-            <MenubarTrigger data-testid="edit">Edit</MenubarTrigger>
+            <MenubarTrigger data-testid="edit" onFocus={actions ? () => setEditLabel("Updated") : undefined}>
+              {editLabel}
+            </MenubarTrigger>
             <MenubarContent data-testid="edit-menu" {...popupPalette}>
               <MenubarCheckboxItem data-testid="grid" checked={grid}
                 onCheckedChange={(value) => { setGrid(value); events.push("grid:" + value) }}>Grid</MenubarCheckboxItem>

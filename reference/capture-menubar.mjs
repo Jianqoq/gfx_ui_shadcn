@@ -1,3 +1,4 @@
+import assert from "node:assert/strict"
 import fs from "node:fs/promises"
 import path from "node:path"
 import { chromium } from "playwright-core"
@@ -34,8 +35,23 @@ try {
   browser = await chromium.launch({ channel: "chrome", headless: true })
   const reports = []
   const motion = process.argv.includes("--motion")
+  const actions = process.argv.includes("--actions")
   for (const variant of ["nova", "vega"]) {
     for (const mode of ["light", "dark"]) {
+      if (actions) {
+        for (const direction of ["ltr", "rtl"]) {
+          const page = await browser.newPage({ viewport: { width: 640, height: 420 } })
+          try {
+            const query = new URLSearchParams({ style: variant, mode, direction, actions: "true" })
+            await page.goto("http://127.0.0.1:" + port + "/menubar.html?" + query)
+            const events = await checkActions(page, direction)
+            reports.push({ variant, mode, direction, events })
+          } finally {
+            await page.close()
+          }
+        }
+        continue
+      }
       if (motion) {
         const page = await browser.newPage({ viewport: { width: 640, height: 420 } })
         try {
@@ -72,12 +88,71 @@ try {
       console.log(variant + "/" + mode + ": " + scenes.map(s => s.phases.length).join(", ") + " phases")
     }
   }
-  const output = motion ? "browser-menubar-motion.json" : "browser-menubar.json"
+  const output = actions ? "browser-menubar-actions.json" : motion ? "browser-menubar-motion.json" : "browser-menubar.json"
   await fs.writeFile(path.join(artifacts, output), JSON.stringify({ browser: browser.version(), reports }, null, 2))
   if (motion) console.log(`${reports.length} Menubar motion profiles captured`)
+  if (actions) console.log(`${reports.length} Menubar action profiles verified`)
 } finally {
   await browser?.close()
   await server.close()
+}
+
+async function checkActions(page, direction) {
+  page.setDefaultTimeout(4500)
+  const at = id => page.getByTestId(id)
+  const focused = id => page.waitForFunction(id => document.activeElement?.dataset.testid === id, id)
+  const press = key => page.keyboard.press(key)
+  const forward = direction === "ltr" ? "ArrowRight" : "ArrowLeft"
+  await at("before").focus()
+  await press("Tab")
+  await focused("file")
+  await press(forward)
+  await page.getByText("Updated", { exact: true }).waitFor()
+  await focused("edit")
+  assert.deepEqual(await at("bar").getByRole("menuitem").evaluateAll(items =>
+    items.filter(item => item.tabIndex === 0).map(item => item.dataset.testid)), ["edit"])
+  await press("Home")
+  await focused("file")
+  await press("ArrowDown")
+  await focused("open")
+  await press("End")
+  await focused("more")
+  await press(forward)
+  await focused("csv")
+  await press(forward)
+  await focused("edit-menu")
+  await at("export-menu").waitFor({ state: "hidden" })
+  await at("file-menu").waitFor({ state: "hidden" })
+  await press("Escape")
+  await focused("edit")
+  await at("file").click()
+  await focused("file-menu")
+  await press("Escape")
+  await focused("file")
+  const events = await page.evaluate(() => window.menubarEvents)
+  assert.deepEqual(events.filter(event => event.startsWith("author:")),
+    ["author:key", "author:down", "author:click"])
+  await at("file-menu").waitFor({ state: "hidden" })
+  await at("file").hover()
+  await page.mouse.down()
+  await at("open").waitFor()
+  await page.waitForTimeout(220)
+  await at("open").hover()
+  await page.mouse.up()
+  await at("file-menu").waitFor({ state: "hidden" })
+  await at("file").hover()
+  await page.mouse.down()
+  await at("open").waitFor()
+  await at("edit").hover({ force: true })
+  await at("grid").waitFor()
+  await page.waitForTimeout(220)
+  await at("grid").hover()
+  await page.mouse.up()
+  await page.waitForFunction(() => document.querySelector('[data-testid="grid"]')?.getAttribute("aria-checked") === "true")
+  const journal = await page.evaluate(() => window.menubarEvents)
+  assert.equal(journal.filter(event => event === "open").length, 1)
+  assert.equal(journal.filter(event => event === "grid:true").length, 1)
+  return journal
 }
 
 async function exercise(page, input, variant, mode) {

@@ -180,21 +180,80 @@ async fn exercise(ui: &UiAutomation, case: &Case, phases: &mut Vec<Value>) -> an
     record(ui, phases, case, "bar-disabled").await?;
     Ok(())
 }
+async fn check_reconfigured_trigger(ui: &UiAutomation) -> anyhow::Result<()> {
+    let file = ui.wait_for_id("file").visible().await?;
+    file.focus().await?;
+    key(ui, NamedKey::ArrowDown).await?;
+    ui.wait_for_id("open").focused(true).await?;
+    let forward = match Case::current().direction {
+        Direction::Ltr => NamedKey::ArrowRight,
+        Direction::Rtl => NamedKey::ArrowLeft,
+    };
+    key(ui, NamedKey::End).await?;
+    ui.wait_for_id("more").focused(true).await?;
+    key(ui, forward).await?;
+    ui.wait_for_id("csv").focused(true).await?;
+    key(ui, forward).await?;
+    ui.wait_for_id("edit-menu").focused(true).await?;
+    ui.wait_for_id_absent("export-menu").await?;
+    ui.wait_for_id_absent("file-menu").await?;
+    key(ui, NamedKey::Escape).await?;
+    ui.wait_for_id("edit").focused(true).await?;
+    file.click().await?;
+    ui.wait_for_id("file-menu").visible().await?;
+    key(ui, NamedKey::Escape).await?;
+    ui.wait_for_id_absent("file-menu").await?;
+    ui.wait_until_idle(Duration::from_secs(4)).await?;
+    let journal = EVENTS.lock().expect("menubar journal");
+    let authored: Vec<_> = journal
+        .iter()
+        .map(String::as_str)
+        .filter(|entry| entry.starts_with("author:"))
+        .collect();
+    anyhow::ensure!(
+        authored == ["author:key", "author:down", "author:click"]
+            && !journal.iter().any(|entry| entry.starts_with("help:")),
+        "reconfigured trigger dispatched {journal:?}"
+    );
+    Ok(())
+}
+
 async fn check_drag_selection(ui: &UiAutomation) -> anyhow::Result<()> {
-    for id in ["grid", "spacious"] {
-        let edit = ui.find_by_id("edit").await?;
-        edit.hover().await?;
-        let point = edit.snapshot().await?.bounds.center().unwrap();
+    for (trigger, id) in [("file", "open"), ("file", "grid"), ("edit", "spacious")] {
+        let button = ui.find_by_id(trigger).await?;
+        button.hover().await?;
+        let point = button.snapshot().await?.bounds.center().unwrap();
         ui.mouse_down_at(point, MouseButton::Left).await?;
+        if id == "grid" {
+            ui.wait_for_id("open").visible().await?;
+            ui.find_by_id("edit").await?.hover().await?;
+        }
         let item = ui.wait_for_id(id).visible().await?;
         ui.wait_until_idle(Duration::from_secs(4)).await?;
         let node = item.snapshot().await?;
-        anyhow::ensure!(node.checked == Some(false));
+        if id != "open" {
+            anyhow::ensure!(node.checked == Some(false));
+        }
         std::thread::sleep(Duration::from_millis(220));
         ui.move_mouse(node.bounds.center().unwrap()).await?;
         ui.wait_until_idle(Duration::from_secs(4)).await?;
         ui.mouse_up(MouseButton::Left).await?;
         ui.wait_until_idle(Duration::from_secs(4)).await?;
+        if id == "open" {
+            ui.wait_for_id_absent("file-menu").await?;
+            let journal = EVENTS.lock().expect("menubar journal");
+            for entry in ["open:click", "open"] {
+                anyhow::ensure!(
+                    journal
+                        .iter()
+                        .filter(|event| event.as_str() == entry)
+                        .count()
+                        == 1,
+                    "expected one {entry} on drag release, got {journal:?}"
+                );
+            }
+            continue;
+        }
         anyhow::ensure!(
             item.snapshot().await?.checked == Some(true),
             "drag did not select {id}"
@@ -207,6 +266,7 @@ async fn check_drag_selection(ui: &UiAutomation) -> anyhow::Result<()> {
 
 pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     if std::env::var_os("SHADCN_MENU_ACTIONS").is_some() {
+        check_reconfigured_trigger(&ui).await?;
         ui.find_by_id("edit").await?.click().await?;
         ui.wait_for_id("spacious").visible().await?;
         ui.find_by_id("spacious").await?.hover().await?;
