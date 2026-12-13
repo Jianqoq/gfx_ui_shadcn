@@ -9,6 +9,14 @@ On publication, send exact revisions, material API/behavior changes, Release val
 remaining limitations. The App reports its accepted pair and integration results back. Preserve
 this agreement during handoff; messaging another destination needs the user's authorization.
 
+## Desktop rendering — 2026-12-12
+
+The component crate and macros use renderer `b9ecee4559ffdddb96f5346fa588c541b784e267`
+and Tileink `93529ce449650ab7dbabadc959e105e1c4f16f93`. The renderer exposes
+the new Canvas batches and reports per-stage CPU times only in explicitly profiled
+windows. The components continue to use the same APIs. Window owners choose their own
+retained rendering policy. No component enables whole-surface translation for mixed UI.
+
 ## Main branch synchronization — 2026-12-12
 
 The component code remains at `4bd6231a816650d89075ce773c9423ba2106bdcb`.
