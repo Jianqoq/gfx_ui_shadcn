@@ -1011,7 +1011,7 @@ source = "git+https://github.com/Jianqoq/gfx_motion.git?rev=ed9807a0d35ecf6eb727
 [[package]]
 name = "gfx_ui"
 version = "0.1.0"
-source = "git+https://github.com/Jianqoq/renderer.git?rev=bd68c421982c2ac558d03c039c7492e176870f4c#bd68c421982c2ac558d03c039c7492e176870f4c"
+source = "git+https://github.com/Jianqoq/renderer.git?rev=b19a0c3564b348c35825ebc60e63e31b2a91123d#b19a0c3564b348c35825ebc60e63e31b2a91123d"
 dependencies = [
  "accesskit",
  "accesskit_macos",
@@ -1608,7 +1608,7 @@ dependencies = [
 [[package]]
 name = "macros"
 version = "0.1.0"
-source = "git+https://github.com/Jianqoq/renderer.git?rev=bd68c421982c2ac558d03c039c7492e176870f4c#bd68c421982c2ac558d03c039c7492e176870f4c"
+source = "git+https://github.com/Jianqoq/renderer.git?rev=b19a0c3564b348c35825ebc60e63e31b2a91123d#b19a0c3564b348c35825ebc60e63e31b2a91123d"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2861,14 +2861,16 @@ dependencies = [
 [[package]]
 name = "tileink"
 version = "0.1.2"
-source = "git+https://github.com/Jianqoq/tileink.git?rev=1fb6f7602bc99d5a19dfec421b19e56c532a059b#1fb6f7602bc99d5a19dfec421b19e56c532a059b"
+source = "git+https://github.com/Jianqoq/tileink.git?rev=533ae310fcb05314a830d52725746a7285b56cf8#533ae310fcb05314a830d52725746a7285b56cf8"
 dependencies = [
  "ash",
  "block2 0.6.2",
  "bytemuck",
  "cosmic-text",
  "dispatch2",
+ "glam",
  "image",
+ "libloading",
  "objc2 0.6.5",
  "objc2-foundation 0.3.2",
  "objc2-metal 0.3.2",
