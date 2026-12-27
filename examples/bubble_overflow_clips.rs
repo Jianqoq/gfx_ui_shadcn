@@ -221,7 +221,7 @@ async fn check(ui: &UiAutomation) -> anyhow::Result<()> {
     for (name, expected) in oracle["sources"].as_object().unwrap() {
         let source = std::fs::read(Path::new(env!("CARGO_MANIFEST_DIR")).join(name))?;
         anyhow::ensure!(
-            format!("{:x}", Sha256::digest(source)) == expected.as_str().unwrap(),
+            hex::encode(Sha256::digest(source)) == expected.as_str().unwrap(),
             "Reference source changed: {name}"
         );
     }

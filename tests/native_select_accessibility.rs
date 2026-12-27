@@ -59,11 +59,7 @@ fn real_selects_preserve_browser_logical_ownership_across_collapse_mode_and_remo
             include_bytes!("../reference/capture-native-select-accessibility.mjs").as_slice(),
         ),
     ] {
-        assert_eq!(
-            oracle[field],
-            format!("{:x}", Sha256::digest(bytes)),
-            "{field}"
-        );
+        assert_eq!(oracle[field], hex::encode(Sha256::digest(bytes)), "{field}");
     }
     let specs: Value =
         serde_json::from_str(include_str!("fixtures/native-select-cases.json")).unwrap();

@@ -8,8 +8,8 @@ import {chromium} from 'playwright-core';
 
 const repo=path.resolve(import.meta.dirname,'..');
 const paths=[
- 'reference/node_modules/@base-ui/react/utils/formatNumber.mjs',
- 'reference/node_modules/@base-ui/react/utils/stringifyLocale.mjs',
+ 'reference/node_modules/@base-ui/utils/formatNumber.mjs',
+ 'reference/node_modules/@base-ui/utils/stringifyLocale.mjs',
  'upstream/cldr/number-locales.json',
  'reference/capture-number-defaults.mjs',
  'reference/package-lock.json',
@@ -17,7 +17,7 @@ const paths=[
 const sources=Object.fromEntries(await Promise.all(paths.map(async file=>[
  file,createHash('sha256').update(await fs.readFile(path.join(repo,file))).digest('hex'),
 ])));
-const helper=path.join(repo,'reference/node_modules/@base-ui/react/utils');
+const helper=path.join(repo,'reference/node_modules/@base-ui/utils');
 const server=createServer(async(req,res)=>{
  try{
   if(req.url==='/'){res.setHeader('Content-Type','text/html');res.end('<!doctype html><title>Official numeric helper</title>');return;}

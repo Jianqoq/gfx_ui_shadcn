@@ -1,0 +1,30 @@
+{
+  "name": "gfx-ui-shadcn-reference",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare-reference": "node generate.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "capture": "node capture.mjs",
+    "check-exports": "node --test check-exports.test.mjs && node check-exports.mjs",
+    "test": "node generate.mjs && node --test check-exports.test.mjs registry-base.test.mjs"
+  },
+  "dependencies": {
+    "@base-ui/react": "1.6.0",
+    "@tailwindcss/vite": "4.3.0",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "0.474.0",
+    "playwright-core": "1.64.1",
+    "postcss": "8.5.32",
+    "postcss-selector-parser": "7.1.7",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "tailwind-merge": "3.7.0",
+    "tailwindcss": "4.3.0",
+    "ts-morph": "28.0.0",
+    "tw-animate-css": "1.4.0",
+    "vite": "8.3.5",
+    "zod": "4.6.7"
+  }
+}

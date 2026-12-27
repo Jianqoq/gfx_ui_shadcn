@@ -4,8 +4,8 @@
     "upstream/base/select.tsx": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110",
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
-    "reference/node_modules/@base-ui/react/select/scroll-arrow/SelectScrollArrow.mjs": "baacd68f6cf064ca951ab2d06c964fba214548be4881ed1ae6dd73e44f43bca0",
-    "reference/node_modules/@base-ui/react/merge-props/mergeProps.mjs": "aaf724d170a81782264b4ecbe174c99f0b3be4ec4da5f4727e8fa42250e07209",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/select/scroll-arrow/SelectScrollArrow.mjs.txt": "baacd68f6cf064ca951ab2d06c964fba214548be4881ed1ae6dd73e44f43bca0",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/merge-props/mergeProps.mjs.txt": "aaf724d170a81782264b4ecbe174c99f0b3be4ec4da5f4727e8fa42250e07209",
     "reference/select-authored-scroll-arrow.html": "802c8a3a21b08539ae141498febb1f199ffbbfa4771a32ff98b00154f00f3fc2",
     "reference/select-authored-scroll-arrow.tsx": "09c6f739ce1de4d435b58a2307b0575e451799d5c2e1a87927c77762bd79002e",
     "reference/capture-select-authored-scroll-arrow.mjs": "a4ec5f04c489721fc48e52ce23a2193d8264b18d213b72615eedb215a4c4ccf5"

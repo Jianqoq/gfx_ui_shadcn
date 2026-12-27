@@ -88,7 +88,7 @@ pub async fn capture(ui: &UiAutomation, scene: &Value) -> anyhow::Result<()> {
         format!("artifacts/native-select-popup-{name}.json"),
         serde_json::to_string_pretty(&json!({
             "name":name,"phases":phases,"all_assertions_completed":true,
-            "reference_sha256":format!("{:x}",Sha256::digest(include_bytes!("../../tests/fixtures/native-select-popup-browser.json"))),
+            "reference_sha256":hex::encode(Sha256::digest(include_bytes!("../../tests/fixtures/native-select-popup-browser.json"))),
             "full_component_parity":false
         }))?,
     )?;

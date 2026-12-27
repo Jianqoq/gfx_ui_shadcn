@@ -35,7 +35,7 @@ fn effective_ghost_attribute_controls_width_independently_of_the_variant_recipe(
     let project = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
     for (file, digest) in oracle["sources"].as_object().unwrap() {
         let native = Sha256::digest(std::fs::read(project.join(file)).unwrap());
-        assert_eq!(format!("{native:x}"), digest.as_str().unwrap(), "{file}");
+        assert_eq!(hex::encode(native), digest.as_str().unwrap(), "{file}");
     }
 
     for profile in oracle["profiles"].as_array().unwrap() {

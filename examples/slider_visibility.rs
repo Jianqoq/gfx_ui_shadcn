@@ -226,8 +226,8 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
         format!("artifacts/native-slider-visibility-{style}-{mode}-{name}.json"),
         serde_json::to_vec_pretty(&json!({
          "style":style,"mode":mode,"name":name,"phases":phases,"capture_completed":true,"full_component_parity":false,
-         "reference_sha256":format!("{:x}",Sha256::digest(include_bytes!("../tests/fixtures/slider-visibility-browser.json"))),
-         "native_executable_sha256":format!("{:x}",Sha256::digest(std::fs::read(std::env::current_exe()?)?)),
+         "reference_sha256":hex::encode(Sha256::digest(include_bytes!("../tests/fixtures/slider-visibility-browser.json"))),
+         "native_executable_sha256":hex::encode(Sha256::digest(std::fs::read(std::env::current_exe()?)?)),
         }))?,
     )?;
     Ok(())

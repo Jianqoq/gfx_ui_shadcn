@@ -4,11 +4,11 @@
     "upstream/base/select.tsx": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110",
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
-    "reference/node_modules/@base-ui/react/select/popup/SelectPopup.mjs": "172c4ae37b0480fae78910a8e22bf96060cc6cf25e5f93addb1ec7ee9a84b282",
-    "reference/node_modules/@base-ui/react/floating-ui-react/hooks/useListNavigation.mjs": "14a76467567364c6ec778b1a9aebce7dbd85c498f83f7af920e667524311fd3f",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/select/popup/SelectPopup.mjs.txt": "172c4ae37b0480fae78910a8e22bf96060cc6cf25e5f93addb1ec7ee9a84b282",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/floating-ui-react/hooks/useListNavigation.mjs.txt": "14a76467567364c6ec778b1a9aebce7dbd85c498f83f7af920e667524311fd3f",
     "reference/select-authored-popup.html": "ecc11aa17e55cac9cea6c3a45a8f1394bf0d4b19c74ac14f017ad08ff953e5b3",
     "reference/select-authored-popup.tsx": "996a229b47755bc7520dcf22d2c9c7eb02f5de5fd464a8c2b8331a8526c33c6e",
-    "reference/capture-select-authored-popup.mjs": "7329c7ba0da353209af57ff85a6e9795bb690523f774c7671e48da151d857901"
+    "tests/fixtures/captured-npm/scripts/capture-select-authored-popup.mjs.txt": "7329c7ba0da353209af57ff85a6e9795bb690523f774c7671e48da151d857901"
   },
   "reports": [
     {

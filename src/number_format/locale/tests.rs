@@ -207,7 +207,7 @@ fn locale_matching_and_decimal_values_match_the_independent_full_catalog_matrix(
 fn locale_matching_oracles_and_the_target_policy_keep_their_frozen_provenance() {
     use sha2::{Digest, Sha256};
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
-    let sha = |p: &str| format!("{:x}", Sha256::digest(std::fs::read(root.join(p)).unwrap()));
+    let sha = |p: &str| hex::encode(Sha256::digest(std::fs::read(root.join(p)).unwrap()));
     let browser = fixture("number-matching-browser.json");
     let independent = fixture("number-matching-cldr.json");
     for oracle in [&browser, &independent] {

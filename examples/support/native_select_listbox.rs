@@ -27,7 +27,7 @@ pub fn scene() -> anyhow::Result<Option<Value>> {
         ),
     ] {
         anyhow::ensure!(
-            oracle[key] == format!("{:x}", Sha256::digest(source.as_bytes())),
+            oracle[key] == hex::encode(Sha256::digest(source.as_bytes())),
             "Stale listbox evidence: {key}"
         );
     }

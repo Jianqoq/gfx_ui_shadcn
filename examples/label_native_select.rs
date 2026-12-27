@@ -311,7 +311,7 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
         format!("artifacts/native-label-native-select-{style}-{mode}.json"),
         serde_json::to_string_pretty(&json!({
             "style":style,"mode":mode,"phases":phases,
-            "reference_sha256":format!("{:x}",Sha256::digest(&source))
+            "reference_sha256":hex::encode(Sha256::digest(&source))
         }))?,
     )?;
     let mut browser_behavior = expected["phases"].as_array().unwrap().clone();

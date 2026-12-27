@@ -160,7 +160,7 @@ fn reactions_use_the_actual_select_and_combobox_button_source_tags() {
         let source =
             std::fs::read(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(relative)).unwrap();
         assert_eq!(
-            format!("{:x}", Sha256::digest(source)),
+            hex::encode(Sha256::digest(source)),
             sha256.as_str().unwrap(),
             "{relative}"
         );

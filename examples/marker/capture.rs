@@ -119,7 +119,7 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         serde_json::to_string_pretty(&json!({
             "style":style,"mode":mode,"name":"default","phases":phases,
             "activation":activation,"anchors":anchor_frames,"tabLinks":tab_links,"exposedImages":exposed_images,"frame":frame,
-            "capture_completed":true,"reference_sha256":format!("{:x}",Sha256::digest(reference))
+            "capture_completed":true,"reference_sha256":hex::encode(Sha256::digest(reference))
         }))?,
     )?;
     Ok(())

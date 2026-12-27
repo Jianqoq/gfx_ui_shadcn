@@ -2,8 +2,8 @@
   "browser": "158.0.8127.108",
   "sources": {
     "upstream/base/select.tsx": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110",
-    "reference/node_modules/@base-ui/react/select/trigger/SelectTrigger.mjs": "b22befb458bdcb3fb54dad494c52ab54362938fd857d3e58b21a4775ab172ae9",
-    "reference/node_modules/@base-ui/react/internals/use-button/useButton.mjs": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/select/trigger/SelectTrigger.mjs.txt": "b22befb458bdcb3fb54dad494c52ab54362938fd857d3e58b21a4775ab172ae9",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/internals/use-button/useButton.mjs.txt": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533",
     "reference/select-authored-trigger.html": "fdcde401be9ed60c29139904e7da068bcd3705ae0dffe29f1ca4215222e7509d",
     "reference/select-authored-trigger.tsx": "4ae63d214f1c83149a72303e08691620c32b054f7cc4d5f86a38f2e662b453a4",
     "reference/capture-select-authored-trigger.mjs": "a79ce44c571b96713c6ffce866456340b9630cf05a945cb3e911841ee3ffe3a9"

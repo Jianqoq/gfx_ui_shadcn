@@ -276,10 +276,7 @@ mod tests {
         let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
         for (file, hash) in oracle["sources"].as_object().unwrap() {
             assert_eq!(
-                format!(
-                    "{:x}",
-                    Sha256::digest(std::fs::read(root.join(file)).unwrap())
-                ),
+                hex::encode(Sha256::digest(std::fs::read(root.join(file)).unwrap())),
                 hash.as_str().unwrap(),
                 "{file}"
             );

@@ -2,10 +2,10 @@
   "browser": "156.0.8078.82",
   "source_only": true,
   "sources": {
-    "reference/node_modules/@base-ui/react/utils/formatNumber.mjs": "f2bd49a4d0e66b3a6038f5856ba7fa960622f51bcacccf8c385ac81e7f8835c1",
-    "reference/node_modules/@base-ui/react/utils/stringifyLocale.mjs": "913123747d16e4501a039056dc3e95fa728a92d34d0fdbb703eff04eb4ec90f7",
-    "reference/capture-number-matching.mjs": "2f2d70edb9667ae14da4bcdb6dd5a7f55950d34deba97ff16b87d75616f3b801",
-    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/utils/formatNumber.mjs.txt": "f2bd49a4d0e66b3a6038f5856ba7fa960622f51bcacccf8c385ac81e7f8835c1",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/utils/stringifyLocale.mjs.txt": "913123747d16e4501a039056dc3e95fa728a92d34d0fdbb703eff04eb4ec90f7",
+    "tests/fixtures/captured-npm/scripts/capture-number-matching.mjs.txt": "2f2d70edb9667ae14da4bcdb6dd5a7f55950d34deba97ff16b87d75616f3b801",
+    "tests/fixtures/captured-npm/package-lock.json.txt": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "tools/generate_cldr_matching.py": "435f41b5dadc696df2fd23323660925555853dd0f7338cd8f73aed89eb935a6d",
     "tools/generate_number_symbols.py": "dd8e80cdf70ea9d2cbaf2ab49e807754ab1b3d60f84cdf8a85b09a49c09bea01"
   },

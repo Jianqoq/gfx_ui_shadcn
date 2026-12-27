@@ -140,7 +140,7 @@ try {
   }
   const files = ["upstream/base/select.tsx", "upstream/styles/nova.css", "upstream/styles/vega.css",
     "reference/node_modules/@base-ui/react/select/popup/SelectPopup.mjs",
-    "reference/node_modules/@base-ui/react/floating-ui-react/hooks/useListNavigation.mjs", "reference/select-authored-popup.html",
+    "reference/node_modules/@base-ui/react/utils/popups/interactions/useListNavigation.mjs", "reference/select-authored-popup.html",
     "reference/select-authored-popup.tsx", "reference/capture-select-authored-popup.mjs"]
   const sources = Object.fromEntries(await Promise.all(files.map(async file => [
     file, createHash("sha256").update(await fs.readFile(path.join(repo, file))).digest("hex"),

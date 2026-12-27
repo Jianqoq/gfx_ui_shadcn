@@ -67,12 +67,7 @@ fn unit_options_match_the_independent_cldr_and_decimal_matrix() {
 fn unit_oracles_and_plural_data_keep_their_frozen_provenance() {
     use sha2::{Digest, Sha256};
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
-    let sha = |path: &str| {
-        format!(
-            "{:x}",
-            Sha256::digest(std::fs::read(root.join(path)).unwrap())
-        )
-    };
+    let sha = |path: &str| hex::encode(Sha256::digest(std::fs::read(root.join(path)).unwrap()));
     let browser: serde_json::Value = serde_json::from_str(include_str!(
         "../../../tests/fixtures/number-unit-browser.json"
     ))

@@ -26,7 +26,7 @@ pub struct Plan {
     pub modules: BTreeSet<String>,
 }
 fn digest(bytes: &[u8]) -> String {
-    format!("{:x}", Sha256::digest(bytes))
+    hex::encode(Sha256::digest(bytes))
 }
 fn relative(root: &Path, path: &Path) -> Result<String> {
     Ok(path

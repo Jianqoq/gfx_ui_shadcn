@@ -9,11 +9,11 @@
     "reference/dialog-action-parity.tsx": "760db2af7e0a53efe0c3b49cc7c92e7ea012eda837fd81c52a2e925cf6639ee5",
     "reference/capture-dialog-action-parity.mjs": "b81096f66f5eed3f6fc13514c2dd92399389e80487eed82652824d4592d7a29b",
     "reference/document-theme.ts": "91c6584a1c82321603bbc22b067a0f8933a2e468c57fe2e4cfe472a78403ac32",
-    "reference/node_modules/@base-ui/react/dialog/trigger/DialogTrigger.mjs": "73f34b0011e71f1efb520137ec9eb2c8a2dc27b91c5f2e3b5f38c7ea3e4e070a",
-    "reference/node_modules/@base-ui/react/dialog/close/DialogClose.mjs": "931e33828609afb28ffe516d25b6f7b30901b928a5989024ac068fb806ae6b48",
-    "reference/node_modules/@base-ui/react/internals/use-button/useButton.mjs": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533",
-    "reference/node_modules/@base-ui/react/button/Button.mjs": "0591334d51fe9594fa254ca26b3671658ad1864671201bccd51bc54cb52e302a",
-    "reference/node_modules/@base-ui/react/merge-props/mergeProps.mjs": "aaf724d170a81782264b4ecbe174c99f0b3be4ec4da5f4727e8fa42250e07209"
+    "tests/fixtures/captured-npm/packages/@base-ui/react/dialog/trigger/DialogTrigger.mjs.txt": "73f34b0011e71f1efb520137ec9eb2c8a2dc27b91c5f2e3b5f38c7ea3e4e070a",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/dialog/close/DialogClose.mjs.txt": "931e33828609afb28ffe516d25b6f7b30901b928a5989024ac068fb806ae6b48",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/internals/use-button/useButton.mjs.txt": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/button/Button.mjs.txt": "0591334d51fe9594fa254ca26b3671658ad1864671201bccd51bc54cb52e302a",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/merge-props/mergeProps.mjs.txt": "aaf724d170a81782264b4ecbe174c99f0b3be4ec4da5f4727e8fa42250e07209"
   },
   "reports": {
     "stock": {

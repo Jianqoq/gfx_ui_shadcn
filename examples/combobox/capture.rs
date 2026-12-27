@@ -103,7 +103,7 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     std::fs::write(
         format!("artifacts/native-combobox-{style}-{mode}-{name}.json"),
         serde_json::to_string_pretty(
-            &serde_json::json!({"style":style,"mode":mode,"name":name,"phases":phases,"frame":frame,"pointer":pointer,"full_component_parity":false,"reduced_motion":true,"reference_sha256":format!("{:x}",Sha256::digest(std::fs::read("tests/fixtures/combobox-browser.json")?))}),
+            &serde_json::json!({"style":style,"mode":mode,"name":name,"phases":phases,"frame":frame,"pointer":pointer,"full_component_parity":false,"reduced_motion":true,"reference_sha256":hex::encode(Sha256::digest(std::fs::read("tests/fixtures/combobox-browser.json")?))}),
         )?,
     )?;
     Ok(())

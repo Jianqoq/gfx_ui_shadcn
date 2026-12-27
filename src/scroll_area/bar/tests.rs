@@ -111,6 +111,10 @@ fn a_css_rtl_track_under_ltr_context_keeps_the_sources_negative_unclamped_target
         )
         .unwrap();
         crate::test_frames::idle(area.as_mut(), ctx, (240., 160.)).unwrap();
+        // The right edge of an RTL scrollport is clipped to the viewport.
+        // Its negative left overflow must still contribute to the reachable range.
+        let extent = area.context().snapshot().unwrap();
+        assert_eq!(extent.maximum().0, 360. - extent.viewport.0);
         area.context().scroll_to(61., 0.).unwrap();
         crate::test_frames::idle(area.as_mut(), ctx, (240., 160.)).unwrap();
         let bar = &area.inner.horizontal;

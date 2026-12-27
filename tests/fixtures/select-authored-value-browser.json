@@ -2,8 +2,8 @@
   "browser": "158.0.8127.108",
   "sources": {
     "upstream/base/select.tsx": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110",
-    "reference/node_modules/@base-ui/react/select/value/SelectValue.mjs": "c445ce579265c15b1082fd54428649c3d64aa8246d22652d1b3bce9d7deef096",
-    "reference/node_modules/@base-ui/react/select/popup/SelectPopup.mjs": "172c4ae37b0480fae78910a8e22bf96060cc6cf25e5f93addb1ec7ee9a84b282",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/select/value/SelectValue.mjs.txt": "c445ce579265c15b1082fd54428649c3d64aa8246d22652d1b3bce9d7deef096",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/select/popup/SelectPopup.mjs.txt": "172c4ae37b0480fae78910a8e22bf96060cc6cf25e5f93addb1ec7ee9a84b282",
     "reference/select-authored-value.html": "5ede7375ebc3682f96877e1c850723bb019ac907b26c01c34eed4275945b9bd5",
     "reference/select-authored-value.tsx": "e91e138ff85c25d404dbf1c5b70b34d6059b07548db0d9e7a81202f384e5dc9b",
     "reference/capture-select-authored-value.mjs": "2cd8304c8c33f77da3816a48e00397c8d8d2e226365ffbdf4caadc869bf4a540"

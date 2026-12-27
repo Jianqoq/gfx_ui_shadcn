@@ -29,7 +29,7 @@ fn oracle() -> Value {
     ] {
         assert_eq!(
             value[key],
-            format!("{:x}", Sha256::digest(source.as_bytes())),
+            hex::encode(Sha256::digest(source.as_bytes())),
             "stale availability evidence: {key}"
         );
     }

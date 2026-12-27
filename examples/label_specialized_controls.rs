@@ -452,7 +452,7 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
         format!("artifacts/native-label-specialized-controls-{style}-{mode}.json"),
         serde_json::to_string_pretty(
             &json!({"style":style, "mode":mode, "phases":phases, "otp_layout":otp_layout,
-            "reference_sha256":format!("{:x}",Sha256::digest(&bytes))}),
+            "reference_sha256":hex::encode(Sha256::digest(&bytes))}),
         )?,
     )?;
     for (actual, expected) in phases.iter().zip(profile["phases"].as_array().unwrap()) {

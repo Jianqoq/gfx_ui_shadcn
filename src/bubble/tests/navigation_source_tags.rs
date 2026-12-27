@@ -256,7 +256,7 @@ fn navigation_source_tags_match_browser_reaction_padding() {
         let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(relative);
         let source = std::fs::read(path).unwrap();
         assert_eq!(
-            format!("{:x}", Sha256::digest(source)),
+            hex::encode(Sha256::digest(source)),
             hash.as_str().unwrap(),
             "{relative}"
         );

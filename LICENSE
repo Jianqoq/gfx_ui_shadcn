@@ -4,6 +4,7 @@ Original contributions to the Rust component library and its source installer
 are available under either the MIT License (LICENSE-MIT) or the Apache License,
 Version 2.0 (LICENSE-APACHE), at your option.
 
+Archived browser inputs retain the MIT notices in tests/fixtures/captured-npm/.
 Third-party material retains its own terms. The shadcn/ui notice follows.
 See assets/*.txt for Base UI, Lucide, fonts, data and other component notices,
 licenses/chromium-decimal.txt for the Slider decimal implementation, and

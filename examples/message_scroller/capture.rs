@@ -35,7 +35,7 @@ async fn phase(
     );
     let frame = format!("artifacts/native-message-scroller-{style}-{mode}-{name}.png");
     ui.screenshot_full().await?.save(&frame)?;
-    let sha256 = format!("{:x}", Sha256::digest(std::fs::read(&frame)?));
+    let sha256 = hex::encode(Sha256::digest(std::fs::read(&frame)?));
     phases.push(json!({"name":name,"snapshot":snapshot,"frame":frame,"sha256":sha256}));
     Ok(())
 }
@@ -303,7 +303,7 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         serde_json::to_string_pretty(&json!({
             "style":style,"mode":mode,"phases":phases,"interrupted_at":progress,"capture_completed":true,"full_component_parity":false,
             "registration":registration,
-            "binary_sha256":format!("{:x}",Sha256::digest(std::fs::read(std::env::current_exe()?)?))
+            "binary_sha256":hex::encode(Sha256::digest(std::fs::read(std::env::current_exe()?)?))
         }))?,
     )?;
     Ok(())

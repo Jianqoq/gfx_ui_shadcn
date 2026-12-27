@@ -534,7 +534,7 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
         format!("{prefix}.json"),
         serde_json::to_string_pretty(&json!({
             "style":style,"mode":mode,"scene":scene,"phases":phases,
-            "capture_completed":true,"reference_sha256":format!("{:x}",Sha256::digest(std::fs::read(
+            "capture_completed":true,"reference_sha256":hex::encode(Sha256::digest(std::fs::read(
                 if percent.is_some() { SCALES_REFERENCE } else { REFERENCE }
             )?))
         }))?,
@@ -622,7 +622,7 @@ async fn capture_mount(
         format!("{prefix}.json"),
         serde_json::to_string_pretty(&json!({
             "style":style,"mode":mode,"scene":scene,"phases":phases,
-            "capture_completed":true,"reference_sha256":format!("{:x}",Sha256::digest(std::fs::read(WHEEL_REFERENCE)?))
+            "capture_completed":true,"reference_sha256":hex::encode(Sha256::digest(std::fs::read(WHEEL_REFERENCE)?))
         }))?,
     )?;
     Ok(())

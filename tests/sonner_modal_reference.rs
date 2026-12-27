@@ -8,10 +8,7 @@ fn official_modal_notification_reference_keeps_source_hashes_and_modal_ownership
         serde_json::from_str(include_str!("fixtures/sonner-modal-browser.json")).unwrap();
     for (name, expected) in oracle["sources"].as_object().unwrap() {
         assert_eq!(
-            format!(
-                "{:x}",
-                Sha256::digest(std::fs::read(root.join(name)).unwrap())
-            ),
+            hex::encode(Sha256::digest(std::fs::read(root.join(name)).unwrap())),
             expected.as_str().unwrap(),
             "{name}"
         );

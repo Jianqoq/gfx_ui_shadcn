@@ -129,7 +129,7 @@ pub(super) async fn capture(
             "scene":scene,
             "phases":phases,
             "capture_completed":true,
-            "reference_sha256":format!("{:x}", Sha256::digest(reference)),
+            "reference_sha256":hex::encode(Sha256::digest(reference)),
             "full_component_parity":false,
         }))?,
     )?;

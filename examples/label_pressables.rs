@@ -125,7 +125,7 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
         format!("artifacts/native-label-pressables-{style}-{mode}.json"),
         serde_json::to_string_pretty(&json!({
             "style":style,"mode":mode,"phases":phases,
-            "reference_sha256":format!("{:x}",Sha256::digest(&reference)),
+            "reference_sha256":hex::encode(Sha256::digest(&reference)),
         }))?,
     )?;
     anyhow::ensure!(differences.is_empty(), "{differences:#?}");

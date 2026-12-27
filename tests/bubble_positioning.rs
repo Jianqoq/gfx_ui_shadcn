@@ -172,7 +172,7 @@ fn check_profiles(check: impl Fn(&Theme, &[Value], &mut Vec<String>)) {
         let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(name);
         let source = std::fs::read(path).unwrap();
         assert_eq!(
-            format!("{:x}", Sha256::digest(source)),
+            hex::encode(Sha256::digest(source)),
             expected.as_str().unwrap(),
             "{name}"
         );

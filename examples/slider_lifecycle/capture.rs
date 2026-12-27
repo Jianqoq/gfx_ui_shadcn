@@ -59,12 +59,9 @@ pub async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
         }
         phases.push(json!({"op":op,"state":read(&ui).await?}));
     }
-    let hash = format!(
-        "{:x}",
-        Sha256::digest(std::fs::read(
-            "tests/fixtures/slider-lifecycle-browser.json"
-        )?)
-    );
+    let hash = hex::encode(Sha256::digest(std::fs::read(
+        "tests/fixtures/slider-lifecycle-browser.json",
+    )?));
     std::fs::write(
         format!("artifacts/native-slider-lifecycle-{style}-{mode}-{name}.json"),
         serde_json::to_string_pretty(

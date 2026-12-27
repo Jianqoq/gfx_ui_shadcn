@@ -78,7 +78,7 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         format!("artifacts/native-portal-fieldset-{style}-{mode}-{name}.json"),
         serde_json::to_string_pretty(
             &json!({"style":style,"mode":mode,"name":name,"phases":phases,"actions":actions,"frame":frame,"capture_completed":true,
-        "reference_sha256":format!("{:x}",Sha256::digest(std::fs::read("tests/fixtures/portal-fieldset-browser.json")?)),"full_component_parity":false}),
+        "reference_sha256":hex::encode(Sha256::digest(std::fs::read("tests/fixtures/portal-fieldset-browser.json")?)),"full_component_parity":false}),
         )?,
     )?;
     Ok(())

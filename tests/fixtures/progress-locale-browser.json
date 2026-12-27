@@ -3,11 +3,11 @@
   "source_only": true,
   "scope": "Untouched Base UI formatNumberValue without explicit format options. Full Intl options remain a separate gate.",
   "sources": {
-    "reference/node_modules/@base-ui/react/utils/formatNumber.mjs": "f2bd49a4d0e66b3a6038f5856ba7fa960622f51bcacccf8c385ac81e7f8835c1",
-    "reference/node_modules/@base-ui/react/utils/stringifyLocale.mjs": "913123747d16e4501a039056dc3e95fa728a92d34d0fdbb703eff04eb4ec90f7",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/utils/formatNumber.mjs.txt": "f2bd49a4d0e66b3a6038f5856ba7fa960622f51bcacccf8c385ac81e7f8835c1",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/utils/stringifyLocale.mjs.txt": "913123747d16e4501a039056dc3e95fa728a92d34d0fdbb703eff04eb4ec90f7",
     "upstream/cldr/number-locales.json": "9c2019d023b8279b207a99f8ff32136d26c0eb08cd94d45257c504835b60dd23",
-    "reference/capture-progress-locale.mjs": "32e533d71892e2146b6ff166c9aa6c23f14c63e6835c6d017d1f4442b2199607",
-    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081"
+    "tests/fixtures/captured-npm/scripts/capture-progress-locale.mjs.txt": "32e533d71892e2146b6ff166c9aa6c23f14c63e6835c6d017d1f4442b2199607",
+    "tests/fixtures/captured-npm/package-lock.json.txt": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081"
   },
   "reports": [
     {

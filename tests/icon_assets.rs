@@ -11,7 +11,7 @@ fn native_command_asset_matches_the_locked_official_geometry() {
     for (path, expected) in oracle["source_hashes"].as_object().unwrap() {
         let bytes = std::fs::read(root.join(path)).unwrap();
         assert_eq!(
-            format!("{:x}", Sha256::digest(bytes)),
+            hex::encode(Sha256::digest(bytes)),
             expected.as_str().unwrap(),
             "{path}"
         );

@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {createServer} from 'node:http';
 import {chromium} from 'playwright-core';
 const root=path.resolve(import.meta.dirname,'..');
-const files=['reference/node_modules/@base-ui/react/utils/formatNumber.mjs','reference/node_modules/@base-ui/react/utils/stringifyLocale.mjs','reference/capture-number-options.mjs','reference/package-lock.json'];
+const files=['reference/node_modules/@base-ui/utils/formatNumber.mjs','reference/node_modules/@base-ui/utils/stringifyLocale.mjs','reference/capture-number-options.mjs','reference/package-lock.json'];
 const sources=Object.fromEntries(await Promise.all(files.map(async file=>[file,createHash('sha256').update(await fs.readFile(path.join(root,file))).digest('hex')])));
 const server=createServer(async(req,res)=>{
  try{

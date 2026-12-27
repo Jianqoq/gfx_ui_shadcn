@@ -159,7 +159,7 @@ pub(super) fn update<C: Widget + StyleExt + 'static>(
         .borrow()
         .layout()
         .map(|layout| layout.scroll_top);
-    let scroll_height = (f64::from(root.scrollable_overflow_rect.bottom - root.border.top))
+    let scroll_height = (f64::from(root.scrollable_overflow_rect.bottom() - root.border.top))
         .ceil()
         .max(height);
     let content_layout = *ctx.tree.layout(content)?;

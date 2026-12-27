@@ -298,7 +298,7 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     std::fs::write(
         format!("{prefix}.json"),
         serde_json::to_string_pretty(
-            &json!({"style":style,"mode":mode,"name":name,"case_sha256":format!("{:x}",Sha256::digest(include_bytes!("../tests/fixtures/native-select-cases.json"))),"phases":phases,"keyboard":keyboard,"pointer":pointer,"scroll":scroll,"all_assertions_completed":true,"full_component_parity":false}),
+            &json!({"style":style,"mode":mode,"name":name,"case_sha256":hex::encode(Sha256::digest(include_bytes!("../tests/fixtures/native-select-cases.json"))),"phases":phases,"keyboard":keyboard,"pointer":pointer,"scroll":scroll,"all_assertions_completed":true,"full_component_parity":false}),
         )?,
     )?;
     Ok(())

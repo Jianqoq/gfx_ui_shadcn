@@ -7,7 +7,7 @@
     "reference/generated/nova/input.tsx": "2f29eb0211cc678a40e08f5ec02dd4c5c94e539f46345d80c14ab791390d9fc9",
     "reference/generated/vega/input.tsx": "0f27109a1b61a70e4c0296e31ddc426f5aaeffbe1d945b4981efa219e23a1bb8",
     "reference/input-types.tsx": "56a1df1d3c951f61b27313b263ec932ed152a52de4d8586abd5f5a619c608845",
-    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "tests/fixtures/captured-npm/package-lock.json.txt": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "reference/capture-input-search.mjs": "48c05c341cd673f8580c3d543ecf3155b3e21f752fd1f7c683d1bcec6d854f36"
   },
   "profiles": [

@@ -77,7 +77,7 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     std::fs::write(
         format!("artifacts/native-field-metadata-{style}-{mode}-default.json"),
         serde_json::to_string_pretty(
-            &json!({"style":style,"mode":mode,"name":"default","phases":phases,"keyboard":keyboard,"frame":frame,"capture_completed":true,"reference_sha256":format!("{:x}",Sha256::digest(std::fs::read("tests/fixtures/field-metadata-browser.json")?)),"full_component_parity":false}),
+            &json!({"style":style,"mode":mode,"name":"default","phases":phases,"keyboard":keyboard,"frame":frame,"capture_completed":true,"reference_sha256":hex::encode(Sha256::digest(std::fs::read("tests/fixtures/field-metadata-browser.json")?)),"full_component_parity":false}),
         )?,
     )?;
     Ok(())

@@ -36,7 +36,7 @@ fn oracle() -> Value {
     ] {
         assert_eq!(
             oracle[key],
-            format!("{:x}", Sha256::digest(bytes.as_bytes())),
+            hex::encode(Sha256::digest(bytes.as_bytes())),
             "stale popup evidence: {key}"
         );
     }

@@ -235,7 +235,7 @@ fn root_accessibility_source_is_complete_and_hashes_are_unchanged() {
     for (path, sha) in source["sources"].as_object().unwrap() {
         let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(path);
         assert_eq!(
-            format!("{:x}", Sha256::digest(std::fs::read(path).unwrap())),
+            hex::encode(Sha256::digest(std::fs::read(path).unwrap())),
             sha.as_str().unwrap()
         );
     }

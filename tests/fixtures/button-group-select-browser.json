@@ -4,7 +4,7 @@
     "upstream/base/select.tsx": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110",
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
-    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081"
+    "tests/fixtures/captured-npm/package-lock.json.txt": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081"
   },
   "profiles": [
     {

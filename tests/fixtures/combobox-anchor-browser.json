@@ -11,13 +11,13 @@
     "reference/capture-combobox-anchor.mjs": "720a53c99ad7901f20819fa242fa128d449aa11a02a4ecfba423365945750e35",
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/generated/reference.css": "a88e07677b34416e98b84f85ae45bd8e88521b37c7518534eba1b59c378b4191",
-    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
-    "reference/vite.config.mjs": "f2d9fc04bc385b3c153c74101ef18bcc71865b7c551c5bd2d92c5594ae2893f5",
+    "tests/fixtures/captured-npm/package-lock.json.txt": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "tests/fixtures/captured-npm/scripts/vite.config.mjs.txt": "f2d9fc04bc385b3c153c74101ef18bcc71865b7c551c5bd2d92c5594ae2893f5",
     "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
-    "reference/node_modules/@base-ui/react/combobox/positioner/ComboboxPositioner.mjs": "390a2da0208f54bd3f25143acdb996de4dbb10b3e8a9cae18280b665f78d5f76",
-    "reference/node_modules/@base-ui/react/combobox/input/ComboboxInput.mjs": "0ed409de5e8b2c128e0f26df0fb40e0019aa278b33c181acbfe42456d3df42cc",
-    "reference/node_modules/@base-ui/react/combobox/root/ComboboxRoot.mjs": "620ea0d8cf9a729911875a89284133507efa66260204025c225962c35e165f8e",
-    "reference/node_modules/@base-ui/react/utils/useAnchorPositioning.mjs": "db276d62a26ca7cfff515230fb67cc5a5cf11a221aa45fa2947f8a258d7c6c0e"
+    "tests/fixtures/captured-npm/packages/@base-ui/react/combobox/positioner/ComboboxPositioner.mjs.txt": "390a2da0208f54bd3f25143acdb996de4dbb10b3e8a9cae18280b665f78d5f76",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/combobox/input/ComboboxInput.mjs.txt": "0ed409de5e8b2c128e0f26df0fb40e0019aa278b33c181acbfe42456d3df42cc",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/combobox/root/ComboboxRoot.mjs.txt": "620ea0d8cf9a729911875a89284133507efa66260204025c225962c35e165f8e",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/utils/useAnchorPositioning.mjs.txt": "db276d62a26ca7cfff515230fb67cc5a5cf11a221aa45fa2947f8a258d7c6c0e"
   },
   "reports": [
     {

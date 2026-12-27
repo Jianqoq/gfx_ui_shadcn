@@ -4,9 +4,9 @@
     "upstream/base/select.tsx": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110",
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
-    "reference/node_modules/@base-ui/react/select/item/SelectItem.mjs": "b15df0bdb48ce1b88ffa8e7e41dfd389c5c28f6fd61c3af6018254abf71b722a",
-    "reference/node_modules/@base-ui/react/internals/useRenderElement.mjs": "ee1c011a03d9e936aaf2e0b14362d3a16c789d71840da0dc9f30543f877c7e1c",
-    "reference/node_modules/@base-ui/react/internals/use-button/useButton.mjs": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/select/item/SelectItem.mjs.txt": "b15df0bdb48ce1b88ffa8e7e41dfd389c5c28f6fd61c3af6018254abf71b722a",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/internals/useRenderElement.mjs.txt": "ee1c011a03d9e936aaf2e0b14362d3a16c789d71840da0dc9f30543f877c7e1c",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/internals/use-button/useButton.mjs.txt": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533",
     "reference/select-item-root.html": "0b305282ff440a1dc3dd75ea5aedd76ee59e8d5f40f90f39c5fa248d80923f54",
     "reference/select-item-root.tsx": "3f6267a76575f26c7d40dfbfdb3bcb3bc4b2bdd7527c316794201c19916e3f0e",
     "reference/capture-select-item-root.mjs": "98a2ce2c6062e6af112069c340f925663714c9abf837c640c662d1b2e9da457e"

@@ -62,8 +62,7 @@ impl Reveal {
             return layout(ctx);
         }
         let view = ctx.tree.layout(viewport)?;
-        let overflow = view.scrollable_overflow_rect;
-        if overflow.right <= view.size.width && overflow.bottom <= view.size.height {
+        if view.scroll_width() == 0. && view.scroll_height() == 0. {
             self.pending.set(None);
             self.geometry = None;
             return layout(ctx);

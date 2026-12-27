@@ -226,8 +226,12 @@ impl CalendarProps {
 /// Calendar dates are civil days. Use today_in to convert an instant for a chosen exchange zone.
 pub fn today_in(time_zone: Option<&CalendarTimeZone>) -> CalendarDate {
     time_zone.map_or_else(
-        || jiff::Zoned::now().date(),
-        |zone| jiff::Timestamp::now().to_zoned(zone.clone()).date(),
+        || jiff::ZonedDateTime::now().date(),
+        |zone| {
+            jiff::Timestamp::now()
+                .to_zoned_datetime(zone.clone())
+                .date()
+        },
     )
 }
 

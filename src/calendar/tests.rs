@@ -378,9 +378,9 @@ fn explicit_end_month_truncates_days_and_paged_navigation_keeps_callback_dates()
 fn civil_time_zone_today_is_independent_of_instant_and_daylight_saving() {
     let time: jiff::Timestamp = "2025-11-02T03:59:59Z".parse().unwrap();
     let eastern = CalendarTimeZone::get("America/New_York").unwrap();
-    assert_eq!(time.to_zoned(eastern).date(), date("2025-11-01"));
+    assert_eq!(time.to_zoned_datetime(eastern).date(), date("2025-11-01"));
     assert_eq!(
-        time.to_zoned(CalendarTimeZone::UTC).date(),
+        time.to_zoned_datetime(CalendarTimeZone::UTC).date(),
         date("2025-11-02")
     );
     assert_eq!(dates::days(date("2024-02-28"), 1), date("2024-02-29"));

@@ -85,7 +85,7 @@ fn source_oracles_keep_their_official_sources_and_inputs_hash_verified() {
         for (path, expected) in oracle["sources"].as_object().unwrap() {
             let file = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(path);
             assert_eq!(
-                format!("{:x}", Sha256::digest(std::fs::read(file).unwrap())),
+                hex::encode(Sha256::digest(std::fs::read(file).unwrap())),
                 expected.as_str().unwrap(),
                 "{path}"
             );

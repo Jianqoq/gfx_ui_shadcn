@@ -48,7 +48,7 @@ async fn record(
     let kind = super::kind();
     let frame = format!("artifacts/native-combobox-trigger-{style}-{mode}-{kind}-{name}.png");
     ui.screenshot_full().await?.save(&frame)?;
-    let digest = format!("{:x}", Sha256::digest(std::fs::read(&frame)?));
+    let digest = hex::encode(Sha256::digest(std::fs::read(&frame)?));
     phases.push(serde_json::json!({"op":name,"state":state,"frame":frame,"frame_sha256":digest}));
     Ok(())
 }
@@ -155,7 +155,7 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     std::fs::write(
         format!("artifacts/native-combobox-trigger-{style}-{mode}-{kind}.json"),
         serde_json::to_string_pretty(
-            &serde_json::json!({"style":style,"mode":mode,"kind":kind,"phases":phases,"reduced_motion":true,"full_component_parity":false,"reference_sha256":format!("{:x}",Sha256::digest(std::fs::read("tests/fixtures/combobox-trigger-browser.json")?))}),
+            &serde_json::json!({"style":style,"mode":mode,"kind":kind,"phases":phases,"reduced_motion":true,"full_component_parity":false,"reference_sha256":hex::encode(Sha256::digest(std::fs::read("tests/fixtures/combobox-trigger-browser.json")?))}),
         )?,
     )?;
     Ok(())

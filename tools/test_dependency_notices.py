@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class DistributionTests(unittest.TestCase):
     def test_cli_notice_includes_copied_terms(self):
         text = (ROOT / "cli/THIRD_PARTY_NOTICES.txt").read_text(encoding="utf-8")
-        for credit in ("strsim ", "Danny Guo", "generic-array ", "unicode-ident ", "Unicode, Inc."):
+        for credit in ("strsim ", "Danny Guo", "hybrid-array ", "unicode-ident ", "Unicode, Inc."):
             with self.subTest(credit=credit):
                 self.assertTrue(credit in text, f"missing CLI credit {credit}")
 

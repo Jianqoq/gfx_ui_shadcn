@@ -356,8 +356,10 @@ impl<C: Widget + StyleExt + 'static> ScrollArea<C> {
         Ok(self.context.measure_layout(
             (viewport.size.width, viewport.size.height),
             (
-                viewport.scrollable_overflow_rect.right,
-                viewport.scrollable_overflow_rect.bottom,
+                // The scroll model stores distances from the inline origin. Taffy
+                // exposes their magnitudes for both normal and reversed axes.
+                viewport.size.width + viewport.scroll_width(),
+                viewport.size.height + viewport.scroll_height(),
             ),
             observed_box,
         )?)

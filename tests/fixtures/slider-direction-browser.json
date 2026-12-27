@@ -5,16 +5,16 @@
     "upstream/base/direction.tsx": "661ff5b9c0dc26edde1226bfedc0ab50976d84f8bae42ca83a38dc3b478fd4d4",
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
-    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "tests/fixtures/captured-npm/package-lock.json.txt": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "reference/generate-slider.mjs": "0978ca2aef13c2d440bc12c0c023d267dec936f81134e8f5f08ad4f457ac5f7a",
     "reference/slider-direction.html": "b4877e0889b612503646302ab41e6c2d8014c0c263d893c640c0009e3affe0e3",
     "reference/slider-direction.tsx": "b035655ada3e2420453abea3e29a74dc0ec93228b1b022186d76d558b5a793be",
     "reference/capture-slider-direction.mjs": "a5070e9ae11210970b55014a229281e11ba419426ab72cfd293e1cb48c1ee97c",
-    "reference/node_modules/@base-ui/react/slider/control/SliderControl.mjs": "c38fb4fe2ce5705153cf3ffabffd6eb17d4331e3ad847b27209e5dcf6ebec29a",
-    "reference/node_modules/@base-ui/react/slider/root/SliderRoot.mjs": "7140a051ce6ecc8c76e9fe462a69b33c288e3fd594edfcffd073aeea2e42f341",
-    "reference/node_modules/@base-ui/react/slider/thumb/SliderThumb.mjs": "cc308b42668f4f8e129cc570c954c3cc190c0ae139385ddff40a4891a4385a7c",
-    "reference/node_modules/@base-ui/react/slider/track/SliderTrack.mjs": "31943fbdf387c1aa820bf054194dfe613e7d8b9eef8fe0eb73a0061fe650f987",
-    "reference/node_modules/@base-ui/react/slider/indicator/SliderIndicator.mjs": "16059f91d8d35184a9bce0c894d6bd8b4dbc692309c7f219aeee529f95129a38"
+    "tests/fixtures/captured-npm/packages/@base-ui/react/slider/control/SliderControl.mjs.txt": "c38fb4fe2ce5705153cf3ffabffd6eb17d4331e3ad847b27209e5dcf6ebec29a",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/slider/root/SliderRoot.mjs.txt": "7140a051ce6ecc8c76e9fe462a69b33c288e3fd594edfcffd073aeea2e42f341",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/slider/thumb/SliderThumb.mjs.txt": "cc308b42668f4f8e129cc570c954c3cc190c0ae139385ddff40a4891a4385a7c",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/slider/track/SliderTrack.mjs.txt": "31943fbdf387c1aa820bf054194dfe613e7d8b9eef8fe0eb73a0061fe650f987",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/slider/indicator/SliderIndicator.mjs.txt": "16059f91d8d35184a9bce0c894d6bd8b4dbc692309c7f219aeee529f95129a38"
   },
   "reports": [
     {

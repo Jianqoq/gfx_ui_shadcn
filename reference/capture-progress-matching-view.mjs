@@ -38,7 +38,7 @@ try{
  assert.deepEqual(errors,[]);
  const paths=["upstream/base/progress.tsx","upstream/styles/nova.css","upstream/styles/vega.css",
   "reference/node_modules/@base-ui/react/progress/root/ProgressRoot.js","reference/node_modules/@base-ui/react/progress/indicator/ProgressIndicator.js","reference/node_modules/@base-ui/react/utils/valueToPercent.js","reference/node_modules/@base-ui/react/progress/value/ProgressValue.js",
-  "reference/node_modules/@base-ui/react/utils/formatNumber.mjs","reference/node_modules/@base-ui/react/utils/stringifyLocale.mjs","reference/generate.mjs","reference/generated/components/progress.tsx","reference/generated/nova/progress.tsx","reference/generated/vega/progress.tsx","reference/progress-matching.tsx","reference/progress-matching.html","reference/capture-progress-matching-view.mjs","assets/Inter.ttf"];
+  "reference/node_modules/@base-ui/utils/formatNumber.mjs","reference/node_modules/@base-ui/utils/stringifyLocale.mjs","reference/generate.mjs","reference/generated/components/progress.tsx","reference/generated/nova/progress.tsx","reference/generated/vega/progress.tsx","reference/progress-matching.tsx","reference/progress-matching.html","reference/capture-progress-matching-view.mjs","assets/Inter.ttf"];
  const sources=Object.fromEntries(await Promise.all(paths.map(async relative=>[relative,createHash("sha256").update(await fs.readFile(path.join(root,"..",relative))).digest("hex")])));
  await fs.writeFile(path.join(root,"../tests/fixtures/progress-matching-view-browser.json"),JSON.stringify({browser:browser.version(),sources,profiles},null,2)+"\n");
  console.log(JSON.stringify({profiles:profiles.length,frames:4,cases:8,errors}));

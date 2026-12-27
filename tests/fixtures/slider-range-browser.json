@@ -3,9 +3,9 @@
   "seed": "0x734af19d",
   "sources": {
     "reference/capture-slider-range.mjs": "23d1d5ff743c912a236aa243cacbb3e260b5c7a1ef934544c16ff68b3c0c2d68",
-    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
-    "reference/node_modules/@base-ui/react/slider/thumb/SliderThumb.mjs": "cc308b42668f4f8e129cc570c954c3cc190c0ae139385ddff40a4891a4385a7c",
-    "reference/node_modules/@base-ui/react/slider/root/SliderRoot.mjs": "7140a051ce6ecc8c76e9fe462a69b33c288e3fd594edfcffd073aeea2e42f341"
+    "tests/fixtures/captured-npm/package-lock.json.txt": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/slider/thumb/SliderThumb.mjs.txt": "cc308b42668f4f8e129cc570c954c3cc190c0ae139385ddff40a4891a4385a7c",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/slider/root/SliderRoot.mjs.txt": "7140a051ce6ecc8c76e9fe462a69b33c288e3fd594edfcffd073aeea2e42f341"
   },
   "cases": [
     {

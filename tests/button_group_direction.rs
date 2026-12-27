@@ -24,7 +24,7 @@ fn rtl_changes_horizontal_layout_without_changing_source_order_or_physical_joini
     for (relative, digest) in oracle["sources"].as_object().unwrap() {
         let source = std::fs::read(Path::new(env!("CARGO_MANIFEST_DIR")).join(relative)).unwrap();
         assert_eq!(
-            format!("{:x}", Sha256::digest(source)),
+            hex::encode(Sha256::digest(source)),
             digest.as_str().unwrap(),
             "{relative}"
         );

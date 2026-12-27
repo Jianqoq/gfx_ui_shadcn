@@ -343,7 +343,7 @@ fn main() -> anyhow::Result<()> {
         "../tests/fixtures/label-checkable-fieldset-browser.json"
     ))?;
     for (file, digest) in oracle["sources"].as_object().unwrap() {
-        let current = format!("{:x}", Sha256::digest(std::fs::read(file)?));
+        let current = hex::encode(Sha256::digest(std::fs::read(file)?));
         anyhow::ensure!(digest == &current, "Browser capture source changed: {file}");
     }
     let profile = oracle["profiles"]

@@ -226,7 +226,7 @@ struct Pan {
     target: Option<usize>,
     drag_position: Option<DragPosition>,
     velocity: ContactVelocity,
-    contacts: SmallVec<[TouchPoint; 2]>,
+    contacts: SmallVec<TouchPoint, 2>,
 }
 
 struct Movement {
@@ -267,7 +267,7 @@ impl Pan {
             target: None,
             drag_position: None,
             velocity,
-            contacts: SmallVec::from_slice(points),
+            contacts: SmallVec::from(points),
         }
     }
 
@@ -337,7 +337,7 @@ impl Pan {
 
     fn set_contacts(&mut self, points: &[TouchPoint]) {
         self.contacts.clear();
-        self.contacts.extend_from_slice(points);
+        self.contacts.extend_from_slice_copy(points);
     }
 
     fn observe_direction(

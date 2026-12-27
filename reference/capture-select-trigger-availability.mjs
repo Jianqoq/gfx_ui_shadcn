@@ -94,7 +94,7 @@ try {
     "upstream/base/select.tsx",
     "reference/node_modules/@base-ui/react/select/trigger/SelectTrigger.mjs",
     "reference/node_modules/@base-ui/react/internals/use-button/useButton.mjs",
-    "reference/node_modules/@base-ui/react/floating-ui-react/hooks/useTypeahead.mjs",
+    "reference/node_modules/@base-ui/react/utils/popups/interactions/useTypeahead.mjs",
     "reference/capture-select-trigger-availability.mjs", "reference/select-trigger-space.mjs",
     "reference/select-trigger-availability.html", "reference/select-trigger-availability.tsx",
   ]

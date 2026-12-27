@@ -104,7 +104,7 @@ fn overlap_oracle_preserves_the_pinned_sources_and_complete_pointer_matrix() {
     for (relative, expected) in oracle["sources"].as_object().unwrap() {
         let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(relative);
         assert_eq!(
-            format!("{:x}", Sha256::digest(std::fs::read(path).unwrap())),
+            hex::encode(Sha256::digest(std::fs::read(path).unwrap())),
             expected.as_str().unwrap(),
             "{relative}"
         );

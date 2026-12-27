@@ -2,8 +2,8 @@
   "browser": "158.0.8127.108",
   "sources": {
     "upstream/base/select.tsx": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110",
-    "reference/node_modules/@base-ui/react/select/group/SelectGroup.mjs": "3231be585528fb0d2b847c44aea71029fa40099687517b925ba922e13084616f",
-    "reference/node_modules/@base-ui/react/select/group-label/SelectGroupLabel.mjs": "96b64f728d180b7e73a5a20b3552a57543c95d14a64ced7778424be97de65725",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/select/group/SelectGroup.mjs.txt": "3231be585528fb0d2b847c44aea71029fa40099687517b925ba922e13084616f",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/select/group-label/SelectGroupLabel.mjs.txt": "96b64f728d180b7e73a5a20b3552a57543c95d14a64ced7778424be97de65725",
     "reference/select-authored-group.html": "6d00559ff171581c08b450cb02b21191e0aa9d59bd8bbcad295dae4b7ec18a57",
     "reference/select-authored-group.tsx": "9e23ec11c727965882176e1bd0514f2256e35ab2d0efac015e1b4cf2d6c380fd",
     "reference/capture-select-authored-group.mjs": "c6e164ae9841a37ec50a860d22953ccc71028a484b26c01416f53c80a6bdd11a"

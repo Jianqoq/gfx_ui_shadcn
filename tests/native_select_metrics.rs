@@ -43,7 +43,7 @@ fn native_option_and_group_rows_match_browser_across_fonts_sizes_and_weights() {
     ] {
         assert_eq!(
             oracle[key],
-            format!("{:x}", Sha256::digest(source.as_bytes())),
+            hex::encode(Sha256::digest(source.as_bytes())),
             "stale font metrics evidence {key}"
         );
     }

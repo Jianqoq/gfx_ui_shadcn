@@ -11,7 +11,7 @@ if(!process.argv.includes('--numbers')||!numbers)throw Error('Pass --numbers <ha
 const catalog=JSON.parse(execFileSync(process.env.PYTHON||'python',
  [path.join(root,'tools/generate_cldr_matching.py'),'--numbers',numbers,'--list-locales'],
  {encoding:'utf8',env:{...process.env,PYTHONUTF8:'1',PYTHONDONTWRITEBYTECODE:'1'}}));
-const files=['reference/node_modules/@base-ui/react/utils/formatNumber.mjs','reference/node_modules/@base-ui/react/utils/stringifyLocale.mjs','reference/capture-number-matching.mjs','reference/package-lock.json','tools/generate_cldr_matching.py','tools/generate_number_symbols.py'];
+const files=['reference/node_modules/@base-ui/utils/formatNumber.mjs','reference/node_modules/@base-ui/utils/stringifyLocale.mjs','reference/capture-number-matching.mjs','reference/package-lock.json','tools/generate_cldr_matching.py','tools/generate_number_symbols.py'];
 const sources=Object.fromEntries(await Promise.all(files.map(async p=>[p,createHash('sha256').update(await fs.readFile(path.join(root,p))).digest('hex')])));
 const server=createServer(async(req,res)=>{try{
  if(req.url==='/'){res.setHeader('Content-Type','text/html');res.end('<!doctype html><title>Official locale matching</title>');return;}

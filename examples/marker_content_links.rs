@@ -217,7 +217,7 @@ fn main() -> anyhow::Result<()> {
     ))?;
     for (file, digest) in oracle["sources"].as_object().unwrap() {
         anyhow::ensure!(
-            digest == &format!("{:x}", Sha256::digest(std::fs::read(file)?)),
+            digest == &hex::encode(Sha256::digest(std::fs::read(file)?)),
             "Browser capture source changed: {file}"
         );
     }

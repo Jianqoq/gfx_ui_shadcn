@@ -154,10 +154,10 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     std::fs::write(
         format!("{file}.json"),
         serde_json::to_string_pretty(&serde_json::json!({
-            "style":style,"mode":mode,"case":name,"viewport":fixture::outline_viewport(),"authored_scale":fixture::outline_scale()?,"case_sha256":format!("{:x}",Sha256::digest(include_bytes!("../tests/fixtures/inline-description-cases.json"))),"coverage":"native initial/hover boxes, Enter/Space activation and actual focus scrolling through all anchors",
+            "style":style,"mode":mode,"case":name,"viewport":fixture::outline_viewport(),"authored_scale":fixture::outline_scale()?,"case_sha256":hex::encode(Sha256::digest(include_bytes!("../tests/fixtures/inline-description-cases.json"))),"coverage":"native initial/hover boxes, Enter/Space activation and actual focus scrolling through all anchors",
             "box":{"x":node.bounds.x,"y":node.bounds.y,"width":node.bounds.width,"height":node.bounds.height},
             "anchors":anchors,"keyboard_activation":activated,"focus_phases":focus_phases,
-            "reference_sha256":format!("{:x}",Sha256::digest(reference)),"all_assertions_completed":true,
+            "reference_sha256":hex::encode(Sha256::digest(reference)),"all_assertions_completed":true,
         }))?,
     )?;
     Ok(())

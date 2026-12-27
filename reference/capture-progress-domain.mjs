@@ -51,7 +51,7 @@ try {
  const paths=["upstream/base/progress.tsx","upstream/styles/nova.css","upstream/styles/vega.css",
  "reference/node_modules/@base-ui/react/progress/root/ProgressRoot.js",
  "reference/node_modules/@base-ui/react/progress/indicator/ProgressIndicator.js",
- "reference/node_modules/@base-ui/react/utils/formatNumber.js",
+ "reference/node_modules/@base-ui/utils/formatNumber.js",
  "reference/node_modules/@base-ui/react/utils/valueToPercent.js",
  "tests/fixtures/progress-domain-cases.json","reference/progress-domain.tsx","reference/progress-domain.html","reference/capture-progress-domain.mjs","assets/Inter.ttf"];
  const sources=Object.fromEntries(await Promise.all(paths.map(async relative=>[relative,createHash("sha256").update(await fs.readFile(path.join(root,"..",relative))).digest("hex")])));

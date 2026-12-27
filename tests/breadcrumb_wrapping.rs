@@ -29,7 +29,7 @@ fn breadcrumb_preserves_word_intrinsics_and_wraps_when_the_trail_shrinks() {
     for (relative, digest) in oracle["sources"].as_object().unwrap() {
         let bytes = std::fs::read(Path::new(env!("CARGO_MANIFEST_DIR")).join(relative)).unwrap();
         assert_eq!(
-            format!("{:x}", Sha256::digest(bytes)),
+            hex::encode(Sha256::digest(bytes)),
             digest.as_str().unwrap(),
             "{relative}"
         );

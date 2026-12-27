@@ -88,7 +88,7 @@ fn notation_options_match_the_independent_decimal_and_cldr_matrix() {
 fn notation_oracles_and_official_patterns_keep_their_provenance() {
     use sha2::{Digest, Sha256};
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
-    let sha = |p: &str| format!("{:x}", Sha256::digest(std::fs::read(root.join(p)).unwrap()));
+    let sha = |p: &str| hex::encode(Sha256::digest(std::fs::read(root.join(p)).unwrap()));
     let browser: serde_json::Value = fixture("number-notation-browser.json");
     let independent: serde_json::Value = fixture("number-notation-cldr.json");
     for document in [&browser, &independent] {

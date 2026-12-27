@@ -270,7 +270,7 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
         format!("artifacts/native-label-order-{style}-{mode}.json"),
         serde_json::to_string_pretty(&json!({
             "style":style,"mode":mode,"phases":reports,"pointer_timing":pointer_timing,"selection_activation":selection_activation,"capture_completed":true,
-            "reference_sha256":format!("{:x}",Sha256::digest(include_bytes!(
+            "reference_sha256":hex::encode(Sha256::digest(include_bytes!(
                 "../tests/fixtures/label-order-browser.json")))
         }))?,
     )?;

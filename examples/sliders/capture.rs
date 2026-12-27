@@ -134,10 +134,9 @@ pub async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
         ui.screenshot_full().await?.save(&frame)?;
         phases.push(json!({"op":op,"frame":frame,"state":read(&ui).await?}));
     }
-    let hash = format!(
-        "{:x}",
-        Sha256::digest(std::fs::read("tests/fixtures/slider-window-browser.json")?)
-    );
+    let hash = hex::encode(Sha256::digest(std::fs::read(
+        "tests/fixtures/slider-window-browser.json",
+    )?));
     std::fs::write(
         format!("{prefix}.json"),
         serde_json::to_string_pretty(

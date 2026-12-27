@@ -61,7 +61,7 @@ fn official_checkable_input_matrix_has_complete_and_hash_verified_sources() {
         let content =
             std::fs::read(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(path)).unwrap();
         assert_eq!(
-            format!("{:x}", Sha256::digest(content)),
+            hex::encode(Sha256::digest(content)),
             expected.as_str().unwrap(),
             "{path}"
         );

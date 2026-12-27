@@ -95,7 +95,7 @@ pub async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
         serde_json::to_string_pretty(&serde_json::json!({
             "style":style,"mode":mode,"case":name,"action":action,"index":index,"focused":focused,
             "box":{"x":description.bounds.x,"y":description.bounds.y,"width":description.bounds.width,"height":description.bounds.height},
-            "scroll":scroll,"before":before,"after":after,"case_sha256":format!("{:x}",Sha256::digest(include_bytes!("../../tests/fixtures/inline-description-cases.json"))),"reference_sha256":format!("{:x}",Sha256::digest(reference)),
+            "scroll":scroll,"before":before,"after":after,"case_sha256":hex::encode(Sha256::digest(include_bytes!("../../tests/fixtures/inline-description-cases.json"))),"reference_sha256":hex::encode(Sha256::digest(reference)),
             "all_assertions_completed":focused&&(scroll-wanted).abs()<0.03,
         }))?,
     )?;

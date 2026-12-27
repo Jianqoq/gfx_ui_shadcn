@@ -11,17 +11,17 @@
     "reference/generate-slider.mjs": "0978ca2aef13c2d440bc12c0c023d267dec936f81134e8f5f08ad4f457ac5f7a",
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/registry-base.mjs": "511aae725ef53697bb12659698490014fc0907c0eddb22a7e46370b5977e1965",
-    "reference/vite.config.mjs": "f2d9fc04bc385b3c153c74101ef18bcc71865b7c551c5bd2d92c5594ae2893f5",
-    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "tests/fixtures/captured-npm/scripts/vite.config.mjs.txt": "f2d9fc04bc385b3c153c74101ef18bcc71865b7c551c5bd2d92c5594ae2893f5",
+    "tests/fixtures/captured-npm/package-lock.json.txt": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "reference/cn.ts": "64fc84c1be627f0d586fb4ba64d824a1604f44282381f5bae68cdf86e10bb6ec",
     "upstream/themes.ts": "60cb5ed25f7b39d9973e2280f476dd2119a4268317f45bd7ee3cac7883db8ea0",
     "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
-    "reference/node_modules/@base-ui/react/slider/root/SliderRoot.mjs": "7140a051ce6ecc8c76e9fe462a69b33c288e3fd594edfcffd073aeea2e42f341",
-    "reference/node_modules/@base-ui/react/slider/control/SliderControl.mjs": "c38fb4fe2ce5705153cf3ffabffd6eb17d4331e3ad847b27209e5dcf6ebec29a",
-    "reference/node_modules/@base-ui/react/slider/thumb/SliderThumb.mjs": "cc308b42668f4f8e129cc570c954c3cc190c0ae139385ddff40a4891a4385a7c",
-    "reference/node_modules/@base-ui/react/slider/indicator/SliderIndicator.mjs": "16059f91d8d35184a9bce0c894d6bd8b4dbc692309c7f219aeee529f95129a38",
-    "reference/node_modules/@base-ui/react/slider/track/SliderTrack.mjs": "31943fbdf387c1aa820bf054194dfe613e7d8b9eef8fe0eb73a0061fe650f987",
-    "reference/node_modules/@base-ui/utils/useValueAsRef.mjs": "352daa6b8a35d565ad58d9a395c50a5a99ce19b5f9ccb6fdd9280ccccef961b1"
+    "tests/fixtures/captured-npm/packages/@base-ui/react/slider/root/SliderRoot.mjs.txt": "7140a051ce6ecc8c76e9fe462a69b33c288e3fd594edfcffd073aeea2e42f341",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/slider/control/SliderControl.mjs.txt": "c38fb4fe2ce5705153cf3ffabffd6eb17d4331e3ad847b27209e5dcf6ebec29a",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/slider/thumb/SliderThumb.mjs.txt": "cc308b42668f4f8e129cc570c954c3cc190c0ae139385ddff40a4891a4385a7c",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/slider/indicator/SliderIndicator.mjs.txt": "16059f91d8d35184a9bce0c894d6bd8b4dbc692309c7f219aeee529f95129a38",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/slider/track/SliderTrack.mjs.txt": "31943fbdf387c1aa820bf054194dfe613e7d8b9eef8fe0eb73a0061fe650f987",
+    "tests/fixtures/captured-npm/packages/@base-ui/utils/useValueAsRef.mjs.txt": "352daa6b8a35d565ad58d9a395c50a5a99ce19b5f9ccb6fdd9280ccccef961b1"
   },
   "reports": [
     {

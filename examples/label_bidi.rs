@@ -55,7 +55,7 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
         format!("{prefix}.json"),
         serde_json::to_string_pretty(&json!({
             "style":style,"mode":mode,"cases":cases,
-            "reference_sha256":format!("{:x}",Sha256::digest(fixture::BROWSER_FIXTURE))
+            "reference_sha256":hex::encode(Sha256::digest(fixture::BROWSER_FIXTURE))
         }))?,
     )?;
     Ok(())

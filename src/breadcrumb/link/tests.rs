@@ -49,10 +49,7 @@ fn authored_breadcrumb_roots_keep_native_semantics_and_live_browser_attribute_pr
     .unwrap();
     for (path, hash) in fixture["sources"].as_object().unwrap() {
         let source = std::fs::read(Path::new(env!("CARGO_MANIFEST_DIR")).join(path)).unwrap();
-        assert_eq!(
-            format!("{:x}", Sha256::digest(source)),
-            hash.as_str().unwrap()
-        );
+        assert_eq!(hex::encode(Sha256::digest(source)), hash.as_str().unwrap());
     }
 
     for profile in fixture["profiles"].as_array().unwrap() {

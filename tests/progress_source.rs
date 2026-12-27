@@ -153,7 +153,7 @@ fn official_progress_reading_inputs_and_behavior_sources_remain_hash_pinned() {
         for (relative, expected) in source["sources"].as_object().unwrap() {
             let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(relative);
             assert_eq!(
-                format!("{:x}", Sha256::digest(std::fs::read(path).unwrap())),
+                hex::encode(Sha256::digest(std::fs::read(path).unwrap())),
                 expected.as_str().unwrap(),
                 "{relative}"
             );

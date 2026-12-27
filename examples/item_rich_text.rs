@@ -65,7 +65,7 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
         serde_json::to_string_pretty(&serde_json::json!({
             "style":style,"mode":mode,"case":name,"coverage":"initial retained-text layout and paint only",
             "box":{"x":node.bounds.x,"y":node.bounds.y,"width":node.bounds.width,"height":node.bounds.height},
-            "reference_sha256":format!("{:x}",Sha256::digest(reference)),"all_assertions_completed":true,
+            "reference_sha256":hex::encode(Sha256::digest(reference)),"all_assertions_completed":true,
         }))?,
     )?;
     Ok(())

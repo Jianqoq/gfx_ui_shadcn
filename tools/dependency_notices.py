@@ -62,7 +62,7 @@ def additional_terms(key, pkg, sdk, packages):
         if (folder / "COPYRIGHT").is_file():
             yield folder / "COPYRIGHT"
         expression = "Apache-2.0"
-    if key == "glam 0.33.12":
+    if key == "glam 0.34.4":
         yield folder / "ATTRIBUTION.md"
     elif pkg["name"] == "glam":
         raise ValueError(f"Review attribution in {key}")
@@ -73,15 +73,8 @@ def additional_terms(key, pkg, sdk, packages):
         yield ROOT / "LICENSE-APACHE"
     elif key in {"objc2 0.5.3", "objc2 0.6.5"}:
         yield sdk / "third_party_licenses/objc2.txt"
-    elif key == "clipboard-win 5.4.3":
+    elif key == "clipboard-win 5.5.1":
         yield sdk / "third_party_licenses/boost.txt"
-    elif key == "pulp-wasm-simd-flag 0.1.1":
-        # The two packages share one repository, revision and license. Only
-        # the main crate ships the license file in its archive.
-        pulp = Path(packages["pulp 0.22.3"]["manifest_path"]).parent
-        if read_revision(folder) != read_revision(pulp):
-            raise ValueError("Review the pulp feature crate license")
-        yield pulp / "LICENSE"
     elif "MIT" in choices and (folder / "LICENSE-MIT").is_file():
         yield folder / "LICENSE-MIT"
     elif expression in {"MIT", "Unicode-3.0", "BSD-3-Clause", "BSL-1.0"}:
@@ -91,10 +84,6 @@ def additional_terms(key, pkg, sdk, packages):
     for path in sorted(folder.glob("NOTICE*")):
         if path.is_file():
             yield path
-
-
-def read_revision(folder):
-    return json.loads(read(folder / ".cargo_vcs_info.json"))["git"]["sha1"]
 
 
 def render(packages, sdk, heading, base=""):

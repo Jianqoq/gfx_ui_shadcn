@@ -25,14 +25,14 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         let snapshot = read(&ui).await?;
         let frame = format!("artifacts/native-message-{style}-{mode}-{name}.png");
         ui.screenshot_full().await?.save(&frame)?;
-        let hash = format!("{:x}", Sha256::digest(std::fs::read(&frame)?));
+        let hash = hex::encode(Sha256::digest(std::fs::read(&frame)?));
         phases.push(json!({"name": name, "snapshot": snapshot, "frame": frame, "sha256": hash}));
     }
     std::fs::write(
         format!("artifacts/native-message-{style}-{mode}.json"),
         serde_json::to_string_pretty(&json!({
             "style": style, "mode": mode, "phases": phases, "capture_completed": true,
-            "reference_sha256": format!("{:x}", Sha256::digest(std::fs::read("tests/fixtures/message-browser.json")?)),
+            "reference_sha256": hex::encode(Sha256::digest(std::fs::read("tests/fixtures/message-browser.json")?)),
             "full_component_parity": false
         }))?,
     )?;

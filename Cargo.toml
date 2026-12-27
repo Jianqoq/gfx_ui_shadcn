@@ -17,15 +17,15 @@ metal = ["gfx_ui/metal"]
 vulkan = ["gfx_ui/vulkan"]
 
 [dependencies]
-gfx_ui = { git = "https://github.com/Jianqoq/gfx-ui.git", rev = "4088efd5e6fed78d283e01fae46bccb3e0949689", default-features = false }
-anyhow = "1.0"
-jiff = "=0.2.38"
-unicode-segmentation = "1.12"
-unicode-properties = "0.1.4"
-skrifa = "=0.44.0"
-ryu-js = "1.0.3"
-smallvec = "1.16.0"
-icu_collator = { version = "=2.4.0", default-features = false, features = ["serde"] }
+gfx_ui = { git = "https://github.com/Jianqoq/gfx-ui.git", rev = "0447cb334d92f391db445be69d7fa9a369fcc287", default-features = false }
+anyhow = "1.0.105"
+jiff = "=1.1.1"
+unicode-segmentation = "1.14.0"
+unicode-properties = "0.1.5"
+skrifa = "=0.50.0"
+ryu-js = "1.0.4"
+smallvec = "2.0.0"
+icu_collator = { version = "=2.4.1", default-features = false, features = ["serde"] }
 icu_experimental = { version = "=0.7.0", default-features = false, features = ["serde"] }
 icu_plurals = { version = "=2.4.0", default-features = false, features = ["serde", "unstable"] }
 writeable = "=0.6.4"
@@ -33,7 +33,7 @@ icu_decimal = { version = "=2.4.0", default-features = false, features = ["alloc
 icu_provider = { version = "=2.4.0", default-features = false }
 fixed_decimal = "=0.7.3"
 icu_locale_core = "=2.4.0"
-icu_locale = "=2.4.0"
+icu_locale = "=2.4.1"
 icu_locale_fallback = "=2.4.0"
 icu_provider_blob = "=2.4.0"
 icu_provider_adapters = "=2.4.0"
@@ -42,8 +42,9 @@ url = "=2.5.9"
 
 [dev-dependencies]
 # Differential browser oracles must retain the exact IEEE-754 input, not an adjacent float.
-serde_json = { version = "1.0", features = ["float_roundtrip"] }
-sha2 = "0.10"
+serde_json = { version = "1.0.157", features = ["float_roundtrip"] }
+sha2 = "0.11.3"
+hex = "0.4.3"
 
 [workspace]
 members = ["cli"]

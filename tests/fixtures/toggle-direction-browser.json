@@ -6,14 +6,14 @@
     "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
-    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "tests/fixtures/captured-npm/package-lock.json.txt": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/toggle-direction.html": "f903f02cb27439d4ca80dde8834b8abded88dd6e22f629016d1c86c5723d02e9",
     "reference/toggle-direction.tsx": "323a6d38cbead9a7a68b026e7312e2b9a4d32fdc64fb44cb7bec7a282525ad1d",
     "reference/capture-toggle-direction.mjs": "437e2569fa7989af201fa97d47840788b53cd7150df73227636736a61b937e11",
-    "reference/node_modules/@base-ui/react/toggle/Toggle.mjs": "005960ad7b87a6402229d8ace7ad96116495b848a3bfd6eb0aa2e28027d51fbb",
-    "reference/node_modules/@base-ui/react/toggle-group/ToggleGroup.mjs": "0586e4a72c772f54478f19ccf1bb5673d4e3cf81289f730ac02e86d3f190e91f",
-    "reference/node_modules/@base-ui/react/direction-provider/DirectionProvider.mjs": "4a5ead4fa62a727d1383362e0c1428896c6e6fd5760a5a71b1be3c7bd6422430"
+    "tests/fixtures/captured-npm/packages/@base-ui/react/toggle/Toggle.mjs.txt": "005960ad7b87a6402229d8ace7ad96116495b848a3bfd6eb0aa2e28027d51fbb",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/toggle-group/ToggleGroup.mjs.txt": "0586e4a72c772f54478f19ccf1bb5673d4e3cf81289f730ac02e86d3f190e91f",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/direction-provider/DirectionProvider.mjs.txt": "4a5ead4fa62a727d1383362e0c1428896c6e6fd5760a5a71b1be3c7bd6422430"
   },
   "reports": [
     {

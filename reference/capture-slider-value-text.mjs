@@ -18,8 +18,8 @@ const paths=[
  'reference/package.json','reference/package-lock.json','reference/vite.config.mjs','reference/cn.ts',
  ...['root/SliderRoot.mjs','thumb/SliderThumb.mjs','control/SliderControl.mjs','utils/getSliderValue.mjs']
   .map(name=>'reference/node_modules/@base-ui/react/slider/'+name),
- 'reference/node_modules/@base-ui/react/utils/formatNumber.mjs',
- 'reference/node_modules/@base-ui/react/utils/stringifyLocale.mjs',
+ 'reference/node_modules/@base-ui/utils/formatNumber.mjs',
+ 'reference/node_modules/@base-ui/utils/stringifyLocale.mjs',
  'reference/node_modules/@base-ui/utils/useValueAsRef.mjs',
 ];
 const sources=Object.fromEntries(await Promise.all(paths.map(async name=>[

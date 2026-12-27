@@ -6,15 +6,15 @@
     "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
-    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "tests/fixtures/captured-npm/package-lock.json.txt": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/toggle-group-values.html": "65868c87e33ec18c8a5112894aad584231c7ed3de5ef952c4e621581d0ce0e42",
     "reference/toggle-group-values.tsx": "7b7bd99a92d2f3bdf724048a628676dc80cf46d7b1d87566be6125966c749834",
     "reference/capture-toggle-group-values.mjs": "208ef45b4ebacdd3032bd331668b4669d7bbc1d5a99ca0ee66a3351ca0dde0a0",
-    "reference/node_modules/@base-ui/react/toggle/Toggle.mjs": "005960ad7b87a6402229d8ace7ad96116495b848a3bfd6eb0aa2e28027d51fbb",
-    "reference/node_modules/@base-ui/react/toggle-group/ToggleGroup.mjs": "0586e4a72c772f54478f19ccf1bb5673d4e3cf81289f730ac02e86d3f190e91f",
-    "reference/node_modules/@base-ui/react/internals/useBaseUiId.mjs": "aa4cf08c9eb323fae5b83d7d8a0f97701927145889b6430208a1c598d5014a95",
-    "reference/node_modules/@base-ui/utils/useId.mjs": "733ecdac5f43c3565d29b4d1037bd2fe95a05ec57010d29bd462ad305433ab60"
+    "tests/fixtures/captured-npm/packages/@base-ui/react/toggle/Toggle.mjs.txt": "005960ad7b87a6402229d8ace7ad96116495b848a3bfd6eb0aa2e28027d51fbb",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/toggle-group/ToggleGroup.mjs.txt": "0586e4a72c772f54478f19ccf1bb5673d4e3cf81289f730ac02e86d3f190e91f",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/internals/useBaseUiId.mjs.txt": "aa4cf08c9eb323fae5b83d7d8a0f97701927145889b6430208a1c598d5014a95",
+    "tests/fixtures/captured-npm/packages/@base-ui/utils/useId.mjs.txt": "733ecdac5f43c3565d29b4d1037bd2fe95a05ec57010d29bd462ad305433ab60"
   },
   "reports": [
     {

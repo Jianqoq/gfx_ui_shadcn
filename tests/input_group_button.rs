@@ -62,7 +62,7 @@ fn reference() -> &'static Value {
         ] {
             assert_eq!(
                 j["sources"][file].as_str().unwrap(),
-                format!("{:x}", Sha256::digest(bytes)),
+                hex::encode(Sha256::digest(bytes)),
                 "{file}"
             );
         }

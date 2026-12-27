@@ -225,7 +225,7 @@ async fn check(ui: &UiAutomation) -> anyhow::Result<()> {
     for (relative, expected) in fixture["sources"].as_object().unwrap() {
         let bytes = std::fs::read(project.join(relative))?;
         anyhow::ensure!(
-            format!("{:x}", Sha256::digest(bytes)) == expected.as_str().unwrap(),
+            hex::encode(Sha256::digest(bytes)) == expected.as_str().unwrap(),
             "Pinned source changed: {relative}"
         );
     }

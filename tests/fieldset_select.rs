@@ -52,7 +52,7 @@ fn native_select_fieldset_source_fixture_is_complete_and_hash_verified() {
         let content =
             std::fs::read(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(path)).unwrap();
         assert_eq!(
-            format!("{:x}", Sha256::digest(content)),
+            hex::encode(Sha256::digest(content)),
             expected.as_str().unwrap(),
             "{path}"
         );

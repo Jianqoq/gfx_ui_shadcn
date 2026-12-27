@@ -6,7 +6,7 @@
     "reference/capture-message-scroller-clips.mjs": "63bdf04aec0992489c2d4dcdc7e70114685cacc54e999c561cc775db50fdfa93",
     "upstream/base/message-scroller.tsx": "385d9b66036e6fcf4b21997914791121c55749223d4f28f95d72862c4bd724c0",
     "reference/message-scroller.vite.config.mjs": "f4309c427ad9cf3e84b9a829abc82fb4151ce150040d74121b711a20f52b4f72",
-    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "tests/fixtures/captured-npm/package-lock.json.txt": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "upstream/shadcn-react-0.3.1/src/message-scroller/use-message-scroller-controller.ts": "af5d68bb4b0d87336cab78947cc0f0638e72f5acf4ba4d6b3a7f947d76a883f8"
   },
   "states": [

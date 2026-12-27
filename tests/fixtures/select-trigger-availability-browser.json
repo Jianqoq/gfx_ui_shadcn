@@ -2,10 +2,10 @@
   "browser": "158.0.8127.108",
   "sources": {
     "upstream/base/select.tsx": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110",
-    "reference/node_modules/@base-ui/react/select/trigger/SelectTrigger.mjs": "b22befb458bdcb3fb54dad494c52ab54362938fd857d3e58b21a4775ab172ae9",
-    "reference/node_modules/@base-ui/react/internals/use-button/useButton.mjs": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533",
-    "reference/node_modules/@base-ui/react/floating-ui-react/hooks/useTypeahead.mjs": "6b007a0c6069af60e5eaa23a498a6f0d6bf7d19ab7cf218f0c986fd41375ea34",
-    "reference/capture-select-trigger-availability.mjs": "17d85e9df33a13753be13b05992dfd7f6e63ce0562cb83ff9b84f7aa742c0fd0",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/select/trigger/SelectTrigger.mjs.txt": "b22befb458bdcb3fb54dad494c52ab54362938fd857d3e58b21a4775ab172ae9",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/internals/use-button/useButton.mjs.txt": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/floating-ui-react/hooks/useTypeahead.mjs.txt": "6b007a0c6069af60e5eaa23a498a6f0d6bf7d19ab7cf218f0c986fd41375ea34",
+    "tests/fixtures/captured-npm/scripts/capture-select-trigger-availability.mjs.txt": "17d85e9df33a13753be13b05992dfd7f6e63ce0562cb83ff9b84f7aa742c0fd0",
     "reference/select-trigger-space.mjs": "b1a0699a68f25a84be5bf809796a87f178f6ff4d1251968b69eadb702818054f",
     "reference/select-trigger-availability.html": "71632971f8341d55db0450f06f11309e1a6724cad3d88b81e93d6940464c11d5",
     "reference/select-trigger-availability.tsx": "1ff4474e57ffcad3a8cea659bb82d5a38965de004dbca76a4901fdc2cb6e2880"

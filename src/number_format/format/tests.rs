@@ -74,10 +74,7 @@ fn explicit_number_options_oracle_keeps_the_official_helper_and_capture_pinned()
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
     for (path, expected) in source["sources"].as_object().unwrap() {
         assert_eq!(
-            format!(
-                "{:x}",
-                Sha256::digest(std::fs::read(root.join(path)).unwrap())
-            ),
+            hex::encode(Sha256::digest(std::fs::read(root.join(path)).unwrap())),
             expected.as_str().unwrap(),
             "{path}"
         );
@@ -96,10 +93,7 @@ fn explicit_number_options_oracle_keeps_the_official_helper_and_capture_pinned()
         ),
     ] {
         assert_eq!(
-            format!(
-                "{:x}",
-                Sha256::digest(std::fs::read(root.join(path)).unwrap())
-            ),
+            hex::encode(Sha256::digest(std::fs::read(root.join(path)).unwrap())),
             independent[key].as_str().unwrap(),
             "{path}"
         );
@@ -195,10 +189,7 @@ fn currency_oracles_and_official_data_keep_their_frozen_provenance() {
     .unwrap();
     for (path, expected) in browser["sources"].as_object().unwrap() {
         assert_eq!(
-            format!(
-                "{:x}",
-                Sha256::digest(std::fs::read(root.join(path)).unwrap())
-            ),
+            hex::encode(Sha256::digest(std::fs::read(root.join(path)).unwrap())),
             expected.as_str().unwrap(),
             "{path}"
         );
@@ -218,10 +209,7 @@ fn currency_oracles_and_official_data_keep_their_frozen_provenance() {
         ("numeric_sha256", "tools/generate_cldr_number_options.py"),
     ] {
         assert_eq!(
-            format!(
-                "{:x}",
-                Sha256::digest(std::fs::read(root.join(path)).unwrap())
-            ),
+            hex::encode(Sha256::digest(std::fs::read(root.join(path)).unwrap())),
             independent[key].as_str().unwrap(),
             "{path}"
         );
@@ -231,7 +219,7 @@ fn currency_oracles_and_official_data_keep_their_frozen_provenance() {
     let bytes = include_bytes!("../../../assets/number-currency.postcard");
     assert_eq!(bytes.len(), receipt["bytes"].as_u64().unwrap() as usize);
     assert_eq!(
-        format!("{:x}", Sha256::digest(bytes)),
+        hex::encode(Sha256::digest(bytes)),
         receipt["sha256"].as_str().unwrap()
     );
     assert_eq!(receipt["official_datagen"], "icu4x-datagen 2.4.0");

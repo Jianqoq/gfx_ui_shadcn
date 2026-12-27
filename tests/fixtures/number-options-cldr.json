@@ -2,7 +2,7 @@
   "cldr_commit": "96e54b273d2da4ec6fbad350ba19ff23fa24a588",
   "source_archive_sha256": "b40d8a6dc156a1538cf217184d399756f70727cea02ca9a9a99761df353c9156",
   "numbers_integrity": "sha512-8Ww1u18Sbl7h8UA1tJ7pKFuzV4wKLYHk20wRJE8wewNKS0Ex83DoYawoIrLfzTGWjUt41rjrBRJv9TC3THiznA==",
-  "browser_sha256": "035c195b106bafbf88c1f942f1bc0191a3f213ad84efa7a4c3130c38e45ca784",
+  "browser_sha256": "78f9300dd6aa7bdf17b89fdd994bb66cceb3533045f1fecd0bc2df3cadd35f05",
   "generator_sha256": "877b9f489f7bc2d4e72827c880e80eec80bd23ca2c415b9288a7ec24c4b00e09",
   "loader_sha256": "6e369d653281c7300d2b0bef058e6a082259cf7e106c9b35be98ce36d195a604",
   "reports": [

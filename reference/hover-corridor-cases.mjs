@@ -1,6 +1,6 @@
 // Independent oracle: invoke the pinned Base UI safePolygon directly, with controlled time/targets.
 import fs from "node:fs/promises";
-import {safePolygon} from "./node_modules/@base-ui/react/floating-ui-react/safePolygon.js";
+import {safePolygon} from "./node_modules/@base-ui/react/utils/popups/interactions/safePolygon.js";
 let now=0,next=0;const timers=new Map();globalThis.setTimeout=(callback,delay)=>{const id=++next;timers.set(id,{callback,delay});return id;};globalThis.clearTimeout=id=>timers.delete(id);Object.defineProperty(globalThis,"performance",{value:{now:()=>now},configurable:true});
 class Element {constructor(rect){this.rect=rect;this.ownerDocument={defaultView:globalThis};}contains(target){return target===this;}getBoundingClientRect(){const r=this.rect;return{...r,left:r.x,top:r.y,right:r.x+r.width,bottom:r.y+r.height};}}globalThis.window=globalThis;globalThis.Node=Element;globalThis.Element=Element;globalThis.HTMLElement=Element;
 const inside=(p,r)=>p[0]>=r.x&&p[0]<=r.x+r.width&&p[1]>=r.y&&p[1]<=r.y+r.height;

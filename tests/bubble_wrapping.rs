@@ -160,7 +160,7 @@ fn compare_with_browser(sizing: Sizing) {
     let project = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
     for (path, expected) in oracle["sources"].as_object().unwrap() {
         let digest = Sha256::digest(std::fs::read(project.join(path)).unwrap());
-        assert_eq!(format!("{digest:x}"), expected.as_str().unwrap(), "{path}");
+        assert_eq!(hex::encode(digest), expected.as_str().unwrap(), "{path}");
     }
 
     let mut mismatches = Vec::new();

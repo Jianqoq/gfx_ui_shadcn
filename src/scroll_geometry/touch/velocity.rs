@@ -4,7 +4,7 @@ use smallvec::SmallVec;
 use std::time::Duration;
 
 #[derive(Default)]
-pub(crate) struct ContactVelocity(SmallVec<[(u32, VelocitySamples); 2]>);
+pub(crate) struct ContactVelocity(SmallVec<(u32, VelocitySamples), 2>);
 
 impl ContactVelocity {
     pub(crate) fn record(
@@ -70,7 +70,7 @@ impl ContactVelocity {
         if arrivals.peek().is_none() {
             return;
         }
-        let mut active: SmallVec<[TouchPoint; 2]> = points
+        let mut active: SmallVec<TouchPoint, 2> = points
             .iter()
             .filter(|point| was_active(point))
             .map(|point| TouchPoint {
@@ -100,7 +100,7 @@ impl ContactVelocity {
         if moves_before_change {
             // Include every preceding move in the opposition check. An up event
             // itself has no movement sample for the contact that left.
-            let contacts: SmallVec<[TouchPoint; 2]> = previous
+            let contacts: SmallVec<TouchPoint, 2> = previous
                 .iter()
                 .map(|old| {
                     points
@@ -148,7 +148,7 @@ impl ContactVelocity {
         if released.is_empty() || self.0.len() < 2 {
             return false;
         }
-        let velocities: SmallVec<[(u32, Vec2); 2]> = self
+        let velocities: SmallVec<(u32, Vec2), 2> = self
             .0
             .iter()
             .filter_map(|(id, samples)| Some((*id, samples.release(time)?)))

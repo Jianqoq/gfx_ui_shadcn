@@ -457,7 +457,7 @@ mod tests {
         let package = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
         for (path, expected) in fixture["sources"].as_object().unwrap() {
             let digest = Sha256::digest(std::fs::read(package.join(path)).unwrap());
-            assert_eq!(format!("{digest:x}"), expected.as_str().unwrap(), "{path}");
+            assert_eq!(hex::encode(digest), expected.as_str().unwrap(), "{path}");
         }
 
         let mut checked = 0;

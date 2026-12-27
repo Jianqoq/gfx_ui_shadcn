@@ -38,3 +38,19 @@ test('browser oracle inputs retain the exact bytes measured by their captures',a
  const stored=execFileSync('git',['hash-object','--stdin-paths'],{cwd:root,input,encoding:'utf8'});
  assert.equal(stored,raw,'Git filtering would change measured oracle inputs');
 });
+
+// Historical fixtures verify the captured bytes. A moved module must also fail
+// here before the next browser run tries to import it or record its digest.
+test('capture scripts can still read their Base UI modules', async () => {
+  const directory = new URL('reference/', root);
+  const modules = new Set();
+  for (const name of await fs.readdir(directory)) {
+    if (!name.endsWith('.mjs') || name.endsWith('.test.mjs')) continue;
+    const script = await fs.readFile(new URL(name, directory), 'utf8');
+    for (const [file] of script.matchAll(/node_modules\/@base-ui\/[\w./-]+\.m?js\b/g)) {
+      modules.add(file);
+    }
+  }
+  assert.ok(modules.size > 0);
+  for (const file of modules) await fs.access(new URL(file, directory));
+});

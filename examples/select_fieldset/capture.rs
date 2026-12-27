@@ -46,12 +46,9 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         }
         phases.push(json!({"op":op,"state":state,"trigger":{"x":b.x,"y":b.y,"width":b.width,"height":b.height},"semantics":{"disabled":trigger.disabled,"focusable":trigger.focusable}}));
     }
-    let reference_sha256 = format!(
-        "{:x}",
-        Sha256::digest(std::fs::read(
-            "tests/fixtures/select-fieldset-browser.json"
-        )?)
-    );
+    let reference_sha256 = hex::encode(Sha256::digest(std::fs::read(
+        "tests/fixtures/select-fieldset-browser.json",
+    )?));
     std::fs::write(
         format!("artifacts/native-select-fieldset-{style}-{mode}-{name}.json"),
         serde_json::to_string_pretty(

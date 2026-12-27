@@ -9,7 +9,7 @@
     "reference/marker.html": "1d7b681437c37cbe8058ae4506a5f3d6d2e989f4ccad0d4ab91f05f0bc82a366",
     "reference/marker.tsx": "0f51b08137b8fd6cd434bea1025a183aa97a5841e7b962ab81b2a203cb4aa883",
     "reference/capture-marker.mjs": "d3f37d723bbae9d96a744150ca3e845725733b8eb7e5000a64516182e3497944",
-    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "tests/fixtures/captured-npm/package-lock.json.txt": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "reference/generated/reference.css": "a88e07677b34416e98b84f85ae45bd8e88521b37c7518534eba1b59c378b4191",
     "reference/generated/nova/marker.tsx": "2ce79f487552ce49aed2af8151c23d1345cd7ca2df9954491749d0e95dfc77d5",
     "reference/generated/vega/marker.tsx": "2ce79f487552ce49aed2af8151c23d1345cd7ca2df9954491749d0e95dfc77d5",

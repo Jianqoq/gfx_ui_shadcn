@@ -106,7 +106,7 @@ pub(super) fn bind(
 
 struct Pan {
     dragging: bool,
-    contacts: SmallVec<[TouchPoint; 2]>,
+    contacts: SmallVec<TouchPoint, 2>,
     velocity: ContactVelocity,
 }
 
@@ -116,7 +116,7 @@ impl Pan {
         velocity.record_arrivals(time, &[], points, reported, false);
         Self {
             dragging: false,
-            contacts: SmallVec::from_slice(points),
+            contacts: SmallVec::from(points),
             velocity,
         }
     }
@@ -173,7 +173,7 @@ impl Pan {
 
     fn set_contacts(&mut self, points: &[TouchPoint]) {
         self.contacts.clear();
-        self.contacts.extend_from_slice(points);
+        self.contacts.extend_from_slice_copy(points);
     }
 
     fn release(self, time: Option<Duration>, released: &[u32]) -> Option<f64> {

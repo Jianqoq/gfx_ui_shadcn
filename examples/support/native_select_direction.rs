@@ -38,7 +38,7 @@ pub async fn capture(ui: &UiAutomation, direction: LayoutDirection) -> anyhow::R
         let state = read(ui).await?;
         let frame = format!("{prefix}-{phase}.png");
         ui.screenshot_full().await?.save(&frame)?;
-        let sha256 = format!("{:x}", Sha256::digest(std::fs::read(&frame)?));
+        let sha256 = hex::encode(Sha256::digest(std::fs::read(&frame)?));
         phases.push(json!({"phase":phase,"owner":state["wrapper"]["box"],
             "value":state["value"],"open":state["open"],"events":state["events"],"frame":frame,"sha256":sha256}));
     }
@@ -47,7 +47,7 @@ pub async fn capture(ui: &UiAutomation, direction: LayoutDirection) -> anyhow::R
         format!("{prefix}.json"),
         serde_json::to_vec_pretty(&json!({
             "style":style,"mode":mode,"direction":flow,"phases":phases,
-            "executable":format!("{:x}",Sha256::digest(executable))
+            "executable":hex::encode(Sha256::digest(executable))
         }))?,
     )?;
     Ok(())

@@ -151,7 +151,7 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
             case.style, case.mode
         ),
         serde_json::to_vec_pretty(&json!({
-            "executable": format!("{:x}", Sha256::digest(executable)),
+            "executable": hex::encode(Sha256::digest(executable)),
             "phases": phases,
         }))?,
     )?;

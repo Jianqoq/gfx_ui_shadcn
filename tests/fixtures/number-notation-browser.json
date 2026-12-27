@@ -2,10 +2,10 @@
   "browser": "156.0.8078.82",
   "source_only": true,
   "sources": {
-    "reference/node_modules/@base-ui/react/utils/formatNumber.mjs": "f2bd49a4d0e66b3a6038f5856ba7fa960622f51bcacccf8c385ac81e7f8835c1",
-    "reference/node_modules/@base-ui/react/utils/stringifyLocale.mjs": "913123747d16e4501a039056dc3e95fa728a92d34d0fdbb703eff04eb4ec90f7",
-    "reference/capture-number-notation.mjs": "6c5db3f3fa6888a71c265d1d53e24449f15ac20d63e2be3d131123e5f51d13c6",
-    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081"
+    "tests/fixtures/captured-npm/packages/@base-ui/react/utils/formatNumber.mjs.txt": "f2bd49a4d0e66b3a6038f5856ba7fa960622f51bcacccf8c385ac81e7f8835c1",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/utils/stringifyLocale.mjs.txt": "913123747d16e4501a039056dc3e95fa728a92d34d0fdbb703eff04eb4ec90f7",
+    "tests/fixtures/captured-npm/scripts/capture-number-notation.mjs.txt": "6c5db3f3fa6888a71c265d1d53e24449f15ac20d63e2be3d131123e5f51d13c6",
+    "tests/fixtures/captured-npm/package-lock.json.txt": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081"
   },
   "input_bits": [
     null,

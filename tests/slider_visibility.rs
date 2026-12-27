@@ -230,7 +230,7 @@ fn upstream_visibility_defect_is_preserved_as_independent_source_evidence() {
         let bytes =
             std::fs::read(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(path)).unwrap();
         assert_eq!(
-            format!("{:x}", Sha256::digest(bytes)),
+            hex::encode(Sha256::digest(bytes)),
             sha.as_str().unwrap(),
             "{path}"
         );
@@ -356,10 +356,7 @@ fn corrected_geometry_references_keep_original_oracles_and_finite_cache_lifetime
         assert_eq!(source["interventions"], repairs);
         for (path, sha) in source["sources"].as_object().unwrap() {
             assert_eq!(
-                format!(
-                    "{:x}",
-                    Sha256::digest(std::fs::read(root.join(path)).unwrap())
-                ),
+                hex::encode(Sha256::digest(std::fs::read(root.join(path)).unwrap())),
                 sha.as_str().unwrap(),
                 "{path}"
             );

@@ -155,7 +155,7 @@ pub async fn capture(ui: &UiAutomation, font: f32) -> anyhow::Result<()> {
             &json!({"style":style,"mode":mode,"font":font,"direction":direction,"horizontal":horizontal,
             "anchor":anchor, "popup":{"x":bounds.x,"y":bounds.y,"width":bounds.width,"height":bounds.height},
             "phases":phases,"drag_displacement":moved-initial,
-            "executable":format!("{:x}",Sha256::digest(executable))}),
+            "executable":hex::encode(Sha256::digest(executable))}),
         )?,
     )?;
     Ok(())

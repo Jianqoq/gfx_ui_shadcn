@@ -279,7 +279,7 @@ fn bubble_parts_follow_authored_layout_direction_and_keep_physical_reaction_inse
         let source =
             std::fs::read(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(filename)).unwrap();
         assert_eq!(
-            format!("{:x}", Sha256::digest(source)),
+            hex::encode(Sha256::digest(source)),
             sha256.as_str().unwrap(),
             "{filename}"
         );

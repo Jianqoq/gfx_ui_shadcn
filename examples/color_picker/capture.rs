@@ -209,7 +209,7 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
             "capture_completed":true,"capture_id":std::env::var("SHADCN_CAPTURE_ID").unwrap_or_default(),
             "style":style,"mode":mode,"phases":phases,"pictures":pictures,
             "area":{"x":area.x,"y":area.y,"width":area.width,"height":area.height},
-            "native_executable_sha256":format!("{:x}",Sha256::digest(std::fs::read(std::env::current_exe()?)?))
+            "native_executable_sha256":hex::encode(Sha256::digest(std::fs::read(std::env::current_exe()?)?))
         }))?,
     )?;
     Ok(())

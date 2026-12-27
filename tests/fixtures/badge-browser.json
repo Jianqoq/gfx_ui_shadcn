@@ -9,7 +9,7 @@
     "reference/badges.html": "3caf1864ea104dcb01b07a18433d14d746ac7dd9c31c70e270b3213c6e497edc",
     "reference/badges.tsx": "aa1516a30d425af848456fcf865cbaf87ea575c139dd34b36f853d168ca7a092",
     "reference/capture-badges.mjs": "d15646cd9776644c1ad6f551823f0de83ac1d536ddfd6913eaae1a4ac61557cb",
-    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "tests/fixtures/captured-npm/package-lock.json.txt": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "tests/fixtures/badge-literal-cases.json": "f775a4520aef2ae2bd3cf7e97563fbe7978c84f69bf63a3c5ca83263246cf326",
     "reference/generated/reference.css": "a88e07677b34416e98b84f85ae45bd8e88521b37c7518534eba1b59c378b4191",
     "reference/generated/nova/badge.tsx": "42e53341f35cf6dfa6ce8966aa22aa566bbd5b44e95a9a162bbd9804387933fa",

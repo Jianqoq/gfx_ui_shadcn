@@ -5,13 +5,13 @@
     "upstream/base/toggle-group.tsx": "2562e00c69ad2ad15e4ce9fdbcf4c9cc42223b7ce7340db0ad3d203f23177c21",
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
-    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "tests/fixtures/captured-npm/package-lock.json.txt": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/toggle-content.html": "5da2fe4556fb36d8caf6f96ad491a85e20528cf5ca07bbeb1078330ee1fcc7ab",
     "reference/toggle-content.tsx": "6bad3f8e41e890c774eb53be98a651f0eb03e2645dffe3a319bcc84c44b32575",
     "reference/capture-toggle-content.mjs": "493c071213c1f18766d9ae2ccf69c0cf98506d160667cdf7ba1eba5f14bb9874",
-    "reference/node_modules/@base-ui/react/toggle/Toggle.mjs": "005960ad7b87a6402229d8ace7ad96116495b848a3bfd6eb0aa2e28027d51fbb",
-    "reference/node_modules/@base-ui/react/toggle-group/ToggleGroup.mjs": "0586e4a72c772f54478f19ccf1bb5673d4e3cf81289f730ac02e86d3f190e91f"
+    "tests/fixtures/captured-npm/packages/@base-ui/react/toggle/Toggle.mjs.txt": "005960ad7b87a6402229d8ace7ad96116495b848a3bfd6eb0aa2e28027d51fbb",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/toggle-group/ToggleGroup.mjs.txt": "0586e4a72c772f54478f19ccf1bb5673d4e3cf81289f730ac02e86d3f190e91f"
   },
   "reports": [
     {

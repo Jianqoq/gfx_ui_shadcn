@@ -166,7 +166,7 @@ impl Registry {
             digest.update(contents);
             digest.update([0]);
         }
-        let revision = format!("{:x}", digest.finalize());
+        let revision = hex::encode(digest.finalize());
         Ok(Self {
             components: manifest.components,
             modules,

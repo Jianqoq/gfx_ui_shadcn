@@ -87,10 +87,9 @@ async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     ui.screenshot_full()
         .await?
         .save(format!("artifacts/native-items-{style}-{mode}-{name}.png"))?;
-    let reference_sha256 = format!(
-        "{:x}",
-        Sha256::digest(include_bytes!("../../tests/fixtures/items-browser.json"))
-    );
+    let reference_sha256 = hex::encode(Sha256::digest(include_bytes!(
+        "../../tests/fixtures/items-browser.json"
+    )));
     std::fs::write(
         format!("artifacts/native-items-{style}-{mode}-{name}.json"),
         serde_json::to_string_pretty(

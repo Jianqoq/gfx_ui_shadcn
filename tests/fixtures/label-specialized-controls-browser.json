@@ -7,7 +7,7 @@
     "upstream/base/slider.tsx": "0255828e9c4477580d1428ae633f322434d2d652939272720d6980736465d712",
     "upstream/base/input-otp.tsx": "8f540b9de861859602b3fbfffa5af76045877498aad5401aa4d1e8d94e1f8922",
     "reference/label-specialized-controls.tsx": "15e2ea86d41775312030e9a88f5315c34a7ec8ddcf4760187d76ca46b442374c",
-    "reference/input-otp-deps/package-lock.json": "66ae88f69c7a5a6633b5d5f7fa70ae6b161a003e1663bb952d1163a43c30887e"
+    "tests/fixtures/captured-npm/input-otp-deps/package-lock.json.txt": "66ae88f69c7a5a6633b5d5f7fa70ae6b161a003e1663bb952d1163a43c30887e"
   },
   "reports": [
     {

@@ -2,9 +2,9 @@
   "browser": "158.0.8127.108",
   "sources": {
     "upstream/base/select.tsx": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110",
-    "reference/node_modules/@base-ui/react/internals/resolveValueLabel.mjs": "2bb4b52522246809ec97a073b5282bd04d6b237321fbb91bb2d9f223a8a324bc",
-    "reference/node_modules/@base-ui/react/select/root/SelectRoot.mjs": "429df16cc1e048dd6192c41abc0fb09623d376a02a0d92ef48fea08d2370a37d",
-    "reference/node_modules/@base-ui/react/select/value/SelectValue.mjs": "c445ce579265c15b1082fd54428649c3d64aa8246d22652d1b3bce9d7deef096",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/internals/resolveValueLabel.mjs.txt": "2bb4b52522246809ec97a073b5282bd04d6b237321fbb91bb2d9f223a8a324bc",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/select/root/SelectRoot.mjs.txt": "429df16cc1e048dd6192c41abc0fb09623d376a02a0d92ef48fea08d2370a37d",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/select/value/SelectValue.mjs.txt": "c445ce579265c15b1082fd54428649c3d64aa8246d22652d1b3bce9d7deef096",
     "reference/select-declared-items.html": "d6005e2b0ac6994787c7d40fdde2ec33c96ed3d148c8ecf53867957d11044434",
     "reference/select-declared-items.tsx": "24c82625844b10ee06c2e985c8302ddb3662160079303d3860a4550e6cda8273",
     "reference/capture-select-declared-items.mjs": "7d51ca07b3b621113c72a35aff0ad176c0226cbad5fc1e1fbfb0a388610e776f"

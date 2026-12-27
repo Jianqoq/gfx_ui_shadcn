@@ -46,7 +46,7 @@ async fn record(
     let direction = super::direction();
     let frame = format!("artifacts/native-combobox-chips-{style}-{mode}-{direction}-{name}.png");
     ui.screenshot_full().await?.save(&frame)?;
-    let frame_sha256 = format!("{:x}", Sha256::digest(std::fs::read(&frame)?));
+    let frame_sha256 = hex::encode(Sha256::digest(std::fs::read(&frame)?));
     phases.push(
         serde_json::json!({"op":name,"state":state,"frame":frame,"frame_sha256":frame_sha256}),
     );
@@ -112,7 +112,7 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     std::fs::write(
         format!("artifacts/native-combobox-chips-{style}-{mode}-{direction}.json"),
         serde_json::to_string_pretty(
-            &serde_json::json!({"style":style,"mode":mode,"direction":direction,"phases":phases,"reduced_motion":true,"full_component_parity":false,"reference_sha256":format!("{:x}",Sha256::digest(std::fs::read("tests/fixtures/combobox-chips-browser.json")?))}),
+            &serde_json::json!({"style":style,"mode":mode,"direction":direction,"phases":phases,"reduced_motion":true,"full_component_parity":false,"reference_sha256":hex::encode(Sha256::digest(std::fs::read("tests/fixtures/combobox-chips-browser.json")?))}),
         )?,
     )?;
     Ok(())

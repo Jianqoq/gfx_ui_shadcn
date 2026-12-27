@@ -7,7 +7,7 @@
     "reference/items.tsx": "077a06200c44317fd9b13709c12843ffb42892110bbb11597db5ad1ec283f3bf",
     "reference/capture-item-direction.mjs": "2156821c4df4d593f4d59cfba3c5134ad39cc2c1c9f31317493b94a83441a836",
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
-    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "tests/fixtures/captured-npm/package-lock.json.txt": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "tests/fixtures/item-cases.json": "64f1086cdcd9290c7c109dab34d7c4f69e3e77e6882c1327d3db730b953c088f",
     "reference/item-direction.html": "cdb956a0399083edc75965283e5f147bb5c43734696d947e11378f66326ce5e0",
     "reference/item-direction.tsx": "cbb5a69db104ffeb2deb758d014751140b430081067cf89ad7ccbbcee8411671",

@@ -151,10 +151,7 @@ fn native_label_declarations_match_all_source_programmatic_ranges() {
             include_bytes!("../upstream/base/field.tsx").as_slice(),
         ),
     ] {
-        assert_eq!(
-            source["sources"][path],
-            format!("{:x}", Sha256::digest(bytes))
-        );
+        assert_eq!(source["sources"][path], hex::encode(Sha256::digest(bytes)));
     }
     let reports = source["reports"].as_array().unwrap();
     assert_eq!(reports.len(), 4);

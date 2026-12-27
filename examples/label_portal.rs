@@ -360,7 +360,7 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     std::fs::write(
         format!("artifacts/native-label-portal-{style}-{mode}.json"),
         serde_json::to_string_pretty(&json!({"style":style,"mode":mode,"phases":phases,
-            "reference_sha256":format!("{:x}",Sha256::digest(include_bytes!("../tests/fixtures/label-portal-browser.json")))}))?,
+            "reference_sha256":hex::encode(Sha256::digest(include_bytes!("../tests/fixtures/label-portal-browser.json")))}))?,
     )?;
     Ok(())
 }

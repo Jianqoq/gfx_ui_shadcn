@@ -6,7 +6,7 @@
     "reference/button-form.html": "c0d7aba08a108ac8e860acc983482838ac69bad27eb4c70886965d01a5f881b2",
     "reference/button-form.tsx": "18ee08d84e43a959fac9097915bc32b94b4f3c2b7216f3d37a657690ade25441",
     "reference/capture-button-form.mjs": "3baf73a7f1fa41678d6a3bc4c1b6c1770754f8a1ba3eda5a85bf0fbcb978f0dd",
-    "reference/node_modules/@base-ui/react/internals/use-button/useButton.mjs": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533"
+    "tests/fixtures/captured-npm/packages/@base-ui/react/internals/use-button/useButton.mjs.txt": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533"
   },
   "phases": {
     "ordinary": {

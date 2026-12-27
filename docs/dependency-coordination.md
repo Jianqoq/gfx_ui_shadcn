@@ -9,6 +9,24 @@ On publication, send exact revisions, material API/behavior changes, Release val
 remaining limitations. The App reports its accepted pair and integration results back. Preserve
 this agreement during handoff; messaging another destination needs the user's authorization.
 
+## Renderer and capture dependencies
+
+Keep the SDK and Tileink pins aligned with the same usvg, Cosmic Text and Windows
+types. Taffy 0.17 clips unreachable overflow. A reversed scrollport can have a
+negative left edge even when its right edge fits. ScrollArea uses the reachable
+range on each axis for both rail sizing and focus reveal.
+
+The seven existing layout comparisons marked as ignored still fail when run
+explicitly with Taffy 0.17.0. Bubble, Message and Item differ in the available
+width for fit-content descendants. Button Group with Input Group and the two
+Input Group sizing cases still differ in intrinsic track width or height.
+Keep the browser measurements as the expected results. To retest these
+differences on Windows, run `cargo test --release --features dx12 --test bubble_wrapping --test message --test items --test button_group_input_group --test input_group_sizing -- --ignored`.
+
+The npm reference workspace tracks current tools. Measurements from the previous
+installation retain their original inputs under [captured-npm](../tests/fixtures/captured-npm/README.md).
+Updating paths in capture metadata does not change the previously measured values.
+
 ## SDK source migration
 
 The component library and source installer select the same gfx_ui and macros
@@ -16,8 +34,8 @@ revision from https://github.com/Jianqoq/gfx-ui.git. See Cargo.toml for the exac
 pin. The previous renderer URL pointed to an archived repository. URL-only
 replacement failed on both Windows backends because the initial SDK snapshot
 lacked native text, event, layout, accessibility and motion support.
-The SDK now supplies those features. Tileink remains pinned at
-93529ce449650ab7dbabadc959e105e1c4f16f93. Applications with a direct gfx_ui
+The SDK now supplies those features. Tileink is pinned at
+3961018c780eea9715eb18e1474a0895a5560b5c. Applications with a direct gfx_ui
 dependency should use the exact same Git URL and revision to share Rust types.
 A successful component build does not establish acceptance in an application.
 

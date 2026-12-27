@@ -6,16 +6,16 @@
     "upstream/base/button.tsx": "74f982d7ad7a764e3c95a519fc063a671e66ad758ea31dc89d747838e20c2487",
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
-    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "tests/fixtures/captured-npm/package-lock.json.txt": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/toggle-group-toolbar.html": "354cf2447b50fa5ffa1929a257d20a49faaf5df88c0ab5e3b5e5345fb4a52e92",
     "reference/toggle-group-toolbar.tsx": "1e6d045f048ba81d47613c0a7a6a1b5c8e6e56f3c8a65464f7318e5d697cfbe7",
     "reference/capture-toggle-group-toolbar.mjs": "604f87cadd2028e8a94ef07534b5e0333d10e015fbf5c6c903b04b257332c6a8",
-    "reference/node_modules/@base-ui/react/toolbar/root/ToolbarRoot.mjs": "e3cd9b4781604cf6b6b8cedc52a1ef25ec8fc80997ef4fadebccc6f47a09b1c8",
-    "reference/node_modules/@base-ui/react/toolbar/group/ToolbarGroup.mjs": "1e94c5608e4601001f9ac0d4cf2de238eb6074fe025c40bf81534c731ee4d03b",
-    "reference/node_modules/@base-ui/react/toolbar/button/ToolbarButton.mjs": "5bf5e5617ed4ff9915ef70696d3ff401150a45142429cfbad7792f1939bd2620",
-    "reference/node_modules/@base-ui/react/toggle/Toggle.mjs": "005960ad7b87a6402229d8ace7ad96116495b848a3bfd6eb0aa2e28027d51fbb",
-    "reference/node_modules/@base-ui/react/toggle-group/ToggleGroup.mjs": "0586e4a72c772f54478f19ccf1bb5673d4e3cf81289f730ac02e86d3f190e91f"
+    "tests/fixtures/captured-npm/packages/@base-ui/react/toolbar/root/ToolbarRoot.mjs.txt": "e3cd9b4781604cf6b6b8cedc52a1ef25ec8fc80997ef4fadebccc6f47a09b1c8",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/toolbar/group/ToolbarGroup.mjs.txt": "1e94c5608e4601001f9ac0d4cf2de238eb6074fe025c40bf81534c731ee4d03b",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/toolbar/button/ToolbarButton.mjs.txt": "5bf5e5617ed4ff9915ef70696d3ff401150a45142429cfbad7792f1939bd2620",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/toggle/Toggle.mjs.txt": "005960ad7b87a6402229d8ace7ad96116495b848a3bfd6eb0aa2e28027d51fbb",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/toggle-group/ToggleGroup.mjs.txt": "0586e4a72c772f54478f19ccf1bb5673d4e3cf81289f730ac02e86d3f190e91f"
   },
   "reports": [
     {

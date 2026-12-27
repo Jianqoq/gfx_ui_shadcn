@@ -13,7 +13,7 @@
     "reference/portal-fieldset.html": "1c0eb82ad03872798b155a0af81aedea9592b2860e71bb9311e059c1933298ee",
     "reference/portal-fieldset.tsx": "ad58e0c9a968fce4f7593540ee41efc8478931bb0483959d35777aa1dd2adb4f",
     "reference/capture-portal-fieldset.mjs": "689e0ae9ef7e46a775b9f3538f5f35f72a2f5ad4be03735a6e2299efbd580c23",
-    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081"
+    "tests/fixtures/captured-npm/package-lock.json.txt": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081"
   },
   "reports": [
     {

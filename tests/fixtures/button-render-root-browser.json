@@ -7,10 +7,10 @@
     "reference/button-render-root.html": "d5e3bb4b1267ca6b453367ebf9c039138081be6621fba54bc8512b4f94274458",
     "reference/button-render-root.tsx": "e9cea2a4205f9bdc4291bb6f13cf9344b8f6613cfb239a96fe151976b9968fc0",
     "reference/capture-button-render-root.mjs": "02953b90d50d13e7e7c8d18c61e1f4034bd93f4edffbad185867e710d6c78d08",
-    "reference/node_modules/@base-ui/react/button/Button.mjs": "0591334d51fe9594fa254ca26b3671658ad1864671201bccd51bc54cb52e302a",
-    "reference/node_modules/@base-ui/react/internals/useRenderElement.mjs": "ee1c011a03d9e936aaf2e0b14362d3a16c789d71840da0dc9f30543f877c7e1c",
-    "reference/node_modules/@base-ui/react/internals/use-button/useButton.mjs": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533",
-    "reference/node_modules/@base-ui/react/merge-props/mergeProps.mjs": "aaf724d170a81782264b4ecbe174c99f0b3be4ec4da5f4727e8fa42250e07209"
+    "tests/fixtures/captured-npm/packages/@base-ui/react/button/Button.mjs.txt": "0591334d51fe9594fa254ca26b3671658ad1864671201bccd51bc54cb52e302a",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/internals/useRenderElement.mjs.txt": "ee1c011a03d9e936aaf2e0b14362d3a16c789d71840da0dc9f30543f877c7e1c",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/internals/use-button/useButton.mjs.txt": "fff15e9f3c33d46c3754b5c6ba23e424bae3ffc595cbd577478f46b246a03533",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/merge-props/mergeProps.mjs.txt": "aaf724d170a81782264b4ecbe174c99f0b3be4ec4da5f4727e8fa42250e07209"
   },
   "scenarios": [
     {

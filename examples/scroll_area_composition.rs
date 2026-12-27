@@ -369,7 +369,7 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     std::fs::write(
         format!("{prefix}.json"),
         serde_json::to_string_pretty(
-            &json!({"style":style,"mode":mode,"scene":format!("composition-{scene}"),"phases":phases,"capture_completed":true,"reference_sha256":format!("{:x}",Sha256::digest(std::fs::read("tests/fixtures/scroll-area-composition-browser.json")?)),"full_component_parity":false}),
+            &json!({"style":style,"mode":mode,"scene":format!("composition-{scene}"),"phases":phases,"capture_completed":true,"reference_sha256":hex::encode(Sha256::digest(std::fs::read("tests/fixtures/scroll-area-composition-browser.json")?)),"full_component_parity":false}),
         )?,
     )?;
     Ok(())

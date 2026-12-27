@@ -19,10 +19,7 @@ fn marker_reference_keeps_all_styles_variants_edge_compositions_and_hash_verifie
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
     for (file, hash) in source["sources"].as_object().unwrap() {
         assert_eq!(
-            format!(
-                "{:x}",
-                Sha256::digest(std::fs::read(root.join(file)).unwrap())
-            ),
+            hex::encode(Sha256::digest(std::fs::read(root.join(file)).unwrap())),
             hash.as_str().unwrap(),
             "{file}"
         );

@@ -71,10 +71,9 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         }
         phases.push(json!({"op":op,"state":state,"roots":roots}));
     }
-    let reference_sha256 = format!(
-        "{:x}",
-        Sha256::digest(std::fs::read("tests/fixtures/radio-fieldset-browser.json")?)
-    );
+    let reference_sha256 = hex::encode(Sha256::digest(std::fs::read(
+        "tests/fixtures/radio-fieldset-browser.json",
+    )?));
     std::fs::write(
         format!("artifacts/native-radio-fieldset-{style}-{mode}-{name}.json"),
         serde_json::to_string_pretty(

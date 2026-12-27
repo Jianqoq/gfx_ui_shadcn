@@ -97,7 +97,7 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
         serde_json::to_string_pretty(&json!({"style":style,"mode":mode,"phases":phases,
          "native_declared_name":declared_name,"capture_completed":true,
          "wrapped_input_box":wrapped_input_box,
-         "reference_sha256":format!("{:x}",Sha256::digest(include_bytes!("../../tests/fixtures/label-multiple-browser.json")))
+         "reference_sha256":hex::encode(Sha256::digest(include_bytes!("../../tests/fixtures/label-multiple-browser.json")))
         }))?,
     )?;
     println!(

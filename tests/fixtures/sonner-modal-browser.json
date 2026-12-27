@@ -4,10 +4,10 @@
     "reference/capture-sonner-modal.mjs": "40810a8cf0b03ff46fe41ebeafdaeaea91d996584bd6aedf2a36286baca641a6",
     "reference/sonner-modal.tsx": "abb8d13c0223b5387b84d3cc4525b5eddb62935f8482dac43317a12974c56b53",
     "reference/sonner-modal.html": "d861fd4bf6c17515e98629ae2b10fb38c7b60901cdd5bd9e1047da95404654a8",
-    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
-    "reference/sonner-deps/package-lock.json": "1d69ee7c75795bbb06a5125a9960e359803ca31cdf927209a4f5cef73aaa6200",
+    "tests/fixtures/captured-npm/package-lock.json.txt": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "tests/fixtures/captured-npm/sonner-deps/package-lock.json.txt": "1d69ee7c75795bbb06a5125a9960e359803ca31cdf927209a4f5cef73aaa6200",
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
-    "reference/vite.config.mjs": "f2d9fc04bc385b3c153c74101ef18bcc71865b7c551c5bd2d92c5594ae2893f5",
+    "tests/fixtures/captured-npm/scripts/vite.config.mjs.txt": "f2d9fc04bc385b3c153c74101ef18bcc71865b7c551c5bd2d92c5594ae2893f5",
     "reference/registry-base.mjs": "511aae725ef53697bb12659698490014fc0907c0eddb22a7e46370b5977e1965",
     "reference/cn.ts": "64fc84c1be627f0d586fb4ba64d824a1604f44282381f5bae68cdf86e10bb6ec",
     "reference/icons.tsx": "f13b61265680e8fd916b30b6408bebcc1086ae21236b062c27b348a28fc0c839",
@@ -22,9 +22,9 @@
     "upstream/build/shadcn-tailwind-4.23.0.css": "4c371f7a1ff5d219ae2f7ff28bd256b4346fd546fe46fbae22092e57db2f0fae",
     "upstream/themes.ts": "60cb5ed25f7b39d9973e2280f476dd2119a4268317f45bd7ee3cac7883db8ea0",
     "assets/Inter.ttf": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
-    "reference/sonner-deps/node_modules/sonner/dist/index.mjs": "52ab3b764c74a6e857e0be733326316046b29797ca67d0382e669e9a42c653f3",
-    "reference/sonner-deps/node_modules/sonner/dist/styles.css": "2d154c2ef1dc5ff05588eed4fabdf50d05f549a8147dd134d149a966dc6717a4",
-    "reference/node_modules/@base-ui/react/package.json": "20cecb1f4eb5dd608eb62955486adc0bae6e219394ea0e04ff2b7c349e99eed0"
+    "tests/fixtures/captured-npm/sonner-deps/packages/sonner/dist/index.mjs.txt": "52ab3b764c74a6e857e0be733326316046b29797ca67d0382e669e9a42c653f3",
+    "tests/fixtures/captured-npm/sonner-deps/packages/sonner/dist/styles.css.txt": "2d154c2ef1dc5ff05588eed4fabdf50d05f549a8147dd134d149a966dc6717a4",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/package.json.txt": "20cecb1f4eb5dd608eb62955486adc0bae6e219394ea0e04ff2b7c349e99eed0"
   },
   "cases": [
     {

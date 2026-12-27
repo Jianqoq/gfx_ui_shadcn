@@ -8,8 +8,8 @@
     "upstream/base/textarea.tsx": "8f527c89dec40a9b372376dc93d2ebb149bfd82f209856d110ead1aabec19c6a",
     "reference/generated/nova/input.tsx": "2f29eb0211cc678a40e08f5ec02dd4c5c94e539f46345d80c14ab791390d9fc9",
     "reference/generated/nova/textarea.tsx": "24346d4aaa1af92b8137925fedd47f498fcca2b13c2f7f20828d8118148c3923",
-    "reference/node_modules/@base-ui/react/input/Input.mjs": "510430464202869e25189142ed992d31b1d85bcc50415b212ea024d30fdff5d6",
-    "reference/node_modules/@base-ui/react/field/control/FieldControl.mjs": "d56bb916a2b0f2d411e4ef6fdf665efcf9868a07209b9d321ddc4457ebf22813"
+    "tests/fixtures/captured-npm/packages/@base-ui/react/input/Input.mjs.txt": "510430464202869e25189142ed992d31b1d85bcc50415b212ea024d30fdff5d6",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/field/control/FieldControl.mjs.txt": "d56bb916a2b0f2d411e4ef6fdf665efcf9868a07209b9d321ddc4457ebf22813"
   },
   "reports": [
     {

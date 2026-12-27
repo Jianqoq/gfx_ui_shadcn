@@ -107,7 +107,7 @@ pub async fn capture(ui: &UiAutomation, edge: &str) -> anyhow::Result<()> {
         serde_json::to_vec_pretty(&json!({"style":style,"mode":mode,"edge":edge,
             "anchor":anchor,"popup":popup_bounds,"phases":phases,
             "pointer":{"hover":hover,"accepted":chosen},
-            "executable":format!("{:x}",Sha256::digest(executable))}))?,
+            "executable":hex::encode(Sha256::digest(executable))}))?,
     )?;
     Ok(())
 }

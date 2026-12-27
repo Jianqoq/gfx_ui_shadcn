@@ -210,7 +210,7 @@ fn actual_listbox_rows_follow_browser_keyboard_and_property_reveal() {
     ] {
         assert_eq!(
             oracle[key],
-            format!("{:x}", Sha256::digest(bytes.as_bytes())),
+            hex::encode(Sha256::digest(bytes.as_bytes())),
             "stale scrolling oracle {key}"
         );
     }

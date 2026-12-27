@@ -495,7 +495,7 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     std::fs::write(
         format!("artifacts/native-label-sidebar-{style}-{mode}.json"),
         serde_json::to_string_pretty(&json!({"style":style,"mode":mode,"phases":phases,
-            "reference_sha256":format!("{:x}",Sha256::digest(&bytes))}))?,
+            "reference_sha256":hex::encode(Sha256::digest(&bytes))}))?,
     )?;
     for (actual, expected) in phases.iter().zip(profile["phases"].as_array().unwrap()) {
         anyhow::ensure!(actual == expected, "actual {actual}, expected {expected}");

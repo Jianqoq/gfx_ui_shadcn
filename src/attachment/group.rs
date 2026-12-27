@@ -301,7 +301,7 @@ fn after(v: &mut AttachmentGroup, ctx: &mut SceneCtx) -> gfx_ui::errors::Result<
         &inline,
         &mut v.overflow_stack,
     )?;
-    let layout_end = content_start + content.scrollable_overflow_rect.right;
+    let layout_end = content_start + content.scrollable_overflow_rect.right();
     v.measured.direction = direction;
     v.measured.maximum = (layout_end.max(visual_end) + end_padding - scrollport).max(0.);
     v.measured.areas.clear();

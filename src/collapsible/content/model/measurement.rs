@@ -25,7 +25,7 @@ impl Measurement {
         // retained body in panel coordinates, so the current viewport cannot cap the next target.
         let height = content_reach(tree, layout, body_id)?.height;
         let width = (layout.size.width - layout.border.left - layout.border.right)
-            .max(layout.scrollable_overflow_rect.right - layout.border.left)
+            .max(layout.scrollable_overflow_rect.right() - layout.border.left)
             .max(0.0);
         // The animated width resolves toward the authored open box. Overflow belongs in
         // the scroll measurement but must not expand that box and snap back at completion.
@@ -80,14 +80,14 @@ impl Measurement {
             - layout.border.left
             - layout.border.right
             - layout.scrollbar_size.width)
-            .max(layout.scrollable_overflow_rect.right - layout.border.left)
+            .max(layout.scrollable_overflow_rect.right() - layout.border.left)
             .max(reach.width)
             .max(0.0);
         let height = (layout.size.height
             - layout.border.top
             - layout.border.bottom
             - layout.scrollbar_size.height)
-            .max(layout.scrollable_overflow_rect.bottom - layout.border.top)
+            .max(layout.scrollable_overflow_rect.bottom() - layout.border.top)
             .max(reach.height)
             .max(0.0);
         anyhow::ensure!(
@@ -109,9 +109,10 @@ fn content_reach(
         let body = body.layout();
         (
             origin.x
-                + (body.size.width + body.margin.right).max(body.scrollable_overflow_rect.right),
+                + (body.size.width + body.margin.right).max(body.scrollable_overflow_rect.right()),
             origin.y
-                + (body.size.height + body.margin.bottom).max(body.scrollable_overflow_rect.bottom),
+                + (body.size.height + body.margin.bottom)
+                    .max(body.scrollable_overflow_rect.bottom()),
         )
     } else {
         (0.0, 0.0)

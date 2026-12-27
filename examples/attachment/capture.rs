@@ -296,7 +296,7 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
             ui.wait_until_idle(Duration::from_secs(3)).await?;
             let frame = format!("artifacts/native-attachment-idle-{style}-{mode}.png");
             ui.screenshot_full().await?.save(&frame)?;
-            let hash = format!("{:x}", Sha256::digest(std::fs::read(&frame)?));
+            let hash = hex::encode(Sha256::digest(std::fs::read(&frame)?));
             state_frames.insert(name.into(), json!({"frame": frame, "sha256": hash}));
         }
     }
@@ -333,7 +333,7 @@ pub async fn run(ui: UiAutomation) -> anyhow::Result<()> {
     std::fs::write(
         format!("artifacts/native-attachment-{style}-{mode}.json"),
         serde_json::to_string_pretty(
-            &json!({"style":style,"mode":mode,"phases":phases,"stateFrames":state_frames,"frame":frame,"wheelOffsets":wheel_offsets,"keyboardOffsets":keyboard_offsets,"capture_completed":true,"reference_sha256":format!("{:x}",Sha256::digest(std::fs::read("tests/fixtures/attachment-browser.json")?)),"full_component_parity":false}),
+            &json!({"style":style,"mode":mode,"phases":phases,"stateFrames":state_frames,"frame":frame,"wheelOffsets":wheel_offsets,"keyboardOffsets":keyboard_offsets,"capture_completed":true,"reference_sha256":hex::encode(Sha256::digest(std::fs::read("tests/fixtures/attachment-browser.json")?)),"full_component_parity":false}),
         )?,
     )?;
     Ok(())

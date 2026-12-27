@@ -407,7 +407,7 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     std::fs::write(
         format!("artifacts/native-message-actions-{style}-{mode}.json"),
         serde_json::to_vec_pretty(&json!({"style":style,"mode":mode,"phases":phases,
-            "executable":format!("{:x}", Sha256::digest(executable))}))?,
+            "executable":hex::encode(Sha256::digest(executable))}))?,
     )?;
     Ok(())
 }

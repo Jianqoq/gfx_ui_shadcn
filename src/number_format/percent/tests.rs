@@ -153,10 +153,7 @@ fn percent_oracles_and_generated_policies_keep_their_pinned_inputs() {
     let browser = source();
     for (path, expected) in browser["sources"].as_object().unwrap() {
         assert_eq!(
-            format!(
-                "{:x}",
-                Sha256::digest(std::fs::read(root.join(path)).unwrap())
-            ),
+            hex::encode(Sha256::digest(std::fs::read(root.join(path)).unwrap())),
             expected.as_str().unwrap(),
             "{path}"
         );
@@ -169,10 +166,7 @@ fn percent_oracles_and_generated_policies_keep_their_pinned_inputs() {
         ("generated_sha256", "src/number_format/percent_data.rs"),
     ] {
         assert_eq!(
-            format!(
-                "{:x}",
-                Sha256::digest(std::fs::read(root.join(path)).unwrap())
-            ),
+            hex::encode(Sha256::digest(std::fs::read(root.join(path)).unwrap())),
             metadata[key].as_str().unwrap(),
             "{path}"
         );

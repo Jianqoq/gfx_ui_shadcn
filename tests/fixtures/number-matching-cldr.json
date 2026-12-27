@@ -2,7 +2,7 @@
   "cldr_commit": "96e54b273d2da4ec6fbad350ba19ff23fa24a588",
   "source_archive_sha256": "b40d8a6dc156a1538cf217184d399756f70727cea02ca9a9a99761df353c9156",
   "numbers_integrity": "sha512-8Ww1u18Sbl7h8UA1tJ7pKFuzV4wKLYHk20wRJE8wewNKS0Ex83DoYawoIrLfzTGWjUt41rjrBRJv9TC3THiznA==",
-  "browser_sha256": "a3d89566e730a117e991612f1a35d5067d53ab20e28203d75cf7e26e5baf05cc",
+  "browser_sha256": "371fce681c85128e9805b173feebf92b1b95a17b466d08295f538ac1f6826bcd",
   "sources": {
     "tools/generate_cldr_matching.py": "435f41b5dadc696df2fd23323660925555853dd0f7338cd8f73aed89eb935a6d",
     "tools/cldr_oracle.py": "6e369d653281c7300d2b0bef058e6a082259cf7e106c9b35be98ce36d195a604",

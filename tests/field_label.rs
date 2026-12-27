@@ -125,7 +125,7 @@ fn official_field_label_coverage_and_source_hashes_are_complete() {
         let bytes =
             std::fs::read(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(path)).unwrap();
         assert_eq!(
-            format!("{:x}", Sha256::digest(bytes)),
+            hex::encode(Sha256::digest(bytes)),
             hash.as_str().unwrap(),
             "{path}"
         );

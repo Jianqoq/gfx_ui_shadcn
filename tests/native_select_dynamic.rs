@@ -53,7 +53,7 @@ fn oracle() -> Value {
     ] {
         assert_eq!(
             result[key],
-            format!("{:x}", Sha256::digest(source.as_bytes())),
+            hex::encode(Sha256::digest(source.as_bytes())),
             "stale dynamic browser evidence: {key}"
         );
     }

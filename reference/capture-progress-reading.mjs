@@ -42,7 +42,7 @@ try {
   "reference/node_modules/@base-ui/react/progress/root/ProgressRoot.js",
   "reference/node_modules/@base-ui/react/progress/indicator/ProgressIndicator.js",
   "reference/node_modules/@base-ui/react/progress/value/ProgressValue.js",
-  "reference/node_modules/@base-ui/react/utils/formatNumber.js",
+  "reference/node_modules/@base-ui/utils/formatNumber.js",
   "reference/node_modules/@base-ui/react/utils/valueToPercent.js",
   "tests/fixtures/progress-reading-cases.json","reference/progress-reading.tsx","reference/capture-progress-reading.mjs","assets/Inter.ttf"];
  const sources=Object.fromEntries(await Promise.all(paths.map(async relative=>[relative,createHash("sha256").update(await fs.readFile(path.join(root,"..",relative))).digest("hex")])));

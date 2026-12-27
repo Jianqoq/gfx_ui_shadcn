@@ -115,12 +115,9 @@ fn focusing_clipped_links_matches_the_browser_and_reuses_prepared_glyphs() {
     .unwrap();
     assert_eq!(
         expected["case_sha256"].as_str().unwrap(),
-        format!(
-            "{:x}",
-            Sha256::digest(include_bytes!(
-                "../../../../tests/fixtures/inline-description-cases.json"
-            ))
-        )
+        hex::encode(Sha256::digest(include_bytes!(
+            "../../../../tests/fixtures/inline-description-cases.json"
+        )))
     );
     let mut failures = Vec::new();
     for case in expected["reports"]
@@ -243,12 +240,9 @@ fn programmatic_focus_without_a_keyboard_affordance_reveals_the_same_prepared_so
     .unwrap();
     assert_eq!(
         oracle["case_sha256"].as_str().unwrap(),
-        format!(
-            "{:x}",
-            Sha256::digest(include_bytes!(
-                "../../../../tests/fixtures/inline-description-cases.json"
-            ))
-        )
+        hex::encode(Sha256::digest(include_bytes!(
+            "../../../../tests/fixtures/inline-description-cases.json"
+        )))
     );
     for observation in oracle["reports"].as_array().unwrap().iter().filter(|r| {
         r["style"] == "nova" && r["mode"] == "light" && r["action"] == "programmatic-hidden"

@@ -219,7 +219,7 @@ fn native_control_fixture_has_all_source_states_and_hash_verified_sources() {
         let bytes =
             std::fs::read(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(path)).unwrap();
         assert_eq!(
-            format!("{:x}", Sha256::digest(bytes)),
+            hex::encode(Sha256::digest(bytes)),
             expected.as_str().unwrap(),
             "{path}"
         );

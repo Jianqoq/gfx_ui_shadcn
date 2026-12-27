@@ -305,7 +305,7 @@ fn main() -> anyhow::Result<()> {
         "../tests/fixtures/kbd-input-group-browser.json"
     ))?;
     for (file, digest) in reference["sources"].as_object().unwrap() {
-        let current = format!("{:x}", Sha256::digest(std::fs::read(file)?));
+        let current = hex::encode(Sha256::digest(std::fs::read(file)?));
         anyhow::ensure!(digest == &current, "Browser capture source changed: {file}");
     }
     let profile = reference["profiles"]

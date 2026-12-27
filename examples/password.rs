@@ -344,9 +344,9 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
         serde_json::to_vec_pretty(&json!({
             "capture_completed":true,"capture_id":std::env::var("SHADCN_CAPTURE_ID").unwrap_or_else(|_|"manual-run".into()),"full_component_parity":false,"style":style,"mode":mode,"name":name,
             "arrows":arrows,"phases":phases,"hits":hits,"extensions":extensions,"picture":picture,
-            "reference_sha256":format!("{:x}",Sha256::digest(include_bytes!("../tests/fixtures/password-browser.json"))),
-            "optical_none_reference_sha256":format!("{:x}",Sha256::digest(include_bytes!("../tests/fixtures/password-browser-optical-none.json"))),
-            "native_executable_sha256":format!("{:x}",Sha256::digest(std::fs::read(std::env::current_exe()?)?)),
+            "reference_sha256":hex::encode(Sha256::digest(include_bytes!("../tests/fixtures/password-browser.json"))),
+            "optical_none_reference_sha256":hex::encode(Sha256::digest(include_bytes!("../tests/fixtures/password-browser-optical-none.json"))),
+            "native_executable_sha256":hex::encode(Sha256::digest(std::fs::read(std::env::current_exe()?)?)),
         }))?,
     )?;
     Ok(())

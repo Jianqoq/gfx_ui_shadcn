@@ -2,12 +2,12 @@
   "browser": "158.0.8127.108",
   "sources": {
     "upstream/base/select.tsx": "6348d30035b68867d5efffe9b0b1611718226bef9fdeef9554349d6b98252110",
-    "reference/node_modules/@base-ui/react/internals/itemEquality.mjs": "984cd7ad7645de5ee4e264efba1e38f0542cd77f4ae0235c85064ad6c598554c",
-    "reference/node_modules/@base-ui/react/internals/resolveValueLabel.mjs": "2bb4b52522246809ec97a073b5282bd04d6b237321fbb91bb2d9f223a8a324bc",
-    "reference/node_modules/@base-ui/react/select/root/SelectRoot.mjs": "429df16cc1e048dd6192c41abc0fb09623d376a02a0d92ef48fea08d2370a37d",
-    "reference/node_modules/@base-ui/react/select/value/SelectValue.mjs": "c445ce579265c15b1082fd54428649c3d64aa8246d22652d1b3bce9d7deef096",
-    "reference/node_modules/@base-ui/react/select/item/SelectItem.mjs": "b15df0bdb48ce1b88ffa8e7e41dfd389c5c28f6fd61c3af6018254abf71b722a",
-    "reference/node_modules/@base-ui/react/select/positioner/SelectPositioner.mjs": "1035560d45471f05d42029a54ff27ad965b1bb7ff328ec7b4cc5ddcbb9245036",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/internals/itemEquality.mjs.txt": "984cd7ad7645de5ee4e264efba1e38f0542cd77f4ae0235c85064ad6c598554c",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/internals/resolveValueLabel.mjs.txt": "2bb4b52522246809ec97a073b5282bd04d6b237321fbb91bb2d9f223a8a324bc",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/select/root/SelectRoot.mjs.txt": "429df16cc1e048dd6192c41abc0fb09623d376a02a0d92ef48fea08d2370a37d",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/select/value/SelectValue.mjs.txt": "c445ce579265c15b1082fd54428649c3d64aa8246d22652d1b3bce9d7deef096",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/select/item/SelectItem.mjs.txt": "b15df0bdb48ce1b88ffa8e7e41dfd389c5c28f6fd61c3af6018254abf71b722a",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/select/positioner/SelectPositioner.mjs.txt": "1035560d45471f05d42029a54ff27ad965b1bb7ff328ec7b4cc5ddcbb9245036",
     "reference/select-null-value.html": "68fa2db16c10bf4920a7d820051c7dcd0ca1b8f94b3e9db2c82cc912753bab51",
     "reference/select-null-value.tsx": "8cd1c273838d55678fd6544d927ddf44cfef9f2a2d1f9c3029c7a7e84fbd534f",
     "reference/capture-select-null-value.mjs": "15e658956573b2dae8871782fdd71607ff5e08cc6aee8d5da5bcd2f9d9619fb1"

@@ -9,7 +9,7 @@
     "reference/input-group-direction.tsx": "3d093f0019286013ebf4ee2df700db7be3bec55e5e7a97a63661991d410f78ef",
     "reference/capture-input-group-direction.mjs": "9c6e180956223e1e000110ca810bb5f2e0e3f34c223e7f2dfa4639542dbe9602",
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
-    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
+    "tests/fixtures/captured-npm/package-lock.json.txt": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081",
     "reference/generated/nova/input-group.tsx": "4373ca350180a5575bbb84341e1ff81135de39ef3726f0f05e87ab4728ce1901",
     "reference/generated/vega/input-group.tsx": "cb6557c401f6a23b2c849e6ca56cbb241e8098f575eb49049b4e894b1e8a41a7"
   },

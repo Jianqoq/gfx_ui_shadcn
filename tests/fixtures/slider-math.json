@@ -1,15 +1,15 @@
 {
   "sources": {
-    "reference/capture-slider-math.mjs": "c8f3d7362fdfeb6951a02c5c6576f7dc030a842611ae5b23cfb6d80a70851537",
-    "reference/node_modules/@base-ui/react/slider/utils/resolveThumbCollision.mjs": "40512d04cfec850c71153db891e30f927b876cb71fe9c41dfc2d4e34befdeb60",
-    "reference/node_modules/@base-ui/react/slider/utils/getPushedThumbValues.mjs": "ac0f80bda32c505df453daaf3357538357f49478e9dee39f468a374f73af1852",
-    "reference/node_modules/@base-ui/react/slider/utils/roundValueToStep.mjs": "e615071200dc250f02d0417c560b349738f4656f9b04a2eb6ec43caed108bb5a",
-    "reference/node_modules/@base-ui/react/slider/utils/getSliderValue.mjs": "e11dfe8ccf762224cf3fb88a6c6ff6c68737d8e09bde8093086d4f5c72e63902",
-    "reference/node_modules/@base-ui/react/slider/utils/replaceArrayItemAtIndex.mjs": "da2b2a78d0be613fe64b5a4f63df9caf1505c21d664c904ee3ec992e28fd3050",
-    "reference/node_modules/@base-ui/react/slider/utils/validateMinimumDistance.mjs": "4636226fce9280e3fc58c7adaccdac9d06ea3ddbeb7124092f6b0835e2eba23a",
-    "reference/node_modules/@base-ui/react/internals/clamp.mjs": "ccf7f2b040abc8ad0563b73259c8d017c35221d9bbd2df8f9a6b7e9dae38c641",
-    "reference/node_modules/@base-ui/react/slider/thumb/SliderThumb.mjs": "cc308b42668f4f8e129cc570c954c3cc190c0ae139385ddff40a4891a4385a7c",
-    "reference/package-lock.json": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081"
+    "tests/fixtures/captured-npm/scripts/capture-slider-math.mjs.txt": "c8f3d7362fdfeb6951a02c5c6576f7dc030a842611ae5b23cfb6d80a70851537",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/slider/utils/resolveThumbCollision.mjs.txt": "40512d04cfec850c71153db891e30f927b876cb71fe9c41dfc2d4e34befdeb60",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/slider/utils/getPushedThumbValues.mjs.txt": "ac0f80bda32c505df453daaf3357538357f49478e9dee39f468a374f73af1852",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/slider/utils/roundValueToStep.mjs.txt": "e615071200dc250f02d0417c560b349738f4656f9b04a2eb6ec43caed108bb5a",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/slider/utils/getSliderValue.mjs.txt": "e11dfe8ccf762224cf3fb88a6c6ff6c68737d8e09bde8093086d4f5c72e63902",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/slider/utils/replaceArrayItemAtIndex.mjs.txt": "da2b2a78d0be613fe64b5a4f63df9caf1505c21d664c904ee3ec992e28fd3050",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/slider/utils/validateMinimumDistance.mjs.txt": "4636226fce9280e3fc58c7adaccdac9d06ea3ddbeb7124092f6b0835e2eba23a",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/internals/clamp.mjs.txt": "ccf7f2b040abc8ad0563b73259c8d017c35221d9bbd2df8f9a6b7e9dae38c641",
+    "tests/fixtures/captured-npm/packages/@base-ui/react/slider/thumb/SliderThumb.mjs.txt": "cc308b42668f4f8e129cc570c954c3cc190c0ae139385ddff40a4891a4385a7c",
+    "tests/fixtures/captured-npm/package-lock.json.txt": "f35c1629989624305736310b2c9410b023923bc3b705ef8963747f4cb3d02081"
   },
   "fixed": [
     {

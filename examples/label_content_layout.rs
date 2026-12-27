@@ -195,7 +195,7 @@ async fn capture(ui: UiAutomation) -> anyhow::Result<()> {
     std::fs::write(
         format!("artifacts/{name}.json"),
         serde_json::to_string_pretty(&json!({
-            "style":style,"mode":mode,"reference_sha256":format!("{:x}",Sha256::digest(REFERENCE)),
+            "style":style,"mode":mode,"reference_sha256":hex::encode(Sha256::digest(REFERENCE)),
             "maximum_delta":max_delta,"differences":differences,"nodes":nodes,
         }))?,
     )?;

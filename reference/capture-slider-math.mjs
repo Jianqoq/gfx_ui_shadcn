@@ -2,11 +2,12 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-import {roundValueToStep,getDecimalPrecision} from './node_modules/@base-ui/react/slider/utils/roundValueToStep.mjs';
+import {getDecimalPrecision} from './node_modules/@base-ui/react/utils/decimal.mjs';
+import {roundValueToStep} from './node_modules/@base-ui/react/slider/utils/roundValueToStep.mjs';
 import {resolveThumbCollision} from './node_modules/@base-ui/react/slider/utils/resolveThumbCollision.mjs';
 import {getSliderValue} from './node_modules/@base-ui/react/slider/utils/getSliderValue.mjs';
 import {validateMinimumDistance} from './node_modules/@base-ui/react/slider/utils/validateMinimumDistance.mjs';
-import {clamp} from './node_modules/@base-ui/react/internals/clamp.mjs';
+import {clamp} from './node_modules/@base-ui/utils/clamp.mjs';
 const repo=path.resolve(import.meta.dirname,'..');let seed=0x57ad12;
 function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/0x100000000;}
 function result(f){try{const value=f();return {value,negativeZero:Object.is(value,-0)};}catch(error){return {error:error.name};}}
@@ -24,7 +25,9 @@ for(let n=0;n<960;n++){
  const currentValues=n%4===0?values.map(v=>v+span*(random()*0.1-0.05)).sort((a,b)=>a-b):undefined;
  for(const behavior of ['push','swap','none']){
   const args={...domain,values,pressedIndex:index,nextValue,behavior,...(initialValues?{initialValues}:{}),...(currentValues?{currentValues}:{})};
-  collision.push({args,result:resolveThumbCollision(args)});
+  const result=resolveThumbCollision(behavior,values,currentValues,initialValues,index,nextValue,
+    domain.min,domain.max,domain.step,domain.minStepsBetweenValues);
+  collision.push({args,result});
  }
  if(length)for(const range of [false,true]){const value=getSliderValue(nextValue,index,domain.min,domain.max,range,values);input.push({domain,values,index,range,nextValue,result:value,valid:validateMinimumDistance(value,domain.step,domain.minStepsBetweenValues)});}
 }
@@ -38,7 +41,7 @@ for(const domain of [...domains,{min:0,max:1,step:0.1,minStepsBetweenValues:0},{
  const rounded=roundValueToStep(current,domain.step,domain.min);
  keyIncrements.push({domain,current,increment,direction,result:result(()=>getNewValue(rounded,increment,direction,domain.min,domain.max))});
 }
-const paths=['reference/capture-slider-math.mjs',...['resolveThumbCollision','getPushedThumbValues','roundValueToStep','getSliderValue','replaceArrayItemAtIndex','validateMinimumDistance'].map(n=>`reference/node_modules/@base-ui/react/slider/utils/${n}.mjs`),'reference/node_modules/@base-ui/react/internals/clamp.mjs',thumbPath,'reference/package-lock.json'];
+const paths=['reference/capture-slider-math.mjs',...['resolveThumbCollision','getPushedThumbValues','roundValueToStep','getSliderValue','asc','validateMinimumDistance'].map(n=>`reference/node_modules/@base-ui/react/slider/utils/${n}.mjs`),'reference/node_modules/@base-ui/utils/clamp.mjs','reference/node_modules/@base-ui/react/utils/decimal.mjs',thumbPath,'reference/package-lock.json'];
 const sources=Object.fromEntries(await Promise.all(paths.map(async p=>[p,createHash('sha256').update(await fs.readFile(path.join(repo,p))).digest('hex')])));
 await fs.writeFile(path.join(repo,'tests/fixtures/slider-math.json'),JSON.stringify({sources,fixed,rounded,collision,input,keyIncrements},null,2)+'\n');
 console.log(`${fixed.length} decimal, ${rounded.length} step, ${collision.length} collision and ${input.length} input/min-distance and ${keyIncrements.length} keyboard increment official cases`);

@@ -105,7 +105,7 @@ fn portal_oracle_sources_and_scope_action_coverage_are_complete() {
         let bytes =
             std::fs::read(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(path)).unwrap();
         assert_eq!(
-            format!("{:x}", Sha256::digest(bytes)),
+            hex::encode(Sha256::digest(bytes)),
             expected.as_str().unwrap(),
             "{path}"
         );
