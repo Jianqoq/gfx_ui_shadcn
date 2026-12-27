@@ -9,6 +9,18 @@ On publication, send exact revisions, material API/behavior changes, Release val
 remaining limitations. The App reports its accepted pair and integration results back. Preserve
 this agreement during handoff; messaging another destination needs the user's authorization.
 
+## SDK source migration
+
+The component library and source installer select the same gfx_ui and macros
+revision from https://github.com/Jianqoq/gfx-ui.git. See Cargo.toml for the exact
+pin. The previous renderer URL pointed to an archived repository. URL-only
+replacement failed on both Windows backends because the initial SDK snapshot
+lacked native text, event, layout, accessibility and motion support.
+The SDK now supplies those features. Tileink remains pinned at
+93529ce449650ab7dbabadc959e105e1c4f16f93. Applications with a direct gfx_ui
+dependency should use the exact same Git URL and revision to share Rust types.
+A successful component build does not establish acceptance in an application.
+
 ## Desktop rendering — 2026-12-12
 
 The component crate and macros use renderer `b9ecee4559ffdddb96f5346fa588c541b784e267`

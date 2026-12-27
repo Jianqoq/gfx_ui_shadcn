@@ -186,7 +186,12 @@ impl Plan {
             sources.insert(target, registry::bytes(&asset)?.to_vec());
         }
         for (path, bytes) in crate::bundle::FILES {
-            if *path == "LICENSE" || (path.starts_with("assets/") && path.ends_with(".txt")) {
+            // A source install leaves the repository. Notices for adapted code
+            // (including Slider's Decimal) travel with it as well as asset licenses.
+            if path.starts_with("LICENSE")
+                || path.starts_with("licenses/")
+                || (path.starts_with("assets/") && path.ends_with(".txt"))
+            {
                 sources.insert(directory.join(path), bytes.to_vec());
             }
         }
@@ -367,6 +372,32 @@ mod tests {
         assert!(!manifest.contains("gfx_ui_shadcn"));
         assert!(manifest.contains("gfx_ui"));
     }
+    #[test]
+    fn slider_install_preserves_project_and_third_party_licenses() {
+        let temp = tempfile::tempdir().unwrap();
+        let project = project(&temp.path().canonicalize().unwrap());
+        Plan::build(&project, None, &["slider".to_owned()])
+            .unwrap()
+            .apply(&project)
+            .unwrap();
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+        for notice in [
+            "licenses/chromium-decimal.txt",
+            "licenses/rust-dependencies.txt",
+            "LICENSE",
+            "LICENSE-MIT",
+            "LICENSE-APACHE",
+            "assets/MIT-Base-UI.txt",
+        ] {
+            let installed = project.root.join("src/ui").join(notice);
+            assert_eq!(
+                fs::read(installed).unwrap_or_else(|err| panic!("{notice}: {err}")),
+                fs::read(root.join(notice)).unwrap(),
+                "{notice}",
+            );
+        }
+    }
+
     #[test]
     fn edited_source_and_unknown_components_fail_without_overwriting_anything() {
         let temp = tempfile::tempdir().unwrap();

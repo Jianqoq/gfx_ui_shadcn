@@ -2,7 +2,7 @@
 name = "cargo-gfx-ui-shadcn"
 version = "0.1.0"
 edition = "2024"
-license = "MIT"
+license.workspace = true
 publish = false
 description = "Install native shadcn component source into a Rust project"
 repository = "https://github.com/Jianqoq/gfx_ui_shadcn"

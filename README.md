@@ -1,7 +1,7 @@
 # gfx_ui_shadcn
 
 An independent native Rust translation of shadcn/ui's Base UI component registry, using gfx_ui
-primitives directly. It does not depend on gfx_components. The upstream MIT notice and Base UI MIT notice (`assets/MIT-Base-UI.txt`) are retained; bundled Lucide-derived vectors retain their ISC notice in `assets/ISC-Lucide.txt`.
+primitives directly. It does not depend on gfx_components.
 
 The source version and complete component inventory are pinned in `upstream/manifest.json`.
 The default visual system follows official `DEFAULT_CONFIG`: Base UI + Nova + Neutral + Inter.
@@ -145,3 +145,23 @@ parts, including dashed idle borders, title shimmer, scroll snapping and edge fa
 The comparison records the remaining differences in corner and text rendering.
 
 [Calendar](docs/calendar.md) covers native date selection, month navigation and browser comparison.
+
+## Licensing and distribution
+
+Original Rust contributions to the crate and CLI are dual-licensed under
+[MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE). Keep the [shadcn/ui notice](LICENSE)
+and the third-party terms with redistributed material. These include Base UI and other
+MIT notices, Lucide (ISC), Inter and its renamed optical faces (OFL), Chromium image
+and [Decimal](licenses/chromium-decimal.txt) notices, and Unicode data terms.
+The source installer copies the project licenses, the notices in `assets/*.txt` and
+the files in [licenses](licenses) into the generated module.
+
+[Dependency notices](licenses/rust-dependencies.txt) include the pinned SDK notices and
+additional versions selected by this component workspace. After a pin or lockfile change,
+run `cargo fetch --locked`, `python tools/dependency_notices.py` and
+`python tools/dependency_notices.py --check` from the checkout. Application owners should
+check the versions and assets in their own distribution.
+
+The Cargo file list covers runtime code, data and licenses. Run tests and the source
+installer from a Git checkout, which includes the upstream snapshots and browser
+fixtures. The Git dependency on gfx_ui requires access to its private repository.

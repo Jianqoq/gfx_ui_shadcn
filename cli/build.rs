@@ -56,6 +56,8 @@ fn main() {
     files.extend([
         root.join("Cargo.toml"),
         root.join("LICENSE"),
+        root.join("LICENSE-MIT"),
+        root.join("LICENSE-APACHE"),
         root.join("upstream/manifest.json"),
     ]);
     // Component dependency discovery selects assets later; bundling must not discard
@@ -63,13 +65,15 @@ fn main() {
     // Cargo anchors relative watches to this manifest, even if OUT_DIR was produced by
     // another checkout. Directories also invalidate file discovery on additions/removals.
     println!("cargo:rerun-if-changed=../src");
-    println!("cargo:rerun-if-changed=../assets");
-    files.extend(
-        fs::read_dir(root.join("assets"))
-            .unwrap()
-            .map(|p| p.unwrap().path())
-            .filter(|p| p.is_file()),
-    );
+    for directory in ["assets", "licenses"] {
+        println!("cargo:rerun-if-changed=../{directory}");
+        files.extend(
+            fs::read_dir(root.join(directory))
+                .unwrap()
+                .map(|p| p.unwrap().path())
+                .filter(|p| p.is_file()),
+        );
+    }
     files.sort();
     files.dedup();
     let mut code = String::from("pub static FILES:&[(&str,&[u8])]=&[\n");

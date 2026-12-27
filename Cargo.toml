@@ -2,10 +2,12 @@
 name = "gfx_ui_shadcn"
 version = "0.1.0"
 edition = "2024"
-license = "MIT"
+license.workspace = true
 description = "Native shadcn/ui Base components built directly on gfx_ui"
 repository = "https://github.com/Jianqoq/gfx_ui_shadcn"
-exclude = ["reference/**", "artifacts/**"]
+# Native consumers need the implementation and licensed runtime data. Run the
+# oracle tests from the Git checkout, which also contains the browser fixtures.
+include = ["/src/**", "/assets/**", "/licenses/**", "/LICENSE*", "/README.md"]
 
 [features]
 default = []
@@ -15,7 +17,7 @@ metal = ["gfx_ui/metal"]
 vulkan = ["gfx_ui/vulkan"]
 
 [dependencies]
-gfx_ui = { git = "https://github.com/Jianqoq/renderer.git", rev = "b9ecee4559ffdddb96f5346fa588c541b784e267", default-features = false }
+gfx_ui = { git = "https://github.com/Jianqoq/gfx-ui.git", rev = "4088efd5e6fed78d283e01fae46bccb3e0949689", default-features = false }
 anyhow = "1.0"
 jiff = "=0.2.38"
 unicode-segmentation = "1.12"
@@ -47,3 +49,6 @@ sha2 = "0.10"
 members = ["cli"]
 default-members = ["."]
 resolver = "3"
+
+[workspace.package]
+license = "MIT OR Apache-2.0"

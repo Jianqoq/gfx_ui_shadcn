@@ -1,3 +1,14 @@
+gfx_ui_shadcn
+
+Original contributions to the Rust component library and its source installer
+are available under either the MIT License (LICENSE-MIT) or the Apache License,
+Version 2.0 (LICENSE-APACHE), at your option.
+
+Third-party material retains its own terms. The shadcn/ui notice follows.
+See assets/*.txt for Base UI, Lucide, fonts, data and other component notices,
+licenses/chromium-decimal.txt for the Slider decimal implementation, and
+licenses/rust-dependencies.txt for the locked native dependencies.
+
 MIT License
 
 Copyright (c) 2023 shadcn
