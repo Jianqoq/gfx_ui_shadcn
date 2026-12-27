@@ -1,4 +1,6 @@
 //! Development-only authored properties and events for the independent Slider alignment matrix.
+#[path = "slider_values.rs"]
+mod values;
 use gfx_ui_shadcn::{
     checkable::ChangeDecision,
     direction::{Direction, DirectionProvider},
@@ -13,6 +15,8 @@ use gfx_ui_shadcn::{
 };
 use serde_json::{Value, json};
 use std::{cell::RefCell, rc::Rc};
+pub use values::value;
+use values::{json_value, reason};
 #[derive(Clone)]
 pub struct Authored {
     pub state: SliderState,
@@ -20,27 +24,6 @@ pub struct Authored {
     pub width: StateCell<gfx_ui_shadcn::gfx_ui::lib::taffy::Dimension>,
     pub height: StateCell<gfx_ui_shadcn::gfx_ui::lib::taffy::Dimension>,
     props: Rc<RefCell<Value>>,
-}
-pub fn value(v: &Value) -> SliderValue {
-    if let Some(values) = v.as_array() {
-        SliderValue::Array(values.iter().map(|n| n.as_f64().unwrap()).collect())
-    } else {
-        SliderValue::Scalar(v.as_f64().unwrap())
-    }
-}
-fn json_value(v: &SliderValue) -> Value {
-    match v {
-        SliderValue::Scalar(n) => json!(n),
-        SliderValue::Array(values) => json!(values),
-    }
-}
-fn reason(r: SliderChangeReason) -> &'static str {
-    match r {
-        SliderChangeReason::Keyboard => "keyboard",
-        SliderChangeReason::InputChange => "input-change",
-        SliderChangeReason::TrackPress => "track-press",
-        SliderChangeReason::Drag => "drag",
-    }
 }
 impl Authored {
     pub fn new(initial: &Value) -> Self {

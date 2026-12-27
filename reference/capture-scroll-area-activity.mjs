@@ -20,7 +20,7 @@ try{
  await server.listen();browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
  const reports=[];
  for(const style of ['nova','vega'])for(const mode of ['light','dark'])for(const scene of ['both','rtl','fit']){
-  const page=await browser.newPage({viewport:{width:540,height:320}});await page.goto(`http://127.0.0.1:4185/scroll-area-activity.html?style=${style}&mode=${mode}&case=${scene}`);await page.getByTestId('area').waitFor();await page.evaluate(()=>document.fonts.ready);
+  const page=await browser.newPage({viewport:{width:540,height:320}});await page.goto(`http://127.0.0.1:4185/scroll-area.html?style=${style}&mode=${mode}&case=${scene}`);await page.getByTestId('area').waitFor();await page.evaluate(()=>document.fonts.ready);
   const phases=[],record=async op=>{await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));const frame=`artifacts/browser-scroll-area-${style}-${mode}-activity-${scene}-${op}.png`;await page.screenshot({path:path.join(repo,frame)});phases.push({op,frame,...await state(page)});};
   await page.mouse.move(500,280);await record('initial');
   await page.getByTestId('move').click();await record('programmatic');
@@ -39,7 +39,7 @@ try{
   await page.mouse.move(500,280);await record('leave');
   reports.push({style,mode,scene:'activity-'+scene,phases});await page.close();console.log(`${style} ${mode} ${scene}: captured`);
  }
-const paths=['upstream/base/scroll-area.tsx','upstream/styles/nova.css','upstream/styles/vega.css','reference/scroll-area-activity.tsx','reference/scroll-area-activity.html','reference/generate-scroll-area.mjs','reference/capture-scroll-area-activity.mjs','reference/generate.mjs','reference/registry-base.mjs','upstream/build/base-registry.ts',
+const paths=['upstream/base/scroll-area.tsx','upstream/styles/nova.css','upstream/styles/vega.css','reference/scroll-area.tsx','reference/scroll-area.html','reference/generate-scroll-area.mjs','reference/capture-scroll-area-activity.mjs','reference/generate.mjs','reference/registry-base.mjs','upstream/build/base-registry.ts',
  'reference/vite.config.mjs','reference/cn.ts','reference/package.json','reference/package-lock.json','upstream/themes.ts','upstream/reference-globals.css','upstream/build/shadcn-tailwind-4.23.0.css','assets/Inter.ttf',
  ...['root/ScrollAreaRoot.mjs','viewport/ScrollAreaViewport.mjs','scrollbar/ScrollAreaScrollbar.mjs','thumb/ScrollAreaThumb.mjs','corner/ScrollAreaCorner.mjs','constants.mjs','utils/getOffset.mjs'].map(p=>'reference/node_modules/@base-ui/react/scroll-area/'+p),
  'reference/node_modules/@base-ui/react/utils/scrollEdges.mjs', 'reference/node_modules/@base-ui/react/scroll-area/root/stateAttributes.mjs', 'reference/node_modules/@base-ui/react/internals/getStateAttributesProps.mjs'];

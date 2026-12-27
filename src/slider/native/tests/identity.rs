@@ -1,5 +1,5 @@
 //! The live native property path must preserve effects that distinguish negative and positive zero.
-use super::projection::{check_box, value};
+use super::projection::check_box;
 use super::*;
 #[test]
 fn live_value_identity_matches_84_source_states_after_resize_and_signed_zero_publications() {

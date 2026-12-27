@@ -128,6 +128,15 @@
     "browser-vega-dark-textarea.png"
   ],
   "app_adoption": "HOLD; no App source/manifest/dependency lock changes by this chat",
+  "license_supplement": {
+    "original_archive_sha256": "08ef5e9b59197e9121567bcaef99dbf8e63d2443b8b3c5eef4a5662bfd23db0a",
+    "added_notices": {
+      "LICENSE-MIT": "3a2e904f31bcc4d2fef3cf6b5c1b6bed86e02fc2776b98a00db4e250efb76b3d",
+      "assets/OFL-Inter.txt": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+      "upstream/LICENSE.shadcn": "a14c2d6fb5ba9925cba04633226a3b93e6c5566ca6b550dbfaead7ab3fa93b24",
+      "assets/MIT-Base-UI.txt": "07fc1b39d69d14bc7d40482a628f47226258eb01265db68ae684944b916beb2a"
+    }
+  },
   "files": {
     "baseline-comparison.json": "1d64c28cb3e8036238596e7a9e133da4b456e2f3c4ce06bf079af3d443de2c52",
     "baseline-native.zip": "784d2cc0a0931be76ed5102e4b9898940cce853f4b1c7373c343a063fd400d06",
@@ -213,7 +222,7 @@
     "browser-vega-light-tight.png": "1c92741b7028a1dbdeef46a71bd4c6cd31b53f803f1ef1b6341f58847c5fcb15",
     "browser.json": "096c8a93957ddb7fc553bf2ede7237d13f1d4c3877cd6dfc4ef774bd2d179c55",
     "comparison.json": "084dee74cb4317b793734e9c7c514ecc8af41ca145133ae2e520f4125d41158f",
-    "inputs.zip": "08ef5e9b59197e9121567bcaef99dbf8e63d2443b8b3c5eef4a5662bfd23db0a",
+    "inputs.zip": "b58afb8a624bbe177b3ed483626e8b98f558595d97a3784196742d2a1f0a3790",
     "journals.zip": "507e07c76e1c454690a78f4f8ff99372c19e091884d165bc2f7c05774bc61920",
     "native-nova-dark-empty-line-none.png": "196937c1e7cf7384f0f5d64d8d0a2716d1358f7f8253519084b502ed6561f596",
     "native-nova-dark-empty-line.json": "236f26d6b4d5a89890a110f327f5bd933a2d2c6973eae67270f0d4290920ec56",

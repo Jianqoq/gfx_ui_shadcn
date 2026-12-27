@@ -1,5 +1,5 @@
 //! Later-born thumbs must follow their actual source measurement/observer lifetime.
-use super::projection::{check_box, value};
+use super::projection::check_box;
 use super::*;
 #[test]
 fn dynamically_added_thumb_lifetimes_match_176_measured_reference_states() {

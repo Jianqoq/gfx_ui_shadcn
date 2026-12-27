@@ -185,15 +185,8 @@ impl Plan {
             let target = directory.join(original);
             sources.insert(target, registry::bytes(&asset)?.to_vec());
         }
-        for (path, bytes) in crate::bundle::FILES {
-            // A source install leaves the repository. Notices for adapted code
-            // (including Slider's Decimal) travel with it as well as asset licenses.
-            if path.starts_with("LICENSE")
-                || path.starts_with("licenses/")
-                || (path.starts_with("assets/") && path.ends_with(".txt"))
-            {
-                sources.insert(directory.join(path), bytes.to_vec());
-            }
+        for (path, bytes) in crate::source_notices() {
+            sources.insert(directory.join(path), bytes.to_vec());
         }
         let module_path = directory.join("mod.rs");
         let module_original = transaction::read(&module_path)?;

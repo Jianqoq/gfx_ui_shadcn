@@ -65,6 +65,26 @@ fn build_and_run_consumer(root: &Path, package: &str) {
 }
 
 #[test]
+fn licenses_are_available_without_a_consumer_project() {
+    let temp = tempfile::tempdir().unwrap();
+    let text = success(installed(temp.path(), &["licenses"]));
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+    for path in [
+        "cli/THIRD_PARTY_NOTICES.txt",
+        "LICENSE",
+        "LICENSE-MIT",
+        "LICENSE-APACHE",
+        "assets/OFL-Inter.txt",
+        "licenses/chromium-decimal.txt",
+        "licenses/rust-dependencies.txt",
+    ] {
+        let notice = fs::read_to_string(root.join(path)).unwrap();
+        assert!(text.contains(&notice), "missing {path}");
+    }
+    assert!(!temp.path().join("Cargo.toml").exists());
+}
+
+#[test]
 fn cargo_command_installs_direction_without_any_component_consumers() {
     let temp = tempfile::tempdir().unwrap();
     let root = temp.path();

@@ -3,33 +3,12 @@ use super::*;
 use gfx_ui::var::State;
 use serde_json::{Value, json};
 use std::{cell::RefCell, rc::Rc};
-pub fn value(v: &Value) -> SliderValue {
-    if let Some(v) = v.as_f64() {
-        SliderValue::Scalar(v)
-    } else {
-        SliderValue::Array(
-            v.as_array()
-                .unwrap()
-                .iter()
-                .map(|v| v.as_f64().unwrap())
-                .collect(),
-        )
-    }
-}
-pub fn json_value(v: &SliderValue) -> Value {
-    match v {
-        SliderValue::Scalar(v) => json!(v),
-        SliderValue::Array(v) => json!(v),
-    }
-}
-fn reason(r: SliderChangeReason) -> &'static str {
-    match r {
-        SliderChangeReason::Keyboard => "keyboard",
-        SliderChangeReason::InputChange => "input-change",
-        SliderChangeReason::TrackPress => "track-press",
-        SliderChangeReason::Drag => "drag",
-    }
-}
+
+#[path = "../../tests/support/slider_values.rs"]
+mod values;
+use values::reason;
+pub(super) use values::{json_value, value};
+
 pub type Events = Rc<RefCell<Vec<Value>>>;
 pub fn fixture(case: &Value) -> (SliderState, SliderEvents, Events, Direction) {
     let mode = case["controlled"].as_str().unwrap_or("").to_owned();

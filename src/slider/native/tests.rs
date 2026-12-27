@@ -1,5 +1,9 @@
 use super::*;
-use crate::{direction::DirectionProvider, slider::fixtures::fixture, theme::Mode};
+use crate::{
+    direction::DirectionProvider,
+    slider::fixtures::{fixture, value},
+    theme::Mode,
+};
 use gfx_ui::{
     semantics::{AutomationSnapshot, SemanticRole},
     testing::{settled_semantic_snapshot, with_build_context},

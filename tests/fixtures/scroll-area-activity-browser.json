@@ -1,13 +1,13 @@
 {
-  "browser": "156.0.8078.82",
+  "browser": "159.0.8154.113",
   "sources": {
     "upstream/base/scroll-area.tsx": "7e49845827447091a6493473779a05ba45cb8302e3703a6f9e4225dd6315cce2",
     "upstream/styles/nova.css": "fd9803ec398290c306b377a46a769cad0c7ff024bf6a626993c113cacc20f16e",
     "upstream/styles/vega.css": "10fa07bd61b429ae2c14c572ba9975f6e991d68a04f8fec7e354a062597e0d4e",
-    "reference/scroll-area-activity.tsx": "cf0350073f0b5c29296bf66c841d807849c6ecb724611848952163806316e8ec",
-    "reference/scroll-area-activity.html": "f4669258382ae533ced318676951e1cab7412506fa971e849ddd83bfb9b6e568",
+    "reference/scroll-area.tsx": "cf0350073f0b5c29296bf66c841d807849c6ecb724611848952163806316e8ec",
+    "reference/scroll-area.html": "c3ce8e9dc5d2bb3f00e229db4757e240f5d17e02f5b988f0ef244c30fe0b34ae",
     "reference/generate-scroll-area.mjs": "477d93effe18b7f4f5f857605d78e3c9794d69f487657345750670e12ede8862",
-    "reference/capture-scroll-area-activity.mjs": "f2cf2f7e3c0c370debd1e212b7dc37751e45b0d86617eb070b854f2501babb5f",
+    "reference/capture-scroll-area-activity.mjs": "f76ed0fbe7b38bd97a9f637c0deffc38a9303621137f1ab031739810844f01b7",
     "reference/generate.mjs": "392c5c8fba3b555c65bfcd5bbfc6d1432d2b6bdda292df189841b5c86ac9c9b7",
     "reference/registry-base.mjs": "511aae725ef53697bb12659698490014fc0907c0eddb22a7e46370b5977e1965",
     "upstream/build/base-registry.ts": "a88f29a51b466d8a71ff933e1de99d808805b83bdf98a102bf9b696037426476",

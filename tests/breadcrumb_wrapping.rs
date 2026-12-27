@@ -1,13 +1,14 @@
 //! Compare retained Breadcrumb layout with the pinned browser source.
 #[path = "support/frames.rs"]
 mod frames;
+#[path = "support/line_strings.rs"]
+mod lines;
 #[path = "../examples/support/breadcrumb_wrap_fixture.rs"]
 mod scene;
 
 use gfx_ui_shadcn::{
     gfx_ui::{
         build::Widget,
-        elements::Text,
         layout::StyleExt,
         lib::taffy::Dimension,
         prelude::*,
@@ -92,7 +93,7 @@ fn breadcrumb_preserves_word_intrinsics_and_wraps_when_the_trail_shrinks() {
                         ];
                         let expected_rows: Vec<String> =
                             serde_json::from_value(expected["rows"].clone()).unwrap();
-                        let actual_rows = line_strings(label);
+                        let actual_rows = lines::line_strings(label);
                         let size = ctx.tree.size(ids[offset]).unwrap();
                         if (size.0 - expected_size[0]).abs() > 0.04
                             || (size.1 - expected_size[1]).abs() > 0.04
@@ -125,24 +126,4 @@ fn breadcrumb_preserves_word_intrinsics_and_wraps_when_the_trail_shrinks() {
             .collect::<Vec<_>>()
             .join("\n")
     );
-}
-
-fn line_strings(label: &Text) -> Vec<String> {
-    label
-        .with_prepared_layout(|layout| {
-            layout
-                .runs()
-                .map(|run| {
-                    let start = run
-                        .glyphs
-                        .iter()
-                        .map(|glyph| glyph.start)
-                        .min()
-                        .unwrap_or(0);
-                    let end = run.glyphs.iter().map(|glyph| glyph.end).max().unwrap_or(0);
-                    run.text[start..end].trim_end().to_owned()
-                })
-                .collect()
-        })
-        .unwrap()
 }

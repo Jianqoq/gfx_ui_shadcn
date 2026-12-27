@@ -34,6 +34,8 @@ enum Command {
     },
     /// Show the complete pinned registry and implementation status.
     List,
+    /// Print license notices for the executable and the bundled component sources.
+    Licenses,
 }
 #[derive(clap::Args)]
 struct Project {
@@ -49,6 +51,7 @@ fn run() -> anyhow::Result<()> {
     }
     let cli = Cli::parse_from(args);
     match cli.command {
+        Command::Licenses => cargo_gfx_ui_shadcn::write_licenses(std::io::stdout().lock())?,
         Command::List => {
             for entry in cargo_gfx_ui_shadcn::registry::Registry::load()?.components() {
                 println!("{:<22} {}", entry.name, entry.status);

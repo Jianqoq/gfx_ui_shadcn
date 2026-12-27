@@ -6,6 +6,13 @@ rails, thumbs and a corner. This implementation does not read or depend on gfx_c
 Both exports passed Windows desktop acceptance with mouse and keyboard and can be installed
 through the source-install CLI.
 
+## Browser reference
+
+Both the layout and activity captures load `reference/scroll-area.html` and
+`reference/scroll-area.tsx`. The activity runner drives its own pointer and scroll
+sequences and records the shared page in its input hashes. Keeping one scene avoids
+drift between identical layouts while retaining separate activity evidence.
+
 ## Native ownership and scrolling
 
 `ScrollArea<C>` constructs C once. Use `content_mut()` to configure that typed body, and set an

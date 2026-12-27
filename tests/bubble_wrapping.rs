@@ -1,6 +1,8 @@
 //! Real Chromium line breaks for the pinned BubbleContent polymorphic roots.
 #[path = "support/frames.rs"]
 mod frames;
+#[path = "support/line_strings.rs"]
+mod lines;
 
 use gfx_ui_shadcn::{
     bubble::{Bubble, BubbleContent, BubbleContentRender, BubbleProps, BubbleVariant},
@@ -126,26 +128,6 @@ impl Host {
     }
 }
 
-fn line_strings(label: &Text) -> Vec<String> {
-    label
-        .with_prepared_layout(|layout| {
-            layout
-                .runs()
-                .map(|run| {
-                    let start = run
-                        .glyphs
-                        .iter()
-                        .map(|glyph| glyph.start)
-                        .min()
-                        .unwrap_or(0);
-                    let end = run.glyphs.iter().map(|glyph| glyph.end).max().unwrap_or(0);
-                    run.text[start..end].trim_end().to_owned()
-                })
-                .collect()
-        })
-        .unwrap()
-}
-
 #[test]
 fn bubble_content_keeps_word_intrinsics_and_wraps_long_tokens_under_width_pressure() {
     compare_with_browser(Sizing::MatchWidth);
@@ -243,7 +225,7 @@ fn compare_with_browser(sizing: Sizing) {
                     ] {
                         assert_eq!(label.get_buffer().lines[0].text(), source);
                         let size = ctx.tree.size(id).unwrap();
-                        let rows = line_strings(label);
+                        let rows = lines::line_strings(label);
                         width_difference =
                             width_difference.max((f64::from(size.0) - expected_size.0).abs());
                         line_difference += usize::from(

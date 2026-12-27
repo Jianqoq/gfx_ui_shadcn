@@ -1,5 +1,14 @@
 # Progress source-value fidelity
 
+## Format examples
+
+The currency, locale, locale matching, notation, options and unit examples share
+`examples/support/progress_formats.rs`. Each entry point supplies its eight cases,
+four input phases and the row key used by its browser fixture. The scene observes
+the actual formatter callback and records raw bits separately from displayed text
+so negative zero and indeterminate values remain distinguishable. Keep command IDs,
+capture filenames and accessibility IDs stable for the comparison scripts.
+
 ## Windows desktop acceptance
 
 All five parts passed the Windows DX12 comparison with the pinned shadcn Base and Base UI 1.6.0

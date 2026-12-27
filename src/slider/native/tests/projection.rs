@@ -1,14 +1,7 @@
 //! Live geometry, retained part identity and measurement lifetime use an independent source oracle.
 use super::*;
-use crate::slider::{SliderScale, SliderValue};
+use crate::slider::SliderScale;
 
-pub(super) fn value(v: &Value) -> SliderValue {
-    if let Some(values) = v.as_array() {
-        SliderValue::Array(values.iter().map(|n| n.as_f64().unwrap()).collect())
-    } else {
-        SliderValue::Scalar(v.as_f64().unwrap())
-    }
-}
 pub(super) fn check_box(
     differences: &mut Vec<String>,
     label: &str,

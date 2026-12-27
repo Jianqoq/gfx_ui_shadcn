@@ -35,6 +35,18 @@ native modules, required assets and license notices. Import from your own module
 The renderer and other actual production dependencies are added to `Cargo.toml`; Cargo creates
 or updates its normal dependency lock when the project is built.
 
+## Distribution notices
+
+The binary links CLI dependencies that the component crate never uses. The notice
+generator walks both Cargo graphs separately. Run `python tools/dependency_notices.py`
+after updating the lockfile, then `python tools/dependency_notices.py --check` and
+`python -m unittest tools.test_dependency_notices`.
+
+Run `cargo gfx-ui-shadcn licenses` from any directory to print the executable notices
+and the license files embedded with its component sources. Include this output with
+binary distributions. The installer copies the source notices into the application.
+The CLI-only dependency list stays with the executable.
+
 ## Ownership and mutation invariants
 
 - The bundled native roots use ordinary external module declarations in `src/lib.rs`; unrelated

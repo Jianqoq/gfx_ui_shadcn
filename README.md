@@ -157,7 +157,11 @@ The source installer copies the project licenses, the notices in `assets/*.txt` 
 the files in [licenses](licenses) into the generated module.
 
 [Dependency notices](licenses/rust-dependencies.txt) include the pinned SDK notices and
-additional versions selected by this component workspace. After a pin or lockfile change,
+additional versions selected by this component workspace. The source installer has
+[its own dependency notices](cli/THIRD_PARTY_NOTICES.txt). Use
+`cargo gfx-ui-shadcn licenses` to print the terms for the executable and bundled sources.
+
+After a pin or lockfile change,
 run `cargo fetch --locked`, `python tools/dependency_notices.py` and
 `python tools/dependency_notices.py --check` from the checkout. Application owners should
 check the versions and assets in their own distribution.

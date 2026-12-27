@@ -149,7 +149,7 @@
   },
   "input_archive": {
     "path": "inputs.zip",
-    "sha256": "235f602e146bf322e67979bd8a3d38e552ecbcb3ee9665a7c7ec316f31334671",
+    "sha256": "aa4ac260e21e0b2e6829c2e9f796de7d85b3e7df2486b9798d0547eff906fd5b",
     "input_hashes": {
       "assets/avatar-portrait.png": "8dd76d0ed1790444187b1e177a6f60a11e3e9b2d5666a38a7ad3e91efad82a92",
       "assets/avatar-wide.png": "80319d504372876bce8a0db2e6dd555586339863ac84fdd7ea7f8bea285e310b",
@@ -2060,6 +2060,13 @@
       }
     }
   },
+  "license_supplement": {
+    "original_archive_sha256": "235f602e146bf322e67979bd8a3d38e552ecbcb3ee9665a7c7ec316f31334671",
+    "added_notices": {
+      "LICENSE-MIT": "3a2e904f31bcc4d2fef3cf6b5c1b6bed86e02fc2776b98a00db4e250efb76b3d",
+      "licenses/chromium-decimal.txt": "47f52b73c68fa2722642ed63c77292a93684f8b720efa6417ce360134f95b7f5"
+    }
+  },
   "file_hashes": {
     "before/binary.json": "4bc06b6c80d0f4bcd9389abfd2c346bf97a19febf4a730233ab51cc883ca22e3",
     "before/comparison.json": "dccce549462fa1b977e412d694d062eedd146794b00c9a8f1f6eecff69fecbd6",
@@ -2117,7 +2124,7 @@
     "browser-selection-ink-vega-light-transparent.png": "9e6791dc857c0a4c7357eec62aa8083ecccb57256a4d49670017be84903b0e3b",
     "browser-selection-ink.json": "0d8180279f3347a906599419c42795b55f69951680407978b060fc5503360664",
     "dependencies.json": "563dae482e16f1e23bcfdb296ff04ee20254f7e4e8c7b1941db406c8ee48d167",
-    "inputs.zip": "235f602e146bf322e67979bd8a3d38e552ecbcb3ee9665a7c7ec316f31334671",
+    "inputs.zip": "aa4ac260e21e0b2e6829c2e9f796de7d85b3e7df2486b9798d0547eff906fd5b",
     "native-selection-ink-nova-dark-background.png": "9c807fda2d67aa978929348d6d3b3c30772a8b18b295dd47f0992e568084bc0d",
     "native-selection-ink-nova-dark-colored.png": "195bae3d5e961b082e623abcf243ad3ca604287f5c37fc7e121da77b7fc3439a",
     "native-selection-ink-nova-dark-none.png": "8b4ef2a6ba64756aa4c0779a7b5aec44689b3279cb3c5a12c0b8620734961357",
