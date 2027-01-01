@@ -7,7 +7,7 @@ description = "Native shadcn/ui Base components built directly on gfx_ui"
 repository = "https://github.com/Jianqoq/gfx_ui_shadcn"
 # Native consumers need the implementation and licensed runtime data. Run the
 # oracle tests from the Git checkout, which also contains the browser fixtures.
-include = ["/src/**", "/assets/**", "/licenses/**", "/LICENSE*", "/README.md"]
+include = ["/src/**", "/assets/**", "/licenses/**", "/LICENSE*", "/README.md", "/README.zh-CN.md"]
 
 [features]
 default = []
