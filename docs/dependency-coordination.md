@@ -9,6 +9,14 @@ On publication, send exact revisions, material API/behavior changes, Release val
 remaining limitations. The App reports its accepted pair and integration results back. Preserve
 this agreement during handoff; messaging another destination needs the user's authorization.
 
+## crates.io distribution
+
+The 0.1.0 Cargo package uses `gfx_ui` 0.1.0 from crates.io. The Git checkout and
+source installer use the exact SDK commit listed in Cargo.toml. It has the
+same source tree as the SDK release, which uses Tileink 0.2.0 and its COSMIC
+Text snapshot. An application that imports the SDK directly must use the same
+source as the component library to share Rust types.
+
 ## Renderer and capture dependencies
 
 Keep the SDK and Tileink pins aligned with the same usvg, Cosmic Text and Windows
